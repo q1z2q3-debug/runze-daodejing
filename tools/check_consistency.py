@@ -134,6 +134,15 @@ def main():
         fails.append("md/HTML 块数不一致（md,html）：%s" % diff)
     else:
         ok("块数对齐", "章指81 定宗80 心法80 闭环81（md=HTML）")
+    import glob
+    pages = sorted(glob.glob("chapters/ch*.html"))
+    bad_pages = [f for f in pages
+                 if "本章心法" not in open(f, encoding="utf-8").read()
+                 or "本章闭环" not in open(f, encoding="utf-8").read()]
+    if len(pages) == 81 and not bad_pages:
+        ok("单章页", "81 页均含心法与闭环")
+    else:
+        fails.append("单章页 %d 个，缺块 %d 个" % (len(pages), len(bad_pages)))
     if len(links) == 81:
         ok("章链锚点", "index 81 条章链")
     else:
