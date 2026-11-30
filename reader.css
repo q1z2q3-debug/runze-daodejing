@@ -1,24 +1,30 @@
 /* 道可道 · 手机阅读层（与正文样式解耦，只做浅色/夜间/护眼换色与浮动工具） */
-:root{--rzk-bar:rgba(255,255,255,.86);--rzk-fg:#4A423A;--rzk-dim:#8C8276;--rzk-line:rgba(0,0,0,.10);}
+:root{--rzk-bar:rgba(252,250,246,.97);--rzk-fg:#4A423A;--rzk-dim:#8C8276;--rzk-line:rgba(0,0,0,.10);}
 
 html[data-rzk-theme="night"]{--paper:#14120F;--soft:#1B1814;--ink:#D9D2C6;--muted:#8D8578;--line:#2E2A24;--ochre:#C08A4E;
- --rzk-bar:rgba(24,21,17,.92);--rzk-fg:#D9D2C6;--rzk-dim:#8D8578;--rzk-line:rgba(255,255,255,.12);}
+ --rzk-bar:rgba(20,18,15,.96);--rzk-fg:#D9D2C6;--rzk-dim:#8D8578;--rzk-line:rgba(255,255,255,.12);}
 html[data-rzk-theme="green"]{--paper:#E9F0E3;--soft:#DEE9D6;--ink:#2F3A2C;--muted:#6C7A66;--line:#C9D8C1;--ochre:#7D9A5B;
- --rzk-bar:rgba(233,240,227,.9);--rzk-fg:#2F3A2C;--rzk-dim:#6C7A66;}
+ --rzk-bar:rgba(233,240,227,.97);--rzk-fg:#2F3A2C;--rzk-dim:#6C7A66;}
 html[data-rzk-theme="ink"]{--paper:#FFFFFF;--soft:#F3F3F3;--ink:#111111;--muted:#666;--line:#E2E2E2;--ochre:#8A5A2B;
- --rzk-bar:rgba(255,255,255,.94);--rzk-fg:#111;--rzk-dim:#666;}
+ --rzk-bar:rgba(255,255,255,.97);--rzk-fg:#111;--rzk-dim:#666;}
 
 html[data-rzk-theme="night"] body{background:var(--paper)!important;}
 html[data-rzk-theme="green"] body{background:var(--paper)!important;}
 
+/* 浮层用一个视口大小的固定容器，子元素绝对定位：
+   超长文档里把 fixed 交给独立容器，避免被当作页面内容一起滚动/漏绘 */
+.rzk-ui{position:absolute;left:0;top:0;right:0;height:100vh;z-index:9;pointer-events:none;}
+/* 为什么不用 fixed：全书页高达数百万像素，Chromium 对超长文档里的 fixed 层会漏绘；
+   改为绝对定位层 + 逐帧把 top 对齐到 scrollY，任何文档长度下都稳定。 */
+.rzk-ui>*{pointer-events:auto;}
 /* 顶部进度细线 */
-.rzk-prog{position:fixed;left:0;top:0;height:2px;width:100%;z-index:9;background:transparent;pointer-events:none;}
+.rzk-prog{position:absolute;left:0;top:0;height:2px;width:100%;z-index:9;background:transparent;pointer-events:none;}
 .rzk-prog i{display:block;height:100%;width:0;background:var(--ochre);opacity:.85;transition:width .12s linear;}
 
 /* 底部工具条 */
-.rzk-bar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;gap:2px;
+.rzk-bar{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;gap:2px;
  padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:var(--rzk-bar);
- -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ box-shadow:0 -2px 10px rgba(0,0,0,.06);
  border-top:1px solid var(--rzk-line);transform:translateY(130%);transition:transform .22s ease;font-family:-apple-system,system-ui,sans-serif;}
 .rzk-bar.on{transform:translateY(0);}
 .rzk-bar button{flex:1;max-width:96px;appearance:none;border:0;background:none;color:var(--rzk-fg);
@@ -27,16 +33,16 @@ html[data-rzk-theme="green"] body{background:var(--paper)!important;}
 .rzk-bar button small{font-size:10px;color:var(--rzk-dim);letter-spacing:.04em;}
 
 /* 继续阅读提示 */
-.rzk-resume{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-160%);
+.rzk-resume{position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-160%);
  z-index:9;max-width:88vw;background:var(--rzk-bar);color:var(--rzk-fg);border:1px solid var(--rzk-line);
  border-radius:999px;padding:7px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.12);
  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .rzk-resume.on{transform:translate(-50%,0);}
 
 /* 浮层 */
-.rzk-mask{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;}
+.rzk-mask{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;}
 .rzk-mask.on{opacity:1;pointer-events:auto;}
-.rzk-sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:var(--paper);color:var(--ink);
+.rzk-sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;background:var(--paper);color:var(--ink);
  border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.18);max-height:72vh;display:flex;flex-direction:column;
  transform:translateY(110%);transition:transform .24s ease;padding-bottom:env(safe-area-inset-bottom);}
 .rzk-sheet.on{transform:translateY(0);}
@@ -73,7 +79,7 @@ html[data-rzk-theme="green"] body{background:var(--paper)!important;}
 }
 
 /* 夜间/护眼色下的原页面部件（表头、固定条）一并换色，避免刺眼白块 */
-html[data-rzk-theme="night"] .bar{background:rgba(24,21,17,.94)!important;border-bottom:1px solid var(--line);}
+html[data-rzk-theme="night"] .bar{background:rgba(20,18,15,.97)!important;border-bottom:1px solid var(--line);}
 html[data-rzk-theme="night"] table{background:#1B1814!important;}
 html[data-rzk-theme="night"] th{background:#241F19!important;}
 html[data-rzk-theme="night"] tbody tr:nth-child(even){background:#1E1A16!important;}
