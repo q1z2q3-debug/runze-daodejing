@@ -3,15 +3,17 @@
   "out": "daokedao-daodejing",
   "package": "com.runze.daokedaodaodejing",
   "app_name": "道可道之道德经",
-  "version_code": 2012,
-  "version_name": "2.12.0",
+  "version_code": 2013,
+  "version_name": "2.13.0",
   "docs": ".",
   "entry": "index.html",
   "copy_files": [
     "index.html",
     "book/道可道·道德经心法读本.html",
     "data/daodejing-81.jsonl",
-    "llms.txt"
+    "llms.txt",
+    "reader.js",
+    "reader.css"
   ],
   "copy_dirs": [
     "chapters"
