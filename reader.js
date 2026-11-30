@@ -147,9 +147,9 @@
   // ---------- 抽屉 ----------
   function openSheet(title) {
     sheetTitle.textContent = title;
-    mask.classList.add('on'); sheet.classList.add('on'); showBar(false);
+    mask.classList.add('on'); sheet.classList.add('on');
   }
-  function closeSheet() { mask.classList.remove('on'); sheet.classList.remove('on'); }
+  function closeSheet() { mask.classList.remove('on'); sheet.classList.remove('on'); showBar(true); }
 
   function renderTOC() {
     sheetBody.innerHTML = '';
