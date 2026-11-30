@@ -198,6 +198,10 @@ def main():
         name = d if isinstance(d, str) else d[0]
         print('%s %d 页' % (name, len(os.listdir(os.path.join(assets, name)))))
 
+    # 一律 ASCII 化：中文路径在 APK zip 里不带 UTF-8 标记，Android 侧会 ERR_FILE_NOT_FOUND
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                 'ascii_assets.py'), assets], check=True)
+
 
 if __name__ == '__main__':
     main()
