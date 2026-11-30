@@ -127,6 +127,14 @@ def main():
                     added["核心词"] += 1
                 seg = seg[:m.start()] + ins + seg[m.start():]
                 added["定宗"] += 1
+        # 只有核心词、没有定宗的章（第 15、40 章），单独插
+        if "核心词" in b and not re.search(r'id="(三、)?核心词', seg):
+            m = re.search(r'<h2 id="[^"]*">一、', seg)
+            if m:
+                n_row = len([l for l in b["核心词"].split("\n") if l.startswith("|")]) - 2
+                ins = ('<h2 id="核心词">核心词｜%d 组，一张表</h2>\n' % n_row) + render(b["核心词"]) + "\n"
+                seg = seg[:m.start()] + ins + seg[m.start():]
+                added["核心词"] += 1
         h = h[:start] + seg + h[end:]
     open(HTML, "w", encoding="utf-8").write(h)
     print("补入：", added, "字节", len(h.encode()))
