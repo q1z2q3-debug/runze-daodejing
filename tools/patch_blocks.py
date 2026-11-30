@@ -47,6 +47,9 @@ def md_chapters():
         m = re.search(r"## 本章定宗\n\n(.*?)\n\n(?=## )", body, re.S)
         if m:
             blocks["定宗"] = m.group(1).strip()
+        m = re.search(r"## 本章心法\n\n(.*?)\n\n(?=## )", body, re.S)
+        if m:
+            blocks["心法"] = m.group(1).strip()
         m = re.search(r"## 核心词[^\n]*\n\n(.*?)\n\n(?=## )", body, re.S)
         if m:
             blocks["核心词"] = m.group(1).strip()
@@ -57,6 +60,17 @@ def md_chapters():
 def inline(t):
     t = html.escape(t, quote=False)
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+
+
+def render_xf(md):
+    """本章心法：逐条渲染成引框，标签由版式统一给出，正文只放句子。"""
+    out = []
+    for blk in [b for b in md.split("\n\n") if b.strip()]:
+        lines = [l[2:] if l.startswith("> ") else l.lstrip(">") for l in blk.split("\n")]
+        lines = [l for l in lines if l.strip() not in ("**心 法**", "**心法**")]
+        body = "<br />\n".join(inline(l.strip()) for l in lines if l.strip())
+        out.append('<blockquote>\n<p><strong>心 法</strong><br />\n%s</p>\n</blockquote>' % body)
+    return "\n".join(out)
 
 
 def render(md):
@@ -105,7 +119,7 @@ def chapter_regions(h):
 def main():
     blocks = md_chapters()
     h = open(HTML, encoding="utf-8").read()
-    added = {"章指": 0, "定宗": 0, "核心词": 0}
+    added = {"章指": 0, "定宗": 0, "核心词": 0, "心法": 0}
     for start, end, no in reversed(chapter_regions(h)):
         b = blocks.get(no, {})
         seg = h[start:end]
@@ -127,6 +141,12 @@ def main():
                     added["核心词"] += 1
                 seg = seg[:m.start()] + ins + seg[m.start():]
                 added["定宗"] += 1
+        # 本章心法：插在该章结语或金句之前
+        if "心法" in b and not re.search('id="本章心法', seg):
+            m = re.search(r'<h2 id="[^"]*">本章(结语|金句)', seg) or re.search(r'<h2 id="本章金句', seg)
+            if m:
+                seg = seg[:m.start()] + '<h2 id="本章心法">本章心法</h2>\n' + render_xf(b["心法"]) + "\n" + seg[m.start():]
+                added["心法"] += 1
         # 只有核心词、没有定宗的章（第 15、40 章），单独插
         if "核心词" in b and not re.search(r'id="(三、)?核心词', seg):
             m = re.search(r'<h2 id="[^"]*">一、', seg)
