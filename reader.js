@@ -60,6 +60,20 @@
   }
   var HEADS = IS_CH ? [] : chapterHeads();
 
+  // 已读章（单章页用，格子淡显；最多 81 条）
+  if (IS_CH) {
+    var seen = lsj('rzk:visited') || [];
+    if (seen.indexOf(CH_NO) < 0) {
+      seen.push(CH_NO);
+      if (seen.length > 81) seen = seen.slice(-81);
+      ls('rzk:visited', JSON.stringify(seen));
+    }
+  }
+  function isSeen(n) {
+    var v = lsj('rzk:visited') || [];
+    return v.indexOf(n) >= 0;
+  }
+
   function curHeadIdx() {
     var y = window.pageYOffset + 80, best = 0;
     for (var i = 0; i < HEADS.length; i++) {
@@ -168,22 +182,70 @@
       box.appendChild(a);
     });
     if (!HEADS.length) {
-      // 单章页：给四个去处
-      var items = [
-        ['本章开头', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }],
-        ['整本目录', function () { location.href = '../book/read.html'; }],
-        ['上一章', function () { closeSheet(); goChapter(-1); }],
-        ['下一章', function () { closeSheet(); goChapter(1); }]
-      ];
-      items.forEach(function (it) {
-        var a = document.createElement('a');
-        a.href = 'javascript:;'; a.textContent = it[0];
-        a.onclick = function () { closeSheet(); it[1](); };
-        box.appendChild(a);
-      });
+      var TOC = window.__RZK_TOC;
+      if (TOC && TOC.length) {
+        // 快捷行：整本 / 上一章 / 本章开头 / 下一章
+        var quick = document.createElement('div');
+        quick.className = 'rzk-quick';
+        [['整本', function () { location.href = '../book/read.html'; }],
+         ['上一章', function () { closeSheet(); goChapter(-1); }],
+         ['本章开头', function () { closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); }],
+         ['下一章', function () { closeSheet(); goChapter(1); }]
+        ].forEach(function (it) {
+          var b2 = document.createElement('a');
+          b2.href = 'javascript:;'; b2.textContent = it[0];
+          b2.onclick = function () { it[1](); };
+          quick.appendChild(b2);
+        });
+
+        // 五卷分组，每卷一行卷头 + 格阵（格内：章号 + 首二字）
+        var gridBox = document.createElement('div');
+        gridBox.className = 'rzk-grid';
+        var vols = {};
+        TOC.forEach(function (it) { (vols[it.v] = vols[it.v] || []).push(it); });
+        var order = ['根', '动', '生', '落', '还'].concat(Object.keys(vols).filter(function (k) {
+          return ['根', '动', '生', '落', '还'].indexOf(k) < 0;
+        }));
+        order.forEach(function (v) {
+          if (!vols[v]) return;
+          var h = document.createElement('div');
+          h.className = 'rzk-vol-h';
+          h.innerHTML = '<span>' + (v || '全书') + '卷</span><small>' + vols[v].length + ' 章</small>';
+          gridBox.appendChild(h);
+          var row = document.createElement('div');
+          row.className = 'rzk-cells';
+          vols[v].forEach(function (it) {
+            var a = document.createElement('a');
+            a.href = 'javascript:;';
+            a.className = 'rzk-cell' + (it.n === CH_NO ? ' cur' : '') + (isSeen(it.n) ? ' seen' : '');
+            a.innerHTML = '<b>' + it.n + '</b><span>' + it.t.replace(/，.*$/, '').slice(0, 2) + '</span>';
+            a.onclick = function () {
+              if (it.n === CH_NO) { closeSheet(); return; }
+              location.href = 'ch' + String(it.n).padStart(2, '0') + '.html';
+            };
+            row.appendChild(a);
+          });
+          gridBox.appendChild(row);
+        });
+        sheetBody.appendChild(quick);
+        sheetBody.appendChild(gridBox);
+        box = null;
+      } else {
+        // 无章目数据时的老兜底：四个去处
+        [['本章开头', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }],
+         ['整本目录', function () { location.href = '../book/read.html'; }],
+         ['上一章', function () { closeSheet(); goChapter(-1); }],
+         ['下一章', function () { closeSheet(); goChapter(1); }]
+        ].forEach(function (it) {
+          var a = document.createElement('a');
+          a.href = 'javascript:;'; a.textContent = it[0];
+          a.onclick = function () { closeSheet(); it[1](); };
+          box.appendChild(a);
+        });
+      }
     }
-    sheetBody.appendChild(box);
-    openSheet(IS_CH ? ('第 ' + CH_NO + ' 章 · 共 ' + TOTAL + ' 章') : '全书目录');
+    if (box) sheetBody.appendChild(box);
+    openSheet(IS_CH ? ('第 ' + CH_NO + ' 章 · 全书 81 章') : '全书目录');
   }
 
   function renderType() {

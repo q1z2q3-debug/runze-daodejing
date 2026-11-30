@@ -94,3 +94,25 @@ html[data-rzk-theme] blockquote{color:var(--ink);}
 html[data-rzk-theme="night"] blockquote{background:var(--soft)!important;color:var(--ink)!important;}
 html[data-rzk-theme="night"] blockquote strong{color:var(--ochre)!important;}
 html[data-rzk-theme="green"] blockquote{background:var(--soft)!important;color:var(--ink)!important;}
+
+/* 单章页 81 格章目 */
+.rzk-quick{display:flex;gap:8px;padding:10px 16px 6px;border-bottom:1px solid var(--line);}
+.rzk-quick a{flex:1;text-align:center;text-decoration:none;color:var(--ink);background:var(--soft);
+ border:1px solid var(--line);border-radius:9px;padding:9px 0;font-size:14px;}
+.rzk-quick a:active{border-color:var(--ochre);color:var(--ochre);}
+.rzk-grid{padding:4px 14px 16px;}
+.rzk-vol-h{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 6px;
+ font-size:13px;color:var(--muted);letter-spacing:.06em;}
+.rzk-vol-h span{color:var(--ochre);}
+.rzk-vol-h small{font-size:11px;}
+.rzk-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.rzk-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:46px;padding:4px 0;border-radius:9px;text-decoration:none;
+ border:1px solid var(--line);background:var(--soft);color:var(--ink);}
+.rzk-cell b{font-size:15px;font-weight:600;line-height:1.1;}
+.rzk-cell span{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.02em;}
+.rzk-cell:active{border-color:var(--ochre);}
+.rzk-cell.seen{opacity:.62;}
+.rzk-cell.cur{border-color:var(--ochre);color:var(--ochre);box-shadow:inset 0 0 0 1px var(--ochre);}
+.rzk-cell.cur b{font-size:16px;}
+@media (max-width:360px){.rzk-cells{grid-template-columns:repeat(5,1fr);}}
