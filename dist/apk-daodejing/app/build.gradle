@@ -21,8 +21,8 @@ android {
         applicationId 'com.runze.daokedaoqianziwen'
         minSdk 21
         targetSdk 35
-        versionCode 5004
-        versionName '0.5.4'
+        versionCode 2012
+        versionName '2.12.0'
     }
 
     buildTypes {
