@@ -143,7 +143,7 @@ def main():
                 added["定宗"] += 1
         # 本章心法：插在该章结语或金句之前
         if "心法" in b and not re.search('id="本章心法', seg):
-            m = re.search(r'<h2 id="[^"]*">本章(结语|金句)', seg) or re.search(r'<h2 id="本章金句', seg)
+            m = re.search(r'<h2 id="[^"]*">[^<]*本章(结语|金句)', seg) or re.search(r'<h2 id="本章金句', seg)
             if m:
                 seg = seg[:m.start()] + '<h2 id="本章心法">本章心法</h2>\n' + render_xf(b["心法"]) + "\n" + seg[m.start():]
                 added["心法"] += 1
