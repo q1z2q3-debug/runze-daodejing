@@ -8,6 +8,7 @@
 | 2.3.0 | 20300 | 3.7 MB | 2bdc2468 | `daodejing-v2.3.0-legacy-from-daokedao.apk` |
 | 2.9.155 | 2009155 | 28.8 MB | 8b1f6f53 | `daodejing-v2.9.155-vc2009155-runze-debug-75e1c73f.apk` |
 | 2.9.155 | 2009155 | 28.8 MB | ab46bead | `daodejing-v2.9.155-vc2009155-runze-release-876ea5ca.apk` |
+| 2.12.0 | 2012 | 30.3 MB | ab46bead | `daodejing-v2.12.0-vc2012-runze-release-d9731b9d.apk` |
 
 ## SHA-256
 
@@ -15,5 +16,8 @@
 - `1380a5486564d1e0cbc679c100ee201b8fe2981e9ad6805110f5679e8493106e`  daodejing-v2.3.0-legacy-from-daokedao.apk
 - `373639f0032350c6600296899d974b624abb96f432e9aa82979eda5104e5d713`  daodejing-v2.9.155-vc2009155-runze-debug-75e1c73f.apk
 - `eb267c2827da45b28ad00ce42dfa2f4a9242875fe0b8c868d24b85da5c8fc78f`  daodejing-v2.9.155-vc2009155-runze-release-876ea5ca.apk
+
+- `eb267c2827da45b28ad00ce42dfa2f4a9242875fe0b8c868d24b85da5c8fc78f`  daodejing-v2.9.155-vc2009155-runze-release-876ea5ca.apk
+- `d9731b9dd0705787e36ceace4eb5d5f63d3079105c622e165f767b45444691ac`  daodejing-v2.12.0-vc2012-runze-release-d9731b9d.apk
 
 _缺代说明：更早的正文版本若在仓库历史中未保存二进制，则无法复原；以本表为准。_

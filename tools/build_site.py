@@ -66,6 +66,18 @@ def main():
             % (name, ask, main_ch, anchor_name, len(chs), "\n".join(chips))
         )
 
+    # 附录入口（一行三链）：锚点直接从阅读版里取，取不到就回落到无锚点
+    bk = open(BOOK, encoding="utf-8").read()
+    def aid_of(prefix):
+        m = re.search(r'id="([^"]*' + re.escape(prefix) + r'[^"]*)"', bk)
+        return urllib.parse.quote(m.group(1)) if m else ""
+    apx = ("      <p class=\"apx\">附录 · "
+           '<a href="%s#%s">禅卡册（156 张）</a>　·　<a href="%s#%s">章次互见索引</a>　·　<a href="%s#%s">附论一</a></p>'
+           % (ENTITY, aid_of("附录十三") or "附录十三禅卡册",
+              ENTITY, aid_of("附录九章次") or "附录九章次互见索引",
+              ENTITY, aid_of("附论一心法") or "附论一心法锚定-杯喻为有为无无为"))
+    blocks.append(apx)
+
     tpl = open(os.path.join(HERE, "index_template.html"), encoding="utf-8").read()
     assert "<!--VOLS-->" in tpl
     out = tpl.replace("<!--VOLS-->", "\n".join(blocks))
