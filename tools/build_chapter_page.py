@@ -156,6 +156,33 @@ def build(n):
     body = "\n".join(figs)
     if review:
         body += f"\n<h2>复核账</h2>\n{md2html(review)}"
+    # 本章心法 / 本章闭环：从全本 md 同步，保证单章页与阅读版同源
+    cbody = ""
+    cm = re.search(rf"^# 第{zh}章｜.+$", md, flags=re.M)
+    if cm:
+        rest = md[cm.end():]
+        nxt = re.search(r"(?m)^# ", rest)
+        cbody = rest[:nxt.start()] if nxt else rest
+    xfm = re.search(r"## 本章心法\n\n(.+?)(?=\n## )", cbody, re.S)
+    items = []
+    if xfm:
+        items = [l[2:].strip() for l in xfm.group(1).split("\n") if l.startswith("> ") and "**" not in l]
+    else:
+        # 第 1 章沿用旧式心法块（> **心 法** 下一行正文）
+        lines = cbody.split("\n")
+        for i, l in enumerate(lines):
+            if l.startswith("> **心 法**") or l.startswith("> **心法**"):
+                for j in range(i + 1, min(i + 4, len(lines))):
+                    t = lines[j].lstrip("> ").strip()
+                    if t and not t.startswith("**"):
+                        items.append(t)
+                        break
+    if items:
+        body += "\n<h2>本章心法</h2>\n" + "\n".join(
+            '<blockquote><p><strong>心 法</strong><br />%s</p></blockquote>' % inline(x) for x in items)
+    bhm = re.search(r"## 本章闭环\n\n(.+?)(?=\n## |\Z)", cbody, re.S)
+    if bhm:
+        body += "\n<h2>本章闭环</h2>\n" + md2html(bhm.group(1).strip())
     html = f"""<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
