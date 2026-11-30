@@ -47,6 +47,9 @@ def md_chapters():
         m = re.search(r"## 本章定宗\n\n(.*?)\n\n(?=## )", body, re.S)
         if m:
             blocks["定宗"] = m.group(1).strip()
+        m = re.search(r"## 本章闭环\n\n(.*?)\n\n(?=## |$)", body, re.S)
+        if m:
+            blocks["闭环"] = m.group(1).strip()
         m = re.search(r"## 本章心法\n\n(.*?)\n\n(?=## )", body, re.S)
         if m:
             blocks["心法"] = m.group(1).strip()
@@ -119,7 +122,7 @@ def chapter_regions(h):
 def main():
     blocks = md_chapters()
     h = open(HTML, encoding="utf-8").read()
-    added = {"章指": 0, "定宗": 0, "核心词": 0, "心法": 0}
+    added = {"章指": 0, "定宗": 0, "核心词": 0, "心法": 0, "闭环": 0}
     for start, end, no in reversed(chapter_regions(h)):
         b = blocks.get(no, {})
         seg = h[start:end]
@@ -147,6 +150,16 @@ def main():
             if m:
                 seg = seg[:m.start()] + '<h2 id="本章心法">本章心法</h2>\n' + render_xf(b["心法"]) + "\n" + seg[m.start():]
                 added["心法"] += 1
+        # 本章闭环：追加在章末「附：本章原稿辑要」之前
+        if "闭环" in b and not re.search('id="本章闭环', seg):
+            k = seg.find("附：本章原稿辑要")
+            ins = '<h2 id="本章闭环">本章闭环</h2>\n' + render(b["闭环"]) + "\n"
+            if k > 0:
+                h2 = seg.rfind("<h2", 0, k)
+                seg = seg[:h2] + ins + seg[h2:]
+            else:
+                seg = seg + ins
+            added["闭环"] += 1
         # 只有核心词、没有定宗的章（第 15、40 章），单独插
         if "核心词" in b and not re.search(r'id="(三、)?核心词', seg):
             m = re.search(r'<h2 id="[^"]*">一、', seg)
