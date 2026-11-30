@@ -6,7 +6,7 @@
 
 英文检索名：*Daodejing, a chapter-by-chapter reading by Runze (润泽博士)* · *Tao Te Ching reinterpreted through the wu/you (无／有) frame*.
 
-全书 81 章 ＋ 3 附论 ＋ 11 附录，约 88.6 万非空白字，逐句疏解，附字源考辨、帛书与通行本对照、儒道校准。
+全书 81 章 ＋ 3 附论 ＋ 12 附录，约 88.6 万非空白字，逐句疏解，附字源考辨、帛书与通行本对照、儒道校准。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ## 义理图（新增）
 
-每章最多一张，手写 SVG，一图只讲一个关系：同出、相生、层级、三境。体例见 `book/义理图-体例.md`，生成器 `tools/make_yili_svg.py`，成图在 `book/义理图/`。已出十四张：第一章三张（「无、有同出」「指月三境」「观妙·观徼」）、第二章「六组对偶」，第二批按章次十张（十一、二十二、二十五、三十八、四十、四十二、五十一、六十七、七十七、八十一）。
+每章最多一张，手写 SVG，一图只讲一个关系：同出、相生、层级、三境。体例见 `book/义理图-体例.md`，生成器 `tools/make_yili_svg.py`，成图在 `book/义理图/`。已出 254 幅（八十一章各 a／b／c 三版）：第一章三张（「无、有同出」「指月三境」「观妙·观徼」）、第二章「六组对偶」，第二批按章次十张（十一、二十二、二十五、三十八、四十、四十二、五十一、六十七、七十七、八十一）。
 
 ## 这本书现在在哪
 
@@ -42,7 +42,7 @@
 | **Hugging Face** | https://huggingface.co/datasets/q1z2q3/runze-daodejing | 八十一章 JSONL 数据集 |
 | **PyPI** | https://pypi.org/project/daodejing-runze/ | `pip install daodejing-runze` 取数据 |
 | **dev.to** | https://dev.to/q1z2q3debug/the-daodejings-first-line-is-punctuated-wrong-and-it-changes-all-81-chapters-b60 | 英文导读：第一章断句为何推翻八十一章的旧读 |
-| **APK（离线阅读器）** | https://github.com/q1z2q3-debug/runze-daodejing/releases/download/v2.3.0/daokedao-2.3.0.apk | 安卓安装包：零权限、断网可用，字体已内置 |
+| **APK（离线阅读器）** | https://q1z2q3-debug.github.io/runze-daodejing/dl/daokedao-daodejing-v2.9.155.apk | 安卓安装包：零权限、断网可用，字体已内置 |
 | **dev.to（v2.3.0）** | https://dev.to/q1z2q3debug/the-ye-in-the-mawangdui-laozi-doesnt-prove-your-punctuation-56i1 | 英文新文：帛书「也」字不构成语法否决 |
 
 ## 引用规范
@@ -163,7 +163,7 @@ index.html                             站点入口（含 schema.org 元数据�
 
 - 作者：**润泽博士**（Runze）· 通讯 q1z2q3@gmail.com
 - 许可：[CC BY-NC-SA 4.0](LICENSE) —— 可自由阅读、转载、改编，须署名「润泽博士」、非商业、同许可共享
-- 版本：v2.3.0（2026-11）· 八十一章 ＋ 三附论 ＋ 十一附录
+- 版本：v2.12.0（2026-11）· 八十一章 ＋ 三附论 ＋ 十三附录
 - 版本规则：每次更新另立版本号并冻结快照，旧版永不覆盖
 - 关键词：润泽解读道德经 · 润泽博士 · 道可道 · 道德经心法读本 · #润泽博士
 
