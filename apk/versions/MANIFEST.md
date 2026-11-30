@@ -13,7 +13,8 @@
 | 2.12.0 | 2012 | 30.3 MB | ab46bead | `daodejing-v2.12.0-vc2012-runze-release-a6495773.apk` |
 | 2.13.0（作废） | 2013 | 30.3 MB | ab46bead | `daodejing-v2.13.0-vc2013-runze-release-b2d46402.apk`（抽屉收起底栏，仅存档） |
 | 2.13.1（作废） | 2013001 | 30.3 MB | ab46bead | `daodejing-v2.13.1-vc2013001-runze-release-2a35954d.apk`（超长页 fixed 底栏漏绘，仅存档） |
-| 2.13.1 | 2013001 | 30.3 MB | ab46bead | `daodejing-v2.13.1-vc2013001-runze-release-01d16c4f.apk` |
+| 2.13.1（作废） | 2013001 | 30.3 MB | ab46bead | `daodejing-v2.13.1-vc2013001-runze-release-01d16c4f.apk`（夜间引框黑字，仅存档） |
+| 2.13.1 | 2013001 | 30.3 MB | ab46bead | `daodejing-v2.13.1-vc2013001-runze-release-fbcb9801.apk` |
 
 ## SHA-256
 
@@ -28,6 +29,7 @@
 - `a649577301b658de3b574ba64feb8ce18094552494119b1b25cba538f0265d80`  daodejing-v2.12.0-vc2012-runze-release-a6495773.apk
 - `b2d464023f3093249445ce3e7a1ff470be4a7636a2787999061485004e3b4eb8`（作废包）  daodejing-v2.13.0-vc2013-runze-release-b2d46402.apk
 - `2a35954d9d8d311d75321a3bcc9ce67005f6be3a5ff128a95c0512ebfb3ed133`（作废包）  daodejing-v2.13.1-vc2013001-runze-release-2a35954d.apk
-- `01d16c4f125619bbad4f3a59cca8fb6fbf488fb6f053dbe57f6c9b2d9ae9b6cd`  daodejing-v2.13.1-vc2013001-runze-release-01d16c4f.apk
+- `01d16c4f125619bbad4f3a59cca8fb6fbf488fb6f053dbe57f6c9b2d9ae9b6cd`（作废包）  daodejing-v2.13.1-vc2013001-runze-release-01d16c4f.apk
+- `fbcb980173220ac9eda26f84350f8286af4ab5eb0f6f0036019aeeb3173f43c5`  daodejing-v2.13.1-vc2013001-runze-release-fbcb9801.apk
 
 _缺代说明：更早的正文版本若在仓库历史中未保存二进制，则无法复原；以本表为准。_

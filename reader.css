@@ -88,3 +88,9 @@ html[data-rzk-theme="green"] table{background:#EDF3E7!important;}
 
 /* 跳章后标题不被顶部固定条压住 */
 @media (max-width:899px){h1,h2,h3{scroll-margin-top:64px;}}
+
+/* 引框（心法/经句）在原样式里写死了深色，夜间必须改继承，否则黑底黑字 */
+html[data-rzk-theme] blockquote{color:var(--ink);}
+html[data-rzk-theme="night"] blockquote{background:var(--soft)!important;color:var(--ink)!important;}
+html[data-rzk-theme="night"] blockquote strong{color:var(--ochre)!important;}
+html[data-rzk-theme="green"] blockquote{background:var(--soft)!important;color:var(--ink)!important;}
