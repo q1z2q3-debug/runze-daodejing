@@ -116,6 +116,7 @@
   // ---------- 界面骨架 ----------
   var wrap = document.createElement('div');
   wrap.className = 'rzk-ui';
+  function placeUI() { wrap.style.top = window.pageYOffset + 'px'; }
   wrap.innerHTML =
     '<div class="rzk-prog"><i></i></div>' +
     '<div class="rzk-resume" role="button" tabindex="0"></div>' +
@@ -321,12 +322,12 @@
     if (!raf) {
       raf = requestAnimationFrame(function () {
         raf = 0;
-        progress(); savePos();
+        placeUI(); progress(); savePos();
         lastY = window.pageYOffset;
       });
     }
   }, { passive: true });
-  window.addEventListener('resize', progress);
+  window.addEventListener('resize', function () { placeUI(); progress(); });
 
   // ---------- 继续阅读 ----------
   (function resumeTip() {
@@ -352,5 +353,5 @@
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') savePos(true);
   });
-  progress(); savePos(true);
+  placeUI(); progress(); savePos(true);
 })();
