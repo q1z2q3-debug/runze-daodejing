@@ -1,2 +1,2 @@
-d9731b9dd0705787e36ceace4eb5d5f63d3079105c622e165f767b45444691ac  daokedao-daodejing-v2.12.0.apk
+6bb28bf98d9783a13411ac15c456545a76e91742c14c1a57884ddae22e245fc4  daokedao-daodejing-v2.12.0.apk
 eb267c2827da45b28ad00ce42dfa2f4a9242875fe0b8c868d24b85da5c8fc78f  daokedao-daodejing-v2.9.155.apk

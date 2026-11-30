@@ -7,6 +7,7 @@
 - 新增「附录十三｜禅卡册（一百五十六张）」：每卡正面一句经文、背面一句心法＋一句归句；短章一卡、余章两卡，共 156 张。md 与 HTML 同步，置于封底之前。
 - 81 章「本章闭环」三格（入／行／归）全备：每章一张三行表，置于「本章结语／金句」之后、「附：本章原稿辑要」之前；共 243 句。
 
+- 修复 APK 离线打不开：aapt2 打包中文资产名不带 UTF-8 标记，Android 侧 `file:///android_asset/book/道可道…html` 报 ERR_FILE_NOT_FOUND。现资产一律 ASCII 化（`book/read.html`、`book/img/`、`book/raw.md`），新增 `scripts/ascii_assets.py` 并接入打包流程；重出包 sha `6bb28bf9`。
 - 安卓安装包 v2.12.0（versionCode 2012，30.3 MB，release 证书 ab46bead）：零权限、八十一章离线全本＋义理图＋心法／闭环／禅卡；`dl/daokedao-daodejing-v2.12.0.apk`，历代包存 `apk/versions/`。
 ## 2.11.0 · P1 立骨（五卷可见 + 三块补齐）
 
