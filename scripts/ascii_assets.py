@@ -12,6 +12,7 @@ WebView 打开 file:///android_asset/book/道可道……html 就报 ERR_FILE_NO
 import os
 import re
 import sys
+from urllib.parse import quote
 
 # 显式映射（其余非 ASCII 递归编号兜底）
 FIXED = {
@@ -65,10 +66,14 @@ def main(assets):
             n = 0
             for old in olds:
                 a, b = old.replace(os.sep, '/'), mapping[old].replace(os.sep, '/')
-                # 页面里既有原样中文，也有百分号编码两种写法
-                for v in (a, a.replace('/', '%2F')):
+                base_a = os.path.basename(a)
+                base_b = os.path.basename(b)
+                # 页面里写法有三类：原样中文 / 整段百分号编码 / 相对前缀 + 中文基名
+                for v, w in ((a, b), (quote(a), b),
+                             (base_a, base_b), (quote(base_a), base_b),
+                             (a.replace('/', '%2F'), b)):
                     if v in s:
-                        s = s.replace(v, b)
+                        s = s.replace(v, w)
                         n += 1
             if n:
                 open(p, 'w', encoding='utf-8').write(s)
