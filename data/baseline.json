@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 869893,
- "chars_raw_total": 948056,
+ "chars_total": 870017,
+ "chars_raw_total": 948201,
  "chars_median": 10584,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 24,
-  "8": 57
+  "6": 21,
+  "8": 60
  },
  "xinfa_items_hist": {
-  "3": 25,
-  "4": 56
+  "3": 22,
+  "4": 59
  },
  "std_missing": {},
  "per_chapter": [
@@ -462,26 +462,26 @@
   {
    "n": 54,
    "title": "善建者不拔",
-   "chars": 11525,
-   "chars_raw": 12569,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11563,
+   "chars_raw": 12614,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 55,
    "title": "含德之厚",
-   "chars": 12522,
-   "chars_raw": 13665,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 12564,
+   "chars_raw": 13714,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 56,
    "title": "知者不言",
-   "chars": 11187,
-   "chars_raw": 12250,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11231,
+   "chars_raw": 12301,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 57,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  54,
-  55,
-  56,
   57,
   58,
   59,
