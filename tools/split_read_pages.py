@@ -40,6 +40,7 @@ BAR = """
   <a class="rd-b" href="index.html">章 目</a>
   <a class="rd-b" data-k="next" href="#">下 章</a>
   <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <button class="rd-b" id="rdNight" type="button">夜</button>
   <a class="rd-b" href="#top">顶 部</a>
 </div>
 <a id="top"></a>
@@ -56,6 +57,16 @@ BAR = """
   }
   apply();
   document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+
+  // 夜间模式（沿用整本页 data-rzk-theme，localStorage 记忆）
+  var th = localStorage.getItem('rd-th') || 'paper';
+  function applyTheme() {
+    document.documentElement.dataset.rzkTheme = th;
+    localStorage.setItem('rd-th', th);
+    document.getElementById('rdNight').textContent = th === 'night' ? '昼' : '夜';
+  }
+  applyTheme();
+  document.getElementById('rdNight').onclick = function () { th = th === 'night' ? 'paper' : 'night'; applyTheme(); };
 })();
 </script>
 """
@@ -68,7 +79,7 @@ CSS = """
  text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
 [data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
-[data-rzk-theme=night]{background:#1B1915}
+[data-rzk-theme=night]{background:#1B1915;color:#C9C2B4}
 
 body{padding-bottom:0}
 main{max-width:34rem;margin:0 auto;padding:3rem 1.6rem 6.8rem}
