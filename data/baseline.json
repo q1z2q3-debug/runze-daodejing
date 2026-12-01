@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 869092,
- "chars_raw_total": 947108,
+ "chars_total": 869211,
+ "chars_raw_total": 947248,
  "chars_median": 10546,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 45,
-  "8": 36
+  "6": 42,
+  "8": 39
  },
  "xinfa_items_hist": {
-  "3": 46,
-  "4": 35
+  "3": 43,
+  "4": 38
  },
  "std_missing": {},
  "per_chapter": [
@@ -262,10 +262,10 @@
   {
    "n": 29,
    "title": "天下神器",
-   "chars": 9672,
-   "chars_raw": 10541,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9712,
+   "chars_raw": 10588,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 30,
@@ -286,18 +286,18 @@
   {
    "n": 32,
    "title": "道恒无名",
-   "chars": 11318,
-   "chars_raw": 12278,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11356,
+   "chars_raw": 12323,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 33,
    "title": "自知者明",
-   "chars": 9226,
-   "chars_raw": 10139,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9267,
+   "chars_raw": 10187,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 34,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  29,
-  32,
-  33,
   35,
   36,
   37,
