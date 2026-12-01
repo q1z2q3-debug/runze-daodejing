@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870847,
- "chars_raw_total": 949185,
+ "chars_total": 867614,
+ "chars_raw_total": 945796,
  "chars_median": 10584,
  "chars_min": 6502,
  "chars_max": 22267,
@@ -677,8 +677,8 @@
   {
    "n": 81,
    "title": "不积",
-   "chars": 15572,
-   "chars_raw": 16796,
+   "chars": 12339,
+   "chars_raw": 13407,
    "xinfa_lines": 8,
    "xinfa_items": 4
   }
