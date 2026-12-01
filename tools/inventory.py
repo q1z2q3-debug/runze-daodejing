@@ -46,7 +46,8 @@ def func_gold_map():
     out = {}
     for mm in re.finditer(r"^def (\w+)\(", src, re.M):
         name = mm.group(1)
-        seg = src[mm.end(): mm.end() + 40000]
+        nxt = re.search(r"\ndef \w+\(", src[mm.end():])
+        seg = src[mm.end(): mm.end() + (nxt.start() if nxt else 40000)]
         g = re.search(r'gold\([^,]+,\s*"([^"]+)"', seg)
         if not g:
             # 回退：直接读 GOLD["键"] 的函数（此前漏识别，导致错取别章金句）
