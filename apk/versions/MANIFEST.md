@@ -13,7 +13,8 @@
 | 2.12.0 | 2012 | 30.3 MB | ab46bead | `daodejing-v2.12.0-vc2012-runze-release-a6495773.apk` |
 | 2.13.0（作废） | 2013 | 30.3 MB | ab46bead | `daodejing-v2.13.0-vc2013-runze-release-b2d46402.apk`（抽屉收起底栏，仅存档） |
 | 2.13.2 | 2013002 | 30.3 MB | ab46bead | `daodejing-v2.13.2-vc2013002-runze-release-c8e8ebee.apk`（单章页补 81 格章目） |
-| 2.14.1（当前） | 2014010 | 30.5 MB | ab46bead | `daodejing-v2.14.1-vc2014010-runze-release-8e56f05.apk` |
+| 2.14.2（当前） | 2014020 | 30.5 MB | ab46bead | `daodejing-v2.14.2-vc2014020-runze-release-7fb3e0e.apk` |
+| 2.14.1 | 2014010 | 30.5 MB | ab46bead | `daodejing-v2.14.1-vc2014010-runze-release-8e56f05.apk` |
 | 2.14.0 | 2014000 | 30.3 MB | ab46bead | `daodejing-v2.14.0-vc2014000-runze-release-6c593153.apk` |
 | 2.13.1（作废） | 2013001 | 30.3 MB | ab46bead | `daodejing-v2.13.1-vc2013001-runze-release-2a35954d.apk`（超长页 fixed 底栏漏绘，仅存档） |
 | 2.13.1（作废） | 2013001 | 30.3 MB | ab46bead | `daodejing-v2.13.1-vc2013001-runze-release-01d16c4f.apk`（夜间引框黑字，仅存档） |
