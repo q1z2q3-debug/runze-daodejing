@@ -22,6 +22,20 @@ DRY = '--dry' in sys.argv
 CN = '一二三四五六七八九十'
 
 
+def load_catalog():
+    """从总目取 图 stem -> (题, 金句)，供 md 占位带题。"""
+    import os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'book', '义理图-总目.md')
+    out = {}
+    try:
+        for line in open(p, encoding='utf-8'):
+            m = re.match(r'\|\s*第[^|]*\|\s*`(\w+-\w+-\w+)\.svg`\s*\|\s*([^|]+?)\s*\|\s*([^|]*?)\s*\|', line)
+            if m:
+                out[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+    except FileNotFoundError:
+        pass
+    return out
+
 def cn2int(s):
     s = s.replace('第', '').replace('章', '')
     if s == '十':
@@ -102,7 +116,9 @@ def place_md(dry):
             ok += 1
         for end, stem in sorted(adds, reverse=True):
             body = seg[:end].rstrip('\n')
-            seg = body + '\n\n{{图：%s}}\n\n' % stem + seg[end:]
+            cat = load_catalog().get(stem)
+            ph = '{{图：%s}}' % stem if not cat else '{{图：%s｜题：%s｜句：%s}}' % (stem, cat[0], cat[1])
+            seg = body + '\n\n' + ph + '\n\n' + seg[end:]
         out.append(seg)
         prev = nxt
     out.append(src2[prev:])
