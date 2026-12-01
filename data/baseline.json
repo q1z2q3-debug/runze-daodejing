@@ -1,15 +1,14 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870001,
- "chars_raw_total": 948274,
+ "chars_total": 870939,
+ "chars_raw_total": 949260,
  "chars_median": 10584,
  "chars_min": 6628,
  "chars_max": 22267,
  "chars_min_ch": 16,
  "chars_max_ch": 1,
  "under_8000": [
-  4,
   5,
   6,
   7,
@@ -59,8 +58,8 @@
   {
    "n": 4,
    "title": "道冲，而用之或不盈",
-   "chars": 7566,
-   "chars_raw": 8183,
+   "chars": 8504,
+   "chars_raw": 9169,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
