@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870229,
- "chars_raw_total": 948455,
+ "chars_total": 870350,
+ "chars_raw_total": 948597,
  "chars_median": 10584,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 15,
-  "8": 66
+  "6": 12,
+  "8": 69
  },
  "xinfa_items_hist": {
-  "3": 16,
-  "4": 65
+  "3": 13,
+  "4": 68
  },
  "std_missing": {},
  "per_chapter": [
@@ -550,26 +550,26 @@
   {
    "n": 65,
    "title": "将以愚之",
-   "chars": 14074,
-   "chars_raw": 15195,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 14111,
+   "chars_raw": 15239,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 66,
    "title": "善下之",
-   "chars": 13348,
-   "chars_raw": 14459,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 13384,
+   "chars_raw": 14502,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 67,
    "title": "三宝",
-   "chars": 14325,
-   "chars_raw": 15572,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 14373,
+   "chars_raw": 15627,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 68,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  65,
-  66,
-  67,
   68,
   69,
   71,
