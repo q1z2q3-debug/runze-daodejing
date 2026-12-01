@@ -1,15 +1,14 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 869119,
- "chars_raw_total": 947350,
+ "chars_total": 870001,
+ "chars_raw_total": 948274,
  "chars_median": 10584,
  "chars_min": 6628,
  "chars_max": 22267,
  "chars_min_ch": 16,
  "chars_max_ch": 1,
  "under_8000": [
-  3,
   4,
   5,
   6,
@@ -52,8 +51,8 @@
   {
    "n": 3,
    "title": "不尚贤，使民不争",
-   "chars": 7288,
-   "chars_raw": 7988,
+   "chars": 8170,
+   "chars_raw": 8912,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
