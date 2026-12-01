@@ -1,11 +1,11 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868133,
- "chars_raw_total": 945975,
+ "chars_total": 868182,
+ "chars_raw_total": 946030,
  "chars_median": 10546,
  "chars_min": 6472,
- "chars_max": 22183,
+ "chars_max": 22232,
  "chars_min_ch": 9,
  "chars_max_ch": 1,
  "under_8000": [
@@ -26,12 +26,11 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 70,
-  "8": 11
+  "6": 69,
+  "8": 12
  },
  "xinfa_items_hist": {
-  "2": 1,
-  "3": 69,
+  "3": 70,
   "4": 11
  },
  "std_missing": {},
@@ -39,10 +38,10 @@
   {
    "n": 1,
    "title": "道可道，非常道",
-   "chars": 22183,
-   "chars_raw": 23671,
-   "xinfa_lines": 6,
-   "xinfa_items": 2
+   "chars": 22232,
+   "chars_raw": 23726,
+   "xinfa_lines": 8,
+   "xinfa_items": 3
   },
   {
    "n": 2,
@@ -757,6 +756,7 @@
   "ch69a-yi-zhan-deng"
  ],
  "xinfa_three_ch": [
+  1,
   2,
   3,
   5,
