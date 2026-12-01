@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 869320,
- "chars_raw_total": 947378,
+ "chars_total": 869440,
+ "chars_raw_total": 947519,
  "chars_median": 10546,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 39,
-  "8": 42
+  "6": 36,
+  "8": 45
  },
  "xinfa_items_hist": {
-  "3": 40,
-  "4": 41
+  "3": 37,
+  "4": 44
  },
  "std_missing": {},
  "per_chapter": [
@@ -334,18 +334,18 @@
   {
    "n": 38,
    "title": "上德不德",
-   "chars": 10930,
-   "chars_raw": 11705,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 10972,
+   "chars_raw": 11754,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 39,
    "title": "昔之得一者",
-   "chars": 12775,
-   "chars_raw": 13809,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 12814,
+   "chars_raw": 13855,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 40,
@@ -358,10 +358,10 @@
   {
    "n": 41,
    "title": "大器免成",
-   "chars": 11836,
-   "chars_raw": 13052,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11875,
+   "chars_raw": 13098,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 42,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  38,
-  39,
-  41,
   42,
   43,
   44,
