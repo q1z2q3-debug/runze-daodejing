@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十四章｜司杀</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch73.html" data-next="ch75.html"><h1 id="第七十四章司杀">第七十四章｜司杀</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第二十三章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+民不畏死，奈何以死惧之？
+</p>
+<p align="center">
+若使民常畏死，而为奇者，
+</p>
+<p align="center">
+吾得执而杀之，孰敢？
+</p>
+<p align="center">
+常有司杀者杀。
+</p>
+<p align="center">
+夫代司杀者杀，是谓代大匠斫。
+</p>
+<p align="center">
+夫代大匠斫者，希有不伤其手矣。
+</p>
+<hr />
+<h2 id="本章导读-73">本章导读</h2>
+<p>这一章有一个字，把「谁有权杀人」这个问题答清了。</p>
+<p><strong>「司」，《说文》「臣司事于外者。从反后。」</strong></p>
+<p><strong>「后」，是君。</strong></p>
+<p><strong>「司」，是把「后」这个字翻过来写。</strong></p>
+<p><strong>许慎这句话极狠：君翻过来，才是「办事的」。</strong></p>
+<p><strong>所以「司杀者」这个称呼本身，就排除了坐堂的人。</strong></p>
+<p><strong>它不是「坐在堂上掌生杀的那位」，是「被派在外面按规矩办事的那一位」。</strong></p>
+<p><strong>而人要「代」他，先得把自己翻过来。</strong></p>
+<p><strong>而翻过来的人，就不是君了。</strong></p>
+<p>第二个字，是「代」。</p>
+<p><strong>《说文》「代，更也。」——「更」是换班。</strong></p>
+<p><strong>所以「代大匠斫」不是「夺权」，是「替班」。</strong></p>
+<p><strong>替班的人，手上没有那把斧的本事。</strong></p>
+<p>第三个，是「奇」。</p>
+<p><strong>《说文》「奇，异也。一曰不耦。」</strong></p>
+<p><strong>「耦」，是两人并耕；「不耦」，是落单。</strong></p>
+<p><strong>所以「为奇者」不是「坏人」，是「不在队里的那个人」。</strong></p>
+<p><strong>王弼注这四个字最准：「诡异乱群」——乱的是「群」。</strong></p>
+<p>一句分辨：司是把君翻过来，代是替班，奇是不在队里。</p>
+<hr />
+<h2 id="本章章指-31">本章章指</h2>
+<p>百姓若是已经连死亡都不再畏惧，又怎么能用死刑去恐吓震慑他们？假使世人果真恒常畏死，对于那些作恶诡僻之人，我们抓来诛杀，谁还敢作乱？生死本有天道的裁断者主掌杀伐。若是人代替这天道裁断者去施行杀戮，就如同代替高明的木匠去砍斫木料。凡是代替大匠斫木的人，很少有不砍伤自己手的。</p>
+<hr />
+<h2 id="本章原文-73">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+民不畏死，奈何以死惧之？若使民常畏死，而为奇者，吾得执而杀之，孰敢？常有司杀者杀。夫代司杀者杀，是谓代大匠斫。夫代大匠斫者，希有不伤其手矣。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：「民之不畏死，奈何以死懼之？若使民恆且畏死，而為奇者，吾得而殺之，夫孰敢矣？若民恆且不畏死，奈何以殺懼之？夫代司殺者殺，是謂代大匠斲。夫代大匠斲者，則希不傷其手矣。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书两处异文要紧：一、多一句「若民恆且不畏死，奈何以殺懼之」，与首句重复，当是先秦反复申说之例；二、帛书无「常有司杀者杀」一句，通行本、河上公本、王弼本皆有。此句「常」，一读为「固常」，一读为「夫」之讹，两存不判。「斫」，帛书作「斲」，同字异构。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>民不畏死，奈何以死惧之——「司」是把君翻过来，司杀者是被派在外按规矩办事的那一位。</td></tr>
+<tr class="even"><td>用</td><td>代司杀者杀，是代大匠斫；代大匠斫，希有不伤其手。</td></tr>
+<tr class="odd"><td>落</td><td>若使民常畏死，而为奇者吾得执而杀之——奇是不耦，是落单，不在队里。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：替班的人，手上没有那把斧的本事。</p>
+<h2 id="一位置上一章讲网本章讲手">一、位置：上一章讲网，本章讲手</h2>
+<p>第七十三章末尾给了一张网：<strong>天网恢恢，疏而不失。</strong></p>
+<p><strong>本章紧接着问：那这张网，谁来收？</strong></p>
+<p><strong>答案：网自己收。人不伸手。</strong></p>
+<p><strong>而「手」这个字，是两章之间那根线：</strong></p>
+<p><strong>上一章的网，网眼是「疏」的；本章的斧，砍的是「手」。</strong></p>
+<p><strong>天网疏，是「不漏」；人手疏，是「必伤」。</strong></p>
+<p><strong>同一个「疏」字，在天那里是本事，在人这里是下场。</strong></p>
+<p><strong>而两章之间还有一层更细的接续：</strong></p>
+<p><strong>上一章「疏」，《说文》「通也」；本章「希」，《说文》通「稀」，「稀」训「疏」。</strong></p>
+<p><strong>所以第七十三章的「疏而不失」，与第七十四章的「希有不伤」，用的是同一个字：疏。</strong></p>
+<p><strong>天用疏，是不漏；人用疏，是必伤。</strong></p>
+<p><strong>为什么？因为天网的疏，是「网眼通着而线是连的」；人代斫的疏，是「只看见网眼，看不见线」。</strong></p>
+<p>一句分辨：上一章的网疏而不漏，本章的手疏而必伤——疏是同一个字，本事和下场是两件事。</p>
+<hr />
+<h2 id="二本章依托的社会背景两个不食周粟的人">二、本章依托的社会背景：两个不食周粟的人</h2>
+<p>「常有司杀者杀」这句话，在史书里有过一次极干净的验证。</p>
+<p><strong>《史记·伯夷列传》：武王伐纣，伯夷、叔齐扣马而谏。</strong></p>
+<p><strong>「武王已平殷乱，天下宗周，而伯夷、叔齐耻之，义不食周粟，隐于首阳山，采薇而食之。」</strong></p>
+<p><strong>最后，两人饿死在首阳山。</strong></p>
+<p><strong>注意：周武王没有杀他们。</strong></p>
+<p><strong>他们是「为奇者」——不在新朝的队里；但他们没有被「执而杀之」。</strong></p>
+<p><strong>他们是被「司杀者」办掉的：不食周粟，天地就让他们饿。</strong></p>
+<p><strong>这就是本章最要紧的一层：</strong></p>
+<p><strong>真正「为奇」的人，不用人动手。</strong></p>
+<p><strong>天道自己会办，而且办得比人准——人要动手，还得先抓、先审、先定罪名，每一步都可能出错；天不用抓，不用审，只要你不食，它就不给你粟。</strong></p>
+<p><strong>而人一旦代了这个班，麻烦就来了：</strong></p>
+<p><strong>你替他办了，你就得替他担。</strong></p>
+<p><strong>《史记·酷吏列传》记了一批这样的人。</strong></p>
+<p><strong>王温舒，「好杀伐」，治郡「流血十余里」，后来官至中尉；传里写他最后的结局：「其后小者坐罪，大者族。」</strong></p>
+<p><strong>——小的自己坐罪，大的被族灭。</strong></p>
+<p><strong>宁成、周阳由、尹齐、杜周，传中结局几乎都是自杀、弃市、族灭。</strong></p>
+<p><strong>这批人就是「代大匠斫」的样本：</strong></p>
+<p><strong>他们不是不狠，是</strong> 狠得没有木理<strong>。</strong></p>
+<p><strong>木理是什么？是「这个人该不该死，不由你的刀决定」。</strong></p>
+<p><strong>他们手里有斧，眼里只有「奸」，没有「理」。</strong></p>
+<p><strong>所以砍下去，砍的是木，伤的是手。</strong></p>
+<p><strong>司马迁写这一卷，最后有一句话，是全书的判词：</strong></p>
+<p><strong>「夫礼禁未然之前，法施已然之后。」</strong></p>
+<p><strong>——礼管还没发生的事，法管已经发生的事。</strong></p>
+<p><strong>而酷吏连「已然」都不等，先把人办了。</strong></p>
+<p><strong>所以「代大匠斫」四个字，落到汉代就是一部《酷吏列传》。</strong></p>
+<p>一句分辨：伯夷叔齐没人杀，天道自己办了；酷吏手里有斧，眼里没有木理。</p>
+<hr />
+<h2 id="三核心词专释七组一张表-2">三、核心词专释：七组，一张表</h2>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>司</td>
+<td>《说文》「臣司事于外者，从反后」</td>
+<td>后（君）之反</td>
+<td>派在外面办事的那位</td>
+</tr>
+<tr class="even">
+<td>代</td>
+<td>《说文》「更也」</td>
+<td>换班</td>
+<td>替班，不是夺权</td>
+</tr>
+<tr class="odd">
+<td>奇</td>
+<td>《说文》「异也。一曰不耦」</td>
+<td>落单、不成双</td>
+<td>不在队里的人</td>
+</tr>
+<tr class="even">
+<td>执</td>
+<td>《说文》「捕罪人也」</td>
+<td>抓住</td>
+<td>先抓</td>
+</tr>
+<tr class="odd">
+<td>斫</td>
+<td>《说文》「击也」从斤</td>
+<td>斧击木</td>
+<td>一下砍下去，不求精细</td>
+</tr>
+<tr class="even">
+<td>希</td>
+<td>通「稀」，「稀」训「疏」</td>
+<td>稀少</td>
+<td>几乎必然</td>
+</tr>
+<tr class="odd">
+<td>手</td>
+<td>象形</td>
+<td>手</td>
+<td>大匠的手，代斫的手</td>
+</tr>
+</tbody>
+</table></div>
+<p>七字里，「司」「代」「奇」「斫」四个要单独展开。</p>
+<hr />
+<h2 id="四司把君这个字翻过来">四、司：把「君」这个字翻过来</h2>
+<p>「常有司杀者杀。」</p>
+<p><strong>「司」，《说文》「臣司事于外者。从反后。」</strong></p>
+<p><strong>这五个字，许慎给了一个字形上的判词。</strong></p>
+<p><strong>「后」，是君。《说文》「后，继体君也。象人之形。」</strong></p>
+<p><strong>「司」，是把「后」翻过来写。</strong></p>
+<p><strong>所以「司」这个字的本义是：一个「君」的反面——臣，在外面办事的那个。</strong></p>
+<p><strong>这一层放在本章，分量极重：</strong></p>
+<p><strong>「司杀者」这个称呼，从字形上就排除了坐堂的人。</strong></p>
+<p><strong>坐堂的那位叫「后」；被派出去按规矩办事的那位叫「司」。</strong></p>
+<p><strong>天道的杀，是「司」的杀：它不在堂上，它在外面，它是按规矩办事的。</strong></p>
+<p><strong>而人君想干这件事，就得把自己翻过来——</strong></p>
+<p><strong>一翻，就不是君了。</strong></p>
+<p><strong>这就是本章对「谁有权杀人」的回答：</strong></p>
+<p><strong>不是「你没资格」，是「你一伸手，身份就变了」。</strong></p>
+<p><strong>你想当那个办事的，你就得从堂上下来；你从堂上下来了，坐在堂上的那个位置就没人了。</strong></p>
+<p><strong>而王弼注「常有司杀者杀」一句，用的是「司杀者，谓天也」——他没绕，直说是天。</strong></p>
+<p>一句分辨：后是君，司是君的反面；伸手去办，身份就翻过来了。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="74" data-stem="ch74a-yi-ge-fan-zi">
+<svg viewBox="0 0 380 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="司从反后：把君这个字翻过来，才是办事的那一位" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="720" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 四 章 · 司</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一个翻过来的字</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">常有司杀者杀。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「司」，《说文》「臣司事于外者，从反后」——后是君；君翻过来，才是司。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">所以「司杀者」不是坐堂的那位，是在外面按规矩办事的那位。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、后：君坐堂上</text>
+<rect x="26" y="162" width="328" height="148" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="66" y="274" width="200" height="9" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="34" y1="283" x2="330" y2="283" stroke="#2F2A24" stroke-width="1"/>
+<rect x="118" y="188" width="86" height="86" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.1" rx="3"/>
+<line x1="130" y1="200" x2="192" y2="200" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="130" y1="262" x2="192" y2="262" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="161" y="254" font-size="38" fill="#2F2A24" text-anchor="middle">后</text>
+<text x="161" y="300" font-size="4.5" fill="#6E6459" text-anchor="middle">君：坐堂发令</text>
+<text x="252" y="214" font-size="4.5" fill="#6E6459">后：一人持口，</text>
+<text x="252" y="226" font-size="4.5" fill="#6E6459">坐而发令</text>
+<text x="190" y="326" font-size="4.6" fill="#4A5C55" text-anchor="middle">君在堂上：他发令，不办事</text>
+<text x="24" y="348" font-size="4.8" fill="#4A5C55">二、司：同一个人翻过来，站到外面办事</text>
+<rect x="26" y="360" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="104" y="382" width="86" height="86" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.1" rx="3"/>
+<text x="147" y="448" font-size="40" fill="#A2503B" text-anchor="middle">司</text>
+<path d="M198,398 Q222,420 200,448" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="200,448 206,438 194,438" fill="#A2503B"/>
+<text x="232" y="420" font-size="4.5" fill="#A2503B">翻过来</text>
+<circle cx="282" cy="422" r="6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M273,430 L291,430 L292,460 L272,460 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="291" y1="434" x2="304" y2="444" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="277" y1="460" x2="274" y2="478" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="287" y1="460" x2="290" y2="478" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="282" y="488" font-size="4.2" fill="#4A5C55" text-anchor="middle">在外办事</text>
+<line x1="34" y1="478" x2="330" y2="478" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="526" font-size="4.6" fill="#4A5C55" text-anchor="middle">同一个字翻过来，堂上就没人了：发令的变成了办事的</text>
+<text x="24" y="542" font-size="4.8" fill="#2F2A24">所以「司杀者」这个称呼本身就排除了坐堂的人：他不是掌生杀的，是按规矩办事的。</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">人想「代」他，先得把自己那一面翻过来——翻过来，就不是君了。</text>
+<text x="24" y="576" font-size="5.0" fill="#4A5C55">字翻过来，堂就空出来：这才是这一章开头那一问的底。</text>
+<line x1="24" y1="592" x2="338" y2="592" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="600" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="615" font-size="5.2" fill="#2F2A24" text-anchor="middle">司者，《说文》曰「臣司事于外者，从反后」；</text>
+<text x="190" y="628" font-size="4.7" fill="#4A5C55" text-anchor="middle">后者，君也——君翻其身，乃为司。</text>
+<line x1="20" y1="654" x2="360" y2="654" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="668" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="684" font-size="8.4" fill="#2F2A24">常有司杀者杀。</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">司者，《说文》曰「臣司事于外者，从反后」；</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、司：把「君」这个字翻过来」</i><b>一个翻过来的字</b>读图一句：常有司杀者杀。</figcaption>
+</figure>
+<h2 id="五代替班的人手上没那把斧">五、代：替班的人，手上没那把斧</h2>
+<p>「夫代司杀者杀，是谓代大匠斫。」</p>
+<p><strong>「代」，《说文》「代，更也。」——「更」是换班。</strong></p>
+<p><strong>所以「代」不是「夺权」，是「替班」。</strong></p>
+<p><strong>这个词的分寸极准：</strong></p>
+<p><strong>夺权是「我来坐你的位子」；替班是「我站你的岗，你去歇」。</strong></p>
+<p><strong>而替班的人，一定以为这活儿不难——</strong></p>
+<p><strong>「不就是砍木头么」。</strong></p>
+<p><strong>而「大匠」的手在哪儿？</strong></p>
+<p><strong>《庄子·达生》有一段极好的记录。</strong></p>
+<p><strong>鲁侯问木匠梓庆：你做鐻（一种乐器架），怎么做的？</strong></p>
+<p><strong>梓庆说：</strong></p>
+<p><strong>「臣将为鐻，未尝敢以耗气也，必齐以静心。齐三日，而不敢怀庆赏爵禄；齐五日，不敢怀非誉巧拙；齐七日，辄然忘吾有四枝形体也。」</strong></p>
+<p><strong>——我要做鐻，不敢耗气，先斋戒静心。斋三天，不敢想赏赐官爵；斋五天，不敢想别人夸我骂我；斋七天，连自己有四肢身体都忘了。</strong></p>
+<p><strong>然后：</strong></p>
+<p><strong>「当是时也，无公朝，其巧专而外骨消；然后入山林，观天性；形躯至矣，然后成见鐻，然后加手焉；不然则已。」</strong></p>
+<p><strong>——这时候，心里没有朝廷，手艺专一，外面的乱都消了。然后进山林，看木头的天性；看那个形已经清楚了，鐻已经在眼前了，</strong> 然后才加手<strong>；不然就不动。</strong></p>
+<p><strong>「然后加手焉」五个字，和本章的「伤其手矣」正面相对。</strong></p>
+<p><strong>大匠的手，是「先看过木性，才加手」。</strong></p>
+<p><strong>代斫的手，是「没看过，先加手」。</strong></p>
+<p><strong>这两只手的差别不在力气，在</strong> 那七天<strong>。</strong></p>
+<p><strong>梓庆用七天把「赏赐」「名声」「自己的身体」三样全忘了；</strong></p>
+<p><strong>而一个奉命去杀人的官，一样都不能忘——</strong></p>
+<p><strong>他要想着上头的考绩，想着百姓的议论，想着自己的官位。</strong></p>
+<p><strong>带着这三样去砍，砍的就不是木了。</strong></p>
+<p><strong>「是谓代大匠斫」——这五个字，说的是：你替的那班，是要先忘掉三样东西才站得住的班。</strong></p>
+<p>一句分辨：大匠先看木性再加手，代斫的没看就加手；差的是那七天。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="74" data-stem="ch74b-yi-ba-fu">
+<svg viewBox="0 0 380 722" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="斫从斤，一击而断：这把斧在匠人手里是「成」，在代班人手里是「断」" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="722" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 四 章 · 斫</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一把斧</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">夫代司杀者杀，是谓代大匠斫。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「斫」，《说文》「击也」，从斤——一下而断，断了就不能复。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">「代」，《说文》「更也」，是换班：替班的人手上没有那把斧的本事。</text>
+<text x="24" y="150" font-size="4.8" fill="#4A5C55">一、匠人：斧落在木上，削出一件东西</text>
+<rect x="26" y="162" width="328" height="148" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="290" x2="330" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<rect x="146" y="258" width="154" height="32" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="146" y1="258" x2="300" y2="258" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M196,258 Q210,246 228,250" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M228,250 L242,256 L228,260 Z" fill="#A2503B" fill-opacity="0.3" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="90" cy="210" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M79,220 L101,220 L103,258 L77,258 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="84" y1="258" x2="81" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="96" y1="258" x2="99" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="101" y1="226" x2="138" y2="240" stroke="#2F2A24" stroke-width="1"/>
+<line x1="138" y1="240" x2="176" y2="262" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M176,262 L188,248 Q198,260 190,272 L174,268 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<text x="90" y="304" font-size="4.2" fill="#6E6459" text-anchor="middle">匠人</text>
+<text x="272" y="240" font-size="4.5" fill="#4A5C55">只削一片</text>
+<text x="272" y="252" font-size="4.5" fill="#6E6459">器由此成</text>
+<text x="190" y="326" font-size="4.6" fill="#4A5C55" text-anchor="middle">斧在匠人手里，是「成」的工具：他知道这一刀要落多深</text>
+<text x="24" y="348" font-size="4.8" fill="#A2503B">二、代班的人：同一把斧，一落就断，断不可复</text>
+<rect x="26" y="360" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="490" x2="330" y2="490" stroke="#2F2A24" stroke-width="1"/>
+<rect x="150" y="458" width="72" height="32" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="240" y="462" width="72" height="28" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M222,458 L232,474 L222,490" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M240,462 L250,476 L240,490" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<text x="240" y="504" font-size="4.2" fill="#A2503B" text-anchor="middle">断了，接不回去</text>
+<circle cx="92" cy="404" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M81,414 L103,414 L105,454 L79,454 Z" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1"/>
+<line x1="86" y1="454" x2="83" y2="488" stroke="#2F2A24" stroke-width="1"/>
+<line x1="98" y1="454" x2="101" y2="488" stroke="#2F2A24" stroke-width="1"/>
+<line x1="103" y1="420" x2="126" y2="396" stroke="#2F2A24" stroke-width="1"/>
+<line x1="126" y1="396" x2="138" y2="378" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M138,378 L154,368 Q162,382 148,394 L132,388 Z" fill="#A2503B" fill-opacity="0.3" stroke="#A2503B" stroke-width="1"/>
+<text x="92" y="504" font-size="4.2" fill="#A2503B" text-anchor="middle">代班</text>
+<text x="276" y="430" font-size="4.5" fill="#A2503B">未观其性</text>
+<text x="276" y="442" font-size="4.5" fill="#6E6459">先加其手</text>
+<text x="190" y="528" font-size="4.6" fill="#4A5C55" text-anchor="middle">梓庆斋七日才敢加手；代班的人，一刀下去就断了</text>
+<text x="24" y="544" font-size="4.8" fill="#2F2A24">所差的不在力气，在那七日：先看清楚这木头要成什么，才落斧。</text>
+<text x="24" y="560" font-size="4.8" fill="#2F2A24">代班的人没有这七日——他手上没有这把斧的本事，只有这道令。</text>
+<text x="24" y="578" font-size="5.0" fill="#4A5C55">所以「代大匠斫」不是夺权，是替班；替班的人，先输在手上。</text>
+<line x1="24" y1="594" x2="338" y2="594" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="602" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="617" font-size="5.0" fill="#2F2A24" text-anchor="middle">代者，《说文》曰「更也」，换班也；斫者，击也，从斤。</text>
+<text x="190" y="630" font-size="4.7" fill="#4A5C55" text-anchor="middle">一下而断，不可复也。</text>
+<line x1="20" y1="656" x2="360" y2="656" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="670" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="686" font-size="8.4" fill="#2F2A24">夫代司杀者杀，是谓代大匠斫。</text>
+<text x="20" y="702" font-size="8.4" fill="#2F2A24">斫者，《说文》曰「击也」，从斤——一下而断，不可复也。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、代：替班的人，手上没那把斧」</i><b>一把斧</b>读图一句：夫代司杀者杀，是谓代大匠斫。</figcaption>
+</figure>
+<h2 id="六奇不在队里的那个人">六、奇：不在队里的那个人</h2>
+<p>「而为奇者，吾得执而杀之。」</p>
+<p><strong>「奇」，《说文》「异也。一曰不耦。」</strong></p>
+<p><strong>「耦」，是两人并耕——古代耕地，两耜并排，两个人一起推。</strong></p>
+<p><strong>「不耦」，是落单。</strong></p>
+<p><strong>所以「奇」的本义，不是「坏」，是「不成双」「不在那一对里」。</strong></p>
+<p><strong>而「为奇者」，就是「做出不在队里的事的人」。</strong></p>
+<p><strong>王弼注这四个字，用的是「诡异乱群」。</strong></p>
+<p><strong>注意那个「群」——乱的是群，不是「伦」也不是「法」。</strong></p>
+<p><strong>所以这四个字，说的不是「坏人」，是「不合群的人」。</strong></p>
+<p><strong>这一层很要紧，因为它把这一章的箭头换了方向：</strong></p>
+<p><strong>若「为奇者」是「坏人」，这一章讲的是「该不该杀坏人」。</strong></p>
+<p><strong>若「为奇者」是「不在队里的人」，这一章讲的是「谁有权把不在队里的人办掉」。</strong></p>
+<p><strong>而这个问题，前面一章已经有了伏笔：</strong></p>
+<p><strong>第七十二章「无狎其所居」——先把人挤成一窝；</strong></p>
+<p><strong>本章「为奇者」——再从窝里把不合群的那个挑出来。</strong></p>
+<p><strong>先挤，再挑。</strong></p>
+<p><strong>这是同一条治理链条上的两节。</strong></p>
+<p><strong>所以「吾得执而杀之，孰敢」这六个字，读起来极沉：</strong></p>
+<p><strong>「我抓来杀了，谁还敢？」</strong></p>
+<p><strong>说这句话的人，语气里有一种自信：杀了这一个，其余的就规矩了。</strong></p>
+<p><strong>而老子下一句就把这个自信拆了：</strong></p>
+<p><strong>「常有司杀者杀。」</strong></p>
+<p><strong>——这活儿，本来就有人在办。</strong></p>
+<p><strong>你办的那一下，是替班。</strong></p>
+<p>一句分辨：奇是不成双、不在队里；王弼注「乱群」，乱的是群，不是法。</p>
+<hr />
+<h2 id="七斫一下子下去不求精细">七、斫：一下子下去，不求精细</h2>
+<p>「是谓代大匠斫」。</p>
+<p><strong>「斫」，《说文》「击也。从斤。」</strong></p>
+<p><strong>「斤」，是斧。</strong></p>
+<p><strong>「击」，是打下去。</strong></p>
+<p><strong>注意这个训：不是「削」，不是「雕」，是「击」。</strong></p>
+<p><strong>击是一下子的事——不求精细，只求断。</strong></p>
+<p><strong>所以「斫」这个字，本来就不是木匠的细活，是粗活。</strong></p>
+<p><strong>而「大匠」干的活，恰恰是细的：</strong></p>
+<p><strong>梓庆做鐻，「观天性」「形躯至矣」——他在看纹、看性、看形。</strong></p>
+<p><strong>「斫」是「断」，大匠做的是「成」。</strong></p>
+<p><strong>所以「代大匠斫」这四个字，本身就带着一层反讽：</strong></p>
+<p><strong>你替他干的那一下，是他整件活里唯一不需要本事的那个动作。</strong></p>
+<p><strong>而砍断，是这活里唯一不可逆的一步。</strong></p>
+<p><strong>前面看纹、量形、定尺寸，错了都能改；</strong></p>
+<p><strong>一斧下去，不能改。</strong></p>
+<p><strong>所以人「代」的，永远是那一步：</strong></p>
+<p><strong>他替你不了看木性，也不替你不了量尺寸；</strong></p>
+<p><strong>他只拣那一下——那一下，谁都干得了，而谁干了都要负责。</strong></p>
+<p>一句分辨：斫是击，是断；大匠做的是「成」，人抢的偏偏是那不可逆的一斧。</p>
+<hr />
+<h2 id="八希有不伤其手稀少几乎必然">八、希有不伤其手：稀少，几乎必然</h2>
+<p>「夫代大匠斫者，希有不伤其手矣。」</p>
+<p><strong>「希」，《说文》无此字，通行以「希」为「稀」之省。「稀」，训「疏」，是禾苗间距大。</strong></p>
+<p><strong>所以「希有」就是「少有」，而「少」这个程度，老子说得极重：</strong></p>
+<p><strong>他没有说「或伤其手」，也没有说「必伤其手」。</strong></p>
+<p><strong>他说「希有不伤」——「很少有不伤的」。</strong></p>
+<p><strong>这是全书里最不留余地的一句概率判断。</strong></p>
+<p><strong>而「手」这个字，是本章的落点。</strong></p>
+<p><strong>「伤其手」三个字，把整章从「该不该杀」拉回到「你自己」。</strong></p>
+<p><strong>你替天办人，天不跟你争这个权；天只让斧头砍你的手。</strong></p>
+<p><strong>这就是「天网恢恢，疏而不失」在个人身上的样子：</strong></p>
+<p><strong>网不拦你，网让你去砍；但你砍下去，网就从你的手上收账。</strong></p>
+<p><strong>而这一层，第七十三章已经说过一次：「勇于敢则杀」。</strong></p>
+<p><strong>「杀」那个字，上一章读作「生机摧折」；本章读到底，是「砍到手」。</strong></p>
+<p>一句分辨：老子没说「必伤」，说的是「希有不伤」——几乎没有不伤的。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="74" data-stem="ch74c-yi-zhi-shou">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="斧断的那一下，账不从天上收，从手上收" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 四 章 · 手</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只被斫的手</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">希有不伤其手矣。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「伤其手」——这一章把账算在手上：不是天来罚，是斧自己回头。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">不曰「必伤」，曰「希有不伤」：全书最不留余地的一句。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、斧落偏了：刃回头，落在握斧的手上</text>
+<rect x="26" y="162" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="112" y="262" width="140" height="30" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="112" y1="262" x2="252" y2="262" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="154" y1="208" x2="152" y2="258" stroke="#2F2A24" stroke-width="1.6"/>
+<path d="M149,250 L166,252 L172,266 L162,275 L145,270 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="145" y1="270" x2="162" y2="275" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="112" y1="208" x2="134" y2="208" stroke="#2F2A24" stroke-width="1"/>
+<rect x="132" y="196" width="42" height="24" rx="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="142" y1="218" x2="141" y2="226" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="153" y1="218" x2="152" y2="226" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="164" y1="218" x2="163" y2="226" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M152,278 Q196,278 188,240 Q182,218 164,210" fill="none" stroke="#A2503B" stroke-width="1.1" stroke-dasharray="4 3"/>
+<polygon points="164,206 172,214 160,218" fill="#A2503B"/>
+<line x1="148" y1="204" x2="159" y2="209" stroke="#A2503B" stroke-width="2"/>
+<text x="200" y="242" font-size="4.2" fill="#A2503B">刃回头</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">砍不准的那一下，斧不认人：哪里近，就回哪里</text>
+<text x="24" y="352" font-size="4.8" fill="#4A5C55">二、账在手上：一道口子，收也收不回去</text>
+<rect x="26" y="364" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="144" y="418" width="58" height="46" rx="7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="148" y="388" width="9" height="34" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="161" y="388" width="9" height="34" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="174" y="388" width="9" height="34" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="187" y="388" width="9" height="34" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="140" cy="430" rx="15" ry="7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1" transform="rotate(-26 140 430)"/>
+<line x1="152" y1="426" x2="190" y2="454" stroke="#A2503B" stroke-width="1.8"/>
+<circle cx="161" cy="434" r="1.8" fill="#A2503B"/>
+<circle cx="182" cy="448" r="1.5" fill="#A2503B"/>
+<text x="212" y="424" font-size="4.5" fill="#A2503B">这道口子</text>
+<text x="212" y="436" font-size="4.5" fill="#6E6459">是自己的账</text>
+<path d="M80,484 Q190,466 300,484" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="190" y="500" font-size="4.5" fill="#6E6459" text-anchor="middle">天不与你争这把斧：它只让斧落在你手上</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">伤不在天上记，在手上记：这就是「希有不伤」的分量</text>
+<text x="24" y="552" font-size="4.8" fill="#2F2A24">「希」不是「少」，是「稀」；稀者疏也：上一章的疏在天为不漏，这里的疏在人必伤。</text>
+<text x="24" y="568" font-size="4.8" fill="#2F2A24">所以这一句不说「必伤」，说「希有不伤」——留的那一点余地，是留给匠人的。</text>
+<text x="24" y="586" font-size="5.0" fill="#4A5C55">代班的人没有那七日，斧就先替天把账记在他手上。</text>
+<line x1="24" y1="604" x2="338" y2="604" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="612" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="627" font-size="5.2" fill="#2F2A24" text-anchor="middle">夫代大匠斫者，希有不伤其手矣。</text>
+<text x="190" y="640" font-size="4.7" fill="#4A5C55" text-anchor="middle">斧不认人，账认手。</text>
+<line x1="20" y1="668" x2="360" y2="668" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="682" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="698" font-size="8.4" fill="#2F2A24">夫代大匠斫者，希有不伤其手矣。</text>
+<text x="20" y="714" font-size="8.4" fill="#2F2A24">希者，稀也，稀者疏也；</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、希有不伤其手：稀少，几乎必然」</i><b>一只被斫的手</b>读图一句：夫代大匠斫者，希有不伤其手矣。</figcaption>
+</figure>
+<h2 id="九专题对位本章与第三十四十五十二五十八六十四六十五六十七六十九七十二七十三八十一章的十一条接线">九、专题对位：本章与第三十、四十、五十二、五十八、六十四、六十五、六十七、六十九、七十二、七十三、八十一章的十一条接线</h2>
+<p><strong>一、与第三十章：兵者不祥之器。</strong></p>
+<p>那一章说「不得已而用之」；本章说「代」。<strong>「不得已」是「我不先动」，「代」是「我替天动」——后者连「不得已」都不算了。</strong></p>
+<p><strong>二、与第四十章：反者道之动。</strong></p>
+<p>人越想「我来定生死」，越是把自己放到被定的位置上。<strong>「反」在这里极具体：你想上去，就先下来。</strong></p>
+<p><strong>三、与第五十二章：守柔曰强。</strong></p>
+<p>真正强的人不需要动手。<strong>「司」是办事的，不是发令的。</strong></p>
+<p><strong>四、与第五十八章：其政察察。</strong></p>
+<p>察察之政，就是「为奇者」这条链条的上游：<strong>看得太细，抓得太勤。</strong></p>
+<p><strong>五、与第六十四章：辅万物之自然而不敢为。</strong></p>
+<p>「不敢为」三个字，是本章的正面。<strong>不是「不为」，是「不敢」。</strong></p>
+<p><strong>六、与第六十五章：与物反矣。</strong></p>
+<p>世人倚重刑杀镇乱；道者反其道：<strong>不乱伸手。</strong></p>
+<p><strong>七、与第六十七章：三宝之慈。</strong></p>
+<p>慈与杀本相背离。<strong>但要注意：老子没说「不杀」，他说的是「不代」。</strong></p>
+<p><strong>八、与第六十九章：哀者胜矣。</strong></p>
+<p>哀是不愿打而不得不打；代是好打而抢着打。<strong>一线之隔，两个世界。</strong></p>
+<p><strong>九、与第七十二章：无狎其所居。</strong></p>
+<p>先挤，再挑。<strong>「为奇者」是被挤出来的那一个。</strong></p>
+<p><strong>十、与第七十三章：疏而不失。</strong></p>
+<p>同一个「疏」：<strong>天的疏是不漏，人的疏是必伤。</strong></p>
+<p><strong>十一、与第八十一章：利而不害。</strong></p>
+<p>天道的杀，是「害」的一种吗？<strong>不是——它是不生，不是加害。人代的那一下，才是加害。</strong></p>
+<hr />
+<h2 id="十模型对位一个翻过来的字一把斧一只手">十、模型对位：一个翻过来的字、一把斧、一只手</h2>
+<p><strong>第一，一个翻过来的字。</strong> 「司」从反「后」。<strong>君翻过来，才是办事的。</strong></p>
+<p><strong>第二，一把斧。</strong> 斫从斤，是击，是断。<strong>这是整件活里唯一不可逆的一步。</strong></p>
+<p><strong>第三，一只手。</strong> 「伤其手」——账不从天上收，从手上收。</p>
+<p><strong>三样合起来：那把斧本来在匠人手里，是「成」的工具；到了代班的人手里，就变成「断」的工具；而断的那一下，最后落在自己的手上。</strong></p>
+<p>一句分辨：字翻过来，斧就换了主人；斧换了主人，账就记到手上。</p>
+<hr />
+<h2 id="十一与第一至七十三章的闭环">十一、与第一至七十三章的闭环</h2>
+<p>一：观妙——生死之妙，不在人手里。</p>
+<p>二：不尚贤——不设「谁该杀」的榜。</p>
+<p>三：不贵难得之货——贪功的人才会抢着办人。</p>
+<p>四：道冲——冲是空，空才不急着断。</p>
+<p>五：天地不仁——天不偏爱，也不偏杀。</p>
+<p>六：谷神不死——谷是容，不是断。</p>
+<p>七：天长地久——久，因为不抢那一下。</p>
+<p>八：上善若水——水不争，故不伤手。</p>
+<p>九：持而盈之——满则溢；权满则伤人伤己。</p>
+<p>十：载营魄抱一——抱一，是不把「我」和「天」混成一个。</p>
+<p>十一：虚位——虚位就是不占那个位子。</p>
+<p>十二：五色令人目盲——眼里只有「奸」，就看不见「理」。</p>
+<p>十三：宠辱若惊——怕失官的人，一定狠。</p>
+<p>十四：夷希微——那条线看不见，所以不敢代。</p>
+<p>十五：深不可识——不可识，故不敢轻断生死。</p>
+<p>十六：致虚守静——静，才看得见木性。</p>
+<p>十七：太上不知有之——最好的在上者，人不知他在。</p>
+<p>十八：大道废有仁义——刑杀繁了，才想起仁。</p>
+<p>十九：绝圣弃智——弃的是「我能断」的自信。</p>
+<p>二十：绝学无忧——不学怎么定罪。</p>
+<p>二十一：孔德之容——德的样子，是「唯道是从」。</p>
+<p>二十二：曲则全——曲，是不硬断。</p>
+<p>二十三：希言自然——少说，也少判。</p>
+<p>二十四：企者不立——踮脚去够那个权，站不住。</p>
+<p>二十五：有物混成——混成，是不划界；不划界，就不越界。</p>
+<p>二十六：重为轻根——重是根；杀伐是轻。</p>
+<p>二十七：善行无辙迹——不留痕，因为没硬砍。</p>
+<p>二十八：知其雄守其雌——知雄而守雌，就是不伸手。</p>
+<p>二十九：天下神器——不可执；生死尤其不可执。</p>
+<p>三十：物壮则老——壮是「敢」的终点。</p>
+<p>三十一：兵者不祥——兵是最大的「敢」，刑是它的日常版。</p>
+<p>三十二：知止——知止，就是手停在半空。</p>
+<p>三十三：自知者明——明，是知道自己手里那把斧有多重。</p>
+<p>三十四：弗为主——不为主，也不替天做主。</p>
+<p>三十五：执大象——执那道刻线，不执那把斧。</p>
+<p>三十六：微明——明在微处；木理也在微处。</p>
+<p>三十七：守无为——无为，是不加那一下。</p>
+<p>三十八：上德不德——不以为自己有德，就不敢断人的罪。</p>
+<p>三十九：昔之得一者——一，是那条唯一的线。</p>
+<p>四十：反者道之动——反，就是把自己翻过来。</p>
+<p>四十一：大器免成——不必成那个「能杀人」的器。</p>
+<p>四十二：冲气以为和——冲是空，和有回旋。</p>
+<p>四十三：至柔驰骋——至柔能入无间，因为不断。</p>
+<p>四十四：知足知止——止，就是手停在半途。</p>
+<p>四十五：大成若缺——留着缺，就有回旋。</p>
+<p>四十六：知足之足——知足，是不再多办一个。</p>
+<p>四十七：不见而明——不见，才看得见木性。</p>
+<p>四十八：为道日损——损，是把「我要办」一次次减掉。</p>
+<p>四十九：无常心——不以自己的意为心，才不敢定生死。</p>
+<p>五十：善摄生——善摄生的人，不往死地里走，也不送人进去。</p>
+<p>五十一：玄德——生而不有，长而不宰：连「生」都不宰，何况「死」。</p>
+<p>五十二：知子守母——守母，是守那个不生不杀的地方。</p>
+<p>五十三：盗夸——盗夸的人，最爱上刑台。</p>
+<p>五十四：善建不拔——建得深，拔不动；办得急，收不回。</p>
+<p>五十五：含德之厚——赤子不伤人，也不被人伤。</p>
+<p>五十六：玄同——挫锐解纷，是不让刀成为唯一的办法。</p>
+<p>五十七：以正治国——正是线；刑是「奇」的近邻。</p>
+<p>五十八：闷闷——闷闷的政，不细察，也不多抓。</p>
+<p>五十九：啬——啬是收，收就是少办。</p>
+<p>六十：两不相伤——不伤，因为不动手。</p>
+<p>六十一：大者宜为下——下，是把手放到低处。</p>
+<p>六十二：万物之奥——奥是最低那个角，也是罪人可坐的地方（「不善人之所保」）。</p>
+<p>六十三：图难于易——难在图；易在于第一个就少办。</p>
+<p>六十四：辅而不塑——辅是托，不是断。</p>
+<p>六十五：不打光——不照人，就是不把人照成「奸」。</p>
+<p>六十六：善下之——下，是不站那个位子。</p>
+<p>六十七：三宝——慈，是不抢那一下。</p>
+<p>六十八：不武——戈在手，脚不动。</p>
+<p>六十九：为客——不为客而为主，就是代。</p>
+<p>七十：怀玉——被褐是「不敢」示人，也是「不敢」判人。</p>
+<p>七十一：病病——「孰知其故」，是知道自己看不清罪。</p>
+<p>七十二：不厌——不压人，才不必杀人。</p>
+<p>七十三：天网——疏而不失；人代斫，是同一个疏，另一个下场。</p>
+<hr />
+<h2 id="十二儒道校准-10">十二、儒道校准</h2>
+<p>这一章和孟子有一场极痛的对峙。</p>
+<p><strong>《孟子·梁惠王上》：</strong></p>
+<p><strong>「及陷于罪，然后从而刑之，是罔民也。」</strong></p>
+<p><strong>——等百姓掉进罪里，再拿刑法去网他，这叫「罔民」。</strong></p>
+<p><strong>「罔」，是网。</strong></p>
+<p><strong>孟子这句话里，有一张网；本章也有一张网。</strong></p>
+<p><strong>孟子说：人张的那张网，是「罔」——是设好了等人掉进去的。</strong></p>
+<p><strong>老子说：天上那张网，是「疏而不失」——是通着而不断人的。</strong></p>
+<p><strong>一个在指责：你别张网。</strong><br />
+<strong>一个在告知：网在天上，你别伸手。</strong></p>
+<p><strong>而两家有一个共同的敌人：</strong></p>
+<p><strong>《论语·尧曰》「不教而杀谓之虐。」</strong></p>
+<p><strong>——没教就杀，是虐。</strong></p>
+<p><strong>这六个字，和「代大匠斫」是同一件事的两个说法。</strong></p>
+<p><strong>孔子从「民」的角度说：你虐人。</strong><br />
+<strong>老子从「手」的角度说：你伤己。</strong></p>
+<p><strong>而两句合起来，才完整：</strong></p>
+<p><strong>不教而杀，既虐人，也伤手。</strong></p>
+<p><strong>这里要挡一手：</strong> 不能把老子读成「废刑」。</p>
+<p><strong>本章说的是「不代」，不是「不用」。</strong></p>
+<p><strong>「常有司杀者杀」——他承认有「杀」，只是那个「杀」不归你。</strong></p>
+<p><strong>第六十四章「以辅万物之自然而不敢为」——「不敢为」三个字，是「为」还在，只是不敢。</strong></p>
+<p><strong>再挡一手：</strong> 儒家也不主张滥杀。</p>
+<p><strong>《论语·颜渊》「民免而无耻」是他对刑政的诊断；《荀子·宥坐》记孔子诛少正卯，无论真伪，说明儒家并不废刑。</strong></p>
+<p><strong>分野在</strong> 谁定这个「当杀」<strong>：</strong></p>
+<p><strong>儒家说：礼与法来定，君子来执。</strong><br />
+<strong>老子说：天道来定，你不必执。</strong></p>
+<p><strong>还有一句要挡：</strong> 本章的「为奇者」不能被读成「异端该杀」。</p>
+<p><strong>恰恰相反——老子是在说，连「不合群」这一条都不该由人来判。</strong></p>
+<p><strong>一个人为什么不合群？第七十二章已经答了：可能因为窝太挤。</strong></p>
+<p><strong>先看见窝挤，再决定要不要杀那个落单的——这是本章的读法次序。</strong></p>
+<p><strong>最后说一句可能被挑的地方：</strong></p>
+<p><strong>「屠龙者终成恶龙」这句今语，常被用来解本章。它不在先秦，是近代西洋的句子。</strong></p>
+<p><strong>本章的汉代版本，在《史记·酷吏列传》：王温舒「好杀伐」，「其后小者坐罪，大者族」。</strong></p>
+<p><strong>同一件事，古人有更硬的记录，不必借今语。</strong></p>
+<p>一句分辨：孟子说人张网是「罔民」，老子说天网不用你伸手；两家都反对不教而杀。</p>
+<hr />
+<h2 id="十三避坑要点-10">十三、避坑要点</h2>
+<p><strong>一、把「司杀者」读成神灵、阎王、判官。</strong></p>
+<p>「司」从反「后」——是「君的反面」，是派在外面办事的那位。<strong>不是某个神。</strong></p>
+<p><strong>二、把「代」读成「夺权」。</strong></p>
+<p>代是「更」，是换班。<strong>替班的人，手上没那把斧。</strong></p>
+<p><strong>三、把「为奇者」读成「坏人」。</strong></p>
+<p>奇是「不耦」，是落单；王弼注「乱群」。<strong>乱的是群，不是法。</strong></p>
+<p><strong>四、把「希有」读成「希望有」。</strong></p>
+<p>希通稀，稀训疏——「很少有不伤的」。<strong>这是全书最不留余地的一句概率判断。</strong></p>
+<p><strong>五、把「斫」读成「削」「雕」。</strong></p>
+<p>斫是「击」，是断。<strong>这是整件活里唯一不可逆的一步，也是人唯一抢得走的一步。</strong></p>
+<p><strong>六、把本章读成「废刑」。</strong></p>
+<p>说的是「不代」，不是「不用」。<strong>「常有司杀者杀」——杀还在，只是不归你。</strong></p>
+<p><strong>七、用「屠龙者终成恶龙」作经证。</strong></p>
+<p>那是今语。<strong>汉代版本在《史记·酷吏列传》。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+司是把「后」翻过来写：君翻过来，才是办事的。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+代大匠斫，罕有不伤自己手的。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+生死有主，替班的人手上没有那把斧。</p>
+</blockquote>
+<h2 id="十四本章结语-9">十四、本章结语</h2>
+<p><strong>这一章只回答一个问题：谁有权杀人。</strong></p>
+<p><strong>老子的回答不在道理上，在一个字上。</strong></p>
+<p><strong>「司」，《说文》「臣司事于外者。从反后。」</strong></p>
+<p><strong>「后」是君；「司」是把「后」翻过来。</strong></p>
+<p><strong>所以「司杀者」这个称呼，从字形上就排除了坐堂的人：</strong></p>
+<p><strong>它是被派在外面、按规矩办事的那一位。</strong></p>
+<p><strong>人君想干这件事，先得把自己翻过来——一翻，就不是君了。</strong></p>
+<p><strong>而人为什么抢着干？</strong></p>
+<p><strong>因为「代」这个字骗人。</strong></p>
+<p><strong>「代」，《说文》「更也」——换班。</strong></p>
+<p><strong>换班听起来轻：不就是砍一下么。</strong></p>
+<p><strong>而大匠的手在哪儿？《庄子·达生》里梓庆说得很清楚：</strong></p>
+<p><strong>斋三天，不想赏赐；斋五天，不想毁誉；斋七天，忘了自己有身体。然后进山，看木性，形已经在眼前了，</strong> 然后加手<strong>。</strong></p>
+<p><strong>「然后加手焉」——大匠是先看过才加手的。</strong></p>
+<p><strong>代班的人是没看就加手的。</strong></p>
+<p><strong>差的不在力气，在那七天。</strong></p>
+<p><strong>而他要杀的那个人，也不是「坏人」。</strong></p>
+<p><strong>「奇」，《说文》「异也。一曰不耦」——落单。王弼注「诡异乱群」，乱的是群。</strong></p>
+<p><strong>所以这一章问的不是「该不该杀恶人」，是「谁有权把不在队里的那个办掉」。</strong></p>
+<p><strong>而上一章已经埋了伏笔：第七十二章「无狎其所居」——先挤成一窝，再从窝里挑出不合群的那个。</strong></p>
+<p><strong>先挤，再挑。</strong></p>
+<p><strong>最后三个字落在「手」上。</strong></p>
+<p><strong>「希有不伤其手矣」——老子没说「必伤」，说的是「几乎没有不伤的」。</strong></p>
+<p><strong>这是全书最不留余地的一句。</strong></p>
+<p><strong>你替天办人，天不跟你争这个权；天只让斧头砍你的手。</strong></p>
+<p><strong>而殿本《史记·酷吏列传》里，王温舒「好杀伐」，最后「小者坐罪，大者族」。</strong></p>
+<p><strong>账不从天上收，从手上收。</strong></p>
+<p><strong>而伯夷、叔齐不食周粟，饿死首阳山——周武王没有杀他们。</strong></p>
+<p><strong>真正「为奇」的人，不用人动手。</strong></p>
+<p><strong>这个班，本来就有人在站。</strong></p>
+<hr />
+<h2 id="本章金句-73">本章金句</h2>
+<p align="center">
+民不畏死，奈何以死惧之？
+</p>
+<p align="center">
+威之既穷，则死亦不足惧；
+</p>
+<p align="center">
+以死惧人者，其术已尽，而其势已孤。
+</p>
+<p align="center">
+常有司杀者杀。
+</p>
+<p align="center">
+司者，《说文》曰「臣司事于外者，从反后」；
+</p>
+<p align="center">
+后者，君也——君翻其身，乃为司。
+</p>
+<p align="center">
+故司杀者非坐堂之人，乃奉命在外、循则而行者也。
+</p>
+<p align="center">
+人欲代之，先翻其身；身既翻，则堂上无人。
+</p>
+<p align="center">
+夫代司杀者杀，是谓代大匠斫。
+</p>
+<p align="center">
+代者，《说文》曰「更也」，换班也；
+</p>
+<p align="center">
+斫者，《说文》曰「击也」，从斤——一下而断，不可复也。
+</p>
+<p align="center">
+梓庆为鐻，斋三日记忘赏赐，五日忘毁誉，七日忘四枝形体；
+</p>
+<p align="center">
+入山观天性，形至而后加手。
+</p>
+<p align="center">
+代者不然：未观其性，先加其手。
+</p>
+<p align="center">
+所差者不在力，在那七日。
+</p>
+<p align="center">
+而为奇者，非恶人也。
+</p>
+<p align="center">
+奇者，《说文》曰「异也，一曰不耦」；耦者并耕，不耦者落单。
+</p>
+<p align="center">
+王弼注曰「诡异乱群」——所乱者群，非法也。
+</p>
+<p align="center">
+夫代大匠斫者，希有不伤其手矣。
+</p>
+<p align="center">
+希者，稀也，稀者疏也；
+</p>
+<p align="center">
+上章之疏在天为不漏，此章之疏在人为必伤。
+</p>
+<p align="center">
+天不与人争此权，唯使斧落其手。
+</p>
+<p align="center">
+故其言不曰「必伤」，曰「希有不伤」——
+</p>
+<p align="center">
+此全书最不留余地之一句。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>司是把「后」翻过来写：君翻过来，才是办事的。</td></tr>
+<tr class="even"><td>行</td><td>今天不替天做那个裁决。</td></tr>
+<tr class="odd"><td>归</td><td>代大匠斫，罕有不伤手。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-73">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>七十二章讲民不畏威，则大威至；本章更进一步：如果百姓连死亡都不再畏惧，那么用死刑、杀戮去威慑，就彻底失效。</p>
+<p>人间的统治者常常误以为，自己手握生杀大权，可以裁断生死、清除奸邪。老子点明：生死的裁断，本属于天道运化，有“司杀者”（天则）主理。人不能凭着自己的好恶、礼法、权柄，越俎代庖，强行执行杀伐。</p>
+<p>这是则天体系非常关键的一环：人可以立法度、止乱象，但不能僭越天道的生杀权。七十三章天网恢恢，是天道自有裁择；本章告诫：凡人不要主动去做天道的刽子手。</p>
+<p>世人崇尚强力惩戒，以为杀戮可以镇服乱象；大道反向——杀戮属于天地自然的节律，人强行操持杀伐，如同代替高明木匠去斫木，极易自伤。</p>
+<p>承接六十九戒轻敌、七十三戒勇于敢；下启七十五章对民生困顿根源的剖析，整套逻辑连贯：不威压、不妄杀、不耗竭生机。</p>
+<p>一句话终极总纲：</p>
+<p>百姓若是已经连死亡都不再畏惧，又怎么能用死刑去恐吓震慑他们？</p>
+<p>假使世人果真恒常畏死，对于那些作恶诡僻之人，我们抓来诛杀，谁还敢作乱？</p>
+<p>生死本有天道的裁断者主掌杀伐。</p>
+<p>若是人代替这天道裁断者去施行杀戮，就如同代替高明的木匠去砍斫木料。</p>
+<p>凡是代替大匠斫木的人，很少有不砍伤自己手的。</p>
+<p>时代语境：春秋晚期，刑网日益繁密，不少诸侯国重刑峻法，以死刑威慑民众。统治者相信严刑可以止奸，依靠杀伐维持秩序。老子观察到：当生计彻底断绝，民众不再惜命，死刑的威慑便形同虚设；更根本的问题是，人间君主常常把自身意志等同于天道，随意判定生死，这是最大的僭越。</p>
+<p>补充义理参照：后世“屠龙者终成恶龙”正是此理。屠龙者本以除害安民为初心，长久执掌杀伐之权，习惯以一己标准判定善恶生死，僭越天则，最终被杀伐之力同化反噬，变成自己当初所要讨伐的恶龙。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>民不畏死，奈何以死惧之</p>
+<p>畏死：爱惜自身生命，以死亡为最大忧患。</p>
+<p>惧之：以死刑、诛戮作为恐吓手段。</p>
+<p>承接七十二章“民不畏威，则大威至”，是同一条逻辑的升级：威压失效之后，再抬出死亡威慑，已经没有作用。</p>
+<p>生机被逼到绝境，人便不再畏死；此时用杀，只会激起更大的对抗，是“勇于敢”的一种。</p>
+<p>若使民常畏死，而为奇者，吾得执而杀之，孰敢</p>
+<p>为奇：奇，邪僻、诡妄、不守正轨，背离秩序、兴乱作恶之人。</p>
+<p>老子是假设论证：如果天下人人安于生机、惜命畏死，自然不敢妄为，根本不需要频繁动用杀戮。</p>
+<p>这句话不是反对一切刑律，而是点破：依靠抓捕诛杀来维持秩序，本身已是次一等的办法；当民不畏死，这套方案彻底失灵。</p>
+<p>常有司杀者杀</p>
+<p>司杀者：本章核心，即天道天则。司，主掌、值守。</p>
+<p>不是某个神灵，是大道运化自带的淘汰、肃杀节律，对应七十三章天网。因果自随，违道者自归于摧折，不需要人主动行刑。</p>
+<p>则天之义：生杀是天道的权能，属于“天则”，不是人君私有的权力。</p>
+<p>夫代司杀者杀，是谓代大匠斫</p>
+<p>代：僭越、代替。</p>
+<p>大匠：深谙木料纹理、分寸的木工宗师，喻司杀的天道。</p>
+<p>斫（zhuó）：斧砍木料。</p>
+<p>大匠知木理，顺纹理而动；天道知万物之机，顺节律而行。人看不到深层运化机理，凭着喜怒、利害、治理目标去强行诛杀，就是代大匠斫。</p>
+<p>这是典型的有为强执，执着“我来定善恶、我来定生死”，落在徼、有的一端。</p>
+<p>夫代大匠斫者，希有不伤其手矣</p>
+<p>希：稀少。</p>
+<p>强行越权杀伐，很少有不反噬自身的。杀伐本身是凶险之事，僭越天则去做，必然引祸回向自身。</p>
+<p>对应七十三章勇于敢则杀：主动操持杀伐，就是最大的勇于敢。</p>
+<p><strong>全书81章体系联动锚点</strong></p>
+<p>第一章：有无相生。司杀之杀，是天道自然之化（无为之妙）；人代杀，是人为强断（有为之徼）。</p>
+<p>六十五章：与物反矣。世人倚重刑杀镇乱；道者知止，不僭越生杀之权。</p>
+<p>六十七章：三宝之慈。杀伐和慈本相背离，行道者不以杀为治理手段。</p>
+<p>七十二章：民不畏威，层层递进，从威压失效推到死刑失效。</p>
+<p>七十三章：天网恢恢，疏而不失。司杀者，即是这张天网背后的天道。</p>
+<p>七十三章：勇于敢则杀，代司杀而杀，就是典型的勇于敢。</p>
+<p>八十一章：利而不害。天道生而不害，人不妄杀，才合于最终道果。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章承接天道因果的认知，划定一条不可逾越的边界：生杀之柄属于天则，不属于人。</p>
+<p>乱世之中，上位者常常寄望用死亡威慑稳住秩序。可一旦民生困顿、生机耗尽，民众不再畏死，死刑就失去震慑力；依靠杀戮治国，本身就是舍本逐末。</p>
+<p>天道自有司杀者，违道之人自会在运化之中承受相应果报，如同天网，疏而不失。</p>
+<p>人若不自量力，代替天道去裁断生死、施行诛戮，便是僭越天则、逞己之强，属于“勇于敢”，最后大多反噬自身，伤到自己。</p>
+<p>行道的治理，效法天道的宽容疏阔，以护养生机为先，不轻易动用杀伐。这也是慈、不争、不敢为先落到法度层面的实践。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本，见第一节。帛书多「若民恆且不畏死，奈何以殺懼之」一句，与首句重复，是先秦反复申说之例；帛书无「常有司杀者杀」一句，通行本、河上公本、王弼本皆有，两存不判。帛书「斫」作「斲」，同字异构。<br />
+〔三〕字书：《说文解字》「司，臣司事于外者，从反后」「后，继体君也」「代，更也」「奇，异也，一曰不耦」「斫，击也，从斤」「执，捕罪人也」，见第三至第七节。王弼注「诡异乱群」「司杀者，谓天也」，见第四、六节。<br />
+〔四〕史证：《史记·伯夷列传》伯夷、叔齐「义不食周粟」饿死首阳山；《史记·酷吏列传》王温舒「好杀伐」及「小者坐罪，大者族」，并传中宁成、周阳由、尹齐、杜周诸人结局；《史记·太史公自序》「礼禁未然之前，法施已然之后」。见第二节。<br />
+〔五〕儒道对读：《孟子·梁惠王上》「及陷于罪，然后从而刑之，是罔民也」、《论语·尧曰》「不教而杀谓之虐」、《论语·颜渊》「民免而无耻」。见第十二节。<br />
+〔六〕经证：《庄子·达生》梓庆削木为鐻「齐以静心」「观天性」「然后加手焉」。见第五节。<br />
+〔七〕今语辨：世俗常以「屠龙者终成恶龙」解本章，此为近代语，非先秦；汉代同类记录见《史记·酷吏列传》。<br />
+〔八〕内证：参本书第三十章（兵者不祥）、第六十四章（辅而不塑）、第七十二章（无狎其所居）、第七十三章（疏而不失）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

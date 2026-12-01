@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十一章｜孔德之容</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch20.html" data-next="ch22.html"><h1 id="第二十一章孔德之容">第二十一章｜孔德之容</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第五章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+孔德之容，惟道是从。
+</p>
+<p align="center">
+道之为物，惟恍惟惚。
+</p>
+<p align="center">
+惚兮恍兮，其中有象；恍兮惚兮，其中有物。
+</p>
+<p align="center">
+窈兮冥兮，其中有精；其精甚真，其中有信。
+</p>
+<p align="center">
+自今及古，其名不去，以阅众甫。
+</p>
+<p align="center">
+吾何以知众甫之状哉？以此。
+</p>
+<hr />
+<h2 id="本章导读-20">本章导读</h2>
+<p>上一章讲人：众人熙熙，我独泊兮。这一章讲那个「母」——你「贵食母」，那个母是什么样子？</p>
+<p>这是全书里老子正面描述「道」的最集中一段，也是最容易读飘的一段。恍惚、窈冥、有象、有物、有精、有信——六个词排下来，很像玄学。</p>
+<p>其实这一段极实在。老子做的是<strong>一件事：把「不可定格」这件事本身，说得尽量准确。</strong> 他没有说道是什么，他说的是：你伸手去抓它时，它是什么样子。</p>
+<p>本章另有一个被忽略的重心：「孔德之容」这四个字。开口第一句就把德与道的关系定死了——<strong>德不是修出来的，是从道里流出来的。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>德非修成，是从道流出；道不可名，唯以恍惚状之，以「从」定之。</p>
+<h2 id="本章原文-20">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+孔德之容，惟道是从。道之为物，惟恍惟惚。惚兮恍兮，其中有象；恍兮惚兮，其中有物。窈兮冥兮，其中有精；其精甚真，其中有信。自今及古，其名不去，以阅众甫。吾何以知众甫之状哉？以此。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「孔」，河上公注「大也」，王弼注「空也」，《说文》本义「通也」；三读并存，下文第一节辨之。「容」，样态、形容，与第十五章「强为之容」同字。「恍」「惚」，若有若无、不可定形之貌。「窈」，深远；「冥」，幽隐。「精」，《说文》「择也」，本义为舂得之精米，引申为精微之质。「甫」，始；王弼注「众甫，物之始也」。「自今及古」，王弼本多作「自古及今」，帛书甲、乙本作「自今及古」，本书从帛书，取其由今溯古、与下文「以阅众甫」相衔。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>道之为物，惟恍惟惚：不以形状示人。</td></tr>
+<tr class="even"><td>用</td><td>恍惚之中有象、有物、有精、有信，其信可验——不可定格，不等于不可认识。</td></tr>
+<tr class="odd"><td>落</td><td>孔德之容，惟道是从：德不是修出来的，是从道里流出来的。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：说不清它是什么，但知道自己从哪儿来：这就是「以此」。</p>
+<h2 id="核心词">核心词｜9 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>孔</strong></td><td>通也（《说文》）；注家一训大、一训空</td><td>孔德：通而得之德</td></tr>
+<tr class="even"><td><strong>容</strong></td><td>样态、形容</td><td>德之容：德显出来的样子</td></tr>
+<tr class="odd"><td><strong>恍</strong></td><td>若有若无</td><td>道之为物，惟恍</td></tr>
+<tr class="even"><td><strong>惚</strong></td><td>不可定形</td><td>惟惚</td></tr>
+<tr class="odd"><td><strong>窈</strong></td><td>深远</td><td>窈兮冥兮</td></tr>
+<tr class="even"><td><strong>冥</strong></td><td>幽隐</td><td>其中有精</td></tr>
+<tr class="odd"><td><strong>精</strong></td><td>《说文》「择也」，舂得之精米</td><td>精微之质</td></tr>
+<tr class="even"><td><strong>信</strong></td><td>征验</td><td>其精甚真，其中有信</td></tr>
+<tr class="odd"><td><strong>甫</strong></td><td>始</td><td>以阅众甫</td></tr>
+</tbody></table></div>
+<h2 id="一孔德之容三个注家三个字义一处落点">一、孔德之容：三个注家，三个字义，一处落点</h2>
+<p>「孔」这个字，历代注家读法不同，而这个不同，恰好值得摊开看。</p>
+<p><strong>河上公读「大」</strong>：「孔，大也。有大德之人，无所不容。」所以「孔德」是盛大之德。</p>
+<p><strong>王弼读「空」</strong>：「孔，空也。惟以空为德，然后乃能动作从道。」德之所以能从道，正因它是空的。</p>
+<p><strong>《说文》的本义是「通」</strong>：「孔，通也。」孔窍、通道之孔。若取这一读，「孔德」不是「大德」，是<strong>与道无隔之德</strong>。</p>
+<p>三读各异，落处却是一处：<strong>德之所以能「孔」，正因它不占地方。</strong> 大，是容量大；空，是不填塞；通，是不隔绝。三句话说的是同一件事。</p>
+<p>这也是本书附论一那只杯子的意思：杯壁不空，水无处可盛。德若自己占满了，道就进不来。</p>
+<p>「容」，样态、形容。第十五章说「强为之容」，是勉强描摹体道者的样子；本章说「孔德之容」，是描摹大德的样子。同一个字，两处都用得准：<strong>都是描摹，都不是定义。</strong></p>
+<hr />
+<p><strong>本章的时代底色：名与物之争</strong></p>
+<p>春秋晚期有一场关于「名」的焦虑。《论语·子路》记孔子答子路：「必也正名乎……名不正则言不顺，言不顺则事不成。」当时人相信，<strong>先把名分定住，秩序就稳了。</strong></p>
+<p>于是各家都在为世界重新命名：儒家立仁义，墨家立兼爱、尚同，法家立刑名。<strong>每一家都在造一套词，并且相信这套词能安天下。</strong></p>
+<p>老子的反驳正落在这里：这个混成之物「吾不知其名」。「道」只是字号，「大」也只是勉强。<strong>名是人为的符号，不是物本身。</strong></p>
+<p>另一层是感官与名相的双重局限：目可视色而不可见道，耳可闻声而不可闻道，名可指物而不可尽物。本章把这两重局限收在一处：象、物、精、信——<strong>一层比一层近实，一层比一层离名。</strong></p>
+<hr />
+<h2 id="二德的分化从内在禀赋到教化标签">二、德的分化：从内在禀赋到教化标签</h2>
+<p>本章开口先立「德」，所以要交代这个字在春秋晚期发生了什么。</p>
+<p>西周早期，「德」是与生俱来、承接天命的内在本性，与道相通。《尚书·召诰》「惟不敬厥德，乃早坠厥命」——德是内在的持守，不是外在的表演。</p>
+<p>到春秋晚期，随着礼制繁化、私学兴起，尤其孔子立教之后，「德」逐渐被规范、条目化：孝、悌、忠、信、仁、义，成为一套可以学习、可以展示、可以被他人品评的条目。</p>
+<p>《论语》大量讨论「君子之德」，要求人主动修德、显德、以德示人。德行慢慢变成一种<strong>可以被看见、被考核、用来区分君子小人的外在标识</strong>。</p>
+<p>老子开篇「孔德之容，惟道是从」，针对的正是这一转向：真正盛大的德，不是一套人为的德行规范；它唯一的宗主，只有道。</p>
+<p>这一句里有个次序值得留意：<strong>不是先有德、再去从道；是德的一切呈现，本来就只从道出。</strong> 「惟道是从」四个字没有选择余地，它讲的是来源，不是努力。</p>
+<hr />
+<h2 id="三道之为物惟恍惟惚">三、道之为物，惟恍惟惚</h2>
+<p>很多人误读：道是一个恍惚的东西。</p>
+<p>准确说：<strong>当我们试图用语言、感官、名相去捕捉道，它呈现出来的状态就是恍惚。</strong></p>
+<p>昭昭察察的心智，习惯抓取清晰、确定、可以命名、可以归类的对象；道不属于这一类。它不是一件器物、一个德行、一个理念，所以无法被清晰定格。</p>
+<p>「道之为物」这四个字，王弼特意点过：说「之为物」，是<strong>不得已</strong>。道本来不是「物」，为了说给你听，只好借「物」这个字。</p>
+<p>这一句对治的正是当时的时代风气：世人总想把一切本源，固化成一个可言说、可教学、可评判的「东西」。</p>
+<p>一句分辨：<strong>恍惚不是道的属性，是道与「抓取」相遇时的样子。</strong> 你不抓，它不恍惚；你一伸手，它就没有形状给你。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="21" data-stem="ch21-shan-quan-yu-tang">
+<svg viewBox="0 0 380 758" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="孔德之容，惟道是从：德不占地方，道才进得来" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="758" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 一 章 · 惟 道 是 从</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">山泉与塘</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">孔德之容，惟道是从。道之为物，惟恍惟惚。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">德的样子，就是道流过去的样子。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">泉在山上，你看不见它；塘里那一汪，全是它流来的。</text>
+<rect x="26" y="150" width="328" height="214" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M26,242 L54,190 L82,224 L110,202 L138,238" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="88" cy="190" rx="32" ry="11" fill="#F3EBDD" opacity="0.40" stroke="none"/>
+<path d="M68,182 q10,-2 20,0 q10,2 20,0" fill="none" stroke="#DCCFBB" stroke-width="0.6"/>
+<path d="M68,188 q10,-2 20,0 q10,2 20,0" fill="none" stroke="#DCCFBB" stroke-width="0.6"/>
+<path d="M76,226 q6,-6 12,0" fill="#E9F0E6" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="100" y="180" font-size="3.8" fill="#8A7C69">泉在雾里，看不见</text>
+<path d="M86,230 L92,233 L164,298 L158,296 Z" fill="#E9F0E6" opacity="0.6" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="126" y="246" font-size="3.8" fill="#6E6459" text-anchor="middle">通：渠口通着</text>
+<ellipse cx="246" cy="298" rx="84" ry="26" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="246" cy="300" rx="64" ry="17" fill="#E9F0E6" stroke="#DCCBB0" stroke-width="0.9"/>
+<text x="246" y="258" font-size="3.9" fill="#A2503B" text-anchor="middle">大：岸围得宽，不拦水道</text>
+<text x="246" y="306" font-size="3.9" fill="#4A5C55" text-anchor="middle">空：塘底不垫土</text>
+<text x="190" y="356" font-size="3.7" fill="#8A7C69" text-anchor="middle">一圈岸只开一个口。三读落在同一口塘上：岸不拦、底不垫、口不堵——都是不占地方。</text>
+<text x="24" y="377" font-size="5.0" fill="#A2503B">一、塘：泉流过来，它才有水</text>
+<rect x="26" y="390" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="288" y="398" width="44" height="14" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<text x="310" y="408" font-size="3.8" fill="#A2503B" text-anchor="middle">反例</text>
+<ellipse cx="246" cy="452" rx="84" ry="26" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="246" cy="452" rx="64" ry="17" fill="#D9CBAA" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M212,444 l13,-4 l13,4 l-4,8 l-18,1 Z" fill="#C9B79A" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M244,456 l13,-4 l13,4 l-4,8 l-18,1 Z" fill="#C9B79A" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M278,446 l13,-4 l13,4 l-4,8 l-18,1 Z" fill="#C9B79A" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M96,416 L102,419 L166,452 L160,450 Z" fill="#E9F0E6" opacity="0.6" stroke="#DCCBB0" stroke-width="0.6"/>
+<path d="M166,450 q2,-8 -2,-14" fill="none" stroke="#8FAA9A" stroke-width="0.8"/>
+<ellipse cx="164" cy="436" rx="2.4" ry="3.2" fill="#CFE0D6" stroke="none"/>
+<ellipse cx="158" cy="444" rx="1.9" ry="2.5" fill="#CFE0D6" stroke="none"/>
+<text x="190" y="494" font-size="3.9" fill="#6E6459" text-anchor="middle">塘填实了：水进不去，在渠口漫出来</text>
+<text x="190" y="516" font-size="4.6" fill="#A2503B" text-anchor="middle">德若自己占满，道就进不来。</text>
+<text x="24" y="553" font-size="5.0" fill="#4A5C55">二、反例：塘填实，水在渠口漫出去</text>
+<text x="24" y="572" font-size="4.9" fill="#2F2A24">「孔德之容」：不是先修出一份德、再去从道；是德的一切呈现，本来就只从道出。</text>
+<text x="24" y="588" font-size="4.9" fill="#2F2A24">「容」是描摹样子，不是「容量」——第十五章「强为之容」也是描摹。</text>
+<text x="24" y="606" font-size="4.9" fill="#4A5C55">恍惚不是道的属性，是道与抓取相遇时的样子：你不抓，它不恍惚。</text>
+<line x1="24" y1="624" x2="338" y2="624" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="632" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="648" font-size="5.0" fill="#2F2A24" text-anchor="middle">孔德之容，惟道是从：德不是修出来的，是流出来的。</text>
+<text x="190" y="660" font-size="5.0" fill="#4A5C55" text-anchor="middle">德之所以能容，正因它不占地方。</text>
+<line x1="20" y1="686" x2="360" y2="686" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="700" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">孔德之容，惟道是从：德不是修出来的，是流出来的。</text>
+<text x="20" y="732" font-size="8.4" fill="#2F2A24">德之所以能容，正因它不占地方。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「三、道之为物，惟恍惟惚」</i><b>山泉与塘</b>读图一句：孔德之容，惟道是从：德不是修出来的，是流出来的。</figcaption>
+</figure>
+<h2 id="四惚兮恍兮其中有象恍兮惚兮其中有物">四、惚兮恍兮，其中有象；恍兮惚兮，其中有物</h2>
+<p>这一句最容易被读反——恍惚既然不是空无，那「有」的是什么？</p>
+<p>「象」，是尚未固化成形的显相；「物」，是能够凝练成有形万物的基质。</p>
+<p><strong>顺序很关键：先有象，后成物。</strong> 有形世界，从这个恍惚的本源之中生发。</p>
+<p>对照前面的社会背景：世人执着已经成型之物——鼎簋、盛宴、身份、名声、善恶标签；而道，是一切有形之物还没有固化之前的本源。</p>
+<p>这里要处理一处表面矛盾。第十四章说「复归于无物」，本章说「其中有物」。两处并不冲突：</p>
+<ul>
+<li>第十四章是<strong>从道自身看</strong>：它无形无象，无状之状，所以「无物」；</li>
+<li>本章是<strong>从万物生发看</strong>：象与物的雏形已在其中，所以「有物」。</li>
+</ul>
+<p><strong>一个说的是它自己没有形状，一个说的是形状从它那里出来。</strong> 前者防你把道当成一个东西，后者防你把道当成一片死寂。</p>
+<p>一句分辨：无物，是它不成形；有物，是万物由它成形。两句话说的是同一口井，一个看井口，一个看井水。</p>
+<hr />
+<h2 id="五窈兮冥兮其中有精其精甚真其中有信">五、窈兮冥兮，其中有精；其精甚真，其中有信</h2>
+<p>「窈」，深远；「冥」，幽隐，超出感官视听的范围。</p>
+<p>「精」这个字，值得停一下。《说文》「精，择也」，本义是舂过的精米——把糠皮去掉，剩下的那一点。所以「其中有精」不是玄虚的「精气」，是<strong>去掉一切粗杂之后，剩下的那一点真东西</strong>。</p>
+<p>「甚真」：它不是人的想象，不是人为编造的价值，不是诸子为了救世虚构的理念。它本来就真实存在。</p>
+<p>「信」：恒常、可靠、有节律、不失期。大道的运化有不变的真实节律，不因人的好恶、礼乐制度的变迁而改变。</p>
+<p>儒家的忠信是人伦约定，是后天建立；道中之信，是先天本然的真实。第十七章说「信不足焉，有不信焉」，第三十八章说「忠信之薄」——那两处的「信」都是人伦之信，是滑落之后的残存。本章的「信」，是那两处「信」还能成立的底。</p>
+<p><strong>四个字连起来看，是一条递进</strong>：窈冥（看不见）→ 有精（有实质）→ 甚真（不是虚构）→ 有信（有节律，可依靠）。</p>
+<p>看不见，但不是没有；有，而且真；真，而且有常。老子一层一层把「不可见」与「不可靠」这两件事分开了：<strong>看不见的东西，不等于靠不住的东西。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="21" data-stem="ch21b-tan-yu-yue">
+<svg viewBox="0 0 380 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="惚兮恍兮，其中有象；恍兮惚兮，其中有物" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="840" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 一 章 · 恍 惚 有 象</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">潭与月</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">窈兮冥兮，其中有精；其精甚真，其中有信。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">不抓，它有样子；一抓，就只剩几片。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">看不见的地方，不等于没有东西。</text>
+<rect x="26" y="150" width="328" height="210" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="46" y="262" width="288" height="84" fill="#E9F0E6" opacity="0.72" stroke="none"/>
+<line x1="40" y1="262" x2="342" y2="262" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="46" y1="346" x2="334" y2="346" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="118" cy="224" r="13" fill="#F6E9C9" stroke="#C9A96A" stroke-width="0.8"/>
+<ellipse cx="252" cy="308" rx="30" ry="6.6" fill="none" stroke="#C9B79A" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="152" y="228" font-size="3.9" fill="#8A7C69">月在天上，是圆的</text>
+<text x="252" y="282" font-size="3.9" fill="#8A7C69" text-anchor="middle">水里的月影，一抓就散</text>
+<circle cx="216" cy="308" r="2.4" fill="#C9B79A"/>
+<ellipse cx="216" cy="308" rx="15" ry="3.6" fill="none" stroke="#C9B79A" stroke-width="0.6" opacity="0.85"/>
+<ellipse cx="216" cy="308" rx="28" ry="6.4" fill="none" stroke="#C9B79A" stroke-width="0.6" opacity="0.6"/>
+<ellipse cx="216" cy="308" rx="42" ry="9.4" fill="none" stroke="#C9B79A" stroke-width="0.6" opacity="0.38"/>
+<ellipse cx="192" cy="313" rx="6.2" ry="2.1" fill="#F6E9C9" stroke="#DCCFBB" stroke-width="0.5"/>
+<ellipse cx="178" cy="304" rx="4.6" ry="1.7" fill="#F6E9C9" stroke="#DCCFBB" stroke-width="0.5"/>
+<ellipse cx="242" cy="305" rx="5.6" ry="2.0" fill="#F6E9C9" stroke="#DCCFBB" stroke-width="0.5"/>
+<ellipse cx="256" cy="315" rx="4.4" ry="1.6" fill="#F6E9C9" stroke="#DCCFBB" stroke-width="0.5"/>
+<ellipse cx="228" cy="322" rx="4.0" ry="1.4" fill="#F6E9C9" stroke="#DCCFBB" stroke-width="0.5"/>
+<text x="190" y="356" font-size="3.9" fill="#6E6459" text-anchor="middle">伸手一抓，月碎成几片；水还是那潭水。</text>
+<text x="24" y="373" font-size="5.0" fill="#A2503B">一、水面：不抓有样子，一抓只剩几片</text>
+<rect x="26" y="386" width="328" height="236" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="420" x2="342" y2="420" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="46" y="420" width="288" height="62" fill="#E9F0E6" opacity="0.5" stroke="none"/>
+<rect x="46" y="482" width="288" height="50" fill="#DCE8DD" opacity="0.6" stroke="none"/>
+<rect x="46" y="532" width="288" height="36" fill="#CFDCCF" opacity="0.65" stroke="none"/>
+<rect x="40" y="568" width="300" height="14" fill="#E4D8BF" stroke="none"/>
+<line x1="40" y1="568" x2="340" y2="568" stroke="#8A7C69" stroke-width="1.6"/>
+<line x1="176" y1="422" x2="192" y2="558" stroke="#E7D9B8" stroke-width="3.0" opacity="0.8"/>
+<line x1="168" y1="422" x2="184" y2="558" stroke="#E7D9B8" stroke-width="1.3" opacity="0.45"/>
+<path d="M204,558 l12,-6 l14,3 l-4,5 l-20,1 Z" fill="#D9CBAA" stroke="#DCCBB0" stroke-width="0.7"/>
+<circle cx="194" cy="565" r="4.0" fill="#F6E9C9" stroke="#C9A96A" stroke-width="0.9"/>
+<circle cx="194" cy="565" r="10" fill="none" stroke="#E7D9B8" stroke-width="0.9" opacity="0.75"/>
+<line x1="92" y1="512" x2="180" y2="558" stroke="#DCCBB0" stroke-width="0.6" opacity="0.85"/>
+<text x="64" y="490" font-size="6.0" fill="#A2503B" text-anchor="middle">精</text>
+<text x="64" y="504" font-size="3.6" fill="#6E6459" text-anchor="middle">最深处</text>
+<text x="64" y="514" font-size="3.6" fill="#6E6459" text-anchor="middle">剩下的一点</text>
+<text x="308" y="442" font-size="6.0" fill="#4A5C55" text-anchor="middle">信</text>
+<text x="308" y="456" font-size="3.5" fill="#6E6459" text-anchor="middle">每月必来</text>
+<text x="308" y="466" font-size="3.5" fill="#6E6459" text-anchor="middle">一圆，不失期</text>
+<circle cx="238" cy="456" r="5.4" fill="#F8F3E6" stroke="#C9A96A" stroke-width="0.7"/>
+<path d="M239,451.6 q4.4,4.4 0,8.8 q-3.6,-4.4 0,-8.8 Z" fill="#F6E9C9" stroke="none"/>
+<circle cx="256" cy="456" r="5.4" fill="#F8F3E6" stroke="#C9A96A" stroke-width="0.7"/>
+<circle cx="256" cy="456" r="5.4" fill="#F6E9C9" stroke="none"/>
+<circle cx="274" cy="456" r="5.4" fill="#F8F3E6" stroke="#C9A96A" stroke-width="0.7"/>
+<path d="M274,451.6 a5.4,5.4 0 0 0 0,8.8 Z" fill="#F6E9C9" stroke="none"/>
+<text x="298" y="514" font-size="6.0" fill="#4A5C55" text-anchor="middle">真</text>
+<text x="298" y="528" font-size="3.5" fill="#6E6459" text-anchor="middle">那点光不是画上去的：</text>
+<text x="298" y="538" font-size="3.5" fill="#6E6459" text-anchor="middle">它亮在一块石头上</text>
+<line x1="272" y1="544" x2="214" y2="558" stroke="#DCCBB0" stroke-width="0.6" opacity="0.85"/>
+<text x="150" y="612" font-size="3.8" fill="#8A7C69" text-anchor="middle">看不见，但不是没有；有，而且真；真，而且有常。</text>
+<text x="24" y="635" font-size="5.0" fill="#4A5C55">二、往深处：精是一点光，信是每月都来</text>
+<text x="24" y="654" font-size="4.9" fill="#2F2A24">「象」是还没固化成形的显相，「物」是能凝成有形的基质；先有象，后成物。</text>
+<text x="24" y="670" font-size="4.9" fill="#2F2A24">「精」是去粗取精剩下的那一点；「真」不是编的；「信」是节律，不是人格上的守信。</text>
+<text x="24" y="688" font-size="4.9" fill="#4A5C55">十四说「复归于无物」，本章说「其中有物」：一个说它自己没有形状，一个说形状从它出来。</text>
+<line x1="24" y1="706" x2="338" y2="706" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="714" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="730" font-size="5.2" fill="#2F2A24" text-anchor="middle">看不见的东西，不等于靠不住的东西。</text>
+<text x="190" y="742" font-size="4.7" fill="#4A5C55" text-anchor="middle">恍惚不是道的属性，是道与抓取相遇时的样子。</text>
+<line x1="20" y1="768" x2="360" y2="768" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="782" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="798" font-size="8.4" fill="#2F2A24">看不见的东西，不等于靠不住的东西。</text>
+<text x="20" y="814" font-size="8.4" fill="#2F2A24">恍惚不是道的属性，是道与抓取相遇时的样子。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、窈兮冥兮，其中有精；其精甚真，其中有信」</i><b>潭与月</b>读图一句：看不见的东西，不等于靠不住的东西。</figcaption>
+</figure>
+<h2 id="六自今及古其名不去以阅众甫">六、自今及古，其名不去，以阅众甫</h2>
+<p>「甫」，始。王弼注「众甫，物之始也」。</p>
+<p>「阅」这个字，《说文》「阅，具数于门中也」——本义是在门内逐一点数。所以「以阅众甫」不是抽象的「观照万物的开端」，是<strong>在道这道门里，把万物的开端一一点过</strong>。这个画面比「观照」具体得多。</p>
+<p>「自今及古，其名不去」——从当下回溯上古，这个可以被名为「道」的存在，从来不曾消失。依靠它，才能看见万物何以生发、何以开端。</p>
+<p>但「名不去」三字必须小心：<strong>不是说「道」这个名字就是道本身。</strong> 名字只是一个标识。第三十二章会说「道常无名」，第一章会说「名可名，非常名」——本书通篇在提醒：名是指向实相的符号，不是实相。</p>
+<p>符号可以留存，可以拿来观照本源；但不能把符号当成本源。</p>
+<p>一句分辨：名不去，是路标一直在；路标一直在，不等于路标就是那个地方。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="21" data-stem="ch21c-lu-shang-de-jie-shi">
+<svg viewBox="0 0 380 742" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自今及古，其名不去，以阅众甫" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="742" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 一 章 · 以 阅 众 甫</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">路上的界石</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">自今及古，其名不去，以阅众甫。吾何以知众甫之状哉？以此。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">名是路标：指得对，不等于路标就是那地方。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">从今天一路往回排，路标一直没撤。</text>
+<rect x="26" y="150" width="328" height="196" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M46,328 L96,328 L268,212 L246,212 Z" fill="#EFE6D4" opacity="0.75" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="74" y="284" width="20" height="26" rx="3" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="84" y="302" font-size="5.2" fill="#2F2A24" text-anchor="middle">今</text>
+<rect x="140" y="246" width="20" height="26" rx="3" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="150" y="264" font-size="5.2" fill="#2F2A24" text-anchor="middle">中</text>
+<rect x="206" y="208" width="20" height="26" rx="3" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="216" y="226" font-size="5.2" fill="#2F2A24" text-anchor="middle">古</text>
+<line x1="104" y1="314" x2="234" y2="238" stroke="#4A5C55" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.85"/>
+<path d="M234,238 L226,239 M234,238 L231,246" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="150" y="326" font-size="3.8" fill="#4A5C55" text-anchor="middle">都朝同一个方向</text>
+<circle cx="60" cy="274" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="60" y1="278" x2="60" y2="306" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="60" y1="286" x2="76" y2="280" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="60" y1="306" x2="54" y2="322" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="60" y1="306" x2="68" y2="322" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="246" y1="212" x2="246" y2="176" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="270" y1="212" x2="270" y2="176" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="242" y1="176" x2="274" y2="176" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="246" y="162" width="24" height="12" fill="#F2EADA" stroke="#A2503B" stroke-width="0.8"/>
+<text x="258" y="171" font-size="5.2" fill="#A2503B" text-anchor="middle">道</text>
+<text x="258" y="226" font-size="3.6" fill="#8A7C69" text-anchor="middle">尽头是那地方</text>
+<text x="24" y="359" font-size="5.0" fill="#A2503B">一、路上：今、中、古，三块石头指一处</text>
+<rect x="26" y="372" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="120" y1="412" x2="120" y2="492" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="296" y1="412" x2="296" y2="492" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="114" y1="412" x2="302" y2="412" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="182" y="398" width="42" height="12" fill="#F2EADA" stroke="#A2503B" stroke-width="0.8"/>
+<text x="203" y="407" font-size="4.8" fill="#A2503B" text-anchor="middle">阅</text>
+<line x1="126" y1="492" x2="290" y2="492" stroke="#DCCBB0" stroke-width="0.7"/>
+<path d="M171,488 L176,468 L181,488" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="176" y1="488" x2="176" y2="496" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M197,488 L202,468 L207,488" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="202" y1="488" x2="202" y2="496" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M223,488 L228,468 L233,488" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="228" y1="488" x2="228" y2="496" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M249,488 L254,468 L259,488" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="254" y1="488" x2="254" y2="496" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M275,488 L280,468 L285,488" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="280" y1="488" x2="280" y2="496" stroke="#4A5C55" stroke-width="0.9"/>
+<circle cx="146" cy="458" r="4.0" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M146,462 L150,484" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="150" y1="484" x2="144" y2="500" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="150" y1="484" x2="156" y2="500" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M148,468 L170,480" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="206" y="434" font-size="3.8" fill="#6E6459" text-anchor="middle">一株，一株，点过去</text>
+<text x="190" y="514" font-size="3.8" fill="#8A7C69" text-anchor="middle">「阅」是门内逐一点数；「以此」，就是站对了地方，不向外求标准。</text>
+<text x="24" y="537" font-size="5.0" fill="#4A5C55">二、门内：名指得对，还要进来一一点数</text>
+<text x="24" y="556" font-size="4.9" fill="#2F2A24">「自今及古」是把时间拉直：从此刻一直排回去，路标始终没撤。</text>
+<text x="24" y="572" font-size="4.9" fill="#2F2A24">「名不去」不是名字不会用坏，是它指的那处一直还在；名字指对了，不等于名字就是那处。</text>
+<text x="24" y="590" font-size="4.9" fill="#4A5C55">「以此」：不问「你凭什么」，只问「你站在哪里」——站对了，就数得清。</text>
+<line x1="24" y1="608" x2="338" y2="608" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="616" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="632" font-size="4.9" fill="#2F2A24" text-anchor="middle">名不去，是路标一直在；路标在，不等于路标就是那个地方。</text>
+<text x="190" y="644" font-size="4.9" fill="#4A5C55" text-anchor="middle">不是知道得多，是站对了地方。</text>
+<line x1="20" y1="670" x2="360" y2="670" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="684" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">名不去，是路标一直在；路标在，不等于路标就是那个地方。</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">不是知道得多，是站对了地方。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「六、自今及古，其名不去，以阅众甫」</i><b>路上的界石</b>读图一句：名不去，是路标一直在；路标在，不等于路标就是那个地方。</figcaption>
+</figure>
+<h2 id="七吾何以知众甫之状哉以此">七、吾何以知众甫之状哉？以此</h2>
+<p>老子自问自答：我凭什么知道万物起源的样貌？</p>
+<p>不是靠典籍，不是靠礼乐教化，不是靠辩论，不是靠向外搜集见闻——这些都是春秋流行的「学」，也就是上一章所说要绝的那套次生之学。</p>
+<p>「以此」——以体认这个恍惚、有精有信的道。</p>
+<p>不靠向外学一套评判体系，而是向内体证本源，才能洞见万物的本始。</p>
+<p>这一句是全章的收口，也是全书的读法：「以此」二字，把「知」的来源说尽了。<strong>不是知道得多，是站对了地方。</strong></p>
+<hr />
+<h2 id="八与第三十八二十章的闭环">八、与第三十八、二十章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所是</th>
+<th>人格对应</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>恍惚、有象有物、有精有信</td>
+<td>惟道是从</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>从道流出，不立标尺</td>
+<td>贵食母</td>
+</tr>
+<tr class="odd">
+<td>仁义</td>
+<td>人为设立，可学可评</td>
+<td>昭昭、察察</td>
+</tr>
+<tr class="even">
+<td>礼</td>
+<td>繁文、强制、忠信之薄</td>
+<td>熙熙、享太牢</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章讲<strong>选择</strong>：不随世俗的次生价值走。<br />
+本章讲<strong>依据</strong>：这个选择为什么成立——因为真有一个有精、有信的大道作为母体。</p>
+<p>没有这一章，第二十章就只是姿态；有了这一章，那个「我独异于人」才站得住。</p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>众人</td>
+<td>在名相与感官里打转，以为说清了就是看清了</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>立仁义之德，以教化标准自守，补秩序之缝</td>
+</tr>
+<tr class="odd">
+<td>溯源</td>
+<td>孔德之人</td>
+<td>惟道是从，于恍惚中见象、见物、见精、见信</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="九儒道校准-5">九、儒道校准</h2>
+<p><strong>一、孔子所倡导的德，是乱世必要的教化方案。</strong> 人心离散、礼崩乐坏，需要可学习、可示范、可评判的德行来维系人伦，这属于「代偿之德」。</p>
+<p><strong>二、老子所说的孔德，是本源之德。</strong> 它不是用来修补乱世的工具，是生命顺随大道本然的状态。它不否定人伦之德，但不把人伦之德当成最高本源。</p>
+<p><strong>三、两条路径完全不同。</strong> 儒家：由学→修礼→明仁→成德，向外建立规范，再内化；老子：体道→德自现，德是道的自然流露，不靠后天一套评判体系塑造。</p>
+<p>一句收束：<strong>一条路是把灯点起来，一条路是找到那盏本来就亮着的。</strong></p>
+<hr />
+<h2 id="十避坑要点-4">十、避坑要点</h2>
+<ol type="1">
+<li><strong>把「恍惚」读成模糊、糊涂、说不清。</strong> 它说的是不可定形，不是不明。</li>
+<li><strong>把「其中有物」读成道里藏着一堆现成的物。</strong> 是有雏形、有基质，不是有成品。</li>
+<li><strong>把「精」读成精气、元气之类。</strong> 精在这里是「去粗取精」的精，说的是纯，不是玄。</li>
+<li><strong>把「信」读成人格上的守信。</strong> 本章的信是节律之信，不是品德之信。</li>
+<li><strong>抓「孔」的一个读法，打掉另外两个。</strong> 大、空、通三读，落处是一个：不占地方。</li>
+<li><strong>把「以此」读成神秘体验。</strong> 它说的只是知的来源：不向外求标准，向内体证。</li>
+</ol>
+<hr />
+<h2 id="十一本章结语-4">十一、本章结语</h2>
+<p>这一章通篇在描述一件看不见的东西，却写得极有分寸。</p>
+<p>它不说道是什么，只说它不以形状示人；不说它有什么，只说其中有象、有物、有精、有信；不说我懂它，只说「以此」。</p>
+<p><strong>老子在这一章里做的，其实是「留白」的技术</strong>：把能说的都说到边界，边界之外不硬填。</p>
+<p>而全章最实在的一句，仍是最前那句。恍惚窈冥都是描摹，只有「惟道是从」是决断——<strong>说不清它是什么，但知道自己从哪儿来。</strong></p>
+<p>一句收束：<strong>道不可名，故以恍惚状之；德无可标，故以从道定之。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+德不是修出来的，是从道里流出来的：先接通，再谈功夫。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+恍惚不是虚，是抓不住；抓不住的东西，才值得信。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+说不清它是什么，但知道自己从哪儿来——这一句就够用。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+留白也是技术：把能说的说到边界，边界之外不硬填。</p>
+</blockquote>
+<h2 id="本章金句-20">本章金句</h2>
+<blockquote>
+<p>孔德之容，惟道是从：德不是修出来的，是流出来的。</p>
+<p>恍惚不是道的属性，是道与抓取相遇时的样子。</p>
+<p>无物，是它不成形；有物，是万物由它成形。</p>
+<p>看不见的东西，不等于靠不住的东西。</p>
+<p>名不去，是路标一直在；路标在，不等于路标就是那个地方。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>说不清它是什么，但知道自己从哪儿来。</td></tr>
+<tr class="even"><td>行</td><td>少问「像什么」，多问「从哪儿来」。</td></tr>
+<tr class="odd"><td>归</td><td>以「从」定德，不以「成」定德。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-20">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十一章｜深度定稿完整版（史料锚定·体系贯通版）</p>
+<p>王弼通行原文：</p>
+<p>孔德之容，惟道是从。</p>
+<p>道之为物，惟恍惟惚。</p>
+<p>惚兮恍兮，其中有象；恍兮惚兮，其中有物。</p>
+<p>窈兮冥兮，其中有精；其精甚真，其中有信。</p>
+<p>自今及古，其名不去，以阅众甫。</p>
+<p>吾何以知众甫之状哉？以此。</p>
+<p>版本说明：帛书甲乙本文字略有出入，“孔德”、“恍惚”、“精、信”的核心义理一致。承接前文：38章秩序滑落金字塔、20章两种人格选择、礼制异化、春秋生产力变革、儒道分野，所有社会背景标注文献出处，保持整套理论自洽。</p>
+<p><strong>一、本章定位</strong></p>
+<p>20章讲人格选择：世人滞于仁义礼乐等次生代偿标准，体道者“贵食母”，选择回归大道；</p>
+<p>本章紧接着回答一个核心问题：这个被称为“母”的道，究竟是什么样？有德之人，又是如何依从于它？</p>
+<p>38章告诉我们：道→德→仁→义→礼是层层滑落；20章告诉我们，人可以不跟着滑落的价值走，回头向道。</p>
+<p>本章就是对“道”本身的实证描述，同时定义孔德：大德不是外在修出来的德行、礼容、善举，而是生命全然顺随大道的状态。</p>
+<p>本章不是玄学空想，是老子对“体道经验”的描摹；放在春秋思想史脉络里，它和儒家的“德”形成对照：儒家之德，是礼乐教化之下、可以彰显、可以评判、可以学习效法的德行；老子之德，是从道而生、内在自化、不可外塑的孔德。</p>
+<p><strong>二、本章依托的社会背景（原文引述+史料支撑）</strong></p>
+<ol type="1">
+<li>春秋“德”概念的分化：从内在禀赋，变成教化标签</li>
+</ol>
+<p>西周早期，“德”本是人与生俱来、承接天命的内在本性，和道相通。《尚书·召诰》“惟不敬厥德，乃早坠厥命”，德是内在的持守。</p>
+<p>到春秋晚期，伴随礼制繁化、私学兴起，尤其是孔子立教之后，“德”逐渐被规范、条目化：孝、悌、忠、信、仁、义，成为一套可以学习、展示、被他人品评的德行条目。</p>
+<p>《论语》大量讨论“君子之德”，要求人昭昭、察察，主动修德、显德、以德示人。德行慢慢变成一种可以被看见、被考核、用来区分君子小人的外在标识。</p>
+<p>老子本章开篇“孔德之容，惟道是从”，正是针对这一时代转向：真正盛大的德，不是一套人为的德行规范，它唯一的宗主，只有道。</p>
+<ol start="2" type="1">
+<li>诸子百家争相“立物、立名、立标准”解释世界</li>
+</ol>
+<p>王纲解纽之后，旧的天道信仰动摇，各家都尝试给出宇宙与万物的本源解释。</p>
+<p>有的依托鬼神祭祀，有的依托仁义，有的依托法度，各家都把自己建构出来的概念当作终极根基。</p>
+<p>老子跳出这条路：道不是一个可以被定格、被定义、被摆在眼前的实物，也不是人为设立的价值。它恍惚幽冥，在有形物象之前，是万物最初的本根。</p>
+<p>这对应20章“荒兮其未央哉”：世人执着于有形、有名、可分辨的东西（宴席、礼器、善恶、名声），老子则指向那个在一切分别之前的存在。</p>
+<ol start="3" type="1">
+<li>感官认知与名相认知的局限（春秋认知困境）</li>
+</ol>
+<p>春秋晚期，品评之风盛行，世人习惯依靠眼睛所见、言语所命名、礼所规定的形态去判断事物。一件器物、一个举止、一番言辞，都可以被贴上善/恶、有德/无德的标签。</p>
+<p>老子在此点明：依靠感官、名相、礼乐这套次生系统，抓不住本源。道不在清晰分明、昭昭察察的范围里，它是恍惚幽深的。</p>
+<p>这和20章“俗人昭昭，我独昏昏；俗人察察，我独闷闷”形成严格呼应：昭昭察察，是执着于清晰的名相、善恶、形迹；而对道的体认，恰恰要越过这一层清晰的分辨。</p>
+<ol start="4" type="1">
+<li>“信”的时代内涵：从人伦之信，回溯到本源之信</li>
+</ol>
+<p>春秋语境里，“信”大多是人伦规范：盟誓之信、交友之信、君臣之信，属于仁义礼体系内的德性（《论语》“主忠信”）。</p>
+<p>老子把“信”往上提升：大道之中自有信，是恒常不变、真实不虚的本然节律，是人伦之信得以成立的底层根基。人伦的忠信，是滑落之后的代偿；道中的“信”，是本源层面的真实。</p>
+<p><strong>三、逐句深度解读（锚定时代背景，厘清历代误读）</strong></p>
+<p>孔德之容，惟道是从</p>
+<p>孔：大。孔德，盛大之德。容：样态、展现、运化之相。</p>
+<p>不是说有一个“大德”，再另外去追随道；而是：一切盛大本真的德行，它全部的呈现，本来就只依从道。</p>
+<p>对照儒家：儒家之德，有仁、义、礼作为参照标准，有师长教化、有礼仪规范、有善恶标尺，是“学而修之”。</p>
+<p>老子的孔德，没有外在标尺，不以人所定的善恶、礼乐、君子规范为标准，唯一依从，就是道。</p>
+<p>这承接20章：众人皆有以（以仁义礼法为依托），而体道者贵食母（以道为依托）。孔德，就是“食母”之后自然显发出来的生命状态。</p>
+<p>道之为物，惟恍惟惚</p>
+<p>很多人误读：道是一种恍惚的东西。</p>
+<p>准确理解：当我们试图用语言、感官、名相去捕捉道，它呈现出来的状态就是恍惚。</p>
+<p>昭昭察察的心智，习惯抓取清晰、确定、可以命名、可以归类的对象；但道不属于这一类对象。它不是一件器物、一个德行、一个理念，所以无法被清晰定格。</p>
+<p>这是对治当时时代风气：世人总想把一切本源，固化成一个可言说、可教学、可评判的“东西”。</p>
+<p>惚兮恍兮，其中有象；恍兮惚兮，其中有物</p>
+<p>恍惚不是空无，不是一无所有。</p>
+<p>在惚恍之中，有万象的雏形；在惚恍之中，有万物的质料根基。</p>
+<p>“象”，是尚未固化成形的显相；“物”，是能够凝练成有形万物的基质。</p>
+<p>顺序很关键：先有象，后成物。有形世界，从这个恍惚的本源之中生发。</p>
+<p>对应前面的社会背景：世人执着已经成型之物——鼎簋、盛宴、身份、名声、善恶标签；而道，是一切有形之物还没有固化之前的本源。</p>
+<p>窈兮冥兮，其中有精；其精甚真，其中有信</p>
+<p>窈，深远；冥，幽暗，超出感官视听的范围。</p>
+<p>精：不是精气、精神这种狭义理解，是万物内在的生机、内核、真实的势能。</p>
+<p>甚真：它不是人的想象、不是人为编造出来的价值，不是诸子为了救世虚构出来的理念，它本来就真实存在。</p>
+<p>信：恒常、可信、有节律、不失期。大道的运化有不变的真实节律，不会因人的好恶、礼乐制度的变迁而改变。</p>
+<p>儒家的忠信是人伦约定，是后天建立；道中之信，是先天本然的真实。</p>
+<p>自今及古，其名不去，以阅众甫</p>
+<p>众甫：万物的开端、一切存在的起始。</p>
+<p>从当下回溯上古，这个可以被名为“道”的存在，从来不曾消失。依靠它，才能看见、理解万物何以生发、何以开端。</p>
+<p>注意：“名不去”，不是说“道”这个名字就是道本身。名字只是一个标识，如同20章、38章反复提醒：名是指向实相的符号，不是实相。</p>
+<p>符号可以留存，用来观照万物本源；但不能执着符号当成本源。</p>
+<p>吾何以知众甫之状哉？以此。</p>
+<p>老子自问自答：我凭什么知道万物起源的样貌？</p>
+<p>不是靠典籍、不是靠礼乐教化、不是靠辩论、不是靠向外搜集见闻（这些都是春秋流行的“学”，也就是20章所说要绝的次生之学）。</p>
+<p>以此——以体认这个恍惚、有精有信的道。</p>
+<p>不靠向外学习一套评判体系，而是向内体证本源，才能够洞见万物的本始。</p>
+<p><strong>四、全书闭环（和38、20章严格联动）</strong></p>
+<p>文明滑落层级：</p>
+<ol type="1">
+<li><p>道（恍惚有精有信，万物之甫，无善恶、无礼法、无分别）</p></li>
+<li><p>孔德（惟道是从，自然显发，不向外求标准）</p></li>
+<li><p>仁义（人为设立，教化修持，昭昭察察，建立善恶）</p></li>
+<li><p>礼（繁文、强制、攀比、忠信之薄）</p></li>
+</ol>
+<p>人格对应：</p>
+<ul>
+<li><p>俗世众人：执着于物、名、礼、善恶（昭昭察察，熙熙享太牢）</p></li>
+<li><p>儒者：修仁义之德，以教化标准自守（治流救弊）</p></li>
+<li><p>孔德之人：惟道是从，体惚恍、守本真，贵食母（溯源归根）</p></li>
+</ul>
+<p>20章讲选择：不随世俗的次生价值走；</p>
+<p>本章讲依据：为什么这个选择成立？因为有一个真实、有精、有信的大道作为母体。</p>
+<p><strong>五、儒道立场校准（结合时代史实）</strong></p>
+<ol type="1">
+<li><p>孔子所倡导的德，是乱世必要的教化方案：人心离散、礼崩乐坏，需要可学习、可示范、可评判的德行，维系人伦秩序，属于“代偿之德”。</p></li>
+<li><p>老子所说的孔德，是本源之德：它不是用来修补乱世的工具，是生命顺随大道本然的状态。它不否定人伦之德，但不把人伦之德当成最高本源。</p></li>
+<li><p>二者的认知路径完全不同：</p></li>
+</ol>
+<p>儒家：由学→修礼→明仁→成德，向外建立规范，再内化；</p>
+<p>老子：体道→德自现，德是道的自然流露，不依靠后天一套评判体系塑造。</p>
+<p><strong>六、总括</strong></p>
+<p>在春秋晚期，“德”逐步被礼乐教化条目化、标签化，世人争相修习、彰显、品评德行；老子在此指出，真正盛大的德，唯以道为宗主。道是恍惚幽冥、超越感官名相的本源，其中有万象、有质料、有生生之精、有恒常真实的信。人不必只依靠后天的教化、辩说、礼乐标准去理解世界，体认大道，方能照见万物最初的开端。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章于「自今及古」从帛书（通行本作「自古及今」），异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本——末二句次第与「自今及古」的写法，与通行本略异，义不相违；本书取帛书「自今及古」，见小注。<br />
+〔三〕他说：河上公《老子道德经章句》「孔，大也」，王弼《老子道德经注》「孔，空也」，并见第一节；《说文解字》「孔，通也」「精，择也」「阅，具数于门中也」，见第一、五、六节；《尚书·召诰》，见第二节。<br />
+〔四〕内证：参本书第一章、第四章、第十四章、第十五章、第十七章、第二十章、第三十二章、第三十八章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

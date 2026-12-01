@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十章｜治大国</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch59.html" data-next="ch61.html"><h1 id="第六十章治大国">第六十章｜治大国</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十六章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+治大国，若烹小鲜。
+</p>
+<p align="center">
+以道莅天下，其鬼不神；
+</p>
+<p align="center">
+非其鬼不神，其神不伤人；
+</p>
+<p align="center">
+非其神不伤人，圣人亦不伤人。
+</p>
+<p align="center">
+夫两不相伤，故德交归焉。
+</p>
+<hr />
+<h2 id="本章导读-59">本章导读</h2>
+<p>上一章给了一个字：收。</p>
+<p><strong>这一章给一个火候。</strong></p>
+<p><strong>「鲜」，《说文》「鱼名，出貉国」——本是一种鱼。</strong></p>
+<p><strong>而先秦用「鲜」，多取「新」义：新杀之鱼。</strong></p>
+<p><strong>所以「小鲜」不是「小鱼干」，是「刚下锅的那条小鱼」。</strong></p>
+<p><strong>它最嫩，也最经不起翻。</strong></p>
+<p><strong>而全章最妙的一个字，在末句那个「交」：</strong></p>
+<p><strong>「交」，《说文》「交胫也」——两条腿交叉。</strong></p>
+<p><strong>所以「德交归焉」不是「德交付回去」，是「两边各让一条腿，各自回家」。</strong></p>
+<p>一句分辨：<strong>烹小鲜的诀是不翻；德交归的样子是两条腿交叉着走开。</strong></p>
+<hr />
+<h2 id="本章章指-17">本章章指</h2>
+<p>治理大国，就如同烹煎小鱼，不可频繁翻动扰动。以大道的清静无为来莅临、治理天下，那些幽隐异动的力量便不再显现伤人的灵验；不是这些异动力量本身没有作用，而是它的灵验不再能够伤害到人；不只是幽隐之神不伤人，体道的圣人也不会以政令、刑察、征伐去伤害百姓。两相互不伤害，生机之德交融，一同复归于道。</p>
+<hr />
+<h2 id="本章原文-59">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+治大国，若烹小鲜。以道莅天下，其鬼不神；非其鬼不神，其神不伤人；非其神不伤人，圣人亦不伤人。夫两不相伤，故德交归焉。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：「治大国若烹小鲜」同；「以道莅天下」作「以道立天下」，「立」读为「莅」。余句与通行本基本一致，唯「故德交归焉」帛书作「故德交归焉」，无别。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书「立」读为「莅」。「莅」与「立」古音相近，义为「临」。两存不改。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>治大国若烹小鲜——鲜是新杀之鱼，最嫩，也最经不起翻。</td></tr>
+<tr class="even"><td>用</td><td>以道莅天下，其鬼不神；非其鬼不神，其神不伤人。</td></tr>
+<tr class="odd"><td>落</td><td>夫两不相伤，故德交归焉——交是交胫，两边各让一条腿，各自回家。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：诀只有一条：不翻。</p>
+<h2 id="一位置五十九章讲仓本章讲锅">一、位置：五十九章讲仓，本章讲锅</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言。<br />
+第五十七章：以正治国。<br />
+第五十八章：其政闷闷。<br />
+第五十九章：治人事天，莫若啬。</p>
+<p><strong>上一章讲把粮食收进仓——那是「有」的积累。</strong></p>
+<p><strong>这一章讲锅里那条鱼——那是「有」的使用。</strong></p>
+<p><strong>收了粮，怎么下锅？</strong></p>
+<p><strong>老子的答案只有两个字：别翻。</strong></p>
+<p>一句分辨：<strong>上一章攒得住，这一章才敢不动；仓里有粮的人，才熬得住不揭锅盖。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景晏子也拿烹讲政治">二、本章依托的社会背景：晏子也拿「烹」讲政治</h2>
+<p><strong>「烹」在春秋，不只是做饭，它是一个现成的政治比喻。</strong></p>
+<p><strong>《左传·昭公二十年》晏子对齐景公说：「和如羹焉，水火醯醢盐梅以烹鱼肉，燀之以薪，宰夫和之，齐之以味，济其不及，以泄其过。」</strong></p>
+<p><strong>——和，就像做羹：水、火、醋、酱、盐、梅，一起烹鱼肉；厨子把它调匀，味道不够就添，过了就泄。</strong></p>
+<p><strong>晏子用「烹」讲的是「和」：各种味道互相调剂。</strong></p>
+<p><strong>老子用「烹」讲的是「静」：不要乱翻。</strong></p>
+<p><strong>同一个比喻，两副用法——这很能说明那个时代的人在拿厨房想政治。</strong></p>
+<p><strong>而《诗经·桧风·匪风》还有一句：「谁能烹鱼？溉之釜鬵。」</strong></p>
+<p><strong>——谁能烹鱼？把锅洗干净。</strong></p>
+<p><strong>洗锅、下鱼、调火，这套动作在当时是人人熟的日常。</strong></p>
+<p><strong>老子的比方，是从灶台上直接拿起来的。</strong></p>
+<p>一句分辨：<strong>晏子的烹讲调味，老子的烹讲别动；一个在锅里搅，一个连锅盖都不揭。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-10">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>鲜</td>
+<td>鱼名；先秦多取「新」义</td>
+<td>刚下锅的鱼</td>
+</tr>
+<tr class="even">
+<td>烹</td>
+<td>煮</td>
+<td>火候</td>
+</tr>
+<tr class="odd">
+<td>莅</td>
+<td>「临也」，从艸从位</td>
+<td>到那个位置</td>
+</tr>
+<tr class="even">
+<td>鬼</td>
+<td>「人所归为鬼」</td>
+<td>归去的那一半</td>
+</tr>
+<tr class="odd">
+<td>神</td>
+<td>「引出万物者也」</td>
+<td>显灵、发作</td>
+</tr>
+<tr class="even">
+<td>伤</td>
+<td>「创也」</td>
+<td>留下口子</td>
+</tr>
+<tr class="odd">
+<td>两</td>
+<td>两个</td>
+<td>内外两边</td>
+</tr>
+<tr class="even">
+<td>交</td>
+<td>「交胫也」</td>
+<td>两条腿交叉</td>
+</tr>
+<tr class="odd">
+<td>归</td>
+<td>「女嫁也」</td>
+<td>各回各家</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「鲜」「鬼」「交」三个。</strong></p>
+<p>一句分辨：<strong>鲜是新鱼，鬼是归去的那一半，交是两条腿交叉；三个字全不是后来的意思。</strong></p>
+<hr />
+<h2 id="四治大国若烹小鲜鲜是新鱼">四、治大国，若烹小鲜：鲜是新鱼</h2>
+<p><strong>「鲜」，《说文》「鱼名，出貉国」——本来是一种鱼的名称。</strong></p>
+<p><strong>而先秦文献里，「鲜」用得最多的意思是「新」：新杀的牲、新捕的鱼。</strong></p>
+<p><strong>所以「小鲜」是「一条刚下锅的小鱼」，不是「小鱼干」。</strong></p>
+<p><strong>这个区别很要紧：</strong></p>
+<p><strong>鱼干经得起翻——它已经干了，翻不碎。</strong><br />
+<strong>新鱼经不起翻——翻一下，肉就散。</strong></p>
+<p><strong>所以这个比喻的锋刃，不在「小」，在「新」。</strong></p>
+<p><strong>它说的是：生机最旺的时候，最脆。</strong></p>
+<p><strong>反过来也成立：一条已经干透的鱼，你怎么翻都行——因为它已经没有生机了。</strong></p>
+<p><strong>一个政令频出的地方，百姓早就被翻成了鱼干；看上去经得起折腾，其实是早已没有那股鲜气。</strong></p>
+<p>一句分辨：<strong>不是小鱼经不起翻，是新鱼经不起翻；已经干透的东西，怎么翻都不碎。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="60" data-stem="ch60a-yi-kou-guo">
+<svg viewBox="0 0 380 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="治大国若烹小鲜：鲜是新杀之鱼，最嫩，也最经不起翻" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="840" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 章 · 烹</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一口锅</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">治大国，若烹小鲜。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「鲜」，《说文》「鱼名」；先秦用「鲜」多取「新」义——新杀之鱼。</text>
+<text x="190" y="126" font-size="5.0" fill="#6E6459" text-anchor="middle">所以「小鲜」不是小鱼干，是刚下锅的那条；它最嫩，最经不起翻。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、翻：铲子一搅，鱼断成两截</text>
+<path d="M64.0,234 L160.0,234 L150.0,274 L74.0,274 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M64.0,234 C100,228 124,228 160.0,234" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M50.0,242 C44.0,250 56.0,256 64.0,254" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M174.0,242 C180.0,250 168.0,256 160.0,254" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M90,276 C83,284 88,292 90,296 C94,288 96,282 90,276 Z" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M112,276 C105,284 110,292 112,296 C116,288 118,282 112,276 Z" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M134,276 C127,284 132,292 134,296 C138,288 140,282 134,276 Z" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M92,242 C100,235 118,235 126,242 C118,249 100,249 92,242 Z" fill="#FBF6EC" stroke="#A2503B" stroke-width="1"/>
+<path d="M92,242 L84,236 L84,248 Z" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="118" cy="241" r="1.2" fill="#A2503B"/>
+<line x1="106" y1="234" x2="106" y2="250" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="150" y1="210" x2="126" y2="244" stroke="#2F2A24" stroke-width="1.6"/>
+<rect x="140" y="204" width="16" height="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="178" y="202" font-size="4.8" fill="#A2503B">铲子在锅里搅</text>
+<text x="178" y="214" font-size="4.5" fill="#6E6459">翻一遍，断一处</text>
+<text x="112" y="314" font-size="5.2" fill="#6E6459" text-anchor="middle">锅是敞的：谁都想伸一铲子</text>
+<text x="24" y="336" font-size="5.2" fill="#4A5C55">二、不翻：盖子盖着，火自己稳</text>
+<path d="M64.0,414 L160.0,414 L150.0,454 L74.0,454 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M64.0,414 C100,408 124,408 160.0,414" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M50.0,422 C44.0,430 56.0,436 64.0,434" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M174.0,422 C180.0,430 168.0,436 160.0,434" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M90,456 C83,464 88,472 90,476 C94,468 96,462 90,456 Z" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M112,456 C105,464 110,472 112,476 C116,468 118,462 112,456 Z" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M134,456 C127,464 132,472 134,476 C138,468 140,462 134,456 Z" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M60,410 C92,392 132,392 164,410" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<circle cx="112" cy="394" r="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="196" y="390" font-size="4.8" fill="#4A5C55">盖着：看不见，也别揭</text>
+<text x="196" y="402" font-size="4.5" fill="#6E6459">鱼在里头熟，不用管</text>
+<text x="112" y="494" font-size="5.2" fill="#6E6459" text-anchor="middle">火候够了，自己就熟</text>
+<text x="24" y="516" font-size="5.0" fill="#2F2A24">烹小鲜的诀是不翻：新鱼最嫩，翻一遍就断一处。</text>
+<text x="24" y="532" font-size="5.0" fill="#2F2A24">大国万民的生机也一样：政令反复，就是锅里的铲子。</text>
+<text x="24" y="548" font-size="4.8" fill="#4A5C55">上一章攒得住，这一章才敢不动；仓里有粮的人，才熬得住不揭锅盖。</text>
+<line x1="24" y1="566" x2="338" y2="566" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="574" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="590" font-size="5.2" fill="#2F2A24" text-anchor="middle">治大国，若烹小鲜：</text>
+<text x="190" y="602" font-size="6.0" fill="#4A5C55" text-anchor="middle">诀只有一个字——不翻。</text>
+<line x1="20" y1="628" x2="360" y2="628" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="642" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="658" font-size="8.4" fill="#2F2A24">烹小鲜的诀是不翻；这一章不教人怎么把事做成，教人做成了之后别再去动它。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、治大国，若烹小鲜：鲜是新鱼」</i><b>一口锅</b>读图一句：烹小鲜的诀是不翻；这一章不教人怎么把事做成，教人做成了之后别再去动它。</figcaption>
+</figure>
+<h2 id="五以道莅天下莅是从艸从位">五、以道莅天下：莅是从艸从位</h2>
+<p><strong>「莅」，《说文》「临也」——从艸、从位。</strong></p>
+<p><strong>草长到了那个位置，就叫莅。</strong></p>
+<p><strong>所以这个字的本义，不是「坐在上面管」，是「到了那个位置」。</strong></p>
+<p><strong>这一层极准：</strong></p>
+<p><strong>「莅」没有「压」的意思，只有「到」的意思。</strong></p>
+<p><strong>「以道莅天下」，是「道到了那个位置」，不是「道坐在那个位置上发号施令」。</strong></p>
+<p><strong>而第五十九章的「啬」刚刚讲过：不往外漏。</strong></p>
+<p><strong>一个「到」的人，和一个「管」的人，动作完全不同：</strong></p>
+<p><strong>到的那个，不搬东西进来；管的那个，先把桌椅摆满。</strong></p>
+<p>一句分辨：<strong>莅是草长到那个位置，不是人坐上去发令；一个到，一个管。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="60" data-stem="ch60b-yi-pian-cao">
+<svg viewBox="0 0 380 672" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以道莅天下：莅从艸从位，是草长到那个位置" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="672" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 章 · 莅</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一片草</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">以道莅天下，其鬼不神。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「莅」，《说文》「临也」，从艸、从位——是草长到那个位置上去了。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以莅是「到」，不是「坐上去发令」；一个到，一个管。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、压着长：草被压到那个位置</text>
+<line x1="24" y1="270" x2="250" y2="270" stroke="#2F2A24" stroke-width="1"/>
+<line x1="30" y1="182" x2="240" y2="182" stroke="#DCCBB0" stroke-width="0.6" stroke-dasharray="5 3"/>
+<path d="M58,270 C49.0,233.0 28,210.8 22.0,196" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M74,270 C65.0,230.0 44,206.0 38.0,190" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M90,270 C81.0,233.0 60,210.8 54.0,196" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M106,270 C97.0,230.0 76,206.0 70.0,190" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M122,270 C113.0,233.0 92,210.8 86.0,196" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<rect x="150" y="152" width="44" height="26" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="172" y="170" font-size="4.8" fill="#2F2A24" text-anchor="middle">令</text>
+<line x1="172" y1="180" x2="172" y2="196" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="196" y="210" font-size="4.6" fill="#A2503B">压到这么高</text>
+<text x="58" y="284" font-size="4.6" fill="#6E6459">草被压弯：长不到它自己的高度</text>
+<text x="24" y="306" font-size="5.2" fill="#4A5C55">二、自己长：长到那位置，就不动了</text>
+<line x1="24" y1="430" x2="250" y2="430" stroke="#2F2A24" stroke-width="1"/>
+<line x1="30" y1="336" x2="240" y2="336" stroke="#4A5C55" stroke-width="0.6" stroke-dasharray="5 3"/>
+<path d="M58,430 C58.6,387.0 60,361.2 60.4,344" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M74,430 C74.6,389.5 76,365.2 76.4,349" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M90,430 C90.6,387.0 92,361.2 92.4,344" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M106,430 C106.6,389.5 108,365.2 108.4,349" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M122,430 C122.6,387.0 124,361.2 124.4,344" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<ellipse cx="59" cy="344" rx="2" ry="3.4" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<ellipse cx="75" cy="339" rx="2" ry="3.4" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<ellipse cx="91" cy="344" rx="2" ry="3.4" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<ellipse cx="107" cy="339" rx="2" ry="3.4" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<ellipse cx="123" cy="344" rx="2" ry="3.4" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<text x="160" y="328" font-size="4.6" fill="#4A5C55">就长到这儿，不再往上</text>
+<text x="58" y="444" font-size="4.6" fill="#6E6459">莅：草到了它该到的位置</text>
+<text x="24" y="470" font-size="4.9" fill="#2F2A24">「莅」从艸从位：是草长到那个位置上，不是人坐上去发令。</text>
+<text x="24" y="486" font-size="5.0" fill="#2F2A24">压着长的草，长不到自己的高度；长到位的草，不再往上争。</text>
+<text x="24" y="502" font-size="5.2" fill="#4A5C55">一个「到」，一个「管」：到了，就不用管了。</text>
+<line x1="24" y1="520" x2="338" y2="520" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="528" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="544" font-size="5.2" fill="#2F2A24" text-anchor="middle">莅是草长到那个位置，不是人坐上去发令；</text>
+<text x="190" y="556" font-size="6.0" fill="#4A5C55" text-anchor="middle">一个到，一个管。</text>
+<line x1="20" y1="582" x2="360" y2="582" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="596" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="612" font-size="8.4" fill="#2F2A24">莅是草长到那个位置，不是人坐上去发令；一个到，一个管。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、以道莅天下：莅是从艸从位」</i><b>一片草</b>读图一句：莅是草长到那个位置，不是人坐上去发令；一个到，一个管。</figcaption>
+</figure>
+<h2 id="六以道莅天下其鬼不神鬼是人所归">六、以道莅天下，其鬼不神：鬼是「人所归」</h2>
+<p><strong>「鬼」，《说文》「人所归为鬼」——从儿，上面一个甶（鬼头）。</strong></p>
+<p><strong>所以「鬼」的本义是「人回去了」。</strong></p>
+<p><strong>回去了的那一半，叫鬼。</strong></p>
+<p><strong>这个本义一立，整句就清了：</strong></p>
+<p><strong>鬼不是「坏东西」，是「归去的那一半」。</strong></p>
+<p><strong>而《左传·昭公七年》有一句极硬的话：「鬼有所归，乃不为厉。」</strong></p>
+<p><strong>——鬼有了归处，就不作祟。</strong></p>
+<p><strong>没有归处的才作祟。这不只是迷信记载，是当时人对「厉」的解释：</strong></p>
+<p><strong>乱，是因为无处可去。</strong></p>
+<p><strong>所以「其鬼不神」不是说老子把鬼消灭了，是说：</strong></p>
+<p><strong>在一个道上，那些归去的东西，都归得进去。</strong></p>
+<p>一句分辨：<strong>鬼是「人回去了」；有归处的不作祟，作祟的是没处可去的。</strong></p>
+<hr />
+<h2 id="七非其鬼不神其神不伤人神是引出万物">七、非其鬼不神，其神不伤人：神是「引出万物」</h2>
+<p><strong>「神」，《说文》「天神，引出万物者也」——第三十九章立过这个字。</strong></p>
+<p><strong>「引出」是它的本义：把里面的东西引出来。</strong></p>
+<p><strong>所以「其鬼不神」的「神」，不是「有神灵」，是「发作」：把力量引出来。</strong></p>
+<p><strong>而「非其鬼不神」这一句，是全章最不肯省事的地方：</strong></p>
+<p><strong>老子特意加了一句「不是它没有力量」。</strong></p>
+<p><strong>幽暗的那一面没有消失。</strong></p>
+<p><strong>第四十二章讲过「负阴抱阳」——阴阳共生，那一面不可能被铲掉。</strong></p>
+<p><strong>老子不铲它。他只做一件事：不给它引出来的条件。</strong></p>
+<p><strong>「其神不伤人」——力量还在，出不来。</strong></p>
+<p>一句分辨：<strong>神是引出；不是没有那股力，是那股力引不出来。</strong></p>
+<hr />
+<h2 id="八非其神不伤人圣人亦不伤人真正的伤源在上面">八、非其神不伤人，圣人亦不伤人：真正的伤源在上面</h2>
+<p><strong>这一句是全章的转折，也是最容易被漏掉的一句。</strong></p>
+<p><strong>前面说的是「鬼不伤人」——那是外缘。</strong></p>
+<p><strong>这一句说「圣人亦不伤人」——那是内缘。</strong></p>
+<p><strong>而老子把这两句并列，说的是一件事：</strong></p>
+<p><strong>最大的伤害，不在外面，在上面。</strong></p>
+<p><strong>第五十七章讲过「法令滋彰，盗贼多有」，第五十八章讲过「察察而民缺缺」。</strong></p>
+<p><strong>那些都是「伤人」的政：刑、察、征、役。</strong></p>
+<p><strong>所以这一句的分量在这儿：</strong></p>
+<p><strong>说鬼不伤人，容易；说自己不伤人，难。</strong></p>
+<p><strong>因为鬼的那一手，你管不了；自己那一手，你天天在使。</strong></p>
+<p>一句分辨：<strong>鬼伤人，你管不了；你伤人，你天天在使；老子把这两句摆在一起，是让你先看后面那句。</strong></p>
+<hr />
+<h2 id="九夫两不相伤故德交归焉交是两条腿交叉">九、夫两不相伤，故德交归焉：交是两条腿交叉</h2>
+<p><strong>「交」，《说文》「交胫也」——两条腿交叉。</strong></p>
+<p><strong>「归」，《说文》「女嫁也」——女子出嫁，去那一边，从此属于那一家。</strong></p>
+<p><strong>所以「德交归焉」这四个字，画面是：</strong></p>
+<p><strong>两条腿交叉着，各自走开，各自回家。</strong></p>
+<p><strong>不是「德交付回去」，是「各退一步，各归其位」。</strong></p>
+<p><strong>而「两不相伤」的「两」，是上下、内外两边：</strong></p>
+<p><strong>幽暗的那一面不往人身上使力，上面那个人不往百姓身上使力。</strong></p>
+<p><strong>两边都不使力，就都退得回去。</strong></p>
+<p><strong>这就是「交」：交叉，不是合并。谁也没吃掉谁。</strong></p>
+<p>一句分辨：<strong>交是两条腿交叉，不是两股绳拧成一股；各让一条腿，才各回各家。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="60" data-stem="ch60c-liang-tiao-tui">
+<svg viewBox="0 0 380 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="夫两不相伤，故德交归焉：交从交胫，是两条腿交叉" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="650" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 章 · 交</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">两条腿</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">夫两不相伤，故德交归焉。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「交」，《说文》「交胫也」——两条腿交叉；「归」，「女嫁也」，各回各家。</text>
+<text x="190" y="126" font-size="5.0" fill="#6E6459" text-anchor="middle">所以「德交归」不是把德交上去，是两边各让一条腿，各自回家。</text>
+<line x1="78" y1="198" x2="200" y2="296" stroke="#2F2A24" stroke-width="3"/>
+<line x1="222" y1="198" x2="100" y2="296" stroke="#2F2A24" stroke-width="3"/>
+<path d="M206,293 C200,298 200,307 204,311 C209,314 212,308 211,301 C211,294 208,290 206,293 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M94,293 C100,298 100,307 96,311 C91,314 88,308 89,301 C89,294 92,290 94,293 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="150" y="180" font-size="5.0" fill="#A2503B" text-anchor="middle">两条腿交叉，各让一条</text>
+<line x1="96" y1="324" x2="52" y2="324" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arrL)"/>
+<line x1="204" y1="324" x2="248" y2="324" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="96" y="340" font-size="4.8" fill="#4A5C55">各回各家</text>
+<text x="212" y="340" font-size="4.8" fill="#4A5C55">各回各家</text>
+<line x1="24" y1="352" x2="338" y2="352" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="24" y="370" font-size="5.2" fill="#A2503B">不是拧成一股：拧起来，谁都走不了</text>
+<line x1="56" y1="390" x2="244" y2="390" stroke="#A2503B" stroke-width="3"/>
+<line x1="56" y1="400" x2="244" y2="400" stroke="#A2503B" stroke-width="3"/>
+<line x1="62" y1="386" x2="76" y2="404" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="92" y1="386" x2="106" y2="404" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="122" y1="386" x2="136" y2="404" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="152" y1="386" x2="166" y2="404" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="182" y1="386" x2="196" y2="404" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="212" y1="386" x2="226" y2="404" stroke="#A2503B" stroke-width="0.7"/>
+<text x="190" y="376" font-size="4.6" fill="#A2503B" text-anchor="middle">两股拧成一根绳：拆不开了</text>
+<text x="24" y="448" font-size="4.9" fill="#2F2A24">「交」是交胫：两条腿交叉，各让一条；「归」是女嫁，各回各家。</text>
+<text x="24" y="464" font-size="4.9" fill="#2F2A24">拧成一股，成了绳，谁都走不了；交叉一下，两边都回得去。</text>
+<text x="24" y="480" font-size="4.7" fill="#4A5C55">太平是没有声音，交归是各有各的地方；前者靠压，后者靠让。</text>
+<rect x="20" y="506" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="522" font-size="5.2" fill="#2F2A24" text-anchor="middle">交是两条腿交叉，不是两股绳拧成一股；</text>
+<text x="190" y="534" font-size="5.6" fill="#4A5C55" text-anchor="middle">各让一条腿，才各回各家。</text>
+<line x1="20" y1="560" x2="360" y2="560" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="574" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="590" font-size="8.4" fill="#2F2A24">交是两条腿交叉，不是两股绳拧成一股；各让一条腿，才各回各家。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「九、夫两不相伤，故德交归焉：交是两条腿交叉」</i><b>两条腿</b>读图一句：交是两条腿交叉，不是两股绳拧成一股；各让一条腿，才各回各家。</figcaption>
+</figure>
+<h2 id="十德交归焉这一句是全书外王的顶点">十、德交归焉：这一句是全书外王的顶点</h2>
+<p><strong>前面五十九章讲「深根固柢」，是往下扎。</strong><br />
+<strong>本章讲「德交归焉」，是往上收。</strong></p>
+<p><strong>一扎一收，这一段的治道就闭合了。</strong></p>
+<p><strong>而「德交归」这三个字，比「天下太平」要准：</strong></p>
+<p><strong>太平是安静；交归是各归其位之后的安静。</strong></p>
+<p><strong>前者是没有声音，后者是各有各的地方。</strong></p>
+<p><strong>第五十一章的玄德「生而不有，长而不宰」，在这里终于有了一幅具体的画面：</strong></p>
+<p><strong>生它的不把它攥在手里，长它的不替它做决定；到了最后，它自己回去。</strong></p>
+<p>一句分辨：<strong>太平是没有声音，交归是各有各的地方；前者靠压，后者靠让。</strong></p>
+<hr />
+<h2 id="十一专题对位本章与第五十九五十七五十六五十八五十五五十二章的六条接线">十一、专题对位：本章与第五十九、五十七、五十六、五十八、五十五、五十二章的六条接线</h2>
+<p><strong>一、与第五十九章：啬是攒，烹是熬。</strong></p>
+<p><strong>攒是往里收，熬是不揭盖；仓里有粮，才熬得住。</strong></p>
+<p><strong>二、与第五十七章：无事，就是不翻。</strong></p>
+<p><strong>多忌讳、多法令，每一条都是一次翻动。</strong></p>
+<p><strong>三、与第五十六章：玄同是不清除对立，本章是不让它使力。</strong></p>
+<p><strong>一个在心内，一个在场域；同一件事的两个尺度。</strong></p>
+<p><strong>四、与第五十八章：闷闷就是不伤人，察察就是伤人。</strong></p>
+<p><strong>上一章说「其民缺缺」，本章说「圣人亦不伤人」——同一个病的两个写法。</strong></p>
+<p><strong>五、与第五十五章：不停加码，就是求壮。</strong></p>
+<p><strong>一个国被反复翻动，等于一直在往身上加东西，加到最后「物壮则老」。</strong></p>
+<p><strong>六、与第五十二章：政令是子，清静是母。</strong></p>
+<p><strong>抓母的人，锅里那条鱼才完整。</strong></p>
+<p>一句分辨：<strong>第五十九章给粮，第五十七章给手，第五十六章给心，第五十八章给眼，第五十五章给戒，第五十二章给根；本章把六样放进一口锅。</strong></p>
+<hr />
+<h2 id="十二模型对位一口锅一条腿一个归处">十二、模型对位：一口锅、一条腿、一个归处</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、锅那一层。</strong></p>
+<p><strong>鲜是新鱼，烹是火候；不翻，是这一章唯一的动作。</strong></p>
+<p><strong>二、腿那一层。</strong></p>
+<p><strong>交是两条腿交叉；交叉不是合并，是各让一步。</strong></p>
+<p><strong>三、归那一层。</strong></p>
+<p><strong>鬼是人所归；有归处的不作祟。</strong></p>
+<p>一句分辨：<strong>不翻锅、各让腿、都有归处；这一章讲的是「让」而不是「治」。</strong></p>
+<hr />
+<h2 id="十三与第二十至五十九章的闭环">十三、与第二十至五十九章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>其形</th>
+<th>其字</th>
+<th>其分寸</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>鲜</td>
+<td>新鱼</td>
+<td>最嫩，最经不起翻</td>
+</tr>
+<tr class="even">
+<td>莅</td>
+<td>从艸从位</td>
+<td>到，不是管</td>
+</tr>
+<tr class="odd">
+<td>鬼</td>
+<td>人所归</td>
+<td>归去的那一半</td>
+</tr>
+<tr class="even">
+<td>神</td>
+<td>引出</td>
+<td>引不出来</td>
+</tr>
+<tr class="odd">
+<td>交</td>
+<td>交胫</td>
+<td>两条腿交叉</td>
+</tr>
+<tr class="even">
+<td>归</td>
+<td>女嫁</td>
+<td>各回各家</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一；神训引出万物。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和；负阴抱阳。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之；生而不有，长而不宰。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚，戒益生。<br />
+第五十六章：知者不言，玄同。<br />
+第五十七章：以正治国，无事。<br />
+第五十八章：其政闷闷，方而不割。<br />
+第五十九章：治人事天，莫若啬。</p>
+<p>本章：<strong>「鲜」是新鱼不是鱼干，「莅」从艸从位是到不是管，「鬼」训人所归是有归处，「交」训交胫是各让一条腿；一口锅、两条腿、一个归处。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平 → 站住 → 并着 → 收粮 → 不翻锅。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·勤翻</td>
+<td>三个月一个新办法，一年一个新气象；底下人学会了等，等这一轮过去</td>
+</tr>
+<tr class="even">
+<td>治流·善调</td>
+<td>不停地调味、加料、试火；锅里始终没有一条完整的鱼</td>
+</tr>
+<tr class="odd">
+<td>体道·不揭盖</td>
+<td>定了的事不轻易改；一年下来只做了一两件，可每一件都熟了</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-7">十四、儒道校准</h2>
+<p><strong>一、儒家在鬼神这件事上，走的是「划界」。</strong></p>
+<p><strong>《论语·雍也》：「敬鬼神而远之，可谓知矣。」</strong></p>
+<p><strong>——敬，是承认它在；远，是不跟它打交道。</strong></p>
+<p><strong>二、老子走的是「撤土」。</strong></p>
+<p><strong>他不划界，他撤掉那块让鬼神发作的地。</strong></p>
+<p><strong>「其鬼不神」——不是远之，是让它没有由头。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家不信鬼神。</strong></p>
+<p><strong>「敬」这个字摆在那儿，说明儒家承认鬼神的存在与力量。</strong></p>
+<p><strong>差别在处置方式：儒家是「我不靠近它」，老子是「我不给它地」。</strong></p>
+<p><strong>一个守界，一个清场。</strong></p>
+<p>一句收束：<strong>儒家敬而远之，老子让它没处落脚；一个退一步，一个把地面扫干净。</strong></p>
+<hr />
+<h2 id="十五避坑要点-7">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「小鲜」读成「小鱼干」。</strong> 鲜取「新」义——<strong>是刚下锅的鱼</strong>，不是已经干透的鱼。</li>
+<li><strong>把「小」当成重点。</strong> 锋刃在「新」：<strong>生机最旺的时候最脆</strong>；干透的东西怎么翻都不碎。</li>
+<li><strong>把「莅」读成「统治」。</strong> 莅训「临」，从艸从位——<strong>是「到了那个位置」</strong>，不是「坐在上面发令」。</li>
+<li><strong>把「鬼」读成「坏东西」。</strong> 「鬼，人所归」——<strong>是归去的那一半</strong>；有归处的不作祟。</li>
+<li><strong>把「其鬼不神」读成「鬼被消灭了」。</strong> 老子特意加了「非其鬼不神」——<strong>力量还在，只是引不出来。</strong></li>
+<li><strong>把「神」读成「神灵显现」。</strong> 神训「引出」——<strong>是「发作」，不是「显圣」。</strong></li>
+<li><strong>漏掉「圣人亦不伤人」这一句。</strong> 这才是全章的锋刃：<strong>鬼伤人你管不了，自己伤人你天天在使。</strong></li>
+<li><strong>把「两不相伤」读成「天下太平」。</strong> 两，是内外两边；<strong>两边都不使力</strong>，才叫不相伤。</li>
+<li><strong>把「交」读成「交付」。</strong> 交训「交胫」——<strong>两条腿交叉</strong>；各让一步，不是合并成一股。</li>
+<li><strong>把「德交归焉」读成「德都归给圣人」。</strong> 归训「女嫁」——<strong>各回各家</strong>，不是归到一处。</li>
+<li><strong>把这一章读成「治国技术」。</strong> 它讲的是<strong>不使力</strong>，不是「用力用得巧」。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+小鲜是刚下锅的那条鱼，最经不起翻。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+治大国，诀只有一条：不翻。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+德交归，是两边各让一条腿，各自回家。</p>
+</blockquote>
+<h2 id="十六本章结语-7">十六、本章结语</h2>
+<p>这一章是全书最短的一段治道，也是最难做到的一段。</p>
+<p><strong>因为它要求的东西，不是能力，是忍住。</strong></p>
+<p><strong>鱼在锅里，最香的时候是刚要熟的时候；</strong></p>
+<p><strong>一个政令最有诱惑的时候，也是刚要见效的时候。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么把事做成，教人做成了之后别再去动它。</strong></p>
+<hr />
+<h2 id="本章金句-59">本章金句</h2>
+<blockquote>
+<p>烹小鲜的诀是不翻；德交归的样子是两条腿交叉着走开。</p>
+</blockquote>
+<blockquote>
+<p>上一章攒得住，这一章才敢不动；仓里有粮的人，才熬得住不揭锅盖。</p>
+</blockquote>
+<blockquote>
+<p>晏子的烹讲调味，老子的烹讲别动；一个在锅里搅，一个连锅盖都不揭。</p>
+</blockquote>
+<blockquote>
+<p>不是小鱼经不起翻，是新鱼经不起翻；已经干透的东西，怎么翻都不碎。</p>
+</blockquote>
+<blockquote>
+<p>莅是草长到那个位置，不是人坐上去发令；一个到，一个管。</p>
+</blockquote>
+<blockquote>
+<p>鬼是「人回去了」；有归处的不作祟，作祟的是没处可去的。</p>
+</blockquote>
+<blockquote>
+<p>神是引出；不是没有那股力，是那股力引不出来。</p>
+</blockquote>
+<blockquote>
+<p>鬼伤人，你管不了；你伤人，你天天在使；老子把这两句摆在一起，是让你先看后面那句。</p>
+</blockquote>
+<blockquote>
+<p>交是两条腿交叉，不是两股绳拧成一股；各让一条腿，才各回各家。</p>
+</blockquote>
+<blockquote>
+<p>太平是没有声音，交归是各有各的地方；前者靠压，后者靠让。</p>
+</blockquote>
+<blockquote>
+<p>不翻锅、各让腿、都有归处；这一章讲的是「让」而不是「治」。</p>
+</blockquote>
+<blockquote>
+<p>这一章不教人怎么把事做成，教人做成了之后别再去动它。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>小鲜是刚下锅的那条鱼，最经不起翻。</td></tr>
+<tr class="even"><td>行</td><td>今天不翻那个已经在对的事。</td></tr>
+<tr class="odd"><td>归</td><td>两边各让一条腿，各自回家。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-59">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>第五十九章讲“啬”，向内收敛蓄藏、厚积德本，是修身治国的固本功夫。本章把蓄养出来的德，推到大邦治理的实践场景，给出一条极精简的治理心法：静定不扰。</p>
+<p>“烹小鲜”是全章的喻体。小鱼鲜嫩，不耐反复翻动；大国万民的生机，同样经不起频繁的政令改动、层层折腾、朝令夕改。这是五十七章“无事”、五十八章“闷闷之政”的具象化比喻，也是“啬”在行政上的直接落地：不轻易扰动群体生机，不频繁增设、更改后天之“有”。</p>
+<p>本章还谈及鬼神，要跳出迷信视角解读：鬼、神，是上古语境里，一切幽暗、异动、灾异、扰动力量的代称。当执政者以道临世、清静不扰，所有异动、邪祟、动荡的力量都无法发挥伤害性；不是它们消失了，是它们的伤害之力不再被激发。</p>
+<p>最终落到核心：鬼神不伤人，圣人也不以政令、苛察、征伐去伤害百姓。两边互不伤害，万物与万民的德，一同回归大道本源。这正是玄德“生而不有，长而不宰”在天下层面的圆满实现。</p>
+<p>治理大国，就如同烹煎小鱼，不可频繁翻动扰动。</p>
+<p>以大道的清静无为来莅临、治理天下，那些幽隐异动的力量便不再显现伤人的灵验；</p>
+<p>不是这些异动力量本身没有作用，而是它的灵验不再能够伤害到人；</p>
+<p>不只是幽隐之神不伤人，体道的圣人也不会以政令、刑察、征伐去伤害百姓。</p>
+<p>两相互不伤害，生机之德交融，一同复归于道。</p>
+<p>时代背景：春秋晚期，大国君主常急于建功、变法、兴兵、调整法度，政令频出、朝令夕改，百姓疲于应对，民生动荡。老子看到：治理的最大隐患，不在于外敌、灾异，而在上位者频繁扰动。一旦持续扰动，人心动荡，灾异、纷争、乱象便容易随之而起。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>治大国，若烹小鲜</p>
+<p>小鲜：小鱼。小鱼肉质细嫩，翻搅多了就破碎糜烂。</p>
+<p>这个比喻的核心：忌数动。</p>
+<p>对应前面数章：察察之政、多忌讳、法令滋彰、频繁变更政策，都是反复“翻动”万民。每一次新政、新考核、新禁令，都是一次对外施加的人为边界，不断搅动本自流通的生机。</p>
+<p>“啬”在这里的体现：不轻举、不妄动，能不动就不动，守住稳定、清静的底色。</p>
+<p>对比用兵的“奇”：兵是不得已而动；治国常态，贵在不动、少动。知雄守雌，不动为雌，不得已而动才是雄。</p>
+<p>以道莅天下，其鬼不神</p>
+<p>莅：临，居上位而照临，不是居高临下管控，是如虚空一般涵容守护。</p>
+<p>鬼、神：先秦语境，泛指幽隐、难以捉摸的扰动、灾异、邪祟、民心的戾气、集体层面的负面动能，不是后世宗教鬼神。</p>
+<p>神：显灵、发作、发挥伤害作用。</p>
+<p>当天下的主导秩序是清静无为、不扰民生，人心安稳、生机和顺，动荡、灾异、戾气的触发条件就消失了。不是世上没有幽暗的力量，它失去了发作的土壤。</p>
+<p>这和修身相通：人内心躁动、耗散过度之时，杂念、恐惧、各种内耗纷起；守啬、守静之后，纷乱心念不起，内在“鬼神”自息。</p>
+<p>非其鬼不神，其神不伤人</p>
+<p>这一句是破除浅层理解：不是幽暗异动的力量被消灭、彻底不存在了。</p>
+<p>道不是扫荡异类、消灭对立，而是让它的伤害功能停息。</p>
+<p>万物本是阴阳共生、正负并存（四十二章负阴抱阳），幽暗一面不可能彻底根除。圣人不追求斩除一切负面，只守住不扰动的底色，令对立的力量无法形成伤害。</p>
+<p>这也是玄同的思路：不消灭二元差异，不强行清除另一面，只是不被它牵动、不受它伤害。</p>
+<p>非其神不伤人，圣人亦不伤人</p>
+<p>一层关键转折：外在异动能不能伤人，还属外缘；最大的伤害源头，往往来自上位者人为的干预、刑杀、苛察、征役。</p>
+<p>圣人持道莅天下，不会用严刑、苛察、战事、无休止的政令去侵扰百姓。</p>
+<p>五十七章“法令滋彰，盗贼多有”，就是圣人“伤人”的反面：依靠层层管控、责罚，本身就是一种伤害。五十八章“察察”，也是伤人之政。</p>
+<p>夫两不相伤，故德交归焉</p>
+<p>两不相伤：幽隐的扰动之力不伤害人，在上的圣人也不伤害百姓。内外、主客两边，不再互相攻伐扰动。</p>
+<p>德交归：交，交融、交汇；归，复归于道母。万民、万物、幽明的生机之德，不再互相耗损、对抗，一同回归清静本源。</p>
+<p>这是全书外王理想的顶点：不是打造一个绝对完美、毫无差别的世界，而是整个场域不再互相伤害、彼此消耗，冲气得以安稳和合。</p>
+<p>对照五十一章玄德：道生养万物而不主宰，正是这“交归”的底层根基。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动第五十九章【啬】：烹小鲜的核心就是啬，克制自身想要作为、改动、管控的冲动，减少对万民生机的搅动。啬是内心功夫，“治大国若烹小鲜”是它在行政上的落实。</p>
+<p>联动五十七章【无事、好静】：无事，就是不随便翻动这条“小鲜”；多忌讳、多法令，就是频繁翻动。</p>
+<p>联动五十六章【玄同】：“其鬼不神、两不相伤”，是玄同向外的格局。不清除对立，不消灭幽暗，不与万物相伤。</p>
+<p>联动五十八章【其政闷闷】：闷闷浑厚、不苛察，就是不伤人的政；察察明察、纠举不断，就是伤人之政。</p>
+<p>联动五十五章【物壮则老】：不断主动扰动、加码治理手段，就是持续求壮，最终走向衰败不道早已。</p>
+<p>联动五十二章【守母知子】：政令、管控属于子；清静无为的大道是母。治理抓母不抓子，不执着外在手段。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>烹小鲜：喻治理贵在静定，忌频繁扰动、朝令夕改</p>
+<p>莅天下：以道涵容照临天下，非强制管控</p>
+<p>鬼、神：幽隐、灾异、戾气、扰动类的负面动能</p>
+<p>其鬼不神：幽暗异动的力量不再显现、发作伤人</p>
+<p>两不相伤：幽明、上下之间互不侵扰伤害</p>
+<p>德交归焉：万物生机之德相融，同归于大道本源</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>治理大国，核心心法如同煎小鱼，切忌反复翻动、频频改动政令法度。</p>
+<p>以清静大道涵容照临天下，那些幽隐躁动、灾异戾气的力量，便失去伤人的条件；不是这类力量彻底消失，只是它的伤害作用不再发动。更重要的是，体道的圣人，不会用苛刑、征役、繁密的管控去侵扰百姓。</p>
+<p>外在的扰动不伤人，上位的治理也不伤人，内外互不伤害，一切生机德能交融，复归于道。</p>
+<p>前面一章讲向内蓄藏、厚积德本，本章讲蓄德之后如何治大国：守住静定不扰，不妄生事端、不反复折腾。</p>
+<p>老子的治理理想，不是用强力去消弭灾患、肃清乱象，而是上位自守清静，不给动乱、对立、伤害滋生的土壤，令万有的生机自相安和。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本「以道莅天下」作「以道立天下」，「立」读为「莅」，两存。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕他说：《说文解字》「鲜，鱼名」「莅，临也」「鬼，人所归为鬼」「神，天神，引出万物者也」「交，交胫也」「归，女嫁也」，见第四、五、六、七、九节；《左传·昭公二十年》晏子论「和如羹焉」、《昭公七年》「鬼有所归，乃不为厉」，见第二节与第六节；《诗经·桧风·匪风》「谁能烹鱼」，见第二节；《论语·雍也》「敬鬼神而远之」，见第十四节。<br />
+〔四〕内证：参本书第三十九章（神训引出万物）、第四十二章（负阴抱阳）、第五十一章（生而不有，长而不宰）、第五十二章（知子守母）、第五十五章（物壮则老）、第五十六章（玄同）、第五十七章（法令滋彰）、第五十八章（察察）、第五十九章（啬）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

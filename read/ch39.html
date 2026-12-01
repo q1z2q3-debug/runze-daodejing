@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三十九章｜昔之得一者</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch38.html" data-next="ch40.html"><h1 id="第三十九章昔之得一者">第三十九章｜昔之得一者</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第七章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+昔之得一者：天得一以清，
+</p>
+<p align="center">
+地得一以宁，神得一以灵，
+</p>
+<p align="center">
+谷得一以盈，万物得一以生，
+</p>
+<p align="center">
+侯王得一以为天下贞。
+</p>
+<p align="center">
+其致之：天无以清，将恐裂；
+</p>
+<p align="center">
+地无以宁，将恐废；
+</p>
+<p align="center">
+神无以灵，将恐歇；谷无以盈，将恐竭；
+</p>
+<p align="center">
+万物无以生，将恐灭；
+</p>
+<p align="center">
+侯王无以贵高，将恐蹶。
+</p>
+<p align="center">
+故贵以贱为本，高以下为基。
+</p>
+<p align="center">
+是以侯王自称孤、寡、不谷。
+</p>
+<p align="center">
+此非以贱为本邪？非乎？
+</p>
+<p align="center">
+故致数舆无舆。
+</p>
+<p align="center">
+不欲琭琭如玉，珞珞如石。
+</p>
+<hr />
+<h2 id="本章导读-38">本章导读</h2>
+<p>上一章讲的是「滑落」：道落了才讲德，德落了才讲仁，一层一层往下掉。<strong>这一章讲的是「撑住」：掉到最底下那一层，底下还有东西托着。</strong></p>
+<p>全章有一组字，是全书的骨架，也是本章最容易读漏的地方：</p>
+<p><strong>「谷」这个字在本章出现两次。一次是「谷得一以盈」，一次是「不谷」。</strong></p>
+<p><strong>一个是山谷，一个是「善」。同一个字形，一个字里的一条缝，一个字里的一句自谦。</strong></p>
+<p><strong>而老子把这两个「谷」放在同一章里，一个说「盈」，一个说「不」。</strong></p>
+<p><strong>再看那句常被轻轻带过的「故致数舆无舆」：十个人里有九个人把它读成「把车拆了数零件」，读得很顺，可「舆」这个字本义不是车轮车辕——是车厢。</strong></p>
+<p><strong>车厢是空的。</strong></p>
+<p><strong>数遍了轮、轴、辕，数不出那个空位。</strong></p>
+<p><strong>这一章真正的题眼，就在这个「数不出」上。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>一切立着的东西，都靠一个不显眼的部分托着；贵以贱为本，高以下为基。</p>
+<h2 id="本章原文-38">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+昔之得一者：天得一以清，地得一以宁，神得一以灵，谷得一以盈，万物得一以生，侯王得一以为天下贞。其致之：天无以清，将恐裂；地无以宁，将恐废；神无以灵，将恐歇；谷无以盈，将恐竭；万物无以生，将恐灭；侯王无以贵高，将恐蹶。故贵以贱为本，高以下为基。是以侯王自称孤、寡、不谷。此非以贱为本邪？非乎？故致数舆无舆。不欲琭琭如玉，珞珞如石。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本文字与通行本大体相同，唯「其致之」后帛书有「也」字（「其致之也」），「自称」作「自谓」。「致数舆无舆」一句，王弼本作「故致数舆无舆」，河上公本作「故致数车无车」，帛书本盖作「致数舆无舆」，诸本文字歧异而大义不异。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「一」，非数字之「一」，与「壹」为两字（详见第四节）。「贞」，《说文》「卜问也」——本义是问卜（详见第五节）。「神」，《说文》「天神，引出万物者也」。「歇」，《说文》「息也」，从欠，气尽而止。「蹶」，《说文》「僵也」。「贵」，《说文》「物不贱也」；「贱」，「贾少也」——贵贱本是一对价钱字。「本」，《说文》「木下曰本」；「基」，「墙始也」。「谷」两见：前为川谷，后为「不谷」之谷，通「穀」，训善。「舆」，《说文》「车舆也」，即车厢。「琭琭」，玉有光貌；「珞珞」，石坚貌，而字从玉。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>昔之得一者：天得一以清，地得一以宁，神得一以灵，谷得一以盈，万物得一以生，侯王得一以为天下贞。</td></tr>
+<tr class="even"><td>用</td><td>其致之：天无以清将恐裂，地无以宁将恐废，神无以灵将恐歇，谷无以盈将恐竭，万物无以生将恐灭。</td></tr>
+<tr class="odd"><td>落</td><td>贵以贱为本，高以下为基；不欲琭琭如玉，珞珞如石。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：一切立着的，都靠一个不显眼的部分托着。</p>
+<h2 id="一位置上一章讲怎么滑下去这一章讲下面还有东西">一、位置：上一章讲怎么滑下去，这一章讲下面还有东西</h2>
+<p>第三十八章是一条下坡路：<strong>道 → 德 → 仁 → 义 → 礼</strong>，一层比一层薄。</p>
+<p><strong>本章换了个方向，往下看。</strong></p>
+<p><strong>不看「再往下掉到哪儿」，看「掉到最底下，是什么在托着」。</strong></p>
+<p><strong>答案是「一」。</strong></p>
+<p><strong>但「一」在这本书里有一个麻烦：它太容易被读成「统一」。</strong></p>
+<p><strong>所以本章真正的难处不在「得一」，在「一」这个字本身。</strong> 全章六个「得一」讲得很齐整，一眼就看懂；难的是后面那三句：「贵以贱为本」「数舆无舆」「如玉如石」——<strong>这三句说的是同一件事：整全不在明面上。</strong></p>
+<p>一句分辨：<strong>「得一」不是得到什么，是不丢什么。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一只鼎的三条短腿">二、本章依托的社会背景：一只鼎的三条短腿</h2>
+<p><strong>一、最重的一件器，靠三条最短的腿站着。</strong></p>
+<p>公元前六〇六年，楚庄王伐陆浑之戎，兵至洛水，在周朝边境陈兵示威。</p>
+<p>《左传·宣公三年》记他做了一件事：<strong>「问鼎之大小轻重焉。」</strong></p>
+<p><strong>问的是周王室的九鼎——那不是一件铜器，是天下。</strong></p>
+<p>周大夫王孙满的回答，只有六个字是核心：<strong>「在德不在鼎。」</strong></p>
+<p><strong>二、这句话值得停一停，因为它说的正是本章的道理。</strong></p>
+<p><strong>楚王看见的是鼎：多大、多重、多贵。</strong> 王孙满看见的是鼎底下那三只脚，和脚底下那块地。</p>
+<p><strong>三、而青铜鼎的形制本身，就是一个绝好的实物注脚。</strong></p>
+<p><strong>看任何一件出土的大鼎：三足总是比腹浅，腹越深，足显得越短。</strong></p>
+<p><strong>一只几千斤的鼎，就站在三只短短的脚上；脚一断，鼎立刻塌下来，腹越重，塌得越彻底。</strong></p>
+<p><strong>四、这就是「高以下为基」的物证。</strong></p>
+<p><strong>不是比喻，是器物本身的比例。</strong> 越重的东西，接触地面的那部分越小、越不起眼。</p>
+<p><strong>而也正是在这个时代，诸侯开始不满足于「侯」这个位次：</strong></p>
+<p><strong>春秋的位次是公、侯、伯、子、男，「王」只有一个。到战国，诸侯纷纷称王，「侯王」才成为一个可以连读的词。</strong></p>
+<p><strong>「侯王」这两个字，本身就是「求贵高」的产物。</strong></p>
+<p>一句分辨：<strong>一只鼎教给人的事，比一部礼书还直：底下那三只脚，从来不写进铭文。</strong></p>
+<hr />
+<h2 id="三核心词专释十组一张表">三、核心词专释：十组，一张表</h2>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一</td>
+<td>非数字之「一」，与「壹」为两字</td>
+<td>一物内在的不散、不割、不互冲</td>
+</tr>
+<tr class="even">
+<td>得一</td>
+<td>得，不失</td>
+<td>守住这份整全，不是向外抓一个「一」</td>
+</tr>
+<tr class="odd">
+<td>清·宁</td>
+<td>清，水澄而后明；宁，安也</td>
+<td>天之气不浊，地之载不乱</td>
+</tr>
+<tr class="even">
+<td>灵</td>
+<td>神者，引出万物者也</td>
+<td>那股「引」的力还接得上，不断</td>
+</tr>
+<tr class="odd">
+<td>盈</td>
+<td>谷者，泉出通川</td>
+<td>有路可走，不是装满了</td>
+</tr>
+<tr class="even">
+<td>生</td>
+<td>生，进也，象草木出土</td>
+<td>自己接得下去，不靠人续</td>
+</tr>
+<tr class="odd">
+<td>贞</td>
+<td>「卜问也」</td>
+<td>天下拿它当那块龟甲：有事问它</td>
+</tr>
+<tr class="even">
+<td>裂·废·歇·竭·灭·蹶</td>
+<td>蹶，「僵也」</td>
+<td>六种断法：崩、塌、气尽、水断、绝、直挺挺倒下</td>
+</tr>
+<tr class="odd">
+<td>本·基</td>
+<td>本，木下；基，墙始</td>
+<td>树的下段与墙的头一块砖</td>
+</tr>
+<tr class="even">
+<td>孤·寡·不谷</td>
+<td>不谷之谷通「穀」，训善</td>
+<td>三个自称，一句「我不够格」</td>
+</tr>
+<tr class="odd">
+<td>数舆无舆</td>
+<td>舆，车厢</td>
+<td>数遍零件，数不出那个空位</td>
+</tr>
+<tr class="even">
+<td>琭琭·珞珞</td>
+<td>琭，玉有光；珞，石坚</td>
+<td>一个亮在外头，一个硬在里头</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这张表里最容易被看漏的是「得一」的「得」。</strong></p>
+<p><strong>「得」在这里不作「获得」讲，作「不失」讲。</strong></p>
+<p><strong>因为它对面那一组是「无以」——「天无以清」。</strong> 「无以」就是「没有东西可以拿来……」了。<strong>一边是守着不丢，一边是拿不出来了。这是同一个动作的正反面，不是得与失的两件事。</strong></p>
+<p>一句分辨：<strong>「得一」的对面不是「不得」，是「无以」——不是没得到，是拿不出了。</strong></p>
+<hr />
+<h2 id="四一不是壹一个封了口一个没有">四、「一」不是「壹」：一个封了口，一个没有</h2>
+<p>这是本章最关键的一处字。</p>
+<p><strong>「一」和「壹」，在先秦是两个不同的字。</strong></p>
+<p><strong>「壹」，《说文》「专壹也」——从壶，从吉。「壶」是把东西收进一个容器，「吉」是封口。</strong></p>
+<p><strong>所以「壹」这个字，画的是一个装满并封死的壶。</strong></p>
+<p><strong>而「一」，只是一道横。没有壶，没有盖。</strong></p>
+<p><strong>这就是本章的要害：老子要的那个「一」，是不封口的整全。</strong></p>
+<p><strong>封了口的整全，叫「壹」：所有东西收进一个壶，盖上盖子，摇一摇，一个声音。那是同质化。</strong></p>
+<p><strong>不封口的整全，叫「一」：六样东西——天、地、神、谷、万物、侯王——各自是各自，各自清、各自宁、各自灵、各自盈、各自生、各自贞。六种整全，不是同一种整全。</strong></p>
+<p><strong>这就是「一」的真义：不是「大家变成一个」，是「每一个都不散」。</strong></p>
+<p><strong>天得一，得天的那种整全；地得一，得地的那种整全。天的整全不会是地的整全，地的整全也成不了天的整全。</strong> 而它们都叫「得一」，因为「得一」说的不是内容，是<strong>状态：没有裂。</strong></p>
+<p>一句分辨：<strong>「壹」是把六个壶变成一个壶，「一」是六个壶都不裂。</strong></p>
+<hr />
+<h2 id="五贞本是卜问天下拿它当那块龟甲">五、「贞」本是「卜问」：天下拿它当那块龟甲</h2>
+<p>「侯王得一以为天下贞」。</p>
+<p><strong>「贞」这个字，今天都读作「坚贞」「贞节」，可它的本义完全不是这个。</strong></p>
+<p><strong>《说文》「贞，卜问也。」</strong></p>
+<p><strong>甲骨文里的「贞」，就是「卜」：一件事拿不定主意，烧一块龟甲，看那道裂纹往哪儿走，然后记下来：「贞：雨？贞：不雨？」</strong></p>
+<p><strong>所以「为天下贞」，不是「做天下的榜样」，不是「守天下的正道」。</strong></p>
+<p><strong>是「做天下的那块龟甲」。</strong></p>
+<p><strong>天下有拿不定的事，来问它；它答得出，因为它自己不裂。</strong></p>
+<p><strong>这个意思比「榜样」深得多：</strong></p>
+<p><strong>榜样是给人看的，看的人要模仿；龟甲是给人问的，问的人要的是准。</strong></p>
+<p><strong>而龟甲之所以准，只因为它自己没裂——裂了就占不出兆。</strong></p>
+<p><strong>这就把全章串起来了：六样东西「得一」，就是为了不裂；不裂，才能被问；被问，才叫「天下贞」。</strong></p>
+<p>一句分辨：<strong>「贞」不是硬，是准；准的底子，是不裂。</strong></p>
+<hr />
+<h2 id="六六个得一神是引出万物的那股引">六、六个「得一」：神是「引出万物」的那股引</h2>
+<p>「神得一以灵」。</p>
+<p><strong>「神」，《说文》「天神，引出万物者也」。</strong></p>
+<p><strong>这个解释很特别：神的本职不是「被供奉」，是「引出」。</strong></p>
+<p><strong>一股力，把万物从里头引出来。</strong></p>
+<p><strong>而「灵」，本义与「巫以降神」有关，说的是那股感通不断。</strong></p>
+<p><strong>所以「神得一以灵」，不是「神很灵验」，是「那股引的力还接得上」。</strong></p>
+<p><strong>接得上，就有东西不断被引出来；接不上，就停——下一句正好是「神无以灵，将恐歇」。</strong></p>
+<p><strong>「歇」，《说文》「息也」，从「欠」——「欠」是出气。歇，是一口气出完了，停在那儿。</strong></p>
+<p><strong>所以神的失败不是「不灵」，是「气尽」。</strong></p>
+<p>一句分辨：<strong>不是神不灵了，是那口气断了。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="39" data-stem="ch39a-liu-de-yi">
+<svg viewBox="0 0 380 448" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="得一不是得到什么，是不丢什么" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="448" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 九 章 · 得 一</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">六样东西，各自不裂</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">六种整全，不是一种整全。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">昔之得一者：天得一以清，地得一以宁，神得一以灵，</text>
+<text x="190" y="129" font-size="5.2" fill="#2F2A24" text-anchor="middle">谷得一以盈，万物得一以生，侯王得一以为天下贞。</text>
+<text x="40" y="144" font-size="6.0" fill="#6E6459" text-anchor="middle">名</text>
+<text x="126" y="144" font-size="5.2" fill="#4A5C55" text-anchor="middle">得一（守着的）</text>
+<text x="258" y="144" font-size="5.2" fill="#A2503B" text-anchor="middle">无以（拿不出的）</text>
+<line x1="24" y1="150" x2="338" y2="150" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="40" y="167" font-size="5.2" fill="#2F2A24" text-anchor="middle">天</text>
+<text x="58" y="167" font-size="6.0" fill="#4A5C55">得一以清</text>
+<text x="196" y="167" font-size="5.2" fill="#6E6459">无以清，将恐</text>
+<text x="330" y="168" font-size="9.2" fill="#A2503B" text-anchor="end">裂</text>
+<line x1="24" y1="176" x2="338" y2="176" stroke="#DCCBB0" stroke-width="0.5"/>
+<text x="40" y="194" font-size="5.2" fill="#2F2A24" text-anchor="middle">地</text>
+<text x="58" y="194" font-size="6.0" fill="#4A5C55">得一以宁</text>
+<text x="196" y="194" font-size="5.2" fill="#6E6459">无以宁，将恐</text>
+<text x="330" y="195" font-size="9.2" fill="#A2503B" text-anchor="end">废</text>
+<line x1="24" y1="203" x2="338" y2="203" stroke="#DCCBB0" stroke-width="0.5"/>
+<text x="40" y="221" font-size="5.2" fill="#2F2A24" text-anchor="middle">神</text>
+<text x="58" y="221" font-size="6.0" fill="#4A5C55">得一以灵</text>
+<text x="196" y="221" font-size="5.2" fill="#6E6459">无以灵，将恐</text>
+<text x="330" y="222" font-size="9.2" fill="#A2503B" text-anchor="end">歇</text>
+<line x1="24" y1="230" x2="338" y2="230" stroke="#DCCBB0" stroke-width="0.5"/>
+<text x="40" y="248" font-size="5.2" fill="#2F2A24" text-anchor="middle">谷</text>
+<text x="58" y="248" font-size="6.0" fill="#4A5C55">得一以盈</text>
+<text x="196" y="248" font-size="5.2" fill="#6E6459">无以盈，将恐</text>
+<text x="330" y="249" font-size="9.2" fill="#A2503B" text-anchor="end">竭</text>
+<line x1="24" y1="257" x2="338" y2="257" stroke="#DCCBB0" stroke-width="0.5"/>
+<text x="40" y="275" font-size="5.2" fill="#2F2A24" text-anchor="middle">万物</text>
+<text x="58" y="275" font-size="6.0" fill="#4A5C55">得一以生</text>
+<text x="196" y="275" font-size="5.2" fill="#6E6459">无以生，将恐</text>
+<text x="330" y="276" font-size="9.2" fill="#A2503B" text-anchor="end">灭</text>
+<line x1="24" y1="284" x2="338" y2="284" stroke="#DCCBB0" stroke-width="0.5"/>
+<text x="40" y="302" font-size="5.2" fill="#2F2A24" text-anchor="middle">侯王</text>
+<text x="58" y="302" font-size="6.0" fill="#4A5C55">得一以为天下贞</text>
+<text x="196" y="302" font-size="5.2" fill="#6E6459">无以贵高，将恐</text>
+<text x="330" y="303" font-size="9.2" fill="#A2503B" text-anchor="end">蹶</text>
+<line x1="24" y1="311" x2="338" y2="311" stroke="#DCCBB0" stroke-width="0.5"/>
+<rect x="20" y="324" width="340" height="50" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="341" font-size="5.2" fill="#2F2A24" text-anchor="middle">「一」不是把六样并成一样，是六样各自不裂：</text>
+<text x="190" y="355" font-size="5.2" fill="#6E6459" text-anchor="middle">天得天的整全，地得地的整全，各清、各宁、各灵、各盈、各生、各贞。</text>
+<text x="190" y="368" font-size="5.2" fill="#A2503B" text-anchor="middle">「得一」的反面不是「不得」，是「无以」——不是没得到，是拿不出了。</text>
+<line x1="20" y1="386" x2="360" y2="386" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="400" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="416" font-size="8.4" fill="#2F2A24">「壹」是装满封口的壶；「一」只是一道横，没有盖。</text>
+<text x="20" y="432" font-size="8.4" fill="#2F2A24">「得一」的对面不是「不得」，是「无以」——不是没得到，是拿不出了。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「六、六个「得一」：神是「引出万物」的那股引」</i><b>六样东西，各自不裂</b>读图一句：「壹」是装满封口的壶；「一」只是一道横，没有盖。</figcaption>
+</figure>
+<h2 id="七六个无以蹶是直挺挺倒下">七、六个「无以」：蹶，是直挺挺倒下</h2>
+<p>六样东西各有各的断法，老子给每一个都配了一个字，一个都不重复：</p>
+<p><strong>裂（天）· 废（地）· 歇（神）· 竭（谷）· 灭（物）· 蹶（侯王）。</strong></p>
+<p><strong>这六个字里，「蹶」最狠。</strong></p>
+<p><strong>《说文》「蹶，僵也」——不是跌倒，是「僵」：直挺挺地倒下去。</strong></p>
+<p><strong>一个站得最高的东西，倒下来的时候最直。</strong></p>
+<p><strong>而它为什么倒得最直？因为它站得最高，重心最远，一旦脚底没了，落下去的路最长。</strong></p>
+<p><strong>这就解释了本章的次序：六个「无以」里，前五个都是「物」的崩坏，最后一个是「人」的崩坏，而且是「贵高」者的崩坏。</strong></p>
+<p><strong>老子把最重的一击留在了最后。</strong></p>
+<p>一句分辨：<strong>天裂是崩，侯王是僵；一个碎，一个直。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="39" data-stem="ch39b-di-xia-san-zhi-jiao">
+<svg viewBox="0 0 380 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一切立着的东西，都靠一个不显眼的部分立着" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="612" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 九 章 · 托 底</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">底下那三只脚</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">整全不在明面上。</text>
+<text x="24" y="120" font-size="5.2" fill="#2F2A24">一 · 鼎：贵的那一头，靠贱的那一头立着</text>
+<ellipse cx="74" cy="170" rx="40" ry="24" fill="#F2EADA" stroke="#2F2A24" stroke-width="1"/>
+<path d="M46,150 L46,138 L56,138" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M102,150 L102,138 L92,138" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="52" y1="192" x2="52" y2="206" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="74" y1="192" x2="74" y2="206" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="96" y1="192" x2="96" y2="206" stroke="#2F2A24" stroke-width="1.4"/>
+<text x="74" y="174" font-size="5.2" fill="#A2503B" text-anchor="middle">贵 · 高</text>
+<text x="74" y="218" font-size="5.8" fill="#6E6459" text-anchor="middle">贱 · 下（三只短足）</text>
+<text x="150" y="142" font-size="5.2" fill="#2F2A24">三千斤的鼎，站在三只短短的脚上。</text>
+<text x="150" y="156" font-size="5.2" fill="#2F2A24">足一断，腹立刻塌；腹越重，塌得越彻底。</text>
+<text x="150" y="170" font-size="5.2" fill="#6E6459">越重的东西，落地的那一部分越小、越不起眼，</text>
+<text x="150" y="182" font-size="5.2" fill="#6E6459">也从来不写进铭文。</text>
+<text x="150" y="200" font-size="5.2" fill="#A2503B">故贵以贱为本，高以下为基。</text>
+<text x="24" y="246" font-size="5.2" fill="#2F2A24">二 · 舆：数遍零件，数不出那个空位</text>
+<rect x="50" y="264" width="68" height="34" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="50" y1="264" x2="118" y2="264" stroke="#DCCBB0" stroke-width="1"/>
+<rect x="64" y="270" width="40" height="22" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="5 4"/>
+<text x="84" y="283" font-size="6.0" fill="#A2503B" text-anchor="middle">空位</text>
+<circle cx="66" cy="308" r="12" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="66" cy="308" r="3" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="118" y1="294" x2="146" y2="294" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="50" y1="298" x2="118" y2="298" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="66" y="326" font-size="5.2" fill="#6E6459" text-anchor="middle">轮</text>
+<text x="132" y="304" font-size="5.2" fill="#6E6459" text-anchor="middle">辕</text>
+<text x="56" y="292" font-size="5.2" fill="#6E6459">辐</text>
+<text x="150" y="268" font-size="5.2" fill="#2F2A24">「舆」是车厢——装人的那个空位，不是车轮车辕。</text>
+<text x="150" y="282" font-size="5.2" fill="#2F2A24">轮、轴、辕、辐，数得再准，也数不出那个空位；</text>
+<text x="150" y="296" font-size="5.2" fill="#2F2A24">空位不在零件里。这就是「数舆无舆」。</text>
+<text x="150" y="312" font-size="5.2" fill="#6E6459">分析能把「有」拆到极细，拆不出「无」。</text>
+<text x="150" y="330" font-size="5.2" fill="#A2503B">数得清的是零件，数不清的才是那辆车。</text>
+<text x="24" y="378" font-size="5.2" fill="#2F2A24">三 · 玉与石：一块要借光，一块不用</text>
+<ellipse cx="60" cy="428" rx="16" ry="12" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="66.2" y1="414.8" x2="68.6" y2="409.2" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="74.7" y1="420.0" x2="80.5" y2="416.5" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="78.0" y1="428.0" x2="85.0" y2="428.0" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="74.7" y1="436.0" x2="80.5" y2="439.5" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="66.2" y1="441.2" x2="68.6" y2="446.8" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="56.9" y1="414.2" x2="55.7" y2="408.3" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="53.8" y1="441.2" x2="51.4" y2="446.8" stroke="#A2503B" stroke-width="0.6"/>
+<text x="60" y="454" font-size="5.6" fill="#A2503B" text-anchor="middle">玉 · 琭琭</text>
+<path d="M104,422 L114,414 L128,420 L132,432 L122,441 L106,436 Z" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="118" y="454" font-size="5.6" fill="#6E6459" text-anchor="middle">石 · 珞珞（字从玉）</text>
+<text x="150" y="406" font-size="5.2" fill="#2F2A24">「琭琭」不是玉，是玉的光；光要照，照的人一走就没了。</text>
+<text x="150" y="420" font-size="5.2" fill="#2F2A24">「珞」这个字本身从玉——那块石头不必去做玉。</text>
+<text x="150" y="434" font-size="5.2" fill="#A2503B">玉的体面是别人给的，石的体面是自己有的。</text>
+<text x="150" y="450" font-size="5.2" fill="#4A5C55">不欲琭琭如玉，珞珞如石。</text>
+<rect x="20" y="474" width="340" height="48" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="490" font-size="5.2" fill="#2F2A24" text-anchor="middle">本是不动的，基是不空的；根断了树死，砖抽了墙倒。</text>
+<text x="190" y="506" font-size="5.2" fill="#6E6459" text-anchor="middle">这一章不是叫人往下走，是叫人知道自己在什么上头站着。</text>
+<text x="190" y="518" font-size="5.2" fill="#A2503B" text-anchor="middle">知道了，就不用怕低；不知道，才要一直往高里垫。</text>
+<line x1="20" y1="534" x2="360" y2="534" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="548" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="564" font-size="8.4" fill="#2F2A24">数得清的是零件，数不清的才是那辆车。</text>
+<text x="20" y="580" font-size="8.4" fill="#2F2A24">玉的体面是别人给的，石的体面是自己有的。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、六个「无以」：蹶，是直挺挺倒下」</i><b>底下那三只脚</b>读图一句：数得清的是零件，数不清的才是那辆车。</figcaption>
+</figure>
+<h2 id="八谷与不谷一个字形的两条缝">八、「谷」与「不谷」：一个字形的两条缝</h2>
+<p>全章最妙的一处，是那个重复出现的字。</p>
+<p><strong>「谷得一以盈」的「谷」，是川谷。《说文》「泉出通川为谷」——谷是水的出口。</strong></p>
+<p><strong>所以「谷得一以盈」，不是「山谷装满了水」，是「水有路可走」。</strong></p>
+<p><strong>山谷的「盈」，从来不是蓄，是流。</strong></p>
+<p><strong>而后面「侯王自称孤、寡、不谷」的「谷」，是另一个字：「穀」，训善。</strong></p>
+<p><strong>「不谷」就是「不善」——我不够格。</strong></p>
+<p><strong>同一个字形，一个在说「水有路」，一个在说「我不够」。</strong></p>
+<p><strong>老子把它们放进同一章，中间只隔了几行。</strong></p>
+<p><strong>这不是巧合，这是本章的机关：</strong></p>
+<p><strong>山谷之所以能盈，正因为它低、它空、它让水从自己身上过去。</strong><br />
+<strong>侯王之所以能贵，正因为他自称「不善」、把自己放在那个低处。</strong></p>
+<p><strong>一个「谷」讲了物理，一个「谷」讲了礼制；而两者说的是同一件事。</strong></p>
+<p>一句分辨：<strong>山谷不蓄水，所以常有水；侯王不说自己善，所以常在其位。</strong></p>
+<hr />
+<h2 id="九贵贱本是价钱字本是树根基是头一块砖">九、贵贱本是价钱字；本是树根，基是头一块砖</h2>
+<p>「故贵以贱为本，高以下为基。」</p>
+<p><strong>先说贵贱。</strong></p>
+<p><strong>「贵」，《说文》「物不贱也」；「贱」，「贾少也」——「贾」就是价。</strong></p>
+<p><strong>两个字本来都是市面上的话：一个标价高，一个标价低。</strong></p>
+<p><strong>所以「贵以贱为本」，直译过来是：标价高的东西，本在标价低的那一头。</strong></p>
+<p><strong>这不是道德劝谕，是一个结构的观察。</strong> 玉贵，可玉出自石；米贵，可米出自土。<strong>凡是贵的，都能追到一样不贵的东西上去。</strong></p>
+<p><strong>再说本、基。</strong></p>
+<p><strong>「本」，《说文》「木下曰本」——树的下段，画在「木」字底下加一横。</strong></p>
+<p><strong>「基」，《说文》「墙始也」——砌墙的第一块砖。</strong></p>
+<p><strong>一个「本」，是长出来的：树自己往下扎。</strong><br />
+<strong>一个「基」，是砌起来的：人要一块一块垒。</strong></p>
+<p><strong>老子把两个字并排：「贵以贱为本」用「本」，「高以下为基」用「基」。</strong></p>
+<p><strong>贵的那一头，是自然长出来的根；高的那一头，是人砌起来的地基。</strong></p>
+<p><strong>一个不能换，一个不能省。</strong></p>
+<p>一句分辨：<strong>本是不动的，基是不空的；根断了树死，砖抽了墙倒。</strong></p>
+<hr />
+<h2 id="十数舆无舆舆是车厢那个空位数不出来">十、「数舆无舆」：舆是车厢，那个空位数不出来</h2>
+<p>这一句各本文字小有出入（「舆」一作「车」，「致数」一作「致之数」），大义一致。<strong>要紧的是「舆」这个字。</strong></p>
+<p><strong>「舆」，《说文》「车舆也」——车厢。</strong></p>
+<p><strong>不是车轮，不是车辕，不是车轴。是那个装人的空位。</strong></p>
+<p><strong>所以「致数舆无舆」，不是「把车拆成零件就看不见车」这么笼统。它更狠一层：</strong></p>
+<p><strong>你把轮、轴、辕、辐一样一样数清楚，数得再准，也数不出那个空位。</strong></p>
+<p><strong>因为那个空位不在零件里。</strong></p>
+<p><strong>这与本书第一章的杯喻是同一件事：</strong></p>
+<p><strong>杯壁是「有」，虚位是「无」；「有之以为利，无之以为用」。</strong></p>
+<p><strong>车厢的用，正在其空。</strong></p>
+<p><strong>而「数」这个动作，恰好只能数「有」。</strong> 你能数辐条，数不出辐条之间的空；能数条款，数不出条款之间的那个「不」。</p>
+<p><strong>所以这一句不是反对分析，是划出分析的边界：</strong></p>
+<p><strong>分析能把「有」拆到极细，拆不出「无」；而「无」才是那个东西成其为东西的地方。</strong></p>
+<p><strong>再往深一层：这也是「得一」的反面教材。</strong></p>
+<p><strong>「一」不在任何一个零件上，可它一散，车就不是车了。</strong></p>
+<p>一句分辨：<strong>数得清的是零件，数不清的才是那辆车。</strong></p>
+<hr />
+<h2 id="十一玉与石珞这个字本身就带玉旁">十一、玉与石：「珞」这个字，本身就带玉旁</h2>
+<p>「不欲琭琭如玉，珞珞如石。」</p>
+<p><strong>「琭琭」是玉有光的样子——注意，不是玉本身，是玉的「光」。</strong></p>
+<p><strong>老子拒绝的不是玉，是那个「琭琭」。</strong></p>
+<p><strong>再看「珞珞」。</strong></p>
+<p><strong>「珞」这个字，从「玉」。</strong></p>
+<p><strong>也就是说，老子用来指「石头」的那个字，本身隶于玉部。</strong></p>
+<p><strong>这个细节，值得停一下：</strong></p>
+<p><strong>那块石头，不需要去做玉。它的字里已经有玉。</strong></p>
+<p><strong>而玉要「琭琭」，得靠光；石要「珞珞」，只靠硬。</strong></p>
+<p><strong>光是要照的，硬是不用照的。</strong></p>
+<p><strong>这一句因此不是「我宁愿差一点」，是「我不用借光也有东西」。</strong></p>
+<p>一句分辨：<strong>玉的体面是别人给的，石的体面是自己有的。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="39" data-stem="ch39c-yu-yu-shi">
+<svg viewBox="0 0 380 608" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不欲琭琭如玉，珞珞如石" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="608" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 九 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">玉 与 石</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">其致之：天无以清将恐裂，地无以宁将恐发。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">「琭琭」，玉有光泽的样子；「珞珞」，石坚硬粗砺的样子。全书末一句落到这两样东西上。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459">玉贵而脆，石贱而坚：一个被捧着，一个被用着。</text>
+<text x="24" y="152" font-size="5.0" fill="#4A5C55">一、如玉：被供着，也怕碎</text>
+<rect x="26" y="164" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="276" x2="340" y2="276" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="112" y="248" width="112" height="8" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="120" y1="256" x2="120" y2="276" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="216" y1="256" x2="216" y2="276" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M126,248 q8,-6 16,0 q8,-6 16,0 q8,-6 16,0 q8,-6 16,0 q8,-6 16,0" fill="none" stroke="#C69E8A" stroke-width="0.8"/>
+<path d="M142,246 q-8,-40 26,-46 q34,-6 26,46 Z" fill="#E3EEE6" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M150,238 q-4,-26 18,-30" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+<text x="154" y="230" font-size="5.0" fill="#6E8C78" text-anchor="middle">玉</text>
+<path d="M182,208 l-6,14 l5,10 l-4,12" fill="none" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="58" y="214" font-size="4.0" fill="#A2503B">一碰就裂</text>
+<text x="272" y="222" font-size="4.5" fill="#A2503B">贵</text>
+<text x="272" y="234" font-size="4.0" fill="#8A7C69">人人捧你</text>
+<text x="272" y="246" font-size="4.0" fill="#8A7C69">也人人怕你碎</text>
+<text x="190" y="292" font-size="4.5" fill="#2F2A24" text-anchor="middle">琭琭：光滑、体面、不能落地——它的贵，是不敢碰</text>
+<text x="24" y="322" font-size="5.0" fill="#4A5C55">二、如石：被踩着，可承得住</text>
+<rect x="26" y="334" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="450" x2="340" y2="450" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="150" y="354" width="56" height="66" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="163" y1="358" x2="163" y2="416" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="193" y1="358" x2="193" y2="416" stroke="#C9B79A" stroke-width="0.5"/>
+<path d="M134,420 L222,420 L228,450 L128,450 Z" fill="#D9CFBB" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M142,430 q10,4 20,-2 M186,434 q10,4 22,-3 M150,442 q16,4 30,-2" fill="none" stroke="#B4A78D" stroke-width="0.5"/>
+<text x="178" y="440" font-size="4.6" fill="#8A7C69" text-anchor="middle">础</text>
+<line x1="178" y1="368" x2="178" y2="416" stroke="#8A7C69" stroke-width="0.7" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+<text x="246" y="374" font-size="4.0" fill="#8A7C69">整座屋</text>
+<text x="246" y="386" font-size="4.0" fill="#8A7C69">都压在它身上</text>
+<text x="190" y="466" font-size="4.5" fill="#2F2A24" text-anchor="middle">珞珞：粗、硬、被踩着——它的贱，是承得住</text>
+<line x1="24" y1="482" x2="356" y2="482" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="490" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="506" font-size="4.8" fill="#2F2A24" text-anchor="middle">贵以贱为本，高以下为基——最底下那一块，撑着上面全部。</text>
+<text x="190" y="519" font-size="4.6" fill="#4A5C55" text-anchor="middle">宁做那块被踩着的石头，不做那块被捧着的玉。</text>
+<line x1="20" y1="536" x2="360" y2="536" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="550" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="566" font-size="8.4" fill="#2F2A24">玉贵而脆，石贱而坚。</text>
+<text x="20" y="582" font-size="8.4" fill="#2F2A24">宁做那块被踩着的石头，不做那块被捧着的玉。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十一、玉与石：「珞」这个字，本身就带玉旁」</i><b>玉与石</b>读图一句：玉贵而脆，石贱而坚。</figcaption>
+</figure>
+<h2 id="十二与第二十至三十八章的闭环">十二、与第二十至三十八章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>无分无形，不可定名</td>
+<td>一，是它第一次落成整全</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一、守朴、知止</td>
+<td>不散</td>
+</tr>
+<tr class="odd">
+<td>侯王</td>
+<td>自称孤寡不谷，贵以贱为本</td>
+<td>天下贞</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>数舆而不执零件，珞珞如石</td>
+<td>内整而外朴</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>求贵高，执分别，雕琢如玉</td>
+<td>裂、废、歇、竭、灭、蹶</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，曲全洼盈。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：果而勿强。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止，朴虽小。<br />
+第三十三章：自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，执的是自己。<br />
+第三十六章：微明观往复，守渊藏器。<br />
+第三十七章：守无为，以朴镇躁，归静而自正。<br />
+第三十八章：辨德仁义礼次第，舍华取实。</p>
+<p>本章：<strong>明「得一」，知贵高托于卑下，不执分别之智，不慕玉之光，安守石之实。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·常人</td>
+<td>追贵高、追光鲜；把事物拆成标签来评判，越评越散；把自己雕成一块玉，等人来看</td>
+</tr>
+<tr class="even">
+<td>治流·儒者</td>
+<td>修德以显，佩玉比德，以身为范，让人看见并效法</td>
+</tr>
+<tr class="odd">
+<td>体道·守朴者</td>
+<td>守其不裂；知显处必有托底；不数零件，不用借光</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十三儒道校准-3">十三、儒道校准</h2>
+<p><strong>一、儒家确实以玉比德，这不是空话。</strong></p>
+<p>《礼记·聘义》记孔子答弟子问，列玉之德：<strong>「温润而泽，仁也；缜密以栗，知也；廉而不刿，义也；垂之如坠，礼也；叩之其声清越而长，乐也；瑕不掩瑜，瑜不掩瑕，忠也。」</strong></p>
+<p><strong>注意这段比的都是什么：温润、缜密、有棱而不割人、瑕瑜互不遮掩。</strong></p>
+<p><strong>这些全是玉的「内质」，没有一条是玉的价钱。</strong></p>
+<p><strong>二、所以这里要挡一手：儒家不是「以贵为德」。</strong></p>
+<p><strong>它比的是玉的质地，不是玉的身价；讲的是「君子无故玉不去身」，佩玉是为了让人听见自己走路的声音有节——这是自省，不只是炫耀。</strong></p>
+<p><strong>三、那老子在反对什么？</strong></p>
+<p><strong>反对「琭琭」——那个光。</strong></p>
+<p><strong>更准确地说是：反对把自己交给那个光。</strong> 一旦你的分量来自「有人看」，看的人一走，你就不成立了。</p>
+<p><strong>儒家：比德于玉，让德有形可见，人可效法。</strong><br />
+<strong>老子：不取玉之光，只取石之实；形不必可见，分量在自己身上。</strong></p>
+<p><strong>四、而两者的分歧，落在一个更实的地方：</strong></p>
+<p><strong>儒家相信「被人看见」是德行的必要条件——德不孤，必有邻；一盏灯要放在高处。</strong><br />
+<strong>老子怀疑这个条件——灯放在高处，风也最大；而且灯一旦习惯被看，就忘了自己本来会发光。</strong></p>
+<p>一句收束：<strong>一个说「你要亮」，一个说「你不必亮，硬着就行」。</strong></p>
+<hr />
+<h2 id="十四避坑要点-3">十四、避坑要点</h2>
+<ol type="1">
+<li><strong>把「一」读成数字，或读成「统一」。</strong> 本章的「一」不与「壹」同字：<strong>「壹」是装满封口的壶，「一」只是一道横，没有盖。</strong></li>
+<li><strong>把「得一」读成「得到了一个东西」。</strong> 「得」在此作「不失」讲，对面是「无以」——<strong>不是没得到，是拿不出了。</strong></li>
+<li><strong>把「得一」读成「六样东西变成一样」。</strong> 天得天的整全，地得地的整全；<strong>六种整全，不是一种整全。</strong></li>
+<li><strong>把「贞」读成坚贞、榜样。</strong> 《说文》「卜问也」；<strong>「为天下贞」是「做天下的那块龟甲」——答得准，因为自己不裂。</strong></li>
+<li><strong>把「谷得一以盈」读成「山谷里积满了水」。</strong> 谷是水的出口；<strong>它的盈是流，不是蓄。</strong></li>
+<li><strong>把「不谷」的「谷」读成山谷。</strong> 那是「穀」，训善；<strong>同一个字形，一个字说水有路，一个字说我不够格。</strong></li>
+<li><strong>把「贵以贱为本」读成道德劝谕（要谦卑）。</strong> 贵贱本是价钱字；<strong>这一句是结构观察：凡贵的，都能追到一样不贵的上头。</strong></li>
+<li><strong>把「致数舆无舆」读成「拆了车就没车」。</strong> 「舆」是车厢，是那个空位；<strong>数得清零件，数不出空位——这才是「一」不在任何零件上的意思。</strong></li>
+<li><strong>把「珞珞如石」读成「我甘愿差一点」。</strong> 「珞」字从玉；<strong>那块石头的字里已经有玉，它不需要借光。</strong></li>
+<li><strong>把本章读成「讲抱一」。</strong> 抱一是第二十二章的事；<strong>本章讲的是「一」怎么散——散在数，散在求贵高，散在借光。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+贵以贱为本：立着的，都靠下面那层不显眼的托着。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+「不谷」的自谦，是把那个空位留着，不站满。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+数遍轮、轴、辕，数不出车厢里那个空位。</p>
+</blockquote>
+<h2 id="十五本章结语-3">十五、本章结语</h2>
+<p>这一章最容易被读成一篇「谦卑颂」：要低调、要居下、要自称不够。</p>
+<p><strong>可它其实是一篇结构学。</strong></p>
+<p><strong>它说的是：一切立着的东西，都靠一个不显眼的部分立着。</strong></p>
+<p><strong>鼎靠三只短足，树靠看不见的根，墙靠最底下的那块砖，车厢靠里头那个空位。</strong></p>
+<p><strong>而人最容易做的事，是把这些统统忘掉，只记自己立着。</strong></p>
+<p><strong>于是全章给出六种忘掉之后的死法，一种比一种直：裂、废、歇、竭、灭、蹶。</strong></p>
+<p><strong>最后那个「蹶」，是「僵」——站得最高的那个，倒得最直。</strong></p>
+<p><strong>所以这一章不是叫人往下走，是叫人知道自己在什么上头站着。</strong></p>
+<p><strong>知道了，就不用怕低；不知道，才要一直往高里垫。</strong></p>
+<p>一句收束：<strong>「一」不是把六样东西并成一样，是六样东西各自不裂；而它们之所以不裂，是因为各自都记得自己底下那三只脚。</strong></p>
+<hr />
+<h2 id="本章金句-38">本章金句</h2>
+<blockquote>
+<p>「壹」是装满封口的壶；「一」只是一道横，没有盖。</p>
+<p>「得一」的对面不是「不得」，是「无以」——不是没得到，是拿不出了。</p>
+<p>「贞」不是硬，是准；准的底子，是不裂。</p>
+<p>不是神不灵了，是那口气断了。</p>
+<p>天裂是崩，侯王是僵；一个碎，一个直。</p>
+<p>山谷不蓄水，所以常有水；侯王不说自己善，所以常在其位。</p>
+<p>本是不动的，基是不空的；根断了树死，砖抽了墙倒。</p>
+<p>数得清的是零件，数不清的才是那辆车。</p>
+<p>玉的体面是别人给的，石的体面是自己有的。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>立着的，都靠下面那层托着。</td></tr>
+<tr class="even"><td>行</td><td>今天对托着你的那件事，说一句谢。</td></tr>
+<tr class="odd"><td>归</td><td>贵以贱为本，高以下为基。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-38">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三十九章｜深度修订定稿</p>
+<p>帛书原文：昔之得一者：天得一以清，地得一以宁，神得一以灵，谷得一以盈，万物得一以生，侯王得一以为天下贞。其致之也，谓天无以清，将恐裂；地无以宁，将恐废；神无以灵，将恐歇；谷无以盈，将恐竭；万物无以生，将恐灭；侯王无以贵高，将恐蹶。故贵以贱为本，高以下为基。是以侯王自谓孤、寡、不谷。此非以贱为本邪？非乎？故致数舆无舆。不欲琭琭如玉，珞珞如石。</p>
+<p>王弼通行本：昔之得一者：天得一以清，地得一以宁，神得一以灵，谷得一以盈，万物得一以生，侯王得一以为天下贞。其致之，天无以清，将恐裂；地无以宁，将恐废；神无以灵，将恐歇；谷无以盈，将恐竭；万物无以生，将恐灭；侯王无以贵高，将恐蹶。故贵以贱为本，高以下为基。是以侯王自称孤、寡、不谷。此非以贱为本邪？非乎？故致数舆无舆。不欲琭琭如玉，珞珞如石。</p>
+<p>承接脉络：三十八章点破道、德、仁、义、礼层层滑落，区分「本实」与「浮华」，警惕前识机巧。本章回溯万物存续的底层支撑，把「一」作为核心枢纽；它不是道本身，是道落向万物之后，维系事物整全、不散乱的统一秩序。同时本章有一层极易被浅读的转折：很多人只看见“抱一”，却忽略「贵以贱为本、高以下为基」是抱一的内在条件；又以“数舆无舆”破除分别智，最后以玉与石，收束全篇取舍。</p>
+<p>本章核心关键词：一、得一、清、宁、灵、盈、生、贞、裂、废、歇、竭、灭、蹶、本、基、孤、寡、不谷、致数舆无舆、琭琭如玉、珞珞如石</p>
+<p><strong>一、本章定位</strong></p>
+<p>四十二章有言「道生一」，道是无分、无形、不可定名的本源；一，是第一次显化出来的整全统一性，是万物能够自持的边界与秩序。</p>
+<p>本章不是讲“去追求一个叫一的东西”，而是讲：任何存在，能够稳定运转，都在于它没有被过度割裂、扰动、向外攀缘，守住自身内在的整全，即是得一。</p>
+<p>本章有三层递进义理：</p>
+<p>第一层：正观——万物得一则成，保有自身本然功用；</p>
+<p>第二层：反观——万物失一则散，内在整全一旦断裂，自身就走向崩坏；</p>
+<p>第三层：落实——贵高的存在，它的支撑根基恰恰在卑下之处；分别拆解会消解整全；行者取舍，不慕光华，安守朴厚。</p>
+<p>这里需要一个关键辨析：</p>
+<p>「得一」不等于强行把万物捏合成一模一样。一不是同质化，是内在的自洽、统一、不撕裂。万物各有其性，各守自身的一，不是变成同一个模样。这和“合”有本质区别，也呼应我们之前的讨论：和是差异共存、内在共振，不是抹平边界。</p>
+<p><strong>二、核心词专释</strong></p>
+<p>一：道所生的整全秩序，是一物内在的统一、自洽、不分裂的本态；不是数量上的一，是不散、不割裂、不相互冲突的内在整体性。</p>
+<p>得一：事物守住这份内在整全，不被外在分别、欲望、扰动撕碎，顺其本序而运行。不是向外抓取一个“一”，是不丢失本有的整全。</p>
+<p>清：天的本态，清朗无浊，气机稳定，不纷乱崩离。</p>
+<p>宁：地的本态，沉静安稳，承载有序，不震荡倾覆。</p>
+<p>灵：神的本态，感通绵绵，动静相续，不会耗散断绝。</p>
+<p>盈：河谷的本态，虚而能纳，源流不绝，生机充盈。</p>
+<p>生：万物的本态，生生接续，自有化育的节律。</p>
+<p>贞：正、安定、持守正轨，天下万物各归其位，不妄动离序。</p>
+<p>裂、废、歇、竭、灭、蹶：失一之后的状态。内在统一瓦解，原本的功用根基消失，走向崩毁、停息、倾覆。</p>
+<p>本：根源、赖以生发的依托；基：托举、承载的底层支撑。本偏向内在根源，基偏向底层承载。</p>
+<p>孤、寡、不谷：上古侯王的自谓。孤、寡，谓寡德之人；不谷，不善。不是自贬求怜悯，是主动不执“贵高”的名分，自觉扎根于卑下之基，不脱离承载自己的底层。</p>
+<p>致数舆无舆：把一辆车拆开，逐一细数辐、毂、轮、轴、辕等各个部件，执着于每一个分立的局部，就再也看不见作为整体的“舆”。分别、拆解、标签化、孤立看待局部，是打散“一”的方式。这是对前识、碎片化认知的警示。</p>
+<p>琭琭如玉：玉，质地温润、光华外露，被世人珍视、追捧，是众人所向往的贵相、华相。受人雕琢、被人评判、依附外在价值。</p>
+<p>珞珞如石：粗硬顽石，不加修饰，不起眼，居于低处，不被人追捧；质地稳定厚重，不刻意向外彰显，安住自身本然，是实相。</p>
+<p><strong>三、逐句深度贯通解读</strong></p>
+<p>昔之得一者：天得一以清，地得一以宁，神得一以灵，谷得一以盈，万物得一以生，侯王得一以为天下贞。</p>
+<p>自古以来，凡能够守住内在整全的，各成其本然之态。</p>
+<p>天守住内在秩序，气机清朗；地守住内在秩序，安稳承载；神守住内在整全，感通不绝；河谷守住虚纳之整，所以源源充盈；万物守住自身生机的统一节律，所以生生不息；治理者守住这份整全之道，天下万物便各安其位、归于正定。</p>
+<p>这里的主语，是万物自身的本序，不是外力强加的统一。不是天被道管制，而是天不离它自身的整全，即是得一。</p>
+<p>其致之也，谓天无以清，将恐裂；地无以宁，将恐废；神无以灵，将恐歇；谷无以盈，将恐竭；万物无以生，将恐灭；侯王无以贵高，将恐蹶。</p>
+<p>顺着这个道理反向推究：一旦失去内在的整全，原本的本态就维持不住。</p>
+<p>天不能维持清朗有序，气机紊乱，便有崩裂之危；地不能安宁承载，震荡失序，便会废坏；神不能保持绵绵感通，耗散无度，灵妙便停息；河谷不能维持虚纳的整体，水源枯竭；万物生机的节律撕裂，生机断绝；侯王只执着高位华贵，脱离底层根基，失去支撑，必然倾覆。</p>
+<p>这里的危，不是外来的灾祸，是内在整全性消散之后，事物自身的结构自然瓦解。</p>
+<p>故贵以贱为本，高以下为基。是以侯王自谓孤、寡、不谷。此非以贱为本邪？非乎？</p>
+<p>由此生出一条核心的体证：一切尊贵，它的根源在卑下；一切高位，它的承载根基在低下。</p>
+<p>贵，是显出来的表象；贱，是托住它的底层。没有底层承载，高位无处安放。</p>
+<p>上古侯王看透这一层，所以用孤、寡、不谷自称。不是故作谦卑的表演，是心念上不攀附“贵高”这个标签，时时记得自己依托于卑下的根基。</p>
+<p>这和前面知雄守雌、守柔的脉络一脉相通：看见显相背后的支撑，不执显相。</p>
+<p>重要辨析：不是推崇卑贱，不是刻意去求卑下；是高位者不可脱离支撑自己的底层，不可把贵高当成独立、自足的东西。贵高本身没有独立的自性，它依托在下而成立。</p>
+<p>故致数舆无舆。</p>
+<p>车，是一个整体。当我们把它拆成一个个零件，逐个分辨、定义、评判，只盯着局部，那个名为“车”的整体就消失了。</p>
+<p>这是认知层面的警示：人的前识、分别、拆解、贴标签，是打散“一”的主要方式。</p>
+<p>我们习惯于拆分、分类、评判，在细碎的分别里面，丢失事物内在的整全。承接三十八章“前识者，道之华，而愚之首也”。</p>
+<p>微明，是静观整体的往复；前识，是主动拆解分别，割裂整全。</p>
+<p>不欲琭琭如玉，珞珞如石。</p>
+<p>所以守道的行者，不向往美玉那样光华鲜亮、受人珍爱、被人雕琢品评的样子。</p>
+<p>宁愿如粗朴顽石，沉静厚重，居于低处，不加修饰，不向外求取别人的珍视，安住自己本来的质地。</p>
+<p>玉是华，是被价值定义、被人追捧的显相；石是实，是不依靠外在评判、自守本一的本根。</p>
+<p>对应三十八章：居其厚而不居其薄，居其实而不居其华。</p>
+<p><strong>四、全书闭环（联动前文）</strong></p>
+<ol type="1">
+<li><p>道境：道生一；一为万物内在整全秩序；得一则自持，失一则崩散；贵依托贱，高依托下；分别拆解，则整全消散。</p></li>
+<li><p>孔德：惟道是从，抱一、希言、重静；袭明包容，知雄守雌，大制不割；天下神器不可妄为；不得已用兵，果而勿强、胜而不美；守朴，制名而知止；自知自胜，收敛向外征服之心；滋养万物而不主宰，不为大而成大；执大象，向内自对齐；以微明观往复，分清顺道而为与有心之术，守渊藏器；守无为之本，以无名朴镇躁动，归静而自正；辨德仁义礼次第，舍华取实；本章明「得一」，知贵高依托卑下，不执分别之智，不慕玉之光华，安守石之朴厚。</p></li>
+<li><p>体道之人：明白自身的稳定，来自内在整全，不是向外追逐光鲜身份；知晓一切显扬的部分，都有底层的支撑；不沉溺碎片化的分别评判，保全内在统一；愿意安于朴厚，不追逐被人追捧的华相。</p></li>
+<li><p>失道之人：执着于贵、高、光鲜的表象，轻视底层根基；习惯拆解、评判、分别一切事物；一心雕琢自己，追求如玉一般受人赞美，内在的整全在追逐中慢慢破碎。</p></li>
+</ol>
+<p><strong>五、儒道立场校准</strong></p>
+<p>儒家以玉喻君子之德，主张主动打磨修养，让德行光华彰显，作为世人的表率，看重德行向外显发。</p>
+<p>老子不否定德行，而是点出风险：光华、被人珍视、被标签定义，很容易让人把外在评价当成根本，遗忘托举一切的底层根基与内在整全。</p>
+<p>儒家重在修德以显；老子重在守一而朴，不向外攀附价值。</p>
+<p><strong>六、总括</strong></p>
+<p>一，是万物从道得来的内在整全秩序。守住这个整全，天清、地宁、神灵、谷盈、物生、天下正定；一旦失却，万物的本态就会走向崩毁。</p>
+<p>贵不能脱离贱作为本源，高不能脱离下作为承载。高位者自呼孤、寡、不谷，是时时不忘根基，不被贵高的名相困住。</p>
+<p>执着于分别拆解，逐一看清局部，整体的“一”就不见了，这是前识之智的局限。</p>
+<p>所以有道行者，不向往光华夺目的美玉，甘愿做沉静厚重、无人追捧的顽石。</p>
+<p>本章承接上一章舍华取实的宗旨，把抱一落到存在根基上：长久稳定的关键，是守住内在整全，并且看见、不脱离支撑一切的底层。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书异文：帛书于「其致之」后有「也」字，「自称」作「自谓」；「致数舆无舆」一句诸本文字歧异（王弼本作「舆」，河上公本作「车」），大义不异。本章不别立异文断句。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「一」「壹」「贞，卜问也」「神，引出万物者也」「歇，息也」「蹶，僵也」「贵，物不贱也」「贱，贾少也」「本，木下曰本」「基，墙始也」「舆，车舆也」，见第三至十一节；《左传·宣公三年》楚子问鼎、王孙满「在德不在鼎」，见第二节；《礼记·聘义》孔子论玉之德，见第十三节。<br />
+〔四〕内证：参本书第一章（有之以为利，无之以为用）、第二十二章（抱一）、第二十八章（复归于朴）、第三十二章（知止）、第三十七章（守无为）、第三十八章（去彼取此）。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

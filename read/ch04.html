@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四章｜道冲，而用之或不盈</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch03.html" data-next="ch05.html"><h1 id="第四章道冲而用之或不盈">第四章｜道冲，而用之或不盈</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第二章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+道冲，而用之或不盈。
+</p>
+<p align="center">
+渊兮，似万物之宗；
+</p>
+<p align="center">
+挫其锐，解其纷，和其光，同其尘。
+</p>
+<p align="center">
+湛兮，似或存。
+</p>
+<p align="center">
+吾不知谁之子，象帝之先。
+</p>
+<hr />
+<h2 id="本章导读-3">本章导读</h2>
+<p>第三章讲怎么不造标，第十三章讲怎么不执我，第四十章给出了背后的法则：道从反面生效。这一章往前再退一步，直接说那个「反面」是什么——<strong>一个永远装不满的空。</strong></p>
+<p>全章分两半。前一半向上：道以虚为体，大而无外、小而无内，幽深静默而为万物之宗；后一半向下：落到人身上，四句实修——挫锐、解纷、和光、同尘。</p>
+<p>上半说「它是什么」，下半说「你怎么办」。中间那道贯通的，就是第四十章的「有生于无」。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>道体如器之虚，用而不竭；人贵在撤去四样加添，与万物同处而不自异。</p>
+<h2 id="本章原文-3">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+道冲，而用之或不盈。渊兮，似万物之宗。挫其锐，解其纷，和其光，同其尘。湛兮，似或存。吾不知谁之子，象帝之先。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+帛书乙本：道沖，而用之有弗盈也。渊呵，佁万物之宗。锉其兑，解其纷，和其光，同其尘。湛呵，似或存。吾不知其谁之子也，象帝之先。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「冲」，帛书作「沖」，旧读为虚；《说文》「盅，器虚也」，与此义相通，而「沖」本义为涌摇，一字两训，此处取「虚」。「有弗盈」，帛书语，谓本然恒不盈满；通行本作「或不盈」，语气较弱，详第一节。「佁」，帛书作，通行本作「似」；《说文》「佁，痴貌」，是静定不动之状。「锉其兑」，通行本作「挫其锐」，兑即锐。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>道以虚为体：冲而弗盈，渊兮似万物之宗。</td></tr>
+<tr class="even"><td>用</td><td>湛兮似或存：不居不有，故能常在而不竭。</td></tr>
+<tr class="odd"><td>落</td><td>落到人身上四句实修：挫锐、解纷、和光、同尘。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：装不满，故用不完；四样都放下，空不必去找。</p>
+<h2 id="核心词">核心词｜8 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>冲（沖）</strong></td><td>涌摇；《说文》「盅，器虚也」，借为虚</td><td>取虚：器之所以能受</td></tr>
+<tr class="even"><td><strong>盈</strong></td><td>满出</td><td>弗盈：本然恒不满</td></tr>
+<tr class="odd"><td><strong>渊</strong></td><td>深潭</td><td>万物之宗，深而不见底</td></tr>
+<tr class="even"><td><strong>湛</strong></td><td>深静清明</td><td>似或存：在，但不确定</td></tr>
+<tr class="odd"><td><strong>锐（兑）</strong></td><td>锋尖</td><td>所加四样之一，须挫</td></tr>
+<tr class="even"><td><strong>纷</strong></td><td>马尾韬，缠结之套</td><td>须解：不是化解纠纷，是解套</td></tr>
+<tr class="odd"><td><strong>光</strong></td><td>明耀</td><td>须和：不使刺眼</td></tr>
+<tr class="even"><td><strong>尘</strong></td><td>鹿行扬土</td><td>须同：与细碎同处</td></tr>
+</tbody></table></div>
+<h2 id="一底层总纲一个装不满的空两半文章">一、底层总纲：一个装不满的空，两半文章</h2>
+<p>这一章讲的是道的体与用，也是由体起用、由本源落回人间的整条路。</p>
+<p>试着用一组分层的眼光来看：向上追，是无极本源——无象无状，大而无外，小而无内，为万物之宗；向下显化，落入法、术、器、象，就是我们看得见、抓得住的一切：事物、身份、名利、形相。上下之间，以「中」贯通。</p>
+<p>这套「无极—太极—法—术—器—象」的分层，只是体会经文的脚手架，不是经文本身；老子没说过这些词，他说的是「冲」「渊」「湛」。脚手架用完即拆，别把它当成又一套要背的教条。</p>
+<p>修行就落在那个「中」上：不偏滞在本源的空想里，也不困死在有形的物象中。</p>
+<hr />
+<h2 id="二背景礼器之空">二、背景：礼器之空</h2>
+<p>这一章取的是礼器。</p>
+<p>鼎、鬲、簋、豆，宗庙燕享之器，形制各异，其用皆在空腹。青铜再贵，纹饰再繁，若内里是实的，就盛不下一勺黍稷。器之所以为器，正在那处被铸出来的空。</p>
+<p>春秋正是把这些器用到极处的时代：九鼎七鼎之制，以器定名分；器表的纹饰、铭文、组合，无一不在说话——说主人的位次、先人的功业、家族的来路。器的「表」承担了全部的政治语言。</p>
+<p>而器的「里」，从来没人替它说话。它不铭功，不记名，不辨等级；它只负责盛。</p>
+<p>老子取的是这一面。「道冲，而用之有弗盈」——冲，虚也；像一个永远装不满的器。渊兮似万物之宗，湛兮似或存：深得看不见底，又确实在那儿。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="04" data-stem="ch04b-yi-zhi-li-qi">
+<svg viewBox="0 0 380 762" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="器之所以为器，正在那处铸出来的空：实心一勺即满，空腔百勺不见底" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="762" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 章 · 礼 器</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只礼器</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">道冲，而用之或不盈。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">《说文》「盅，器虚也」——冲就是盅，就是那只被铸出来的空。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">青铜再贵、纹饰再繁，内里若是实的，就盛不下一勺黍稷。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、实心：一勺下去就满，再一勺就溢</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="316" x2="330" y2="316" stroke="#2F2A24" stroke-width="1"/>
+<path d="M138,236 L150,304 Q190,312 230,304 L242,236 Z" fill="#D8CBAC" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="190" cy="236" rx="52" ry="7.5" fill="#D8CBAC" stroke="#2F2A24" stroke-width="1"/>
+<path d="M160,236 q10,-6 22,0" fill="none" stroke="#B39A72" stroke-width="0.6"/>
+<path d="M164,236 q10,-6 22,0" fill="none" stroke="#B39A72" stroke-width="0.6"/>
+<path d="M168,236 q10,-6 22,0" fill="none" stroke="#B39A72" stroke-width="0.6"/>
+<line x1="160" y1="304" x2="156" y2="316" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="220" y1="304" x2="224" y2="316" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M240,238 q12,22 7,42 q-2,12 5,16" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<ellipse cx="253" cy="300" rx="2.6" ry="4" fill="#A2503B" opacity="0.8"/>
+<path d="M140,238 q-12,20 -7,36 q2,10 -4,14" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<ellipse cx="128" cy="292" rx="2.6" ry="4" fill="#A2503B" opacity="0.8"/>
+<text x="266" y="262" font-size="4.5" fill="#A2503B">溢了</text>
+<text x="114" y="258" font-size="4.5" fill="#A2503B" text-anchor="end">溢了</text>
+<path d="M178,210 q-14,10 0,14 q14,-4 0,-14 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="178" y1="210" x2="198" y2="194" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="182" y1="226" x2="188" y2="230" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="190" y="336" font-size="4.5" fill="#4A5C55" text-anchor="middle">实心则无处可受：一勺下去就没有余处，用完这一次就断了</text>
+<text x="24" y="364" font-size="5.2" fill="#A2503B">二、空腹：一勺下去不见底，再来一勺还是不见底</text>
+<rect x="26" y="376" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="528" x2="330" y2="528" stroke="#2F2A24" stroke-width="1"/>
+<path d="M138,448 L150,516 Q190,524 230,516 L242,448 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M146,455 L158,512 Q190,518 222,512 L234,455 Z" fill="#F8F3E6" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="4 3"/>
+<ellipse cx="190" cy="448" rx="52" ry="7.5" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="190" cy="448" rx="44" ry="4.6" fill="none" stroke="#4A5C55" stroke-width="0.6" stroke-dasharray="3 3"/>
+<line x1="160" y1="516" x2="156" y2="528" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="220" y1="516" x2="224" y2="528" stroke="#2F2A24" stroke-width="1.1"/>
+<text x="190" y="484" font-size="5.0" fill="#4A5C55" text-anchor="middle">空</text>
+<text x="260" y="472" font-size="4.5" fill="#4A5C55">不见底</text>
+<line x1="258" y1="470" x2="232" y2="470" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="260" y="486" font-size="4.5" fill="#4A5C55">从来不满</text>
+<line x1="258" y1="484" x2="230" y2="492" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="3 2"/>
+<path d="M178,422 q-14,10 0,14 q14,-4 0,-14 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="178" y1="422" x2="198" y2="406" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="182" y1="438" x2="188" y2="442" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<text x="190" y="548" font-size="4.5" fill="#4A5C55" text-anchor="middle">空的那处，才是它能盛的本钱——器之所以为器，正在此处</text>
+<text x="24" y="576" font-size="5.2" fill="#2F2A24">道的体就是一个空，不是一个物：问它「是什么」，它答不上来，只能答「能盛」。</text>
+<text x="24" y="592" font-size="5.2" fill="#2F2A24">「或不盈」是现象，「有弗盈」是本性——帛书那句多写一个字，说的是它从来不满。</text>
+<text x="24" y="610" font-size="5.2" fill="#4A5C55">所以器之用在空：没有那处空，青铜再贵也盛不下一勺。</text>
+<line x1="24" y1="628" x2="338" y2="628" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="636" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="652" font-size="6.0" fill="#2F2A24" text-anchor="middle">一个器之所以为器，</text>
+<text x="190" y="664" font-size="6.0" fill="#4A5C55" text-anchor="middle">在那处铸出来的空。</text>
+<line x1="20" y1="690" x2="360" y2="690" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="704" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">道冲，而用之或不盈。</text>
+<text x="20" y="736" font-size="8.4" fill="#2F2A24">冲者，虚也；《说文》「盅，器虚也」——器之所以为器，正在那处铸出来的空。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「二、背景：礼器之空」</i><b>一只礼器</b>读图一句：道冲，而用之或不盈。</figcaption>
+</figure>
+<h2 id="三道冲而用之有弗盈也">三、道冲，而用之有弗盈也</h2>
+<p>「冲」，是虚、是中空。这不是一个形容词，是道的<strong>体</strong>：它本身就是一个空。</p>
+<p>帛书写「有弗盈也」，通行本写「或不盈」。差一个「有」字，分量不同。「或」是「有时」「或许」，说的是现象；「有」是「常有」「本然有之」，说的是属性。帛书的意思是：<strong>它不是偶尔才不满，是从来不满，永远不满。</strong></p>
+<p>这正是它「用之」而不竭的缘故。装不满，所以用不完；一旦满了，用就到此为止。</p>
+<p>世人理解的「虚」，多半局限在一只器皿内部那一小块留白。这一层要打掉：道之冲虚，没有边界。向外推，推不到头；向内看，看不到底。一只杯子里的空，与包裹这只杯子的太虚，本是同一片空，中间没有隔。</p>
+<p>借一句佛家语说，就是「芥子纳须弥」——微小一处的虚，与全体之虚，不是两个。这话是借来的比喻，不属老子本文，只帮人体会「无边界」这一层，不必当成教义。</p>
+<p>由此得一句要紧的：<strong>我们能填满一个器皿，却永远填不满遍布一切的冲虚。</strong> 世间的财富、名次、自我标签，都属于向下一层的「器」与「象」，可以拿来用，却不能用执念把心里那块空塞满。塞满一处，道在这一处的生发就停了。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="04" data-stem="ch04-dao-chong">
+<svg viewBox="0 0 720 762" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="井之喻：冲是空，不盈是从来不溢出" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="720" height="762" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 章 · 本 体</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">井：一直在用，从不溢出</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">冲是中空；用之或不盈，就是这口井——取不尽，也从不漫出来。</text>
+<rect x="60" y="196" width="600" height="332" fill="#EFE6D3"/>
+<line x1="60" y1="196" x2="660" y2="196" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="68" y="187" font-size="8.4" fill="#8A7C69">地面</text>
+<rect x="268" y="183" width="20" height="13" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.6"/>
+<rect x="432" y="183" width="20" height="13" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.6"/>
+<rect x="286" y="196" width="148" height="292" fill="#FBF6EC"/>
+<text x="360" y="270" font-size="9.4" fill="#8A7C69" text-anchor="middle" letter-spacing="1">冲 · 虚</text>
+<rect x="277" y="196" width="9" height="292" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="214" x2="286" y2="214" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="236" x2="286" y2="236" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="258" x2="286" y2="258" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="280" x2="286" y2="280" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="302" x2="286" y2="302" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="324" x2="286" y2="324" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="346" x2="286" y2="346" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="368" x2="286" y2="368" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="390" x2="286" y2="390" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="412" x2="286" y2="412" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="434" x2="286" y2="434" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="456" x2="286" y2="456" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="277" y1="478" x2="286" y2="478" stroke="#BEA98A" stroke-width="0.5"/>
+<rect x="434" y="196" width="9" height="292" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="214" x2="443" y2="214" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="236" x2="443" y2="236" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="258" x2="443" y2="258" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="280" x2="443" y2="280" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="302" x2="443" y2="302" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="324" x2="443" y2="324" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="346" x2="443" y2="346" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="368" x2="443" y2="368" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="390" x2="443" y2="390" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="412" x2="443" y2="412" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="434" x2="443" y2="434" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="456" x2="443" y2="456" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="434" y1="478" x2="443" y2="478" stroke="#BEA98A" stroke-width="0.5"/>
+<line x1="286" y1="488" x2="434" y2="488" stroke="#BEA98A" stroke-width="1.4"/>
+<rect x="286" y="366" width="148" height="122" fill="#D6DED5"/>
+<line x1="294" y1="392" x2="294" y2="426" stroke="#C6CFC4" stroke-width="0.6"/>
+<line x1="294" y1="428" x2="294" y2="426" stroke="#C6CFC4" stroke-width="0.6"/>
+<line x1="294" y1="464" x2="294" y2="426" stroke="#C6CFC4" stroke-width="0.6"/>
+<line x1="286" y1="366" x2="434" y2="366" stroke="#4A5C55" stroke-width="1.6"/>
+<line x1="360" y1="342" x2="360" y2="368" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arr)"/>
+<line x1="360" y1="408" x2="360" y2="380" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arr)"/>
+<text x="369" y="408" font-size="8.4" fill="#A2503B">随取随落</text>
+<line x1="240" y1="312" x2="480" y2="312" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 5"/>
+<text x="234" y="315" font-size="8.4" fill="#A2503B" text-anchor="end">到此便止：不漫口</text>
+<line x1="240" y1="448" x2="480" y2="448" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 5"/>
+<text x="234" y="451" font-size="8.4" fill="#A2503B" text-anchor="end">到此便回：不干涸</text>
+<line x1="60" y1="466" x2="271" y2="466" stroke="#8FA8A1" stroke-width="0.8" stroke-dasharray="5 4"/>
+<line x1="449" y1="466" x2="660" y2="466" stroke="#8FA8A1" stroke-width="0.8" stroke-dasharray="5 4"/>
+<line x1="235" y1="466" x2="276" y2="466" stroke="#6E8C86" stroke-width="1" marker-end="url(#arr)"/>
+<line x1="485" y1="466" x2="444" y2="466" stroke="#6E8C86" stroke-width="1" marker-end="url(#arr)"/>
+<text x="360" y="516" font-size="8.4" fill="#5E7368" text-anchor="middle">水从脉来：取走多少，补回多少</text>
+<line x1="360" y1="110" x2="360" y2="172" stroke="#9C8B72" stroke-width="1"/>
+<path d="M 344 172 L 376 172 L 372 194 L 348 194 Z" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M 345 172 Q 360 160 375 172" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="406" y1="178" x2="406" y2="128" stroke="#A2503B" stroke-width="1" marker-end="url(#arr)"/>
+<text x="418" y="154" font-size="9.4" fill="#A2503B">越取，越出</text>
+<text x="464" y="238" font-size="9.2" fill="#2F2A24">井不因取用而浅，</text>
+<text x="464" y="258" font-size="9.2" fill="#2F2A24">也不因无人取用而满。</text>
+<text x="464" y="290" font-size="9.2" fill="#6E6459">水到某处便止，</text>
+<text x="464" y="310" font-size="9.2" fill="#6E6459">取到某处便回。</text>
+<text x="464" y="344" font-size="9.2" fill="#4A5C55">壁只是界，</text>
+<text x="464" y="364" font-size="9.2" fill="#4A5C55">空才是器。</text>
+<text x="360.0" y="548" font-size="10.5" fill="#2F2A24" text-anchor="middle">它一直在用，从不溢出——这就是「用之或不盈」。</text>
+<text x="360.0" y="572" font-size="9.2" fill="#6E6459" text-anchor="middle">井口朝天，井底通脉：往上没有顶，往下没有底——一只杯里的空，与地上这片太虚是同一片。</text>
+<rect x="78" y="600" width="564" height="54" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="360.0" y="632" font-size="10.5" fill="#2F2A24" text-anchor="middle">湛兮，似或存；吾不知谁之子，象帝之先。</text>
+<line x1="20" y1="694" x2="360" y2="694" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="708" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="724" font-size="8.4" fill="#2F2A24">道冲而用之或不盈。</text>
+<text x="20" y="740" font-size="8.4" fill="#2F2A24">井一直在用，从不溢出——用不完，也不漫出来。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「三、道冲，而用之有弗盈也」</i><b>井：一直在用，从不溢出</b>读图一句：道冲而用之或不盈。</figcaption>
+</figure>
+<h2 id="四渊兮似万物之宗">四、渊兮，似万物之宗</h2>
+<p>「渊」，幽深寂默，沉静无底；「佁」，帛书用字，《说文》「痴貌」，是静定不动、默然安住的样子。</p>
+<p>上一句说道的体用是虚而弗盈，这一句描摹它的本相：这个冲虚之道，幽深静默，是万物的宗主、一切显化的源头。</p>
+<p>对上无极太极的理路：无极，就是这无象无状的冲虚之道；太极，是虚中初起、将要显成有形的那个开端。所谓「太始者，形之即时也」——一切有形，都从这渊默的本源里生发。这与第四十章「有生于无」正是同一句话的两种说法。</p>
+<p>要紧的是顺序：万物从寂静里流出，不是从喧闹里堆出。世人习惯把眼睛放在向下显出来的万象上——看结果、看排场、看热闹，常常忘了托着这一切的那个寂然处。</p>
+<hr />
+<h2 id="五挫其锐解其纷和其光同其尘">五、挫其锐，解其纷，和其光，同其尘</h2>
+<p>帛书作「锉其兑」。兑，是向外刺出的锋芒，是争胜、抓取、立高下之别的那股劲；锉，是收敛、磨平——<strong>不是去掉才干，是去掉那股刺。</strong></p>
+<p>四句是从道体向下落到生命里的实修，四层功夫，对应四层境界：</p>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>功夫</th>
+<th>所去</th>
+<th>所归</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>挫其锐</td>
+<td>争胜、彰显、立界压人</td>
+<td>圆融：能力还在，不再以压人为目标</td>
+</tr>
+<tr class="even">
+<td>解其纷</td>
+<td>得失、荣辱、贫富织成的心结</td>
+<td>有序：拉扯消散，生命自回安稳</td>
+</tr>
+<tr class="odd">
+<td>和其光</td>
+<td>炫耀成就、以光环定义自己</td>
+<td>太和：不借外光，回到平和自在</td>
+</tr>
+<tr class="even">
+<td>同其尘</td>
+<td>圣凡、贵贱、优劣的分别心</td>
+<td>大同：安于平凡，与人共处</td>
+</tr>
+</tbody>
+</table></div>
+<p>四层不必齐做，但次序大体如此：先收锋芒，才解得开纠缠；纠缠开了，才谈得上不炫光；不炫光了，才真能同尘。反过来，锋芒未收而先说「我与万物一体」，那是话，不是功夫。</p>
+<p>「同尘」尤须辨一句：不是同流合污，是不再筑一道高高在上的自我壁垒。清高本身也是一堵墙，墙里墙外都要耗力气。</p>
+<p>这四句合起来，是一条从「道」下贯到「法、术、器、象」的路：本源是无极虚静，落到人间，心念立生尖锐、杂乱、炫耀、分别；修行就是把这几样一层层调伏，复归冲虚。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+锐不必无，只不必刺人；<br />
+光不必灭，只不必照人。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="04" data-stem="ch04c-si-bu">
+<svg viewBox="0 0 380 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="挫锐、解纷、和光、同尘：四步不是四德，是同一个动作落在四处" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="712" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 章 · 四 步</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">四步</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">挫其锐，解其纷，和其光，同其尘。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">四句都从「其」字起——「其」指的不是别人，是自己身上那四处。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">四步排下来是一条路：先卸锋，再理结，再罩光，最后落到与尘同色。</text>
+<rect x="22" y="156" width="158" height="170" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="101" y="174" font-size="5.2" fill="#A2503B" text-anchor="middle">挫其锐</text>
+<text x="101" y="188" font-size="4.2" fill="#8A7C69" text-anchor="middle">磨去那句非要说赢的话</text>
+<line x1="66" y1="308" x2="136" y2="308" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="101" y="321" font-size="4.5" fill="#4A5C55" text-anchor="middle">归 圆 融</text>
+<path d="M55,278 L141,278 L135,290 L61,290 z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M61,272 L127,218 L135,226 L69,280 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M127,218 q9,3 8,12" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<path d="M71,274 q14,-10 28,-18" fill="none" stroke="#4A5C55" stroke-width="0.7" stroke-dasharray="4 3"/>
+<text x="105" y="304" font-size="4.2" fill="#4A5C55" text-anchor="middle">刀背还在，锋没了</text>
+<rect x="200" y="156" width="158" height="170" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="279" y="174" font-size="5.2" fill="#A2503B" text-anchor="middle">解其纷</text>
+<text x="279" y="188" font-size="4.2" fill="#8A7C69" text-anchor="middle">一团乱线，理出三根</text>
+<line x1="244" y1="308" x2="314" y2="308" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="279" y="321" font-size="4.5" fill="#4A5C55" text-anchor="middle">归 有 序</text>
+<path d="M245,230 q20,14 42,0 q14,-10 26,4" fill="none" stroke="#2F2A24" stroke-width="0.7" opacity="0.8"/>
+<path d="M245,238 q20,-14 42,2 q14,-10 26,-4" fill="none" stroke="#2F2A24" stroke-width="0.7" opacity="0.8"/>
+<path d="M245,246 q20,28 42,4 q14,-10 26,8" fill="none" stroke="#2F2A24" stroke-width="0.7" opacity="0.8"/>
+<line x1="249" y1="276" x2="309" y2="276" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="249" y1="285" x2="309" y2="285" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="249" y1="294" x2="309" y2="294" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="279" y="302" font-size="4.2" fill="#4A5C55" text-anchor="middle">不剪断，只理顺</text>
+<rect x="22" y="340" width="158" height="170" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="101" y="358" font-size="5.2" fill="#A2503B" text-anchor="middle">和其光</text>
+<text x="101" y="372" font-size="4.2" fill="#8A7C69" text-anchor="middle">灯还亮，只是不刺眼</text>
+<line x1="66" y1="492" x2="136" y2="492" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="101" y="505" font-size="4.5" fill="#4A5C55" text-anchor="middle">归 太 和</text>
+<circle cx="101" cy="440" r="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="114.0" y1="440.0" x2="121.0" y2="440.0" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="107.5" y1="451.2583302491977" x2="111.0" y2="457.3205080756888" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="94.5" y1="451.2583302491977" x2="91.0" y2="457.3205080756888" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="88.0" y1="440.0" x2="81.0" y2="440.0" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="94.5" y1="428.7416697508023" x2="90.71271271271299" y2="422.6794919243112" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="107.5" y1="428.7416697508023" x2="111.0" y2="422.6794919243112" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M75,466 L127,466 L119,410 L83,410 z" fill="none" stroke="#4A5C55" stroke-width="0.9" stroke-dasharray="5 3"/>
+<text x="101" y="482" font-size="4.2" fill="#4A5C55" text-anchor="middle">罩上去，光还在里面</text>
+<rect x="200" y="340" width="158" height="170" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="279" y="358" font-size="5.2" fill="#A2503B" text-anchor="middle">同其尘</text>
+<text x="279" y="372" font-size="4.2" fill="#8A7C69" text-anchor="middle">不躲尘，也不让尘显出来</text>
+<line x1="244" y1="492" x2="314" y2="492" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="279" y="505" font-size="4.5" fill="#4A5C55" text-anchor="middle">归 大 同</text>
+<path d="M255,418 q24,10 48,0 L309,470 L249,470 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="253" cy="424" r="1.1" fill="#B9A98F"/>
+<circle cx="264" cy="431" r="1.1" fill="#B9A98F"/>
+<circle cx="275" cy="438" r="1.1" fill="#B9A98F"/>
+<circle cx="286" cy="445" r="1.1" fill="#B9A98F"/>
+<circle cx="297" cy="452" r="1.1" fill="#B9A98F"/>
+<circle cx="254" cy="459" r="1.1" fill="#B9A98F"/>
+<circle cx="265" cy="424" r="1.1" fill="#B9A98F"/>
+<circle cx="276" cy="431" r="1.1" fill="#B9A98F"/>
+<circle cx="287" cy="438" r="1.1" fill="#B9A98F"/>
+<circle cx="298" cy="445" r="1.1" fill="#B9A98F"/>
+<circle cx="255" cy="452" r="1.1" fill="#B9A98F"/>
+<circle cx="266" cy="459" r="1.1" fill="#B9A98F"/>
+<text x="279" y="484" font-size="4.2" fill="#4A5C55" text-anchor="middle">衣与尘一色，才不显</text>
+<text x="24" y="526" font-size="5.2" fill="#2F2A24">四步落在一处：把「我」的锋、结、光、色，一样一样收回到与万物同的程度。</text>
+<text x="24" y="542" font-size="5.2" fill="#2F2A24">收不是抹掉——刀背还在，线还在，灯还在，衣还在；只是不再靠它们站到人前去。</text>
+<text x="24" y="560" font-size="5.2" fill="#4A5C55">「同其尘」最难：不是自甘低下，是不必再让人看见自己干净。</text>
+<line x1="24" y1="578" x2="338" y2="578" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="586" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="602" font-size="6.0" fill="#2F2A24" text-anchor="middle">磨的不是刀，</text>
+<text x="190" y="614" font-size="6.0" fill="#4A5C55" text-anchor="middle">是那句非要说赢的话。</text>
+<line x1="20" y1="640" x2="360" y2="640" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="654" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="670" font-size="8.4" fill="#2F2A24">挫其锐，解其纷，和其光，同其尘。</text>
+<text x="20" y="686" font-size="8.4" fill="#2F2A24">锐者，锋也；锉者，磨也——磨的不是刀，是那句非要说赢的话。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「五、挫其锐，解其纷，和其光，同其尘」</i><b>四步</b>读图一句：挫其锐，解其纷，和其光，同其尘。</figcaption>
+</figure>
+<h2 id="六湛兮似或存">六、湛兮，似或存</h2>
+<p>「湛」，幽隐清澈，无形无象。</p>
+<p>道没有形质，看不见，摸不着，不能做成器物，也不能画成一幅图拿来展示。说它存在，抓不住；说它不存在，万物一刻也没离开过它的运化。</p>
+<p>一切星云、一切宇宙图景、一切我们能想象的宏大样貌，都还属于「象」。湛然的道，是生出这些万象的背景，不在任何一个形象之内。</p>
+<p>这里最容易生出新执念：想去找它、抓它、证它。可「我要证道」这个念头本身，就是一个新的象——它重新筑起一道边界，反倒把冲虚堵住了。安宁、自在这些湛然的妙用，只在不执不取的虚静里自然显现。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+说它有，抓不住；说它无，离不开。<br />
+一伸手，便成象。</p>
+</blockquote>
+<hr />
+<h2 id="七吾不知其谁之子也象帝之先">七、吾不知其谁之子也，象帝之先</h2>
+<p>最后一句推究源头。</p>
+<p>一切有形的物象、一切可以命名、可以想象的存在，包括上古所尊的天帝，都是后天显化而来，有生、有迹、有始。唯独道，没有生出它的母体——<strong>无始无终</strong>。</p>
+<p>在一切形相、一切神明、一切万物诞生之前，它本自存在。它不是万物之中的某一物，是万物之宗，是超越一切显化的那个本源。</p>
+<p>老子在这里用了一个极谦的说法：「吾不知」。不是不知而装作不知，是知道到此为止——再往前追问，问的人自己就成了一层象。</p>
+<hr />
+<h2 id="八四章连读一条从外到内从上到下的路">八、四章连读：一条从外到内、从上到下的路</h2>
+<p>第三章：不尚贤、不见可欲，教人虚其心，先把外面的标撤掉，护住心里那块空。</p>
+<p>第十三章：破我相，看清忧患的根是执着这个「我」——身是器，贵身而不执身。</p>
+<p>第四十章：给出总法则——反者道之动，弱者道之用，万物生于有，有生于无。</p>
+<p>第四章：向上开显道冲为体，大而无外、小而无内，渊默湛然，为万象之先；向下开出挫锐、解纷、和光、同尘的实修，在器象世间修出圆融、有序、太和、大同；上下之间以「中」相通——不离本源，也不离世间。</p>
+<p>四章连起来，是一条完整的路：先撤外标，再松内执，然后明白法则，最后知道那个法则背后站着的是谁。</p>
+<hr />
+<h2 id="九儒道校准">九、儒道校准</h2>
+<p><strong>一、儒家以器之文立制。</strong> 鼎簋之数、纹饰之等、组合之序，都是礼的语言；器表即名分，看器便知人。这是「器以藏礼」。</p>
+<p><strong>二、老子取器之虚。</strong> 同一个鼎，礼家看它的纹与数，老子看它的空与容。纹与数会随朝代改，空与容不改——所以他说「用之有弗盈」。</p>
+<p><strong>三、「挫其锐，解其纷，和其光，同其尘」是这处空的作用。</strong> 锐、纷、光、尘，全是器表上的事；空的地方不锉不磨，却能把它们一并收下。</p>
+<p>一句收束：<strong>礼看器表，道看器里——同一只鼎，一个用来分人，一个用来容物。</strong></p>
+<hr />
+<h2 id="十避坑要点">十、避坑要点</h2>
+<p><strong>境界上的四个坑</strong></p>
+<ol type="1">
+<li><strong>把「无极太极、大而无外小而无内、圆融有序太和大同」当成经文。</strong> 这套分层是观照的脚手架，老子原文只有冲、渊、湛、四句功夫。脚手架可以借，不可以供。</li>
+<li><strong>把「冲虚」当成否定「有」。</strong> 器、象自有功用，制器尚象，谋生、学习、使用外物都是正事；只是不被执念填满虚空。</li>
+<li><strong>把「挫锐、和光、同尘」当成消极避世、躺平顺从。</strong> 是身在万象之中收敛攀竞之心，本分与能力照常发挥。</li>
+<li><strong>去想象一个宏大的宇宙之相来追。</strong> 星云、图景、宏大叙事，仍是象；一追就落回象里，反而离道更远。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="5" type="1">
+<li><strong>挫锐＝磨掉自己的本事。</strong> 锉的是刺，不是刃。能力要留，压人的姿势要去。</li>
+<li><strong>湛然＝不可知，故不必修。</strong> 不可把捉，不等于不可用；四句功夫正是可以日日做的。</li>
+</ol>
+<hr />
+<h2 id="十一本章结语">十一、本章结语</h2>
+<p>第四章只说了两件事：<strong>上面那个空，装不满；下面这个人，锋芒太多。</strong></p>
+<p>上面那个空，大而无外、小而无内，渊默而湛然，生了万物，却不在万物之中。下面这个人，日日把锋磨得更利，把结缠得更紧，把光打得更亮，把墙筑得更高——四样都加，加到没有一处空。</p>
+<p>所以修法也简单：把四样一一放下。放下之后，那个空不用去找，它一直在。</p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+装不满的那一处，先用它，别先填它。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+锐磨得越尖，折得越早；先挫一寸，再开口。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+光不必打亮，尘不必躲开：和光同尘，是同一件事的两只脚。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+上面那个空装不满，下面这个人锋芒太多——修法只是把四样一一放下。</p>
+</blockquote>
+<h2 id="本章金句-3">本章金句</h2>
+<blockquote>
+<p>道以冲为体，用之恒弗盈。</p>
+<p>大无外，小无内，渊默为其宗。</p>
+<p>挫锐归圆融，解纷归有序；和光归太和，同尘归大同。</p>
+<p>湛然不可执，执之即成象；象帝之先，无形而恒存。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>装不满，所以用不完。</td></tr>
+<tr class="even"><td>行</td><td>今天先撤一样加添，不是再加一样。</td></tr>
+<tr class="odd"><td>归</td><td>空不必去找，撤了加添，它就在。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-3">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第四章｜帛书乙本完整解读</p>
+<p>（以经文为主线，吸纳「势道法术器象、无极太极、大而无外小而无内、圆融/有序/太和/大同」这套义理框架作为观照，融合杯喻、芥子纳须弥，承接第三章、第十三章、第四十章一脉的义理，不依附图片，文字自洽独立）</p>
+<p>帛书乙本原文：</p>
+<p>道沖，而用之有弗盈也。</p>
+<p>渊呵，佁万物之宗。</p>
+<p>锉其兑，解其纷，和其光，同其尘。</p>
+<p>湛呵，似或存。</p>
+<p>吾不知其谁之子也，象帝之先。</p>
+<p>通行本对照：</p>
+<p>道冲，而用之或不盈。</p>
+<p>渊兮，似万物之宗；</p>
+<p>挫其锐，解其纷，和其光，同其尘。</p>
+<p>湛兮，似或存。</p>
+<p>吾不知谁之子，象帝之先。</p>
+<p>前置总纲</p>
+<p>本章是老子对道之本体，以及由体起用、由本源落回人世修行的完整开示。</p>
+<p>我们可以用一套分层的义理视角来观照：向上追溯，是无极本源，大而无外、小而无内，为万物的宗主；向下显化，则落入法、术、器、象，也就是我们看得见、抓得住的一切事物、身份、名利、形相；二者之间，以“中”贯通，修行就是守住这个贯通的枢纽，不偏滞在本源空想，也不困死在有形物象之中。</p>
+<p>这套分层视角只是体会经文的工具，经文本身，才是核心。</p>
+<p><strong>一、道沖，而用之有弗盈也</strong></p>
+<p>沖，本义为虚、中空，是道的本体。帛书文字作「有弗盈」，区别于通行本的“或不盈”：它不是偶尔才不充盈，而是道起作用的本然属性——恒虚，永不盈满、永不耗竭。</p>
+<p>很多人会局限理解：虚只是器物内部一小块留白。而“大而无外，小而无内”恰好点破这一层：道之沖虚，没有边界。向外延伸，找不到它的尽头；向内深观，也没有最小的极限。</p>
+<p>虚空不分内外，不分大小。一只杯子内部的空、包裹杯子无尽的虚空，同是这道沖。这也就是“芥子纳须弥”的深意：微小一处的虚，和全体大道的虚本是一体，没有阻隔。有形万物，只是在这片无边界的虚空中临时显现出来的边界。我们能够填满一个器皿，却永远填不尽遍布一切的沖虚。</p>
+<p>世间的财富、名次、自我的标签，全部属于向下一层的“器”与“象”，可以拿来使用，却不能让执念把内心的虚空塞满；一旦塞满，道源源不断的生发之用，就会闭塞停滞。</p>
+<p><strong>二、渊呵，佁万物之宗</strong></p>
+<p>渊，幽深寂默，沉静无底；佁，默然安住，不动不摇。</p>
+<p>上一句讲道的体与用是虚而弗盈，这一句描摹道的本相：这沖虚之道，幽深静默，是万物的宗主、一切显化的源头。</p>
+<p>对应无极而太极的理路：无极，就是这无象无状的沖虚之道；太极，是虚中初起、将要显化为有形的开端。所谓“太始者，形之即时也”，就是说一切有形，都从这渊默的本源当中生发，和四十章“有生于无”彼此呼应。</p>
+<p>所有纷繁的物象、得失光影、器用分别，都是从这个寂静本源流淌而出。世人习惯把目光放在向下显现出来的万象上，常常遗忘托持、孕育这一切的寂然本源。</p>
+<p><strong>三、锉其兑，解其纷，和其光，同其尘</strong></p>
+<p>帛书作「锉其兑」。兑，是向外刺出的锋芒、争竞抓取的心；锉，是收敛磨平，不是去除自身才干。</p>
+<p>这四句，是从道体向下落实到生命里的实修心法，四层功夫，对应四层境界：</p>
+<p>锉其兑，归于圆融：磨去向外争胜、彰显自我、立起高下边界的锋芒。保有能力，但不再以压倒别人、凸显自己为目标。</p>
+<p>解其纷，归于有序：解开得失、荣辱、贫富编织出来的心念纠缠。内心的混沌拉扯消散，生命自然回归安稳有序。</p>
+<p>和其光，归于太和：不再炫耀成就、优势、光环，不依靠外在的光亮定义自我价值，回到平和自在。</p>
+<p>同其尘，归于大同：放下圣凡、贵贱、优劣的分别心，安于平凡，与万物共处。不是同流合污，是不再筑起高高在上的自我壁垒。</p>
+<p>世间本有混沌纷乱，也有宇宙本有的秩序。这四句功夫，就是在万象之中，一点点消融自我执着建立起来的边界，让我们的身心，重新回归沖虚的本性。这是从“道”下贯到“法、术、器、象”的修行路径：本源是无极虚空，落在人世间，心念很容易生出尖锐、杂乱、炫耀、分别，修行就是慢慢调伏心念，复归虚静。</p>
+<p><strong>四、湛呵，似或存</strong></p>
+<p>湛，幽隐清澈，无形无象。</p>
+<p>道没有形质，看不见，摸不着，不能做成器物、不能化作一个图像拿来展示。说它存在，抓取不到；说它不存在，万物一刻不曾离开它的运化。</p>
+<p>一切星云、一切宇宙图景、一切我们可以想象的宏大样貌，都还属于“象”；湛然的道，是生出所有这些万象的背景，不在任何一个形象之内。</p>
+<p>这里很容易生出新的执念：想要去寻找、抓住这个大道。可是一旦升起“我要证道、我要得到道”的抓取念头，这个念头本身，又会成为一个新的“象”，重新筑起边界，堵塞沖虚。安宁、自在这些湛然的妙用，只能在不执不取的虚静之中自然显现。</p>
+<p><strong>五、吾不知其谁之子也，象帝之先</strong></p>
+<p>这一句，推究道的源头。</p>
+<p>世间一切有形物象、一切可以命名、可以想象的存在，包括上古所尊崇的天帝，都是后天显化而来，如同太极、如同万象，有生有迹。唯独道，没有生出它的母体，无始无终。在一切形相、一切神明、一切万物诞生之前，道本自存在。</p>
+<p>它不是万物之中其中一物，是真正的万物之宗，是超越一切显化的无极本源。</p>
+<p>全章脉络串联</p>
+<p>第三章：不尚贤，不见可欲，教我们虚其心，入门护持内心虚空，不被外境牵引；</p>
+<p>第十三章：破我相，看清忧患根源是执着“我”这个有形之器，贵身而不执身；</p>
+<p>第四十章：给出大道总法则：反者道之动，弱者道之用，万物生于有，有生于无；</p>
+<p>第四章：向上，开显道沖为本，大而无外、小而无内，渊默湛然，为万象之先；向下，开出锉兑、解纷、和光、同尘的实修路径，在器象世间修圆融、有序、太和、大同；上下之间由“中”连通，修行不离本源，也不脱离世间万象。</p>
+<p>义理边界，规避偏解</p>
+<ol type="1">
+<li><p>无极太极、大而无外小而无内、圆融有序太和大同这套视角，是辅助观照的义理框架，不是经文原文，解读重心始终守住老子经文。</p></li>
+<li><p>道的沖虚，不是否定“有”。器、象自有它的功用，也就是制器尚象，我们可以正常谋生、学习、使用一切外物，只是不被执念填满虚空。</p></li>
+<li><p>锉兑、和光同尘，不是消极避世、躺平顺从，而是身在万象之中，收敛攀竞之心，内在本分、能力照常发挥。</p></li>
+<li><p>“大而无外、小而无内”搭配芥子纳须弥，帮助我们体会虚空无边界，但不可去想象一个宏大的宇宙之相去追逐；一旦追逐，就落入象的层面，反而远离道。</p></li>
+</ol>
+<p>总括收束</p>
+<p>道以沖为体，恒虚而弗盈；</p>
+<p>大无外，小无内，渊寂为万物之宗。</p>
+<p>由道下贯器象，修以锉兑、解纷、和光、同尘，次第抵达圆融、有序、太和、大同。</p>
+<p>湛然无形，似存而不可执取；无有生始，先于一切形相与天帝。</p>
+<p>本源与万象，以中相通；身游器象之中，心可契入无极之虚。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕字书：许慎《说文解字》（见第四节）。<br />
+〔四〕内证：参本书第三章、第十三章、第四十章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十八章｜为学日益</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch47.html" data-next="ch49.html"><h1 id="第四十八章为学日益">第四十八章｜为学日益</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第十二章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+为学日益，为道日损。
+</p>
+<p align="center">
+损之又损，以至于无为。
+</p>
+<p align="center">
+无为而无不为。
+</p>
+<p align="center">
+取天下常以无事，及其有事，不足以取天下。
+</p>
+<hr />
+<h2 id="本章导读-47">本章导读</h2>
+<p>第四十七章讲的是「看」：越看越碎。</p>
+<p><strong>这一章讲的是「加」和「减」——全书唯一一章把两条路并排放在一张桌上：</strong></p>
+<p><strong>一条叫为学，一天比一天加。</strong><br />
+<strong>一条叫为道，一天比一天减。</strong></p>
+<p><strong>而这一章最狠的地方，藏在一个最不起眼的字里：</strong></p>
+<p><strong>「取」，《说文》「捕取也」——从又从耳。</strong></p>
+<p><strong>那是战场上割下敌人的左耳，拿回去报功。</strong></p>
+<p><strong>所以「取天下」这三个字，本义是一件带血的动作。老子说「取天下常以无事」——</strong></p>
+<p><strong>不能用割耳朵的办法，去拿天下。</strong></p>
+<hr />
+<h2 id="本章章指-5">本章章指</h2>
+<p>向外求知的学问，是不断叠加边界、积累「有」，一天比一天繁复增益；向内体道的修持，是不断消融边界、剥离固化执念，一天比一天减损。</p>
+<h2 id="本章原文-47">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+为学日益，为道日损。损之又损，以至于无为。无为而无不为。取天下常以无事，及其有事，不足以取天下。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：为学者日益，闻道者日损。损之又损，以至于无为也。无为而无不为。取天下恒无事，及其有事也，不足以取天下。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「闻道者日损」，通行本作「为道日损」，义同而语气异：一为「闻到」，一为「做到」。帛书「取天下恒无事」，通行本（王弼本）改「恒」为「常」（避汉文帝刘恒讳）。「益」，饶也，水满出皿；「取」，捕取也，从又从耳。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>为学日益，为道日损：两条路并排放在一张桌上。</td></tr>
+<tr class="even"><td>用</td><td>益是水满出皿，损是从手往外拿：加是溢，减是撤。</td></tr>
+<tr class="odd"><td>落</td><td>损之又损，以至于无为；无为而无不为。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：「取」本义是从又从耳、割耳报功：不能用割耳朵的办法去拿天下。</p>
+<h2 id="一位置四十七章撤框本章撤手">一、位置：四十七章撤框，本章撤手</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。</p>
+<p><strong>八章下来，一路在往后退：退脚步、退眼睛、退手。</strong></p>
+<p><strong>本章是这套后退的总账。</strong></p>
+<p><strong>它把「退」这件事从动作变成了算法：</strong></p>
+<p><strong>学是加法，道是减法。</strong></p>
+<p><strong>加法天天做，做成了什么？一大堆框。</strong><br />
+<strong>减法天天做，减到最后是什么？无为。</strong></p>
+<p>一句分辨：<strong>四十七章教你别透过框看，本章教你连那个造框的手也放下。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景割耳朵报功的年代和私学大开的大门">二、本章依托的社会背景：割耳朵报功的年代，和私学大开的大门</h2>
+<p><strong>一、「取」这个字，是从战场上来的。</strong></p>
+<p><strong>《说文》「取，捕取也」——从又从耳：一只手，抓住一只耳朵。</strong></p>
+<p><strong>这是古代战阵的计功之法：杀敌之后，割下左耳，带回去点数。</strong></p>
+<p><strong>这个耳朵有个专名，叫「馘」（guó）。</strong></p>
+<p><strong>《礼记·王制》记这条礼：「出征执有罪，反，释奠于学，以讯馘告」——出征抓了有罪之人，回来在学宫告祭，把俘虏和耳朵一起献上。</strong></p>
+<p><strong>《左传·僖公二十八年》城濮之战后，晋国「献俘、授馘」——献俘虏，交耳朵。</strong></p>
+<p><strong>所以那个时代的「取」，不是抽象的「获得」，是一件要动手、见了血、还要点数的事。</strong></p>
+<p><strong>老子偏偏用这个字说：取天下。</strong></p>
+<p><strong>「取天下常以无事」——用一件最不流血的方式，去拿那个最需要流血的东西。</strong></p>
+<p><strong>这不是文人修辞，这是把一个战场动词按在案上，说：这个动作，你用错了地方。</strong></p>
+<p><strong>二、而「学」这个字，在老子那个年代刚刚变天。</strong></p>
+<p><strong>西周「学在官府」：礼、乐、射、御、书、数，都由王官掌管，学的人是贵族子弟。</strong></p>
+<p><strong>到春秋，官学衰、私学兴。孔子开馆授徒，「有教无类」，《史记》说他「弟子盖三千焉，身通六艺者七十有二人」。</strong></p>
+<p><strong>这是中国第一次出现「谁都可以来学」的局面——也是第一次出现「学的东西越来越多」的局面。</strong></p>
+<p><strong>老子看见的正是这个：路开了，人多了，书厚了，条理细了。</strong></p>
+<p><strong>「为学日益」这四个字，落在这样一个具体的时候，不是抽象的批评，是一句现场观察。</strong></p>
+<p>一句分辨：<strong>一个割耳朵计功的年代，一个学问正在膨胀的年代：老子两样都看见了，两样都说「此路不通向道」。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-3">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>学</td>
+<td>仿效、诵习</td>
+<td>名相、分别、标准</td>
+</tr>
+<tr class="even">
+<td>益</td>
+<td>「饶也」，水满出皿</td>
+<td>一天多一层</td>
+</tr>
+<tr class="odd">
+<td>损</td>
+<td>「减也」，从手</td>
+<td>一天少一层</td>
+</tr>
+<tr class="even">
+<td>又</td>
+<td>再、重复</td>
+<td>没有终点</td>
+</tr>
+<tr class="odd">
+<td>无为</td>
+<td>无 · 为</td>
+<td>不加固、不填满</td>
+</tr>
+<tr class="even">
+<td>无不为</td>
+<td>无阻</td>
+<td>万物自化自成</td>
+</tr>
+<tr class="odd">
+<td>取</td>
+<td>「捕取也」，从又从耳</td>
+<td>拿天下的方式</td>
+</tr>
+<tr class="even">
+<td>无事</td>
+<td>不给自己加职分</td>
+<td>不妄生事端</td>
+</tr>
+<tr class="odd">
+<td>有事</td>
+<td>繁兴造作</td>
+<td>层层加码</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的两个字，一个是「益」，一个是「取」。</strong></p>
+<p><strong>「益」，《说文》「饶也」——字形是水在皿上，水满出来了。</strong></p>
+<p><strong>这个字的本义里就带着「溢出」：加到一个程度，就不是「有」了，是「漫出来」。</strong></p>
+<p><strong>「损」，《说文》「减也」——从手，一只手从器物上把东西拿掉。</strong></p>
+<p><strong>一个字是水自己往外涨，一个字是手往里减。</strong></p>
+<p><strong>这一章的两条路，就是这两只手。</strong></p>
+<p>一句分辨：<strong>「益」是水自己涨出来，「损」是手往外拿；涨不由人，拿要人动手。</strong></p>
+<hr />
+<h2 id="四为学日益加的是界不是知">四、为学日益：加的是「界」，不是「知」</h2>
+<p><strong>先把这一句从「反智」里救出来。</strong></p>
+<p><strong>老子不是说不该学。他说的是「日益」——一天比一天多，这个「多」指的是什么。</strong></p>
+<p><strong>按本书的坐标：学，是往心里装「有」。</strong></p>
+<p><strong>每一个概念，是一道边；每一个标签，是一道边；每一个标准，又是一道边。</strong></p>
+<p><strong>学一样，多画一道；学的越多，那张网越细。</strong></p>
+<p><strong>细到什么程度？细到你连自己站在哪一格都说不清。</strong></p>
+<p><strong>这就是第四十七章那个「其出弥远，其知弥少」的同一件事，换成了「学」的说法：</strong></p>
+<p><strong>见闻增益，分别就增益；分别增益，那个「通」就退。</strong></p>
+<p><strong>注意：这不是说学问没用。学问有大用——造车、治水、算历、行礼，全靠它。</strong></p>
+<p><strong>老子要说的是方向：这套本事，是往外长的；而道，是往里退的。</strong></p>
+<p>一句分辨：<strong>学问把世界切得越来越细，切得越细越好用；可你要找的那条「通」，恰恰不在细处。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="48" data-stem="ch48a-yi-yu-sun">
+<svg viewBox="0 0 380 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="学是加法，道是减法" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="500" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 八 章 · 益损</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只器，两只手</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">为学日益，为道日损。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.8" fill="#2F2A24" text-anchor="middle">「益」，《说文》「饶也」——字形是水在皿上，水满出来了。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「损」，《说文》「减也」——从手：一只手从器物上把东西拿掉。</text>
+<text x="86" y="156" font-size="5.6" fill="#A2503B" text-anchor="middle">一 · 益：水自己往外涨</text>
+<path d="M50,222 L60,260 Q86,270 112,260 L122,222 Z" fill="#F0E8D8" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="48" y1="222" x2="124" y2="222" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M50,220 q10,4 20,0 q10,-4 20,0 q10,4 20,0" fill="none" stroke="#4A5C55" stroke-width="0.6"/>
+<path d="M48,224 q2,5 0,8 q-3,-4 0,-8" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<path d="M52,234 q2,5 0,8 q-3,-4 0,-8" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<path d="M122,226 q2,5 0,8 q-3,-4 0,-8" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<path d="M118,236 q2,5 0,8 q-3,-4 0,-8" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<line x1="66" y1="212" x2="66" y2="200" stroke="#A2503B" stroke-width="0.5" marker-end="url(#arrS)"/>
+<line x1="86" y1="212" x2="86" y2="200" stroke="#A2503B" stroke-width="0.5" marker-end="url(#arrS)"/>
+<line x1="106" y1="212" x2="106" y2="200" stroke="#A2503B" stroke-width="0.5" marker-end="url(#arrS)"/>
+<text x="86" y="276" font-size="4.6" fill="#6E6459" text-anchor="middle">加到一个程度，就不是「有」了</text>
+<text x="86" y="288" font-size="4.6" fill="#6E6459" text-anchor="middle">是「漫出来」</text>
+<text x="274" y="156" font-size="5.6" fill="#4A5C55" text-anchor="middle">二 · 损：手把它拿掉</text>
+<rect x="244" y="204" width="60" height="58" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="244" y1="218" x2="304" y2="218" stroke="#4A5C55" stroke-width="0.5"/>
+<path d="M246,220 q9,3 18,0 q9,-3 18,0 q9,3 18,0" fill="none" stroke="#4A5C55" stroke-width="0.45" opacity="0.8"/>
+<rect x="265" y="178" width="18" height="13" fill="#DDD5C6" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="274" y1="178" x2="274" y2="164" stroke="#4A5C55" stroke-width="0.5" marker-end="url(#arr2)"/>
+<ellipse cx="308" cy="182" rx="12" ry="9" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="300" y1="176" x2="282" y2="175" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="300" y1="180" x2="282" y2="179" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="300" y1="184" x2="282" y2="183" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="300" y1="188" x2="282" y2="187" stroke="#2F2A24" stroke-width="0.5"/>
+<path d="M316,190 q8,4 6,12" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="274" y="276" font-size="4.6" fill="#6E6459" text-anchor="middle">拿掉的是粘在上面的那层</text>
+<text x="274" y="288" font-size="4.6" fill="#6E6459" text-anchor="middle">不是杯子本身</text>
+<line x1="188" y1="168" x2="188" y2="268" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="4 3"/>
+<text x="24" y="312" font-size="5.8" fill="#2F2A24">益是水自己涨出来，损是手往外拿；涨不由人，拿要人动手。</text>
+<text x="24" y="328" font-size="5.2" fill="#6E6459">学，是往心里装「有」：一个概念一道边，一个标签一道边。</text>
+<text x="24" y="344" font-size="5.2" fill="#4A5C55">损，是把粘在「知道」上面的那层执取拿掉——知识还留着。</text>
+<line x1="24" y1="362" x2="338" y2="362" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="370" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="386" font-size="6.0" fill="#2F2A24" text-anchor="middle">学问把世界切得越来越细，切得越细越好用；</text>
+<text x="190" y="398" font-size="6.0" fill="#4A5C55" text-anchor="middle">可那条「通」，恰恰不在细处。</text>
+<line x1="20" y1="424" x2="360" y2="424" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="438" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="454" font-size="8.4" fill="#2F2A24">学问把世界切得越来越细，切得越细越好用；可那条「通」，恰恰不在细处。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、为学日益：加的是「界」，不是「知」」</i><b>一只器，两只手</b>读图一句：学问把世界切得越来越细，切得越细越好用；可那条「通」，恰恰不在细处。</figcaption>
+</figure>
+<h2 id="五为道日损减的是附着不是所知">五、为道日损：减的是「附着」，不是「所知」</h2>
+<p><strong>「损」这个字要读准，否则这一章会变成「毁书」。</strong></p>
+<p><strong>损，不是把知道的东西扔掉。</strong></p>
+<p><strong>损，是把粘在知道的东西上面的那一层拿掉——</strong></p>
+<p><strong>那一层叫执取：这是我的、这是对的、这是标准、别人错了。</strong></p>
+<p><strong>同一件事，学问里是知识，心里是刀。</strong></p>
+<p><strong>损，是把刀收起来，知识还留着。</strong></p>
+<p><strong>杯子模型在这里最直白：杯子里装了太多成见，水就倒不进去。损，是倒空。</strong></p>
+<p><strong>倒空不是把杯子砸了——是把里面的旧水倒掉，杯壁还在。</strong></p>
+<p>一句分辨：<strong>损的是握刀的手，不是刀本身；真正要放下的，从来不是「知道」，是「我认为」。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="48" data-stem="ch48b-ceng-ke">
+<svg viewBox="0 0 380 646" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一张框：往外推是学，把手松是道" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="646" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 八 章 · 一图两观</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一图两观</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">为学日益，为道日损。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.6" fill="#2F2A24" text-anchor="middle">「学」把框往外推，一天多一层；「道」把线往里损，一天少一层。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">同一个框，两种读法——这就是「益」和「损」是同一件事的两面。</text>
+<rect x="116" y="228" width="32" height="32" fill="none" stroke="#2F2A24" stroke-width="1" opacity="0.95"/>
+<rect x="96" y="208" width="72" height="72" fill="none" stroke="#2F2A24" stroke-width="0.8" opacity="0.62"/>
+<rect x="76" y="188" width="112" height="112" fill="none" stroke="#A2503B" stroke-width="0.7" opacity="0.8" stroke-dasharray="4 3"/>
+<rect x="56" y="168" width="152" height="152" fill="none" stroke="#A2503B" stroke-width="0.5" opacity="0.35" stroke-dasharray="5 4"/>
+<line x1="144" y1="256" x2="216" y2="328" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<text x="172" y="344" font-size="4.8" fill="#A2503B">学：同一个角往外推，框就大一圈、多一层</text>
+<text x="220" y="182" font-size="4.8" fill="#4A5C55">道：同一条边，一路淡下去</text>
+<line x1="220" y1="200" x2="262" y2="200" stroke="#A2503B" stroke-width="0.9" opacity="0.95"/>
+<text x="268" y="202" font-size="4.5" fill="#6E6459">一 · 实线</text>
+<line x1="220" y1="222" x2="262" y2="222" stroke="#A2503B" stroke-width="0.8" opacity="0.6"/>
+<text x="268" y="224" font-size="4.5" fill="#6E6459">二 · 淡实线</text>
+<line x1="220" y1="244" x2="262" y2="244" stroke="#A2503B" stroke-width="0.7" opacity="0.75" stroke-dasharray="4 3"/>
+<text x="268" y="246" font-size="4.5" fill="#6E6459">三 · 虚线</text>
+<line x1="220" y1="266" x2="262" y2="266" stroke="#A2503B" stroke-width="0.5" opacity="0.35" stroke-dasharray="5 4"/>
+<text x="268" y="268" font-size="4.5" fill="#6E6459">四 · 几乎没了</text>
+<line x1="24" y1="370" x2="338" y2="370" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="24" y="385" font-size="5.2" fill="#A2503B">中间过程：一个框正处在半中间</text>
+<line x1="32" y1="406" x2="84" y2="406" stroke="#2F2A24" stroke-width="1"/>
+<line x1="84" y1="406" x2="84" y2="458" stroke="#2F2A24" stroke-width="1"/>
+<line x1="84" y1="458" x2="32" y2="458" stroke="#A2503B" stroke-width="1" stroke-dasharray="3.4 2.6"/>
+<line x1="32" y1="458" x2="32" y2="406" stroke="#A2503B" stroke-width="1" stroke-dasharray="3.4 2.6"/>
+<path d="M32,406 l6,-2 M32,406 l2,-6" stroke="#A2503B" stroke-width="0.6" fill="none"/>
+<text x="92" y="416" font-size="4.7" fill="#2F2A24">上、右两条边：还硬着，撑得住</text>
+<text x="92" y="428" font-size="4.7" fill="#A2503B">下、左两条边：已经虚了，不再划人</text>
+<text x="92" y="440" font-size="4.7" fill="#6E6459">越往下走，实的那两条边也一条条虚掉</text>
+<text x="24" y="474" font-size="5.2" fill="#4A5C55">所以「损之又损」不是一次全破：是先破一边，再破一边。</text>
+<text x="24" y="498" font-size="5.6" fill="#2F2A24">往外读：框一层层变大——这是为学，越学越细，越细越好用。</text>
+<text x="24" y="514" font-size="5.6" fill="#2F2A24">读线：每一条边由实变虚——这是为道，不是拆掉框，是让它不再硬着。</text>
+<text x="24" y="530" font-size="5.2" fill="#4A5C55">同一张图：你把它往外推，它就多一层；你把手松开，它就淡一层。</text>
+<line x1="24" y1="548" x2="338" y2="548" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="556" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="572" font-size="6.0" fill="#2F2A24" text-anchor="middle">框是同一个框；加和减，是同一只手的两件事。</text>
+<text x="190" y="584" font-size="6.0" fill="#4A5C55" text-anchor="middle">推到极处，框最大、线最淡——那就是无为。</text>
+<line x1="20" y1="610" x2="360" y2="610" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="624" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="640" font-size="8.4" fill="#2F2A24">损之又损，以至于无为。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、为道日损：减的是「附着」，不是「所知」」</i><b>一图两观</b>读图一句：损之又损，以至于无为。</figcaption>
+</figure>
+<h2 id="六损之又损这个又字是全部功夫">六、损之又损：这个「又」字是全部功夫</h2>
+<p><strong>「损之又损」——减了，再减。</strong></p>
+<p><strong>这个「又」字，是本章的功夫所在。</strong></p>
+<p><strong>为什么不能减一次就完？因为人减一次，就会把「我已经减了」也当成一层新的东西收着。</strong></p>
+<p><strong>减贪，减到最后贪「我已经不贪了」。</strong><br />
+<strong>减评判，减到最后评判「他还在评判」。</strong><br />
+<strong>减到「我要修成个什么」，那个「修成」本身又成了最硬的一层。</strong></p>
+<p><strong>所以「又」不是重复劳动，是一层套一层的剥：</strong></p>
+<p><strong>剥一层，剩下的那层会自己长出一层新的壳，再剥。</strong></p>
+<p><strong>这就是为什么它没有终点——不是路长，是壳会再生。</strong></p>
+<p>一句分辨：<strong>每减掉一层，剩下那层就长出一层新的皮；「又」字管的就是这层再生。</strong></p>
+<hr />
+<h2 id="七以至于无为无为是无-为">七、以至于无为：无为是「无 · 为」</h2>
+<p><strong>第三十七章立过这个定义，本章是它的总收。</strong></p>
+<p><strong>「无为」＝「无 · 为」：以「无」为那个「为」的对象。</strong></p>
+<p><strong>不是不做，是做「无」——把边界让开、把空间留出、把那个满出来的水倒回去。</strong></p>
+<p><strong>为什么减到最后一定是这个？因为减的对象和方法，本来就是同一件事：</strong></p>
+<p><strong>减，是撤掉自己加的边；无为，是不再加边。</strong></p>
+<p><strong>减到极处，不是手里空了，是那只加边的手不动了。</strong></p>
+<p>一句分辨：<strong>无为不是没有动作，是动作的对象从「有」换成了「无」。</strong></p>
+<hr />
+<h2 id="八无为而无不为先有无为后有无不为">八、无为而无不为：先有无为，后有无不为</h2>
+<p><strong>这一句的次序，是全章最容易读反的地方。</strong></p>
+<p><strong>「无为而无不为」——不是「用无为去换无不为」。</strong></p>
+<p><strong>一旦你想着「我无为，是为了达到那个结果」，那么这个「为了」就是一道边，一次抓取，一次增益。</strong></p>
+<p><strong>它立刻退回「为学日益」：你在攒一个东西。</strong></p>
+<p><strong>正确的次序是：先真的不加固，然后万物自己成。</strong></p>
+<p><strong>「无不为」不是你的战果，是你不挡之后的实况。</strong></p>
+<p><strong>第三十七章「万物将自化」、第四十三章「无为之益」、第四十七章「不为而成」，三处讲的是同一件事：</strong></p>
+<p><strong>自，是那个「不挡」的结果，不是那个「挡」的功劳。</strong></p>
+<p>一句分辨：<strong>「无不为」不是得到，是没挡住；把没挡住当成功劳，就又挡住了。</strong></p>
+<hr />
+<h2 id="九取天下常以无事取是割耳朵">九、取天下常以无事：「取」是割耳朵</h2>
+<p><strong>这一句前面说过：「取」的本义，是割下左耳报功。</strong></p>
+<p><strong>所以这一句的对比，比通行解读狠得多：</strong></p>
+<p><strong>拿天下，有两种拿法：一种是割耳朵，一种是不生事。</strong></p>
+<p><strong>「无事」：事，《说文》「职也」——职分、职务。</strong></p>
+<p><strong>「无事」不是「什么都不干」，是不给自己加职分：不新立法度，不频出号令，不年年加码。</strong></p>
+<p><strong>一个上位者最容易犯的，不是懒，是勤——他总想再干点什么。</strong></p>
+<p><strong>每干一件，就多一道边；多一道边，就多一处要守的地方；守的地方越多，漏的地方越多。</strong></p>
+<p><strong>这就是「有事」：不是坏事，是太多了。</strong></p>
+<p>一句分辨：<strong>「取天下」的「取」是割耳朵，所以老子换了一个动作：不是割，是不动。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="48" data-stem="ch48c-guan-qia">
+<svg viewBox="0 0 380 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不是懒，是勤得太多" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="512" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 八 章 · 事</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一道关，一道关</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">取天下常以无事，及其有事，不足以取天下。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.6" fill="#2F2A24" text-anchor="middle">「事」，《说文》「职也」：无事不是什么都不干，是不给自己加职分。</text>
+<text x="190" y="126" font-size="5.2" fill="#A2503B" text-anchor="middle">「取」，《说文》「捕取也」——从又从耳：割左耳计功的那个取。</text>
+<text x="24" y="158" font-size="5.6" fill="#A2503B">一 · 有事：一道关、一道关往上加</text>
+<line x1="24" y1="206" x2="338" y2="206" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="74" y1="206" x2="74" y2="180" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="96" y1="206" x2="96" y2="180" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="71" y1="182" x2="99" y2="182" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="148" y1="206" x2="148" y2="180" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="170" y1="206" x2="170" y2="180" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="145" y1="182" x2="173" y2="182" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="222" y1="206" x2="222" y2="180" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="244" y1="206" x2="244" y2="180" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="219" y1="182" x2="247" y2="182" stroke="#A2503B" stroke-width="0.7"/>
+<text x="36" y="234" font-size="4.8" fill="#6E6459">每干一件，就多一道边；守的地方越多，漏的地方越多。</text>
+<text x="24" y="262" font-size="5.6" fill="#4A5C55">二 · 无事：一道也不设</text>
+<line x1="24" y1="310" x2="338" y2="310" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="28" y1="299" x2="334" y2="299" stroke="#4A5C55" stroke-width="0.35" stroke-dasharray="6 5" opacity="0.6"/>
+<line x1="90" y1="310" x2="90" y2="286" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="112" y1="310" x2="112" y2="286" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="87" y1="288" x2="115" y2="288" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="164" y1="310" x2="164" y2="286" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="186" y1="310" x2="186" y2="286" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="161" y1="288" x2="189" y2="288" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="238" y1="310" x2="238" y2="286" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="260" y1="310" x2="260" y2="286" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="235" y1="288" x2="263" y2="288" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<text x="300" y="278" font-size="4.5" fill="#6E6459" text-anchor="middle">虚线：本该有的关，一道也没设</text>
+<text x="36" y="338" font-size="4.8" fill="#6E6459">不新立法度，不频出号令，不年年加码。</text>
+<text x="24" y="358" font-size="5.6" fill="#2F2A24">那个时代最好的治理，是让人感觉不到有人在管。</text>
+<text x="24" y="374" font-size="5.6" fill="#A2503B">一个上位者最容易犯的，不是懒，是勤——他总想再干点什么。</text>
+<line x1="24" y1="400" x2="338" y2="400" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="408" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="424" font-size="6.0" fill="#2F2A24" text-anchor="middle">「取天下」的「取」是割耳朵，所以老子换了个动作：</text>
+<text x="190" y="436" font-size="6.0" fill="#A2503B" text-anchor="middle">不是割，是不动。</text>
+<line x1="20" y1="462" x2="360" y2="462" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="476" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="492" font-size="8.4" fill="#2F2A24">「取天下」的「取」是割耳朵，所以老子换了一个动作：不是割，是不动。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「九、取天下常以无事：「取」是割耳朵」</i><b>一道关，一道关</b>读图一句：「取天下」的「取」是割耳朵，所以老子换了一个动作：不是割，是不动。</figcaption>
+</figure>
+<h2 id="十及其有事不足以取天下不足以三个字的分量">十、及其有事，不足以取天下：「不足以」三个字的分量</h2>
+<p><strong>「不足以」——不是「不能」，是「不够格」。</strong></p>
+<p><strong>这两个说法差得很远：</strong></p>
+<p><strong>「不能取天下」，是本事不够。</strong><br />
+<strong>「不足以取天下」，是资格不够——你做的事，已经把你从那个位置上挪开了。</strong></p>
+<p><strong>「有事」的人不是失败，是把自己弄出了局。</strong></p>
+<p><strong>为什么？因为天下在本书的坐标里不是一块地，是一个阴阳冲和的大生命。</strong></p>
+<p><strong>你每加一道管控，就是往这个生命体上勒一道绳。勒一条还能喘，勒十条就喘不上。</strong></p>
+<p><strong>第四十六章讲「不知足」，本章讲「有事」：</strong></p>
+<p><strong>不知足，是要得更多；有事，是干得更多。一个往里拿，一个往外做，根子是同一处——不肯停。</strong></p>
+<p>一句分辨：<strong>「有事」的人不是做错了事，是做事这个动作本身，把他挪出了那个位置。</strong></p>
+<hr />
+<h2 id="十一模型对位一碗水一只手一屋子家具">十一、模型对位：一碗水，一只手，一屋子家具</h2>
+<p><strong>把这一章放回本书的坐标里，它是三层。</strong></p>
+<p><strong>一、水那一层。</strong></p>
+<p><strong>「益」是水满出皿。学问就是不断往碗里加水：加到最后，碗里那点能用的，全在地上。</strong></p>
+<p><strong>而「损」是把水倒回去，让碗重新能装。</strong></p>
+<p><strong>碗还是那个碗，价值不在装了多少，在还能不能装。</strong></p>
+<p><strong>二、手那一层。</strong></p>
+<p><strong>「损」从手。减这件事，必须有一只手在动；而「益」是水自己涨，不用手。</strong></p>
+<p><strong>所以这两条路的分野，不在道理上，在一个很土的问题上：</strong></p>
+<p><strong>今天有没有一只手，从碗里往外拿东西？</strong></p>
+<p><strong>三、屋子那一层。</strong></p>
+<p><strong>「取天下」的那一层，是屋子。天下是一间屋子，你往里搬家具。</strong></p>
+<p><strong>搬第一件，屋子好用；搬到第十件，转身就撞；搬到第二十件，屋子已经不是屋子，是仓库。</strong></p>
+<p><strong>「无事」不是不搬，是知道屋子是给人转身用的，不是给家具站的。</strong></p>
+<p>一句分辨：<strong>碗的价值在空着多少，屋子的价值在转身的余地，人的价值在还没被填满的那一块。</strong></p>
+<hr />
+<h2 id="十二与第二十至四十七章的闭环">十二、与第二十至四十七章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所加</th>
+<th>其所减</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>学</td>
+<td>概念、标签、标准</td>
+<td>——</td>
+</tr>
+<tr class="even">
+<td>道</td>
+<td>——</td>
+<td>执取、预设、控制</td>
+</tr>
+<tr class="odd">
+<td>治</td>
+<td>法度、号令、加码</td>
+<td>事端、职分</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>无</td>
+<td>损之又损，至无为</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>日益，以为得</td>
+<td>以为「我在修」</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明，自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：不言之教，无为之益。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。</p>
+<p>本章：<strong>「益」是水满出皿，「损」是手往外拿，「取」是割耳报功；学是加，道是减，减到那只手不动，天下才接得住。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·学者</td>
+<td>一年读十部书，条理越细，越说不出那个「总之」</td>
+</tr>
+<tr class="even">
+<td>治流·有事</td>
+<td>一年出十道令，每道都要人守；守的人越多，漏的越多</td>
+</tr>
+<tr class="odd">
+<td>体道·日损</td>
+<td>一年减十样执，减完不记账；碗一直空着，也一直能装</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十三儒道校准-5">十三、儒道校准</h2>
+<p><strong>一、儒家是「为学日益」这一路的正主，而且是一条极好的路。</strong></p>
+<p><strong>《论语·述而》「默而识之，学而不厌」；《子张》「日知其所亡，月无忘其所能」——每天知道一点没知道的，每月不忘已经会的。</strong></p>
+<p><strong>这就是「日益」二字最体面的样子：一天多一点，一天不忘一点。</strong></p>
+<p><strong>二、分歧不在要不要学，在「学有没有尽头」。</strong></p>
+<p><strong>儒家的学，有一个明确的岸：成德、成礼、成人。学到那里，就有个样子了。</strong></p>
+<p><strong>老子的减，没有岸：减了再减，因为壳会再生。</strong></p>
+<p><strong>一个加法加到一个完成，一个减法减到没有完成——这是两条路最根本的差别。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家只知「加」不知「减」。</strong></p>
+<p><strong>孔子也讲「克己」——克，就是减；「非礼勿视、听、言、动」，四条全是减法。</strong></p>
+<p><strong>所以两家的分歧不在有无减法，在减法减到哪儿停：</strong></p>
+<p><strong>儒家的减，减到「合礼」为止——礼是一把尺，量出一个刚刚好。</strong><br />
+<strong>老子的减，减到「无尺」为止——连那把尺也放下。</strong></p>
+<p>一句收束：<strong>一个减到刚好合身，一个减到不必合身；前者成器，后者成空。</strong></p>
+<hr />
+<h2 id="十四避坑要点-5">十四、避坑要点</h2>
+<ol type="1">
+<li><strong>把「为学日益」读成反智。</strong> 老子不否定学问的功用，说的是方向：<strong>这套本事往外长，道往里退。</strong></li>
+<li><strong>把「益」读成「好处」。</strong> 《说文》「饶也」——<strong>水满出皿；加到头，就是漫出来。</strong></li>
+<li><strong>把「损」读成「毁掉知识」。</strong> 损的是粘在知识上的执取，<strong>刀收起来，知识还在。</strong></li>
+<li><strong>把「损之又损」读成「重复劳动」。</strong> 那个「又」管的是壳的再生：<strong>每减一层，剩下的会长出新皮。</strong></li>
+<li><strong>把「无为」读成「不做事」。</strong> 无为＝无 · 为：<strong>动作还在，对象从「有」换成了「无」。</strong></li>
+<li><strong>把「无为而无不为」读成「用无为换结果」。</strong> 一有「为了」，就退回「为学日益」；<strong>「无不为」是没挡住，不是战果。</strong></li>
+<li><strong>把「取天下」读成「夺取政权」。</strong> 「取」本义是割左耳报功；<strong>老子正是拿这个带血的字做对照。</strong></li>
+<li><strong>把「无事」读成「什么都不干」。</strong> 「事」训「职」——<strong>无事是不给自己加职分，不是不干活。</strong></li>
+<li><strong>把「有事」读成「做坏事」。</strong> 有事是<strong>干得太多</strong>，勤出来的病，比懒更难治。</li>
+<li><strong>把「不足以取天下」读成「没能力」。</strong> 是资格被挪走，不是本事不够；<strong>做事这个动作本身，把他弄出了局。</strong></li>
+</ol>
+<hr />
+<h2 id="十五本章结语-5">十五、本章结语</h2>
+<p>这一章是全书唯一一张「两条路并排」的图。</p>
+<p><strong>左边一条：为学日益——一天加一点。</strong><br />
+<strong>右边一条：为道日损——一天减一点。</strong></p>
+<p><strong>两条路都走得通，都各有其用；只是终点不一样：一条通向「会用」，一条通向「不用」。</strong></p>
+<p><strong>而减到头，不是空无一物，是那只加边的手停了。</strong></p>
+<p><strong>手一停，万物自己动——这就是「无不为」，它不是你的成绩，是你不挡之后的样子。</strong></p>
+<p><strong>最后那句关于天下的话，不过是把同一道算术放大：</strong></p>
+<p><strong>一个不肯停的人，管不好一间屋子；一间塞满家具的屋子，转不了身。</strong></p>
+<p>一句收束：<strong>这一章教的不是放弃，是撒手；撒手之后，那些本来就在长的东西，才长得出来。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+为学日益，为道日损：一天加一样，也一天减一样。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+损到无可损，才叫无为。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+想拿，先松手：割耳朵的办法拿不住天下。</p>
+</blockquote>
+<h2 id="本章金句-47">本章金句</h2>
+<blockquote>
+<p>「益」是水自己涨出来，「损」是手往外拿；涨不由人，拿要人动手。</p>
+<p>学问把世界切得越来越细，切得越细越好用；可你要找的那条「通」，恰恰不在细处。</p>
+<p>损的是握刀的手，不是刀本身；真正要放下的，从来不是「知道」，是「我认为」。</p>
+<p>每减掉一层，剩下那层就长出一层新的皮；「又」字管的就是这层再生。</p>
+<p>无为不是没有动作，是动作的对象从「有」换成了「无」。</p>
+<p>「无不为」不是得到，是没挡住；把没挡住当成功劳，就又挡住了。</p>
+<p>「取天下」的「取」是割耳朵，所以老子换了一个动作：不是割，是不动。</p>
+<p>碗的价值在空着多少，屋子的价值在转身的余地，人的价值在还没被填满的那一块。</p>
+<p>这一章教的不是放弃，是撒手；撒手之后，那些本来就在长的东西，才长得出来。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>道是减，不是加。</td></tr>
+<tr class="even"><td>行</td><td>今天减一件事，而不是再学一件事。</td></tr>
+<tr class="odd"><td>归</td><td>减到无可减，才拿得动天下。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-47">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>四十七章厘清认知路径：向外驰求见闻，反而遮蔽真知；向内收敛方可达道。</p>
+<p>四十八章进一步区分两条完全相反的修行路径——为学之路、为道之路，是全书修持方法论的核心分水岭。</p>
+<p>向外求知的学问，是不断叠加边界、积累“有”，一天比一天繁复增益；</p>
+<p>向内体道的修持，是不断消融边界、剥离固化执念，一天比一天减损。</p>
+<p>持续减损，直到不再以固化、对抗、强塑的方式去作为，抵达「无·为」；</p>
+<p>不妄筑边界、不强行造作，顺冲和运化，则万物各得其宜，无一事不能成就。</p>
+<p>治理天下同理，以不妄生事端、不妄立边界为本；一旦不断造事、强施有为，就背离大道，不足以承载天下。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>为学日益</p>
+<p>学：世间之学、见闻、知识、名相、分别体系，全部属于「有」。</p>
+<p>益：增加、堆叠、扩充边界。</p>
+<p>为学，是不断接收概念、标签、判断、经验。每学一项，就在心中多画出一层分别边界，把世界切分成更多对立、分类、标准。</p>
+<p>这是世俗认知的路径，和四十七章“其出弥远，其知弥少”同源：增益见闻，增益分别。</p>
+<p>不是否定学问，老子承认这套路径自有功用；只是它和体道的方向相反。</p>
+<p>为道日损</p>
+<p>损：消融、剥离、放下，不是抛弃知识，而是消融附着在知识之上的执取、固化的边界。</p>
+<p>为道，不是去增添新的道理，而是一点点卸掉心中固有的执念、预设、主观标尺、控制欲。</p>
+<p>杯子里装了太多固化的成见（有），损，就是慢慢倒空，归还虚场。</p>
+<p>对应45章守冲、44章知止：减的是向外抓取、强行塑造的有为惯性。</p>
+<p>损之又损，以至于无为</p>
+<p>持续减损，一层一层剥除：先减贪欲抓取，再减是非评判，再减控制的执念，再减“我要修成什么境界”的目标相。</p>
+<p>一直减到，不再习惯性地用自己的边界去框定万物、强行改造万物。</p>
+<p>再次重申我们的定义：无为 = 无 · 为。</p>
+<p>不是躺平什么都不做；是行动以“无（虚场、冲和、本然生机）”为目标，不再执着去加固、填满有形之有。</p>
+<p>损的终点，不是空无一物，是不再起妄为之心。</p>
+<p>无为而无不为</p>
+<p>无为是守虚、不妄筑边界、不逆冲和；</p>
+<p>无不为，是大道生机本来的运化。</p>
+<p>不因刻意强为而阻滞万物，万物自化、自生成、自平衡。</p>
+<p>不是一个人神通广大什么都能办到；是不与天道反转机制对抗，一切合道之事自然成就。</p>
+<p>对接43章「无为之益」、47章「不为而成」。</p>
+<p>关键辨析：先有无为，而后有无不为。顺序不可颠倒。若是想着“靠无为来实现我想要的种种结果”，这依然是抓取、增益，又落回“为学日益”的执念里。</p>
+<p>取天下常以无事，及其有事，不足以取天下</p>
+<p>取天下：承载、安顿天下，不是征伐夺取。</p>
+<p>无事：不妄兴事端、不频繁立新法度、不持续制造对立边界，不持续扰动众生的冲和本态。</p>
+<p>有事：不断有为造作、层层加码管控、不断树立标准、不断发起争夺，持续挤压虚场空间。</p>
+<p>天下本身是阴阳冲和的大生命体。上位者不断“有事”，就是不断叠加有形的管控边界，不断扰动平衡，触发损益反转，最终秩序崩坏。</p>
+<p>承接46章：不知足、持续向外扩张索取，就是“有事”的典型。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>为学：向外积累名相、知识、分别体系，增益“有”。</p>
+<p>日益：逐日叠加边界、判断、成见，越学越繁。</p>
+<p>为道：向内体证冲和大道，消融执取边界。</p>
+<p>日损：逐日减除执念、控制欲、固化之相。</p>
+<p>损之又损：持续层层剥离，没有终点，是持续的功夫。</p>
+<p>无为：无妄执之有为，以无为本的作为，不强行塑形筑边。</p>
+<p>无不为：顺道运化，万物自生自成，功用不竭。</p>
+<p>无事：不妄起造作、不妄立边界，守静守冲。</p>
+<p>有事：繁兴有为、不断扰动、持续制造分别与争夺。</p>
+<p>取天下：涵容、安顿天下，承载万民万物。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>两条道路，方向截然相反：</p>
+<p>追求世间学问、见闻知解，是日复一日地叠加名相分别，不断扩充有形的边界，越积累越繁复；</p>
+<p>而体证大道的功课，是日复一日减损，剥离内心的执念、控制、固有的评判框架，消融一层又一层人为设立的边界。</p>
+<p>不断减损，直到不再升起强行改造、抓取、掌控的妄为，抵达无为。</p>
+<p>不逆冲和、不强行封边填满，万物本然的生机就可以顺畅运化，合道之事无不成就。</p>
+<p>这个法则同样用于安顿天下：能够涵容天下，常在于不妄起事端、不层层造作；一旦持续繁兴有为、不断立规立争、扰动平衡，就背离大道，不足以承载天下。</p>
+<p>本章把前面所有的心法收束成一条实修功夫：学是加，道是减；减到守虚，方能无为而无不为。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：向外驰求知少，内照方明天道</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>47讲认知向内收敛，48讲功夫就是不断减损执念。一为认知原理，一为实操功课。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「为学者日益，闻道者日损……取天下恒无事」；通行本（王弼本）改「恒」为「常」（避汉文帝刘恒讳）。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本；「闻道」与「为道」义同而语气异，两存。<br />
+〔三〕他说：《说文解字》「益，饶也」「损，减也」「取，捕取也」「事，职也」，见第三、九节；《礼记·王制》「以讯馘告」、《左传·僖公二十八年》「献俘、授馘」，见第二节；《史记·孔子世家》「弟子盖三千焉」，见第二节；《论语·述而》「学而不厌」、《论语·颜渊》「克己复礼」，见第十三节。<br />
+〔四〕内证：参本书第三十七章（万物自化）、第四十三章（无为之益）、第四十五章（大成若缺）、第四十六章（知足之足）、第四十七章（不为而成）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

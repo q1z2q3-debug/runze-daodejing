@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十二章｜万物之奥</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch61.html" data-next="ch63.html"><h1 id="第六十二章万物之奥">第六十二章｜万物之奥</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第十四章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+道者，万物之奥。
+</p>
+<p align="center">
+善人之宝，不善人之所保。
+</p>
+<p align="center">
+美言可以市尊，美行可以加人。
+</p>
+<p align="center">
+人之不善，何弃之有？
+</p>
+<p align="center">
+故立天子，置三公，
+</p>
+<p align="center">
+虽有拱璧以先驷马，不如坐进此道。
+</p>
+<p align="center">
+古之所以贵此道者何？
+</p>
+<p align="center">
+不曰：求以得，有罪以免邪？
+</p>
+<p align="center">
+故为天下贵。
+</p>
+<hr />
+<h2 id="本章导读-61">本章导读</h2>
+<p>上一章讲水往低处走。</p>
+<p><strong>这一章讲那个最低的地方，究竟在哪儿。</strong></p>
+<p><strong>「奥」，《说文》「宛也。室之西南隅」——屋子的西南角。</strong></p>
+<p><strong>那个角落是家里最尊的位置，也是最暗、最里的地方：「不见户明」。</strong></p>
+<p><strong>所以「万物之奥」不是「深奥」，是「那个角落」。</strong></p>
+<p><strong>而全章最狠的两个字，是「坐进」。</strong></p>
+<p><strong>「坐」，《说文》「止也」——停下来。</strong><br />
+<strong>「进」，《说文》「登也」——往上走。</strong></p>
+<p><strong>所以「坐进此道」是四个字里的一对矛盾：停下来，却往上走。</strong></p>
+<p>一句分辨：<strong>奥是那个不见光的西南角，坐进是坐着往上走；这一章讲的是一个不用脚的去处。</strong></p>
+<hr />
+<h2 id="本章章指-19">本章章指</h2>
+<p>道，是万物深藏归往的幽奥之所。它是善人珍重守护的至宝，也是不善之人赖以保全的依托。华美动听的言辞，可以换来世人的尊崇；良善的举止，可以受人敬重。即便有人行不善，道又哪里会舍弃他呢？所以即便拥立天子、设置三公这样隆重的大典，先献上拱璧、再以驷马随行这样贵重的献礼，都不如安坐体证、进守此道。古人之所以珍重此道，缘由是什么？不就是说：有所求则可以顺道而得，陷于过错、罪患之中，可以借此止息流转之苦吗？正因如此，道才为天下所尊贵。</p>
+<hr />
+<h2 id="本章原文-61">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+道者，万物之奥。善人之宝，不善人之所保。美言可以市尊，美行可以加人。人之不善，何弃之有？故立天子，置三公，虽有拱璧以先驷马，不如坐进此道。古之所以贵此道者何？不曰：求以得，有罪以免邪？故为天下贵。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：「道者，万物之奥」作「道者，万物之注也」，「注」读为「奥」；「美言可以市尊」作「美言可以市」；「坐进此道」作「坐而进此」；余句基本一致。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书「注」读为「奥」，「注」有「归注」义，与「奥」为归藏之所正相发。「坐而进此」与「坐进此道」义同，两存。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>道者万物之奥：「奥」是屋子的西南隅，最暗、最里、不见户明。</td></tr>
+<tr class="even"><td>用</td><td>善人之宝，不善人之所保：美言可以市，尊行可以加人。</td></tr>
+<tr class="odd"><td>落</td><td>坐进此道：「坐」是止，「进」是登——停下来，却往上走。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：奥是那个不用脚的去处；最暗的角落，归藏最多。</p>
+<h2 id="一位置六十一章讲河本章讲那个角">一、位置：六十一章讲河，本章讲那个角</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言。<br />
+第五十七章：以正治国。<br />
+第五十八章：其政闷闷。<br />
+第五十九章：治人事天，莫若啬。<br />
+第六十章：治大国，若烹小鲜。<br />
+第六十一章：大国者下流。</p>
+<p><strong>上一章说，大国要站在水都来的那个低处。</strong></p>
+<p><strong>这一章追问：那个低处，到底是个什么地方？</strong></p>
+<p><strong>答案是一个屋子里的角落：西南角，不见光的那一处。</strong></p>
+<p><strong>而全章的落点，比这个角落还低一档：不用走过去，坐下来就行。</strong></p>
+<p>一句分辨：<strong>上一章讲站到低处，这一章讲低处就在屋里那个角，坐着就到。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一块玉和四匹马买了一条路">二、本章依托的社会背景：一块玉和四匹马，买了一条路</h2>
+<p><strong>「拱璧以先驷马」不是修辞，是春秋最贵的一份礼。</strong></p>
+<p><strong>而《左传》里正好有一个现成的剧本。</strong></p>
+<p><strong>《左传·僖公二年》：晋献公想打虢国，路要经过虞国。荀息出主意，拿「垂棘之璧」和「屈产之乘」去送虞公。</strong></p>
+<p><strong>——一块名玉，加上屈地出的好马。</strong></p>
+<p><strong>虞公收了，借了路。宫之奇劝，不听。</strong></p>
+<p><strong>《左传·僖公五年》：晋国又一次借路，这一次回来的时候顺手灭了虞。</strong></p>
+<p><strong>荀息牵着那四匹马、捧着那块玉，还给晋献公。晋献公说了一句：</strong></p>
+<p><strong>「璧则犹是也，而马齿加长矣。」</strong></p>
+<p><strong>——玉还是那块玉，马的牙口老了几岁。</strong></p>
+<p><strong>一块玉、四匹马，换掉了一个国。</strong></p>
+<p><strong>这就是老子写「虽有拱璧以先驷马」时，眼前那个世界的分量。</strong></p>
+<p><strong>而更有意思的是「置三公」这三个字：</strong></p>
+<p><strong>《尚书·周官》：「立太师、太傅、太保，兹惟三公。」</strong></p>
+<p><strong>三公里有一个，就叫「保」。</strong></p>
+<p><strong>而本章第二个字，恰恰是「保」。</strong></p>
+<p><strong>老子说「不善人之所保」，又说「置三公」——那个「保」的官职，和他说的那个「保」，是同一个字。</strong></p>
+<p>一句分辨：<strong>一块玉、四匹马换掉一个国，这是那时代最贵的交易；而三公里有一个叫「太保」，正和本章那个「保」同字。</strong></p>
+<hr />
+<h2 id="三核心词专释十组一张表-2">三、核心词专释：十组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>奥</td>
+<td>「宛也」，室之西南隅</td>
+<td>不见光的那个角</td>
+</tr>
+<tr class="even">
+<td>宝</td>
+<td>「珍也」</td>
+<td>自己收着的</td>
+</tr>
+<tr class="odd">
+<td>保</td>
+<td>「养也」，从人从孚</td>
+<td>背着孩子</td>
+</tr>
+<tr class="even">
+<td>市</td>
+<td>「买卖所之也」</td>
+<td>拿去换</td>
+</tr>
+<tr class="odd">
+<td>加</td>
+<td>「语相增加也」</td>
+<td>压过别人一头</td>
+</tr>
+<tr class="even">
+<td>弃</td>
+<td>「捐也」，从廾推</td>
+<td>两手推出去</td>
+</tr>
+<tr class="odd">
+<td>拱</td>
+<td>「敛手也」</td>
+<td>两手收起来抱</td>
+</tr>
+<tr class="even">
+<td>璧</td>
+<td>「瑞玉圜也」</td>
+<td>圆玉</td>
+</tr>
+<tr class="odd">
+<td>坐</td>
+<td>「止也」</td>
+<td>停下来</td>
+</tr>
+<tr class="even">
+<td>进</td>
+<td>「登也」</td>
+<td>往上走</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「奥」「保」「坐」「进」四个。</strong></p>
+<p>一句分辨：<strong>奥是那个角，保是背着孩子，坐是停，进是登；四个字没有一个在说「高」。</strong></p>
+<hr />
+<h2 id="四道者万物之奥奥是屋子的西南角">四、道者，万物之奥：奥是屋子的西南角</h2>
+<p><strong>「奥」，《说文》「宛也。室之西南隅」。</strong></p>
+<p><strong>西南角。那个角在古人的屋子里有两个特点：</strong></p>
+<p><strong>一，它是最尊的位置——祭神、尊长坐的地方。</strong><br />
+<strong>二，它是最暗的地方——「不见户明」，门缝的光照不到那儿。</strong></p>
+<p><strong>所以「奥」这个字，同时是「最尊」和「最暗」。</strong></p>
+<p><strong>这两个特点合起来，才是「万物之奥」的意思：</strong></p>
+<p><strong>万物最后都归到那个又尊又暗的角里。</strong></p>
+<p><strong>不是归到一个光亮的台上被审判，是归到一个连光都进不去的角落里被收着。</strong></p>
+<p><strong>而帛书作「万物之注也」——「注」，水往一处流。</strong></p>
+<p><strong>「注」和「奥」两个字，一个讲水，一个讲屋；讲的却是同一件事：有个地方，东西都往那儿去。</strong></p>
+<p>一句分辨：<strong>奥是最尊又最暗的那个角；尊，是因为没人敢坐；暗，是因为光进不去。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="62" data-stem="ch62a-yi-ge-qiang-jiao">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="奥是室之西南隅：最尊，也最暗；不是深奥，是那个角" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 二 章 · 奥</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一个墙角</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">道者，万物之奥。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「奥」，《说文》「宛也，室之西南隅」——就是屋里西南那个角。</text>
+<text x="190" y="126" font-size="5.0" fill="#6E6459" text-anchor="middle">那个角，古人祭神、尊长坐；也最暗——「不见户明」。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、屋里那个角：最尊，也最暗</text>
+<rect x="56" y="166" width="266" height="176" fill="#FBF6EC" stroke="none"/>
+<polygon points="242,338 276,338 300,214 160,192" fill="#EADFC2" opacity="0.6" stroke="none"/>
+<path d="M160,192 Q230,198 300,214" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="60" y="294" width="54" height="44" fill="#DBCFB7" stroke="none"/>
+<line x1="66" y1="296" x2="66" y2="336" stroke="#C6B79B" stroke-width="0.6"/>
+<line x1="76" y1="296" x2="76" y2="336" stroke="#C6B79B" stroke-width="0.6"/>
+<line x1="86" y1="296" x2="86" y2="336" stroke="#C6B79B" stroke-width="0.6"/>
+<line x1="96" y1="296" x2="96" y2="336" stroke="#C6B79B" stroke-width="0.6"/>
+<line x1="106" y1="296" x2="106" y2="336" stroke="#C6B79B" stroke-width="0.6"/>
+<rect x="74" y="304" width="26" height="25" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="74" y1="312" x2="100" y2="312" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="74" y1="320" x2="100" y2="320" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="74" y1="328" x2="100" y2="328" stroke="#DCCBB0" stroke-width="0.5"/>
+<rect x="56" y="161" width="266" height="5" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="51" y="161" width="5" height="186" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="322" y="161" width="5" height="186" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="51" y="342" width="247 - 56" height="5" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="276" y="342" width="51" height="5" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M242,342 A36,36 0 0 1 278,306" fill="none" stroke="#DCCBB0" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="259" y="360" font-size="4.6" fill="#A2503B" text-anchor="middle">门：光从这儿进来</text>
+<text x="296" y="228" font-size="4.5" fill="#A2503B" text-anchor="end">光只到这儿</text>
+<text x="120" y="308" font-size="4.8" fill="#2F2A24">西南角：最尊</text>
+<text x="120" y="322" font-size="4.6" fill="#6E6459">也最暗——光进不去</text>
+<text x="190" y="380" font-size="4.6" fill="#A2503B" text-anchor="middle">万物归到这儿：不是归到光亮的台上被审判，</text>
+<text x="190" y="394" font-size="4.6" fill="#A2503B" text-anchor="middle">是归到一个连光都进不去的角里，被收着。</text>
+<text x="24" y="416" font-size="4.8" fill="#4A5C55">二、帛书作「注」：水往一处流</text>
+<line x1="96" y1="436" x2="178" y2="472" stroke="#4A5C55" stroke-width="1" marker-end="url(#arr2)"/>
+<line x1="190" y1="420" x2="190" y2="478" stroke="#4A5C55" stroke-width="1" marker-end="url(#arr2)"/>
+<line x1="284" y1="436" x2="202" y2="472" stroke="#4A5C55" stroke-width="1" marker-end="url(#arr2)"/>
+<ellipse cx="190" cy="488" rx="30" ry="9" fill="#EFE6D4" stroke="#4A5C55" stroke-width="1"/>
+<text x="190" y="490" font-size="4.2" fill="#4A5C55" text-anchor="middle">一处</text>
+<text x="190" y="514" font-size="4.6" fill="#6E6459" text-anchor="middle">注：水往一处流——奥讲屋，注讲水，讲的是同一件事</text>
+<text x="24" y="532" font-size="4.8" fill="#2F2A24">「注」是水往一处流，「奥」是屋里的那个角：一个讲水，一个讲屋，</text>
+<text x="24" y="548" font-size="4.9" fill="#2F2A24">讲的却是同一件事——有个地方，东西都往那儿去。</text>
+<text x="24" y="566" font-size="5.0" fill="#4A5C55">尊，是因为没人敢坐；暗，是因为光进不去——暗，才是它能容的原因。</text>
+<line x1="24" y1="584" x2="338" y2="584" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="592" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="608" font-size="5.8" fill="#2F2A24" text-anchor="middle">奥是最尊又最暗的那个角；</text>
+<text x="190" y="620" font-size="5.2" fill="#4A5C55" text-anchor="middle">不是归到光亮的台上，是归到一个角落被收着。</text>
+<line x1="20" y1="646" x2="360" y2="646" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="660" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="676" font-size="8.4" fill="#2F2A24">奥是那个不见光的西南角；坐进，是坐着往上走。</text>
+<text x="20" y="692" font-size="8.4" fill="#2F2A24">奥是最尊又最暗的那个角；尊，是没人敢坐；暗，是光进不去。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、道者，万物之奥：奥是屋子的西南角」</i><b>一个墙角</b>读图一句：奥是那个不见光的西南角；坐进，是坐着往上走。</figcaption>
+</figure>
+<h2 id="五善人之宝不善人之所保保是背着孩子">五、善人之宝，不善人之所保：保是背着孩子</h2>
+<p><strong>「宝」，《说文》「珍也」——自己收着的那件东西。</strong></p>
+<p><strong>善人把道收着，当自己的宝贝。</strong></p>
+<p><strong>而「保」，《说文》「养也」——从人、从孚。</strong></p>
+<p><strong>「孚」是一只被抱住的孩子。</strong></p>
+<p><strong>所以「保」的本义是「背着孩子」：把孩子驮在背上，两只手还要腾出来干活。</strong></p>
+<p><strong>这个字义把后半句全改了：</strong></p>
+<p><strong>不善之人不是「被收留」，是「被背着」。</strong></p>
+<p><strong>收留是给个地方；背着是驮在身上，走到哪儿带到哪儿。</strong></p>
+<p><strong>而这一层，正和「置三公」那个「太保」接上：</strong></p>
+<p><strong>太保的职责是「保」——护着那个还不能自己站的人。</strong></p>
+<p><strong>老子说的是：道对不善之人做的事，就是太保做的事。</strong></p>
+<p>一句分辨：<strong>宝是自己收着的，保是背着孩子的；一个揣在怀里，一个驮在背上。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="62" data-stem="ch62b-yi-fu-bei-dai">
+<svg viewBox="0 0 380 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="保是从人从孚：不是给个地方，是驮在身上走" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="840" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 二 章 · 保</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一副背带</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">善人之宝，不善人之所保。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「保」，《说文》「养也」，从人从孚——孚，是一只被抱住的孩子。</text>
+<text x="190" y="126" font-size="5.0" fill="#6E6459" text-anchor="middle">本义是背着孩子：驮在背上，两只手还要腾出来干活。</text>
+<text x="24" y="148" font-size="4.8" fill="#6E6459">一、收留：给一个地方</text>
+<rect x="126" y="208" width="6" height="64" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="208" y="208" width="6" height="64" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M126,208 Q170,190 214,208" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="152" y="272" width="36" height="7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="170" cy="238.0" r="5.0" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="164.0" y="244.0" width="12.0" height="16.0" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="167.0" y1="260.0" x2="166.0" y2="272" stroke="#2F2A24" stroke-width="1"/>
+<line x1="173.0" y1="260.0" x2="174.0" y2="272" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="298" font-size="4.8" fill="#6E6459" text-anchor="middle">收留：给一个地方</text>
+<text x="190" y="312" font-size="4.5" fill="#6E6459" text-anchor="middle">地方是死的，人在地方里</text>
+<text x="24" y="338" font-size="4.8" fill="#A2503B">二、背着：驮在身上，走到哪儿带到哪儿</text>
+<path d="M174,414 Q174,406 182,406 L190,406 Q196,406 196,415 L196,436 L174,436 Z" fill="#F6EFE0" stroke="#A2503B" stroke-width="1"/>
+<circle cx="185" cy="402" r="5" fill="#F6EFE0" stroke="#A2503B" stroke-width="1"/>
+<line x1="182" y1="396" x2="188" y2="396" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="200" y1="436" x2="197" y2="462" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="213" y1="436" x2="216" y2="462" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="194" y="408" width="22" height="28" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="208" cy="398" r="8" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="194" y1="410" x2="209" y2="428" stroke="#A2503B" stroke-width="1" stroke-dasharray="2.4 1.8"/>
+<line x1="216" y1="414" x2="232" y2="432" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M224,436 A10,8 0 0 0 244,436" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M223,436 L225,454 L243,454 L245,436" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="252" y="430" font-size="4.2" fill="#6E6459">手还空着</text>
+<text x="190" y="488" font-size="4.8" fill="#A2503B" text-anchor="middle">背着：驮在背上，手还腾着提篮</text>
+<text x="190" y="502" font-size="4.5" fill="#6E6459" text-anchor="middle">人走到哪儿，孩子就到哪儿</text>
+<text x="24" y="524" font-size="4.8" fill="#2F2A24">宝是自己收着的，保是背着孩子的：一个揣在怀里，一个驮在背上。</text>
+<text x="24" y="540" font-size="4.9" fill="#2F2A24">收留是给个地方，人得待在那儿；背着是带在身上，走到哪儿带到哪儿。</text>
+<text x="24" y="558" font-size="5.0" fill="#4A5C55">「太保」做的就是这件事；道对不善之人做的事，就是太保做的事。</text>
+<line x1="24" y1="576" x2="338" y2="576" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="584" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="600" font-size="5.8" fill="#2F2A24" text-anchor="middle">宝是自己收着的，保是背着孩子的；</text>
+<text x="190" y="612" font-size="5.2" fill="#4A5C55" text-anchor="middle">一个揣在怀里，一个驮在背上。</text>
+<line x1="20" y1="638" x2="360" y2="638" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="652" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="668" font-size="8.4" fill="#2F2A24">宝是自己收着的，保是背着孩子的；一个揣在怀里，一个驮在背上。</text>
+<text x="20" y="684" font-size="8.4" fill="#2F2A24">收留是给个地方，背着是驮在身上——走到哪儿带到哪儿。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、善人之宝，不善人之所保：保是背着孩子」</i><b>一副背带</b>读图一句：宝是自己收着的，保是背着孩子的；一个揣在怀里，一个驮在背上。</figcaption>
+</figure>
+<h2 id="六美言可以市尊市是去市场上换">六、美言可以市尊：市是去市场上换</h2>
+<p><strong>「市」，《说文》「买卖所之也」——去买卖的那个地方。</strong></p>
+<p><strong>所以「美言可以市尊」是：好话可以拿到市场上去，换回一份尊敬。</strong></p>
+<p><strong>这句话里有三件事，都不好听：</strong></p>
+<p><strong>一，尊是可以换的。</strong><br />
+<strong>二，换的货币是话。</strong><br />
+<strong>三，有市场，就有行情。</strong></p>
+<p><strong>而「美行可以加人」——「加」，《说文》「语相增加也」：多说一句，压过一头。</strong></p>
+<p><strong>所以「加人」不是「帮人」，是「比人高出一头」。</strong></p>
+<p><strong>两句合起来，老子在说：美言美行在世间是一种货币，能换来尊敬，能换来位置。</strong></p>
+<p><strong>而货币都有同一个毛病：可以伪造。</strong></p>
+<p><strong>第十八、十九章讲过：仁义是秩序缺损之后的补救；补救一旦被立成标准，就开始生伪。</strong></p>
+<p><strong>本章的「美言美行」，就是那个生伪的现场。</strong></p>
+<p>一句分辨：<strong>市是去买卖的地方；尊可以换，换的货币是话——能换的东西，就能造假。</strong></p>
+<hr />
+<h2 id="七人之不善何弃之有弃是两手推出去">七、人之不善，何弃之有：弃是两手推出去</h2>
+<p><strong>「弃」，《说文》「捐也」——从廾（两只手）、从推。</strong></p>
+<p><strong>两只手把一个东西推出去。</strong></p>
+<p><strong>所以「何弃之有」这一问，问得很实：</strong></p>
+<p><strong>谁有那两只手？</strong></p>
+<p><strong>道没有那两只手。</strong></p>
+<p><strong>这一句是本章的分水岭，也是全书最不肯让步的一句：</strong></p>
+<p><strong>行为有后果，本源无弃人。</strong></p>
+<p><strong>这两件事必须分开。混在一起，就变成两种坏读法：</strong></p>
+<p><strong>一种读成「道保不善，所以做什么都行」——那是把「不弃」读成了「不管」。</strong><br />
+<strong>一种读成「不善就被逐出」——那是把「果报」读成了「驱逐」。</strong></p>
+<p><strong>老子的说法是：你造的事，你自己承担；你这个人，没人推你出去。</strong></p>
+<p>一句分辨：<strong>弃是两只手推出去；道没有那两只手——事有果报，人不被推出门。</strong></p>
+<hr />
+<h2 id="八虽有拱璧以先驷马不如坐进此道拱是敛手">八、虽有拱璧以先驷马，不如坐进此道：拱是敛手</h2>
+<p><strong>「拱」，《说文》「敛手也」——把两只手收起来。</strong></p>
+<p><strong>「璧」是圆玉，「驷」是四匹马一车。</strong></p>
+<p><strong>「拱璧以先驷马」是那时的顶级献礼：双手捧着玉走在前面，四匹马的车跟在后面。</strong></p>
+<p><strong>这个动作的姿态，是「献」：双手收起来，往前送。</strong></p>
+<p><strong>而「坐进此道」的姿态，正相反：手放开，人坐下。</strong></p>
+<p><strong>一献一坐，两个动作，两个方向。</strong></p>
+<p><strong>献是往外送，坐是往里停。</strong></p>
+<p><strong>而这一句的锋利在于它不否认那份礼的价值：</strong></p>
+<p><strong>老子说的是「虽有」——承认它贵。</strong></p>
+<p><strong>他只是说：贵的东西，不如不动的那个。</strong></p>
+<p>一点补充：<strong>这句里还藏着一个时间感。</strong><br />
+<strong>拱璧驷马是「一次」的事：送出去，就完了。</strong><br />
+<strong>坐进此道是「一直」的事：坐下来，就一直在。</strong></p>
+<p>一句分辨：<strong>拱是两手收起来往前献，坐是手放开往下停；一个是送一次，一个是待一辈子。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="62" data-stem="ch62c-yi-ge-zuo-zi">
+<svg viewBox="0 0 380 686" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="坐训止，进训登：停住，却往上走——这条路上不用脚" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="686" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 二 章 · 坐</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一个坐姿</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">虽有拱璧以先驷马，不如坐进此道。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「坐」，《说文》「止也」——停下来；「进」，《说文》「登也」——往上走。</text>
+<text x="190" y="126" font-size="5.0" fill="#6E6459" text-anchor="middle">两个字摆在一起，是一对矛盾：停住，却往上走。</text>
+<text x="24" y="148" font-size="4.8" fill="#6E6459">一、用脚：一步一阶</text>
+<rect x="132" y="282" width="112" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="132" y="268" width="112" height="14" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="132" y="254" width="112" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="132" y="240" width="112" height="14" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="132" y="226" width="112" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="132" y="212" width="112" height="14" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="132" y="198" width="112" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<g transform="translate(170,260) scale(0.66)"><path d="M-9,-12 C-11,-2 -10,9 -4,14 C2,18 8,10 9,-2 C10,-11 6,-17 -1,-17 C-6,-17 -8,-16 -9,-12 Z" fill="none" stroke="#2F2A24" stroke-width="1.3"/><circle cx="-6" cy="-20" r="2.3" fill="none" stroke="#2F2A24" stroke-width="1"/><circle cx="-1.5" cy="-23" r="2.0" fill="none" stroke="#2F2A24" stroke-width="1"/><circle cx="2.5" cy="-22" r="1.7" fill="none" stroke="#2F2A24" stroke-width="1"/><circle cx="6" cy="-19" r="1.5" fill="none" stroke="#2F2A24" stroke-width="1"/></g>
+<g transform="translate(206,218) scale(0.66)"><path d="M-9,-12 C-11,-2 -10,9 -4,14 C2,18 8,10 9,-2 C10,-11 6,-17 -1,-17 C-6,-17 -8,-16 -9,-12 Z" fill="none" stroke="#2F2A24" stroke-width="1.3"/><circle cx="-6" cy="-20" r="2.3" fill="none" stroke="#2F2A24" stroke-width="1"/><circle cx="-1.5" cy="-23" r="2.0" fill="none" stroke="#2F2A24" stroke-width="1"/><circle cx="2.5" cy="-22" r="1.7" fill="none" stroke="#2F2A24" stroke-width="1"/><circle cx="6" cy="-19" r="1.5" fill="none" stroke="#2F2A24" stroke-width="1"/></g>
+<line x1="124" y1="292" x2="124" y2="192" stroke="#6E6459" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+<text x="124" y="186" font-size="4.2" fill="#6E6459" text-anchor="middle">往上</text>
+<text x="190" y="320" font-size="4.8" fill="#6E6459" text-anchor="middle">用脚：一步一阶，两个脚印隔着一阶</text>
+<text x="24" y="348" font-size="4.8" fill="#A2503B">二、不用脚：坐在这儿，就往上走</text>
+<line x1="120" y1="446" x2="262" y2="446" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="176" y1="420" x2="158" y2="438" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="204" y1="420" x2="222" y2="438" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="158" y1="438" x2="198" y2="444" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="222" y1="438" x2="182" y2="444" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M178,392 L202,392 L206,422 L174,422 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="190" cy="382" r="7.5" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="180" y1="396 " x2="164" y2="430" stroke="#2F2A24" stroke-width="1"/>
+<line x1="200" y1="396" x2="216" y2="430" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="163" cy="432" rx="4" ry="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="217" cy="432" rx="4" ry="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="146" y1="454" x2="234" y2="454" stroke="#DCCBB0" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="190" y1="366" x2="190" y2="326" stroke="#4A5C55" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr2)"/>
+<text x="200" y="336" font-size="4.6" fill="#4A5C55">进：往上走</text>
+<text x="146" y="472" font-size="4.6" fill="#A2503B">坐：停住，脚不用迈</text>
+<text x="24" y="496" font-size="4.8" fill="#2F2A24">第一条路上，「进」是脚的事；这一条路上，「进」是坐的事。</text>
+<text x="24" y="512" font-size="4.9" fill="#2F2A24">往外走要开路，往里走只要坐下：停了，才升得起来。</text>
+<text x="24" y="530" font-size="5.0" fill="#4A5C55">帛书作「坐而进此」——多一个「而」字：先停，再进。</text>
+<line x1="24" y1="548" x2="338" y2="548" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="556" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="572" font-size="5.8" fill="#2F2A24" text-anchor="middle">坐是停，进是登；</text>
+<text x="190" y="584" font-size="5.2" fill="#4A5C55" text-anchor="middle">这条路上的「进」，脚一步也不用迈。</text>
+<line x1="20" y1="610" x2="360" y2="610" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="624" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="640" font-size="8.4" fill="#2F2A24">坐是停，进是登；这条路上的「进」，脚一步也不用迈。</text>
+<text x="20" y="656" font-size="8.4" fill="#2F2A24">拱是两手收起来往前献，坐是手放开往下停；一个送一次，一个待一辈子。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、虽有拱璧以先驷马，不如坐进此道：拱是敛手」</i><b>一个坐姿</b>读图一句：坐是停，进是登；这条路上的「进」，脚一步也不用迈。</figcaption>
+</figure>
+<h2 id="九坐进此道坐是止进是登">九、坐进此道：坐是止，进是登</h2>
+<p><strong>「坐」，《说文》「止也」——停下来。</strong></p>
+<p><strong>「进」，《说文》「登也」——往上走。</strong></p>
+<p><strong>两个字摆在一起，是一对矛盾：停住，却往上走。</strong></p>
+<p><strong>这个矛盾正是全章的核心，也是这本书一直在说的事：</strong></p>
+<p><strong>这个方向上的「进」，不靠脚。</strong></p>
+<p><strong>第五十四章讲「不出户」，第四十七章讲「不行而知」，都是同一件事的不同说法。</strong></p>
+<p><strong>往前走的人要走路，往里走的人只要坐下。</strong></p>
+<p><strong>而帛书作「坐而进此」——多一个「而」字，动作更慢：坐下来，然后进。先停，再走。</strong></p>
+<p>一句分辨：<strong>坐是停，进是登；这条路上的「进」，脚一步也不用迈。</strong></p>
+<hr />
+<h2 id="十求以得有罪以免这里要挡一手">十、求以得，有罪以免：这里要挡一手</h2>
+<p><strong>「不曰」这两个字，是老子在引别人的话。</strong></p>
+<p><strong>「不曰……邪？」——「不就是说……吗？」</strong></p>
+<p><strong>他在复述当时流行的说法：道这东西好啊，求什么给什么，犯了罪也能免。</strong></p>
+<p><strong>这里要挡一手：老子没有认这句话。</strong></p>
+<p><strong>他引它，是为了改它。</strong></p>
+<p><strong>「求以得」的真读法：不是「要什么给什么」，是「按道去求，才求得到」。</strong><br />
+<strong>「有罪以免」的真读法：不是「罪被抹掉」，是「不再造新的罪」。</strong></p>
+<p><strong>「免」，第四十一章立过：是「脱除」。</strong></p>
+<p><strong>免不是赦，是脱——从那个循环里脱出来。</strong></p>
+<p><strong>这两个读法一换，整章就正过来了：</strong></p>
+<p><strong>道不是许愿池，是一条能走出去的路。</strong></p>
+<p>一句分辨：<strong>老子引的是别人的话，不是他自己的话；「免」是脱出来，不是被赦掉。</strong></p>
+<hr />
+<h2 id="十一专题对位本章与第五十六六十六十一五十三五十二五十八章的六条接线">十一、专题对位：本章与第五十六、六十、六十一、五十三、五十二、五十八章的六条接线</h2>
+<p><strong>一、与第五十六章：玄同是心里不划线，本章是本源上没有那两只手。</strong></p>
+<p><strong>玄同讲的是「我不推」，本章讲的是「它本来就没推」。</strong></p>
+<p><strong>二、与第六十章：两不相伤，是因为谁都不必推谁出去。</strong></p>
+<p><strong>鬼不伤人、圣人不伤人；道也不推人。三个「不」，同一个根。</strong></p>
+<p><strong>三、与第六十一章：大国居下，是因为道就住在那个角里。</strong></p>
+<p><strong>水往低处流，物往暗处归；一个讲位置，一个讲那个位置在哪儿。</strong></p>
+<p><strong>四、与第五十三章：拱璧驷马，是盗夸的最高规格。</strong></p>
+<p><strong>带利剑、服文采是一个人夸；捧玉献马，是一个国夸。</strong></p>
+<p><strong>五、与第五十二章：美言美行是子，道是母。</strong></p>
+<p><strong>子可以换，母不能换；换来的尊，换一次少一次。</strong></p>
+<p><strong>六、与第五十八章：荣辱祸福都在流转，那个角不流转。</strong></p>
+<p><strong>尺子在动，角不动；所以量不准的，可以往那个角里放。</strong></p>
+<p>一句分辨：<strong>第五十六章给心，第六十章给手，第六十一章给位置，第五十三章给反面，第五十二章给根，第五十八章给尺；本章说那个角在哪儿。</strong></p>
+<hr />
+<h2 id="十二模型对位一个墙角一副背带一个坐姿">十二、模型对位：一个墙角、一副背带、一个坐姿</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、角那一层。</strong></p>
+<p><strong>奥是西南隅，尊且暗；注是水往一处流。</strong></p>
+<p><strong>二、背那一层。</strong></p>
+<p><strong>保是从人从孚，背着孩子；太保这个官职，做的就是这件事。</strong></p>
+<p><strong>三、坐那一层。</strong></p>
+<p><strong>坐是止，进是登；停下来，才往上走。</strong></p>
+<p>一句分辨：<strong>墙角、背带、坐姿；这一章三样东西，全是不动的。</strong></p>
+<hr />
+<h2 id="十三与第二十至六十一章的闭环">十三、与第二十至六十一章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>其形</th>
+<th>其字</th>
+<th>其分寸</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>奥</td>
+<td>室之西南隅</td>
+<td>尊且暗</td>
+</tr>
+<tr class="even">
+<td>宝</td>
+<td>珍也</td>
+<td>自己收着</td>
+</tr>
+<tr class="odd">
+<td>保</td>
+<td>从人从孚</td>
+<td>背着走</td>
+</tr>
+<tr class="even">
+<td>市</td>
+<td>买卖所之</td>
+<td>可以换</td>
+</tr>
+<tr class="odd">
+<td>弃</td>
+<td>从廾推</td>
+<td>两只手推出去</td>
+</tr>
+<tr class="even">
+<td>拱</td>
+<td>敛手</td>
+<td>捧着往前献</td>
+</tr>
+<tr class="odd">
+<td>坐</td>
+<td>止也</td>
+<td>停</td>
+</tr>
+<tr class="even">
+<td>进</td>
+<td>登也</td>
+<td>往上走</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧；免训脱除。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户；不行而知。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔；不出户。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言，玄同。<br />
+第五十七章：以正治国，无事。<br />
+第五十八章：其政闷闷，方而不割。<br />
+第五十九章：治人事天，莫若啬。<br />
+第六十章：治大国，若烹小鲜。<br />
+第六十一章：大国者下流。</p>
+<p>本章：<strong>「奥」是室之西南隅，「保」是从人从孚背着孩子，「弃」是从廾推的两只手，「坐」训止、「进」训登；一个墙角、一副背带、一个坐姿。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平 → 站住 → 并着 → 收粮 → 不翻锅 → 往下走 → 坐进。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·换</td>
+<td>好话换人情，善事换名声；换了一辈子，账本是满的，人是空的</td>
+</tr>
+<tr class="even">
+<td>治流·献</td>
+<td>捧玉、献马、设大典；仪式越隆重，心里越没底</td>
+</tr>
+<tr class="odd">
+<td>体道·坐</td>
+<td>不献、不换、不争；坐下来，那个角自己就在</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-9">十四、儒道校准</h2>
+<p><strong>一、儒家在这个题目上，用了一个很准的字：矜。</strong></p>
+<p><strong>《论语·子张》子张曰：「君子尊贤而容众，嘉善而矜不能。」</strong></p>
+<p><strong>——尊贤、容众、嘉善、矜不能。</strong></p>
+<p><strong>这四项，几乎就是本章的儒家版：善人要「嘉」，不善的人要「矜」。</strong></p>
+<p><strong>二、差别在一个字：矜与保。</strong></p>
+<p><strong>「矜」是怜——站在上面看着，心里不忍。</strong><br />
+<strong>「保」是背——把人驮在背上，手还得干活。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家只会居高临下。</strong></p>
+<p><strong>「容众」的「容」，和「矜不能」的「矜」，都是实打实的容纳。</strong></p>
+<p><strong>差别不在容不容，在容的姿势：儒家把不能者放在「下面」照顾，老子把他放在「背上」带着。</strong></p>
+<p>一句收束：<strong>儒家怜之，老子背之；一个俯视，一个驮着。</strong></p>
+<hr />
+<h2 id="十五避坑要点-9">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「奥」读成「深奥」。</strong> 「室之西南隅」——<strong>是那个墙角</strong>；最尊，也最暗。</li>
+<li><strong>把「奥」读成「暖」。</strong> 奥是「不见户明」——<strong>那个角是暗的</strong>；暗才是它能容的原因。</li>
+<li><strong>把「保」读成「收留」。</strong> 从人从孚——<strong>是背着孩子</strong>，走到哪儿带到哪儿。</li>
+<li><strong>把「宝」和「保」读成同一个意思。</strong> 宝是自己收着的，<strong>保是驮在背上的</strong>；一个在内，一个在身上。</li>
+<li><strong>把「市尊」读成「赢得尊敬」。</strong> 「市」是买卖所之——<strong>尊敬是换来的</strong>；能换的，就能造假。</li>
+<li><strong>把「加人」读成「帮助人」。</strong> 「加」是「语相增加」——<strong>是压过一头</strong>。</li>
+<li><strong>把「何弃之有」读成「不必罚恶」。</strong> 弃是从廾推的两只手——<strong>事有果报，人不被推出门</strong>；这两件事必须分开。</li>
+<li><strong>把「拱璧驷马」只当形容词。</strong> 那是《左传》里真实换掉一个国的价码。</li>
+<li><strong>把「坐进」当普通连读。</strong> 坐训「止」，进训「登」——<strong>停住，却往上走。</strong></li>
+<li><strong>把「求以得」读成「要什么给什么」。</strong> 老子是在复述别人的话（「不曰……邪」）——<strong>引它，是为了改它。</strong></li>
+<li><strong>把「有罪以免」读成「赦罪」。</strong> 免训「脱除」——<strong>是从循环里脱出来，不是被抹掉。</strong></li>
+<li><strong>把这一章读成「道的慈悲宣传」。</strong> 它讲的是<strong>位置与动作</strong>，不是情绪。</li>
+</ol>
+<hr />
+<h2 id="十六本章结语-9">十六、本章结语</h2>
+<p>这一章是全书里最安静的一章。</p>
+<p><strong>它没有河，没有锅，没有马，没有尺。</strong></p>
+<p><strong>只有一个墙角，一副背带，一个坐着的姿势。</strong></p>
+<p><strong>而这三样东西的共同点是：都不需要用力。</strong></p>
+<p>一句收束：<strong>这一章不教人往哪儿去，教人往哪儿坐。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+最暗的角落藏得最多：别嫌自己待的地方不亮。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+善人之宝，不善人之所保：道不挑人。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+坐进此道：停下来，却往上走。</p>
+</blockquote>
+<h2 id="本章金句-61">本章金句</h2>
+<blockquote>
+<p>奥是那个不见光的西南角，坐进是坐着往上走；这一章讲的是一个不用脚的去处。</p>
+</blockquote>
+<blockquote>
+<p>上一章讲站到低处，这一章讲低处就在屋里那个角，坐着就到。</p>
+</blockquote>
+<blockquote>
+<p>一块玉、四匹马换掉一个国，这是那时代最贵的交易；而三公里有一个叫「太保」，正和本章那个「保」同字。</p>
+</blockquote>
+<blockquote>
+<p>奥是最尊又最暗的那个角；尊，是因为没人敢坐；暗，是因为光进不去。</p>
+</blockquote>
+<blockquote>
+<p>宝是自己收着的，保是背着孩子的；一个揣在怀里，一个驮在背上。</p>
+</blockquote>
+<blockquote>
+<p>市是去买卖的地方；尊可以换，换的货币是话——能换的东西，就能造假。</p>
+</blockquote>
+<blockquote>
+<p>弃是两只手推出去；道没有那两只手——事有果报，人不被推出门。</p>
+</blockquote>
+<blockquote>
+<p>拱是两手收起来往前献，坐是手放开往下停；一个是送一次，一个是待一辈子。</p>
+</blockquote>
+<blockquote>
+<p>坐是停，进是登；这条路上的「进」，脚一步也不用迈。</p>
+</blockquote>
+<blockquote>
+<p>老子引的是别人的话，不是他自己的话；「免」是脱出来，不是被赦掉。</p>
+</blockquote>
+<blockquote>
+<p>儒家怜之，老子背之；一个俯视，一个驮着。</p>
+</blockquote>
+<blockquote>
+<p>这一章不教人往哪儿去，教人往哪儿坐。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>最暗的那个角落，归藏最多。</td></tr>
+<tr class="even"><td>行</td><td>今天别对一个「不善」的人关门。</td></tr>
+<tr class="odd"><td>归</td><td>奥，是不用脚走到的去处。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-61">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>六十一章讲邦国相交，守下涵容，不抛弃弱小。本章把这份涵容的格局收归本源：道，是万物深藏的归藏之所，是一切存在的庇护场域。</p>
+<p>世人习惯做二元取舍：推崇善人、摒弃不善之人；尊崇美名、贵重珍宝。落在“子”的分别之中，有所选择、有所抛弃。</p>
+<p>老子点明道的特质：它既是善人的至宝，同时也是不善之人赖以保全的依托。没有被道舍弃的存在。这是五十六章玄同思想更深一层的落地——道不建立善恶筛选机制，不会因为人的行为、品性而隔绝任何一个生命。</p>
+<p>“美言、美行”是世间可以用来交换、博取敬重的“有”，如同拱璧驷马这类贵重礼物，是外在的馈赠、外在的价值。这些东西有交换属性，有高下之分；而道不一样，道不交易、不标价，安坐即可体证。</p>
+<p>世人看重道，常常理解成“求福就得福、有罪就能直接免除惩罚”，老子借这个流行认知，转其内核：道的珍贵，不是用来满足向外索取的欲望，而是在其中，人可以回归本源、止息妄行，从根源上脱离持续造作、持续陷落的循环。</p>
+<p>道，是万物深藏归往的幽奥之所。</p>
+<p>它是善人珍重守护的至宝，也是不善之人赖以保全的依托。</p>
+<p>华美动听的言辞，可以换来世人的尊崇；良善的举止，可以受人敬重。</p>
+<p>即便有人行不善，道又哪里会舍弃他呢？</p>
+<p>所以即便拥立天子、设置三公这样隆重的大典，</p>
+<p>先献上拱璧、再以驷马随行这样贵重的献礼，都不如安坐体证、进守此道。</p>
+<p>古人之所以珍重此道，缘由是什么？</p>
+<p>不就是说：有所求则可以顺道而得，陷于过错、罪患之中，可以借此止息流转之苦吗？</p>
+<p>正因如此，道才为天下所尊贵。</p>
+<p>时代背景：春秋贵族社会，重礼、重宝物、重誉望。朝聘、会盟、封赏，皆以拱璧、车马为贵重馈赠；世人以美名、善行作为博取地位声望的资本，对品行不善者则鄙夷、弃绝。老子对比这套世俗价值，点出世俗珍宝是外在交换之物，唯有道是万物共同的庇护本源，无有拣择、不做抛弃。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>道者，万物之奥</p>
+<p>奥：室内幽深隐秘的角落，万物归藏、安身的深处。不是审判台，不是赏善罚恶的机关。</p>
+<p>万物，无论品类、善恶、灵蠢，都在这个幽奥虚空的场域之中生息。呼应十一章器物之空：虚空为奥，承载一切有形之用；也呼应四十二章负阴抱阳，阴阳万相，同藏于道的虚寂之内。</p>
+<p>奥，是“无”的藏纳之德。有形万物是“有”，依托这个幽深的虚奥而存在。</p>
+<p>善人之宝，不善人之所保</p>
+<p>善人，体道而行，自觉把道当成立身至宝，守啬、守静、不争；</p>
+<p>不善人，心念向外驰逐、造作纷扰，自己无法安定，但是他的生命根基依旧依托于道，道依然默默保全他的生机，不会断绝、不会抛弃。</p>
+<p>这和六十章“两不相伤”一脉：道不主动去惩戒、剔除不善之人。不善带来的困顿，是自身向外妄作的自然后果，不是道的抛弃。</p>
+<p>这里破除一个常见误解：修道不是“好人专属”，没有一道门槛把不善隔绝在外。</p>
+<p>美言可以市尊，美行可以加人</p>
+<p>市：交易、换取。美言、美行，是世间可流通的价值。</p>
+<p>动听言辞、良善举止，可以换取他人尊敬，抬高自身。这是属于“有”层面的价值，有对价、有得失、有褒贬。</p>
+<p>美言可以伪装，美行可以刻意表演，用来博取声望，这就容易滑向第十八章、十九章所说的“善的标榜”，生出伪饰。</p>
+<p>对比道：道不可以交易，无法拿来交换功名、赞誉。</p>
+<p>人之不善，何弃之有？</p>
+<p>世俗的逻辑：不善，则当摒弃、隔绝、惩罚。</p>
+<p>道的逻辑：生机本源不分善恶，只是人的妄念造作出善恶分别。即便造下不善，生命的根基仍然在道之中，道不会将其舍弃。</p>
+<p>不是纵容恶行，而是区分两件事：行为有果报，道无弃人。你要承担妄作带来的祸福流转，但你不会被本源驱逐。这是玄同的慈悲内核。</p>
+<p>故立天子，置三公，虽有拱璧以先驷马，不如坐进此道</p>
+<p>立天子、设三公，是世间最高规格的秩序典礼；拱璧、驷马，是当时顶级的礼赠重器。这些都是“有”里面最尊贵的东西。</p>
+<p>坐进此道：安静下来，向内归向、体认大道。不需要向外筹措珍宝，不需要隆重仪式，当下即可归奥。</p>
+<p>五十九章“啬”、五十二章“塞兑闭门”，就是坐进此道的功夫：不向外追逐贵重，收敛心念，入于幽奥。</p>
+<p>古之所以贵此道者何？不曰：求以得，有罪以免邪？故为天下贵</p>
+<p>这一句，老子先借用当时世人流行的对“道”的理解：人们以为贵道，是向外求，想要什么就能得到；若是犯下过错，能靠道免除罪责灾祸。</p>
+<p>老子承接这个问话，却不是认同这种功利式理解。</p>
+<p>“求以得”的真正内涵：不是贪欲向外抓取必得，而是知止守道，只求合道的本分，方能有所得；</p>
+<p>“有罪以免”，不是外力帮你抹除业果，而是停止向外妄作、不再持续叠加过错，从流转的祸福循环里停下来，不再持续造新的困局。</p>
+<p>世人把道当成许愿、免灾的工具，老子则点明道的尊贵，在于它是万物共同的归藏庇护之所，是止妄归根的路径。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动五十六章【玄同】：“何弃之有”就是玄同。超越善恶分别，不对万物做拣择抛弃。</p>
+<p>联动六十章【两不相伤】：道不伤人，亦不主动除灭不善，允许一切存在在它的场域之中运化。</p>
+<p>联动六十一章【大者宜为下】：道如同下流之低洼，不高高在上审判万物，居幽奥而涵容一切。</p>
+<p>联动五十三章【盗夸】：执着美言、美行、珍宝、驷马，向外炫耀博取尊崇，就是盗夸；坐进此道，向内归根，对治向外张扬。</p>
+<p>联动五十二章【守母】：拱璧驷马、美言美行，皆是子相；道为万物之母，是一切有形价值的本源。</p>
+<p>联动五十八章【祸福倚伏】：善恶、荣辱都在流转之中，都属于子的变动，而道的幽奥恒常不变。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>奥：幽深藏纳之处，万物归往的虚寂本源</p>
+<p>保：庇护、保全，道护持一切生命本根，无拣择</p>
+<p>市尊：以美言、美行交换、博取世人尊崇</p>
+<p>加人：高于他人，获得别人敬重</p>
+<p>拱璧以先驷马：先秦重礼，先奉玉璧、再献车马，顶级贵重献礼</p>
+<p>坐进此道：静定安坐，向内体证归向大道，不向外求取</p>
+<p>求以得，有罪以免：世俗理解为求愿得遂、罪罚豁免；深层义理：合道方有所得，息妄则脱离罪苦循环</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>道是万物幽深归藏的本源场域。善人自知珍重它，不善之人的生命根基同样依托于它，道不会舍弃任何生命。</p>
+<p>世间的华美言辞、良善举止，可以用来交换声望、抬高自身，属于可以称量、交易的有形价值，甚至可以伪装造作。哪怕是天子即位、三公册封这样盛大的典礼，献上拱璧驷马这样的至宝，都比不上静定归守大道。</p>
+<p>古人珍重大道，常说求而可得、有罪可免。但这不是功利的许愿与免罪。真正的含义是：唯有归向这个幽奥本源，收敛向外攀缘的妄求，停止持续造作的不善，方能脱离祸福往复的困局。</p>
+<p>前面数章讲守下、不扰、两不相伤，本章向上追溯根基：之所以可以涵容、不争、不抛弃，根源在于道本身，就是一个容纳万有的幽深藏所，没有分别取舍，恒常护持一切。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<p>62：万物之奥，道无弃人；拱璧驷马，不如坐进此道</p>
+<p>继续推动，结合我发的内容</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本「万物之奥」作「万物之注也」，「注」读为「奥」；「坐进此道」作「坐而进此」，两存。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕他说：《说文解字》「奥，宛也，室之西南隅」「保，养也」「市，买卖所之也」「弃，捐也」「拱，敛手也」「坐，止也」「进，登也」，见第四、五、六、七、八、九节；《左传·僖公二年》「垂棘之璧」「屈产之乘」、《僖公五年》「璧则犹是也，而马齿加长矣」、《尚书·周官》「立太师、太傅、太保，兹惟三公」，见第二节；《论语·子张》「嘉善而矜不能」，见第十四节。<br />
+〔四〕内证：参本书第十八、十九章（仁义为补救，善标榜生伪）、第二十七章（无弃人）、第四十一章（免训脱除）、第四十七章（不行而知）、第五十二章（知子守母）、第五十三章（盗夸）、第五十四章（不出户）、第五十六章（玄同）、第五十八章（祸福流转）、第六十章（两不相伤）、第六十一章（大国下流）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

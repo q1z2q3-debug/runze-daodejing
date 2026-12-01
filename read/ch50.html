@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十章｜出生入死</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch49.html" data-next="ch51.html"><h1 id="第五十章出生入死">第五十章｜出生入死</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第十章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+出生入死。
+</p>
+<p align="center">
+生之徒，十有三；死之徒，十有三；
+</p>
+<p align="center">
+而民生生，动皆之于死地，亦十有三。
+</p>
+<p align="center">
+夫何故？以其生生之厚。
+</p>
+<p align="center">
+盖闻善摄生者，陆行不遇兕虎，入军不被甲兵；
+</p>
+<p align="center">
+兕无所投其角，虎无所用其爪，兵无所容其刃。
+</p>
+<p align="center">
+夫何故？以其无死地焉。
+</p>
+<hr />
+<h2 id="本章导读-49">本章导读</h2>
+<p>前面九章讲心、讲认知、讲待人。<strong>这一章忽然转向一件最具体的事：身体。</strong></p>
+<p><strong>而这一章的钥匙，在两个最不起眼的字上：</strong></p>
+<p><strong>「摄」，《说文》「引持也」——一只手，把东西牵过来、握住。</strong><br />
+<strong>「地」，《说文》「重浊阴为地」——重的东西沉下去，堆成的那一层。</strong></p>
+<p><strong>所以「善摄生」不是「会养生」，是「会把生机牵回来握住」。</strong></p>
+<p><strong>而「死地」不是「会死的地方」，是「阴堆厚了、沉下去的那一层土」。</strong></p>
+<p><strong>「生生之厚」的「厚」，和「地」是同一个方向的字：都是往下堆。</strong></p>
+<hr />
+<h2 id="本章章指-7">本章章指</h2>
+<p>生命从出生，便踏上走向消散的路程。世间众生，长久顺守生机而活的占三成；本就禀赋耗散、容易走向死亡的占三成；还有三成之人，一心厚养自身、不断追逐滋养之有，处处刻意养护，反而主动走入死地。根源在于「生生之厚」——刻意加厚有形供养、执着保全有形肉身，破坏冲和平衡。真正善于养护生命的人，不是依靠铠甲、防御、丰厚资粮去隔绝伤害，而是自身不落入那个可以被伤害、被击穿的固化边界之中，没有「死地」可被攻取。</p>
+<h2 id="本章原文-49">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+出生入死。生之徒十有三，死之徒十有三，人之生，动之死地，亦十有三。夫何故？以其生生之厚。盖闻善摄生者，陆行不遇兕虎，入军不被甲兵。兕无所投其角，虎无所措其爪，兵无所容其刃。夫何故？以其无死地。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：出生入死。生之徒十有三，死之徒十有三，而民生生，动皆之死地之十有三。夫何故也？以其生生也。盖闻善执生者，陵行不辟矢虎，入军不被甲兵；矢无所投其角，虎无所用其爪，兵无所容其刃。夫何故也？以其无死地焉。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「善执生者」（执，持也），通行本作「善摄生者」；「摄」训「引持」，义相足。帛书「矢虎」即「兕虎」，「辟」即「避」。「十有三」古来三解：一作十分之三，一作三分，一作十三（四肢九窍）。本书从「十分之三」的概数读，不泥数字。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>出生入死。生之徒十有三，死之徒十有三，人之生动之死地亦十有三。</td></tr>
+<tr class="even"><td>用</td><td>「摄」是《说文》「引持也」，一只手把东西牵过来握住；死地是「重浊阴为地」那一层堆厚的土。</td></tr>
+<tr class="odd"><td>落</td><td>善摄生者：陆行不遇兕虎，入军不被甲兵；以其无死地。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不是会养生，是不会把生机往下堆成地。</p>
+<h2 id="一位置四十九章讲别人本章讲这副身子">一、位置：四十九章讲别人，本章讲这副身子</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。</p>
+<p><strong>十章下来，一直在讲「边界」：撤框、减手、放尺。</strong></p>
+<p><strong>而本章把这条线，落到一个最硬的地方：这副肉身。</strong></p>
+<p><strong>肉身是全书中唯一「有边界」的东西——它有皮肤、有骨架、有重量、有位置。</strong></p>
+<p><strong>所以这一章问的是：一个注定有边界的东西，怎么才不被边界害死？</strong></p>
+<p>一句分辨：<strong>前面九章撤的都是心里的边，本章撤的是身上那道边。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景肉食者的厚养和一只离了牛身的角">二、本章依托的社会背景：肉食者的厚养，和一只离了牛身的角</h2>
+<p><strong>一、「生生之厚」在春秋有很具体的模样，叫「肉食」。</strong></p>
+<p><strong>《左传·庄公十年》曹刿论战，一句「肉食者鄙，未能远谋」——吃肉的人见识短。</strong></p>
+<p><strong>那不是骂人，是写实：那个时代，肉是分等级的。天子日食太牢，诸侯少牢，大夫有肉，士以下「食蔬」。</strong></p>
+<p><strong>所以「厚养」的第一层，就是吃——吃得厚、吃得重、吃得比该吃的多。</strong></p>
+<p><strong>《国语·楚语》记楚国的饮食等级之奢；《周礼》记「膳夫」掌王之食饮，一顿之费有定数。</strong></p>
+<p><strong>这套东西的用意本是好：让尊卑有别、让身体有养。可它到后来就成了「厚」——一层一层往上加。</strong></p>
+<p><strong>老子看见的正是这个：上面的人越吃越厚，身子越沉，气越滞。</strong></p>
+<p><strong>二、还有一样东西，能说明「兕」在那个时代是什么。</strong></p>
+<p><strong>「兕」，《说文》「如野牛而青」——一种青色的野牛，那个时代中原还有。</strong></p>
+<p><strong>它的角，被做成酒器，叫「兕觥」。《诗经·周南·卷耳》「我姑酌彼兕觥」——我且用那只兕角杯斟酒。</strong></p>
+<p><strong>注意这件事：一只角，从牛身上取下来，做成了杯子，然后被举起来敬人。</strong></p>
+<p><strong>角在牛身上，是能顶穿东西的；角离了牛身，就只剩装酒。</strong></p>
+<p><strong>老子说「兕无所投其角」——那一句里，藏着的正是这个东西：</strong></p>
+<p><strong>不是牛不顶你，是牛没有那个身子了，角就只是一个器物。</strong></p>
+<p>一句分辨：<strong>一个吃肉吃到滞重的时代，一个把牛角做成酒杯的时代：老子两个都看见了，两个都指向同一件事。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-5">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:32.2%"><col style="width:37.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>出生入死</td>
+<td>从无到有，从有归无</td>
+<td>一条来回的路</td>
+</tr>
+<tr class="even">
+<td>徒</td>
+<td>「步行也」</td>
+<td>走这条路的</td>
+</tr>
+<tr class="odd">
+<td>十有三</td>
+<td>三分之数，概数</td>
+<td>不泥数字</td>
+</tr>
+<tr class="even">
+<td>生生</td>
+<td>执意保全这副身</td>
+<td>一层加一层</td>
+</tr>
+<tr class="odd">
+<td>厚</td>
+<td>堆、重</td>
+<td>往下沉</td>
+</tr>
+<tr class="even">
+<td>摄／执</td>
+<td>「引持」／持</td>
+<td>牵回来握住</td>
+</tr>
+<tr class="odd">
+<td>兕</td>
+<td>「如野牛而青」</td>
+<td>有角之物</td>
+</tr>
+<tr class="even">
+<td>死地</td>
+<td>「重浊」那一层</td>
+<td>堆成了土</td>
+</tr>
+<tr class="odd">
+<td>无死地</td>
+<td>没堆成那一层</td>
+<td>无处落脚</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「摄」和「地」。</strong></p>
+<p><strong>「摄，引持也」——这个字里有一只手：把东西牵过来，然后握住。</strong></p>
+<p><strong>「地」，重浊之所聚——阴的东西沉下去，堆起来，才成地。</strong></p>
+<p><strong>一个字往回收，一个字往下沉。这一章讲的是这两股力。</strong></p>
+<p>一句分辨：<strong>「摄」是往回收的手，「地」是往下沉的那一层；一个是救，一个是埋。</strong></p>
+<hr />
+<h2 id="四出生入死一条来回的路不是两扇门">四、出生入死：一条来回的路，不是两扇门</h2>
+<p><strong>「出生入死」这四个字，常被读成「生」和「死」两扇门，一扇进、一扇出。</strong></p>
+<p><strong>它不是两扇门，是一条路的两头。</strong></p>
+<p><strong>按本书的坐标：生，是阴阳和合，冲气还在转；死，是阴阳解离，有形那一边散了。</strong></p>
+<p><strong>中间那条路，一直在走。</strong></p>
+<p><strong>所以「出生入死」不是一句判词，是一句描述：从出来的那一处，往进去的那一处走。</strong></p>
+<p><strong>这句话里没有恐吓，也没有安慰，只有方位。</strong></p>
+<p>一句分辨：<strong>这句话不是「人会死」，是「人在路上」；它说的是方位，不是结局。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="50" data-stem="ch50a-yi-tiao-lu">
+<svg viewBox="0 0 380 566" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="出生入死是一条路的两头，不是两扇门；三成是天给的，三成是自己走进去的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="566" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 章 · 路</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条路的两头</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">出生入死。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「出生入死」不是两扇门，是一条路的两头：从出来的那一处，往进去的那一处走。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「徒」，《说文》「步行也」——这三成不是三个命定，是三个方向。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一条路，三种走法</text>
+<rect x="30" y="226" width="320" height="40" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="34" y1="242" x2="346" y2="242" stroke="#E6D8C2" stroke-width="0.5" stroke-dasharray="6 5"/>
+<text x="30" y="216" font-size="5.0" fill="#4A5C55">出 · 生</text>
+<text x="306" y="216" font-size="5.0" fill="#A2503B">入 · 死</text>
+<circle cx="70" cy="232" r="2.6" fill="#4A5C55" opacity="0.9"/>
+<circle cx="146" cy="232" r="2.6" fill="#4A5C55" opacity="0.75"/>
+<circle cx="222" cy="232" r="2.6" fill="#4A5C55" opacity="0.6000000000000001"/>
+<circle cx="70" cy="252" r="2.6" fill="#2F2A24" opacity="0.9"/>
+<circle cx="140" cy="252" r="2.6" fill="#2F2A24" opacity="0.75"/>
+<circle cx="210" cy="252" r="2.6" fill="#2F2A24" opacity="0.6000000000000001"/>
+<circle cx="44" cy="242" r="2.6" fill="#A2503B"/>
+<circle cx="92" cy="245" r="2.6" fill="#A2503B" opacity="0.8"/>
+<circle cx="138" cy="248" r="2.6" fill="#A2503B" opacity="0.6"/>
+<line x1="146" y1="250" x2="182" y2="284" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<ellipse cx="200" cy="290" rx="17" ry="6" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 2"/>
+<text x="222" y="292" font-size="4.6" fill="#A2503B">死地：自己堆的土，塌成坑</text>
+<circle cx="34" cy="298" r="2.4" fill="#4A5C55"/>
+<text x="44" y="300" font-size="4.8" fill="#6E6459">生之徒：顺守生机，十有三</text>
+<circle cx="34" cy="314" r="2.4" fill="#2F2A24"/>
+<text x="44" y="316" font-size="4.8" fill="#6E6459">死之徒：禀赋耗散，十有三</text>
+<circle cx="34" cy="330" r="2.4" fill="#A2503B"/>
+<text x="44" y="332" font-size="4.8" fill="#6E6459">亦十有三：自己走进去的</text>
+<text x="24" y="362" font-size="5.2" fill="#2F2A24">本来就有一批人容易早亡，那是禀赋与外缘；另外那一批，是自己动手把自己送进去的。</text>
+<text x="24" y="378" font-size="5.2" fill="#2F2A24">而这后一批，恰恰是最用心养生的那一批。</text>
+<text x="24" y="394" font-size="5.2" fill="#4A5C55">那个「亦」字，是老子全章唯一想说的。</text>
+<line x1="24" y1="412" x2="338" y2="412" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="420" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="436" font-size="6.0" fill="#2F2A24" text-anchor="middle">三成是天给的，三成是自己走进去的；</text>
+<text x="190" y="448" font-size="6.0" fill="#4A5C55" text-anchor="middle">这个「亦」字，是老子唯一想说的那句。</text>
+<line x1="20" y1="474" x2="360" y2="474" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="488" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="504" font-size="8.4" fill="#2F2A24">三成是天给的，三成是自己走进去的；后面这个「亦」字，是老子唯一想说的那句。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、出生入死：一条来回的路，不是两扇门」</i><b>一条路的两头</b>读图一句：三成是天给的，三成是自己走进去的；后面这个「亦」字，是老子唯一想说的那句。</figcaption>
+</figure>
+<h2 id="五生之徒死之徒徒是走这条路的">五、生之徒，死之徒：徒是走这条路的</h2>
+<p><strong>「徒」，《说文》「步行也」——从辵从土：脚在地上走。</strong></p>
+<p><strong>这个字很有意思：它本义是「走」，后来才引申为「一类人」。</strong></p>
+<p><strong>而它的本义，恰好把这一句说通了：</strong></p>
+<p><strong>「生之徒」不是「属于生这一类的人」，是「走在生这条路上的人」。</strong></p>
+<p><strong>「死之徒」也不是「注定死的人」，是「走在往死那条路上的人」。</strong></p>
+<p><strong>「徒」这个字里带着「路」：三个人群，是三条路，不是三个判定的等级。</strong></p>
+<p><strong>这很重要：它意味着，一个人走哪条路，不是先天的命，是脚下的方向。</strong></p>
+<p>一句分辨：<strong>「徒」本义是走路；所以这三成不是三个命定，是三个方向。</strong></p>
+<hr />
+<h2 id="六十有三这个数字古来吵了两千年">六、十有三：这个数字，古来吵了两千年</h2>
+<p><strong>「十有三」，三种读法：</strong></p>
+<p><strong>一说十分之三。</strong><br />
+<strong>一说三分，即三分之一。</strong><br />
+<strong>一说十三，指四肢加九窍，是「身」的具体数目。</strong></p>
+<p><strong>本书从第一种，当概数读，不泥数字。</strong></p>
+<p><strong>为什么不泥？因为这一句真正要紧的不是「三成」，是那个「亦」字。</strong></p>
+<p><strong>「死之徒，十有三」——本该走死路的有三成；「亦十有三」——还有三成，是自己走进去的。</strong></p>
+<p><strong>这个「亦」字，是老子全部锋芒所在：</strong></p>
+<p><strong>本来就有一批人容易早亡，那是禀赋与外缘；可另外那一批，是自己动手把自己送进去的。</strong></p>
+<p><strong>而这后一批，恰恰是最用心养生的那一批。</strong></p>
+<p>一句分辨：<strong>三成是天给的，三成是自己走进去的；后面这个「亦」字，是老子唯一想说的那句。</strong></p>
+<hr />
+<h2 id="七生生之厚厚是往下堆">七、生生之厚：厚是往下堆</h2>
+<p><strong>「生生之厚」——第一个「生」是动词：要它生；第二个「生」是名词：那个命；「厚」是堆。</strong></p>
+<p><strong>合起来：为了让它活，一层一层往上堆。</strong></p>
+<p><strong>堆什么？堆补品、堆防护、堆享受、堆一切「对身体好」的东西。</strong></p>
+<p><strong>而「厚」这个字的方向，是往下：厚的东西沉。</strong></p>
+<p><strong>《说文》「地」的那一句解，正是「重浊阴为地」——重的东西沉下去，堆成的那一层，叫地。</strong></p>
+<p><strong>所以「厚」积到一定地步，就成了「地」。</strong></p>
+<p><strong>这一章的三个字，在这里串成了一条：</strong></p>
+<p><strong>厚 → 重 → 沉 → 地 → 死地。</strong></p>
+<p><strong>而「死地」的「地」，不是「会死的地方」，是「已经堆成土的那一层」。</strong></p>
+<p>一句分辨：<strong>「厚」和「地」是同一个方向：都是往下堆；堆到成层，人就站在自己堆的那块土上。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="50" data-stem="ch50b-yi-ba-tu">
+<svg viewBox="0 0 380 556" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="厚、重、沉、地：厚和地是同一个方向，都是往下堆" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="556" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 章 · 土</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一把土</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">以其生生之厚。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「厚」是堆；「地」，《说文》「重浊阴为地」——重的东西沉下来，堆成那一层。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以「死地」不是会死的地方，是已经堆成土的那一层。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、薄：气还通，脚下没有那一层</text>
+<line x1="30" y1="208" x2="350" y2="208" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="30" y="208" width="320" height="4" fill="#EFE6D4" stroke="#DCCBB0" stroke-width="0.35"/>
+<circle cx="96" cy="217" r="1.4" fill="#E6D8C2" opacity="0.8"/>
+<circle cx="128" cy="217" r="1.4" fill="#E6D8C2" opacity="0.8"/>
+<circle cx="160" cy="217" r="1.4" fill="#E6D8C2" opacity="0.8"/>
+<line x1="250" y1="162" x2="250" y2="210" stroke="#6E6459" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="258" y="178" font-size="4.6" fill="#6E6459">角、爪、刃都找不到落点</text>
+<text x="258" y="190" font-size="4.6" fill="#6E6459">薄薄一层，一按就散</text>
+<text x="24" y="248" font-size="5.2" fill="#A2503B">二、厚：一层一层往上堆，堆成一层土</text>
+<line x1="30" y1="342" x2="350" y2="342" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="56" y1="334" x2="304" y2="334" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="56" y1="326" x2="304" y2="326" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="56" y1="318" x2="304" y2="318" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="56" y1="310" x2="304" y2="310" stroke="#DCCBB0" stroke-width="0.5"/>
+<rect x="56" y="310" width="248" height="32" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9" opacity="0.9"/>
+<line x1="58" y1="334" x2="302" y2="334" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="58" y1="326" x2="302" y2="326" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="58" y1="318" x2="302" y2="318" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="56" y1="310" x2="304" y2="310" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="250" y1="278" x2="250" y2="310" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<path d="M244,308 l6,-5 M250,308 l-6,-5" stroke="#A2503B" stroke-width="0.7" fill="none"/>
+<text x="258" y="280" font-size="4.6" fill="#A2503B">厚到成层，就硬成一块壳</text>
+<text x="258" y="292" font-size="4.6" fill="#A2503B">每一处硬，都是一个落点</text>
+<text x="24" y="298" font-size="5.0" fill="#A2503B">厚 → 重 → 沉 → 地 → 死地</text>
+<text x="10" y="334" font-size="4.5" fill="#6E6459">补品、防护</text>
+<text x="10" y="354" font-size="4.5" fill="#6E6459">一层一层堆</text>
+<text x="24" y="382" font-size="5.2" fill="#2F2A24">堆的不是坏东西：补品、防护、一整套「我在养」的念头，一样一样都出于好意。</text>
+<text x="24" y="398" font-size="5.2" fill="#2F2A24">可「厚」这个字的方向是往下：厚的东西沉，沉到底，就成了地。</text>
+<text x="24" y="414" font-size="5.2" fill="#4A5C55">死地不是命给的，是自己一锹一锹堆起来的；撤土比加甲难。</text>
+<line x1="24" y1="432" x2="338" y2="432" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="440" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="456" font-size="6.0" fill="#2F2A24" text-anchor="middle">「厚」和「地」是同一个方向：都是往下堆；</text>
+<text x="190" y="468" font-size="6.0" fill="#4A5C55" text-anchor="middle">堆到成层，人就站在自己堆的那块土上。</text>
+<line x1="20" y1="494" x2="360" y2="494" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="508" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="524" font-size="8.4" fill="#2F2A24">「厚」和「地」是同一个方向：都是往下堆；堆到成层，人就站在自己堆的那块土上。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、生生之厚：厚是往下堆」</i><b>一把土</b>读图一句：「厚」和「地」是同一个方向：都是往下堆；堆到成层，人就站在自己堆的那块土上。</figcaption>
+</figure>
+<h2 id="八杯子那一层往里填就把通道填死了">八、杯子那一层：往里填，就把通道填死了</h2>
+<p><strong>按本书的杯喻：杯壁是有，中空是无；杯子有用，靠的是那个空。</strong></p>
+<p><strong>「生生之厚」就是往杯子里填——填补品、填防护、填一整套「我在养」的念头。</strong></p>
+<p><strong>填到杯子满了，杯子还是杯子，可它已经不是容器了，是块料。</strong></p>
+<p><strong>第四十四章讲「多藏必厚亡」，本章讲「生生之厚」，是同一句话的两种说法：</strong></p>
+<p><strong>一个说财货堆多了会失，一个说养护堆厚了会死。</strong></p>
+<p><strong>而机理完全相同：反者道之动——你越往这一头加，那一头就越薄。</strong></p>
+<p><strong>加的是形，薄的是气；形越厚，气越滞；气一滞，那条通道就堵。</strong></p>
+<p>一句分辨：<strong>杯子不是被外面的东西砸坏的，是被自己装的东西填死的。</strong></p>
+<hr />
+<h2 id="九善摄生者摄是引持一只手往回牵">九、善摄生者：摄是「引持」，一只手往回牵</h2>
+<p><strong>「摄」，《说文》「引持也」——引，牵过来；持，握住。</strong></p>
+<p><strong>所以「善摄生」不是「很会保养」，也不是「懂得养生之道」。</strong></p>
+<p><strong>它是一个动作：把生机牵回来，握住。</strong></p>
+<p><strong>注意方向：生机是往外散的，所以「摄」是往回收。</strong></p>
+<p><strong>这跟前面几章是一路的：第四十七章收耳目，第四十八章减手，本章收的是那条一直往外淌的命。</strong></p>
+<p><strong>帛书作「善执生者」——执，也是持。两字相足：一手牵回，一手握住。</strong></p>
+<p>一句分辨：<strong>「摄」是牵回来，「执」是握住；养生的第一个动作不是加，是收。</strong></p>
+<hr />
+<h2 id="十陆行不遇兕虎不是猛兽不侵是不给它落点">十、陆行不遇兕虎：不是猛兽不侵，是不给它落点</h2>
+<p><strong>这一句常被读成神通：走山路猛兽不碰他，进军阵刀枪不入。</strong></p>
+<p><strong>老子自己下一句就否了这种读法：「兕无所投其角」——不是没有兕，是兕的角无处可投。</strong></p>
+<p><strong>角要顶穿一样东西，得有一个硬的点。</strong></p>
+<p><strong>虎爪要抓，得有一处能挂住的地方。</strong></p>
+<p><strong>刀刃要伤人，得有一个可以被切进去的面。</strong></p>
+<p><strong>所以这三句说的不是「伤害不来」，是「伤害找不到落点」。</strong></p>
+<p><strong>这就是「无死地」的实义：不是不会死，是没有一处「可以被定点击中」的硬壳。</strong></p>
+<p><strong>一个全身紧绷、处处设防的人，恰恰把自己变成了一排靶子：每一处防线，都是一个可被击破的点。</strong></p>
+<p>一句分辨：<strong>他不是没遇到兕虎，是兕虎找不到那个可以下角的地方。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="50" data-stem="ch50c-yi-zhi-jiao">
+<svg viewBox="0 0 380 598" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="兕无所投其角：不是伤害不来，是伤害找不到落点" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="598" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 章 · 角</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只角</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">兕无所投其角，虎无所用其爪。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">角要顶穿一样东西，得有一个硬的点；爪要抓，得有一处能挂住的地方。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">不是「伤害不来」，是「伤害找不到落点」。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、一身设防：每一道防线都是一个可破的点</text>
+<rect x="202" y="172" width="14" height="80" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="204" y1="186" x2="214" y2="186" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="204" y1="206" x2="214" y2="206" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="204" y1="226" x2="214" y2="226" stroke="#DCCBB0" stroke-width="0.4"/>
+<path d="M92,201 C138,195 160,199 200,212 C160,225 138,229 92,223 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M92,201 q-7,11 0,22" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="110" y1="199" x2="110" y2="225" stroke="#DCCBB0" stroke-width="0.35"/>
+<line x1="144" y1="200" x2="144" y2="224" stroke="#DCCBB0" stroke-width="0.35"/>
+<path d="M216,206 l10,-5 M216,218 l10,5" stroke="#A2503B" stroke-width="0.8" fill="none"/>
+<line x1="216" y1="212" x2="256" y2="212" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="260" y="214" font-size="4.8" fill="#A2503B">穿进去</text>
+<text x="30" y="260" font-size="4.6" fill="#6E6459">壳越硬，越像一个可以被钉住的靶心</text>
+<text x="24" y="288" font-size="5.2" fill="#4A5C55">二、无死地：同一只角，没有地方可投</text>
+<line x1="202" y1="314" x2="202" y2="394" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="4 4"/>
+<path d="M92,343 C138,337 160,341 200,354 C160,367 138,371 92,365 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M92,343 q-7,11 0,22" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="110" y1="341" x2="110" y2="367" stroke="#DCCBB0" stroke-width="0.35"/>
+<line x1="144" y1="342" x2="144" y2="366" stroke="#DCCBB0" stroke-width="0.35"/>
+<path d="M202,354 q12,-6 22,-18" fill="none" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="226" y="330" font-size="4.8" fill="#4A5C55">角滑开了：无处落点</text>
+<text x="30" y="402" font-size="4.6" fill="#6E6459">不是练成刀枪不入——那是把土堆得更厚</text>
+<text x="24" y="424" font-size="5.2" fill="#2F2A24">一个全身紧绷、处处设防的人，恰恰把自己变成了一排靶子。</text>
+<text x="24" y="440" font-size="5.2" fill="#2F2A24">无死地，不是没有一处可以被打——是没有一处「可以被定点击中」。</text>
+<text x="24" y="456" font-size="5.2" fill="#4A5C55">所以那个「摄」字是往回收：不堆，就不成地。</text>
+<line x1="24" y1="474" x2="338" y2="474" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="482" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="498" font-size="6.0" fill="#2F2A24" text-anchor="middle">他不是没遇到兕虎，</text>
+<text x="190" y="510" font-size="6.0" fill="#4A5C55" text-anchor="middle">是兕虎找不到那个可以下角的地方。</text>
+<line x1="20" y1="536" x2="360" y2="536" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="550" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="566" font-size="8.4" fill="#2F2A24">他不是没遇到兕虎，是兕虎找不到那个可以下角的地方。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、陆行不遇兕虎：不是猛兽不侵，是不给它落点」</i><b>一只角</b>读图一句：他不是没遇到兕虎，是兕虎找不到那个可以下角的地方。</figcaption>
+</figure>
+<h2 id="十一无死地把堆起来的那层土撤掉">十一、无死地：把堆起来的那层土撤掉</h2>
+<p><strong>回到那个字：地，重浊之所聚。</strong></p>
+<p><strong>死地，就是自己堆出来的那一层厚土：堆得越厚，越沉，越硬，越像一个可以被钉住的点。</strong></p>
+<p><strong>而「无死地」，不是把自己练成刀枪不入——那是把土堆得更厚。</strong></p>
+<p><strong>是把这个堆撤掉：不厚养，不紧绷，不处处设防。</strong></p>
+<p><strong>这一层与第四十三章正好是一对：</strong></p>
+<p><strong>第四十三章说「无有入于无间」——虚能进实；本章反过来说：一身都是实处，就处处可入。</strong></p>
+<p><strong>同一个理，从两头看：一边是「虚能穿」，一边是「实必被穿」。</strong></p>
+<p>一句分辨：<strong>死地不是命给的，是自己一锹一锹堆起来的；撤土比加甲难。</strong></p>
+<hr />
+<h2 id="十二模型对位一把土一只手一个杯口">十二、模型对位：一把土、一只手、一个杯口</h2>
+<p><strong>把本章放回坐标，它是三层。</strong></p>
+<p><strong>一、土那一层。</strong></p>
+<p><strong>「厚」是往杯壁上抹土，一层一层。抹到厚处，就成了「地」。</strong></p>
+<p><strong>而死地，就是抹出来的那一块。</strong></p>
+<p><strong>二、手那一层。</strong></p>
+<p><strong>「摄」是那只往回牵的手。它不抹土，它把往外淌的东西收回来。</strong></p>
+<p><strong>这两只手，一天到晚在打架：一只加，一只收。</strong></p>
+<p><strong>三、杯口那一层。</strong></p>
+<p><strong>杯口是唯一空着的地方，也是唯一能装进去的地方。</strong></p>
+<p><strong>「无死地」就是把这个口留着——口一留，外面的东西进得来，里面的气出得去。</strong></p>
+<p><strong>口一堵，杯子就成了实心的一块。</strong></p>
+<p>一句分辨：<strong>抹土的人在造地，收手的人在守口；一个人身上，这两件事天天同时发生。</strong></p>
+<hr />
+<h2 id="十三与第二十至四十九章的闭环">十三、与第二十至四十九章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所厚</th>
+<th>其所薄</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·厚养</td>
+<td>形、补、防</td>
+<td>气、空、通</td>
+</tr>
+<tr class="even">
+<td>治流·厚敛</td>
+<td>赋、役、禁</td>
+<td>民力、民心</td>
+</tr>
+<tr class="odd">
+<td>死地</td>
+<td>一处一处硬壳</td>
+<td>处处可入</td>
+</tr>
+<tr class="even">
+<td>摄生</td>
+<td>收、握</td>
+<td>不堆</td>
+</tr>
+<tr class="odd">
+<td>无死地</td>
+<td>无</td>
+<td>无一处可击</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明，自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋，无有入无间。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。</p>
+<p>本章：<strong>「摄」是引持，「地」是重浊；厚则成地，地则有死地；无死地，是撤掉那层自己堆的土。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·厚养</td>
+<td>一日三餐按方进补，一年四季不敢受风；体检单越厚，人越紧</td>
+</tr>
+<tr class="even">
+<td>治流·厚敛</td>
+<td>赋一层、役一层、禁一层，越管越细；每一道都是一处可破的口</td>
+</tr>
+<tr class="odd">
+<td>体道·摄生</td>
+<td>不堆补，不设防；该吃吃，该走走；身上没有一处是为「防」而绷着的</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-6">十四、儒道校准</h2>
+<p><strong>一、儒家对这具身体，有一套明确的「厚」。</strong></p>
+<p><strong>《论语·乡党》记孔子的饮食起居极细：「食不厌精，脍不厌细」「不时不食」——不新鲜的、不当令的，都不吃。</strong></p>
+<p><strong>那不是奢，是敬：身体受之父母，不敢轻慢。</strong></p>
+<p><strong>二、分歧不在要不要养，在「养到哪儿是尽头」。</strong></p>
+<p><strong>儒家的养，有一个尺度：礼。吃该吃的、穿该穿的、居该居的，尺度之外不越。</strong></p>
+<p><strong>老子的怀疑更进一层：连「该吃多少」这个念头也是厚的一种——因为它在你心里占了一层。</strong></p>
+<p><strong>一个把身体管得很细，一个把身体放开不管；两路都能活得好，但心上的分量不同。</strong></p>
+<p><strong>三、这里要挡一手：不能说老子主张糟蹋身体。</strong></p>
+<p><strong>「摄生」二字，帛书作「执生」，都是把手伸出去握住的意思——这是很实在的养护，不是放任。</strong></p>
+<p><strong>他反对的不是养，是「厚」：把养这件事，做成了一层一层的加码。</strong></p>
+<p>一句收束：<strong>儒家养身以礼为度，老子养身以不堆为度；一个怕失敬，一个怕成地。</strong></p>
+<hr />
+<h2 id="十五避坑要点-6">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「出生入死」读成两扇门。</strong> 它是一条路的两头：<strong>说的是方位，不是结局。</strong></li>
+<li><strong>把「十有三」死扣成一个数字。</strong> 古来三解（十分之三、三分、十三），本书当概数读。</li>
+<li><strong>漏掉那个「亦」字。</strong> 「亦十有三」才是全章锋芒：<strong>后一批是自己走进去的。</strong></li>
+<li><strong>把「生生之厚」读成「很注重养生」。</strong> 它是<strong>一层一层往上堆</strong>，而「厚」的方向是往下。</li>
+<li><strong>把「摄生」读成「保养」。</strong> 《说文》「摄，引持也」——<strong>牵回来、握住；第一个动作是收，不是加。</strong></li>
+<li><strong>把「陆行不遇兕虎」读成神通。</strong> 下一句自己就否了：<strong>不是没有兕，是角无处可投。</strong></li>
+<li><strong>把「无死地」读成「不会死」。</strong> 是<strong>没有一处「可以被定点击中」的硬壳</strong>。</li>
+<li><strong>把「死地」读成「会死的地方」。</strong> 「地」训「重浊」——<strong>是自己一锹一锹堆出来的那一层土。</strong></li>
+<li><strong>把防卫当成安全。</strong> 每一处防线都是一个可被击破的点：<strong>全身设防的人，是一排靶子。</strong></li>
+<li><strong>把本章读成养生术。</strong> 它讲的是「厚」这个动作本身——<strong>财货堆厚是厚亡，养护堆厚是厚死，同一道算术。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+善摄生不是会养生，是把生机牵回来握住。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+死地是阴堆厚了、沉下去的那一层土。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+「生生之厚」的厚和「地」同一个方向：都是往下堆。</p>
+</blockquote>
+<h2 id="十六本章结语-6">十六、本章结语</h2>
+<p>这一章有一句很容易被略过的话：「夫何故？」</p>
+<p><strong>老子自己问了两次。第一次问：为什么那么多人自己走进死地？答：因为厚。第二次问：为什么兕虎兵刃伤不到他？答：因为没有死地。</strong></p>
+<p><strong>两个「何故」，一个答案的两面：</strong></p>
+<p><strong>厚，就是造地；不厚，就是没有地。</strong></p>
+<p><strong>而那个「摄」字，给了全部功夫的落点：不是往上加，是往回牵。</strong></p>
+<p><strong>一个往回牵的人，身上没有一处是为「防」而绷着的；所以他也没有一处是可以被钉住的。</strong></p>
+<p>一句收束：<strong>这一章不是教人怕死，是教人看看自己脚下那层土，是谁堆的。</strong></p>
+<hr />
+<h2 id="本章金句-49">本章金句</h2>
+<blockquote>
+<p>「摄」是往回收的手，「地」是往下沉的那一层；一个是救，一个是埋。</p>
+</blockquote>
+<blockquote>
+<p>「徒」本义是走路；所以这三成不是三个命定，是三个方向。</p>
+</blockquote>
+<blockquote>
+<p>三成是天给的，三成是自己走进去的；后面这个「亦」字，是老子唯一想说的那句。</p>
+</blockquote>
+<blockquote>
+<p>「厚」和「地」是同一个方向：都是往下堆；堆到成层，人就站在自己堆的那块土上。</p>
+</blockquote>
+<blockquote>
+<p>杯子不是被外面的东西砸坏的，是被自己装的东西填死的。</p>
+</blockquote>
+<blockquote>
+<p>「摄」是牵回来，「执」是握住；养生的第一个动作不是加，是收。</p>
+</blockquote>
+<blockquote>
+<p>他不是没遇到兕虎，是兕虎找不到那个可以下角的地方。</p>
+</blockquote>
+<blockquote>
+<p>死地不是命给的，是自己一锹一锹堆起来的；撤土比加甲难。</p>
+</blockquote>
+<blockquote>
+<p>这一章不是教人怕死，是教人看看自己脚下那层土，是谁堆的。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>善摄生，是把生机牵回来握住。</td></tr>
+<tr class="even"><td>行</td><td>今天不加厚，先不往下堆。</td></tr>
+<tr class="odd"><td>归</td><td>死地，是自己堆出来的。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-49">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>四十九章讲圣人涵容众生、护持浑朴生机；本章收回到生命本身的存续法则，讨论生与死、生机耗散的底层机理。</p>
+<p>前面多章讲心、讲治理，这一章落地在肉身生命的阴阳模型：生命本是负阴抱阳、有无共生的冲和体；过度滋养、不断加厚有形的养护，持续填充“有”，挤压虚阳生机，反而加速走向衰亡。</p>
+<p>生命从出生，便踏上走向消散的路程。世间众生，长久顺守生机而活的占三成；本就禀赋耗散、容易走向死亡的占三成；还有三成之人，一心厚养自身、不断追逐滋养之有，处处刻意养护，反而主动走入死地。根源在于“生生之厚”——刻意加厚有形供养、执着保全有形肉身，破坏冲和平衡。真正善于养护生命的人，不是依靠铠甲、防御、丰厚资粮去隔绝伤害，而是自身不落入那个可以被伤害、被击穿的固化边界之中，没有“死地”可被攻取。</p>
+<p>提示：兕虎兵刃，是譬喻，不是讲神通避害。死地，就是固化、紧绷、封闭、有边界缺口、可被击穿的“有”之点位。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>出生入死</p>
+<p>生命一出，便是从道的虚妙之中，凝出有形之阴；有形一旦成型，就自带消散的趋势，终将复归于虚。</p>
+<p>生与死，不是二元对立的两端，是有无流转、阴阳转化的自然过程。</p>
+<p>生，是阴阳和合、冲气存续；死，是阴阳解离、有形溃散，虚场消散。</p>
+<p>生之徒，十有三；死之徒，十有三；而民生生，动皆之于死地，亦十有三</p>
+<p>徒：类、品类。</p>
+<p>十有三，古来多解三分，不必死扣数字，是概数：</p>
+<p>一类人，禀赋、行持合于冲和，生机绵长，属于生之徒；</p>
+<p>一类人，先天或外缘所限，生机本弱，容易早耗，属于死之徒；</p>
+<p>还有大多数人，心念执着“生生”，一心要保全肉身、不断增益供养，一举一动，都在把自己推向死地。</p>
+<p>这里要紧扣我们一贯的框架：生生，是执着保全有形之身，不断叠加滋养、加固有形边界，不断填满“有”。</p>
+<p>世人以为不断补、不断养、不断抓取资源养护身体，就是养护生机；恰恰是这份执着的“厚养”，持续挤占内在虚场，打破阴阳平衡。</p>
+<p>夫何故？以其生生之厚</p>
+<p>生生之厚：把“保全生命”当成目标，不断堆砌有形的滋养、防护、享受、进补，层层加厚有形这一侧。</p>
+<p>阴（有形实体）越堆越厚重，阳（虚场生机）的空间就不断被压缩。</p>
+<p>杯子本需要中空才能发挥功用，你不断往里面填补品、填欲望、填过度的养护，虚空消失，生机流转的通道闭塞。</p>
+<p>这正是反者道之动：刻意求生、拼命厚养，反而促成消亡。</p>
+<p>对接44章“甚爱必大费，多藏必厚亡”，机理完全一致：对有形的过度执取，招致损耗倾覆。</p>
+<p>盖闻善摄生者，陆行不遇兕虎，入军不被甲兵</p>
+<p>摄生：不是长生不死，是收摄、守护生机，守持阴阳冲和，不妄耗。</p>
+<p>兕、虎、甲兵，象征一切破坏性的外缘、冲击、伤害。</p>
+<p>不是说可以猛兽不侵、刀枪不伤；而是譬喻：善于摄生之人，不把自身固化成一个坚硬、封闭、对立的有形靶子。</p>
+<p>世人遇到危险，习惯加厚铠甲、建立防御边界，用“有”对抗“有”；但只要是固化的有形边界，就一定存在可以被攻破的点位，也就是“死地”。</p>
+<p>兕无所投其角，虎无所用其爪，兵无所容其刃</p>
+<p>角、爪、刀刃，都是向外的冲击、切割力量；它的作用，需要一个有形、固定、可被刺击的落点才能施展。</p>
+<p>如果一个生命，不固化紧绷、不执着厚养有形，内在虚场通畅，随顺运化，没有一个僵固、闭锁、可被定点击穿的边界，那么这些伤害之力，无处落脚、无从施加。</p>
+<p>不是肉身消失，是不形成“对抗的靶相”，不主动站在对立的位置上承接冲击。</p>
+<p>对接43章“无有入于无间”，反向观之：当自身保有虚冲之性，没有一处僵固的硬壳靶点，外力便无从着力。</p>
+<p>夫何故？以其无死地焉</p>
+<p>死地：僵固、封闭、失衡、可以被冲击、击穿、耗竭的固化边界点位。</p>
+<p>只要执着于有形，拼命加厚有形之身，就一定会生出死地；</p>
+<p>善摄生者，守虚持冲，阴阳平衡，不偏厚于有形一侧，没有一处僵固闭塞的落点，故无死地。</p>
+<p>不是不会经历衰老消散，而是不会因为自己的执念与过度作为，提前把生机耗竭，自趋危亡。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>出生入死：有形生命从虚中显化，终究复归于虚的流转本律。</p>
+<p>生之徒：行合冲和，生机自然绵长一类。</p>
+<p>死之徒：生机本弱，易于耗散一类。</p>
+<p>生生：执着保全有形肉身，以求长久存活的执念取向。</p>
+<p>生生之厚：过度增益有形供养、层层加厚有形，挤压虚阳。</p>
+<p>摄生：收摄守护生机，守阴阳平衡，而非厚养形体。</p>
+<p>兕、虎、甲兵：譬喻一切冲击、伤害、破坏性外缘。</p>
+<p>无死地：不形成僵固、闭锁、可被击破的固化边界，冲和流通。</p>
+<p>死地：失衡固化、生机淤塞、可受冲击耗损的点位。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>有形生命，自诞生起，便处在向消散流转的进程之中。</p>
+<p>人群大致分为三类：一类顺和大道，生机自然绵长；一类生机本弱，易于衰散；还有一类，时时刻刻执着保全肉身、不断加厚有形供养，反而主动走向危亡。</p>
+<p>根源，便是“生生之厚”：一心执着有形色身，不断堆叠滋养、防护、享受，阴盛而阳衰，虚场被填满，冲和平衡被打破，触发物壮则老的反转。</p>
+<p>真正善于养护生机的人，并不依靠厚重的资粮、严密的防御去隔绝伤害。</p>
+<p>猛虎、犀角、兵刃这类冲击力量，必须要有一个固化有形的落点才能发挥伤害；</p>
+<p>善摄生者，长久守持虚冲，不偏执厚养形体，不固化成一个紧绷对立的靶体，没有僵固闭塞、可供攻击的点位，也就是无死地。</p>
+<p>本章把反者道之动、有无阴阳模型落到生命养护：刻意求生，是最大的耗生；守虚不厚形，才是养护生机的正道。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：向外驰求知少，内照方明天道</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>49讲对外待人治世的涵容，50转回向内养护生命自身的生机。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「善执生者」「陵行不辟矢虎」；「执」训持，「摄」训「引持」，两字相足。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本；「十有三」古来三解（十分之三、三分、十三），本书从概数读，不泥数字。<br />
+〔三〕他说：《说文解字》「徒，步行也」「摄，引持也」「兕，如野牛而青」「地，重浊阴为地」，见第三、五、九、十一节；《左传·庄公十年》「肉食者鄙」，见第二节；《诗经·周南·卷耳》「我姑酌彼兕觥」，见第二节；《论语·乡党》「食不厌精，脍不厌细」，见第十四节。<br />
+〔四〕内证：参本书第三十章（物壮则老）、第四十三章（无有入于无间）、第四十四章（多藏必厚亡）、第四十五章（大成若缺）、第四十七章（收耳目）、第四十八章（为道日损）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

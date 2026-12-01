@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十五章｜大成若缺</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch44.html" data-next="ch46.html"><h1 id="第四十五章大成若缺">第四十五章｜大成若缺</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第九章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+大成若缺，其用不弊。
+</p>
+<p align="center">
+大盈若冲，其用不穷。
+</p>
+<p align="center">
+大直若屈，大巧若拙，大辩若讷。
+</p>
+<p align="center">
+躁胜寒，静胜热。
+</p>
+<p align="center">
+清静为天下正。
+</p>
+<hr />
+<h2 id="本章导读-44">本章导读</h2>
+<p>第四十一章说了十一个「如」，讲「道为什么总被看错」。</p>
+<p><strong>这一章接着那十一个「如」，往下再走一层：</strong>不只是「看着不像」，是「偏偏要留一处不像」。</p>
+<p><strong>五个「大」，五处「若」：大成、大盈、大直、大巧、大辩。</strong></p>
+<p><strong>每一处都留了一样东西没补齐：缺、冲、屈、拙、讷。</strong></p>
+<p><strong>而这一章最要紧的两个字，恰好都是「破」：</strong></p>
+<p><strong>「缺」，《说文》「器破也」——一只碗破了口。</strong><br />
+<strong>「弊」（敝），破旧的衣裳。</strong></p>
+<p><strong>老子写了一句话：大成若缺，其用不弊。</strong></p>
+<p><strong>翻过来就是：真正不破的，是那个本来就有破口的。</strong></p>
+<hr />
+<h2 id="本章章指-2">本章章指</h2>
+<p>凡世俗追求的「圆满、充盈、笔直、精巧、雄辩、极致」，全是封边、固化、填满有形，必触发反者道之动、盈满则败；真道大成，必留缺、必守冲、必守朴、必守静，以虚不盈，换永恒生生。</p>
+<h2 id="本章原文-44">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+大成若缺，其用不敝。大盈若冲，其用不穷。大直若屈，大巧若拙，大辩若讷。躁胜寒，静胜热。清静为天下正。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：大成若缺，其用不敝；大盈若冲，其用不穷。大直若屈，大巧若拙，大辩若讷。躁胜寒，静胜炅。清静为天下正。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「缺」，《说文》「器破也」。「敝」，破旧；通行本作「弊」，义同。「冲」，虚而不满，参第四十二章「冲气」。「屈」，《说文》「无尾也」，缩而不伸。「讷」，《说文》「言难也」。「正」从止，参第三十七章「自正」。帛书「炅」即「热」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>大成若缺，其用不敝——「缺」是《说文》「器破也」，一只碗破了口。</td></tr>
+<tr class="even"><td>用</td><td>大盈若冲，大直若屈，大巧若拙，大辩若讷：五个「大」，五处故意留白。</td></tr>
+<tr class="odd"><td>落</td><td>躁胜寒，静胜热；清静为天下正。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：真正不破的，是那个本来就有破口的：缺是泄压的口，不是没做完。</p>
+<h2 id="一位置四十四章讲取舍本章讲取到之后怎么摆">一、位置：四十四章讲取舍，本章讲「取到之后怎么摆」</h2>
+<p>第四十章：反者道之动，弱者道之用。<br />
+第四十一章：道相全逆俗——十一个「如」。<br />
+第四十二章：负阴抱阳，冲气为和；强梁者不得其死。<br />
+第四十三章：至柔驰骋至坚，无有入无间。<br />
+第四十四章：甚爱必大费，多藏必厚亡；知足知止。</p>
+<p><strong>五章连起来，是一条从原理到取舍的下降线。</strong></p>
+<p><strong>到第四十四章，问题已经从「道怎么动」变成「你该拿多少」。</strong></p>
+<p><strong>而这一章问的是最后一层：你拿到的那些，该摆成什么样子。</strong></p>
+<p><strong>答案很反常识：摆成一个「没摆完」的样子。</strong></p>
+<p>一句分辨：<strong>四十四章教人少拿一点，本章教人拿到手也别封口。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一部讲巧的书一块求无瑕的玉">二、本章依托的社会背景：一部讲「巧」的书，一块求「无瑕」的玉</h2>
+<p><strong>一、那个时代已经有一部专讲「巧」的书。</strong></p>
+<p><strong>《周礼·考工记》，记载的是车、轮、弓、剑、玉器怎么做。它的标准细到什么程度：「轮人为轮」，要求轮子圆到合乎「规」；量长短，要求准到毫厘。</strong></p>
+<p><strong>这本书成书年代有争论，但它记的技艺传统，上承春秋。</strong></p>
+<p><strong>也就是说，老子那个时代的手工业，已经在追求「精密」「合度」「无差」。</strong></p>
+<p><strong>「大巧若拙」这四个字，正好顶在这股潮流上：</strong></p>
+<p><strong>你们把「巧」推到极处，我告诉你们，真巧看起来是笨的。</strong></p>
+<p><strong>二、还有一样东西，那个时代对它的要求是「完美」。</strong></p>
+<p><strong>玉。玉要「无瑕」——白璧不能有一点杂色，有一处瑕，整块就废。</strong></p>
+<p><strong>琢玉的工匠，做的是「把不像的地方全部磨掉」的活。</strong></p>
+<p><strong>这种活做到极处，就是「大成」「大盈」：一块没有缺口、没有杂质、没有余地的玉。</strong></p>
+<p><strong>而老子说：大成若缺。</strong></p>
+<p><strong>一句分辨：一个琢玉求无瑕的时代，老子说真正的成，要留一处瑕。</strong></p>
+<hr />
+<h2 id="三核心词专释十四组一张表">三、核心词专释：十四组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>成</td>
+<td>「就也」，走到尽头</td>
+<td>完成、封口</td>
+</tr>
+<tr class="even">
+<td>缺</td>
+<td>「器破也」</td>
+<td>主动留的那个破口</td>
+</tr>
+<tr class="odd">
+<td>敝</td>
+<td>破旧</td>
+<td>衰竭、穿破</td>
+</tr>
+<tr class="even">
+<td>盈</td>
+<td>满溢</td>
+<td>堆满、饱和</td>
+</tr>
+<tr class="odd">
+<td>冲</td>
+<td>虚而不满</td>
+<td>中空，阴阳相激</td>
+</tr>
+<tr class="even">
+<td>直</td>
+<td>不弯</td>
+<td>世俗的直线切割</td>
+</tr>
+<tr class="odd">
+<td>屈</td>
+<td>「无尾也」，缩</td>
+<td>能弯、能退</td>
+</tr>
+<tr class="even">
+<td>巧</td>
+<td>人为的精</td>
+<td>机心、雕琢</td>
+</tr>
+<tr class="odd">
+<td>拙</td>
+<td>不巧</td>
+<td>无雕琢的本然</td>
+</tr>
+<tr class="even">
+<td>辩</td>
+<td>争是非</td>
+<td>以言分词</td>
+</tr>
+<tr class="odd">
+<td>讷</td>
+<td>「言难也」</td>
+<td>说得吃力，近于不说</td>
+</tr>
+<tr class="even">
+<td>躁</td>
+<td>疾动</td>
+<td>靠动来救急</td>
+</tr>
+<tr class="odd">
+<td>静</td>
+<td>不动</td>
+<td>靠定来收场</td>
+</tr>
+<tr class="even">
+<td>正</td>
+<td>从止</td>
+<td>脚停在它该在的地方</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是头两行：「成」与「缺」。</strong></p>
+<p><strong>「成」，《说文》「就也」——「就」是走到、抵达；成了，就是走到了头。</strong></p>
+<p><strong>「缺」，《说文》「器破也」——器皿破了口。</strong></p>
+<p><strong>一个是「到头」，一个是「破口」。老子把它们放在一句里，说：到头的东西，要留一个破口。</strong></p>
+<p>一句分辨：<strong>「成」是走到了头，「缺」是破了个口；老子说，到了头还得留个口。</strong></p>
+<hr />
+<h2 id="四大成若缺不破的是那个本来有破口的">四、大成若缺：不破的，是那个本来有破口的</h2>
+<p><strong>这一句里藏着两个「破」。</strong></p>
+<p><strong>「缺」是「器破也」——破了个口。</strong><br />
+<strong>「敝」是破旧的衣裳——穿破了。</strong></p>
+<p><strong>所以「大成若缺，其用不敝」，字面上是这样：</strong></p>
+<p><strong>一个真正成了的东西，看上去像破了口；可它用起来，不会穿破。</strong></p>
+<p><strong>这两件事放在一起，才有意思：</strong></p>
+<p><strong>凡是封死了口的器，用久了都会破——因为它里面没有余地，一受力，只能裂。</strong><br />
+<strong>凡是留了口的器，用久了反而不破——因为那个口一直在替它卸力。</strong></p>
+<p><strong>这就是「缺」这个字的实义：那个缺口不是缺陷，是</strong>泄压的地方<strong>。</strong></p>
+<p><strong>而这也正是第四十一章「大器免成」的同一件事：</strong></p>
+<p><strong>免成，是把「成」这件事脱掉；若缺，是把「成」的样子破开一点。</strong></p>
+<p><strong>一个说不要封口，一个说封了口也要留缝。</strong></p>
+<p>一句分辨：<strong>封死的器，压力全落在自己身上；留口的器，压力从那个口出去了。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="45" data-stem="ch45a-liu-yi-dao-feng">
+<svg viewBox="0 0 380 580" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不是做得不够，是把缝预留在对的地方" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="580" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 五 章 · 留 缝</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">留一道缝</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">大成若缺，其用不敝。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">「缺」，《说文》「器破也」——器皿破了口。</text>
+<text x="190" y="127" font-size="5.7" fill="#6E6459" text-anchor="middle">到了头的东西，要留一个口；封死了，力就全落在自己身上。</text>
+<rect x="34" y="194" width="116" height="11" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="162" y="194" width="176" height="11" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="150" y1="190" x2="150" y2="209" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="3 3"/>
+<line x1="162" y1="190" x2="162" y2="209" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="156" y="182" font-size="5.2" fill="#A2503B" text-anchor="middle">缝</text>
+<path d="M144,196 l-10,0 M134,196 l3,-3 M134,196 l3,3" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<path d="M168,196 l10,0 M178,196 l-3,-3 M178,196 l-3,3" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<path d="M71,205 L89,205 L93,240 L67,240 Z" fill="#EFE4CF" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="71" y1="205" x2="67" y2="240" stroke="#2F2A24" stroke-width="0.35" opacity="0.5"/>
+<line x1="77" y1="205" x2="75" y2="240" stroke="#2F2A24" stroke-width="0.35" opacity="0.5"/>
+<line x1="83" y1="205" x2="83" y2="240" stroke="#2F2A24" stroke-width="0.35" opacity="0.5"/>
+<path d="M253,205 L271,205 L275,240 L249,240 Z" fill="#EFE4CF" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="253" y1="205" x2="249" y2="240" stroke="#2F2A24" stroke-width="0.35" opacity="0.5"/>
+<line x1="259" y1="205" x2="257" y2="240" stroke="#2F2A24" stroke-width="0.35" opacity="0.5"/>
+<line x1="265" y1="205" x2="265" y2="240" stroke="#2F2A24" stroke-width="0.35" opacity="0.5"/>
+<line x1="20" y1="240" x2="340" y2="240" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="156" y="254" font-size="5.2" fill="#6E6459" text-anchor="middle">桥面两段之间，故意留一道缝：热胀冷缩，力从缝里放掉</text>
+<text x="24" y="276" font-size="5.9" fill="#A2503B">一 · 封死：力只能落在自己身上</text>
+<path d="M52,286 L60,320 L92,320 L100,286" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="52" y1="286" x2="100" y2="286" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="76" y1="292" x2="72" y2="304" stroke="#A2503B" stroke-width="1"/>
+<line x1="72" y1="304" x2="78" y2="314" stroke="#A2503B" stroke-width="1"/>
+<text x="76" y="336" font-size="5.0" fill="#A2503B" text-anchor="middle">封死则裂</text>
+<text x="150" y="290" font-size="5.9" fill="#2F2A24">凡是封死了口的器，用久了都会破。</text>
+<text x="150" y="304" font-size="5.9" fill="#2F2A24">它里面没有余地，一受力只能裂。</text>
+<text x="24" y="350" font-size="5.9" fill="#4A5C55">二 · 留缝：力从缝里卸掉</text>
+<path d="M52,360 L60,394 L92,394 L100,360" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="52" y1="360" x2="72" y2="360" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="80" y1="360" x2="100" y2="360" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M76,356 l-2,-8 M79,356 l2,-8" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<text x="76" y="408" font-size="5.0" fill="#4A5C55" text-anchor="middle">留缝不敝</text>
+<text x="150" y="364" font-size="5.9" fill="#2F2A24">留了缝的器，用久了反而不破——</text>
+<text x="150" y="378" font-size="5.9" fill="#2F2A24">那道缝一直在替它卸力。</text>
+<line x1="24" y1="420" x2="338" y2="420" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="430" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="446" font-size="5.2" fill="#2F2A24" text-anchor="middle">「大成」不是没有做到头，是做到头了，还留一处不封。</text>
+<text x="190" y="460" font-size="5.2" fill="#4A5C55" text-anchor="middle">那个缺口不是缺陷，是泄压的地方。</text>
+<line x1="20" y1="488" x2="360" y2="488" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="502" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="518" font-size="8.4" fill="#2F2A24">真正不破的，是那个本来就有破口的。</text>
+<text x="20" y="534" font-size="8.4" fill="#2F2A24">封死的器，压力全落在自己身上；留口的器，压力从那个口出去了。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、大成若缺：不破的，是那个本来有破口的」</i><b>留一道缝</b>读图一句：真正不破的，是那个本来就有破口的。</figcaption>
+</figure>
+<h2 id="五大盈若冲满的是里面空的是外面">五、大盈若冲：满的是里面，空的是外面</h2>
+<p><strong>「冲」，在第四十二章出现过：「冲气以为和」。</strong></p>
+<p><strong>那里它指的是阴阳相激、交荡而成和的那个状态；本章仍是这个意思：虚而不满，里面有东西在动。</strong></p>
+<p><strong>所以「大盈若冲」不是说「很满的东西看起来像空的」，是说：</strong></p>
+<p><strong>真正充盈的，是里面；外面永远是虚的。</strong></p>
+<p><strong>反过来那句更狠：</strong></p>
+<p><strong>外面越张扬、越满溢、越要人看见的，里面往往越空。</strong></p>
+<p><strong>因为里面真的满，就不必往外溢。</strong></p>
+<p><strong>「其用不穷」的「穷」，是「尽」。</strong></p>
+<p><strong>一个堆满的仓库，用一次少一次；一个「冲」着的容器，用不完——因为它一直在被补充。</strong></p>
+<p><strong>接上第四十四章那句「多藏必厚亡」：</strong></p>
+<p><strong>藏，是把东西搬进来堆着；冲，是让东西一直流着。堆着的会跑，流着的不会。</strong></p>
+<p>一句分辨：<strong>满得溢出来的，是在往外倒；满在里面不溢的，是在往里续。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="45" data-stem="ch45b-jing-ying-chong">
+<svg viewBox="0 0 380 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="越深的井，看下去越像空的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="468" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 五 章 · 井</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">井口看着是空的</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">大盈若冲，其用不穷。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">「冲」，虚而不满——里面有东西在动。</text>
+<text x="190" y="127" font-size="5.7" fill="#6E6459" text-anchor="middle">不是空，是满在里面、外面不显。</text>
+<line x1="24" y1="182" x2="200" y2="182" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M78,182 L86,278 L142,278 L150,182 Z" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M92,278 L92,244 L136,244 L136,278 Z" fill="#DCE6E0" stroke="#4A5C55" stroke-width="0.5"/>
+<line x1="92" y1="244" x2="136" y2="244" stroke="#4A5C55" stroke-width="0.8"/>
+<path d="M98,252 q9,-4 18,0 q9,4 18,0" fill="none" stroke="#4A5C55" stroke-width="0.45" opacity="0.8"/>
+<path d="M98,261 q9,-4 18,0 q9,4 18,0" fill="none" stroke="#4A5C55" stroke-width="0.45" opacity="0.8"/>
+<text x="114" y="266" font-size="5.2" fill="#4A5C55" text-anchor="middle">水在下面</text>
+<ellipse cx="114" cy="182" rx="36" ry="7" fill="#EFE4CF" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="114" cy="182" rx="26" ry="4.6" fill="#6E6459" opacity="0.55"/>
+<line x1="114" y1="174" x2="114" y2="156" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="114" y="150" font-size="5.0" fill="#A2503B" text-anchor="middle">看下去，空的</text>
+<path d="M226,146 L232,184 L272,184 L278,146" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="252" cy="146" rx="26" ry="5.2" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="231" y="148" width="42" height="18" fill="#E8D9C4" stroke="#A2503B" stroke-width="0.4"/>
+<path d="M240,142 v-3 M252,142 v-5 M264,142 v-3" fill="none" stroke="#A2503B" stroke-width="0.5"/>
+<text x="252" y="198" font-size="4.8" fill="#A2503B" text-anchor="middle">满到口沿，一满就到顶</text>
+<text x="24" y="304" font-size="5.9" fill="#2F2A24">井：打得越深，口上看着越空。水不在口上，在下面。</text>
+<text x="24" y="320" font-size="5.9" fill="#2F2A24">它不往外倒，所以一直有得打——其用不穷。</text>
+<text x="24" y="340" font-size="5.9" fill="#A2503B">杯子满到口沿，看着是满的；可它一满就到顶，再多一滴都是溢。</text>
+<line x1="24" y1="352" x2="338" y2="352" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="360" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="376" font-size="5.2" fill="#2F2A24" text-anchor="middle">满得溢出来的，是在往外倒；满在里面不溢的，是在往里续。</text>
+<text x="190" y="390" font-size="5.2" fill="#4A5C55" text-anchor="middle">真正充盈的在里面，外面永远是虚的。</text>
+<line x1="20" y1="418" x2="360" y2="418" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="432" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="448" font-size="8.4" fill="#2F2A24">一刀切过去的直，走不了远路；能缩一下的直，才真的到得了。</text>
+<text x="20" y="464" font-size="8.4" fill="#2F2A24">巧到要人看出巧，那是手艺；巧到看不出使过劲，那才是本事。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、大盈若冲：满的是里面，空的是外面」</i><b>井口看着是空的</b>读图一句：一刀切过去的直，走不了远路；能缩一下的直，才真的到得了。</figcaption>
+</figure>
+<h2 id="六大直若屈屈是没有尾巴">六、大直若屈：屈是没有尾巴</h2>
+<p><strong>「屈」，《说文》「无尾也」。</strong></p>
+<p><strong>本义是短尾、秃尾——</strong>伸不直、缩着<strong>。这个字从一开始就带着「不舒展」的意思。</strong></p>
+<p><strong>而「直」是「不弯」。</strong></p>
+<p><strong>所以「大直若屈」是这么一对：最直的，看起来是缩着的。</strong></p>
+<p><strong>为什么？因为世俗的「直」，是直线切割：从这儿到那儿，一刀切过去，把挡路的东西都分开。</strong></p>
+<p><strong>这种直，看着利落，代价是它必须一路撞开东西。</strong></p>
+<p><strong>而真正的直，是「从这头到那头，最省力的一条路」——那条路在山上是要绕的，在人群里是要让的。</strong></p>
+<p><strong>绕和让，看起来是「屈」；可只有它真的到了。</strong></p>
+<p><strong>「屈」这个字的本义在这里帮了大忙：它不是「弯」，是「缩」——是把自己收短一点，好过去。</strong></p>
+<p>一句分辨：<strong>一刀切过去的直，走不了远路；能缩一下的直，才真的到得了。</strong></p>
+<hr />
+<h2 id="七大巧若拙巧到不用巧">七、大巧若拙：巧到不用巧</h2>
+<p><strong>「拙」，《说文》「不巧也」。</strong></p>
+<p><strong>这一句常被读成「高手装笨」。装笨是第三种人的路：他知道自己巧，故意示拙。</strong></p>
+<p><strong>老子说的不是这个。</strong></p>
+<p><strong>他说的是：巧到了极处，就不再需要「巧」这个动作了。</strong></p>
+<p><strong>《考工记》里那些匠人，做一张轮，要量、要校、要削、要磨——每一道都是「巧」。</strong></p>
+<p><strong>而真正的老师傅，做完之后你看不出他在哪儿使了劲：没用多余的刀，没返工，没有一处是硬掰过来的。</strong></p>
+<p><strong>旁人看，就是「拙」——朴素、不显手艺。</strong></p>
+<p><strong>所以「若拙」不是收敛，是</strong>省掉了那个「显手艺」的环节<strong>。</strong></p>
+<p><strong>这跟第四十三章那句「无为之有益」是同一件事：不是不做，是不用那股多余的力。</strong></p>
+<p>一句分辨：<strong>巧到要人看出巧，那是手艺；巧到看不出使过劲，那才是本事。</strong></p>
+<hr />
+<h2 id="八大辩若讷讷是言难">八、大辩若讷：讷是言难</h2>
+<p><strong>「讷」，《说文》「言难也」——说话吃力。</strong></p>
+<p><strong>不是不想说，是说得很费劲。口吃、迟钝、话到嘴边出不来，都是「讷」。</strong></p>
+<p><strong>「大辩若讷」，不是说高手懒得辩，是说：真正把道理弄通的人，一开口就费劲。</strong></p>
+<p><strong>为什么费劲？因为他知道每一个词都在切分。</strong></p>
+<p><strong>说「这是对的」，就切出了「那是不对的」；说「应该这样」，就切出了「不该那样」。</strong></p>
+<p><strong>所以他说得越准，越要小心；越小心，越慢；越慢，看着越像不会说。</strong></p>
+<p><strong>而那个滔滔不绝、条条是理的人，往往已经把世界切成了很多块，只是切得很顺。</strong></p>
+<p><strong>这也接上第四十三章「不言之教」：言是画线，讷是下笔时手抖。</strong></p>
+<p>一句分辨：<strong>不会说的人讷，说得太明白的人也讷；中间那批滔滔不绝的，是切得顺手。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="45" data-stem="ch45c-yin-er-bu-fa">
+<svg viewBox="0 0 380 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="引而不发：有话说得出，却不说满" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="650" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 五 章 · 弓</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">引而不发</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">大直若屈，大巧若拙，大辩若讷。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.8" fill="#2F2A24" text-anchor="middle">弓臂是弯的，箭才走得直；弦拉到「满」，弓臂就折。</text>
+<text x="190" y="126" font-size="5.6" fill="#6E6459" text-anchor="middle">所以好射手引而不发——留一分不给出去。</text>
+<path d="M82,174 Q58,200 46,228 Q42,244 46,260 Q58,288 82,314" fill="none" stroke="#2F2A24" stroke-width="2.2"/>
+<path d="M82,174 l-12,-4 M82,314 l-12,4" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="80" y1="178" x2="80" y2="310" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="126" y1="232" x2="126" y2="256" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text x="126" y="270" font-size="5.2" fill="#A2503B" text-anchor="middle">还差一分</text>
+<line x1="80" y1="178" x2="108" y2="244" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="80" y1="310" x2="108" y2="244" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="108" cy="244" r="2.6" fill="#4A5C55"/>
+<line x1="110" y1="244" x2="246" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M246,244 l-7,-3.4 l0,6.8 z" fill="#2F2A24"/>
+<line x1="72" y1="170" x2="66" y2="182" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="66" y1="182" x2="70" y2="184" stroke="#A2503B" stroke-width="0.5"/>
+<text x="58" y="158" font-size="4.5" fill="#A2503B">拉到满，先折这里</text>
+<line x1="108" y1="278" x2="108" y2="252" stroke="#4A5C55" stroke-width="0.4"/>
+<text x="108" y="288" font-size="5.2" fill="#4A5C55" text-anchor="middle">引而不发</text>
+<circle cx="30" cy="328" r="2.4" fill="#A2503B" opacity="0.55"/>
+<text x="42" y="332" font-size="5.9" fill="#A2503B">臂 · 大直若屈</text>
+<text x="42" y="347" font-size="5.6" fill="#2F2A24">臂做成直的，一拉就折；弯着，力才存得住，箭才走得直。</text>
+<circle cx="30" cy="372" r="2.4" fill="#A2503B" opacity="0.55"/>
+<text x="42" y="376" font-size="5.9" fill="#A2503B">弦 · 大巧若拙</text>
+<text x="42" y="391" font-size="5.6" fill="#2F2A24">撒放的人只是松手，弦自己出去——看不出使过劲。</text>
+<circle cx="30" cy="416" r="2.4" fill="#A2503B" opacity="0.55"/>
+<text x="42" y="420" font-size="5.9" fill="#A2503B">不发 · 大辩若讷</text>
+<text x="42" y="435" font-size="5.6" fill="#2F2A24">引而不发：话到嘴边、力到弦上，仍留一分不给出去。</text>
+<circle cx="30" cy="460" r="2.4" fill="#A2503B" opacity="0.55"/>
+<text x="42" y="464" font-size="5.9" fill="#A2503B">收 · 清静为正</text>
+<text x="42" y="479" font-size="5.6" fill="#2F2A24">射完就松弦。弓不常张，张久了臂就疲。</text>
+<line x1="24" y1="502" x2="338" y2="502" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="512" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="528" font-size="5.2" fill="#2F2A24" text-anchor="middle">弓不常张，话不说满，力不使尽。</text>
+<text x="190" y="542" font-size="5.2" fill="#4A5C55" text-anchor="middle">三样都留着那一分——那一分，才是能再用的。</text>
+<line x1="20" y1="570" x2="360" y2="570" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="584" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="600" font-size="8.4" fill="#2F2A24">弓不常张，话不说满，力不使尽。</text>
+<text x="20" y="616" font-size="8.4" fill="#2F2A24">弦绷到尽处就只剩断；留一分不发的，才叫有余。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、大辩若讷：讷是言难」</i><b>引而不发</b>读图一句：弓不常张，话不说满，力不使尽。</figcaption>
+</figure>
+<h2 id="九躁胜寒静胜热两种治法">九、躁胜寒，静胜热：两种治法</h2>
+<p><strong>这两句最容易被当成养生话讲过。它不是。</strong></p>
+<p><strong>「躁」，是疾动；「寒」，是匮乏、是冷、是撑不住。</strong></p>
+<p><strong>「躁胜寒」：冷的时候动起来，能顶一阵。</strong></p>
+<p><strong>这是实话。可它只顶一阵——动要耗，耗完更冷。</strong></p>
+<p><strong>「静胜热」：热的时候静下来，能退。</strong></p>
+<p><strong>这也是实话。「热」在这里不只是温度，是亢奋、是盈满、是纷争、是那股停不下来的劲。</strong></p>
+<p><strong>两句摆在一起，是一组对照：</strong></p>
+<p><strong>躁治的是「不足」，静治的是「有余」。</strong><br />
+<strong>不足可以用动来补，有余只能用定来收。</strong></p>
+<p><strong>而世人惯用的恰好相反：不足时慌，有余时更冲。</strong></p>
+<p><strong>「躁胜寒」三个字里还有一层：它说「胜」，不说「治」。胜是赢一场，治是了断。</strong></p>
+<p>一句分辨：<strong>动可以赢一场冷，只有静能了断一场热。</strong></p>
+<hr />
+<h2 id="十清静为天下正正从止">十、清静为天下正：正从止</h2>
+<p><strong>「正」，从止。</strong></p>
+<p><strong>第三十七章用过一次：帛书「天下将自正」，我取「正」不取「定」——因为「正」是一只脚走到该停的地方，「定」需要一个人来定。</strong></p>
+<p><strong>本章的「天下正」，是同一个「正」。</strong></p>
+<p><strong>所以「清静为天下正」不是说「清静能使天下正义」，是说：</strong></p>
+<p><strong>清静，是天下回到它该停的那个位置。</strong></p>
+<p><strong>「清」是不浑，「静」是不动。</strong></p>
+<p><strong>不浑，才看得见底；不动，才停得住脚。</strong></p>
+<p><strong>而天下为什么歪？因为一直在动：争、抢、加码、封边。</strong></p>
+<p><strong>动得太多，脚就找不到落点。</strong></p>
+<p>一句分辨：<strong>「正」不是被谁摆正的，是它自己终于站住了。</strong></p>
+<hr />
+<h2 id="十一五个大排在一起是一条下降的路">十一、五个「大」排在一起，是一条下降的路</h2>
+<p><strong>看这五句的次序：成、盈、直、巧、辩。</strong></p>
+<p><strong>从「结果」到「手段」，一层层往里：</strong></p>
+<p><strong>成与盈——你手上有什么。</strong><br />
+<strong>直与巧——你怎么做。</strong><br />
+<strong>辩——你怎么说。</strong></p>
+<p><strong>而这五样，正好是世人评价一个人的全部标准：</strong></p>
+<p><strong>有没有成、够不够满、直不直、巧不巧、能不能说服人。</strong></p>
+<p><strong>老子把这五条一条条翻过来，一条都不留。</strong></p>
+<p><strong>最后落到「清静」两个字上——那不是一个更高的标准，是把标准撤了。</strong></p>
+<p>一句分辨：<strong>他先把你量人的五把尺子一把把折断，然后说：别量了，站住就行。</strong></p>
+<hr />
+<h2 id="十二与第二十至四十四章的闭环">十二、与第二十至四十四章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>若缺、若冲</td>
+<td>不敝、不穷</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>若屈、若拙、若讷</td>
+<td>真直、真巧、真辩</td>
+</tr>
+<tr class="odd">
+<td>治道</td>
+<td>不以盈取天下，不以辩服人</td>
+<td>民自正</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>躁能救急，静能收场</td>
+<td>长久</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>求全、求满、求显、求胜</td>
+<td>未及成而先敝</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，少则得。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，淡乎无味。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一，贵以贱为本。<br />
+第四十章：反者道之动。<br />
+第四十一章：大器免成。<br />
+第四十二章：负阴抱阳，冲气为和。<br />
+第四十三章：至柔驰骋，无有入无间。<br />
+第四十四章：甚爱大费，多藏厚亡；知足知止。</p>
+<p>本章：<strong>成者留缺，盈者守冲；缺是泄压的口，讷是下笔时的手抖；清静不是更高的标准，是把标准撤了。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·求全</td>
+<td>把事做到没有余地，把话说到没有退路；一有缺口就慌，非得补齐</td>
+</tr>
+<tr class="even">
+<td>治流·藏巧</td>
+<td>知道要留一手，可留的那一手是策略；人前示拙，人后加码</td>
+</tr>
+<tr class="odd">
+<td>体道·若缺</td>
+<td>成而留口，盈而不溢；巧到看不出使过劲，说到要小心才开口</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十三儒道校准-4">十三、儒道校准</h2>
+<p><strong>一、儒家也讲「不足」。</strong></p>
+<p><strong>《论语·子路》「欲速则不达」；《荀子》讲「君子之学也，入乎耳，箸乎心」——一层层来，不求速成。</strong></p>
+<p><strong>方向上相通：都反对把事做绝。</strong></p>
+<p><strong>二、分歧在「留」的那一处，留来做什么。</strong></p>
+<p><strong>儒家的留，是为了继续进步：学无止境，德无止境，留一处是为了明天还能往上加。</strong></p>
+<p><strong>老子的留，是为了不封口：不是为了往上加，是为了不被定死。</strong></p>
+<p><strong>一个把缺当成「还没到」，一个把缺当成「本来该有」。</strong></p>
+<p><strong>三、这里要挡一手：不能说老子主张不完美。</strong></p>
+<p><strong>他讲的是「大成」——大到极处的成；只是在极处，必须留一处不补。</strong></p>
+<p><strong>这与「苟且」「敷衍」正相反：敷衍是没做完，若缺是做完了还留口。</strong></p>
+<p>一句收束：<strong>一个把缺口当台阶，一个把缺口当呼吸孔；前者朝上走，后者不憋死。</strong></p>
+<hr />
+<h2 id="十四避坑要点-4">十四、避坑要点</h2>
+<ol type="1">
+<li><strong>把「缺」读成「欠缺、不完美」。</strong> 《说文》「器破也」——<strong>那个口不是缺陷，是泄压的地方。</strong></li>
+<li><strong>把「其用不弊」读成「用不坏」。</strong> 「敝」是破旧衣裳；<strong>封死的器用久了必破，留口的器反而不破。</strong></li>
+<li><strong>把「大盈若冲」读成「满得像空的」。</strong> 是「满在里面、虚在外面」；<strong>里面真满，就不必往外溢。</strong></li>
+<li><strong>把「大巧若拙」读成「装笨」。</strong> 装笨是第三种人的路；<strong>真巧是省掉了「显手艺」这个环节。</strong></li>
+<li><strong>把「大辩若讷」读成「懒得辩」。</strong> 「讷」是「言难」——<strong>说得越准越费劲；滔滔不绝的，是切得顺手。</strong></li>
+<li><strong>把「躁胜寒，静胜热」当养生话。</strong> 寒是有余不足，热是太有余；<strong>动可以赢一场冷，只有静能了断一场热。</strong></li>
+<li><strong>把「清静为天下正」读成「清静能使天下正义」。</strong> 「正」从止；<strong>正不是被谁摆正的，是自己终于站住了。</strong></li>
+<li><strong>把这一章读成「五组修辞」。</strong> 五句是从结果到手段一条下降的路：有什么、怎么做、怎么说；<strong>折完五把尺子，他说别量了。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+缺是泄压的口，不是没做完。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+大盈若冲：满的那只碗，得留一道冲口。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+真正不破的，是本来就有破口的那个。</p>
+</blockquote>
+<h2 id="十五本章结语-4">十五、本章结语</h2>
+<p>这一章是全书最像「器皿说明书」的一段。</p>
+<p><strong>五样东西，五处留白，每处都写清了这个留白干什么用：</strong></p>
+<p><strong>缺，是泄压的口；冲，是续进去的通道；屈，是为了过去；拙，是省掉那道多余的刀；讷，是下笔时的手抖。</strong></p>
+<p><strong>没有一处是「美学」，全是功能。</strong></p>
+<p><strong>而最后两个字把这一切收住：清静。</strong></p>
+<p><strong>不是清静更高，是清静之后，不必再比了。</strong></p>
+<p>一句收束：<strong>这一章教人的，不是怎么做得更好，是怎么做完之后留一处不补。</strong></p>
+<hr />
+<h2 id="本章金句-44">本章金句</h2>
+<blockquote>
+<p>真正不破的，是那个本来就有破口的。</p>
+<p>封死的器，压力全落在自己身上；留口的器，压力从那个口出去了。</p>
+<p>满得溢出来的，是在往外倒；满在里面不溢的，是在往里续。</p>
+<p>一刀切过去的直，走不了远路；能缩一下的直，才真的到得了。</p>
+<p>巧到要人看出巧，那是手艺；巧到看不出使过劲，那才是本事。</p>
+<p>不会说的人讷，说得太明白的人也讷；中间那批滔滔不绝的，是切得顺手。</p>
+<p>动可以赢一场冷，只有静能了断一场热。</p>
+<p>「正」不是被谁摆正的，是它自己终于站住了。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>真正不破的，是本来就有破口的。</td></tr>
+<tr class="even"><td>行</td><td>今天留一处不做完。</td></tr>
+<tr class="odd"><td>归</td><td>缺是泄压的口，不是没做完。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-44">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全书关键跃升）</strong></p>
+<p>40章：道的物理规律：反、弱、有无相生</p>
+<p>41章：人的认知规律：俗执有、道反俗</p>
+<p>42章：宇宙生成规律：阴阳冲和、损益反转</p>
+<p>43章：力量规律：至柔克刚、无有入无间</p>
+<p>44章：取舍规律：甚爱大费、多藏厚亡、知足知止</p>
+<p>45章：境界规律：一切真道境界，必然反向世俗完美相</p>
+<p>本章一句话终极定纲</p>
+<p>凡世俗追求的“圆满、充盈、笔直、精巧、雄辩、极致”，全是封边、固化、填满有形，必触发反者道之动、盈满则败；</p>
+<p>真道大成，必留缺、必守冲、必守朴、必守静，以虚不盈，换永恒生生。</p>
+<p>本章是修道境界的总标尺：</p>
+<p>你看到的越是完美、光鲜、圆满、绝对、锋利、极致——</p>
+<p>通通是俗相、有为相、即将反转衰败相。</p>
+<p>真正道体境界，全部逆俗、全部留虚、全部不封边、全部不固化。</p>
+<p><strong>逐句终极深解（穿透表层·直达道机）</strong></p>
+<p>大成若缺，其用不弊</p>
+<p>字源真义</p>
+<p>成：定型、闭环、完成、圆满、有终、有边界。</p>
+<p>缺：隙、空、未完成、不圆满、不封死、留虚。</p>
+<p>春秋时代世人通病</p>
+<p>春秋贵族、士人、君王，极致崇拜“圆满之功、完备之治、全功无缺”。</p>
+<p>所有人拼命把事业、名声、治理、人格填到“完美闭环”。</p>
+<p>老子一眼看穿天道：</p>
+<p>凡完全成型、完全圆满、完全闭环者，立刻抵达物壮则老的反转点。</p>
+<p>杯子模型终极解释</p>
+<ul>
+<li><p>世俗大成 = 杯子填满、封死、无缝、无空</p></li>
+<li><p>道之大成 = 杯子永远留缺口、留虚空、不封边</p></li>
+</ul>
+<p>深层机理（绑定反者道之动）</p>
+<ul>
+<li><p>有边界闭环 → 气尽、机死、生机断 → 弊（衰竭）</p></li>
+<li><p>留缺留虚 → 阴阳持续对冲、持续流转 → 不弊（永不衰竭）</p></li>
+</ul>
+<p>✅ 真完成 = 永远不彻底完成</p>
+<p>✅ 真成就 = 永远保留虚空缺口</p>
+<p>（完全对应41章：大器免成）</p>
+<p>大盈若冲，其用不穷</p>
+<p>字源真义</p>
+<p>盈：满、溢、充实、堆满、饱和、有形极致。</p>
+<p>冲：虚空、动荡、未满、中空、阴阳交互位（四十二章冲气）</p>
+<p>世俗误区</p>
+<p>世人以为：充实、堆满、拥有、饱满 = 强大长久</p>
+<p>天道真相：凡有形堆满，必耗尽、必枯竭、必反转亏损</p>
+<p>终极虚实结构</p>
+<ul>
+<li><p>世俗之盈：有压倒无、实体挤占虚空 → 有尽</p></li>
+<li><p>大道之盈：生机充盈本体、形态永远虚空不溢 → 无穷</p></li>
+</ul>
+<p>核心天机</p>
+<p>内在越充盈，外在越虚空。</p>
+<p>内在越虚弱，外在越张扬满溢。</p>
+<p>对接44章：多藏必厚亡</p>
+<p>有形盈满＝厚亡</p>
+<p>虚冲不盈＝不穷</p>
+<p>大直若屈，大巧若拙，大辩若讷</p>
+<p>整组统一逻辑：反者道之动·境界全逆俗</p>
+<p>这三句，是 41章“明道如昧、进道如退”的境界完整版</p>
+<p>① 大直若屈</p>
+<p>世俗直：锋利、笔直、争先、硬碰、不迂回、有棱角</p>
+<p>大道直：顺道流转、随曲就弯、不硬顶、不造对立边界</p>
+<p>世俗之直，是直线切割、制造冲突</p>
+<p>大道之直，是整体最顺的运化路径，看似屈曲，实则无悖天道</p>
+<p>凡硬刚之直，必折</p>
+<p>凡顺势之屈，全真</p>
+<p>② 大巧若拙</p>
+<p>世俗巧：人为雕琢、机心算计、技巧堆叠、有为造作</p>
+<p>大道巧：顺自然、无雕刻、无加固、无刻意、无为运化</p>
+<p>人为技巧是小机巧、速朽</p>
+<p>自然朴拙是大真巧、无穷</p>
+<p>对接43章：无为之益</p>
+<p>③ 大辩若讷</p>
+<p>世俗辩：言语胜负、对错切割、逻辑边界、争理、争赢</p>
+<p>大道辩：不言、无分别、不立是非、不割裂万物</p>
+<p>言辩＝制造二相对立（四十二章之二）</p>
+<p>讷默＝回归一体无分</p>
+<p>对接43章：不言之教</p>
+<p>三句终极总结</p>
+<p>世俗境界：显、锐、巧、辩、满</p>
+<p>大道境界：隐、柔、朴、默、虚</p>
+<p>全反向、全逆俗、全不执有。</p>
+<p>躁胜寒，静胜热</p>
+<p>破除千年浅解</p>
+<p>绝非字面“运动取暖、心静自然凉”。</p>
+<p>这是人心、世态、气机、运化的动静反转规律</p>
+<p>深度释义</p>
+<ul>
+<li>躁＝向外不断有为、不断筑边界、不断消耗、不断抓取</li>
+</ul>
+<p>可暂时抵御匮乏、寒凉、困境（治标）</p>
+<p>但躁必耗气、躁必生热、躁必生极、极必反败</p>
+<ul>
+<li>静＝收敛、归虚、停边、止有、守无</li>
+</ul>
+<p>可彻底平息炽盛、躁动、纷争、亢奋（治本）</p>
+<p>寒 = 匮乏、不足、弱势</p>
+<p>热 = 盈满、躁动、强势、纷争</p>
+<p>躁只能补一时之缺</p>
+<p>静能定天下之正</p>
+<p>完全贴合：弱者道之用、知止不殆</p>
+<p>清静为天下正</p>
+<p>终极真解（全书最高心性结论）</p>
+<p>清：虚场不浑、无欲不扰、不被名相混浊</p>
+<p>静：无妄造、无妄为、无妄立边界</p>
+<p>正：不是人为正义，是万物本然的冲和本位、天道正轨</p>
+<p>世人所有的歪、乱、邪、争、祸、败、亡</p>
+<p>全部来自：躁动、多为、立边、执有、求满、求显</p>
+<p>清静，是不造对立、不固化有形、不触发反转</p>
+<p>是天下唯一长久、稳定、合道的秩序。</p>
+<p><strong>本章全部核心词汇·终极穿透释义</strong></p>
+<p>成：固化闭环、有形圆满、边界封死（俗相）</p>
+<p>缺：留虚留白、永不封边、生机流转（道相）</p>
+<p>盈：有形堆满、饱和溢满、极易反转</p>
+<p>冲：中空虚空、阴阳激荡、生生不竭</p>
+<p>直：世俗切割之直 VS 大道顺势之直</p>
+<p>屈：外曲内正、不抗不执、顺道运化</p>
+<p>巧：人为机心之巧 VS 自然无为之巧</p>
+<p>拙：无雕琢、无造作、纯然本真</p>
+<p>辩：言语对立、是非切割、制造二相</p>
+<p>讷：无言无执、一体不分、不言之教</p>
+<p>躁：有为耗散、妄动筑边、极速走向物极</p>
+<p>静：无为归虚、止边止有、守冲守和</p>
+<p>清静：心无分别、场无混浊、行无妄为</p>
+<p>天下正：万物回归冲和、不反不乱、长久本位</p>
+<p><strong>全章终极融合总解（唯一贯通版）</strong></p>
+<p>因反者道之动的先天机制：</p>
+<p>一切有形圆满、闭环完成、充盈堆满、锋芒彰显、人为巧辩、躁动有为，</p>
+<p>皆是固化边界、挤占虚空、打破冲和，必然走到极致而反转衰败。</p>
+<p>所以真正合道的大成，永远保留虚空缺口，不封圆满、不执完成，因此生机永续、功用不竭；</p>
+<p>真正充沛的大盈，永远维持虚冲之态，不显满溢、不堆有形，因此运化无穷、生生不尽。</p>
+<p>大道真境界全然逆俗：</p>
+<p>最端正的道，看似屈曲迂回；</p>
+<p>最高妙的巧，看似朴素无华；</p>
+<p>最究竟的辩，看似迟钝沉默。</p>
+<p>一切世俗彰显的“有相高明”，皆是短暂有为；</p>
+<p>一切大道深藏的“无相朴虚”，皆是永恒真境。</p>
+<p>躁动可以暂时弥补匮乏、抵御寒凉，却是持续耗散、积热积弊、招致倾覆；</p>
+<p>唯有清静虚静，不妄造、不妄执、不妄立边界，</p>
+<p>能平息一切炽盛躁动、纷争混乱，回归天地万物本然的冲和正轨。</p>
+<p>故：清静虚无、守缺守冲、不盈不显、无为不争，是天下唯一正道。</p>
+<p><strong>40–45 六章超级大闭环（终极锁链）</strong></p>
+<p>40：反者道之动，弱者道之用（总机制）</p>
+<p>41：道相全逆俗，上士破边界（认知反转）</p>
+<p>42：阴阳对立、冲气归和、强梁必亡（结构反转）</p>
+<p>43：至柔入坚、无有入无间（力量反转）</p>
+<p>44：多藏厚亡、知足知止（取舍反转）</p>
+<p>45：圆满必缺、充盈必冲、清静为正（境界反转）</p>
+<p>终极六句总道髓</p>
+<p>道的规律是反</p>
+<p>道的认知是逆</p>
+<p>道的结构是冲</p>
+<p>道的力量是柔</p>
+<p>道的取舍是止</p>
+<p>道的境界是虚</p>
+<p>所有世俗追求的极致，全是衰败之始</p>
+<p>所有大道坚守的虚缺，全是生生之源</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本异文： 「其用不敝」通行本作「其用不弊」；「静胜炅」通行本作「静胜热」；「大盈若冲」一作「大盈若盅」，参第四十二章。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「成，就也」「缺，器破也」「屈，无尾也」「讷，言难也」「拙，不巧也」，见第三、四、六、七、八节；《周礼·考工记》制轮、制玉之精密标准，见第二节；《论语·子路》「欲速则不达」、见第十四节。<br />
+〔四〕内证：参本书第三十章（物壮则老）、第三十二章（知止）、第三十七章（天下自正）、第四十章（反者道之动）、第四十一章（大器免成、大音希声）、第四十二章（冲气为和）、第四十三章（无为之益、不言之教）、第四十四章（多藏厚亡）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

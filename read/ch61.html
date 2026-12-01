@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十一章｜大国者下流</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch60.html" data-next="ch62.html"><h1 id="第六十一章大国者下流">第六十一章｜大国者下流</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十七章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+大国者下流，天下之牝，天下之交也。
+</p>
+<p align="center">
+牝常以静胜牡，以静为下。
+</p>
+<p align="center">
+故大国以下小国，则取小国；
+</p>
+<p align="center">
+小国以下大国，则取大国。
+</p>
+<p align="center">
+故或下以取，或下而取。
+</p>
+<p align="center">
+大国不过欲兼畜人，小国不过欲入事人。
+</p>
+<p align="center">
+夫两者各得其所欲，大者宜为下。
+</p>
+<hr />
+<h2 id="本章导读-60">本章导读</h2>
+<p>上一章讲锅里那条鱼，别翻。</p>
+<p><strong>这一章讲水往哪儿走。</strong></p>
+<p><strong>「流」，《说文》「水行也」——水在走。</strong></p>
+<p><strong>所以「下流」不是「品行低下」，是「水走到底的那一段」。</strong></p>
+<p><strong>江河的下游，是所有上游都往那儿去的地方。</strong></p>
+<p><strong>而这一章的最后一个字，把整章的分量改了：</strong></p>
+<p><strong>「宜」，《说文》「所安也」——让它安。</strong></p>
+<p><strong>所以「大者宜为下」不是「大国应该谦下」，是「大国往下走，才安」。</strong></p>
+<p>一句分辨：<strong>下流是水走到底那一段，宜是让它安；这一章不是劝人谦卑，是指出哪儿才站得稳。</strong></p>
+<hr />
+<h2 id="本章章指-18">本章章指</h2>
+<p>大国应当像江河的下游，居于低处；如同天下的雌柔，是天下众邦交汇归往的地方。雌柔常常凭借静定胜过雄健，根源就在于守静、甘居下位。所以大国对小国谦下包容，便能得到小国的归附；小国对大国谦下恭谨，便能得到大国的容纳庇护。所以，有的以谦下之心而获取归附，有的因谦下而被接纳。大国的诉求，不过是养护、涵容各方民众；小国的诉求，不过是依附存续、安稳自守。二者各自达成心愿，而尤其重要的是：大国更应当守持谦下。</p>
+<hr />
+<h2 id="本章原文-60">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+大国者下流，天下之牝，天下之交也。牝常以静胜牡，以静为下。故大国以下小国，则取小国；小国以下大国，则取大国。故或下以取，或下而取。大国不过欲兼畜人，小国不过欲入事人。夫两者各得其所欲，大者宜为下。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：「大国者下流」作「大国者下流也」；「天下之交也」同；「牝常以静胜牡」作「牝常以静胜牡」；「故或下以取，或下而取」帛书作「故或下以取，或下而取」，次序一致。末句「大者宜为下」同。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书多「也」字，为句末语气，不害义。「静」字两见，与全书「静为躁君」一脉。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>大国者下流，天下之交——流是水行，下流是水走到底的那一段。</td></tr>
+<tr class="even"><td>用</td><td>牝常以静胜牡，以静为下；故大国以下小国，则取小国。</td></tr>
+<tr class="odd"><td>落</td><td>大者宜为下——「宜」，《说文》「所安也」：让它安。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不是劝人谦卑，是指出哪儿才站得稳。</p>
+<h2 id="一位置六十章讲锅里本章讲锅外">一、位置：六十章讲锅里，本章讲锅外</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言。<br />
+第五十七章：以正治国。<br />
+第五十八章：其政闷闷。<br />
+第五十九章：治人事天，莫若啬。<br />
+第六十章：治大国，若烹小鲜。</p>
+<p><strong>上一章，一口锅，锅里是自己的人。</strong></p>
+<p><strong>这一章，一条河，河边是别人的国。</strong></p>
+<p><strong>六十章讲「两不相伤」——那是锅里的事。</strong></p>
+<p><strong>本章讲「各得其所欲」——那是锅与锅之间的事。</strong></p>
+<p><strong>一个向内不折腾，一个向外不争夺；用的却是同一样东西：往下。</strong></p>
+<p>一句分辨：<strong>锅里不翻，锅外不争；两件事同一个方向——往下。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景朝聘盟会一套日常">二、本章依托的社会背景：朝、聘、盟、会，一套日常</h2>
+<p><strong>春秋的邦交，不是偶尔一次的谈判，是一套排得很密的日程。</strong></p>
+<p><strong>《礼记·王制》：「诸侯之于天子也，比年一小聘，三年一大聘，五年一朝。」</strong></p>
+<p><strong>——每年一小聘，三年一大聘，五年一朝见。</strong></p>
+<p><strong>《左传》里「盟」「会」「朝」「聘」四个字反复出现，一年几回。</strong></p>
+<p><strong>这套日程的本质是什么？是「下」：小国往大国走，大国往更远的诸侯走。</strong></p>
+<p><strong>而最像本章的一个样本，是《左传·僖公九年》的葵丘之会。</strong></p>
+<p><strong>齐桓公把诸侯聚到葵丘，盟辞里有一句：「凡我同盟之人，既盟之后，言归于好。」</strong></p>
+<p><strong>——盟了以后，把关系回到「好」上。</strong></p>
+<p><strong>这句话不好听，但很实在：它不说谁服谁，说「回到好」。</strong></p>
+<p><strong>这就是「各得其所欲」的样子：没有一个赢家通吃的结局，只有一份可以继续相处的约定。</strong></p>
+<p><strong>反过来看骄的那一头：</strong></p>
+<p><strong>《左传·成公二年》齐顷公说「余姑翦灭此而朝食」——先灭了这伙人再吃早饭。</strong></p>
+<p><strong>这句话的下场，是鞍之战大败。</strong></p>
+<p>一句分辨：<strong>朝聘盟会是一套「往下走」的日程；葵丘盟辞说的是「言归于好」，齐顷公说的是「灭此朝食」——两种口气，两种结局。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-11">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>流</td>
+<td>「水行也」</td>
+<td>水在走</td>
+</tr>
+<tr class="even">
+<td>下流</td>
+<td>水走到底那一段</td>
+<td>众水所归处</td>
+</tr>
+<tr class="odd">
+<td>牝</td>
+<td>「畜母也」，从牛从匕</td>
+<td>母畜；并排的那一方</td>
+</tr>
+<tr class="even">
+<td>牡</td>
+<td>「畜父也」</td>
+<td>公畜</td>
+</tr>
+<tr class="odd">
+<td>交</td>
+<td>「交胫也」</td>
+<td>交汇</td>
+</tr>
+<tr class="even">
+<td>取</td>
+<td>「捕取也」，从又从耳</td>
+<td>接过来</td>
+</tr>
+<tr class="odd">
+<td>畜</td>
+<td>从玄从田</td>
+<td>养在田里</td>
+</tr>
+<tr class="even">
+<td>事</td>
+<td>「职也」</td>
+<td>一份职分</td>
+</tr>
+<tr class="odd">
+<td>宜</td>
+<td>「所安也」</td>
+<td>这样才安</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「宜」「事」「畜」三个。</strong></p>
+<p>一句分辨：<strong>宜是「所安」，事是「职分」，畜是从田里养出来的；这一章不是讲礼节，是讲安顿。</strong></p>
+<hr />
+<h2 id="四大国者下流流是水在走">四、大国者下流：流是水在走</h2>
+<p><strong>「流」，《说文》「水行也」——水在走。</strong></p>
+<p><strong>所以「下流」，是「水走到下面的那一段」。</strong></p>
+<p><strong>江河的下游，是所有上游最后都到的地方。</strong></p>
+<p><strong>这个比方里有两件事，都极准：</strong></p>
+<p><strong>一，下游不是被上游推下去的，是它本来就在那儿。</strong><br />
+<strong>二，下游不往上争，可上游的水非来不可。</strong></p>
+<p><strong>所以「下」不是姿态低，是位置对。</strong></p>
+<p><strong>而位置对的人，不需要用力。</strong></p>
+<p>一句分辨：<strong>下游不是被推下去的，它本来就在那儿；不往上争的水，上游非来不可。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="61" data-stem="ch61a-yi-tiao-he">
+<svg viewBox="0 0 380 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大国者下流：下流不是品行低下，是水走到底的那一段" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="664" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 一 章 · 下流</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条河</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">大国者下流，天下之牝，天下之交也。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「流」，《说文》「水行也」——水在走；「下流」是水走到底的那一段。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">江河的下游，是所有上游都往那儿去的地方。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">上游都往下走，走到低处汇成一处</text>
+<path d="M52,212 C68,252 86,274 150,292" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="58" y1="220" x2="72" y2="244" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<path d="M104,212 C120,252 138,274 150,292" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="110" y1="220" x2="124" y2="244" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<path d="M196,212 C180,252 162,274 150,292" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="190" y1="220" x2="176" y2="244" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<path d="M248,212 C232,252 214,274 150,292" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="242" y1="220" x2="228" y2="244" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="150" y="200" font-size="4.6" fill="#6E6459" text-anchor="middle">上游：水从高处来</text>
+<path d="M138,288 C132,322 128,352 122,380" fill="none" stroke="#4A5C55" stroke-width="1.2"/>
+<path d="M162,288 C168,322 172,352 178,380" fill="none" stroke="#4A5C55" stroke-width="1.2"/>
+<line x1="150" y1="312" x2="150" y2="342" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<ellipse cx="150" cy="406" rx="74" ry="26" fill="#EFE6D4" stroke="#4A5C55" stroke-width="1"/>
+<path d="M96,398 C126,392 174,392 204,398" fill="none" stroke="#E6D8C2" stroke-width="0.5"/>
+<path d="M104,404 C126,398 174,398 196,404" fill="none" stroke="#E6D8C2" stroke-width="0.5"/>
+<path d="M112,410 C126,404 174,404 188,410" fill="none" stroke="#E6D8C2" stroke-width="0.5"/>
+<text x="150" y="444" font-size="4.8" fill="#4A5C55" text-anchor="middle">下游：所有水都到这儿</text>
+<text x="150" y="458" font-size="4.8" fill="#6E6459" text-anchor="middle">不是被推下去的，它本来就在那儿</text>
+<text x="24" y="484" font-size="5.2" fill="#2F2A24">「下流」是水走到底的那一段，不是品行低下。</text>
+<text x="24" y="500" font-size="5.0" fill="#2F2A24">不往上争的水，上游非来不可——它不用抢，位置就在那里。</text>
+<text x="24" y="516" font-size="4.9" fill="#4A5C55">大国把自己放在那一段上，天下的水自己就往这儿流。</text>
+<line x1="24" y1="534" x2="338" y2="534" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="542" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="558" font-size="5.6" fill="#2F2A24" text-anchor="middle">下游不是被推下去的，它本来就在那儿；</text>
+<text x="190" y="570" font-size="5.6" fill="#4A5C55" text-anchor="middle">不往上争的水，上游非来不可。</text>
+<line x1="20" y1="596" x2="360" y2="596" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="610" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="626" font-size="8.4" fill="#2F2A24">下游不是被推下去的，它本来就在那儿；不往上争的水，上游非来不可。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、大国者下流：流是水在走」</i><b>一条河</b>读图一句：下游不是被推下去的，它本来就在那儿；不往上争的水，上游非来不可。</figcaption>
+</figure>
+<h2 id="五牝常以静胜牡牝是站在旁边的那个">五、牝常以静胜牡：牝是站在旁边的那个</h2>
+<p><strong>「牝」，《说文》「畜母也」——从牛、从匕。</strong></p>
+<p><strong>「匕」是「比」的一半：相比、并排。</strong></p>
+<p><strong>所以「牝」这个字，画面是一头母畜站在公畜旁边。</strong></p>
+<p><strong>「牡」，《说文》「畜父也」——从牛、从士。</strong></p>
+<p><strong>两个字都从牛：一个站在旁边，一个站在前头。</strong></p>
+<p><strong>所以「牝常以静胜牡」的「胜」，从一开始就不是「打败」。</strong></p>
+<p><strong>「胜」，第三十三章立过：「任也」——担得起。</strong></p>
+<p><strong>母畜担得起公畜，不是因为力气大，是因为小畜都是它生的。</strong></p>
+<p><strong>这一层极狠：真正「胜」的那一方，往往不是出力最多的那一方，是缺了就不行的那个。</strong></p>
+<p><strong>而「以静为下」四个字，是这一句的落款：静不是不动，是位置在下面，所以不用动。</strong></p>
+<p>一句分辨：<strong>「胜」是担得起，不是打得赢；母畜担得起，因为后面那一群都是它生的。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="61" data-stem="ch61b-yi-zhi-mu-chu">
+<svg viewBox="0 0 380 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="牝常以静胜牡：胜是担得起，不是打得赢" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="620" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 一 章 · 牝</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只母鸡</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">牝常以静胜牡，以静为下。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「牝」是雌，「牡」是雄；「胜」训「肩」——是担得起，不是打得赢。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">母鸡不争，可脚边那一群，都是它孵出来的。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、牡：昂着头，争那一步</text>
+<line x1="24" y1="258" x2="240" y2="258" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="86" cy="235.0" rx="29.9" ry="19.549999999999997" fill="#EFE6D4" stroke="#A2503B" stroke-width="1"/>
+<line x1="109.0" y1="230.4" x2="113.60000000000001" y2="218.9" stroke="#A2503B" stroke-width="1.2"/>
+<circle cx="117.05000000000001" cy="215.45000000000002" r="5.75" fill="none" stroke="#A2503B" stroke-width="1"/>
+<path d="M114.75000000000001,209.70000000000002 C114.75000000000001,205.1 117.05000000000001,205.1 117.05000000000001,208.55" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M117.51000000000002,209.70000000000002 C117.51000000000002,205.1 119.81000000000002,205.1 119.81000000000002,208.55" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M120.27000000000001,209.70000000000002 C120.27000000000001,205.1 122.57000000000001,205.1 122.57000000000001,208.55" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M122.80000000000001,215.45000000000002 L128.55,217.75 L122.80000000000001,220.05 Z" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="53.800000000000004" y1="216.1" x2="40.0" y2="206.9" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="53.800000000000004" y1="224.1" x2="40.0" y2="214.9" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="76.8" y1="252.55" x2="76.8" y2="258" stroke="#A2503B" stroke-width="1"/>
+<line x1="97.5" y1="252.55" x2="97.5" y2="258" stroke="#A2503B" stroke-width="1"/>
+<text x="160" y="206" font-size="4.8" fill="#A2503B">一只，站着</text>
+<text x="160" y="218" font-size="4.5" fill="#6E6459">冠最高，脚边没有别的</text>
+<text x="86" y="272" font-size="4.6" fill="#A2503B" text-anchor="middle">牡：以力相争</text>
+<text x="24" y="292" font-size="5.2" fill="#4A5C55">二、牝：静着卧下，脚边一群</text>
+<line x1="24" y1="410" x2="240" y2="410" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="70" cy="400.1" rx="28.6" ry="18.700000000000003" fill="#EFE6D4" stroke="#4A5C55" stroke-width="1"/>
+<line x1="92.0" y1="395.70000000000005" x2="96.39999999999999" y2="390.20000000000005" stroke="#4A5C55" stroke-width="1.2"/>
+<circle cx="99.69999999999999" cy="386.90000000000003" r="5.5" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<path d="M97.49999999999999,381.40000000000003 C97.49999999999999,377.00000000000006 99.69999999999999,377.00000000000006 99.69999999999999,380.30000000000007" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<path d="M100.13999999999999,381.40000000000003 C100.13999999999999,377.00000000000006 102.33999999999999,377.00000000000006 102.33999999999999,380.30000000000007" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<path d="M102.77999999999999,381.40000000000003 C102.77999999999999,377.00000000000006 104.97999999999999,377.00000000000006 104.97999999999999,380.30000000000007" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<path d="M105.19999999999999,386.90000000000003 L110.69999999999999,389.1 L105.19999999999999,391.30000000000007 Z" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="39.199999999999996" y1="381.5" x2="25.999999999999996" y2="372.70000000000005" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="39.199999999999996" y1="389.5" x2="25.999999999999996" y2="380.70000000000005" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="61.2" y1="410" x2="83.2" y2="410" stroke="#4A5C55" stroke-width="0.9"/>
+<circle cx="120" cy="401" r="7" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<circle cx="126" cy="395" r="4" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M130,394 L134,395 L130,396 Z" fill="none" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="118" y1="408" x2="118" y2="410" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="123" y1="408" x2="123" y2="410" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="152" cy="401" r="7" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<circle cx="158" cy="395" r="4" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M162,394 L166,395 L162,396 Z" fill="none" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="150" y1="408" x2="150" y2="410" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="155" y1="408" x2="155" y2="410" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="184" cy="401" r="7" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<circle cx="190" cy="395" r="4" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M194,394 L198,395 L194,396 Z" fill="none" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="182" y1="408" x2="182" y2="410" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="187" y1="408" x2="187" y2="410" stroke="#4A5C55" stroke-width="0.8"/>
+<text x="70" y="424" font-size="4.6" fill="#4A5C55" text-anchor="middle">牝：静着，不动</text>
+<text x="168" y="424" font-size="4.5" fill="#6E6459" text-anchor="middle">跟着的那群，都是它孵的</text>
+<text x="24" y="450" font-size="4.8" fill="#2F2A24">「胜」是担得起，不是打得赢：母鸡不争，脚边那一群都是它的。</text>
+<text x="24" y="466" font-size="4.9" fill="#2F2A24">静不是不动，是不必动；下不是低人一等，是让水自己流过来。</text>
+<text x="24" y="482" font-size="5.1" fill="#4A5C55">以静为下：静到那个位置，就有人来。</text>
+<line x1="24" y1="500" x2="338" y2="500" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="508" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="524" font-size="5.8" fill="#2F2A24" text-anchor="middle">「胜」是担得起，不是打得赢；</text>
+<text x="190" y="536" font-size="5.2" fill="#4A5C55" text-anchor="middle">母畜担得起，因为后面那一群都是它生的。</text>
+<line x1="20" y1="562" x2="360" y2="562" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="576" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="592" font-size="8.4" fill="#2F2A24">「胜」是担得起，不是打得赢；母畜担得起，因为后面那一群都是它生的。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、牝常以静胜牡：牝是站在旁边的那个」</i><b>一只母畜</b>读图一句：「胜」是担得起，不是打得赢；母畜担得起，因为后面那一群都是它生的。</figcaption>
+</figure>
+<h2 id="六天下之交也同一个交两个方向">六、天下之交也：同一个「交」，两个方向</h2>
+<p><strong>「交」，《说文》「交胫也」——两条腿交叉。</strong></p>
+<p><strong>第六十章立过这个字，那里的「交」是各让一条腿、各回各家。</strong></p>
+<p><strong>本章的「交」，是另一个方向：两条腿交在一处，水往低处汇。</strong></p>
+<p><strong>同一个字，两个用法，都不离「交叉」那个动作。</strong></p>
+<p><strong>而本章的「交」，是有条件的：</strong></p>
+<p><strong>低，才有得交；高，就交不上。</strong></p>
+<p><strong>这是水最朴素的物理，也是这一章最不客气的地方：</strong></p>
+<p><strong>高处不是没有水，是水待不住。</strong></p>
+<p>一句分辨：<strong>交是两条腿交叉；第六十章各让一条腿走开，本章是腿交在一处——低处才交得上。</strong></p>
+<hr />
+<h2 id="七故大国以下小国则取小国取是接过来">七、故大国以下小国，则取小国：取是接过来</h2>
+<p><strong>「取」，《说文》「捕取也」——从又、从耳。</strong></p>
+<p><strong>第四十八章立过：杀敌之后割左耳计功，那只耳叫「馘」。</strong></p>
+<p><strong>这个字本义里带刀。</strong></p>
+<p><strong>而本章用它：「取小国」。</strong></p>
+<p><strong>第五十七章已经翻过一次：同一个「取」，前面加「无事」，就从割耳朵变成接过来。</strong></p>
+<p><strong>本章再翻一次：前面加「下」，也一样。</strong></p>
+<p><strong>刀口还在，但方向变了：不是去割，是去接。</strong></p>
+<p><strong>而这一句最要紧的是它的对称：</strong></p>
+<p><strong>大国以下小国，取小国；小国以下大国，取大国。</strong></p>
+<p><strong>两边都在「下」，两边都在「取」。</strong></p>
+<p><strong>老子在这里把「谦下」这件事从道德拉回了力学：</strong></p>
+<p><strong>不是谁更高尚，是两边都往下，就都接得住。</strong></p>
+<p>一句分辨：<strong>取本义带刀；加一个「下」，刀就翻成了手——不是去割，是去接。</strong></p>
+<hr />
+<h2 id="八故或下以取或下而取一个主动一个受动">八、故或下以取，或下而取：一个主动，一个受动</h2>
+<p><strong>「下以取」和「下而取」，差一个字，差在先后。</strong></p>
+<p><strong>大国先下，然后取——是主动的。</strong><br />
+<strong>小国下，而被取——是受动的。</strong></p>
+<p><strong>动机不同，功夫一样：都落脚在「下」。</strong></p>
+<p><strong>这一句的分量在这儿：老子承认两边的位置不一样。</strong></p>
+<p><strong>他没有说「大家都一样谦下」，他说「一个大、一个小，各有各的下法」。</strong></p>
+<p><strong>这比「一律平等」要实在得多。</strong></p>
+<p>一句分辨：<strong>一个先下后取，一个下而被取；位置不同，动作同一个字。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="61" data-stem="ch61c-yi-zhi-shou">
+<svg viewBox="0 0 380 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="或下以取：取本义带刀，加一个「下」，刀就翻成了手" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="656" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 一 章 · 取</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只手</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">故或下以取，或下而取。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「取」从又从耳：杀敌之后割左耳计功——本义带刀。</text>
+<text x="190" y="126" font-size="5.0" fill="#6E6459" text-anchor="middle">前面加一个「下」，刀就翻成了手：不是去割，是去接。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、带刀：取本义，是割</text>
+<line x1="118" y1="174" x2="118" y2="190" stroke="#DCCBB0" stroke-width="0.7"/>
+<path d="M118,214 C127,210 129,198 122,192 C116,187 109,192 112,200 C115,207 120,208 121,202" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M119,204 C122,200 120,196 117,195" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="165" y="222" width="6" height="16" rx="2" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M166,222 L166,188 C178,192 182,202 180,216 L170,222" fill="#EFE6D4" stroke="#A2503B" stroke-width="1"/>
+<line x1="186" y1="180" x2="162" y2="200" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="118" y="178" font-size="4.5" fill="#2F2A24" text-anchor="middle">一只耳，挂在这儿</text>
+<text x="118" y="270" font-size="4.6" fill="#A2503B" text-anchor="middle">割下来计功：这是「取」的老底子</text>
+<text x="196" y="228" font-size="4.6" fill="#A2503B">刀落下去：割</text>
+<text x="24" y="338" font-size="5.2" fill="#4A5C55">二、加一个「下」：掌心翻上来，去接</text>
+<rect x="101" y="436" width="38" height="22" rx="8" fill="#EFE6D4" stroke="#4A5C55" stroke-width="1.1"/>
+<rect x="103" y="420.0" width="6" height="16" rx="3" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<rect x="112" y="420.9" width="6" height="16" rx="3" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<rect x="121" y="421.8" width="6" height="16" rx="3" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<rect x="130" y="422.7" width="6" height="16" rx="3" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<rect x="93" y="442" width="12" height="6" rx="3" fill="#EFE6D4" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="146" y1="410" x2="158" y2="422" stroke="#4A5C55" stroke-width="0.6" stroke-dasharray="3 2"/>
+<path d="M160,442 C169,438 171,426 164,420 C158,415 151,420 154,428 C157,435 162,436 163,430" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M161,432 C164,428 162,424 159,423" fill="none" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="168" y1="400" x2="160" y2="418" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="196" y="404" font-size="4.6" fill="#4A5C55">来归的，落下来</text>
+<text x="196" y="416" font-size="4.5" fill="#6E6459">手在下面接着</text>
+<text x="120" y="478" font-size="4.6" fill="#4A5C55" text-anchor="middle">刀口还在，只是翻过去了</text>
+<text x="24" y="496" font-size="4.9" fill="#2F2A24">「取」从又从耳，本义带刀：割左耳计功。</text>
+<text x="24" y="512" font-size="4.9" fill="#2F2A24">前面加一个「下」，刀就翻成了手——不是去割，是去接。</text>
+<text x="24" y="528" font-size="4.9" fill="#4A5C55">刀口还在，只是翻过去了；翻过去的刀，就成了接的手。</text>
+<line x1="24" y1="546" x2="338" y2="546" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="554" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="570" font-size="5.2" fill="#2F2A24" text-anchor="middle">取本义带刀；加一个「下」，刀就翻成了手——</text>
+<text x="190" y="582" font-size="6.0" fill="#4A5C55" text-anchor="middle">不是去割，是去接。</text>
+<line x1="20" y1="608" x2="360" y2="608" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="622" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="638" font-size="8.4" fill="#2F2A24">取本义带刀；加一个「下」，刀就翻成了手——不是去割，是去接。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、故或下以取，或下而取：一个主动，一个受动」</i><b>一只手</b>读图一句：取本义带刀；加一个「下」，刀就翻成了手——不是去割，是去接。</figcaption>
+</figure>
+<h2 id="九大国不过欲兼畜人畜是从田里养出来的">九、大国不过欲兼畜人：畜是从田里养出来的</h2>
+<p><strong>「畜」从玄、从田——本义是田里养着的东西。</strong></p>
+<p><strong>所以「兼畜人」不是「统治人」，是「把人养在田里」。</strong></p>
+<p><strong>一个字把大国的角色定了：不是牧人，是田。</strong></p>
+<p><strong>而「小国不过欲入事人」——「事」，《说文》「职也」。</strong></p>
+<p><strong>第四十八章立过：故「无事」是「不给自己加职分」。</strong></p>
+<p><strong>这里极妙：</strong></p>
+<p><strong>小国要的，恰恰是「有事」——一份职分，一个位置，一个可以说「我在这儿」的名分。</strong></p>
+<p><strong>大国要学的，是「无事」——不给自己加职分。</strong></p>
+<p><strong>两边要的东西正好相反，而老子说：这不冲突。</strong></p>
+<p><strong>一个要位置，一个不要位置；一个往里进，一个往外让。</strong></p>
+<p><strong>这就是「各得其所欲」。</strong></p>
+<p>一句分辨：<strong>小国要的是一份职，大国要学的是不领职；一个往里进，一个往外让，正好接上。</strong></p>
+<hr />
+<h2 id="十夫两者各得其所欲大者宜为下宜是所安">十、夫两者各得其所欲，大者宜为下：宜是「所安」</h2>
+<p><strong>「宜」，《说文》「所安也」——从宀、从且。</strong></p>
+<p><strong>宀是屋顶，且是那块垫着的板。</strong></p>
+<p><strong>所以「宜」的本义是「安放得住」——不是「应该」。</strong></p>
+<p><strong>这一层把整章的口气全改了：</strong></p>
+<p><strong>「大者宜为下」不是「大国应当谦下」——那是一种道德要求，谁都可以不听。</strong></p>
+<p><strong>它是「大国往下，才安」——那是一句判断，说位置。命可以不听，位置不能不认。</strong></p>
+<p><strong>为什么偏偏是大国？</strong></p>
+<p><strong>因为大国的力气最大，最容易往上使。</strong></p>
+<p><strong>而往上使的力，用到最后没有地方卸。</strong></p>
+<p><strong>第五十三章的「盗夸」，第五十五章的「物壮则老」，都是这个下场：不是被别人打倒的，是自己站不住。</strong></p>
+<p>一句分辨：<strong>宜是「放得安」，不是「应该」；「大者宜为下」是在说位置，不是在说道德。</strong></p>
+<hr />
+<h2 id="十一专题对位本章与第四十五十六六十五十三五十五五十二章的六条接线">十一、专题对位：本章与第四十、五十六、六十、五十三、五十五、五十二章的六条接线</h2>
+<p><strong>一、与第四十章：弱者道之用，用在低处。</strong></p>
+<p><strong>水不在高处使劲，可它把山磨平了。</strong></p>
+<p><strong>二、与第五十六章：玄同是不消灭差异，本章是不消灭强弱。</strong></p>
+<p><strong>大国不把小国变成自己，小国也不把大国当成敌人；两个不一样的东西，并着走。</strong></p>
+<p><strong>三、与第六十章：两不相伤是锅里的，各得所欲是锅外的。</strong></p>
+<p><strong>同一个「不使力」，一个对内，一个对外。</strong></p>
+<p><strong>四、与第五十三章：称霸是邦交层面的盗夸。</strong></p>
+<p><strong>齐顷公那句「灭此朝食」，就是最直白的一次夸。</strong></p>
+<p><strong>五、与第五十五章：不断扩张，就是持续求壮。</strong></p>
+<p><strong>一个国把边界一直往外推，推到推不动那天，就是「物壮则老」。</strong></p>
+<p><strong>六、与第五十二章：盟约权谋是子，静定谦下是母。</strong></p>
+<p><strong>抓子的人，一辈子在换盟约；抓母的人，一个姿态就够。</strong></p>
+<p>一句分辨：<strong>第四十章给理，第五十六章给心，第六十章给锅，第五十三章给反面，第五十五章给后果，第五十二章给根；本章把六样放到一条河边。</strong></p>
+<hr />
+<h2 id="十二模型对位一段下游一头母畜一块垫板">十二、模型对位：一段下游、一头母畜、一块垫板</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、水那一层。</strong></p>
+<p><strong>流是水行；下流是水走到底那一段；交是水汇在一处。</strong></p>
+<p><strong>二、畜那一层。</strong></p>
+<p><strong>牝是并排站着的母畜；胜是担得起，不是打得赢。</strong></p>
+<p><strong>三、板那一层。</strong></p>
+<p><strong>宜是从宀从且，一块垫着的板；安放得住，才叫宜。</strong></p>
+<p>一句分辨：<strong>水往低处走、母畜站在旁边、板垫在底下；这一章三个象，全是「托着」而不是「压着」。</strong></p>
+<hr />
+<h2 id="十三与第二十至六十章的闭环">十三、与第二十至六十章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>其形</th>
+<th>其字</th>
+<th>其分寸</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>下流</td>
+<td>水行到底那一段</td>
+<td>位置对，不用力</td>
+</tr>
+<tr class="even">
+<td>牝</td>
+<td>畜母，从牛从匕</td>
+<td>站在旁边</td>
+</tr>
+<tr class="odd">
+<td>胜</td>
+<td>任也</td>
+<td>担得起</td>
+</tr>
+<tr class="even">
+<td>取</td>
+<td>捕取，从又从耳</td>
+<td>翻成手</td>
+</tr>
+<tr class="odd">
+<td>畜</td>
+<td>从玄从田</td>
+<td>养在田里</td>
+</tr>
+<tr class="even">
+<td>事</td>
+<td>职也</td>
+<td>一份职分</td>
+</tr>
+<tr class="odd">
+<td>宜</td>
+<td>所安也</td>
+<td>放得安</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明；胜训任。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动；弱者道之用。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损；取训捕取，事训职。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚，戒益生。<br />
+第五十六章：知者不言，玄同。<br />
+第五十七章：以正治国，无事。<br />
+第五十八章：其政闷闷，方而不割。<br />
+第五十九章：治人事天，莫若啬。<br />
+第六十章：治大国，若烹小鲜；交训交胫。</p>
+<p>本章：<strong>「流」训水行、「牝」从牛从匕是并排站着、「取」翻成手是接过来、「事」训职、「宜」训所安；一段下游、一头母畜、一块垫板。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平 → 站住 → 并着 → 收粮 → 不翻锅 → 往下走。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·争上</td>
+<td>什么都要压一头；位子越高，越怕掉下来，越要再压一头</td>
+</tr>
+<tr class="even">
+<td>治流·称霸</td>
+<td>把邻国当台阶，一级一级踩上去；踩到最后，脚下没有平地</td>
+</tr>
+<tr class="odd">
+<td>体道·居下</td>
+<td>该让的让，该接的接；不显眼，可到了最后，水都在他这儿</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-8">十四、儒道校准</h2>
+<p><strong>一、儒家在这个题目上，说得比老子还细。</strong></p>
+<p><strong>《孟子·梁惠王上》：「惟仁者为能以大事小，是故汤事葛，太王事獯鬻；惟智者为能以小事大，故太王事獯鬻，勾践事吴。」</strong></p>
+<p><strong>——只有仁者能以大侍小，只有智者能以小侍大。</strong></p>
+<p><strong>这一句，几乎是本章的儒家版本：大小各有各的下法。</strong></p>
+<p><strong>二、《论语·季氏》：「远人不服，则修文德以来之；既来之，则安之。」</strong></p>
+<p><strong>——修文德，让它来；来了，让它安。</strong></p>
+<p><strong>三、差别在一个字：儒家「修」，老子「放」。</strong></p>
+<p><strong>儒家修自己，修得高，让人仰望而来。</strong><br />
+<strong>老子往下放，放到低处，让人自己流过来。</strong></p>
+<p><strong>一个靠吸引，一个靠位置。</strong></p>
+<p><strong>四、这里要挡一手：不能说儒家只会强硬。</strong></p>
+<p><strong>「以大事小」这四个字是孟子明写的，儒家非常清楚「大」要往下走。</strong></p>
+<p><strong>差别不在懂不懂，在用什么托着：儒家用德，老子用位置。</strong></p>
+<p>一句收束：<strong>儒家修高了自己让人来，老子放低了自己让人流过来；一个仰，一个就。</strong></p>
+<hr />
+<h2 id="十五避坑要点-8">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「下流」读成「品行低下」。</strong> 「流」训「水行」——<strong>是水走到底的那一段。</strong></li>
+<li><strong>把「下」读成「姿态低」。</strong> 下是<strong>位置</strong>，不是客气；位置对的人不用力。</li>
+<li><strong>把「牝」读成「软弱」。</strong> 从牛从匕——<strong>是并排站着的母畜</strong>；它的分量在后面那一群。</li>
+<li><strong>把「胜」读成「打败」。</strong> 胜训「任」——<strong>是担得起，不是打得赢。</strong></li>
+<li><strong>把两个「交」当成一个意思。</strong> 第六十章的「交」是各让一条腿走开；<strong>本章的「交」是腿交在一处——低处才交得上。</strong></li>
+<li><strong>把两个「取」当成一个意思。</strong> 取本义带刀（割耳计功）；<strong>加了「下」，刀翻成手</strong>。</li>
+<li><strong>把「兼畜人」读成「统治人」。</strong> 畜从玄从田——<strong>是「养在田里」</strong>，不是牧。</li>
+<li><strong>把「入事人」读成「当奴才」。</strong> 事训「职」——<strong>是一份职分、一个名分。</strong></li>
+<li><strong>忽略「小国要有事、大国要无事」这个对位。</strong> 第四十八章的「无事」在这里有了另一半：<strong>两边要的正好相反，而并不冲突。</strong></li>
+<li><strong>把「宜」读成「应该」。</strong> 宜训「所安」——<strong>「大者宜为下」是在说位置，不是在说道德。</strong></li>
+<li><strong>把这一章读成「外交技巧」。</strong> 它讲的是<strong>站哪儿，不是说什么话</strong>。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+下流是水走到底的那一段，上游都往那儿去。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+宜是让它安：不是劝人谦卑，是指出哪儿站得稳。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+大者先往下走，小者才肯来。</p>
+</blockquote>
+<h2 id="十六本章结语-8">十六、本章结语</h2>
+<p>这一章是全书唯一正面讲「两个国怎么相处」的一段。</p>
+<p><strong>而它给出的答案，不是条约，是位置。</strong></p>
+<p><strong>条约要靠两边都守信；位置不用。</strong></p>
+<p><strong>水不知道自己在往下走，可它一直在往下走。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么谈判，教人站到水都来的那个地方。</strong></p>
+<hr />
+<h2 id="本章金句-60">本章金句</h2>
+<blockquote>
+<p>下流是水走到底那一段，宜是让它安；这一章不是劝人谦卑，是指出哪儿才站得稳。</p>
+</blockquote>
+<blockquote>
+<p>锅里不翻，锅外不争；两件事同一个方向——往下。</p>
+</blockquote>
+<blockquote>
+<p>朝聘盟会是一套「往下走」的日程；葵丘盟辞说的是「言归于好」，齐顷公说的是「灭此朝食」——两种口气，两种结局。</p>
+</blockquote>
+<blockquote>
+<p>下游不是被推下去的，它本来就在那儿；不往上争的水，上游非来不可。</p>
+</blockquote>
+<blockquote>
+<p>「胜」是担得起，不是打得赢；母畜担得起，因为后面那一群都是它生的。</p>
+</blockquote>
+<blockquote>
+<p>交是两条腿交叉；第六十章各让一条腿走开，本章是腿交在一处——低处才交得上。</p>
+</blockquote>
+<blockquote>
+<p>取本义带刀；加一个「下」，刀就翻成了手——不是去割，是去接。</p>
+</blockquote>
+<blockquote>
+<p>小国要的是一份职，大国要学的是不领职；一个往里进，一个往外让，正好接上。</p>
+</blockquote>
+<blockquote>
+<p>宜是「放得安」，不是「应该」；「大者宜为下」是在说位置，不是在说道德。</p>
+</blockquote>
+<blockquote>
+<p>儒家修高了自己让人来，老子放低了自己让人流过来；一个仰，一个就。</p>
+</blockquote>
+<blockquote>
+<p>这一章不教人怎么谈判，教人站到水都来的那个地方。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>下流是水走到底的那一段，上游都往那儿去。</td></tr>
+<tr class="even"><td>行</td><td>今天先往下走一步。</td></tr>
+<tr class="odd"><td>归</td><td>往下走，才站得稳。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-60">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>第六十章讲以道莅天下，静定不扰，追求“两不相伤”的和合格局。本章把视野聚焦在邦国之间的交往，专门讲大国与小国相处的道则，是外王体系在邦交层面的延伸。</p>
+<p>老子以“下流、牝、静、下”为核心喻象，延续全书守雌、守下、守静的主线。</p>
+<p>世人的邦交逻辑，多是强者向外彰显、征服、掌控，以雄强、上位、扩张为目标，这就是盗夸向外张扬的路径，也是“益生求壮”，极易走向物壮则老。</p>
+<p>而道的法则恰恰相反：如同江河甘愿处在下游，容纳百川；如同雌柔，以静定居下，反而成为交汇归往之处。</p>
+<p>大国拥有更强的势能，最容易生出居高临下、支配小国的执念。所以老子特别点出：大者宜为下。不是大国示弱投降，是主动放下主宰、征服之心，以谦卑静定涵容，令大小之国各遂所愿，互不侵夺。</p>
+<p>这也是玄同思想在国际关系的体现：不消灭差异、不强迫同化，守住下位、静德，让不同主体的生机都可以安稳安放。</p>
+<p>大国应当像江河的下游，居于低处；如同天下的雌柔，是天下众邦交汇归往的地方。</p>
+<p>雌柔常常凭借静定胜过雄健，根源就在于守静、甘居下位。</p>
+<p>所以大国对小国谦下包容，便能得到小国的归附；</p>
+<p>小国对大国谦下恭谨，便能得到大国的容纳庇护。</p>
+<p>所以，有的以谦下之心而获取归附，有的因谦下而被接纳。</p>
+<p>大国的诉求，不过是养护、涵容各方民众；小国的诉求，不过是依附存续、安稳自守。</p>
+<p>二者各自达成心愿，而尤其重要的是：大国更应当守持谦下。</p>
+<p>时代背景：春秋晚期，大国争霸，不断胁迫、吞并周边小国。大国仗着土地、兵力的优势，恃强凌弱，征伐不断。君主崇尚雄强、扩张、称霸，以压服他国为荣。老子看见雄强向外争夺的祸患，因此提出一套反向的邦交准则：守下、守静、守雌。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>大国者下流，天下之牝，天下之交也</p>
+<p>下流：江河百川最终汇聚的低洼之处。低处本身没有向外争夺，却能收纳所有流水。这是“弱者道之用”的具象。</p>
+<p>牝：雌，代表静、内敛、涵容、不争；牡为雄，主动、向外、进攻、彰显。</p>
+<p>交：交汇、汇聚。天下邦国的力量，向这个低处、雌柔之所汇集。</p>
+<p>这里和“冲气以为和”呼应：低洼虚空，才有容纳交汇的空间；一旦高高在上、填满自满，就失去了交汇和合的场域。</p>
+<p>对应五十九章的啬：守下，就是收敛向外扩张、彰显的冲动，不向外驰求。</p>
+<p>牝常以静胜牡，以静为下</p>
+<p>雄的特质是躁动、向外追逐、主动出击；雌的特质是安住静定、居下不争先。</p>
+<p>“胜”不是打败、战胜，不是对抗式的胜利。是雄的追逐，最终会归于静定之雌；躁动的向外运动，终究要回归静的本源。</p>
+<p>这承接五十五章赤子“精之至、和之至”的静和；承接五十七章圣人“我好静而民自正”。</p>
+<p>知雄守雌，不是排斥雄健的能力，是不把向外进攻、争胜当成常态，以静定下位作为根基。</p>
+<p>故大国以下小国，则取小国；小国以下大国，则取大国</p>
+<p>下：谦下、谦卑、放下支配之心，不是卑躬屈膝。</p>
+<p>取：取不是攻取、占领，是取信、获得归向、彼此接纳。</p>
+<p>大国势能强，如果不恃强凌压，愿意包容小国，小国自然安心归附；</p>
+<p>小国势弱，不挑衅、不妄生事端，恭谨守分，大国也不会把它当成威胁，愿意接纳保全。</p>
+<p>这和六十章“两不相伤”一脉相承：谦下，就是不伤害对方生机的起点。</p>
+<p>故或下以取，或下而取</p>
+<p>两种状态：</p>
+<p>大国，主动行谦下，以此换来小国归附，是下以取；</p>
+<p>小国，持守谦下本分，从而被大国接纳保全，是下而取。</p>
+<p>动机有别，但根本功夫一致，都落脚在“下”。</p>
+<p>反过来，如果恃上而骄、恃强而争，就会开启对立、互相耗损，走向祸伏。</p>
+<p>大国不过欲兼畜人，小国不过欲入事人</p>
+<p>兼畜：畜，蓄养、涵容养护。大国真正合理的愿望，是护养万民，容纳各方族群，而不是征服、掠夺、支配。</p>
+<p>入事：事，不是臣服受奴役，是入于大国的秩序之中，获得庇护，安稳存续，保有自身的独立生机。</p>
+<p>老子点破双方本来的本心：原本没有必须吞并、消灭对方的刚需。冲突的来源，是欲望膨胀，大国想要掌控占有，小国生出侥幸挑衅之心，执着于向外争夺的“有”。</p>
+<p>夫两者各得其所欲，大者宜为下</p>
+<p>大小两国，都能实现本来合理的诉求，是理想的和合状态。</p>
+<p>为什么特意强调大者宜为下？</p>
+<p>因为大国力量雄厚，最容易滋生傲慢、主宰、征伐之心，最容易走向雄强张扬、盗夸式的炫耀与征服。力量越大，越需要用“下”来制衡自身向外膨胀的冲动。</p>
+<p>这是全书非常重要的提醒：能力越强、位份越高，越要守雌、守下、守静、守啬。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动四十章【弱者道之用】：下流、为下、守雌，就是弱者道之用在邦交上的实践。道的作用，常常在低处、柔静之处显现。</p>
+<p>联动五十六章【玄同】：邦国各有大小强弱，属于天然差异。玄同不是抹平强弱差异，而是不以强凌弱，不制造对立，彼此涵容共处。</p>
+<p>联动六十章【两不相伤】：大国守下，不侵夺小国；小国守分，不挑衅大国，彼此互不伤害，就是邦国层面的两不相伤。</p>
+<p>联动五十三章【盗夸】：大国恃强称霸、耀武扬威，就是邦国层面的盗夸，向外彰显雄强，最终物壮则老。</p>
+<p>联动五十五章【物壮则老】：不断扩张、征伐、吞并，就是持续求壮，属于不道早已；守下不争，令生机和合，免于速朽。</p>
+<p>联动五十二章【知子守母】：征伐、盟约、权谋都是邦交之“子”；静定谦下的大道，是邦交之母。抓母不抓子。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>下流：江河归往的低洼之处，喻甘居下位、涵容百川</p>
+<p>牝：雌柔、静定、内敛涵容的德；牡为雄动、向外争逐</p>
+<p>交：众邦交汇、汇聚和合</p>
+<p>以静胜牡：静定涵容，令躁动雄健归于安定，非武力战胜</p>
+<p>下：谦下、收敛主宰之心，涵容不争</p>
+<p>兼畜：大国涵容养护万民，非吞并控制</p>
+<p>入事：小国安守本分，在秩序之中获得保全</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>邦国相交的大道，以“下流、雌静、谦下”为根本。大国当效法百川归往的低洼之地，做天下众邦交汇和合的场域。雌柔以静定为本，静定居下，所以能够涵容躁动的雄健。</p>
+<p>大国对小国谦下包容，就能收获小国的归信；小国对大国守分谦下，就能得到大国的容纳庇护。二者原本的诉求并不冲突：大国只求养护万民，小国只求安稳存续。</p>
+<p>而其中最关键的分寸，落在大国身上。力量越大，越容易升起居高临下、征服掌控的妄心，所以大者宜为下。主动放下雄强张扬、向外掠夺彰显的执念，守雌守静，让大小不同的生命群体，各得其所，互不侵伤。</p>
+<p>前面六十章讲以道莅天下，不扰动万民；本章进一步说明，群体之间、邦国之间的和谐，同样依靠守下、守静、不争的雌德。它是玄德、玄同向外延伸到国际交往的一套准则。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本多句末「也」字，不害义；余文基本一致。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕他说：《说文解字》「流，水行也」「牝，畜母也」「牡，畜父也」「取，捕取也」「事，职也」「宜，所安也」，见第四、五、七、九、十节；《礼记·王制》「比年一小聘」、《左传·僖公九年》葵丘盟辞「言归于好」、《成公二年》「余姑翦灭此而朝食」，见第二节；《孟子·梁惠王上》「以大事小」、《论语·季氏》「修文德以来之」，见第十四节。<br />
+〔四〕内证：参本书第三十三章（胜训任）、第四十章（弱者道之用）、第四十八章（取训捕取；事训职；无事）、第五十三章（盗夸）、第五十五章（物壮则老）、第五十六章（玄同）、第六十章（交训交胫；两不相伤）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

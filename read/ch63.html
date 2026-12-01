@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十三章｜为无为</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch62.html" data-next="ch64.html"><h1 id="第六十三章为无为">第六十三章｜为无为</h1>
+<blockquote>
+<p><strong>动卷</strong>｜卷内第七章（本卷共十一章）</p>
+</blockquote>
+<p align="center">
+为无为，事无事，味无味。
+</p>
+<p align="center">
+大小多少，报怨以德。
+</p>
+<p align="center">
+图难于其易，为大于其细；
+</p>
+<p align="center">
+天下难事，必作于易；天下大事，必作于细。
+</p>
+<p align="center">
+是以圣人终不为大，故能成其大。
+</p>
+<p align="center">
+夫轻诺必寡信，多易必多难。
+</p>
+<p align="center">
+是以圣人犹难之，故终无难矣。
+</p>
+<hr />
+<h2 id="本章导读-62">本章导读</h2>
+<p>上一章给了那个角：坐下就到。</p>
+<p><strong>这一章给一套日常功夫：怎么在每一件小事上，坐在那个角里。</strong></p>
+<p><strong>三个字先立住：</strong></p>
+<p><strong>「味」，《说文》「滋味也」——从口、从「未」。</strong></p>
+<p><strong>而《说文》解「未」，头两个字就是「味也」——这两个字本来互训。</strong></p>
+<p><strong>「未」又训「木重枝叶」：树长到枝叶最密、果子还没熟的那个时候。</strong></p>
+<p><strong>所以「味无味」，是尝那个还没熟的味道。</strong></p>
+<p><strong>而全章最狠的一个字，是「图」：</strong></p>
+<p><strong>「图」，《说文》「画计难也」——先把难处画出来，再打算。</strong></p>
+<p><strong>所以「图难于其易」不是「趁容易时解决困难」，是「趁它还容易，先把那个难画出来」。</strong></p>
+<p>一句分辨：<strong>味是尝还没熟的，图是先把难画出来；这一章教的是在事情还没长成的时候就动手。</strong></p>
+<hr />
+<h2 id="本章章指-20">本章章指</h2>
+<p>以无为之心而行作为，以不妄生事端的方式应对事务，以恬淡无味作为本然滋味。无论事情大小、得失多少，皆以德涵容，不以怨恨相互报复。想要化解难事，从它简易萌芽之处着手；想要成就大事，从细微开端之处耕耘。天下一切艰难的困局，都生发于简易之时；天下一切宏大的功业，都起步于细微之处。所以圣人始终不自居宏大、不贪求盛名大业，反而能够成就长久之大。轻易许下承诺，必然难以信守；总把事情看得轻而易举，往后一定会接连遭遇困阻。因此圣人尚且存敬畏、慎之又慎，所以至终不会陷入难解的困局。</p>
+<hr />
+<h2 id="本章原文-62">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+为无为，事无事，味无味。大小多少，报怨以德。图难于其易，为大于其细；天下难事，必作于易，天下大事，必作于细。是以圣人终不为大，故能成其大。夫轻诺必寡信，多易必多难。是以圣人犹难之，故终无难矣。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：「报怨以德」句帛书作「报怨以德」，位置略异，或在「大小多少」之前；「轻诺必寡信」帛书作「轻诺必寡信」；「多易必多难」同。「犹难之」帛书作「犹难之」。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书「报怨以德」一句位置与通行本略异，义无不同。「犹」读为「猷」，谋也；亦可直训「尚」，两存。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>为无为，事无事，味无味——「未」是木重枝叶、果未熟，味无味是尝那个还没熟的。</td></tr>
+<tr class="even"><td>用</td><td>图难于其易：图是画计难，趁它还容易，先把那个难画出来；为大于其细。</td></tr>
+<tr class="odd"><td>落</td><td>圣人终不为大，故能成其大；轻诺必寡信，多易必多难，犹难之，故终无难。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：把难画在前面，难就长不大。</p>
+<h2 id="一位置六十二章给地方本章给动作">一、位置：六十二章给地方，本章给动作</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言。<br />
+第五十七章：以正治国。<br />
+第五十八章：其政闷闷。<br />
+第五十九章：治人事天，莫若啬。<br />
+第六十章：治大国，若烹小鲜。<br />
+第六十一章：大国者下流。<br />
+第六十二章：万物之奥。</p>
+<p><strong>上一章说，那个角在屋子的西南，坐下来就到。</strong></p>
+<p><strong>这一章说，坐下来之后，手往哪儿放。</strong></p>
+<p><strong>这是全书第一次把功夫拆到「每一件事」的尺度上：</strong></p>
+<p><strong>不是治国，不是邦交，是「为」「事」「味」这三个动词。</strong></p>
+<p><strong>一件事怎么办、一句话怎么说、一口东西什么滋味——道就在这儿。</strong></p>
+<p>一句分辨：<strong>上一章给了一个坐的地方，这一章给了一套坐着的动作。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景盟要一遍遍重申">二、本章依托的社会背景：盟要一遍遍重申</h2>
+<p><strong>「轻诺必寡信」这五个字，在春秋是硬账。</strong></p>
+<p><strong>《左传》里有一个词，叫「寻盟」。</strong></p>
+<p><strong>「寻」是「重温」。寻盟，就是把旧盟再申一遍。</strong></p>
+<p><strong>为什么要申？因为被背了。</strong></p>
+<p><strong>一部《左传》，盟会无数，「寻盟」也无数；每重申一次，就说明前一次没算数。</strong></p>
+<p><strong>而《周礼·秋官》里还有专门管这事的官：「司盟」，「凡盟诅，各以其地域之众庶，共其牲而致焉」。</strong></p>
+<p><strong>——盟誓要杀牲，要有人管，要存档。</strong></p>
+<p><strong>一套这么重的制度，还是挡不住背盟，原因就在本章那三个字：轻诺。</strong></p>
+<p><strong>诺的时候不费什么，所以诺得容易；兑现的时候要费，所以兑得难。</strong></p>
+<p><strong>再看那头的「多易」：</strong></p>
+<p><strong>春秋的君主，最喜欢把仗打得容易——「一战而霸」。</strong></p>
+<p><strong>《左传》里多少次「轻」字：轻敌、轻战、轻民。</strong></p>
+<p><strong>而每一次轻，后面都跟着一场难。</strong></p>
+<p>一句分辨：<strong>盟要一遍遍重申，就说明它一遍遍被背；诺得太轻，是因为诺的时候不花什么。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-12">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>为</td>
+<td>「母猴也」，象手牵象</td>
+<td>役使、造作</td>
+</tr>
+<tr class="even">
+<td>事</td>
+<td>「职也」</td>
+<td>领一份职</td>
+</tr>
+<tr class="odd">
+<td>味</td>
+<td>「滋味也」，从口从未</td>
+<td>尝</td>
+</tr>
+<tr class="even">
+<td>未</td>
+<td>「味也」；「木重枝叶」</td>
+<td>还没熟</td>
+</tr>
+<tr class="odd">
+<td>怨</td>
+<td>「恚也」，从心</td>
+<td>心里那口气</td>
+</tr>
+<tr class="even">
+<td>图</td>
+<td>「画计难也」</td>
+<td>先把难画出来</td>
+</tr>
+<tr class="odd">
+<td>细</td>
+<td>「微也」，从糸</td>
+<td>丝线那样细</td>
+</tr>
+<tr class="even">
+<td>诺</td>
+<td>「应也」，从言若</td>
+<td>答应</td>
+</tr>
+<tr class="odd">
+<td>易</td>
+<td>本义蜥蜴，引申为变易</td>
+<td>会变</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「图」「易」「味」三个。</strong></p>
+<p>一句分辨：<strong>图是画难，易本是蜥蜴，味是从未；三个字都不是后来的意思。</strong></p>
+<hr />
+<h2 id="四为无为第四十一章立过的那个为">四、为无为：第四十一章立过的那个「为」</h2>
+<p><strong>「为」的甲骨文，是一只手牵着一头象——役使。</strong></p>
+<p><strong>第四十一章立过：「为」的本义不是「做」，是「驱使」。</strong></p>
+<p><strong>所以「为无为」这三个字，不是「什么都不做」。</strong></p>
+<p><strong>它是：使唤的那个动作还在，但被使唤的那一头，是无。</strong></p>
+<p><strong>移用杯子那个比方：</strong></p>
+<p><strong>杯壁是「有」，那个虚位是「无」。</strong></p>
+<p><strong>「为无为」，就是为那个虚位——把力气花在空处，不花在壁上。</strong></p>
+<p><strong>第四十八章讲「为道日损」：损的是行动背后那只手，行动本身还在。</strong></p>
+<p><strong>本章第一句，就是那只手松开之后的样子。</strong></p>
+<p>一句分辨：<strong>为的本义是牵象；「为无为」是手还在，只是不再牵着了。</strong></p>
+<hr />
+<h2 id="五事无事事是职不是事端">五、事无事：事是「职」，不是「事端」</h2>
+<p><strong>「事」，《说文》「职也」——第四十八章、第六十一章都立过。</strong></p>
+<p><strong>所以「事无事」不是「不去办事」。</strong></p>
+<p><strong>它是：办事的时候，不给自己加职分。</strong></p>
+<p><strong>第五十七章讲「以无事取天下」，第六十章讲「不翻锅」——都是这一句的放大。</strong></p>
+<p><strong>而「无事」最容易读错的一层，在这里要点出来：</strong></p>
+<p><strong>「无事」不是「事情少」，是「不加事」。</strong></p>
+<p><strong>事少的人可能天天在加事；事多的人可能一件也不加。</strong></p>
+<p><strong>判断的标准不在数量，在那只手有没有伸出去。</strong></p>
+<p>一句分辨：<strong>事是职分；「无事」不是事少，是不给自己加职。</strong></p>
+<hr />
+<h2 id="六味无味味从未未是还没熟">六、味无味：味从未，未是还没熟</h2>
+<p><strong>「味」，《说文》「滋味也」——从口、从「未」。</strong></p>
+<p><strong>而《说文》解「未」的头两个字，就是「味也」。</strong></p>
+<p><strong>这两个字，本来是互训的。</strong></p>
+<p><strong>「未」还有一层：「象木重枝叶也」——树长到枝叶最密的时候。</strong></p>
+<p><strong>枝叶最密，果子还没熟。</strong>「未」这个字，就是那个「还没有」的时辰。</p>
+<p><strong>所以「味无味」，是尝那个还没熟的味道。</strong></p>
+<p><strong>这一层极准，也极难：</strong></p>
+<p><strong>熟的味道是浓的、是确定的、是可以拿来说的。</strong><br />
+<strong>没熟的味道是淡的、是不清的、是说不出来的。</strong></p>
+<p><strong>而我们平常说的「有味」，指的是前者。</strong></p>
+<p><strong>老子指的，是后者。</strong></p>
+<p><strong>第六十章讲「鲜」是新鱼，本章讲「味」是未熟——两处都在说「还没成形」的那个时候。</strong></p>
+<p>一句分辨：<strong>味从未，未是果子还没熟；「有味」说的是熟，「味无味」说的是还没熟的那一口。</strong></p>
+<hr />
+<h2 id="七大小多少报怨以德怨是心里那口气">七、大小多少，报怨以德：怨是心里那口气</h2>
+<p><strong>「怨」，《说文》「恚也」——从心。</strong></p>
+<p><strong>心里那口没出去的气。</strong></p>
+<p><strong>「报」是回应。所以「报怨以德」，是拿德去回应那口气。</strong></p>
+<p><strong>这一句很容易被读成「纵容恶行」，这里必须挡一手：</strong></p>
+<p><strong>「以德报怨」不是「不追究」，是「不跟着那个节奏再走一轮」。</strong></p>
+<p><strong>《论语·宪问》里有人问孔子：「以德报怨，何如？」孔子答：「何以报德？以直报怨，以德报德。」</strong></p>
+<p><strong>——孔子不同意以德报怨；他认为该用「直」。</strong></p>
+<p><strong>这一问一答，说明「以德报怨」这句话在孔子之前就已经流行——很可能就是老子这一句。</strong></p>
+<p><strong>而两家分歧很清楚：</strong></p>
+<p><strong>儒家怕的是「德」被滥用，把好坏抹平了；</strong><br />
+<strong>老子怕的是「怨」被接力，一轮一轮传下去。</strong></p>
+<p><strong>一个守的是分寸，一个断的是链条。</strong></p>
+<p>一句分辨：<strong>怨是心里那口没出去的气；「以德报怨」不是不追究，是不接那一棒。</strong></p>
+<hr />
+<h2 id="八图难于其易图是画计难也">八、图难于其易：图是「画计难也」</h2>
+<p><strong>「图」，《说文》「画计难也」——先把难处画出来，再做打算。</strong></p>
+<p><strong>这个说解极准，也极少见：一个字里同时有「画」和「难」。</strong></p>
+<p><strong>所以「图难于其易」，不是「趁容易时解决困难」。</strong></p>
+<p><strong>它是：趁它还容易，先把那个难画出来。</strong></p>
+<p><strong>画出来，才看得见；看不见的难，只能等它长成。</strong></p>
+<p><strong>而「易」这个字，也有一层底子：</strong></p>
+<p><strong>「易」本义是蜥蜴——会变色、会换形的东西。</strong></p>
+<p><strong>所以「易」的底下是「变」。</strong></p>
+<p><strong>把一件事看成「容易」，往往是因为没看见它会变。</strong></p>
+<p><strong>两句话合起来，这一句就成了全书最实用的一句：</strong></p>
+<p><strong>难不是打贏的，是画出来的。</strong></p>
+<p>一句分辨：<strong>图是画计难；趁它还容易，先把它画在纸上——画出来的难，才不会长成真的难。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="63" data-stem="ch63a-yi-zhi-bi">
+<svg viewBox="0 0 380 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="图训画计难：先把那个难画出来，才有得打算" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="606" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 三 章 · 图</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一支笔</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">图难于其易，为大于其细。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「图」，《说文》「画计难也」——先把难处画出来，再打算。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">所以「图难于其易」，不是趁容易时解决难，是趁它还容易，先把难画出来。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、木牍上那道山：先画，还没发生</text>
+<rect x="100" y="158" width="150" height="196" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="104" y="162" width="142" height="188" fill="none" stroke="#DCCBB0" stroke-width="0.6"/>
+<path d="M116,330 L140,254 L158,286 L182,230 L206,278 L230,330" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M116,330 L230,330" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="214" y1="330" x2="214" y2="308" stroke="#4A5C55" stroke-width="1.3"/>
+<line x1="214" y1="316" x2="204" y2="305" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="214" y1="311" x2="224" y2="300" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M204,305 l-3,-1" stroke="#4A5C55" stroke-width="1"/>
+<path d="M224,300 l3,-1" stroke="#4A5C55" stroke-width="1"/>
+<line x1="308" y1="184" x2="236" y2="308" stroke="#2F2A24" stroke-width="2"/>
+<line x1="308" y1="176" x2="308" y2="186" stroke="#2F2A24" stroke-width="1"/>
+<path d="M236,306 L244,320 L226,316 Z" fill="#A2503B" stroke="#A2503B" stroke-width="0.8"/>
+<text x="190" y="372" font-size="4.6" fill="#6E6459" text-anchor="middle">牍上先画：山是难，山脚那株苗，是它现在的样子</text>
+<text x="24" y="394" font-size="4.8" fill="#2F2A24">「图」是「画计难」：难还没来时，先把它画在牍上，才知道往哪儿下手。</text>
+<text x="24" y="410" font-size="4.9" fill="#2F2A24">等它长成一座山，就只剩对着山叹气；趁它还是那株苗，才画得动。</text>
+<text x="24" y="428" font-size="5.0" fill="#4A5C55">为大于其细：大不是从大处做起的，是从那一笔点得下去的地方做起的。</text>
+<line x1="24" y1="446" x2="338" y2="446" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="454" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="470" font-size="5.6" fill="#2F2A24" text-anchor="middle">图是「画计难」：先把难画出来，才有得打算；</text>
+<text x="190" y="482" font-size="5.2" fill="#4A5C55" text-anchor="middle">趁它还小，笔才落得下去。</text>
+<line x1="20" y1="508" x2="360" y2="508" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="522" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="538" font-size="8.4" fill="#2F2A24">图是「画计难」：先把难画出来，才有得打算；趁它还小，笔才落得下去。</text>
+<text x="20" y="554" font-size="8.4" fill="#2F2A24">味是尝还没熟的，图是先把难画出来——都在事情还没长成的时候动手。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「八、图难于其易：图是「画计难也」」</i><b>一支笔</b>读图一句：图是「画计难」：先把难画出来，才有得打算；趁它还小，笔才落得下去。</figcaption>
+</figure>
+<h2 id="九为大于其细细从糸">九、为大于其细：细从糸</h2>
+<p><strong>「细」，《说文》「微也」——从糸。</strong></p>
+<p><strong>糸是丝。丝是那个时候最细的东西。</strong></p>
+<p><strong>所以「细」不是「小」，是「像丝那样，一根一根的」。</strong></p>
+<p><strong>这个字义把「为大于其细」讲清了：</strong></p>
+<p><strong>不是「从小事做起」——那太笼统。</strong></p>
+<p><strong>是「一根丝一根丝地做」：每一根都细，都不断。</strong></p>
+<p><strong>第五十四章讲「善建者不拔」，讲的是「立」；本章讲「细」，讲的是「不断」。</strong></p>
+<p><strong>一根丝断了，整匹布就废了。</strong></p>
+<p><strong>而一根丝的粗细，正好是一个人一天能做的量。</strong></p>
+<p>一句分辨：<strong>细从糸，是丝那样一根一根的；大的东西不是攒起来的，是一根一根没断过的。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="63" data-stem="ch63b-yi-gen-si">
+<svg viewBox="0 0 380 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="细从糸：一根一根，不断；大事是一束，细是那一根" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="592" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 三 章 · 细</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根丝</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天下大事，必作于细。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「细」，《说文》「微也」，从糸——糸是丝，一根一根。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">大事不是一块石头，是一束线：它只能一根一根抽出来。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、一束，还是一根</text>
+<line x1="112" y1="162" x2="252" y2="162" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="112" y1="156" x2="112" y2="168" stroke="#2F2A24" stroke-width="1"/>
+<line x1="252" y1="156" x2="252" y2="168" stroke="#2F2A24" stroke-width="1"/>
+<line x1="120.0" y1="164" x2="119.0" y2="252" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="129.5" y1="164" x2="128.5" y2="249" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="139.0" y1="164" x2="138.0" y2="246" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="148.5" y1="164" x2="147.5" y2="252" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="158.0" y1="164" x2="157.0" y2="246" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="167.5" y1="164" x2="166.5" y2="249" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="177.0" y1="164" x2="176.0" y2="252" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="186.5" y1="164" x2="185.5" y2="246" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="196.0" y1="164" x2="195.0" y2="246" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="205.5" y1="164" x2="204.5" y2="255" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="215.0" y1="164" x2="214.0" y2="246" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="224.5" y1="164" x2="223.5" y2="246" stroke="#B9AA95" stroke-width="0.9"/>
+<line x1="234.0" y1="164" x2="233.0" y2="252" stroke="#B9AA95" stroke-width="0.9"/>
+<path d="M230,168 C252,184 268,200 316,194" fill="none" stroke="#4A5C55" stroke-width="1.6"/>
+<text x="186" y="274" font-size="4.5" fill="#6E6459" text-anchor="middle">一束：看着是一件事</text>
+<text x="266" y="170" font-size="4.5" fill="#4A5C55" text-anchor="middle">抽这一根出来，一直不断</text>
+<text x="24" y="298" font-size="4.8" fill="#2F2A24">「细」从糸：丝是一根一根的，抽不断，才织得成整幅。</text>
+<text x="24" y="314" font-size="4.9" fill="#2F2A24">天下大事，必作于细——不是先有大石，是先有一根一根的线。</text>
+<text x="24" y="332" font-size="5.0" fill="#4A5C55">一束看着是一件事，可它只能一根一根地往下抽。</text>
+<line x1="24" y1="350" x2="338" y2="350" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="358" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="374" font-size="5.6" fill="#2F2A24" text-anchor="middle">细从糸，微也：一根一根，不断；</text>
+<text x="190" y="386" font-size="5.2" fill="#4A5C55" text-anchor="middle">大事是一束，可它只能一根一根抽出来。</text>
+<line x1="20" y1="412" x2="360" y2="412" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="426" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="442" font-size="8.4" fill="#2F2A24">细从糸，微也：一根一根，不断；大事是一束，可它只能一根一根抽出来。</text>
+<text x="20" y="458" font-size="8.4" fill="#2F2A24">天下大事，必作于细：不是先有大石，是先有一根一根的线。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「九、为大于其细：细从糸」</i><b>一根丝</b>读图一句：细从糸，微也：一根一根，不断；大事是一束，可它只能一根一根抽出来。</figcaption>
+</figure>
+<h2 id="十是以圣人终不为大故能成其大这里要挡一手">十、是以圣人终不为大，故能成其大：这里要挡一手</h2>
+<p><strong>这一句极容易读成一句励志话：「不想当大人物，反而成了大人物。」</strong></p>
+<p><strong>读成那样，就全错了。</strong></p>
+<p><strong>「不为大」有两层：</strong></p>
+<p><strong>一，不把「宏大」立成目标；</strong><br />
+<strong>二，不把自己摆成「大」的样子。</strong></p>
+<p><strong>而「成其大」的「大」，第三十四章立过：「大象人形」——一个人张开手脚。</strong></p>
+<p><strong>所以「大」这个字的本义，是「一个人把身子张到最开」。</strong></p>
+<p><strong>张得最开的时候，是站着，不是举着。</strong></p>
+<p><strong>这就是「终不为大，故能成其大」的真意思：</strong></p>
+<p><strong>不举，所以站得住；站得住，才张得开。</strong></p>
+<p><strong>第五十三章的盗夸，是「举」：带利剑、服文采，把东西举到别人眼前。</strong></p>
+<p><strong>举起来的东西，手一松就掉。</strong></p>
+<p>一句分辨：<strong>大是一个人张开手脚；张开是站着，不是举着——举着的东西，手一松就掉。</strong></p>
+<hr />
+<h2 id="十一夫轻诺必寡信诺是从言若">十一、夫轻诺必寡信：诺是从言若</h2>
+<p><strong>「诺」，《说文》「应也」——从言、从「若」。</strong></p>
+<p><strong>「若」是「择菜」：一只手在草里挑拣。</strong></p>
+<p><strong>所以「诺」这个字，本来是「挑拣过之后才应」。</strong></p>
+<p><strong>「轻诺」的「轻」，正是把这个挑拣省掉了。</strong></p>
+<p><strong>没挑拣就应了，应的时候不费什么。</strong></p>
+<p><strong>而「寡信」的「寡」，是「少」。</strong></p>
+<p><strong>信用不是被弄坏的，是被用光的。</strong></p>
+<p><strong>每一次轻诺，都是一次小额透支；透支多了，账就空了。</strong></p>
+<p><strong>第六十二章讲「美言可以市尊」——话是可以换东西的。</strong></p>
+<p><strong>而话能换东西，就说明话是有价的；有价的东西，说多了会贬。</strong></p>
+<p>一句分辨：<strong>诺是从言从若，本是挑拣过才应；轻诺，是把挑拣那一步省了。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="63" data-stem="ch63c-yi-tiao-wei-ba">
+<svg viewBox="0 0 380 604" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="易本是蜥蜴：会变色，会断尾——看得容易，是没看见它会变" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="604" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 三 章 · 易</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条尾巴</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">夫轻诺必寡信，多易必多难。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「易」本义是蜥蜴：会变色，会断尾——不是「容易」那个易。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">你看它趴着不动，就当它不会变；一拉，尾巴先没了。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、会变色、会断尾的那条尾巴</text>
+<line x1="76" y1="314" x2="318" y2="314" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="4 3"/>
+<ellipse cx="184" cy="262" rx="44" ry="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M184,246 A44,16 0 0 0 184,278 L184,278 Z" fill="#CFD8CD" stroke="none"/>
+<path d="M184,246 A44,16 0 0 1 228,262 L184,262 Z" fill="#E3D2C6" stroke="none"/>
+<ellipse cx="184" cy="262" rx="44" ry="16" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M146,252 C132,254 112,258 102,262 C112,267 132,272 146,274" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="126" cy="262" r="1.7" fill="#2F2A24"/>
+<path d="M102,262 L116,264" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M156,276 L150,292 L146,312" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="146" y1="312" x2="142" y2="312" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M176,278 L174,294 L172,312" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="172" y1="312" x2="168" y2="312" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M204,278 L208,294 L212,312" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="212" y1="312" x2="208" y2="312" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M220,274 L226,290 L232,310" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="232" y1="310" x2="228" y2="310" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M226,256 C248,254 264,266 270,278" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="272" y1="274" x2="278" y2="280" stroke="#A2503B" stroke-width="1.6"/>
+<line x1="268" y1="278" x2="274" y2="284" stroke="#A2503B" stroke-width="1.6"/>
+<path d="M278,288 C292,298 302,304 310,312" fill="none" stroke="#2F2A24" stroke-width="1.2" stroke-dasharray="2 1.6"/>
+<text x="300" y="330" font-size="4.2" fill="#A2503B" text-anchor="middle">断了的那一截</text>
+<text x="120" y="330" font-size="4.5" fill="#6E6459" text-anchor="middle">半青半赭：它会变色</text>
+<text x="24" y="354" font-size="4.8" fill="#2F2A24">「易」本是蜥蜴的名字：会变色，尾巴一拉就断，断了自己再长。</text>
+<text x="24" y="370" font-size="4.9" fill="#2F2A24">轻诺、多易，错在把趴着不动的当成了不会动的。</text>
+<text x="24" y="388" font-size="5.0" fill="#4A5C55">圣人犹难之：连看得容易的，也先当它会变，所以终无难。</text>
+<line x1="24" y1="406" x2="338" y2="406" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="414" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="430" font-size="5.6" fill="#2F2A24" text-anchor="middle">易本是蜥蜴：会变色，会断尾；</text>
+<text x="190" y="442" font-size="5.2" fill="#4A5C55" text-anchor="middle">看得容易，是没看见它会变。</text>
+<line x1="20" y1="468" x2="360" y2="468" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="482" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="498" font-size="8.4" fill="#2F2A24">易本是蜥蜴：会变色，会断尾；看得容易，是没看见它会变。</text>
+<text x="20" y="514" font-size="8.4" fill="#2F2A24">轻诺必寡信，多易必多难；圣人犹难之，故终无难。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十一、夫轻诺必寡信：诺是从言若」</i><b>一条尾巴</b>读图一句：易本是蜥蜴：会变色，会断尾；看得容易，是没看见它会变。</figcaption>
+</figure>
+<h2 id="十二多易必多难易本是蜥蜴">十二、多易必多难：易本是蜥蜴</h2>
+<p><strong>「易」这个字，本义是蜥蜴。</strong></p>
+<p><strong>一只会变色、会断尾、会换形的东西。</strong></p>
+<p><strong>所以「易」的底下是「变」；「容易」这个意思是后来引申出来的。</strong></p>
+<p><strong>这一层一立，「多易必多难」就通了：</strong></p>
+<p><strong>把一件事看得容易，不是因为它真的简单，是因为你没看见它会变。</strong></p>
+<p><strong>它一变，你的打算就全落空；落空的打算，就是难。</strong></p>
+<p><strong>而「多」这个字，第四十四章立过：「重也」。</strong></p>
+<p><strong>所以「多易」不是「容易的事多」，是「把容易这件事看得太重」。</strong></p>
+<p><strong>看得越重，摔得越重。</strong></p>
+<p>一句分辨：<strong>易本是蜥蜴，会变色；把事看得容易，是没看见它会变。</strong></p>
+<hr />
+<h2 id="十三是以圣人犹难之故终无难矣难之不是怕">十三、是以圣人犹难之，故终无难矣：难之不是怕</h2>
+<p><strong>「犹」有「尚」的意思，也有「谋」的意思。</strong></p>
+<p><strong>「难之」，是把事情当成难的来对待——不是怕，是认真。</strong></p>
+<p><strong>这两者的区别极大：</strong></p>
+<p><strong>怕是往后缩，认真是往前看。</strong><br />
+<strong>怕的人不动，认真的人先画。</strong></p>
+<p><strong>而「终无难」这三个字，不是「没有困难」，是「没有长成的困难」。</strong></p>
+<p><strong>因为难在还是「易」的时候就被画出来了，它没有机会长大。</strong></p>
+<p><strong>这一句和第八节的「图」是一个闭环：</strong></p>
+<p><strong>画得早，所以没有难；没有难，所以不用攻坚。</strong></p>
+<p>一句分辨：<strong>「难之」不是怕，是把它当难的事来对待；怕的人不动，认真的人先画。</strong></p>
+<hr />
+<h2 id="十四专题对位本章与第五十九六十五十六四十五十三五十二五十八章的七条接线">十四、专题对位：本章与第五十九、六十、五十六、四十、五十三、五十二、五十八章的七条接线</h2>
+<p><strong>一、与第五十九章：早服就是图难于易。</strong></p>
+<p><strong>早服是在还没动身时上路；图难是在还没长成时画。</strong></p>
+<p><strong>二、与第六十章：事无事就是不翻锅。</strong></p>
+<p><strong>锅不翻，鱼才整；事不加，人才安。</strong></p>
+<p><strong>三、与第五十六章：报怨以德，是玄同在人我之间的用法。</strong></p>
+<p><strong>玄同是不拿亲疏利害量人；报怨以德，是不接那一棒。</strong></p>
+<p><strong>四、与第四十章：弱者道之用，用在「易」和「细」上。</strong></p>
+<p><strong>不在硬处使劲，在软处先动手。</strong></p>
+<p><strong>五、与第五十三章：盗夸是举，不为大是站。</strong></p>
+<p><strong>举起来的手会松，站着的人张得开。</strong></p>
+<p><strong>六、与第五十二章：难易大小都是子，那个「图」的心是母。</strong></p>
+<p><strong>子会变，母不变；守着母，才画得准。</strong></p>
+<p><strong>七、与第五十八章：难易大小也在流转。</strong></p>
+<p><strong>今天的易，明天成难；所以「多易」必「多难」。</strong></p>
+<p>一句分辨：<strong>第五十九章给早，第六十章给静，第五十六章给人我，第四十章给力，第五十三章给反面，第五十二章给根，第五十八章给流转；本章把七样合成一支笔。</strong></p>
+<hr />
+<h2 id="十五模型对位一支笔一根丝一条尾巴">十五、模型对位：一支笔、一根丝、一条尾巴</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、笔那一层。</strong></p>
+<p><strong>图是画计难；先把难画出来，才有得打算。</strong></p>
+<p><strong>二、丝那一层。</strong></p>
+<p><strong>细从糸；一根一根，不断。</strong></p>
+<p><strong>三、尾巴那一层。</strong></p>
+<p><strong>易本是蜥蜴；会变色、会断尾——看得容易，是没看见它会变。</strong></p>
+<p>一句分辨：<strong>先画、慢做、别当它不会变；这一章三样东西，都在「还没长成」的时候用。</strong></p>
+<hr />
+<h2 id="十六与第二十至六十二章的闭环">十六、与第二十至六十二章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>其形</th>
+<th>其字</th>
+<th>其分寸</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>为</td>
+<td>手牵象</td>
+<td>手松了</td>
+</tr>
+<tr class="even">
+<td>事</td>
+<td>职也</td>
+<td>不加职</td>
+</tr>
+<tr class="odd">
+<td>味</td>
+<td>从口从未</td>
+<td>尝没熟的</td>
+</tr>
+<tr class="even">
+<td>图</td>
+<td>画计难也</td>
+<td>先画</td>
+</tr>
+<tr class="odd">
+<td>细</td>
+<td>从糸，微也</td>
+<td>一根一根</td>
+</tr>
+<tr class="even">
+<td>诺</td>
+<td>从言若</td>
+<td>挑拣过才应</td>
+</tr>
+<tr class="odd">
+<td>易</td>
+<td>蜥蜴</td>
+<td>会变</td>
+</tr>
+<tr class="even">
+<td>大</td>
+<td>象人形</td>
+<td>站着张</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大；大训象人形。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动；弱者道之用。<br />
+第四十一章：为训手牵象；明道如昧。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止；多训重也。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损；事训职。<br />
+第四十九章：圣人无常心；德训升也。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚，戒益生。<br />
+第五十六章：知者不言，玄同。<br />
+第五十七章：以正治国，无事。<br />
+第五十八章：其政闷闷，祸福流转。<br />
+第五十九章：治人事天，莫若啬；早服。<br />
+第六十章：治大国，若烹小鲜。<br />
+第六十一章：大国者下流；事训职。<br />
+第六十二章：万物之奥。</p>
+<p>本章：<strong>「图」训画计难、「易」本义蜥蜴会变、「味」从口从未未训味也、「诺」从言若本是挑拣过才应；一支笔、一根丝、一条尾巴。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平 → 站住 → 并着 → 收粮 → 不翻锅 → 往下走 → 坐进 → 先画。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·轻诺</td>
+<td>话说得漂亮，事接得爽快；一年下来，答应的多，交出的少</td>
+</tr>
+<tr class="even">
+<td>治流·图大</td>
+<td>爱做大事，看不起小事；大事做不成时，小事也没做</td>
+</tr>
+<tr class="odd">
+<td>体道·先画</td>
+<td>一件小事也先画一画；画完了才发现不难，可他照画</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十七儒道校准-2">十七、儒道校准</h2>
+<p><strong>一、儒家在「诺」这件事上，用的字是「讷」。</strong></p>
+<p><strong>《论语·里仁》：「君子欲讷于言而敏于行。」</strong></p>
+<p><strong>——话要迟，事要快。</strong></p>
+<p><strong>而老子用的字是「重」：不是话迟，是诺得重。</strong></p>
+<p><strong>二、差别在哪儿：</strong></p>
+<p><strong>「讷」管的是嘴——话出口慢一点。</strong><br />
+<strong>「重」管的是秤——诺之前先称一称自己担不担得起。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家只讲形式。</strong></p>
+<p><strong>「敏于行」三个字是实打实的：话少，是为了事多。</strong></p>
+<p><strong>儒家的答案是「少说多做」，老子的答案是「先算再说」。</strong></p>
+<p><strong>一个改习惯，一个改算法。</strong></p>
+<p>一句收束：<strong>儒家让人嘴慢，老子让人先称秤；一个管出口，一个管承重。</strong></p>
+<hr />
+<h2 id="十八避坑要点-2">十八、避坑要点</h2>
+<ol type="1">
+<li><strong>把「为无为」读成「什么都不做」。</strong> 「为」本义是手牵象——<strong>手还在，只是不牵了。</strong></li>
+<li><strong>把「事无事」读成「事少」。</strong> 事训「职」——<strong>是不给自己加职</strong>，与事多事少无关。</li>
+<li><strong>把「味无味」读成「没味道」。</strong> 味从未，未是还没熟——<strong>是尝那个还没熟的味道。</strong></li>
+<li><strong>把「报怨以德」读成「纵容恶行」。</strong> 不是不追究，<strong>是不接那一棒</strong>；怨的链条断在你这儿，不在他那儿。</li>
+<li><strong>忽略孔子那一问。</strong> 《论语·宪问》「以德报怨，何如」——<strong>这句话在孔子之前就流行，很可能就是这一句</strong>；两家分歧在「怕什么」。</li>
+<li><strong>把「图难于其易」读成「趁容易时解决困难」。</strong> 图训「画计难」——<strong>是趁它还容易，先把难画出来。</strong></li>
+<li><strong>把「易」只读成「容易」。</strong> 本义蜥蜴——<strong>底下是「变」</strong>；看得容易，是没看见它会变。</li>
+<li><strong>把「细」读成「小」。</strong> 从糸——<strong>是丝那样一根一根的</strong>；大的东西是一根一根没断过。</li>
+<li><strong>把「终不为大，故能成其大」读成励志。</strong> 大训「象人形」——<strong>张开是站着，不是举着。</strong></li>
+<li><strong>把「轻诺」读成「随口答应」。</strong> 诺从言从若，本是挑拣过才应——<strong>轻诺是把挑拣那一步省了。</strong></li>
+<li><strong>把「犹难之」读成「畏难」。</strong> 难之是把它当难事对待——<strong>怕是往后缩，认真是往前看。</strong></li>
+<li><strong>把「终无难」读成「没有困难」。</strong> 是<strong>没有长成的困难</strong>。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+味无味，尝那个还没熟的味道。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+图，先把难画出来，难就长不大。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+报怨以德，怨还没结账，先不记账。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+圣人犹难之，把事看难一点，事才不难。</p>
+</blockquote>
+<h2 id="十九本章结语-2">十九、本章结语</h2>
+<p>这一章是全书里最像「操作手册」的一章。</p>
+<p><strong>它没有一个宏大的词。</strong></p>
+<p><strong>为、事、味、图、细、诺、易——七个字，全是日常动作。</strong></p>
+<p><strong>而它给出的方法，只有一条：早一点。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么赢，教人怎么让难处来不及长大。</strong></p>
+<hr />
+<h2 id="本章金句-62">本章金句</h2>
+<blockquote>
+<p>味是尝还没熟的，图是先把难画出来；这一章教的是在事情还没长成的时候就动手。</p>
+</blockquote>
+<blockquote>
+<p>上一章给了一个坐的地方，这一章给了一套坐着的动作。</p>
+</blockquote>
+<blockquote>
+<p>盟要一遍遍重申，就说明它一遍遍被背；诺得太轻，是因为诺的时候不花什么。</p>
+</blockquote>
+<blockquote>
+<p>为的本义是牵象；「为无为」是手还在，只是不再牵着了。</p>
+</blockquote>
+<blockquote>
+<p>事是职分；「无事」不是事少，是不给自己加职。</p>
+</blockquote>
+<blockquote>
+<p>味从未，未是果子还没熟；「有味」说的是熟，「味无味」说的是还没熟的那一口。</p>
+</blockquote>
+<blockquote>
+<p>怨是心里那口没出去的气；「以德报怨」不是不追究，是不接那一棒。</p>
+</blockquote>
+<blockquote>
+<p>图是画计难；趁它还容易，先把它画在纸上——画出来的难，才不会长成真的难。</p>
+</blockquote>
+<blockquote>
+<p>细从糸，是丝那样一根一根的；大的东西不是攒起来的，是一根一根没断过的。</p>
+</blockquote>
+<blockquote>
+<p>大是一个人张开手脚；张开是站着，不是举着——举着的东西，手一松就掉。</p>
+</blockquote>
+<blockquote>
+<p>诺是从言从若，本是挑拣过才应；轻诺，是把挑拣那一步省了。</p>
+</blockquote>
+<blockquote>
+<p>易本是蜥蜴，会变色；把事看得容易，是没看见它会变。</p>
+</blockquote>
+<blockquote>
+<p>「难之」不是怕，是把它当难的事来对待；怕的人不动，认真的人先画。</p>
+</blockquote>
+<blockquote>
+<p>儒家让人嘴慢，老子让人先称秤；一个管出口，一个管承重。</p>
+</blockquote>
+<blockquote>
+<p>这一章不教人怎么赢，教人怎么让难处来不及长大。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>尝那个还没熟的味道。</td></tr>
+<tr class="even"><td>行</td><td>把明天那件难事，今天先画出来。</td></tr>
+<tr class="odd"><td>归</td><td>难画在前面，它就长不大。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-62">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>第六十二章确立了道作为万物幽奥归藏之所，无拣择、不弃万物的根本底色。本章不是新立一套高远境界，而是把玄德、守啬、守静、玄同的全部内核，下沉到日常起念、待人、处事的功夫层面，是从本体落到日用的实操心法。</p>
+<p>世人的行动模式，始终困在“执有”的惯性里：做事情，一心要做出可见的功业、成果，以此彰显自我；处理事端，常常无事生非、层层加码，不断制造新的对立；感知体验，追逐浓烈、刺激、显见的滋味。这都是向外耗散，和五十九章“啬”背道而驰。</p>
+<p>老子三层总纲“为无为，事无事，味无味”，就是在每一个行动源头，调转方向：行动的载体是“有”，行动的根基安放在“无”。不是废弃作为，而是剥离附着在行动之上的索取、彰显、贪求。</p>
+<p>后面两层，一是对待恩怨的态度：报怨以德，不落入二元对抗的循环，是玄同在人际上的实践；二是事物演化的规律：凡宏大艰难之事，都起于微细简易。对应全书反复讲的“早服”——祸患、困局、矛盾，在萌芽微细之时最容易调护；等到势已成、局已固，就只能承受物壮则老的流转。</p>
+<p>同时勘破人心两处病根：轻诺，是轻易向外许诺一个“有”，透支自身根基；把事情看得太容易，是傲慢遮蔽因缘的复杂性。圣人的“难之”，不是胆怯畏缩，是对大道运化、因缘流变保有敬畏，不轻忽缘起，在源头慎守，不令微末演化成巨患。</p>
+<p>以无为之心而行作为，以不妄生事端的方式应对事务，以恬淡无味作为本然滋味。</p>
+<p>无论事情大小、得失多少，皆以德涵容，不以怨恨相互报复。</p>
+<p>想要化解难事，从它简易萌芽之处着手；想要成就大事，从细微开端之处耕耘。</p>
+<p>天下一切艰难的困局，都生发于简易之时；天下一切宏大的功业，都起步于细微之处。</p>
+<p>所以圣人始终不自居宏大、不贪求盛名大业，反而能够成就长久之大。</p>
+<p>轻易许下承诺，必然难以信守；总把事情看得轻而易举，往后一定会接连遭遇困阻。</p>
+<p>因此圣人尚且存敬畏、慎之又慎，所以至终不会陷入难解的困局。</p>
+<p>时代背景：春秋之世，游士、诸侯多尚空谈盟约、好大喜功。结盟时轻易许诺，转眼背弃；争霸一心图谋宏大功业，轻视底层细微的隐患；遇到仇隙，普遍以征伐、报复回应，怨怨相报，战乱不休。老子看见这套向外竞争、对立、急进的路径不断耗损生机，于是提出由微守静、以德止怨的行事准则。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>为无为，事无事，味无味</p>
+<p>为无为：“为”是外在行动，属于阴之有；“无为”是内在心念，属于阳之无。行动照常发生，但心中没有抓取成果、彰显自我、向外索取的执念。做事是顺因缘的自然运化，不是为了换取名望、利益、他人的赞叹。和48章“为道日损”相通：损掉行动背后的攀缘之心，行动本身保留。</p>
+<p>事无事：有事来，则从容承接、妥善化解；无事之时，绝不主动寻事、增设管控、制造矛盾。对应60章“治大国若烹小鲜”，核心就是不妄动、不反复扰动生机。人为造作出来的事端，是额外叠加的“有”，最耗德本，正是“啬”所要收敛的对象。</p>
+<p>味无味：感官的浓烈滋味，是向外攀缘的外境之有；无味的恬淡，是本心本自的虚静。不是否定滋味，是不把自我的安定寄托在刺激的感受之上，不被外味牵引驰逐，属于摄生层面向内归根。</p>
+<p>三句一体，是一套由内到外的持续守持：心念恬淡不逐外，遇事不妄造纷扰，作为不执着果相。</p>
+<p>大小多少，报怨以德</p>
+<p>这句话包含两层，不可偏废：</p>
+<p>第一层，对一切境遇平等观照：事无大小，得无多少，不起分别取舍之心，不因事小而轻慢，不因所得少而不甘；</p>
+<p>第二层，对待仇怨矛盾：他人以怨加于我，我不启动报复的循环。</p>
+<p>这里极易误读成纵容恶行。老子的本意，是不跟着对立的节奏新增怨恨。恶行自有它的因缘果报，而我不再叠加一层对抗的执念，不把自己困在恩仇往复的二元流转里，是五十六章玄同的落地。</p>
+<p>怨，是人心筑起的边界、对立之“有”；德，是涵容虚和的“无”，消融对立边界。</p>
+<p>图难于其易，为大于其细；天下难事，必作于易；天下大事，必作于细</p>
+<p>图：筹谋、疏导、护持。</p>
+<p>艰难、宏大，都是事物发展之后显现出来的相；它刚刚萌发的时候，形态微小、矛盾简易，处在极易调和的节点。这和59章的“早服”完全同源：早服，就是在扰动萌芽之时收摄；图难于易，就是在困局成型之前疏导。</p>
+<p>大道的规律是从小到大、由微而著。世人的通病，是等到难题已经壮大之后，才想着强行攻克，以强抗强，这就是求壮，极易走向物壮则老。圣人顺道而行，在微细源头疏导，是“弱者道之用”。</p>
+<p>是以圣人终不为大，故能成其大</p>
+<p>不为大，两层内涵：其一，内心不追逐“宏大功业”这个目标，不执着“我要成就伟大”这个自我标签；其二，行事不刻意向外张扬、夸耀，不做盗夸。</p>
+<p>“成其大”，不是刻意求来的结果，是持续在细微处蓄德、护持因缘之后，自然显现的格局。</p>
+<p>对照53章盗夸：一心向外标榜、求大、求显耀，就是盗夸，短暂盛大而速朽；默默耕耘细微，不自居其大，根基厚稳，方成长久之大。呼应五十五章物壮则老：刻意催壮，必然早衰；积微蓄养，方得绵长。</p>
+<p>夫轻诺必寡信，多易必多难</p>
+<p>轻诺：许诺，是向外确立一个有形的约定，是“有”。未经审慎体察因缘、估量自身承载力，随口许诺，等于凭空立下一个边界。因缘一变，无力兑现，信用便破损。轻诺，本质是心念向外躁动、自我高估。</p>
+<p>多易：把事情看得简单，是傲慢遮蔽了复杂因缘，忽略隐微的变数、隐患。隐患不被看见，持续生长，等到集中爆发，就是接连不断的难处。</p>
+<p>两句是对人心“自满、向外躁动”的警示，是守啬功夫的反面。</p>
+<p>是以圣人犹难之，故终无难矣</p>
+<p>圣人的“难之”，不是畏惧逃避，而是常怀敬畏，看见万事背后因缘流转的复杂性，不轻看任何微小的缘起。</p>
+<p>这份审慎，就是源头的收敛功夫：在事情尚简易微细的时候就关照、疏导，不让微末的隐患持续生长、堆叠成无法化解的困局。不是道帮他消弭苦难，是他顺着道的时序，防患于萌芽，不给难题长大的机会。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动59章【啬、早服】：图难于易、为大于细，即是早服。在扰动萌芽之时收敛疏导，不任由耗损、矛盾持续放大；啬就是守住源头，不妄耗德本。</p>
+<p>联动60章【治大国若烹小鲜】：事无事，就是不妄动折腾，审慎作为，不随意扰动生机，避免反复翻动而生破败。</p>
+<p>联动56章【玄同】：报怨以德，不随怨而起对立，超越恩仇二元分别，在人际境遇之中践行玄同。</p>
+<p>联动40章【弱者道之用】：不从强势、宏大的地方硬攻，而从简易细微处入手疏导，正是弱者道之用。</p>
+<p>联动53章【盗夸】：一心求大、向外彰显功业，属于盗夸；圣人不为大，积微成德，不向外炫耀。</p>
+<p>联动52章【知子守母】：难事、大事、恩怨、许诺，都是流转变化之子；恬淡无为的大道，是一切行事之母。守母以应子，不追逐子相。</p>
+<p>联动58章【祸福倚伏】：难与易、大与小，都是相互转化的流转之相，没有固定不变的定性，故不可轻忽、不可执着。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>为无为：顺缘作为，而不附着索取、彰显的攀缘之心</p>
+<p>事无事：应事而不主动造作事端，不人为扰动秩序生机</p>
+<p>味无味：安守本心恬淡，不以浓烈外境滋味牵引心神</p>
+<p>报怨以德：不以怨恨报复仇隙，以德的涵容止息怨怨相报的循环，非纵容恶行</p>
+<p>图难于其易：筹划化解困局，把握尚在简易萌芽的时机</p>
+<p>为大于其细：成就宏大格局，从细微处持续护持耕耘</p>
+<p>轻诺寡信：未经审慎而轻易许诺，必然难以信守</p>
+<p>多易必多难：轻视事情的复杂性，隐伏的隐患会逐步显现，困阻丛生</p>
+<p>圣人犹难之：圣人常怀敬畏审慎，洞察因缘流变，不轻忽微末缘起</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>本章是前面所有修持、外王思想的落地手册。</p>
+<p>道本体是幽奥虚寂、涵容一切，落实到人的身上，首先就要在每一次行动、每一次感知、每一次待人之时守住根基：为无为、事无事、味无味。行动可以有，但攀缘抓取的心要放下；事务可以应对，但不主动制造纷扰；感受可以存在，但不追逐刺激的外味。</p>
+<p>面对人际仇怨，不进入报复循环，以德涵容，消融二元对立。世间所有宏大、艰难的局面，都起于微细简易的开端。所以圣人不贪慕宏大之名，不在困局成型之后强力攻坚，只在细微之处持续护持、蓄养德本，最后自然成就长久之大。</p>
+<p>同时勘破两处人心陷阱：躁动之下轻易许诺，信用必然难守；心生傲慢轻视因缘，隐患终会化作重重难关。圣人始终存一份敬畏审慎，在源头关照疏导，不让微小的隐患长成难解的困局，所以终无大难。</p>
+<p>如果说前面章节讲“体道是什么、治国邦交如何守道”，本章就回答：在每一件小事、每一次心念起伏里，该如何守道。是向内守啬、守静、守玄同，向外应物而不执物的完整功夫。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<p>62：万物之奥，道无弃人；拱璧驷马，不如坐进此道</p>
+<p>63：为无为，事无事，味无味；图难于易，为大于细，圣人终不为大</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本「报怨以德」一句位置略异，或在「大小多少」之前，义无不同。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕他说：《说文解字》「图，画计难也」「味，滋味也」「未，味也」「细，微也」「诺，应也」「怨，恚也」，见第四、六、八、九、十一节；《左传》「寻盟」之例、《周礼·秋官·司盟》，见第二节；《论语·宪问》「以德报怨，何如」、《里仁》「讷于言而敏于行」，见第七、十七节。<br />
+〔四〕内证：参本书第三十四章（大训象人形）、第四十章（弱者道之用）、第四十一章（为训手牵象）、第四十四章（多训重也）、第四十八章（事训职；为道日损）、第五十二章（知子守母）、第五十三章（盗夸）、第五十四章（善建者不拔）、第五十六章（玄同）、第五十八章（祸福流转）、第五十九章（早服）、第六十章（不翻锅）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

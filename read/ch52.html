@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十二章｜知子守母</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch51.html" data-next="ch53.html"><h1 id="第五十二章知子守母">第五十二章｜知子守母</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第十二章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+天下有始，以为天下母。
+</p>
+<p align="center">
+既得其母，以知其子；既知其子，复守其母，没身不殆。
+</p>
+<p align="center">
+塞其兑，闭其门，终身不勤。
+</p>
+<p align="center">
+开其兑，济其事，终身不救。
+</p>
+<p align="center">
+见小曰明，守柔曰强。
+</p>
+<p align="center">
+用其光，复归其明，无遗身殃，是为袭常。
+</p>
+<hr />
+<h2 id="本章导读-51">本章导读</h2>
+<p>上一章讲源头怎么养万物；<strong>这一章讲一个人怎么回到那个源头。</strong></p>
+<p><strong>回归的路，老子画成一条闭环：从母到子，是出去；从子到母，是回来。</strong></p>
+<p><strong>而这条路上最要紧的四个字，意思全都和今天不一样：</strong></p>
+<p><strong>「兑」，在《易》象里就是「口」——塞其兑，是塞那个口。</strong><br />
+<strong>「勤」，《说文》「劳也」——终身不勤，是一辈子不用劳。</strong><br />
+<strong>「救」，《说文》「止也」——终身不救，是一辈子停不下来。</strong><br />
+<strong>「袭」，《说文》「左衽袍也」——件衣服，一层套一层地穿。</strong></p>
+<p><strong>所以最后那句「是为袭常」，说的是：把那件「常」，像穿衣一样，天天穿上。</strong></p>
+<hr />
+<h2 id="本章章指-9">本章章指</h2>
+<p>天下万物的开端，就是化生万物的母体大道（无）。把握住母体本源，就能看懂它化生出来的万千物象（有）；看懂万象之后，依然回头安守本源，终身没有危殆。两条道路泾渭分明：闭塞感官向外攀缘的通道、守住虚母，心神不耗；不断打开感官、助长向外造作，就会困在有形之中难以救拔。</p>
+<h2 id="本章原文-51">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天下有始，以为天下母。既得其母，以知其子；既知其子，复守其母，没身不殆。塞其兑，闭其门，终身不勤。开其兑，济其事，终身不救。见小曰明，守柔曰强。用其光，复归其明，无遗身殃，是谓习常。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：天下有始，以为天下母。既得其母，以知其子；既知其子，复守其母，没身不殆。塞其㙂，闭其门，终身不堇。启其㙂，济其事，终身不救。见小曰明，守柔曰强。用其光，复归其明，毋遗身央，是谓袭常。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书「塞其㙂」即「塞其兑」，「㙂」为「兑」之借字。「终身不堇」，「堇」读为「勤」。「毋遗身央」，「央」读为「殃」。末句帛书作「袭常」，通行本一作「习常」；「袭」训「左衽袍」，引申为重叠因袭，与「习」义近，本书从「袭」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天下有始，以为天下母；既得其母，以知其子，复守其母，没身不殆。</td></tr>
+<tr class="even"><td>用</td><td>塞其兑，闭其门：兑是口；终身不勤——勤是劳，一辈子不用劳。</td></tr>
+<tr class="odd"><td>落</td><td>见小曰明，守柔曰强；用其光，复归其明，无遗身殃，是谓袭常。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：袭是左衽袍，一层套一层地穿：把那件「常」穿在身上。</p>
+<h2 id="一位置五十一章讲出去本章讲回来">一、位置：五十一章讲出去，本章讲回来</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。</p>
+<p><strong>十二章下来，一直在讲一件事：往回退。</strong></p>
+<p><strong>而本章第一次把这条退路画成一个圈。</strong></p>
+<p><strong>圈的一半是出去：从母到子，万物就是这么生出来的，拦不住，也不必拦。</strong><br />
+<strong>另一半是回来：从子到母，这是功夫。</strong></p>
+<p><strong>所以本章的一句话是：出去是天定的，回来是人做的。</strong></p>
+<p>一句分辨：<strong>母生子，是天道；子归母，是功夫；本章讲的，就是这后半圈。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一句兑为口一件左衽的袍">二、本章依托的社会背景：一句「兑为口」，一件左衽的袍</h2>
+<p><strong>一、「兑」这个字，在先秦有一个很具体的象。</strong></p>
+<p><strong>《易·说卦》「兑为口」——八卦里，兑那一卦取的是「口」。</strong></p>
+<p><strong>所以注家读《老子》的「塞其兑」，多读作「塞其口」：不是把嘴缝上，是不让那个口子敞着往外吸。</strong></p>
+<p><strong>这个读法有一个好处：它把这一句从抽象拉回了身体。</strong></p>
+<p><strong>口、眼、耳、鼻——人身上一共就这几个口。老子说的是：把口收一收。</strong></p>
+<p><strong>第五十章讲「生生之厚」，那厚是从口进去的；本章讲「塞其兑」，那口是要收的。两章接得上。</strong></p>
+<p><strong>二、「袭」这个字，先秦是一件衣服，也是一道礼。</strong></p>
+<p><strong>《说文》「袭，左衽袍也」——一件衣襟向左的袍子。</strong></p>
+<p><strong>而《仪礼·士丧礼》里，「袭」是一道仪节：给死者一层一层地穿衣。</strong></p>
+<p><strong>一层套一层，所以「袭」引申为「重叠、因袭」。</strong></p>
+<p><strong>老子把它用在「袭常」上：把那件「常」，一层层穿上。</strong></p>
+<p><strong>不是穿一次就完，是天天穿；穿到它长在身上，脱不下来。</strong></p>
+<p><strong>三、还有一个字，值得单独看一眼：「救」。</strong></p>
+<p><strong>《说文》「救，止也」——救的本义是「止」。</strong></p>
+<p><strong>所以「终身不救」这四个字，不是「一辈子没救了」，是「一辈子停不下来」。</strong></p>
+<p><strong>这一句的重心，全在「止」上。</strong></p>
+<p>一句分辨：<strong>兑是口，袭是袍，救是止；三个字，一个在收口，一个在穿衣，一个在刹车。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-7">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>始</td>
+<td>开头</td>
+<td>还没分化的那一处</td>
+</tr>
+<tr class="even">
+<td>母</td>
+<td>生者</td>
+<td>虚冲之道体</td>
+</tr>
+<tr class="odd">
+<td>子</td>
+<td>所生</td>
+<td>一切有形万象</td>
+</tr>
+<tr class="even">
+<td>复</td>
+<td>返回</td>
+<td>那个转身</td>
+</tr>
+<tr class="odd">
+<td>兑</td>
+<td>《易》象为口</td>
+<td>感官的孔窍</td>
+</tr>
+<tr class="even">
+<td>门</td>
+<td>门户</td>
+<td>心念向外的那道口</td>
+</tr>
+<tr class="odd">
+<td>勤</td>
+<td>「劳也」</td>
+<td>耗</td>
+</tr>
+<tr class="even">
+<td>救</td>
+<td>「止也」</td>
+<td>停</td>
+</tr>
+<tr class="odd">
+<td>小</td>
+<td>微、未成形</td>
+<td>还没长成的那一点</td>
+</tr>
+<tr class="even">
+<td>光</td>
+<td>外用之照</td>
+<td>分辨之力</td>
+</tr>
+<tr class="odd">
+<td>明</td>
+<td>内在本明</td>
+<td>本源之照</td>
+</tr>
+<tr class="even">
+<td>袭</td>
+<td>「左衽袍」</td>
+<td>一层层穿上</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「救」和「袭」。</strong></p>
+<p><strong>一个训「止」，一个训「袍」：一个说的是停不下来，一个说的是一层层穿上。</strong></p>
+<p><strong>而这两个字，恰好是一件事的两头：停不下来的，是往外跑；一层层穿上的，是往里守。</strong></p>
+<p>一句分辨：<strong>「救」是止，「袭」是穿；一个在刹车，一个在穿衣，都落在同一个字上：常。</strong></p>
+<hr />
+<h2 id="四天下有始以为天下母始与母是两个词">四、天下有始，以为天下母：始与母是两个词</h2>
+<p><strong>「始」和「母」，常被读成同一个东西的两种叫法。</strong></p>
+<p><strong>它们不是。</strong></p>
+<p><strong>「始」说的是「头」：那条线从哪儿起。</strong><br />
+<strong>「母」说的是「生」：谁把它生出来。</strong></p>
+<p><strong>一个讲时间上的起点，一个讲关系上的来处。</strong></p>
+<p><strong>为什么老子两个都要？因为只说「始」，容易读成「第一因」——一个在时间最前面的东西；</strong></p>
+<p><strong>而「母」这个字，把关系带进来了：母与子，是同时的，母在，子才在。</strong></p>
+<p><strong>这就是为什么下面能接「既得其母，以知其子」：母不是一个过去的点，是一个一直在的来处。</strong></p>
+<p>一句分辨：<strong>「始」问的是从哪儿起，「母」问的是从谁那儿来；一个向后看，一个向里看。</strong></p>
+<hr />
+<h2 id="五复守其母那个复字是全章枢纽">五、复守其母：那个「复」字是全章枢纽</h2>
+<p><strong>这一句的骨架是：「得其母」→「知其子」→「复守其母」。</strong></p>
+<p><strong>三段，中间那个「复」字，是整章的枢纽。</strong></p>
+<p><strong>「复」，《说文》「往来也」——走回来。</strong></p>
+<p><strong>注意它不是「停」，是「走回来」：说明你曾经走开过。</strong></p>
+<p><strong>所以这三段的实况是：</strong></p>
+<p><strong>先知道有个母（得）；再出去看子（知）；最后从子那儿，走回母那儿（复守）。</strong></p>
+<p><strong>没有中间那一段「知子」，就没有「复」——一个没出去过的人，谈不上回来。</strong></p>
+<p><strong>这也是老子与一切「闭门造车」的分界：他不叫你一开始就关在母里，他叫你看完再回来。</strong></p>
+<p>一句分辨：<strong>「复」是走回来，不是停下来；没出去过的，谈不上复。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="52" data-stem="ch52a-yi-ge-quan">
+<svg viewBox="0 0 380 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="出去是顺水，回来是逆水：这一章的全部功夫，都在逆水那半圈上" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="612" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 二 章 · 圈</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一个圈</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">既得其母，以知其子；既知其子，复守其母。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">母生子，是天道；子归母，是功夫。出去那半圈，一步不用你走，它自己会走。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">回来那半圈，每一步都要你自己迈。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一个闭环：从母到子，是出去；从子到母，是回来</text>
+<path d="M100,258 A110,54 0 0 1 280,258" fill="none" stroke="#A2503B" stroke-width="1.4"/>
+<polygon points="186,198 186,210 197,204" fill="#A2503B"/>
+<path d="M280,258 A110,54 0 0 1 100,258" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<polygon points="194,318 194,306 183,312" fill="#4A5C55"/>
+<circle cx="80" cy="258" r="20" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1"/>
+<text x="80" y="261" font-size="5.2" fill="#2F2A24" text-anchor="middle">母</text>
+<text x="80" y="288" font-size="5.2" fill="#6E6459" text-anchor="middle">无·本源</text>
+<circle cx="300" cy="258" r="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="300" y="261" font-size="5.2" fill="#2F2A24" text-anchor="middle">子</text>
+<text x="300" y="288" font-size="5.2" fill="#6E6459" text-anchor="middle">有·万象</text>
+<text x="190" y="180" font-size="5.0" fill="#A2503B" text-anchor="middle">出去：顺水（天定的）</text>
+<text x="190" y="342" font-size="5.0" fill="#4A5C55" text-anchor="middle">回来：逆水（人做的）</text>
+<text x="24" y="364" font-size="5.2" fill="#2F2A24">两个岔口：站在这半圈上，还是站在那半圈上</text>
+<rect x="20" y="374" width="164" height="54" fill="#FBF6EC" stroke="#4A5C55" stroke-width="1.0"/>
+<text x="102" y="390" font-size="5.2" fill="#4A5C55" text-anchor="middle">塞其兑，闭其门</text>
+<text x="102" y="404" font-size="5.2" fill="#6E6459" text-anchor="middle">站在回来的半圈上</text>
+<text x="102" y="416" font-size="5.2" fill="#6E6459" text-anchor="middle">终身不勤：不用那么劳</text>
+<rect x="196" y="374" width="164" height="54" fill="#FBF6EC" stroke="#A2503B" stroke-width="1.0"/>
+<text x="278" y="390" font-size="5.2" fill="#A2503B" text-anchor="middle">开其兑，济其事</text>
+<text x="278" y="404" font-size="5.2" fill="#6E6459" text-anchor="middle">站在出去那半圈上</text>
+<text x="278" y="416" font-size="5.2" fill="#6E6459" text-anchor="middle">终身不救：一辈子停不下来</text>
+<text x="24" y="446" font-size="5.2" fill="#2F2A24">「复」是走回来，不是停下来；没出去过的，谈不上复。</text>
+<text x="24" y="462" font-size="5.2" fill="#2F2A24">出去要看得见万象（知子），回来要守得住虚源（守母）；</text>
+<text x="24" y="478" font-size="5.2" fill="#4A5C55">不是关在母里不出来——那是闭门造车，不叫守母。</text>
+<line x1="24" y1="496" x2="338" y2="496" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="504" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="520" font-size="6.0" fill="#2F2A24" text-anchor="middle">母生子，是天道；子归母，是功夫；</text>
+<text x="190" y="532" font-size="6.0" fill="#4A5C55" text-anchor="middle">本章讲的，就是这后半圈。</text>
+<line x1="20" y1="558" x2="360" y2="558" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="572" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="588" font-size="8.4" fill="#2F2A24">母生子，是天道；子归母，是功夫；本章讲的，就是这后半圈。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、复守其母：那个「复」字是全章枢纽」</i><b>一个圈</b>读图一句：母生子，是天道；子归母，是功夫；本章讲的，就是这后半圈。</figcaption>
+</figure>
+<h2 id="六塞其兑闭其门两道口一个塞一个闭">六、塞其兑，闭其门：两道口，一个塞一个闭</h2>
+<p><strong>「兑」是感官的孔窍，「门」是心念向外的那道口。</strong></p>
+<p><strong>两句用了两个不同的动词，值得分开看：</strong></p>
+<p><strong>「塞」——堵上。用在小处，一个个的孔。</strong><br />
+<strong>「闭」——合上。用在门，一扇能开能合的。</strong></p>
+<p><strong>孔是一个个的，堵；门是一整扇的，合。</strong></p>
+<p><strong>这个区别很实：感官是零碎的，一个一个收；心念是一整扇的，一合一整片。</strong></p>
+<p><strong>而第四十七章讲过「户」：一扇为户，两扇为门。门是能开合的，所以要「闭」。</strong></p>
+<p><strong>闭不是永远不开。闭是「不敞着」。</strong></p>
+<p>一句分辨：<strong>孔要一个个塞，门要一整扇闭；零碎的用堵，整片的用合。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="52" data-stem="ch52b-yi-zhang-lian">
+<svg viewBox="0 0 380 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="塞其兑，闭其门；开其兑，济其事：口一张一收，人就在两个半圈上" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="664" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 二 章 · 口</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张脸</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">塞其兑，闭其门……开其兑，济其事。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「兑」在《易·说卦》里就是「口」——口、眼、耳、鼻，人身上一共就这几个口。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">塞不是缝上，是「不敞着」。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、塞其兑：把口收一收</text>
+<circle cx="104" cy="230" r="44" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="88" cy="218" r="6" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="81" y1="218" x2="95" y2="218" stroke="#A2503B" stroke-width="1.1"/>
+<circle cx="120" cy="218" r="6" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="113" y1="218" x2="127" y2="218" stroke="#A2503B" stroke-width="1.1"/>
+<ellipse cx="104" cy="252" rx="13" ry="7" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="91" y1="252" x2="117" y2="252" stroke="#A2503B" stroke-width="1.1"/>
+<text x="104" y="286" font-size="4.8" fill="#A2503B" text-anchor="middle">三孔皆塞</text>
+<line x1="30" y1="218" x2="74" y2="218" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="30" y="232" font-size="4.5" fill="#6E6459">外头的东西</text>
+<text x="30" y="242" font-size="4.5" fill="#6E6459">进不来</text>
+<text x="24" y="304" font-size="5.2" fill="#A2503B">二、开其兑，济其事：口一敞，事一件件往外长</text>
+<circle cx="104" cy="388" r="44" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="88" cy="376" r="6" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="120" cy="376" r="6" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="104" cy="410" rx="13" ry="7" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="74" y1="376" x2="30" y2="366" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="134" y1="376" x2="178" y2="366" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="104" y1="422" x2="104" y2="450" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<rect x="10" y="354" width="9" height="9" fill="#FBF6EC" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="20" y="354" width="9" height="9" fill="#FBF6EC" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="186" y="354" width="9" height="9" fill="#FBF6EC" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="196" y="354" width="9" height="9" fill="#FBF6EC" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="96" y="454" width="9" height="9" fill="#FBF6EC" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="106" y="454" width="9" height="9" fill="#FBF6EC" stroke="#A2503B" stroke-width="0.6"/>
+<text x="186" y="396" font-size="4.5" fill="#6E6459">事：一件未</text>
+<text x="186" y="406" font-size="4.5" fill="#6E6459">完又起一件</text>
+<text x="104" y="474" font-size="4.6" fill="#A2503B" text-anchor="middle">一辈子停不下来：「救」训「止」，不救是止不住</text>
+<text x="24" y="496" font-size="5.2" fill="#2F2A24">「塞」与「闭」是两个动作：孔是一个个的，堵；门是一整扇的，合。</text>
+<text x="24" y="512" font-size="5.2" fill="#2F2A24">「勤」训「劳」：不勤不是不干活，是不用那么劳。</text>
+<text x="24" y="528" font-size="5.2" fill="#4A5C55">两个半圈的分界，就在这几个口上：收着，就在回来那半圈上。</text>
+<line x1="24" y1="546" x2="338" y2="546" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="554" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="570" font-size="6.0" fill="#2F2A24" text-anchor="middle">「兑」是口，「袭」是袍，「救」是止；</text>
+<text x="190" y="582" font-size="6.0" fill="#4A5C55" text-anchor="middle">三个字，一个在收口，一个在穿衣，一个在刹车。</text>
+<line x1="20" y1="608" x2="360" y2="608" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="622" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="638" font-size="8.4" fill="#2F2A24">「兑」是口，「袭」是袍，「救」是止；三个字，一个在收口，一个在穿衣，一个在刹车。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、塞其兑，闭其门：两道口，一个塞一个闭」</i><b>一张脸</b>读图一句：「兑」是口，「袭」是袍，「救」是止；三个字，一个在收口，一个在穿衣，一个在刹车。</figcaption>
+</figure>
+<h2 id="七终身不勤终身不救一个是不用劳一个是停不下">七、终身不勤／终身不救：一个是「不用劳」，一个是「停不下」</h2>
+<p><strong>这一对句子，靠两个字立住：勤与救。</strong></p>
+<p><strong>「勤」，《说文》「劳也」——辛苦、耗。</strong></p>
+<p><strong>「终身不勤」：一辈子不用那么劳。</strong></p>
+<p><strong>「救」，《说文》「止也」——停。</strong></p>
+<p><strong>「终身不救」：一辈子停不下来。</strong></p>
+<p><strong>两句一组，说的其实是同一件事的两面：</strong></p>
+<p><strong>门一闭，人就不必天天往外赶——不劳。</strong><br />
+<strong>口一开，人就天天往外赶，赶得停不住——不止。</strong></p>
+<p><strong>而「不救」这三个字最狠的地方在于：它不是别人不来救你，是你自己停不下来，所以谁也救不了。</strong></p>
+<p><strong>「救」训「止」，于是「救不了」这件事，从「没人来」变成了「停不住」。</strong></p>
+<p>一句分辨：<strong>「不救」不是没人救，是停不下来；一个停不下来的人，救也救不了。</strong></p>
+<hr />
+<h2 id="八见小曰明小是还没长成的那一点">八、见小曰明：小是还没长成的那一点</h2>
+<p><strong>「小」在这里不是「少」，是「微」：还没成形、还没显出来的那一点。</strong></p>
+<p><strong>常人的眼睛，只认「已经长成的」：已成的事、已成的势、已显的病。</strong></p>
+<p><strong>而「见小」，是看见那个「还没长成」的。</strong></p>
+<p><strong>一处还没裂的缝、一句还没说出口的话、一个还没起的心念。</strong></p>
+<p><strong>这才是「明」。</strong></p>
+<p><strong>注意这个「明」的用法，全书一致：第三十三章「自知者明」，本章「见小曰明」，都是「照」，不是「亮」。</strong></p>
+<p><strong>照见小的东西，需要的不是更强的光，是更静的光——光一晃，小东西就看不见了。</strong></p>
+<p>一句分辨：<strong>「见小」不是看得细，是看得早；早一步看见，比细十倍看见有用。</strong></p>
+<hr />
+<h2 id="九守柔曰强柔不是软">九、守柔曰强：柔不是软</h2>
+<p><strong>「柔」在第四十三章已经立过：《说文》「木曲直也」——从木，能曲能直。</strong></p>
+<p><strong>不是软，是能变。</strong></p>
+<p><strong>所以「守柔曰强」这四个字，不是「柔弱胜刚强」的口号，是一个很硬的话：</strong></p>
+<p><strong>能变的东西，才不被定住；被定住的东西，才叫弱。</strong></p>
+<p><strong>而「守」这个字要留意：守不是「保持柔弱」，是「不去加固」。</strong></p>
+<p><strong>你一心想「我要保持柔弱」，那也是一层加固。</strong></p>
+<p><strong>这一层，正是下一节要辨的那件事。</strong></p>
+<p>一句分辨：<strong>柔不是软，是能曲能直；守柔不是守住软，是不去把它变硬。</strong></p>
+<hr />
+<h2 id="十用其光复归其明光和明不是一回事">十、用其光，复归其明：光和明不是一回事</h2>
+<p><strong>这一句是本章最精微处，也是全书唯一一次把「光」和「明」分开。</strong></p>
+<p><strong>「光」是外用之照：照见万物、分辨万象的那股力。</strong><br />
+<strong>「明」是内在本明：那个照的本身，不照任何具体的东西。</strong></p>
+<p><strong>所以这句的动线是：把光放出去，用完了，收回明里。</strong></p>
+<p><strong>一个很具体的比方（不是类比，是实况）：灯照屋子，屋子照亮了；灯一关，屋子黑，灯还在。</strong></p>
+<p><strong>「用其光」是开灯；「复归其明」是知道灯在，不必一直开着。</strong></p>
+<p><strong>而人最常见的病，是把「光」当成自己：光照到哪儿，人就以为自己在哪儿。照得越远，人越散。</strong></p>
+<p><strong>「复归其明」就是：光收回来，人还在原处。</strong></p>
+<p>一句分辨：<strong>光是照东西的，明是那个照本身；光一直在外面，人就一直在外面。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="52" data-stem="ch52c-yi-zhan-deng">
+<svg viewBox="0 0 380 686" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="用其光，复归其明：光出去照东西，明是那个照本身" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="686" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 二 章 · 灯</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一盏灯</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">用其光，复归其明，无遗身殃，是为袭常。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">灯照屋子，屋子照亮了；灯一关，屋子黑，灯还在。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">光是照东西的，明是那个照本身；光一直在外面，人就一直在外面。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、用其光：开灯，照见屋里的东西</text>
+<rect x="56" y="172" width="268" height="118" fill="#FDFAF2" stroke="#2F2A24" stroke-width="1.0"/>
+<polygon points="86,194 62,290 318,290 236,194" fill="#F6E9B8" opacity="0.55" stroke="none"/>
+<path d="M74,194 L100,194 L96,180 L78,180 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="87" cy="203" r="5" fill="#F2C46B" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="87" y1="194" x2="87" y2="198" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="150" y="264" width="46" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="206" y="258" width="60" height="20" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="228" y1="262" x2="244" y2="262" stroke="#E6D8C2" stroke-width="0.5"/>
+<text x="87" y="168" font-size="4.6" fill="#A2503B" text-anchor="middle">光：照出去</text>
+<text x="190" y="306" font-size="4.6" fill="#6E6459" text-anchor="middle">开灯：屋里每样东西都看得见——这就是「用其光」</text>
+<text x="24" y="340" font-size="5.2" fill="#4A5C55">二、复归其明：灯一关，屋子黑，灯还在</text>
+<rect x="56" y="366" width="268" height="118" fill="#EFE8D8" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M74,388 L100,388 L96,374 L78,374 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="87" cy="397" r="5" fill="#FBF6EC" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="87" y1="388" x2="87" y2="392" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="150" y="458" width="46" height="14" fill="#E6DDC9" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="206" y="452" width="60" height="20" fill="#E6DDC9" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="151" y="426" font-size="4.5" fill="#8A7E70">东西还在这儿，只是看不清了</text>
+<text x="110" y="362" font-size="4.6" fill="#4A5C55" text-anchor="middle">灯还在：这就是「明」</text>
+<text x="24" y="514" font-size="5.2" fill="#2F2A24">人最常见的病，是把「光」当成自己：光照到哪儿，人就以为自己在哪儿。</text>
+<text x="24" y="530" font-size="5.2" fill="#2F2A24">照得越远，人越散；「复归其明」就是：光收回来，人还在原处。</text>
+<text x="24" y="546" font-size="5.2" fill="#4A5C55">「袭」是左衽袍，一层层穿上：那件「常」，是要天天穿，穿到长在身上。</text>
+<line x1="24" y1="564" x2="338" y2="564" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="572" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="588" font-size="6.0" fill="#2F2A24" text-anchor="middle">光是照东西的，明是那个照本身；</text>
+<text x="190" y="600" font-size="6.0" fill="#4A5C55" text-anchor="middle">光一直在外面，人就一直在外面。</text>
+<line x1="20" y1="626" x2="360" y2="626" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="640" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="656" font-size="8.4" fill="#2F2A24">光是照东西的，明是那个照本身；光一直在外面，人就一直在外面。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、用其光，复归其明：光和明不是一回事」</i><b>一盏灯</b>读图一句：光是照东西的，明是那个照本身；光一直在外面，人就一直在外面。</figcaption>
+</figure>
+<h2 id="十一无遗身殃是为袭常把那件常一层层穿上">十一、无遗身殃，是为袭常：把那件「常」一层层穿上</h2>
+<p><strong>「遗」，《说文》「亡也」——丢掉、留下。</strong></p>
+<p><strong>「无遗身殃」：不给自己留下那个殃。</strong></p>
+<p><strong>而「殃」是怎么留下的？是光出去不回来，一点点把人拽散，散到某一天，回不来了。</strong></p>
+<p><strong>「袭」，《说文》「左衽袍也」——一件衣襟向左的袍子。</strong></p>
+<p><strong>而《仪礼·士丧礼》的「袭」，是给死者一层层穿衣的那道礼。</strong></p>
+<p><strong>老子拿这个字说「袭常」：那件「常」，是要一层层穿上的。</strong></p>
+<p><strong>一件衣服穿上，不是一次的动作，是每天的动作；穿到后来，它就成了你身上的一层。</strong></p>
+<p><strong>所以「袭常」不是「懂得了常道」，是「把常道穿在身上，穿到脱不下来」。</strong></p>
+<p><strong>这就是本章最后落下的那个字：常。</strong></p>
+<p>一句分辨：<strong>「袭」是穿衣，一层层穿上；「袭常」不是懂，是穿到长在身上。</strong></p>
+<hr />
+<h2 id="十二专题辨析知子守母与知雄守雌差在哪儿">十二、专题辨析：知子守母与知雄守雌，差在哪儿</h2>
+<p><strong>这一节是本章必须单独立起来的一处，因为两个词长得太像，常被当成一回事。</strong></p>
+<p><strong>一、先说相同的地方。</strong></p>
+<p><strong>两者同出一个「反」：都是知道了外面那一头，然后往里退。</strong></p>
+<p><strong>「知雄守雌」：知道雄的那条路，退到雌那头。</strong><br />
+<strong>「知子守母」：知道子的全部，退到母那里。</strong></p>
+<p><strong>都是「知道了，退回去」。这是它们共同的手势。</strong></p>
+<p><strong>二、再说不同的地方：它们退的「那一端」，不在同一个层级上。</strong></p>
+<p><strong>雄与雌，是同一层的两端。</strong></p>
+<p><strong>两个都在「子」这一层里：一个是硬的子，一个是软的子；一个是显的子，一个是藏的子。</strong></p>
+<p><strong>所以「知雄守雌」是横着退：从这一端，退到另一端。</strong></p>
+<p><strong>而母与子，不是同一层。</strong></p>
+<p><strong>母不是「更软的子」，母是子生出来的那个来处；子里的雄雌、黑白、荣辱、美恶，全都在子里。</strong></p>
+<p><strong>所以「知子守母」是竖着退：从这一整层，退到它下面的那一处。</strong></p>
+<p><strong>一个横退，一个竖退。这就是全部差别。</strong></p>
+<p><strong>三、横退的限度在哪儿？</strong></p>
+<p><strong>横退退到「雌」这一端，还在二元里。既然是二元的一端，它就还有一个「另一端」在。</strong></p>
+<p><strong>所以守雌的人，仍会有一个隐蔽的相：我在守雌。</strong></p>
+<p><strong>这个相很细，细到几乎看不见，可它确实在：一个人越是刻意「不争」，那份刻意本身就是争的一种。</strong></p>
+<p><strong>四、竖退为什么能出去？</strong></p>
+<p><strong>因为母不是任何一端。母是「两端还没分开」的那一处。</strong></p>
+<p><strong>退到那里，雄雌这对东西就不再是坐标了——不是选了雌，是连那把量雄雌的尺也放下了。</strong></p>
+<p><strong>这一层与第四十九章是同一件事：那把尺在自己手里。</strong></p>
+<p><strong>五、所以两者的关系是台阶，不是替换。</strong></p>
+<p><strong>知雄守雌是入门：先学会不往硬的那头撞。</strong><br />
+<strong>知子守母是归宿：连「软的那头」也不站。</strong></p>
+<p><strong>一句话：守雌是在两端里选一端，守母是退出这两端。</strong></p>
+<p><strong>六、这里要挡一手，否则容易读成「守雌没用」。</strong></p>
+<p><strong>守雌极有用。它是唯一能走的路：一个还没学会不争的人，直接谈「守母」，多是嘴上守母、身上还在争。</strong></p>
+<p><strong>台阶不是错的，台阶只是台阶。</strong></p>
+<p>一句分辨：<strong>守雌是横着退一步，守母是竖着退一层；横退还在两张牌里选一张，竖退是把牌放下。</strong></p>
+<hr />
+<h2 id="十三闭环的形状一条出去的路一条回来的路">十三、闭环的形状：一条出去的路，一条回来的路</h2>
+<p><strong>本章的骨架，可以画成一条线（本书不用图，用这一串箭头）：</strong></p>
+<p><strong>始／母（无）→ 子（有，万象）→ 复守其母（回到无）→ 没身不殆。</strong></p>
+<p><strong>而这条路有两个岔口：</strong></p>
+<p><strong>一处叫「塞兑闭门」：口一收，门一闭，人就在回来的那半圈上——终身不勤。</strong><br />
+<strong>一处叫「开兑济事」：口一开，事一多，人就在出去的那半圈上，越走越远——终身不救。</strong></p>
+<p><strong>后半段是三样收尾：见小（看得早）、守柔（不变硬）、用光归明（光收回来）。</strong></p>
+<p><strong>三样都做完，就是「无遗身殃」，就是「袭常」。</strong></p>
+<p><strong>注意这条线是不对称的：出去的那半圈，一步不用你走，它自己会走；回来的那半圈，每一步都要你自己迈。</strong></p>
+<p>一句分辨：<strong>出去是顺水，回来是逆水；本章全部功夫，都在逆水那半圈上。</strong></p>
+<hr />
+<h2 id="十四与第二十至五十一章的闭环">十四、与第二十至五十一章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其在外</th>
+<th>其在内</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>子</td>
+<td>万象、分别、光</td>
+<td>——</td>
+</tr>
+<tr class="even">
+<td>母</td>
+<td>——</td>
+<td>虚冲、本明</td>
+</tr>
+<tr class="odd">
+<td>塞兑</td>
+<td>收口</td>
+<td>不劳</td>
+</tr>
+<tr class="even">
+<td>开兑</td>
+<td>敞口、济事</td>
+<td>不止</td>
+</tr>
+<tr class="odd">
+<td>守柔</td>
+<td>——</td>
+<td>不变硬</td>
+</tr>
+<tr class="even">
+<td>袭常</td>
+<td>一层层穿上</td>
+<td>长在身上</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋，无有入无间。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。</p>
+<p>本章：<strong>兑为口，勤为劳，救为止，袭为袍；出去是天定的，回来是人做的。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·开兑</td>
+<td>一天开八个会、回三百条消息；到晚上停不下来，也不知道在忙什么</td>
+</tr>
+<tr class="even">
+<td>治流·济事</td>
+<td>一事未完又起一事；不是坏，是停不下，故「不救」</td>
+</tr>
+<tr class="odd">
+<td>体道·归明</td>
+<td>灯用完就关；事做完就收；口不多开，门不常敞</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-4">十五、儒道校准</h2>
+<p><strong>一、儒家在这条路上，站在「子」这一层做功夫。</strong></p>
+<p><strong>《论语·颜渊》「克己复礼」——克己，是把那个往外冲的自己收一收；复礼，是回到一个已经画好的框里。</strong></p>
+<p><strong>这是极好的功夫，可它的「母」是礼，不是道。</strong></p>
+<p><strong>二、分歧不在要不要回来，在回到哪儿。</strong></p>
+<p><strong>儒家回到礼：一个具体的、可以照着做的秩序。</strong><br />
+<strong>老子回到母：一个没有形状的来处。</strong></p>
+<p><strong>一个回到底，一个回到无底。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家因此就浅。</strong></p>
+<p><strong>礼是能穿的，道是不能穿的——一个能落到日子里，一个只能落到眼光里。</strong></p>
+<p><strong>《礼记·礼器》讲「礼之以少为贵」，那也是往「少」里收的。</strong></p>
+<p><strong>只是儒家的收，收到一个能行的度数；老子的收，收到没有度数。</strong></p>
+<p>一句收束：<strong>一个收到可以照着做，一个收到无从照着做；前者成规矩，后者成眼光。</strong></p>
+<hr />
+<h2 id="十六避坑要点-4">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把「始」与「母」读成同一个词。</strong> 始问从哪儿起，母问从谁来；<strong>一个向后看，一个向里看。</strong></li>
+<li><strong>把「复守其母」读成「原地不动」。</strong> 「复」是走回来——<strong>没出去过的，谈不上复。</strong></li>
+<li><strong>把「塞其兑」读成「闭目塞听」。</strong> 兑在《易》象为口；<strong>塞不是缝上，是不敞着。</strong></li>
+<li><strong>把「塞」与「闭」混成一个动作。</strong> 孔一个个塞，门一整扇闭；<strong>零碎的用堵，整片的用合。</strong></li>
+<li><strong>把「终身不勤」读成「不干活」。</strong> 「勤」训「劳」——<strong>一辈子不用那么劳，不是不劳动。</strong></li>
+<li><strong>把「终身不救」读成「没救了」。</strong> 「救」训「止」——<strong>一辈子停不下来。</strong></li>
+<li><strong>把「见小」读成「看得细」。</strong> 小是还没长成的那一点；<strong>见小是看得早。</strong></li>
+<li><strong>把「守柔」读成「保持软弱」。</strong> 柔是从木的「能曲能直」；<strong>守柔是不去把它变硬。</strong></li>
+<li><strong>把「光」与「明」读成一件事。</strong> 光是照东西的，明是那个照本身；<strong>光一直在外面，人就一直在外面。</strong></li>
+<li><strong>把「袭常」读成「懂得常道」。</strong> 「袭」是左衽袍，是丧礼中一层层穿衣——<strong>穿到长在身上，才叫袭。</strong></li>
+<li><strong>把「知雄守雌」与「知子守母」当成同义词。</strong> 一个横退，一个竖退；<strong>守雌还在两张牌里选一张，守母是把牌放下。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+塞其兑，是塞那个口，不是把感官整个封死。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+袭是左衽袍，一层套一层：把那件「常」天天穿上。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+从母到子是出去，从子到母是回来。</p>
+</blockquote>
+<h2 id="十七本章结语-4">十七、本章结语</h2>
+<p>这一章是全书的「回路」章。</p>
+<p><strong>前面十一章，一直在说「退」。本章第一次说清：退到哪儿。</strong></p>
+<p><strong>退到「雌」那一端，是退了一步，还在场子里；退到「母」那一处，是退出了场子。</strong></p>
+<p><strong>而这条回路上，老子把功夫拆成三样很小的动作：</strong></p>
+<p><strong>嘴收一收（塞兑），门合一合（闭门），光收回来（归明）。</strong></p>
+<p><strong>三样都很小，小到不像功夫。</strong></p>
+<p><strong>可它们合起来，就是那个「袭」：一件衣服，一天穿一次，穿到脱不下来。</strong></p>
+<p>一句收束：<strong>这一章不教你走远，教你回来；回来不是回头一步，是回到那个没有方向的地方。</strong></p>
+<hr />
+<h2 id="本章金句-51">本章金句</h2>
+<blockquote>
+<p>母生子，是天道；子归母，是功夫；本章讲的，就是这后半圈。</p>
+<p>「兑」是口，「袭」是袍，「救」是止；三个字，一个在收口，一个在穿衣，一个在刹车。</p>
+<p>「救」是止，「袭」是穿；一个在刹车，一个在穿衣，都落在同一个字上：常。</p>
+<p>「始」问的是从哪儿起，「母」问的是从谁那儿来；一个向后看，一个向里看。</p>
+<p>「复」是走回来，不是停下来；没出去过的，谈不上复。</p>
+<p>「不救」不是没人救，是停不下来；一个停不下来的人，救也救不了。</p>
+<p>「见小」不是看得细，是看得早；早一步看见，比细十倍看见有用。</p>
+<p>柔不是软，是能曲能直；守柔不是守住软，是不去把它变硬。</p>
+<p>光是照东西的，明是那个照本身；光一直在外面，人就一直在外面。</p>
+<p>「袭」是穿衣，一层层穿上；「袭常」不是懂，是穿到长在身上。</p>
+<p>守雌是横着退一步，守母是竖着退一层；横退还在两张牌里选一张，竖退是把牌放下。</p>
+<p>出去是顺水，回来是逆水；本章全部功夫，都在逆水那半圈上。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>塞其兑，是塞那个口。</td></tr>
+<tr class="even"><td>行</td><td>今天少开一个入口。</td></tr>
+<tr class="odd"><td>归</td><td>袭常，是把那件「常」穿在身上。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-51">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（结合图示）</strong></p>
+<p>图示把本章梳理成一条双向闭环通路：无（母）化生有（子），是无中生有的正向生化；知子之后折返守母，是修持的逆向归元之路。</p>
+<p>五十一章讲大道向外生化万物；本章给出体道的完整循环路径：</p>
+<p>从无（母，本源虚道）生出有（子，万象有形），这是万物自然演化；而体道者的功课，就是看懂所有有形万象之后，重新回守虚的本源。</p>
+<p>图中两条路径对照清晰：</p>
+<p>✅ 塞兑闭门：收敛向外通道，守住母（无），终身不勤，没身不殆</p>
+<p>❌ 开兑济事：向外攀缘追逐，沉落在子（有），终身不救</p>
+<p>后半段「见小、守柔、用光归明」，是守母功夫的细化：向外起照见的智慧之光，但是不滞留在“有”的物象，最后回归内在本明、归元，不留灾殃，承袭恒常大道。</p>
+<p>天下万物的开端，就是化生万物的母体大道（无）。把握住母体本源，就能看懂它化生出来的万千物象（有）；看懂万象之后，依然回头安守本源，终身没有危殆。</p>
+<p>两条道路泾渭分明：闭塞感官向外攀缘的通道、守住虚母，心神不耗；不断打开感官、助长向外造作，就会困在有形之中难以救拔。</p>
+<p>能够察见幽微先兆，是明；安守柔弱虚位，是真强。可以启用向外照见的智慧之光，但最终收摄回归内在本明，归于本源，不给自身招来灾患，这就是承袭恒常大道。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>天下有始，以为天下母</p>
+<p>始、母，对应图示左侧【无】，是虚冲的道体，还没有分化出有形边界，是一切物象生发的源头，对应51章“道生之”。</p>
+<p>万物从这个虚妙本源之中生发，也就是图中标注的无中生有。</p>
+<p>既得其母，以知其子；既知其子，复守其母，没身不殆</p>
+<p>子，对应图示右侧【有】，是从母体化生而出、带有边界的万事万物、外在现象。</p>
+<p>图示的循环链路：得其母 → 知其子；知其子 → 复守其母 → 没身不殆。</p>
+<p>第一层：抓住本源，就能理解万象运行的法则，不必向外逐物求索；</p>
+<p>第二层是本章核心闭环：见过万象，而不滞留万象。</p>
+<p>我们可以认知、使用一切“有”，但是心的根基不落在有形边界上，持续回守虚母，才能够长久安稳、没有倾覆危殆。</p>
+<p>只知子、忘其母，就是单向的“无中生有”之后一去不返，持续向外驰求、执有耗神；</p>
+<p>知子守母，才是双向闭环：由无生有，复有归无。</p>
+<p>塞其兑，闭其门，终身不勤。开其兑，济其事，终身不救</p>
+<p>这两句是两条路径的对照，图示直接把两句分别锚定在【无】和【有】两端：</p>
+<ul>
+<li><p>塞其兑，闭其门，终身不勤：兑是感官孔窍，眼耳鼻舌身；门是欲望心念向外攀缘的关口。不是隔绝世界、闭目塞听，而是不再任由感官自动向外抓取、筑造二元分别的边界。安守母、安守虚，心神不会无休止向外劳苦耗散。</p></li>
+<li><p>开其兑，济其事，终身不救：放开感官，主动助长一件又一件向外追逐的事务，不断加固“有”的边界。单向向外，有去无回，习气层层固结，生机持续外泄，很难收摄回来。</p></li>
+</ul>
+<p>图示的对照提示：塞兑闭门，是守母的实操；开兑济事，是沉落于子、迷失本源。</p>
+<p>见小曰明，守柔曰强</p>
+<p>承接守母的功夫。</p>
+<p>见小：小，是隐微、尚未固化成形的征兆，处在有无之间，还没有变成粗大显相。常人只能看见已经成型、边界清晰的“大”、看得见的有形之物；能观幽微，才是本源之明。</p>
+<p>守柔：柔就是虚、不固化、不坚硬对抗，弱者道之用。不是软弱无力，是不把自己凝固成刚性的边界靶子（对照50章无死地）。</p>
+<p>这一步，是“知其子”的时候，依然保有回到母的觉察；此处的守柔，正是二十八章“知雄守雌”同层级的处世修身功夫。</p>
+<p>用其光，复归其明，无遗身殃；是为袭常</p>
+<p>图示链路：见小曰明、守柔曰强 → 用其光 → 复归其明 → 无遗身殃（归元）。</p>
+<p>光：向外投射、分辨万象的智慧，用来认知“子”、认知万物；</p>
+<p>明：内在寂静、本自具足的本源光明，也就是母、无。</p>
+<p>关键：光可以起作用，但不可流连在外。</p>
+<p>用光是应物；复归其明是归元。智慧启用之后，及时收摄，不黏着在物象边界之上，不单向向外狂奔，就不会给自己招灾。</p>
+<p>袭常：承袭恒常不变的大道，持续守住这个有无往返的闭环，不再断裂。</p>
+<p><strong>核心专题辨析：知子守母 VS 知雄守雌（本章重要延伸，融入全书体系）</strong></p>
+<p>知雄守雌（二十八章）：知其雄，守其雌，为天下溪</p>
+<p>知子守母（五十二章）：既知其子，复守其母</p>
+<p>二者底层同出于老子“反”的思维，同是对治世人向外执取的习气，但是层级、面向截然不同，不可混为一谈：</p>
+<p>知雄守雌：现象二元之内的取舍功夫</p>
+<p>雄、雌，是同一层现象界的二元对待，二者都属于“子”、属于“有”的范畴。</p>
+<p>雄，代表刚健、彰显、争夺、强势；雌，代表柔弱、含藏、处下、承接。</p>
+<p>知雄：看透刚强争胜的运作逻辑与隐患；守雌：看懂雄的路径之后，主动安守柔弱处下一端，不落入刚强偏失。</p>
+<p>它的边界，仍然在二元对立里面，是「知一端，守对端」，是入门的修身、处世功夫。</p>
+<p>知雄守雌，可以做到不争、处柔，但仍有可能执着在“我要守雌、我要柔弱”这个相上，依然没有跳出物象，尚未抵达本源。</p>
+<p>知子守母：超越二元、回归本源的归元功夫</p>
+<p>母、子，不是平级对立，是本源和显化的纵向关系。</p>
+<p>母，是虚、无、道体，一切二元分别尚未生发；子，是全部万象，雄雌、黑白、荣辱、美恶所有对待，全都包含在“子”之中。</p>
+<p>知子：看透一切二元现象、所有对立的运化；守母：不落脚在任何一个二元端点，直接回守生出全部对待的虚寂本源。</p>
+<p>它跳出了雄雌这类二元对子，完成「知一切对待之相，守生出对待的本源」。</p>
+<p>递进关系</p>
+<p>知雄守雌，是走向知子守母的台阶；守雌，不等于守母。</p>
+<p>守柔、守雌，是路上的方便功夫；知子守母、用光归明，才是功夫最终的归处、袭常之本。</p>
+<ul>
+<li><p>知雄守雌：知道争强招损，主动选择低调不争；</p></li>
+<li><p>知子守母：看透争与不争都是物象，本心扎根虚寂本源，不争不是刻意表演的姿态，是本源本然的状态。</p></li>
+</ul>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>始 / 母：大道本源，虚冲之无，万物化生根基</p>
+<p>子：由道化生的有形万象、分别之有</p>
+<p>无中生有：图示核心逻辑，虚道显化有形万物</p>
+<p>没身不殆：终身守持本源，不陷入倾覆危殆</p>
+<p>兑：眼耳鼻舌身，向外感知的孔窍通道</p>
+<p>门：心念生欲、向外攀缘的关口</p>
+<p>勤：心神向外驰逐带来的耗损劳苦</p>
+<p>见小：察见幽微未显的先兆，洞察隐微</p>
+<p>守柔：安守虚柔，不固化、不坚硬对抗</p>
+<p>光：向外分辨万物的认知照见之用</p>
+<p>明：内在本源寂静本明</p>
+<p>无遗身殃（归元）：用完照见之功，回归虚母，不留祸患</p>
+<p>袭常：接续恒常大道，守住有无往返的闭环</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>本章由图示搭建出一套双向循环模型：大道为无、为母，自然向外生化，生出有形万象，也就是无中生有。</p>
+<p>体道之人，先要把握这个母体本源，才能够理解所有由它化生的物象；看懂万象之后，最重要的一步，是不滞留在有形万象之中，重新回守本源。能守住这个循环，终身安稳无危。</p>
+<p>落实在日常功夫上，分成两条截然不同的路：</p>
+<p>收敛感官攀缘的通道，不随外缘起取舍，安守虚母，心神不持续耗散；</p>
+<p>如果不断放开感官、助长向外追逐造作，单向沉落在有形物象之中，本源迷失，终究难以挽回。</p>
+<p>真正的明，不是见闻广博，而是能够看见幽微隐微的先兆；真正的强，不是争胜刚强，而是安守虚柔，不固化边界。这里的守柔，即是知雄守雌一类的对待功夫。</p>
+<p>我们可以启用智慧之光去观照万物、分辨万象，但这个照见只是功用，用毕必须收摄，回归内在本明、回归本源。做到这一点，就不会招来灾患，就是承袭恒常不变的大道。</p>
+<p>本章把“有无”模型落地成实修闭环：由无生有以应物，知有守无以归根。</p>
+<p>知雄守雌是在万象之中选柔、处下，是途中调心；知子守母，是越过所有二元对待，直守道母，是归宿。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：向外驰求知少，内照方明天道</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章于末句「袭常」从帛书（通行本一作「习常」），异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本作「塞其㙂」「终身不堇」「毋遗身央」「是谓袭常」；「㙂」读为「兑」，「堇」读为「勤」，「央」读为「殃」。<br />
+〔三〕他说：《说文解字》「复，往来也」「勤，劳也」「救，止也」「袭，左衽袍也」「柔，木曲直也」「遗，亡也」，见第三、五、七、九、十一节；《易·说卦》「兑为口」，见第二节；《仪礼·士丧礼》「袭」，见第二节；《论语·颜渊》「克己复礼」，见第十五节。<br />
+〔四〕内证：参本书第二十八章（知其雄，守其雌）、第三十三章（自知者明）、第四十三章（柔，木曲直）、第四十七章（户与门）、第四十九章（常心与尺）、第五十章（生生之厚）、第五十一章（道生德畜）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十七章｜以正治国</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch56.html" data-next="ch58.html"><h1 id="第五十七章以正治国">第五十七章｜以正治国</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十四章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+以正治国，以奇用兵，以无事取天下。
+</p>
+<p align="center">
+吾何以知其然哉？以此：
+</p>
+<p align="center">
+天下多忌讳，而民弥贫；
+</p>
+<p align="center">
+民多利器，国家滋昏；
+</p>
+<p align="center">
+人多伎巧，奇物滋起；
+</p>
+<p align="center">
+法令滋彰，盗贼多有。
+</p>
+<p align="center">
+故圣人云：我无为，而民自化；
+</p>
+<p align="center">
+我好静，而民自正；我无事，而民自富；
+</p>
+<p align="center">
+我无欲，而民自朴。
+</p>
+<hr />
+<h2 id="本章导读-56">本章导读</h2>
+<p>上一章讲一个人怎么把心口上那点东西磨掉。</p>
+<p><strong>这一章讲一个人管着一块地方的时候，怎么不添事。</strong></p>
+<p><strong>而这一章最要紧的三个字，本义各有一处锋：</strong></p>
+<p><strong>「正」从止——一只脚停在它该在的地方。</strong><br />
+<strong>「奇」，《说文》「异也，一曰不耦」——不耦，就是落单：没有配对的。</strong><br />
+<strong>「彰」从彡——彡是三撇毛，是画上去的花纹。</strong></p>
+<p><strong>所以「法令滋彰」不是「法令很多」，是「条文越画越花」。</strong></p>
+<p><strong>而「取」这个字，第四十八章立过：从又从耳，杀敌之后割左耳计功。</strong></p>
+<p><strong>本章说「以无事取天下」——同一个「取」字，前面加三个字，就把它从割耳朵变成了接过来。</strong></p>
+<p>一句分辨：<strong>正，是脚站定；奇，是落单的一手；无事，是不给自己加职分。</strong></p>
+<hr />
+<h2 id="本章章指-14">本章章指</h2>
+<p>以恒常平直的正道养护邦国民生；用兵属于迫不得已的权变奇谋；想要安定天下，核心在于无事，不妄起扰动、不强行塑造万民。我之所以确认这个法则，是看见一条普遍的反律：人为设立的禁令边界越多，百姓的生存空间越受挤压，愈发贫困；算计对抗的手段越多，邦国风气越昏扰；向外追逐浮华的智巧越多，猎奇奢异之物就不断滋生；法令条文越是细密严苛、彰显威慑，铤而走险的盗贼反而越多。所以圣人总结：我不凭主观意志造作干预，百姓顺着本然生机自相化育；我自心安守清静、不躁动求功，百姓自然归于端正；我不兴无端事端、不加扰攘，百姓自能富足；我不起贪欲、不向外追逐浮华占有，百姓自然回归质朴。</p>
+<hr />
+<h2 id="本章原文-56">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+以正治国，以奇用兵，以无事取天下。吾何以知其然哉？以此：天下多忌讳，而民弥贫；民多利器，国家滋昏；人多伎巧，奇物滋起；法令滋彰，盗贼多有。故圣人云：我无为，而民自化；我好静，而民自正；我无事，而民自富；我无欲，而民自朴。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：以正之邦，以畸用兵，以无事取天下。吾何以知其然也哉？夫天下多忌讳，而民弥贫；民多利器，而邦家兹昏；人多知，而奇物兹起；法物兹章，而盗贼多有。是以圣人之言曰：我无为也，而民自化；我好静，而民自正；我无事，民自富；我欲不欲，而民自朴。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「以正之邦」，「之」读为「治」。「畸」读为「奇」，与通行本同义。「邦家兹昏」，「兹」读为「滋」。「人多知」通行本作「人多伎巧」，义相足。「法物兹章」通行本作「法令滋彰」。末句帛书作「我欲不欲」，通行本作「我无欲」，帛书更近本义。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>以正治国，以奇用兵，以无事取天下——正是脚站定，奇是落单的一手。</td></tr>
+<tr class="even"><td>用</td><td>吾何以知其然哉？以此：天下多忌讳而民弥贫，民多利器而国家昏乱。</td></tr>
+<tr class="odd"><td>落</td><td>法令滋彰，盗贼多有——彰从彡，是三撇毛，条文越画越花；故圣人云：我无为而民自化。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：无事，是不给自己加职分。</p>
+<h2 id="一位置五十六章心内本章心外">一、位置：五十六章心内，本章心外</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言。</p>
+<p><strong>第五十六章是往内收：塞、闭、挫、解、和、同，六个动作全朝里。</strong></p>
+<p><strong>本章把这六个动作往外搬：搬到一个管着人的位置上。</strong></p>
+<p><strong>所以这不是「治国的办法」，是「同一个人，换了一个位置，动作没变」。</strong></p>
+<p><strong>第五十六章磨掉的是自己心口上的芒；本章要磨的，是自己手里那支笔的尖。</strong></p>
+<p>一句分辨：<strong>上一章把心口磨平，这一章把手里那支笔磨钝；磨的是同一个人。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一部刚铸出来的刑书一句什么才叫美">二、本章依托的社会背景：一部刚铸出来的刑书，一句「什么才叫美」</h2>
+<p><strong>一、这一章四句「而民弥贫」的排列，是有实事的。</strong></p>
+<p><strong>《左传·昭公六年》，前536年，郑国子产把刑法铸在鼎上，公布于众——这是中国第一部公开的成文法。</strong></p>
+<p><strong>晋国大夫叔向写信给他，反对得很激烈：</strong></p>
+<p><strong>「民知有辟，则不忌于上。」</strong></p>
+<p><strong>「辟」是法。「不忌于上」，就是不害怕上面了。</strong></p>
+<p><strong>叔向接着说：这样一来，「锥刀之末，将尽争之」——连针尖大的事，百姓都要跟你争个明白。</strong></p>
+<p><strong>「不忌」这两个字，正好落在本章的「忌讳」上。</strong></p>
+<p><strong>禁令一多，忌就废了；忌一废，争就起来。</strong></p>
+<p><strong>二、二十三年后，晋国自己也铸了刑鼎（前513年），孔子据说还叹了一句。</strong></p>
+<p><strong>两次铸刑书、一次铸刑鼎，是春秋末最硬的三件事。</strong></p>
+<p><strong>老子本章说的「法令滋彰，盗贼多有」，顶的就是这股浪。</strong></p>
+<p><strong>三、那个时代「利器」也不只是刀。</strong></p>
+<p><strong>本章的「利器」，第五十三章的「带利剑」，第三十六章的「国之利器不可以示人」——三处同一个词，三个层面：心机、佩饰、国家手段。</strong></p>
+<p>一句分辨：<strong>一部刑书铸出来，百姓第一次知道上面管到哪一步；「不忌于上」四个字，就是「忌讳」失效的那一天。</strong></p>
+<hr />
+<h2 id="三核心词专释十二组一张表-1">三、核心词专释：十二组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>正</td>
+<td>从止，脚停在该在处</td>
+<td>平直恒常</td>
+</tr>
+<tr class="even">
+<td>奇</td>
+<td>「异也，一曰不耦」</td>
+<td>落单的一手</td>
+</tr>
+<tr class="odd">
+<td>取</td>
+<td>「捕取也」，从又从耳</td>
+<td>本章的「取」是不割</td>
+</tr>
+<tr class="even">
+<td>忌讳</td>
+<td>忌，「憎恶也」；讳，回避</td>
+<td>心里的憎，嘴上的避</td>
+</tr>
+<tr class="odd">
+<td>弥</td>
+<td>益、更加</td>
+<td>越管越穷</td>
+</tr>
+<tr class="even">
+<td>利器</td>
+<td>「铦也」</td>
+<td>算计、手段</td>
+</tr>
+<tr class="odd">
+<td>伎巧</td>
+<td>智巧</td>
+<td>向外炫的工</td>
+</tr>
+<tr class="even">
+<td>奇物</td>
+<td>猎奇之物</td>
+<td>攀比的样板</td>
+</tr>
+<tr class="odd">
+<td>彰</td>
+<td>从彡，画上去的花</td>
+<td>条文越画越花</td>
+</tr>
+<tr class="even">
+<td>滋</td>
+<td>更加、生出</td>
+<td>越长越多</td>
+</tr>
+<tr class="odd">
+<td>自化</td>
+<td>自己长</td>
+<td>不靠人捏</td>
+</tr>
+<tr class="even">
+<td>朴</td>
+<td>「木素也」</td>
+<td>没上漆的那块木</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「奇」「彰」「取」三行。</strong></p>
+<p><strong>「奇」不只是「怪」，还有一个义项：不耦，落单。</strong></p>
+<p><strong>「彰」从彡，是三撇毛——画花纹。</strong></p>
+<p><strong>「取」有本义，是割耳朵。</strong></p>
+<p>一句分辨：<strong>奇是落单的一手，彰是画上去的花，取是割下来的耳；三个字，都在刀口上。</strong></p>
+<hr />
+<h2 id="四以正治国正从止是一只脚停住">四、以正治国：正从止，是一只脚停住</h2>
+<p><strong>「正」从止，本书在第三十七章立过：止是脚。</strong></p>
+<p><strong>所以「正」的画面很简单：一个人站住，脚落在它该落的地方。</strong></p>
+<p><strong>这个字里没有「正确」的意思——先秦的「正」首先是「不偏、不歪、不移动」。</strong></p>
+<p><strong>所以「以正治国」不是「用正确的办法治国」，是「站住」。</strong></p>
+<p><strong>站住的意思很具体：不改令，不折腾，不朝令夕改。</strong></p>
+<p><strong>第五十三章的台阶，是一年比一年高；本章的「正」，是那个高度定下来，不再往上加。</strong></p>
+<p>一句分辨：<strong>正不是对，是不动；一个政策最大的德，是明年还是它。</strong></p>
+<hr />
+<h2 id="五以奇用兵奇是落单的那一手">五、以奇用兵：奇是落单的那一手</h2>
+<p><strong>「奇」，《说文》「异也，一曰不耦」。</strong></p>
+<p><strong>「不耦」，就是没有配对的、单数。</strong></p>
+<p><strong>所以「奇」在兵家那里，从来指的不是「奇怪」，是「不按常规配对的打法」：别人出正，你出偏；别人两路，你一路。</strong></p>
+<p><strong>老子把它放在第二句，位置很讲究：</strong></p>
+<p><strong>正，是长久站着；奇，是偶尔跳一下。</strong><br />
+<strong>站着是本，跳一下是权。</strong></p>
+<p><strong>而这一句最要紧的，是它后面没说的话：</strong></p>
+<p><strong>跳一下可以，别跳成常态。</strong></p>
+<p><strong>第二十八章讲「知雄守雌」：知道雄那一手，守着雌那一面。本章就是那一句在一个国君身上的样子：会用奇，但不靠奇。</strong></p>
+<p><strong>第三十章讲「不得已」：兵是不得已。</strong></p>
+<p><strong>本章的「奇」，正是那个「不得已」的具体形态。</strong></p>
+<p>一句分辨：<strong>奇是落单的一手；会用，但不能落单成习惯。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="57" data-stem="ch57b-yi-shuang-shou-tao">
+<svg viewBox="0 0 380 634" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以奇用兵：奇，《说文》「不耦」——落单的一手" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="634" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 七 章 · 奇</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一双手套</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">奇是落单的一手，会用，不能落单成习惯。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「奇」，《说文》「异也，一曰不耦」——不耦，就是落单：没有配对的。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">一双手套，平时是两只；出手的时候，只戴一只。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、出手：取一只，用一下</text>
+<rect x="40" y="236" width="62" height="36" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="51" y="242" width="14" height="24" rx="5" stroke="#DCCBB0" stroke-width="1" fill="#FBF6EC"/>
+<line x1="54.5" y1="243" x2="54.5" y2="250" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="58" y1="243" x2="58" y2="250" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="61.5" y1="243" x2="61.5" y2="250" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<ellipse cx="48.5" cy="257" rx="3" ry="4.6" stroke="#DCCBB0" stroke-width="1" fill="#FBF6EC"/>
+<rect x="79" y="242" width="14" height="24" rx="5" stroke="#DCCBB0" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<line x1="82.5" y1="243" x2="82.5" y2="250" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="86" y1="243" x2="86" y2="250" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="89.5" y1="243" x2="89.5" y2="250" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<ellipse cx="76.5" cy="257" rx="3" ry="4.6" stroke="#DCCBB0" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<text x="71" y="280" font-size="4.2" fill="#8A8078" text-anchor="middle">盒里还剩一只</text>
+<rect x="143" y="210" width="14" height="24" rx="5" stroke="#A2503B" stroke-width="1" fill="#FBF6EC"/>
+<line x1="146.5" y1="211" x2="146.5" y2="218" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="150" y1="211" x2="150" y2="218" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="153.5" y1="211" x2="153.5" y2="218" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<ellipse cx="140.5" cy="225" rx="3" ry="4.6" stroke="#A2503B" stroke-width="1" fill="#FBF6EC"/>
+<line x1="96" y1="234" x2="138" y2="218" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<text x="170" y="210" font-size="4.8" fill="#A2503B">取出去：只戴一只</text>
+<text x="170" y="222" font-size="4.5" fill="#6E6459">打完了，手要还回来</text>
+<text x="190" y="280" font-size="4.6" fill="#6E6459" text-anchor="middle">兵是迫不得已的那一手</text>
+<text x="24" y="306" font-size="5.2" fill="#4A5C55">二、成常：两只都取走，盒子就空了</text>
+<rect x="40" y="390" width="62" height="36" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="51" y="396" width="14" height="24" rx="5" stroke="#DCCBB0" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<line x1="54.5" y1="397" x2="54.5" y2="404" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="58" y1="397" x2="58" y2="404" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="61.5" y1="397" x2="61.5" y2="404" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<ellipse cx="48.5" cy="411" rx="3" ry="4.6" stroke="#DCCBB0" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<rect x="79" y="396" width="14" height="24" rx="5" stroke="#DCCBB0" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<line x1="82.5" y1="397" x2="82.5" y2="404" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="86" y1="397" x2="86" y2="404" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="89.5" y1="397" x2="89.5" y2="404" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="2 2"/>
+<ellipse cx="76.5" cy="411" rx="3" ry="4.6" stroke="#DCCBB0" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<text x="71" y="434" font-size="4.2" fill="#8A8078" text-anchor="middle">盒里一只也没有</text>
+<rect x="139" y="362" width="14" height="24" rx="5" stroke="#A2503B" stroke-width="1" fill="#FBF6EC"/>
+<line x1="142.5" y1="363" x2="142.5" y2="370" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="146" y1="363" x2="146" y2="370" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="149.5" y1="363" x2="149.5" y2="370" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<ellipse cx="136.5" cy="377" rx="3" ry="4.6" stroke="#A2503B" stroke-width="1" fill="#FBF6EC"/>
+<rect x="165" y="362" width="14" height="24" rx="5" stroke="#A2503B" stroke-width="1" fill="#FBF6EC"/>
+<line x1="168.5" y1="363" x2="168.5" y2="370" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="172" y1="363" x2="172" y2="370" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<line x1="175.5" y1="363" x2="175.5" y2="370" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<ellipse cx="162.5" cy="377" rx="3" ry="4.6" stroke="#A2503B" stroke-width="1" fill="#FBF6EC"/>
+<text x="159" y="404" font-size="4.6" fill="#A2503B" text-anchor="middle">两只都戴出去</text>
+<text x="159" y="416" font-size="4.6" fill="#A2503B" text-anchor="middle">＝把奇当常</text>
+<text x="159" y="428" font-size="4.6" fill="#4A5C55" text-anchor="middle">＝以兵治国</text>
+<text x="190" y="450" font-size="4.6" fill="#6E6459" text-anchor="middle">会用，但不能落单成习惯——习惯就成常了</text>
+<text x="24" y="464" font-size="5.2" fill="#2F2A24">「奇」是不耦，是落单：没有配对的。</text>
+<text x="24" y="480" font-size="5.0" fill="#2F2A24">兵戈起于对立，是二元激化之后的应急，属于不得已的那一手。</text>
+<text x="24" y="496" font-size="5.2" fill="#4A5C55">知雄守雌：知道那一手怎么用，绝不把它当日子过。</text>
+<line x1="24" y1="514" x2="338" y2="514" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="522" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="538" font-size="6.0" fill="#2F2A24" text-anchor="middle">奇是落单的一手；会用，但不能落单成习惯。</text>
+<text x="190" y="550" font-size="5.2" fill="#4A5C55" text-anchor="middle">无事是宗旨，正是常轨，奇只是兜底。</text>
+<line x1="20" y1="576" x2="360" y2="576" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="590" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="606" font-size="8.4" fill="#2F2A24">奇是落单的一手；会用，但不能落单成习惯。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、以奇用兵：奇是落单的那一手」</i><b>一双手套</b>读图一句：奇是落单的一手；会用，但不能落单成习惯。</figcaption>
+</figure>
+<h2 id="六以无事取天下这个取字前面加了三个字">六、以无事取天下：这个「取」字，前面加了三个字</h2>
+<p><strong>「取」，《说文》「捕取也」——从又从耳。</strong></p>
+<p><strong>第四十八章讲过：古代战时杀敌，割左耳计功，那只耳朵叫「馘」。</strong></p>
+<p><strong>所以「取」这个字，本来带血。</strong></p>
+<p><strong>而本章说「以无事取天下」。</strong></p>
+<p><strong>同一个「取」，前面加了「无事」两个字（连起来是三个字），意思就反过来了：</strong></p>
+<p><strong>不是去割，是让它自己过来。</strong></p>
+<p><strong>「取天下」不是夺政权。第五十四章讲过渗上去的路：身、家、乡、邦、天下——不是爬上去的，是渗过去的。</strong></p>
+<p><strong>这里也一样：天下不是拿下来的，是归过来的。</strong></p>
+<p><strong>第三十五章讲「执大象，天下往」：往，是别人走过来。</strong></p>
+<p>一句分辨：<strong>同一个「取」字，带刀是割，带「无事」是接；刀口还在，只是翻过去了。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="57" data-stem="ch57a-yi-zhi-jiao">
+<svg viewBox="0 0 380 634" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以正治国：正从止，是一只脚停在它该在的地方" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="634" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 七 章 · 正</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只脚</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">以正治国，以奇用兵，以无事取天下。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「正」从止——止就是脚趾，正的本义是「一只脚停在它该在的地方」。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以正不是「对」，是不动：脚不乱换地方，那个地方才立得住。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、脚乱换地方：换个地方，就换一套说法</text>
+<line x1="24" y1="262" x2="246" y2="262" stroke="#2F2A24" stroke-width="1"/>
+<path d="M57,230 C55,240 56,251 62,256 C68,260 74,252 75,240 C76,231 72,225 65,225 C60,225 58,226 57,230 Z" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="60" cy="222" r="2.3" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="64.5" cy="219" r="2.0" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="68.5" cy="220" r="1.7" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="72" cy="223" r="1.5" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<path d="M115,230 C113,240 114,251 120,256 C126,260 132,252 133,240 C134,231 130,225 123,225 C118,225 116,226 115,230 Z" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="118" cy="222" r="2.3" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="122.5" cy="219" r="2.0" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="126.5" cy="220" r="1.7" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="130" cy="223" r="1.5" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<path d="M173,230 C171,240 172,251 178,256 C184,260 190,252 191,240 C192,231 188,225 181,225 C176,225 174,226 173,230 Z" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+<circle cx="176" cy="222" r="2.3" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="180.5" cy="219" r="2.0" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="184.5" cy="220" r="1.7" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<circle cx="188" cy="223" r="1.5" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3" fill="none"/>
+<line x1="58" y1="200" x2="118" y2="200" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="120" y1="206" x2="176" y2="206" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<text x="140" y="190" font-size="4.8" fill="#A2503B" text-anchor="middle">年年换新法</text>
+<text x="66" y="276" font-size="4.6" fill="#6E6459">三个规矩，三只脚，哪一只都不常</text>
+<text x="24" y="302" font-size="5.2" fill="#4A5C55">二、脚站定：同一个地方，明年还是它</text>
+<line x1="24" y1="418" x2="246" y2="418" stroke="#2F2A24" stroke-width="1"/>
+<path d="M103,386 C101,396 102,407 108,412 C114,416 120,408 121,396 C122,387 118,381 111,381 C106,381 104,382 103,386 Z" stroke="#4A5C55" stroke-width="1" fill="#EFE6D4"/>
+<circle cx="106" cy="378" r="2.3" stroke="#4A5C55" stroke-width="0.8" fill="#EFE6D4"/>
+<circle cx="110.5" cy="375" r="2.0" stroke="#4A5C55" stroke-width="0.8" fill="#EFE6D4"/>
+<circle cx="114.5" cy="376" r="1.7" stroke="#4A5C55" stroke-width="0.8" fill="#EFE6D4"/>
+<circle cx="118" cy="379" r="1.5" stroke="#4A5C55" stroke-width="0.8" fill="#EFE6D4"/>
+<text x="150" y="392" font-size="4.8" fill="#4A5C55">同一只脚，同一个地方</text>
+<text x="150" y="404" font-size="4.5" fill="#6E6459">一笔不动，百姓才敢照着过日子</text>
+<line x1="52" y1="356" x2="212" y2="356" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="64" y1="352" x2="64" y2="360" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="64" y="347" font-size="4.2" fill="#6E6459" text-anchor="middle">去</text>
+<line x1="108" y1="352" x2="108" y2="360" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="108" y="347" font-size="4.2" fill="#6E6459" text-anchor="middle">今</text>
+<line x1="152" y1="352" x2="152" y2="360" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="152" y="347" font-size="4.2" fill="#6E6459" text-anchor="middle">明</text>
+<line x1="196" y1="352" x2="196" y2="360" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="196" y="347" font-size="4.2" fill="#6E6459" text-anchor="middle">后</text>
+<line x1="112" y1="364" x2="112" y2="374" stroke="#4A5C55" stroke-width="0.9" stroke-dasharray="3 3"/>
+<text x="220" y="358" font-size="4.6" fill="#4A5C55">年年都落这一处</text>
+<text x="112" y="434" font-size="4.6" fill="#6E6459" text-anchor="middle">四个年头，都落在这一处</text>
+<text x="24" y="462" font-size="5.2" fill="#2F2A24">「正」从止，止是脚趾：一只脚停在它该在的地方。</text>
+<text x="24" y="478" font-size="5.2" fill="#2F2A24">所以正不是「对」，是不动；一个政策最大的德，是明年还是它。</text>
+<text x="24" y="494" font-size="5.0" fill="#4A5C55">朝令夕改的地方，不是百姓不听话，是脚没有地方可落。</text>
+<line x1="24" y1="512" x2="338" y2="512" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="520" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="536" font-size="6.0" fill="#2F2A24" text-anchor="middle">正，是脚站定；奇，是落单的一手；</text>
+<text x="190" y="548" font-size="6.0" fill="#4A5C55" text-anchor="middle">无事，是不给自己加职分。</text>
+<line x1="20" y1="574" x2="360" y2="574" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="588" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="604" font-size="8.4" fill="#2F2A24">正，是脚站定；一个政策最大的德，是明年还是它。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「六、以无事取天下：这个「取」字，前面加了三个字」</i><b>一只脚</b>读图一句：正，是脚站定；一个政策最大的德，是明年还是它。</figcaption>
+</figure>
+<h2 id="七天下多忌讳而民弥贫忌和讳是两件事">七、天下多忌讳，而民弥贫：忌和讳，是两件事</h2>
+<p><strong>「忌」，《说文》「憎恶也」——心里不喜欢。</strong><br />
+<strong>「讳」，是嘴上避开不说。</strong></p>
+<p><strong>所以「忌讳」是两层：心里先憎，嘴上再避。</strong></p>
+<p><strong>而这两层都是在上者设的：他不喜欢什么，就规定什么不许说、不许做。</strong></p>
+<p><strong>「弥」是「更加」：越设越多，越管越穷。</strong></p>
+<p><strong>这一句的机理，叔向那封信说透了：「民知有辟，则不忌于上」——</strong></p>
+<p><strong>百姓一旦知道上面管到哪一步，那股「不敢」就没了，剩下的只有「怎么绕」。</strong></p>
+<p><strong>于是百姓把力气从种地转到绕规矩上；力气一转，田就荒。</strong></p>
+<p><strong>这也正是第五十三章那幅画：台阶越高，田越荒。</strong></p>
+<p>一句分辨：<strong>忌在心里，讳在嘴上；心里那点憎一旦写成条文，百姓就只剩下绕。</strong></p>
+<hr />
+<h2 id="八民多利器国家滋昏利器首先是算计">八、民多利器，国家滋昏：利器首先是算计</h2>
+<p><strong>「利」，《说文》「铦也」——锋利。</strong></p>
+<p><strong>所以「利器」本指锋利的家伙。而本章的「利器」，不只兵器：</strong></p>
+<p><strong>一切用来对付人的手段，都算：算计、提防、比较、留一手。</strong></p>
+<p><strong>这些手段有个共同点：都是「防别人」用的。</strong></p>
+<p><strong>人人都在防别人，就没有一个人在做事。</strong></p>
+<p><strong>「昏」是昏乱：不是乱打乱杀，是大家都糊里糊涂地耗着。</strong></p>
+<p><strong>第五十五章讲「心使气曰强」：一个人拿心去驱自己的气，是自损；</strong></p>
+<p><strong>一个国人人拿利器互相对着，是群体层面的「使气」——一样是耗。</strong></p>
+<p>一句分辨：<strong>利器是防人的家伙；人人都在防人，就没有人在做事。</strong></p>
+<hr />
+<h2 id="九人多伎巧奇物滋起巧是往外炫的工">九、人多伎巧，奇物滋起：巧是往外炫的工</h2>
+<p><strong>「伎」是技艺，「巧」是工巧。</strong></p>
+<p><strong>而这两个字在本章不是中性的：它们指那种「做出来给人看」的工。</strong></p>
+<p><strong>「奇物」：猎奇的东西。</strong></p>
+<p><strong>「滋起」：一件一件冒出来。</strong></p>
+<p><strong>这一句讲的是一条链：有人做出奇物 → 有人看见 → 有人要比 → 有人要买 → 有人要造更多。</strong></p>
+<p><strong>链子一旦转起来，人心就不在本处了。</strong></p>
+<p><strong>第四十七章讲「其出弥远，其知弥少」；第五十三章讲「服文采，带利剑，厌饮食」——</strong></p>
+<p><strong>本章的「奇物」，就是那条链子上的第一件。</strong></p>
+<p>一句分辨：<strong>奇物不是东西坏，是它一出现，就把人的眼睛带走了。</strong></p>
+<hr />
+<h2 id="十法令滋彰盗贼多有彰是画上去的花">十、法令滋彰，盗贼多有：彰是画上去的花</h2>
+<p><strong>「彰」从彡。彡，是三撇毛，画在器物上的纹。</strong></p>
+<p><strong>所以「彰」的本义不是「显明」，是「画得花」。</strong></p>
+<p><strong>你看这一句：法令滋彰——条文越写越细，越刻越花，越要挂在城门上给人看。</strong></p>
+<p><strong>而「盗贼多有」不是道德败坏，是一条很实在的算术：</strong></p>
+<p><strong>条文越细，可供违犯的条目越多；可供违犯的条目越多，越有人违犯。</strong></p>
+<p><strong>这不是说不要法，是说：法只能管手，管不了心。</strong></p>
+<p><strong>《礼记·缁衣》有一句几乎同义的话：</strong></p>
+<p><strong>「教之以政，齐之以刑，则民有遁心。」</strong></p>
+<p><strong>遁心，就是躲的心。</strong></p>
+<p><strong>法一严，躲的心就生；躲的心一生，法就要更严。</strong></p>
+<p>一句分辨：<strong>彰是画上去的花；条文画得越花，能踩的线就越多。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="57" data-stem="ch57c-yi-kuai-hua-pai">
+<svg viewBox="0 0 380 628" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="法令滋彰：彰从彡，是三撇毛，是画上去的花纹" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="628" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 七 章 · 彰</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一块木牌</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">法令滋彰，盗贼多有。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「彰」从彡——彡是三撇毛，是画上去的花纹；不是「法令很多」，是「条文越画越花」。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">花是画在木牌上的；木牌本来只有一条线，是给人踩的。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、素牌：一条刻线，脚踩得着</text>
+<line x1="24" y1="252" x2="250" y2="252" stroke="#2F2A24" stroke-width="1"/>
+<rect x="38" y="178" width="80" height="58" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="56" y1="236" x2="56" y2="252" stroke="#2F2A24" stroke-width="2"/>
+<line x1="100" y1="236" x2="100" y2="252" stroke="#2F2A24" stroke-width="2"/>
+<line x1="78" y1="184" x2="78" y2="230" stroke="#2F2A24" stroke-width="1.6"/>
+<path d="M169.55,225.3 C167.6,235.7 168.25,246.1 174.1,251.3 C180.6,255.2 185.8,247.4 187.1,235.7 C188.4,225.3 184.5,218.8 176.7,218.8 C172.15,218.8 170.85,220.1 169.55,225.3 Z" stroke="#4A5C55" stroke-width="0.9" fill="#EFE6D4"/>
+<circle cx="171.5" cy="215.55" r="2.4699999999999998" stroke="#4A5C55" stroke-width="0.7" fill="#EFE6D4"/>
+<circle cx="176.44" cy="212.95" r="2.08" stroke="#4A5C55" stroke-width="0.7" fill="#EFE6D4"/>
+<circle cx="180.6" cy="214.9" r="1.8199999999999998" stroke="#4A5C55" stroke-width="0.7" fill="#EFE6D4"/>
+<circle cx="183.98" cy="218.02" r="1.56" stroke="#4A5C55" stroke-width="0.7" fill="#EFE6D4"/>
+<text x="196" y="208" font-size="4.8" fill="#4A5C55">一条线：</text>
+<text x="196" y="220" font-size="4.5" fill="#6E6459">踩得着，看得懂</text>
+<text x="100" y="266" font-size="4.5" fill="#6E6459" text-anchor="middle">禁什么、许什么，一站就知道</text>
+<text x="24" y="292" font-size="5.2" fill="#A2503B">二、花牌：条文越画越花，人只剩绕</text>
+<rect x="38" y="324" width="80" height="58" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="56" y1="382" x2="56" y2="398" stroke="#2F2A24" stroke-width="2"/>
+<line x1="100" y1="382" x2="100" y2="398" stroke="#2F2A24" stroke-width="2"/>
+<line x1="50.0" y1="374" x2="54.5" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="54.6" y1="374" x2="59.1" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="59.2" y1="374" x2="63.7" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="69.0" y1="374" x2="73.5" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="73.6" y1="374" x2="78.1" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="78.2" y1="374" x2="82.7" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="88.0" y1="374" x2="92.5" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="92.6" y1="374" x2="97.1" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="97.2" y1="374" x2="101.7" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="107.0" y1="374" x2="111.5" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="111.6" y1="374" x2="116.1" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="116.2" y1="374" x2="120.7" y2="363" stroke="#A2503B" stroke-width="1"/>
+<line x1="50.0" y1="362" x2="54.5" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="54.6" y1="362" x2="59.1" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="59.2" y1="362" x2="63.7" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="69.0" y1="362" x2="73.5" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="73.6" y1="362" x2="78.1" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="78.2" y1="362" x2="82.7" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="88.0" y1="362" x2="92.5" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="92.6" y1="362" x2="97.1" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="97.2" y1="362" x2="101.7" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="107.0" y1="362" x2="111.5" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="111.6" y1="362" x2="116.1" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="116.2" y1="362" x2="120.7" y2="351" stroke="#A2503B" stroke-width="1"/>
+<line x1="50.0" y1="350" x2="54.5" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="54.6" y1="350" x2="59.1" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="59.2" y1="350" x2="63.7" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="69.0" y1="350" x2="73.5" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="73.6" y1="350" x2="78.1" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="78.2" y1="350" x2="82.7" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="88.0" y1="350" x2="92.5" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="92.6" y1="350" x2="97.1" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="97.2" y1="350" x2="101.7" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="107.0" y1="350" x2="111.5" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="111.6" y1="350" x2="116.1" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="116.2" y1="350" x2="120.7" y2="339" stroke="#A2503B" stroke-width="1"/>
+<line x1="50.0" y1="338" x2="54.5" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="54.6" y1="338" x2="59.1" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="59.2" y1="338" x2="63.7" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="69.0" y1="338" x2="73.5" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="73.6" y1="338" x2="78.1" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="78.2" y1="338" x2="82.7" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="88.0" y1="338" x2="92.5" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="92.6" y1="338" x2="97.1" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="97.2" y1="338" x2="101.7" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="107.0" y1="338" x2="111.5" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="111.6" y1="338" x2="116.1" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="116.2" y1="338" x2="120.7" y2="327" stroke="#A2503B" stroke-width="1"/>
+<line x1="78" y1="330" x2="78" y2="376" stroke="#DCCBB0" stroke-width="0.4" stroke-dasharray="2 3"/>
+<line x1="24" y1="398" x2="250" y2="398" stroke="#2F2A24" stroke-width="1"/>
+<line x1="28" y1="398" x2="39" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="49" y1="398" x2="60" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="70" y1="398" x2="81" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="91" y1="398" x2="102" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="112" y1="398" x2="123" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="133" y1="398" x2="144" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="154" y1="398" x2="165" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="175" y1="398" x2="186" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="196" y1="398" x2="207" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="217" y1="398" x2="228" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="238" y1="398" x2="249" y2="382" stroke="#A2503B" stroke-width="0.5"/>
+<path d="M169.55,352.3 C167.6,362.7 168.25,373.1 174.1,378.3 C180.6,382.2 185.8,374.4 187.1,362.7 C188.4,352.3 184.5,345.8 176.7,345.8 C172.15,345.8 170.85,347.1 169.55,352.3 Z" stroke="#2F2A24" stroke-width="0.9" fill="#F8F3E6"/>
+<circle cx="171.5" cy="342.55" r="2.4699999999999998" stroke="#2F2A24" stroke-width="0.7" fill="#F8F3E6"/>
+<circle cx="176.44" cy="339.95" r="2.08" stroke="#2F2A24" stroke-width="0.7" fill="#F8F3E6"/>
+<circle cx="180.6" cy="341.9" r="1.8199999999999998" stroke="#2F2A24" stroke-width="0.7" fill="#F8F3E6"/>
+<circle cx="183.98" cy="345.02" r="1.56" stroke="#2F2A24" stroke-width="0.7" fill="#F8F3E6"/>
+<line x1="178" y1="380" x2="178" y2="392" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="2 2"/>
+<text x="200" y="346" font-size="4.8" fill="#A2503B">线多了：</text>
+<text x="200" y="358" font-size="4.5" fill="#6E6459">一条都不敢踩</text>
+<text x="100" y="412" font-size="4.5" fill="#A2503B" text-anchor="middle">绕着走：绕到最后，就是铤而走险</text>
+<text x="24" y="438" font-size="5.2" fill="#2F2A24">「彰」从彡：三撇毛，是画上去的花。</text>
+<text x="24" y="454" font-size="4.8" fill="#2F2A24">木牌上本来只有一条线，那条线是给人踩的；画满了花，就没有一条清楚的线可踩。</text>
+<text x="24" y="470" font-size="4.6" fill="#4A5C55">人不是不怕法，是踩不到那条线；踩不到，就只剩下绕——绕到最后，就是铤而走险。</text>
+<line x1="24" y1="488" x2="338" y2="488" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="496" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="512" font-size="6.0" fill="#2F2A24" text-anchor="middle">彰是画上去的花；</text>
+<text x="190" y="524" font-size="5.2" fill="#4A5C55" text-anchor="middle">条文画得越花，能踩的线就越多。</text>
+<line x1="20" y1="550" x2="360" y2="550" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="564" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="580" font-size="8.4" fill="#2F2A24">彰是画上去的花；条文画得越花，能踩的线就越多。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、法令滋彰，盗贼多有：彰是画上去的花」</i><b>一块木牌</b>读图一句：彰是画上去的花；条文画得越花，能踩的线就越多。</figcaption>
+</figure>
+<h2 id="十一故圣人云四个我四个自">十一、故圣人云：四个「我」，四个「自」</h2>
+<p><strong>这四句是全章最要紧的结构，值得摊开看：</strong></p>
+<p><strong>我无为，而民自化。</strong><br />
+<strong>我好静，而民自正。</strong><br />
+<strong>我无事，而民自富。</strong><br />
+<strong>我无欲，而民自朴。</strong></p>
+<p><strong>四个「我」在前面，四个「自」在后面。</strong></p>
+<p><strong>而四对之间，没有任何动词连着——没有「教」「令」「劝」「奖」。</strong></p>
+<p><strong>这个句法本身就是答案：上面那四个「我」，只是把自己那一边收干净；下面那四个「自」，是它们自己发生的。</strong></p>
+<p><strong>而第四十九章讲过「自」：老子在「化」的前面加了一个「自」，就把教行变成了自长。</strong></p>
+<p><strong>本章是那一个字最完整的用法：四次，四个「自」。</strong></p>
+<p><strong>再往下一层：这四句和第五十四章的次第同构——</strong></p>
+<p><strong>身、家、乡、邦、天下，一层一层渗；本章的四个「自」，也是从一个人身上渗到一整片地上。</strong></p>
+<p>一句分辨：<strong>四个「我」只做一件事——把自己那一边收干净；剩下的四个「自」，不归你管。</strong></p>
+<hr />
+<h2 id="十二无为好静无事无欲四个词四个方向">十二、无为、好静、无事、无欲：四个词，四个方向</h2>
+<p><strong>这四个词不是四个好话，是四个不同的收法：</strong></p>
+<p><strong>「无为」收的是手：不伸手去塑。</strong><br />
+<strong>「好静」收的是心：不起躁动。</strong><br />
+<strong>「无事」收的是事：不添新事。</strong><br />
+<strong>「无欲」收的是眼：不看别处。</strong></p>
+<p><strong>四样收完，一个人就只剩「在」。</strong></p>
+<p><strong>而它们对应的病也清楚：</strong></p>
+<p><strong>手一伸，民就被捏；心一躁，民就被扰；事一添，民就被征；眼一斜，民就跟着斜。</strong></p>
+<p><strong>「朴」，《说文》「木素也」——没上漆的那块木头。</strong></p>
+<p><strong>所以「民自朴」不是「百姓变老实」，是「木头回到没上漆的样子」。</strong></p>
+<p><strong>上漆的是谁？是那个有欲的人。</strong></p>
+<p>一句分辨：<strong>手、心、事、眼，四处收干净；漆是谁上的，木头就照着谁的样。</strong></p>
+<hr />
+<h2 id="十三专题对位本章与第五十二五十三五十五五十六四十七二十八章的六条接线">十三、专题对位：本章与第五十二、五十三、五十五、五十六、四十七、二十八章的六条接线</h2>
+<p><strong>一、与第五十二章：守母是先，理政是后。</strong></p>
+<p><strong>执政者一追奇物、功业、威名，就是逐子忘母；政令一层层加，就是「用光」而不「复归其明」。</strong></p>
+<p><strong>二、与第五十三章：盗夸是上位者的形态。</strong></p>
+<p><strong>带利剑、服文采，是一个人夸；多忌讳、多法令，是一个位子夸。</strong></p>
+<p><strong>本章的四个「无」，正是盗夸的正对治。</strong></p>
+<p><strong>三、与第五十五章：群体层面的「益生」。</strong></p>
+<p><strong>不断加禁令、加军备、加机巧，就是一个国在给自己「益生」——往身上加，加到最后「物壮则老」。</strong></p>
+<p><strong>四、与第五十六章：玄同是内，无事是外。</strong></p>
+<p><strong>心里还存着亲疏贵贱，就一定会拿自己的好恶去改天下；玄同了，才可能「无事」。</strong></p>
+<p><strong>五、与第四十七章：不必巡视。</strong></p>
+<p><strong>乱象的根不在缺少监控，在心念躁动、向外攀缘。守静的人不必四处看。</strong></p>
+<p><strong>六、与第二十八章：长久守雌，偶尔用雄。</strong></p>
+<p><strong>治国以雌为本；用兵是不得已启用雄，雄不可执为常态。</strong></p>
+<p>一句分辨：<strong>第五十二章给先后，第五十三章给反面，第五十五章给病名，第五十六章给心地，第四十七章给眼睛，第二十八章给分寸；本章六样一起落到一个位子上。</strong></p>
+<hr />
+<h2 id="十四模型对位一只站住的脚一只落单的手一支钝了的笔">十四、模型对位：一只站住的脚、一只落单的手、一支钝了的笔</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、脚那一层：「正」。</strong></p>
+<p><strong>脚站住，地就不动。治国的「正」，就是让百姓知道明年的规矩还是今年的规矩。</strong></p>
+<p><strong>二、手那一层：「奇」。</strong></p>
+<p><strong>手偶尔单独伸出去一下，是权；常年单独伸着，就成癖。</strong></p>
+<p><strong>三、笔那一层：「彰」。</strong></p>
+<p><strong>笔越写越花，纸上的线就越多；线越多，能踩的越多。</strong></p>
+<p><strong>三样合起来，就是这一章的方向：站住、少伸手、把笔磨钝。</strong></p>
+<p>一句分辨：<strong>脚站住，手少伸，笔磨钝；这一章的三样功夫，全在「少」上。</strong></p>
+<hr />
+<h2 id="十五与第二十至五十六章的闭环">十五、与第二十至五十六章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>其病</th>
+<th>其形</th>
+<th>其药</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>忌讳多</td>
+<td>关卡多</td>
+<td>无为</td>
+</tr>
+<tr class="even">
+<td>利器多</td>
+<td>互防</td>
+<td>好静</td>
+</tr>
+<tr class="odd">
+<td>伎巧多</td>
+<td>奇物</td>
+<td>无事</td>
+</tr>
+<tr class="even">
+<td>法令彰</td>
+<td>遁心</td>
+<td>无欲</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，天下往。<br />
+第三十六章：微明，国之利器不可示人。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母，归明袭常。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔，立律兜怀。<br />
+第五十五章：含德之厚，标本赤子。<br />
+第五十六章：知者不言，玄同。</p>
+<p>本章：<strong>「正」从止是脚站住，「奇」训不耦是落单的一手，「彰」从彡是画上去的花；四个「我」收四样，四个「自」不归你管。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平 → 站住。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·多忌讳</td>
+<td>一年出十二条禁令，条条是「不许」；年底盘账，田荒了一半</td>
+</tr>
+<tr class="even">
+<td>治流·多利器</td>
+<td>事事留一手，人人互相提防；会开得越来越长，事做得越来越少</td>
+</tr>
+<tr class="odd">
+<td>体道·无事</td>
+<td>上任先问「哪些可以不管」；三年只改一条规矩，改的那条，改完就再不提</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十六儒道校准">十六、儒道校准</h2>
+<p><strong>一、儒家在这个题目上有一句极准的话，几乎替老子把病理说完了。</strong></p>
+<p><strong>《礼记·缁衣》：「教之以政，齐之以刑，则民有遁心。」</strong></p>
+<p><strong>遁心，躲的心。这与本章「法令滋彰，盗贼多有」是同一个诊断。</strong></p>
+<p><strong>二、分歧不在诊断，在药方。</strong></p>
+<p><strong>儒家的药是「教之以德，齐之以礼」——用德去教，用礼去齐。</strong><br />
+<strong>老子的药是「我无为」——连教也不教。</strong></p>
+<p><strong>一个换一套更软的管子，一个把管子撤掉。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家只会用刑。</strong></p>
+<p><strong>《缁衣》那两句是一正一反连着说的，儒家主张的正是前一句。</strong></p>
+<p><strong>而且儒家对「教」的用法，比老子想的克制：教不是灌输，是「化」——只是它还要一个教的人。</strong></p>
+<p>一句收束：<strong>儒家把硬管子换成软管子，老子说，软的也是管子；一个怕民不服，一个怕民太服。</strong></p>
+<hr />
+<h2 id="十七避坑要点">十七、避坑要点</h2>
+<ol type="1">
+<li><strong>把「以正治国」读成「用正确的办法治国」。</strong> 「正」从止——<strong>是脚站住，不动；不是对，是不改。</strong></li>
+<li><strong>把「以奇用兵」读成「用奇怪的招」。</strong> 「奇」训「异也，一曰不耦」——<strong>落单的一手，不按常规配对的那一路。</strong></li>
+<li><strong>把「奇」当常态。</strong> 老子把它放在第二句，第三句才是归宿；<strong>会用奇，但不靠奇。</strong></li>
+<li><strong>把「以无事取天下」读成「夺取天下」。</strong> 「取」是捕取、割耳；加了「无事」，<strong>就变成接过来，不是割下来。</strong></li>
+<li><strong>把「忌讳」读成一个词。</strong> 忌是心里的憎，讳是嘴上的避——<strong>心里那点憎写成条文，百姓就只剩下绕。</strong></li>
+<li><strong>把「弥贫」读成「越来越穷是因为懒」。</strong> 是<strong>力气从种地转到绕规矩上</strong>。</li>
+<li><strong>把「利器」只当兵器。</strong> 一切防人的手段都算；<strong>人人防人，就没有人做事。</strong></li>
+<li><strong>把「伎巧」读成「手艺人」。</strong> 指的是<strong>做出来给人看的那种工</strong>，它是奇物那条链子的第一环。</li>
+<li><strong>把「彰」读成「显明」。</strong> 从彡，是<strong>画花纹</strong>；条文越画越花，能踩的线越多。</li>
+<li><strong>把四句「自化自正自富自朴」读成「百姓自觉」。</strong> 四个「自」前面没有任何动词——<strong>上面只收自己那一边，下面自己发生。</strong></li>
+<li><strong>把「我无欲」读成道德要求。</strong> 帛书作「我欲不欲」：<strong>连那个「欲」都不去欲——收的是眼，不是忍住不看。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+正从止：一只脚停在它该在的地方。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无事，是不给自己加职分。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+法令滋彰，是条文越画越花。</p>
+</blockquote>
+<h2 id="十八本章结语">十八、本章结语</h2>
+<p>这一章是全书的「外用」章。</p>
+<p><strong>前面十六章讲的都是一个人怎么退；本章讲一个人站在位子上，怎么退。</strong></p>
+<p><strong>退法有四种：手、心、事、眼。</strong></p>
+<p><strong>四样退干净，剩下的四个「自」，一件也不归你管。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么管，教人怎么站住不动，让底下自己长出东西来。</strong></p>
+<hr />
+<h2 id="本章金句-56">本章金句</h2>
+<blockquote>
+<p>正，是脚站定；奇，是落单的一手；无事，是不给自己加职分。</p>
+</blockquote>
+<blockquote>
+<p>正不是对，是不动；一个政策最大的德，是明年还是它。</p>
+</blockquote>
+<blockquote>
+<p>奇是落单的一手；会用，但不能落单成习惯。</p>
+</blockquote>
+<blockquote>
+<p>同一个「取」字，带刀是割，带「无事」是接；刀口还在，只是翻过去了。</p>
+</blockquote>
+<blockquote>
+<p>忌在心里，讳在嘴上；心里那点憎一旦写成条文，百姓就只剩下绕。</p>
+</blockquote>
+<blockquote>
+<p>利器是防人的家伙；人人都在防人，就没有人在做事。</p>
+</blockquote>
+<blockquote>
+<p>奇物不是东西坏，是它一出现，就把人的眼睛带走了。</p>
+</blockquote>
+<blockquote>
+<p>彰是画上去的花；条文画得越花，能踩的线就越多。</p>
+</blockquote>
+<blockquote>
+<p>四个「我」只做一件事——把自己那一边收干净；剩下的四个「自」，不归你管。</p>
+</blockquote>
+<blockquote>
+<p>手、心、事、眼，四处收干净；漆是谁上的，木头就照着谁的样。</p>
+</blockquote>
+<blockquote>
+<p>脚站住，手少伸，笔磨钝；这一章的三样功夫，全在「少」上。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>正从止：脚停在它该在的地方。</td></tr>
+<tr class="even"><td>行</td><td>今天不给自己加一个新职分。</td></tr>
+<tr class="odd"><td>归</td><td>无事，才取天下。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-56">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通深化）</strong></p>
+<p>五十六章是个体心性的终点：消融亲疏、利害、贵贱的二元对立，安住玄同。</p>
+<p>五十七章，是玄同由内向外的外王落地，把个体守母、知子守明的整套修证体系，放大到邦国与天下的治理层面。</p>
+<p>全书有一条贯穿始终的主线：世人习惯依靠增加“有”来解决问题——立边界、定规矩、造器械、用智巧、设赏罚，试图用有形的管控、干预、增益，强行塑造秩序。从五十三章的盗夸向外攫取炫耀、五十五章“益生”刻意养壮自身，到本章上位者不断增设禁令、法令、权谋机巧，本质是同一种执念：相信“有”可以驾驭、规训生机。</p>
+<p>老子在此划出一条根本分界：</p>
+<p>奇、忌讳、利器、伎巧、法令，全部属于子的层面，是应对表象的手段；正、无事、清静无欲，是回归道母，守护生机本来的冲和流通。</p>
+<p>“以奇用兵”是二元对立下不得已的临时权宜（临时用雄），绝不能当作常态；长久治理，必须以“正”为本，最终归宿是无事。</p>
+<p>本章不是单纯讲治国方略，它是全书“生而不有，为而不恃，长而不宰”玄德，在群体秩序上的完整实践模型，同时印证四十七章不出户知天下、五十四章以身观身的观照心法。</p>
+<p>以恒常平直的正道养护邦国民生；用兵属于迫不得已的权变奇谋；想要安定天下，核心在于无事，不妄起扰动、不强行塑造万民。</p>
+<p>我之所以确认这个法则，是看见一条普遍的反律：人为设立的禁令边界越多，百姓的生存空间越受挤压，愈发贫困；算计对抗的手段越多，邦国风气越昏扰；向外追逐浮华的智巧越多，猎奇奢异之物就不断滋生；法令条文越是细密严苛、彰显威慑，铤而走险的盗贼反而越多。</p>
+<p>所以圣人总结：我不凭主观意志造作干预，百姓顺着本然生机自相化育；我自心安守清静、不躁动求功，百姓自然归于端正；我不兴无端事端、不加扰攘，百姓自能富足；我不起贪欲、不向外追逐浮华占有，百姓自然回归质朴。</p>
+<p>时代背景：春秋中后期，列国争霸。各国君主为图强，不断加厚这套“有”的体系：增律法、修军备、兴奇巧奢侈品、层层设禁令赋税。执政者不断向外索取、管控、彰显功业（即是盗夸的上位形态），不断叠加人为边界，民生生机持续被挤压。老子观察：所有后天叠加的“有”，都在阻塞冲气的流通；冲气不通，乱象必然滋生。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>以正治国，以奇用兵，以无事取天下</p>
+<p>正：对应四十二章冲气之和、二十五章大道之常，对应五十三章“大道甚夷”。正是守母、守静、守柔，不向外攀缘增益。治国是长久养护群体生机，应当以“正”作为根本底色。治国的目标不是打造一个君主构想中的完美社会，而是维护生机流通的空间。</p>
+<p>奇：奇是偏离常态、诡变、对抗。兵戈起于对立，是二元矛盾激化后的应急方案，属于“雄”的运用。知雄守雌，即是：知晓对抗的手段，但绝不把对抗、权谋当成治理常态。奇是临时之用，不可久执。</p>
+<p>无事：不是躺坐不作为。无事，核心是不主动造作新的边界、新的欲望、新的功业。不取向外征服、管控、改造的思路。“取天下”不是夺取政权，是天下生机归向、自洽安定。</p>
+<p>三者次序不可颠倒：无事是最高宗旨；正是无事落地的常轨；奇，仅仅是万不得已的应急兜底。</p>
+<p>天下多忌讳，而民弥贫</p>
+<p>忌讳，是人为划定的禁止边界，属于叠加出来的“有”。</p>
+<p>每一条忌讳，都是在生机流通的道路上增设关卡。对应五十二章“开其兑，济其事”的反向：在上者主动铺设大量限制，逼迫百姓学习规避、钻营、算计，流通通道收窄。生机流通受阻，民生困顿，就是“弥贫”。</p>
+<p>这和个体修身同理：一个人给自己设立大量严苛戒律、紧绷的自我约束，执念重重，心神流通闭塞，内在同样困顿枯竭。</p>
+<p>民多利器，国家滋昏</p>
+<p>利器不限于兵器，包含一切算计、博弈、争利、防备的手段。</p>
+<p>人人熟习较量、互相提防，内心牢牢抓住利害分别，就是背离五十六章的玄同。二元对立不断增殖，彼此互相消耗，整个国家就陷入昏扰内耗。</p>
+<p>对照五十五章“心使气曰强”：个体用心机驱使元气，是自我耗损；一国人人以利器互相较量，是群体层面的逞强耗生，最终走向物壮则老。</p>
+<p>人多伎巧，奇物滋起</p>
+<p>伎巧，是向外追逐新奇、炫目的智巧，心力向外驰散，对应四十七章“其出弥远，其知弥少”。</p>
+<p>人心向外追逐，不再安守自身本朴，开始去制造用来彰显、夸耀的器物，也就是五十三章“服文采”一类，属于向外展示的“有”。奇物滋生，会催生攀比、占有之欲，整个风气向外漂移，背离质朴本根。</p>
+<p>法令滋彰，盗贼多有</p>
+<p>法令，是人为建立的外在约束边界，属于后天之“有”。</p>
+<p>老子看清边界的局限：法令只能约束外在行为，无法消融内在的分别贪欲。越是依靠严苛彰显的法条去制衡人心，人们的对抗心理、规避技巧同步生长。管控系统越精密，钻空子、铤而走险的动机反而越多。</p>
+<p>这是全书反复的逻辑：以有制有，只会不断制造新的对立，无法回归无的本和。</p>
+<p>故圣人云：我无为，而民自化；我好静，而民自正；我无事，而民自富；我无欲，而民自朴</p>
+<p>四句层层递进，和五十四章“修之于身→家→乡→邦→天下”的修持次第同构，是以身观身在天下层面的放大。</p>
+<p>我无为：圣人放下主观构想的改造方案，不强行塑造万民，契合五十一章“生而不有，为而不恃，长而不宰”的玄德。不是不护持，是不主宰。</p>
+<p>我好静：扰动天下的源头，在上位者躁动、求功、向外追逐。上位守静，就是守母，本明不动，不再向外发起扰动。静，不是死寂，是冲气稳定流通的状态。</p>
+<p>我无事：不主动兴徭役、征伐、大兴土木，不去无端制造需要治理的事端。民生不被外力打断节律，自可耕耘生养，归于富足。</p>
+<p>我无欲：在上者自身不追逐财货、珍宝、华贵、功业，断绝盗夸的源头。上位不向外彰显占有，百姓失去效仿追逐的样板，回归生命本朴。</p>
+<p>关键：教化不是自上而下的说教、规训。上位自身的状态，就是映照万民的镜子，正是“以身观身”：以清静无欲之身，映照天下。</p>
+<p><strong>核心专题全文联动对照（深度整合）</strong></p>
+<p>联动五十二章【知子守母、用光归明】：治理的根本，是执政者先守母清静。上位一旦追逐奇物、功业、威名，就是逐子忘母；政令、军备、智巧层层加码，就是持续向外用光而不复归其明，天下随之纷乱。</p>
+<p>联动五十三章【大道甚夷，而人好径，戒盗夸】：盗夸，就是上位层面的“多欲、多事、好彰显”；本章圣人无欲无事，正是盗夸的正对治。世人总以为要多做、多管控、多彰显才是强国，这是选择了取巧的“径”，背离平易大道。</p>
+<p>联动五十五章【物壮则老，戒益生、心使气】：不断增厚禁令、军备、法令、机巧，就是群体层面的“益生、求壮”，刻意增益有形的管控体系。壮盛之后必然衰败，属于不道早已。</p>
+<p>联动五十六章【玄同】：圣人内在安住玄同，心中没有固定的亲疏、贵贱、取舍标尺，落实为政就是无为好静，不拿自己的好恶强行改造天下。玄同是内，无为无事是外显之用。</p>
+<p>联动四十七章【不出户知天下】：圣人不必四处巡视监控万民；自心守静守母，本明自照，明白乱象根源在心念躁动、向外攀缘，而不在缺少管控手段。</p>
+<p>联动知雄守雌：治国长久以雌、静、无事为本；用兵，只是临时不得已启用雄的一面，雄不可执为常态。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>以正治国：以平直恒常的大道为本，养护群体生机，不妄造扰动</p>
+<p>以奇用兵：兵戈是二元冲突下的权变谋略，属于临时用雄，不可常态</p>
+<p>以无事取天下：不主动造作事端，不强行塑造，令天下生机自洽安定</p>
+<p>忌讳：人为增设的禁令、限制边界，属于后天叠加之“有”</p>
+<p>利器：博弈、防备、争胜的算计与手段</p>
+<p>伎巧：向外追逐浮华猎奇的智巧，令心神向外驰散</p>
+<p>滋彰：法令细密、公示威慑，依靠外在边界约束人心</p>
+<p>自化：顺着本然生机自然化育，非外力教化塑造</p>
+<p>自正：无躁动外力牵引，回归冲和端正</p>
+<p>自富：不被徭役扰动，民生节律不受打断，自给自足</p>
+<p>自朴：无浮华攀比的样板牵引，回归生命本初质朴</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>治理邦国，长久的根基是平直恒常的正道；用兵只是冲突激化时迫不得已的权变；想要安定天下，最高准则是无事，不主动叠加人为扰动。</p>
+<p>老子揭示一条贯穿修身、齐家、治国的反常识规律：执着依靠不断增加“有”——禁令、权谋、奇巧、严刑，试图管控秩序，只会不断新增对立、堵塞冲气流通。边界越多，算计越多，内耗越重，乱象越盛。</p>
+<p>圣人的治理，和个体修持同根同源：先在自身达成玄同、守母清静，不起贪欲、不追逐夸耀（远离盗夸）。不拿自我的构想主宰万民，尊重每一个家庭、每一个生命本有的生机节律，即是以身观身、长而不宰。</p>
+<p>上位清静无事，万民生机不受挤压，自然化育、端正、富足、质朴。</p>
+<p>个体修身是收敛兑门、守和守柔；推到天下治理，便是无为好静、无事无欲。同一条道，由己身一层一层向外铺开。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴（玄同向外的外王实践）</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「以正之邦」「以畸用兵」「邦家兹昏」「人多知」「法物兹章」「我欲不欲」；「之」读为「治」，「畸」读为「奇」，「兹」读为「滋」，两存。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「奇，异也，一曰不耦」「取，捕取也」「忌，憎恶也」「利，铦也」「朴，木素也」，见第三、四、五、七、十二节；《左传·昭公六年》叔向诒子产书「民知有辟，则不忌于上」「锥刀之末，将尽争之」，见第二节、第七节；《礼记·缁衣》「教之以政，齐之以刑，则民有遁心」，见第十节、第十六节。<br />
+〔四〕内证：参本书第二十八章（知雄守雌）、第三十章（不得已）、第三十五章（执大象，天下往）、第三十六章（国之利器不可以示人）、第三十七章（天下将自正）、第四十七章（不出于户）、第四十八章（取，割耳）、第四十九章（「自」字）、第五十二章（用光归明）、第五十三章（盗夸；台阶与田）、第五十四章（身家乡镇天下，渗上去）、第五十五章（益生，物壮则老）、第五十六章（玄同）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

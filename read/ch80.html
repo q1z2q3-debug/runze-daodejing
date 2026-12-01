@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第八十章｜小国</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch79.html" data-next="ch81.html"><h1 id="第八十章小国">第八十章｜小国</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十六章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+小国寡民。
+</p>
+<p align="center">
+使有什伯之器而不用；使民重死而不远徙。
+</p>
+<p align="center">
+虽有舟舆，无所乘之；虽有甲兵，无所陈之。
+</p>
+<p align="center">
+使民复结绳而用之。
+</p>
+<p align="center">
+甘其食，美其服，安其居，乐其俗。
+</p>
+<p align="center">
+邻国相望，鸡犬之声相闻，民至老死，不相往来。
+</p>
+<hr />
+<h2 id="本章导读-79">本章导读</h2>
+<p>这一章是全书争议最大的一章。</p>
+<p>骂它的人说，这是要退回到原始社会；捧它的人说，这是最早的乌托邦。两边都读快了。</p>
+<p><strong>这一章的要害，不在「小」和「寡」，在六个「使」和一个「复」。</strong></p>
+<p>六个「使」，是六个动作；而每一个动作都不是「拿掉」，是「有而不启动」：有什伯之器，不用；有舟舆，不乘；有甲兵，不陈。</p>
+<p><strong>而那个「复」字，是回退。</strong></p>
+<p>回退到哪儿？<strong>结绳。</strong></p>
+<p><strong>而「结绳」这个东西，恰好是第七十九章那半片木的对头。</strong></p>
+<p>《周易·系辞下》有一句话：<strong>「上古结绳而治，后世圣人易之以书契。」</strong></p>
+<p><strong>结绳，换成了书契。</strong></p>
+<p><strong>而书契，就是第七十九章的「契」。</strong></p>
+<p>所以这两章的顺序是：<strong>第七十九章讲一个人手里握着半片刻了齿的木头；第八十章讲让所有人回到打结的绳子上。</strong></p>
+<p><strong>老子不是要人回到原始，是要人放下那半片木头。</strong></p>
+<p><strong>这一章要读出的，就是这一次「放」。</strong></p>
+<hr />
+<h2 id="本章章指-37">本章章指</h2>
+<p>本章是老子理想的社群范式，承接第七十九章「不结怨」。</p>
+<p>关键要义：不是消灭舟舆、甲兵、什伯之器，不是退回到一无所有的原始状态；器物、技术、武力全都存在，只是不启动它们去追逐扩张、谋利、征伐。</p>
+<p>文明的器物为「有」，可供取用；但人心不向外驰求、不攀比争夺，故而没有必须动用这些利器的动因。</p>
+<p>这不是复古倒退，而是文明的反向取舍：文明的目的在于安顿生命，而非无限扩张、持续增益，落入「人之道，损不足以奉有余」。</p>
+<hr />
+<h2 id="本章原文-79">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+小国寡民。使有什伯之器而不用；使民重死而不远徙。虽有舟舆，无所乘之；虽有甲兵，无所陈之。使民复结绳而用之。甘其食，美其服，安其居，乐其俗。邻国相望，鸡犬之声相闻，民至老死，不相往来。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+帛书乙本首句作「小国寡民」，与通行本同；「什伯之器」，帛书作「什佰之器」；「使民重死而远徙」，帛书乙本无「不」字，一说当读为「重死，远徙」（重死而轻迁），一说「不」字涉下句而省，两存不判，详见小注。「甲兵」，帛书作「甲兵」，同。「结绳」，帛书作「结绳」，同。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「什伯之器」，旧注三说：一说是十倍百倍功效的器械；一说是军旅什伍的编制；一说是家常什器。本书取第一说，因为它与下句「舟舆」「甲兵」的「有而不启动」同构。「重死」，即「厚死」——「重」与「厚」同训（《说文》「重，厚也」），详见第五节。「陈」，本义为地名，借为陈列、列阵。「往来」，在春秋语境里多指朝聘、会盟、游仕、贩运，详见第八节。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>小国寡民：使有什伯之器而不用，使民重死而不远徙。</td></tr>
+<tr class="even"><td>用</td><td>虽有舟舆，无所乘之；虽有甲兵，无所陈之；使民复结绳而用之。</td></tr>
+<tr class="odd"><td>落</td><td>甘其食，美其服，安其居，乐其俗；邻国相望，鸡犬之声相闻，民至老死不相往来。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不是回到原始，是放下那半片刻了齿的木头。</p>
+<h2 id="一位置上一章握着半片木本章把木放下">一、位置：上一章握着半片木，本章把木放下</h2>
+<p>第七十九章最后落到半片刻了齿的木头。</p>
+<p><strong>这一章的第一件事，就是让所有人回到绳子上。</strong></p>
+<p>而这两个东西在古籍里是一对：</p>
+<p>《周易·系辞下》：「上古结绳而治，后世圣人易之以书契，百官以治，万民以察。」</p>
+<p><strong>注意这句话的口气：它把「结绳→书契」讲成一次进步。</strong></p>
+<p>「百官以治，万民以察」——有了书契，官好办了，民也查得清了。</p>
+<p><strong>而老子把这条路反过来走：从书契回到结绳。</strong></p>
+<p><strong>这不是他没读过《系辞》，是他读过，而且不同意。</strong></p>
+<p><strong>因为「万民以察」这四个字，正是第六十五章的「民之难治」、第五十八章的「其政察察，其民缺缺」。</strong></p>
+<p><strong>察，是这一章要退出来的地方。</strong></p>
+<p>一句分辨：系辞说书契让「万民以察」，老子说察就是病——所以他要退回结绳。</p>
+<hr />
+<h2 id="二本章依托的社会背景一条运粮的船">二、本章依托的社会背景：一条运粮的船</h2>
+<p>「不相往来」这四个字，在春秋有非常具体的所指。而最能说明它的，是《左传》里的一件旧事。</p>
+<p><strong>僖公十三年（前六四七），晋国大饥，派人到秦国买粮。</strong></p>
+<p>《左传》原文：<strong>「晋荐饥，使乞籴于秦。……秦于是乎输粟于晋，自雍及绛相继，命之曰汎舟之役。」</strong></p>
+<p>雍是秦都，绛是晋都。从雍到绛，船队首尾相接，史书给这件事起了个名字：<strong>汎舟之役</strong>——「汎」是浮，浮在水上的船队。</p>
+<p><strong>这是《左传》里第一次出现大规模的水上运输。</strong></p>
+<p>而它运的是什么？<strong>粟。救灾的粮。</strong></p>
+<p><strong>「舟」这个字，在史书里第一次成群出现，运的是救人的东西。</strong></p>
+<p><strong>第二年（僖公十四年），秦国也饥荒了，派人到晋国买粮。</strong></p>
+<p>《左传》：<strong>「冬，秦饥，使乞籴于晋，晋人弗与。」</strong></p>
+<p>晋国不给。</p>
+<p>晋国大夫庆郑说了一段话：<strong>「背施无亲，幸灾不仁，贪爱不祥，怒邻不义。四德皆失，何以守国？」</strong></p>
+<p>背弃恩施，是无亲；见人灾而高兴，是不仁；贪惜粮食，是不祥；激怒邻国，是不义。四条德全丢了，怎么守国？</p>
+<p>晋惠公不听。第二年，秦晋韩原之战，晋惠公被俘。</p>
+<p><strong>这一段，就是「往来」的全部真相。</strong></p>
+<p><strong>往：我载一船粮到你家门口。</strong><br />
+<strong>来：我载一船钱到你家门口，你关门。</strong></p>
+<p><strong>第一次往来，是恩；第二次往来，是怨。</strong></p>
+<p><strong>而「大怨」就是从这儿结的。</strong> 第七十九章讲「和大怨」，讲的就是这一类。</p>
+<p><strong>所以第八十章的「不相往来」，不是不讲交情，是不走这条粮道。</strong></p>
+<p><strong>因为这条粮道，一头是恩，一头是怨；而恩一旦没被还上，就变成怨。</strong></p>
+<p><strong>老子要止的，是这条道上「必有以报」的那一笔。</strong></p>
+<p>一句分辨：汎舟之役载的是粟，闭籴关的是门——一船粮换来一场战，这就是往来。</p>
+<hr />
+<h2 id="三核心词专释八组一张表-1">三、核心词专释：八组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>形体与本义</th>
+<th>在本章的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>小</td>
+<td>从八，分也；本义为细、微</td>
+<td>收敛，不是国土狭小</td>
+</tr>
+<tr class="even">
+<td>寡</td>
+<td>从宀从頒，頒是分赋，分之则少</td>
+<td>分得少，不是人少</td>
+</tr>
+<tr class="odd">
+<td>重</td>
+<td>《说文》「厚也」</td>
+<td>把死看厚——与第七十五章「求生之厚」同字</td>
+</tr>
+<tr class="even">
+<td>徙</td>
+<td>《说文》「迻也」，移</td>
+<td>为逐利而迁</td>
+</tr>
+<tr class="odd">
+<td>陈</td>
+<td>本义为地名（宛丘），借为列阵</td>
+<td>列阵，不是摆放</td>
+</tr>
+<tr class="even">
+<td>结</td>
+<td>从糸，吉声；绳上打结</td>
+<td>记数，不是记字</td>
+</tr>
+<tr class="odd">
+<td>来</td>
+<td>《说文》「周所受瑞麦」，本义是麦</td>
+<td>「往来」的来，本是一株麦</td>
+</tr>
+<tr class="even">
+<td>望</td>
+<td>从壬从月，远看</td>
+<td>看得见，但不过去</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="四小与寡两个不是形容人口的字">四、小与寡：两个不是形容人口的字</h2>
+<p>「小国寡民」，历来都读成「国家小、人口少」。</p>
+<p>这一读，把这一章读成了一个地理方案。而「小」和「寡」这两个字，本义都不落在「尺寸」上。</p>
+<p><strong>「小」</strong>，甲骨文作三点，是细碎的颗粒。《说文》「小，物之微也」。它的本义是<strong>细微</strong>，不是<strong>面积</strong>。</p>
+<p><strong>「寡」</strong>，《说文》：<strong>「少也。从宀从頒。頒，分赋也，故为少。」</strong></p>
+<p>这个解释极要紧。段玉裁注得更明白：<strong>「宀下頒，分之则少矣。」</strong></p>
+<p><strong>「寡」的本义是「分到的那一份少」。</strong></p>
+<p><strong>它不是「人少」，是「分得少」。</strong></p>
+<p>一个字从「分配」来，不从「人口」来。</p>
+<p>而这一层，正好接上老子全书最要紧的那条线：</p>
+<p><strong>「人之道，损不足以奉有余」——分得不均，就有人寡。</strong><br />
+<strong>「天之道，损有余而补不足」——分得均，就没有人寡。</strong></p>
+<p><strong>所以「寡民」不是「让百姓变少」，是「让百姓不要被分得那么少」。</strong></p>
+<p><strong>而「小国」的「小」，也不是「把国家做小」，是「把国做得细」。</strong></p>
+<p>细，是不铺开、不摊大、不追规模。</p>
+<p><strong>一个「细」字，一个「分得少」——两个都不是减法，是「不加」。</strong></p>
+<p>一句分辨：寡从「分配」来，不从「人口」来——寡民不是人少，是别让人分得那么少。</p>
+<hr />
+<h2 id="五重死这个重就是第七十五章那个厚">五、重死：这个「重」，就是第七十五章那个「厚」</h2>
+<p>「使民重死而不远徙」，历来读成「让百姓珍惜生命，不轻易冒险」。</p>
+<p>方向对，但字没读准。</p>
+<p><strong>「重」，《说文》：</strong>「重，厚也。」</p>
+<p><strong>「重」和「厚」是同训。</strong></p>
+<p>而第七十五章有一句：<strong>「民之轻死，以其上求生之厚，是以轻死。」</strong></p>
+<p><strong>同一个「厚」，两章两个方向。</strong></p>
+<p>第七十五章：<strong>上厚生</strong>——上位者把自己的生养得很厚。<br />
+第八十章：<strong>民重死</strong>——百姓把死看得很厚。</p>
+<p>而这两句之间，是一条因果：</p>
+<p><strong>上厚生，则民轻死。</strong><br />
+<strong>上不厚生，则民重死。</strong></p>
+<p><strong>「厚」这个字，全书只在两处出现得最重，而两处正好是一对反的。</strong></p>
+<p><strong>上把自己的那份加厚，民就把死看薄；上不给自己加厚，民就把死看重。</strong></p>
+<p><strong>为什么？</strong> 因为「厚生」是要从下面拿的。上厚一分，下就薄一分；下薄到活不下去，死就不重了。</p>
+<p><strong>所以「重死」不是一个道德要求，是一个结果。</strong></p>
+<p><strong>它不是「你要珍惜生命」，是「你活得下去，自然珍惜」。</strong></p>
+<p>而这一句紧接着就是「不远徙」——不远徙也是结果：<strong>有得吃，就不走。</strong></p>
+<p><strong>整部《老子》讲民生，最实的一句在这里：百姓重死，不是因为被教好了，是因为不必去赌。</strong></p>
+<p>一句分辨：「重」就是「厚」——上不加厚自己，民才把命看得厚。</p>
+<hr />
+<h2 id="六什伯之器与舟舆甲兵三样有三个不">六、什伯之器与舟舆甲兵：三样「有」，三个「不」</h2>
+<p>这一章最容易被读成「销毁」。</p>
+<p>而原文是三个「虽有」，三个「无所」：</p>
+<p><strong>「使有什伯之器而不用」</strong>——有，不用。<br />
+<strong>「虽有舟舆，无所乘之」</strong>——有，不乘。<br />
+<strong>「虽有甲兵，无所陈之」</strong>——有，不列。</p>
+<p><strong>三个「有」都留着，三个动作都不启动。</strong></p>
+<p>而这三样东西，正好对应三种「往来」：</p>
+<p><strong>什伯之器，是「十倍百倍的效率」。</strong> 有它，一天能做完十天的事。<strong>它的诱惑是「多做」。</strong></p>
+<p><strong>舟舆，是「移动」。</strong> 有它，一天能走十天的路。<strong>它的诱惑是「远走」。</strong></p>
+<p><strong>甲兵，是「压服」。</strong> 有它，能不战而屈人之兵。<strong>它的诱惑是「夺」。</strong></p>
+<p><strong>多做、远走、夺——三样合起来，就是「人之道，损不足以奉有余」的三条腿。</strong></p>
+<p><strong>所以「不用」「不乘」「不陈」，止的不是器物，是器物背后那三股劲。</strong></p>
+<p>而老子的办法极特别：<strong>他不拆机器，他拆动机。</strong></p>
+<p><strong>机器拆了，劲还在，人会用别的办法使出来；机器留着，劲不在了，机器就是一堆铁。</strong></p>
+<p><strong>这是全书对技术唯一一次正面表态，而这个表态是：留着，不用。</strong></p>
+<p><strong>留，是不否认文明的成果；不用，是不让成果反过来规定人。</strong></p>
+<p>一句分辨：他不拆机器，他拆动机——留着不用，比毁掉更难。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="80" data-stem="ch80b-yi-tiao-chuan">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="它每天被人看见，每天不被使用" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 十 章 · 舟</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条停在岸上的船</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">虽有舟舆，无所乘之。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">它能走，能载，能到很远的地方；但它停着。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">「无所乘之」不是没有船，是船在而不启动。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、能走：桨在手</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M40,270 q22,6 44,0 q22,-6 44,0 q22,6 44,0 q22,-6 44,0 q22,6 44,0 q22,-6 44,0" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<path d="M88,228 L246,228 Q232,266 168,266 Q104,266 88,228 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="80" y1="228" x2="254" y2="228" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="130" y1="208" x2="216" y2="258" stroke="#2F2A24" stroke-width="1.6"/>
+<ellipse cx="222" cy="261" rx="9" ry="4" fill="#DED2B8" stroke="#2F2A24" stroke-width="1" transform="rotate(14 222 261)"/>
+<text x="190" y="290" font-size="4.5" fill="#A2503B" text-anchor="middle">船能走，桨在手</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">有而不用：船不破，水不惊</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、不启动：桨横在船里</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M40,476 q22,6 44,0 q22,-6 44,0 q22,6 44,0 q22,-6 44,0 q22,6 44,0 q22,-6 44,0" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<path d="M88,434 L246,434 Q232,472 168,472 Q104,472 88,434 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="80" y1="434" x2="254" y2="434" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="112" y1="444" x2="212" y2="444" stroke="#2F2A24" stroke-width="1.6"/>
+<ellipse cx="106" cy="444" rx="8" ry="3.4" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<path d="M246,440 q18,6 6,18" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="190" y="496" font-size="4.5" fill="#A2503B" text-anchor="middle">桨横着，绳系着：不启动</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">每天被人看见，每天不被使用</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">舟在，而不乘：有而不用，不是不能用。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">一条停在岸上的船，比一条在江心的船，少惊动多少人。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">三样都在，三样都不动。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">虽有舟舆，无所乘之。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">舟在，而不乘。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">虽有舟舆，无所乘之。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">舟者，能行之物；不乘者，有而不启动。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、什伯之器与舟舆甲兵：三样「有」，三个「不」」</i><b>一条停在岸上的船</b>读图一句：虽有舟舆，无所乘之。</figcaption>
+</figure>
+<h2 id="七结绳绳子上打的是什么">七、结绳：绳子上打的是什么</h2>
+<p>「使民复结绳而用之。」</p>
+<p>「结」，《说文》「缔也」，从糸（丝）。<strong>结绳，是在绳子上打疙瘩。</strong></p>
+<p>打疙瘩干什么？<strong>记数。</strong></p>
+<p>大事打大结，小事打小结；一件事打一个，十件事打十个。<strong>这是文字之前最普遍的记账法。</strong></p>
+<p><strong>注意：记的是数，不是字。</strong></p>
+<p>所以「复结绳」的准确意思是：<strong>回到「只记数、不记话」的状态。</strong></p>
+<p><strong>数，是「多少」；话，是「谁欠谁、几时还、不还怎么办」。</strong></p>
+<p><strong>绳子上只有数，没有条款。</strong></p>
+<p><strong>而契上全是条款。</strong></p>
+<p><strong>这就是这两章真正的接口：</strong></p>
+<p><strong>第七十九章的「契」，是把「你欠我多少」刻在木头上，剖成两半，各执其一，将来对齿。</strong></p>
+<p><strong>第八十章的「结绳」，是把「今年收了多少」打在绳子上，一个人自己看。</strong></p>
+<p><strong>一个是对人的，一个是对天的。</strong><br />
+<strong>一个是「你欠我」，一个是「我有多少」。</strong></p>
+<p><strong>老子要人回到绳子，是要人从「对人记账」回到「对天记账」。</strong></p>
+<p>而这一层，和《系辞》那句话正好接上：<strong>「后世圣人易之以书契，百官以治，万民以察。」</strong></p>
+<p><strong>「万民以察」——察的是别人。</strong></p>
+<p><strong>绳子上察不了别人，只能察自己。</strong></p>
+<p><strong>所以「复结绳」不是退回蒙昧，是把「察」这个动作收回来，只对自己用。</strong></p>
+<p><strong>这与第六十五章「非以明民，将以愚之」是同一件事：不是让人笨，是不给人一副专门看别人的眼镜。</strong></p>
+<p>一句分辨：绳上只有数，没有条款——从「对人记账」回到「对天记账」。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="80" data-stem="ch80a-yi-gen-sheng">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="只有数，没有字：记的是我有多少" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 十 章 · 结</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根打了结的绳</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">使民复结绳而用之。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">结绳：大事大结，小事小结。它只有数，没有条款。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459" text-anchor="middle">字一出来，绳子就变成了账：记的不再是「我有多少」，是「你欠我多少」。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、绳上只打结</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M46,246 q20,-10 40,0 q20,10 40,0 q20,-10 40,0 q20,10 40,0 q20,-10 40,0 q20,10 40,0" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<circle cx="76" cy="246" r="4" fill="#2F2A24"/>
+<circle cx="116" cy="246" r="2.6" fill="#2F2A24"/>
+<circle cx="156" cy="246" r="5" fill="#2F2A24"/>
+<circle cx="196" cy="246" r="2.6" fill="#2F2A24"/>
+<circle cx="236" cy="246" r="4" fill="#2F2A24"/>
+<circle cx="276" cy="246" r="3" fill="#2F2A24"/>
+<text x="190" y="278" font-size="4.5" fill="#A2503B" text-anchor="middle">大事大结，小事小结：只有数</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">没有字，就不必争那个字怎么写</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、结完了，挂在墙上</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="396" x2="330" y2="396" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="150" cy="396" r="2.2" fill="#2F2A24"/>
+<ellipse cx="150" cy="434" rx="26" ry="20" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<ellipse cx="150" cy="434" rx="16" ry="12" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="150" y1="396" x2="150" y2="414" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M172,450 q10,10 4,20" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="150" y="482" font-size="4.5" fill="#A2503B" text-anchor="middle">挂着：在，不用</text>
+<text x="236" y="434" font-size="4.5" fill="#6E6459">绳在，不响；</text>
+<text x="236" y="446" font-size="4.5" fill="#6E6459">数在，不算。</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">都在，都不用：这就是这一章全部的功夫</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">绳上只打结，不刻字：它是数，不是条款。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">刻了字，绳子就从「记我有多少」变成「记你欠我多少」。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">甘其食者，不尝人之食。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">使民复结绳而用之。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">绳上只打结，不刻字。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">使民复结绳而用之。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">结绳者，大事大结，小事小结；只有数，无字。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「七、结绳：绳子上打的是什么」</i><b>一根打了结的绳</b>读图一句：使民复结绳而用之。</figcaption>
+</figure>
+<h2 id="八往来这两个字一个从彳一个本是麦">八、往来：这两个字，一个从彳，一个本是麦</h2>
+<p>「民至老死，不相往来。」</p>
+<p>这句被读成「邻居老死不相往来」——一个冷漠的画面。</p>
+<p>而「往来」这两个字，字形本身就把答案给了。</p>
+<p><strong>「往」</strong>，《说文》「之也」——去。从彳，是走路。</p>
+<p><strong>「来」</strong>，《说文》：<strong>「周所受瑞麦来麰。……天所来也，故为行来之来。」</strong></p>
+<p><strong>「来」的本义是一株麦子。</strong></p>
+<p>周人受命，上天赐下瑞麦，叫「来麰」；因为是「天所来」，这个字就借去当「来去」的来。</p>
+<p><strong>所以「往来」这两个字连起来，字面上就是「带着麦子走去」。</strong></p>
+<p><strong>这不是比喻，这是本义。</strong></p>
+<p>而春秋的「往来」，正是这件事：</p>
+<p><strong>朝聘</strong>——诸侯派使者往来，带的是玉帛、皮币、粮食。<br />
+<strong>输粟</strong>——国与国往来，带的是粟（就是上面那条汎舟之役）。<br />
+<strong>游仕</strong>——士人往来，带的是策、是名、是一身本事。<br />
+<strong>贩运</strong>——商人往来，带的是货。</p>
+<p><strong>四样往来，全是「带着东西走」。</strong></p>
+<p><strong>而带着东西走，就一定有账；有账，就一定有欠；有欠，就一定有怨。</strong></p>
+<p><strong>所以「不相往来」不是「不来往」，是「不带着东西来往」。</strong></p>
+<p><strong>邻里借一瓢米，是往来；两国输一船粟，也是往来。前者不记账，后者记。</strong></p>
+<p><strong>老子止的是后者。</strong></p>
+<p><strong>而他能止住后者的原因，在前面几句已经说完了：有什伯之器而不用，有舟舆而不乘，有甲兵而不陈。</strong></p>
+<p><strong>没有船，那一船粟就走不了。</strong></p>
+<p><strong>不是不让你走，是没那条路可走——因为那条路本来就是为了运东西修的。</strong></p>
+<p>一句分辨：「来」本是麦——往来就是带着粮走；不往来，是不带着东西走。</p>
+<hr />
+<h2 id="九甘其食美其服安其居乐其俗四句的落点在心不在物">九、甘其食，美其服，安其居，乐其俗：四句的落点在心，不在物</h2>
+<p>这四句，老子自铸，无前代典籍原文可对（详见附录六第十节与《素问》的逐字对照）。</p>
+<p>四句各有一个动词，四个动词都极轻：<strong>甘、美、安、乐。</strong></p>
+<p><strong>注意：这四个字，都不是「东西好」，是「觉得好」。</strong></p>
+<p>食不必丰，甘就行；服不必华，美就行；居不必广，安就行；俗不必新，乐就行。</p>
+<p><strong>「甘」「美」「安」「乐」四个字，主语都是吃东西的人、穿衣的人、住房子的人、过日子的人。</strong></p>
+<p><strong>没有一个是「评价的人」。</strong></p>
+<p><strong>这是全书最要紧的一次视角转换：</strong></p>
+<p><strong>从「这东西好不好」，转到「他觉得好不好」。</strong></p>
+<p>而这一转，正好把「往来」这件事的根拔了：</p>
+<p><strong>人为什么要往来？因为觉得自己的不好，别人的好。</strong></p>
+<p><strong>一旦「甘其食」，就不必去尝别人的食；一旦「美其服」，就不必去比别人的服。</strong></p>
+<p><strong>攀比是往来的发动机；而攀比的前提，是「我不觉得我的好」。</strong></p>
+<p><strong>所以这四句不是描述生活水平，是关掉发动机。</strong></p>
+<p><strong>它与第七十七章「其不欲见贤」是同一个动作的两个方向：一个是不让人看见我有余，一个是我看不见别人有余。</strong></p>
+<p>一句分辨：四个动词都轻——甘、美、安、乐，说的都是「他觉得」，不是「东西好」。</p>
+<hr />
+<h2 id="十邻国相望鸡犬之声相闻看得见但不过去">十、邻国相望，鸡犬之声相闻：看得见，但不过去</h2>
+<p>最后一句，历来被读成矛盾的：既然「相望」「相闻」，怎么又「不相往来」？</p>
+<p><strong>因为「望」和「闻」都不是「往来」。</strong></p>
+<p><strong>「望」</strong>，《说文》「出亡在外，望其还也」——本义是远看，是「看得见但够不着」。</p>
+<p><strong>「闻」</strong>，是听见。</p>
+<p><strong>两个动作，都停在感官的边界上：看得见，听得见，但脚不动。</strong></p>
+<p><strong>这是全书最精确的一次「距离」描写。</strong></p>
+<p><strong>不是隔开，是「看得见而不过去」。</strong></p>
+<p><strong>隔开是墙，不过去是分寸。</strong></p>
+<p><strong>墙是被迫的，分寸是自守的。</strong></p>
+<p>而这一句放在全章末尾，把前面所有的「不用」「不乘」「不陈」全部落实成了日常：</p>
+<p><strong>不是没有能力过去，是每天都能看见，每天都不去。</strong></p>
+<p><strong>这才是这一章真正的难处。</strong></p>
+<p><strong>拆掉船，容易；留着船，每天看着它，不去乘，难。</strong></p>
+<p>一句分辨：相望相闻，是看得见而不过去——隔开是墙，不过去是分寸。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="80" data-stem="ch80c-yi-shan-men">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="望得见，闻得见，脚不过去" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 十 章 · 门</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一扇开着的门</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">邻国相望，鸡犬之声相闻，民至老死不相往来。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">邻国在望，鸡犬在闻，门是开的——但没有人走过去。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">至老死不相往来者，非不能往，是不必往。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、门开着，路也通着</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="282" x2="330" y2="282" stroke="#2F2A24" stroke-width="1"/>
+<line x1="138" y1="282" x2="138" y2="220" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="186" y1="282" x2="186" y2="220" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="128" y1="220" x2="196" y2="220" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M138,282 L138,224 L120,218 L120,276 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="129" y1="279" x2="129" y2="221" stroke="#DCCBB0" stroke-width="0.7"/>
+<path d="M141,282 L196,282 L300,238 L268,238 Z" fill="#F2EADA" stroke="#DCCBB0" stroke-width="0.9"/>
+<path d="M272,238 L284,224 L296,238" fill="none" stroke="#B9A98F" stroke-width="1.1"/>
+<rect x="274" y="238" width="20" height="14" fill="none" stroke="#B9A98F" stroke-width="1.1"/>
+<circle cx="308" cy="252" r="2" fill="#B9A98F"/>
+<circle cx="317" cy="254" r="1.6" fill="#B9A98F"/>
+<text x="290" y="262" font-size="4.2" fill="#6E6459" text-anchor="middle">邻国在望</text>
+<text x="190" y="310" font-size="4.6" fill="#4A5C55" text-anchor="middle">门是开的：挡路的从来不是门</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、脚停在门槛前</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="486" x2="330" y2="486" stroke="#2F2A24" stroke-width="1"/>
+<line x1="138" y1="486" x2="138" y2="424" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="186" y1="486" x2="186" y2="424" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="128" y1="424" x2="196" y2="424" stroke="#2F2A24" stroke-width="1.3"/>
+<ellipse cx="74" cy="478" rx="9" ry="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="92" cy="478" rx="9" ry="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="78" cy="475" r="0.9" fill="#2F2A24"/>
+<circle cx="96" cy="475" r="0.9" fill="#2F2A24"/>
+<circle cx="82" cy="475" r="0.9" fill="#2F2A24"/>
+<circle cx="100" cy="475" r="0.9" fill="#2F2A24"/>
+<circle cx="86" cy="475" r="0.9" fill="#2F2A24"/>
+<circle cx="104" cy="475" r="0.9" fill="#2F2A24"/>
+<path d="M104,478 L124,478" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="124" y1="468" x2="124" y2="488" stroke="#A2503B" stroke-width="1.2"/>
+<text x="120" y="462" font-size="4.2" fill="#A2503B" text-anchor="end">就到这里</text>
+<path d="M206,448 q16,-8 32,0" fill="none" stroke="#B9A98F" stroke-width="0.8"/>
+<path d="M214,440 q14,-10 28,0" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<text x="222" y="462" font-size="4.2" fill="#6E6459">鸡犬之声相闻</text>
+<text x="190" y="514" font-size="4.6" fill="#4A5C55" text-anchor="middle">非不能往，是不必往</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">门开着，路通着，声音听得见：三样都在，三样都不动。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">没有走过去，不是因为走不过去，是因为没有非走不可的事。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">至老死不相往来者，非不能往，是不必往。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="4.5" fill="#2F2A24" text-anchor="middle">邻国相望，鸡犬之声相闻，民至老死不相往来。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">望得见，闻得见，脚不过去。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">邻国相望，鸡犬之声相闻，民至老死不相往来。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">不相往来者，非不能往，是不必往。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、邻国相望，鸡犬之声相闻：看得见，但不过去」</i><b>一扇开着的门</b>读图一句：邻国相望，鸡犬之声相闻，民至老死不相往来。</figcaption>
+</figure>
+<h2 id="十一专题对位本章与第七八十一三十八四十六五十七六十五七十五七十七七十八七十九章的十二条接线">十一、专题对位：本章与第七、八、十一、三十八、四十六、五十七、六十五、七十五、七十七、七十八、七十九章的十二条接线</h2>
+<p><strong>一、与第七十九章「执左契而不责」。</strong> 全章最紧的一条：契是「对人记账」，结绳是「对天记账」。<strong>上一章放下的是那半片木，本章放下的是整套账。</strong></p>
+<p><strong>二、与第七十五章「食税之多」。</strong> 「司彻」是征税的动作，「什伯之器」是征税的工具。<strong>加了器具，税就能算得更细；算得更细，民就更薄。</strong></p>
+<p><strong>三、与第六十五章「将以愚之」。</strong> 那一章的「愚」不是愚民，是不给一副专门看别人的眼镜。<strong>「复结绳」正是这一副眼镜的摘下。</strong></p>
+<p><strong>四、与第五十七章「法令滋彰，盗贼多有」。</strong> 契、书、法，是同一类东西：都是「刻下来以备查」。<strong>查得越多，躲得越多。</strong></p>
+<p><strong>五、与第十一章「有之以为利，无之以为用」。</strong> 什伯之器、舟舆、甲兵是「有」，三个「不」是「无」。<strong>有而不用，正是那个虚位。</strong></p>
+<p><strong>六、与第八章「上善若水」。</strong> 水在低处，不争。<strong>社群在低处，不往来。</strong> 一个讲个人的位置，一个讲一群人的位置。</p>
+<p><strong>七、与第三十八章「上德不德」。</strong> 那一章画的是文明滑落的四级：道、德、仁、义、礼。<strong>「复结绳」是想回到「礼」之前很远的地方。</strong></p>
+<p><strong>八、与第四十六章「却走马以粪」。</strong> 那一章说把战马退回去耕田。<strong>本章说把船留着不乘。</strong> 一个退马，一个留船：都是「有而不启动」。</p>
+<p><strong>九、与第七十七章「人之道，损不足以奉有余」。</strong> 本章总纲里那一句，正是这一章的靶子：<strong>往来就是「奉有余」的通道。</strong></p>
+<p><strong>十、与第七十八章「受国之垢」。</strong> 那一章讲承担，这一章讲自足。<strong>能承担的人才敢自足；不自足的人才拼命往外抓。</strong></p>
+<p><strong>十一、与第二十五章「域中有四大」。</strong> 「国」在四大里居其一。<strong>老子讲的「国」，从来不是一个行政单位，是一个「能自己转起来的场」。</strong></p>
+<p><strong>十二、与第八十一章「为而不争」。</strong> 见下节。</p>
+<hr />
+<h2 id="十二模型对位一根绳一条船一扇门">十二、模型对位：一根绳、一条船、一扇门</h2>
+<p>本章有三个物象，对应三层：</p>
+<p><strong>第一层，一根打了结的绳。</strong></p>
+<p>它只有数，没有字；只有一个一个疙瘩，没有条款。它记的是「我有多少」，不是「你欠我多少」。</p>
+<p><strong>对应的，是「对天记账」的尺度。</strong></p>
+<p><strong>第二层，一条停在岸上的船。</strong></p>
+<p>它能走，能载，能到很远的地方。但它停着。<strong>它每天被人看见，每天不被使用。</strong></p>
+<p><strong>对应的，是「有而不启动」的分寸。</strong></p>
+<p><strong>第三层，一扇开着的门。</strong></p>
+<p>邻国在望，鸡犬在闻，门是开的。但没有人走过去。</p>
+<p><strong>对应的，是「看得见而不过去」的距离。</strong></p>
+<p>三样东西，一个共同点：<strong>都在，都不用。</strong></p>
+<p><strong>绳在，船在，门开着——三样都在，三样都不动。</strong></p>
+<p><strong>这就是这一章全部的功夫：不是没有，是不动。</strong></p>
+<p>一句分辨：绳在、船在、门开着——这一章的功夫全在「不动」两个字上。</p>
+<hr />
+<h2 id="十三与第一至第七十九章的闭环">十三、与第一至第七十九章的闭环</h2>
+<p><strong>与第一章「道可道，非恒道」。</strong> 契是「可道」的，结绳是「不可道」之前的。<strong>这一章退到了「名」还没有立起来的地方。</strong></p>
+<p><strong>与第二章「天下皆知美之为美」。</strong> 「美其服」的「美」，是自知之美，不是比较之美。<strong>第二章说比较生恶，这一章说关掉比较。</strong></p>
+<p><strong>与第十一章的杯喻。</strong> 杯壁是「有」，虚位是「无」。<strong>什伯之器、舟舆、甲兵，全是杯壁；三个「不」，才是那个虚位。</strong></p>
+<p><strong>与第十六章「知常容」。</strong> 知常的人容得下；不知常的人要抓。<strong>「甘其食」的人不抓，因为他知道自己那份够了。</strong></p>
+<p><strong>与第二十五章「强为之名」。</strong> 老子说过，他给道起的名字是硬按上去的。<strong>这一章他不给任何东西起名——他只让人打结。</strong></p>
+<p><strong>与第三十五章「执大象，天下往」。</strong> 那一章说「往而不害，安平太」。<strong>「往」在这里是好事：天下人往他这儿来，不受害。</strong> 而本章的「不相往来」，止的是「带走东西的往」。<strong>同一个「往」字，两个方向：往他这儿来，是归附；从他这儿拿走，是往来。</strong></p>
+<p><strong>与第四十八章「为学日益，为道日损」。</strong> 这一章是全书最彻底的一次「损」：损到只剩一根绳。</p>
+<p><strong>与第六十四章「千里之行，始于足下」。</strong> 那一章讲走，这一章讲不走。<strong>走是为道，不走也是为道：一个是往前，一个是不往前。</strong></p>
+<p><strong>与第七十六章「木强则折」。</strong> 契是剖开的木，能用千年；船是整块的木，一撞就碎。<strong>这一章留着船不用，是让它不撞。</strong></p>
+<p><strong>与第七十九章。</strong> 见第十一节第一条。</p>
+<p>一句分辨：全书八十一章，「损」到这一章为止——再往下一章，开始「收」。</p>
+<hr />
+<h2 id="十四儒道校准-11">十四、儒道校准</h2>
+<p>这一章与儒家有一处正面相撞，必须挡清楚。</p>
+<p><strong>先看相撞处。</strong></p>
+<p>《孟子·滕文公上》讲井田制下的邻里：<strong>「乡田同井，出入相友，守望相助，疾病相扶持，则百姓亲睦。」</strong></p>
+<p><strong>「守望相助」——这四个字，与「不相往来」几乎是针锋相对。</strong></p>
+<p>孟子要的是：一个村子里的人，出门结伴，有贼一起守，有病互相扶。</p>
+<p>老子要的是：邻国相望，鸡犬相闻，民至老死，不相往来。</p>
+<p><strong>一个说「相助」，一个说「不相往来」。</strong></p>
+<p><strong>这是全书与儒家最硬的一处碰撞。</strong> 但这一撞，撞的其实不是同一件事。</p>
+<p><strong>关键在「相助」和「往来」的区别：</strong></p>
+<p><strong>相助，是无偿的。</strong> 你家着火，我提水来浇；浇完我回家，不记账。<br />
+<strong>往来，是有偿的。</strong> 我借你十斗米，秋收还我十斗；还不上，就欠着。</p>
+<p><strong>孟子讲的是前者，老子止的是后者。</strong></p>
+<p><strong>而老子的判断更狠一层：一旦有了「往来」，相助就活不长。</strong></p>
+<p><strong>因为记账一开，人就分得清「我帮过你几次」「你还没还我」。</strong> 那份无偿的相助，会被这本账慢慢吃掉。</p>
+<p><strong>所以「不相往来」不是不要相助，是不要让相助变成账。</strong></p>
+<p><strong>账一开，相助就成了投资。</strong></p>
+<p><strong>再看相通处。</strong></p>
+<p>《礼记·礼运》讲大同：「大道之行也，天下为公……货恶其弃于地也，不必藏于己；力恶其不出于身也，不必为己。」</p>
+<p><strong>「不必藏于己」——货不必藏在自己家里。</strong></p>
+<p>这一句，与「甘其食，美其服」是同一个方向：<strong>东西够用就好，不必囤。</strong></p>
+<p>而《论语·里仁》「里仁为美」——选择住处要选有仁风的地方。<strong>这也是「安其居」的另一说法。</strong></p>
+<p><strong>所以儒道在这一章，不是要不要社群，是要哪一种社群：</strong></p>
+<p><strong>儒家要「有相助的社群」，老子要「不用相助的社群」。</strong></p>
+<p><strong>一个有忙要帮，一个最好没有忙可帮。</strong></p>
+<p><strong>这不是老子冷漠，是他的标准更高：他想的不是「有人来帮你」，是「没有人需要被帮」。</strong></p>
+<h3 id="这里要挡一手-1">这里要挡一手</h3>
+<p>这一章最容易滑成三种读法，都要挡。</p>
+<p><strong>第一手：读成「退回原始社会」。</strong></p>
+<p>不是。器物全在，技术全在，武备全在。<strong>这是「有」的齐备，不是「无」的贫乏。</strong><br />
+老子没有主张砸掉任何东西。他主张的是<strong>不启动</strong>。<br />
+一个真回到原始的人，不可能「有什伯之器」——他连造都造不出来。</p>
+<p><strong>第二手：读成「闭关锁国」。</strong></p>
+<p>不是。相望、相闻，消息是通的。<strong>他止的是「带着东西走」，不是「知道对方在干什么」。</strong><br />
+而且第七十九章刚讲完「执左契而不责」，一个要闭关的人，不会先讲「手里有凭据而不去要」。</p>
+<p><strong>第三手：读成「小国寡民是让国家变小」。</strong></p>
+<p>「寡」从「分配」来，不从「人口」来。<strong>「寡民」是「别让百姓分得那么少」，不是「让百姓变少」。</strong><br />
+而「小」是「细」，是「不摊大」。<strong>这是收敛，不是萎缩。</strong></p>
+<p><strong>第四手还要防：读成「这是理想国，做不成」。</strong></p>
+<p>做不成，不等于不该说。<br />
+<strong>老子这一章不是方案，是尺度。</strong> 一个社会做不做到「不相往来」不要紧；要紧的是它有没有一个「不必往来」的方向。<br />
+<strong>有方向的社会，往来会少一点；没有方向的社会，往来会一直加到把一切都换成账。</strong></p>
+<p>一句分辨：孟子要「有相助的社群」，老子要「不用相助的社群」——不是不要帮，是不要让帮变成账。</p>
+<hr />
+<h2 id="十五避坑要点-11">十五、避坑要点</h2>
+<p><strong>一、把「小国寡民」读成国土与人口。</strong><br />
+小是细，寡是分得少。<strong>两个都不是尺寸，是密度与分配。</strong></p>
+<p><strong>二、把三个「虽有」读成三个「没有」。</strong><br />
+原文写得极清楚：有。<strong>这一章的功夫全在「有而不动」。</strong></p>
+<p><strong>三、把「重死」读成「怕死」。</strong><br />
+重是厚。<strong>把死看得厚，是因为活得厚。</strong> 这与「民不畏死」不矛盾：不畏死是活不下去，重死是活得下去。</p>
+<p><strong>四、把「结绳」读成「废除文字」。</strong><br />
+结绳记数，契书记条款。<strong>退的不是文字，是条款。</strong></p>
+<p><strong>五、把「不相往来」读成「邻里不来往」。</strong><br />
+「来」本是麦子，往来本是「带着东西走」。<strong>止的是带着东西走。</strong></p>
+<p><strong>六、把「甘其食」读成「吃得好」。</strong><br />
+甘是觉得甘，不是东西甜。<strong>四句的主语都是过日子的人，不是评价的人。</strong></p>
+<p><strong>七、把这一章读成「反文明」。</strong><br />
+这一章恰恰是全书对文明最成熟的一次表态：<strong>留全部成果，只拆动机。</strong></p>
+<p>一句分辨：把每个「不」都读成「不动」，别读成「没有」。</p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+六个「使」，都是「有而不启动」。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不是回到原始，是放下那半片刻了齿的木头。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+结绳对契：一个不记，一个记着而不索。</p>
+</blockquote>
+<h2 id="本章结语-5">本章结语</h2>
+<p>小国寡民，是心念与社群的双向收敛。</p>
+<p>社群保有全部的器物、舟车、武备，「有」并未消失；只是不被机巧、贪欲驱动，不主动向外征伐、逐利、外交算计。</p>
+<p>百姓安土自足，内心圆满，不向外攀比追逐。</p>
+<p>邻国相邻而互不侵扰，各安其俗，各养其生。</p>
+<p><strong>这正是：不废万物之有，而不起贪欲之执，从根源上不结大怨、合于天道自衡的社群实践。</strong></p>
+<p><strong>而它与上一章是一件事的两半：上一章放下那半片木，这一章回到那根绳。</strong></p>
+<hr />
+<h2 id="本章金句-79">本章金句</h2>
+<p align="center">
+器在，而不用；
+</p>
+<p align="center">
+舟在，而不乘；
+</p>
+<p align="center">
+兵在，而不陈。
+</p>
+<p align="center">
+三样都在，三样都不动。
+</p>
+<p align="center">
+绳上只打结，不刻字；
+</p>
+<p align="center">
+望得见，闻得见，脚不过去。
+</p>
+<p align="center">
+甘其食者，不尝人之食；
+</p>
+<p align="center">
+美其服者，不比人之服。
+</p>
+<p align="center">
+至老死不相往来者，
+</p>
+<p align="center">
+非不能往，是不必往。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>六个「使」，都是「有而不启动」。</td></tr>
+<tr class="even"><td>行</td><td>今天有那个本事，先不用。</td></tr>
+<tr class="odd"><td>归</td><td>安，不争。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-79">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>以下为本章讨论中原稿的原话，按节归拢，一字未改。它与上文互为印证：上文是解，此处是稿。</p>
+</blockquote>
+<p><strong>本章总纲</strong></p>
+<p>本章是老子理想社群范式，承接第七十九章「不结怨」。</p>
+<p>关键要义：不是消灭舟舆、甲兵、什伯之器，不是退回到一无所有的原始状态；器物、技术、武力全都存在，只是不启动它们去追逐扩张、谋利、征伐。</p>
+<p>文明的器物为「有」，可供取用；但人心不向外驰求、不攀比争夺，故而没有必须动用这些利器的动因。</p>
+<p>这不是复古倒退，而是文明的反向取舍：文明的目的在于安顿生命，而非无限扩张、持续增益，落入「人之道，损不足以奉有余」。</p>
+<p>「甘其食，美其服，安其居，乐其俗」为老子自铸文句，无前代典籍原文引用；后世《黄帝内经》化用改造此句，转入摄生养生，时序在后。</p>
+<p><strong>关键字古义考辨</strong></p>
+<p>小：收敛、不扩张，不是国土狭小。</p>
+<p>寡：寡欲，减少向外贪求，不是人口稀少。</p>
+<p>什伯之器：功效十倍、百倍的机巧器械、精良工具。重点：器是实存之「有」，并未废除。</p>
+<p>重死：珍重生命，不轻易冒险。</p>
+<p>远徙：为追逐财利功名远走迁徙。</p>
+<p>结绳：象征质朴、无伪诈，不是废除文字、抛弃所有信息记录方式。</p>
+<p>往来：放在春秋时代背景下，多指诸侯朝聘会盟、游士奔走求仕、商人远途逐利这一类跨地域的利害交涉与奔走活动，并非普通邻里间的交往互助。这类往来以索取、交换、博弈、结盟为内核，极易滋生算计与怨怼，正是老子想要从源头上止息的活动。</p>
+<p><strong>逐句疏解</strong></p>
+<p>小国寡民。</p>
+<p>治理者主动收敛向外扩张、兼并、称霸之心；引导民众收敛向外无尽的欲望。</p>
+<p>格局向内自足，不求持续膨胀。对应七十七章天之道：不求过剩的「有余」。</p>
+<p>使有什伯之器而不用；使民重死而不远徙。</p>
+<p>社群之中，精良高效的器具客观存在，是「有」；但不会被滥用，不被机巧裹挟。</p>
+<p>工具本身没有善恶，一旦人心为了攫取更多利益、压倒他人，就会不断开动机巧，催生内卷与争夺。老子保留这个「有」，只是守住一条边界：不为贪求而启用。</p>
+<p>百姓珍重生命，不愿意为追逐远方的利益，冒险离乡。不是禁止出行，是不再以逐利远游为人生目标。</p>
+<p>虽有舟舆，无所乘之；虽有甲兵，无所陈之。</p>
+<p>这一句最容易误读为舍弃舟车、销毁兵器。老子说得很清楚：舟舆、甲兵皆在，这个「有」是齐备的。</p>
+<p>舟车本就服务于春秋各类「往来」：诸侯遣使朝聘、游士辗转列国、商贾长途贩运、军队调遣出征。甲兵用于征伐会盟、武力夺地。只是社群内部自足安定，没有向外争夺、侵略的强烈需求，没有频繁远游谋利的冲动，自然没有动用它们的契机。</p>
+<p>不是没有防备、没有交通工具，是没有主动挑起竞争、征伐、利害交易的动因。</p>
+<p>使民复结绳而用之。</p>
+<p>回归质朴信实，淡化机心、计谋、巧辩。春秋之时，策士、外交家大量依靠辞令、谋略，在往来交涉之中算计、欺瞒、争夺。回归真诚简单，人与人之间以信相待。</p>
+<p>同样不是废除文字、退回蒙昧，只是不再把语言文辞变成相互博弈、争名夺利的工具。</p>
+<p>甘其食，美其服，安其居，乐其俗。</p>
+<p>食物朴素而觉甘美，衣着简单而觉得合宜，居所安稳，安于本土风俗。</p>
+<p>核心在于心不向外攀比。圆满不在外物丰盛，而在心不外驰。内在自足，不必依靠向外索取、交换、争夺来补足自身，和七十九章不责、不索、不计较得失一脉。</p>
+<p>邻国相望，鸡犬之声相闻，民至老死，不相往来。</p>
+<p>邻国近在眼前，鸡鸣犬吠互相听闻，彼此共存，互通消息，互不侵扰。百姓直到老死，不参与春秋那种功利性的奔趋、外交攀附、长途交易、结盟算计的往来。</p>
+<p>放在春秋背景下理解：当时诸侯国之间频繁朝聘、会盟、乞师、缔结盟约，表面是礼，内里权衡利害，今日结盟、明日背约，怨恨就在这类往来之中不断累积。游士离开故土，周游列国求俸禄、封地；商人跨地域贩运牟利，同样是这类「往来」。</p>
+<p>老子并非主张邻国隔绝、邻里互不相助。他要止息的，正是这种以利益、征服、功名作为目的的纠缠往来。这正是源头止怨的社群形态，承接七十九章：不制造矛盾、不积攒大怨。</p>
+<p><strong>全书脉络互证</strong></p>
+<p>承接第七十九章：不责于人、不持续索取；社群自足，从根源减少怨争。</p>
+<p>承接第十一章的有无之理：器物为有，其用在人心之取舍。有器而不妄用，正是驾驭「有」，而不被「有」绑架。</p>
+<p>承接第八章水喻：水恒在，可流可静；静潭自足，不必奔流万里才是圆满，自循环自滋养。</p>
+<p>承接第三十八章：摆脱不断向外攀援、礼饰伪诈的滑落链条。</p>
+<p>承接附录老子心性：自性自足，不向外彰显、攫取；能持有万物之「有」，而不起贪执。</p>
+<p><strong>义理边界澄清</strong></p>
+<p>误区一：小国寡民是毁掉工具、销毁兵器、封闭隔绝，一无所有。<br />
+正解：什伯之器、舟舆、甲兵全部存在，「有」是齐备的。区别在于「无所用之」：没有向外争夺的动机，故而不去启动它们。老子不否定器物、技术的实存，他警惕的是人被「有」牵引，不断向外追逐。</p>
+<p>误区二：结绳就是抛弃文字文明。<br />
+正解：是舍弃以巧智算计为目的的文辞博弈，回归质朴信实。</p>
+<p>误区三：不相往来就是彻底断绝一切交流、邻里互不往来。<br />
+正解：断绝的是功利、争夺、攀附式的跨邦往来，不是隔绝消息、隔绝日常互助。</p>
+<p>误区四：呼应我们前面的阴阳框架：器、舟、甲属于「有」；「不用、不陈」是虚静的无执之心，有无一体。</p>
+<p><strong>本章小结</strong></p>
+<p>小国寡民，是心念与社群的双向收敛。</p>
+<p>社群保有全部的器物、舟车、武备，「有」并未消失；只是不被机巧、贪欲驱动，不主动向外征伐、逐利、外交算计。百姓安土自足，内心圆满，不向外攀比追逐。邻国相邻而互不侵扰，各安其俗，各养其生。</p>
+<p>这正是：不废万物之有，而不起贪欲之执，从根源上不结大怨、合于天道自衡的社群实践。</p>
+<hr />
+<blockquote>
+<p><strong>注 释</strong></p>
+<p>〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本据《马王堆汉墓帛书〈老子〉》。<br />
+〔二〕「寡」，《说文》「少也，从宀从頒；頒，分赋也，故为少」；段玉裁注「宀下頒，分之则少矣」。<br />
+〔三〕「重」，《说文》「厚也」；与第七十五章「求生之厚」互证。<br />
+〔四〕「来」，《说文》「周所受瑞麦来麰……天所来也，故为行来之来」。<br />
+〔五〕「结绳」「书契」之对，见《周易·系辞下》「上古结绳而治，后世圣人易之以书契，百官以治，万民以察」。<br />
+〔六〕史证：《左传·僖公十三年》「秦于是乎输粟于晋，自雍及绛相继，命之曰汎舟之役」；《僖公十四年》「冬，秦饥，使乞籴于晋，晋人弗与」，庆郑「背施无亲，幸灾不仁，贪爱不祥，怒邻不义」。<br />
+〔七〕经证·儒道对读：《孟子·滕文公上》「出入相友，守望相助，疾病相扶持」；《礼记·礼运》「货恶其弃于地也，不必藏于己」；《论语·里仁》「里仁为美」。<br />
+〔八〕今语辨：「小国」今语多指领土狭小之国，古义可指「政令细密」；「往来」今语为日常交往，古义偏于「携货而行」的邦交与贸易。<br />
+〔九〕内证：参本书第一、二、十一、十六、二十五、三十五、三十八、四十六、四十八、五十七、六十五、六十四、七十五、七十六、七十七、七十八、七十九、八十一章。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

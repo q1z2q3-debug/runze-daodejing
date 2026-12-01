@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十二章｜不厌</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch71.html" data-next="ch73.html"><h1 id="第七十二章不厌">第七十二章｜不厌</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第二十二章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+民不畏威，则大威至。
+</p>
+<p align="center">
+无狎其所居，无厌其所生。
+</p>
+<p align="center">
+夫唯不厌，是以不厌。
+</p>
+<p align="center">
+是以圣人自知不自见，自爱不自贵。
+</p>
+<p align="center">
+故去彼取此。
+</p>
+<hr />
+<h2 id="本章导读-71">本章导读</h2>
+<p>这一章有一个字，把「威」的全部真相说破了。</p>
+<p><strong>《说文》「威，姑也。从女从戌。」</strong></p>
+<p><strong>「姑」，是婆婆。</strong></p>
+<p><strong>许慎还举了汉律作证：「汉律曰：妇告威姑。」——媳妇告婆婆，法律上写「威姑」。</strong></p>
+<p><strong>所以「威」这个字最早的意思，是「坐在堂上的那位」。</strong></p>
+<p><strong>一个女人（女），手里有一把斧（戌）。</strong></p>
+<p><strong>她不说话。全家都怕她。</strong></p>
+<p><strong>这就是「威」的原型：不是打人，是「坐在那儿，让屋里的人不敢出声」。</strong></p>
+<p><strong>所以「民不畏威」这四个字，画面极具体：</strong></p>
+<p><strong>那位坐在堂上的，已经不被怕了。</strong></p>
+<p><strong>一个家到了这一步，不用等人来打，它自己在散。</strong></p>
+<p>第二个字，是「贵」。</p>
+<p><strong>「贵」，《说文》「物不贱也。从贝臾声。」</strong></p>
+<p><strong>从「贝」——贵是价钱。</strong></p>
+<p><strong>所以「自贵」不是「自尊」，是「给自己标高价」。</strong></p>
+<p><strong>而「自爱」是同一杆秤上的另一半：不把自己贱卖。</strong></p>
+<p><strong>一个标价，一个惜身。</strong></p>
+<p>第三个，是「厌」——这个字上一章（第六十六章）讲过：《说文》「笮也」，是压。</p>
+<p><strong>所以「夫唯不厌，是以不厌」里的两个「厌」，本来是同一个字。</strong></p>
+<p><strong>不是「不厌弃」与「被厌弃」，是「不压」与「不觉得被压」。</strong></p>
+<p><strong>压和被压，是同一个动作的两头。</strong></p>
+<p>一句分辨：威是坐在堂上的婆婆，贵是价钱，厌是压。</p>
+<hr />
+<h2 id="本章章指-29">本章章指</h2>
+<p>当百姓不再畏惧外在威压之时，巨大的祸乱危机就要降临；不要挤压百姓安居的处所，不要压榨扰害百姓谋生的生机；正因为在上者不压榨扰害百姓，百姓才不会厌弃背离。所以圣人，有自知之明却不自我显扬，懂得自爱守身却不自视高贵。因此舍弃「自见、自贵」这一端，选取「自知、自爱」这一端。</p>
+<hr />
+<h2 id="本章原文-71">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+民不畏威，则大威至。无狎其所居，无厌其所生。夫唯不厌，是以不厌。是以圣人自知不自见，自爱不自贵。故去彼取此。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「民之不畏威，則大威將至矣。毋狎其所居，毋厭其所生。夫唯弗厭，是以不厭。是以聖人自知而不自見也，自愛而不自貴也。故去彼取此。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书多「之」「將」「矣」，语气更重——「大威將至矣」，是「就要来了」，不是「已来了」。通行本作「无狎」「无厌」，帛书作「毋」，禁辞更硬。「夫唯弗厭」，通行作「不厭」，弗是否定之否定，劲直。末句诸本全同。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>民不畏威，则大威至——威是备着的斧；坐在堂上的那位，已经不被怕了。</td></tr>
+<tr class="even"><td>用</td><td>无狭其所居，无厌其所生——厌是笮，是压。</td></tr>
+<tr class="odd"><td>落</td><td>夫唯不厌，是以不厌；故圣人自知不自见，自爱不自贵。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：压和被压，是同一个动作的两头。</p>
+<h2 id="一位置上一章讲靶本章讲堂">一、位置：上一章讲靶，本章讲堂</h2>
+<p>第七十一章讲「报靶」——知是箭中靶，中不中不由你说。</p>
+<p><strong>本章忽然从「自己的靶」转到「别人的堂」。</strong></p>
+<p><strong>上一章量的是自己准不准；本章量的是</strong> 你坐在堂上，底下的人还敢不敢出声<strong>。</strong></p>
+<p><strong>两章连起来，是一条极完整的内外链条：</strong></p>
+<p><strong>内：知不知（认得出自己偏了）。</strong><br />
+<strong>外：不狎不厌（不把别人的地方挤死）。</strong></p>
+<p><strong>而中间那一句是枢纽：「夫唯不厌，是以不厌。」</strong></p>
+<p><strong>你不压，他不厌。</strong></p>
+<p><strong>这是《老子》全书里最朴素的一条因果，朴素到几乎没有道理可讲——它就是「人不会恨一个没压他的人」。</strong></p>
+<p>一句分辨：上一章问自己那一箭偏没偏，本章问底下人还敢不敢出声。</p>
+<hr />
+<h2 id="二本章依托的社会背景一双便宜的鞋一条贵的假腿">二、本章依托的社会背景：一双便宜的鞋，一条贵的假腿</h2>
+<p>「民不畏威」不是一句预言，它在春秋有过极准确的现场。</p>
+<p><strong>《左传·昭公三年》，齐国的晏婴出使晋国，跟叔向谈齐国的局势，说了一句骇人的话：</strong></p>
+<p><strong>「国之诸市，屦贱踊贵。」</strong></p>
+<p><strong>「屦」，是鞋；「踊」，是被砍了脚的人装的假腿。</strong></p>
+<p><strong>——都城的市场上，鞋便宜，假腿贵。</strong></p>
+<p><strong>鞋便宜，是因为买鞋的人少了；假腿贵，是因为</strong> 被砍脚的人太多<strong>。</strong></p>
+<p><strong>杜预注得极简：「踊，刖足者屦。言刖多。」</strong></p>
+<p><strong>「言刖多」——三个字，就是「威」的全部成果。</strong></p>
+<p><strong>一个国家的刑罚重到假腿成了畅销品，这就是「威」用到了极处。</strong></p>
+<p><strong>而「威」用到极处，接下来是什么？</strong></p>
+<p><strong>同一段话里，晏婴说：</strong></p>
+<p><strong>「齐其为陈氏矣……民参其力，二入于公，而衣食其一。公聚朽蠹，而三老冻馁。」</strong></p>
+<p><strong>——百姓出三份力，两份交给公室，自己留一份吃饭。公室粮仓里的粮食烂了，而老人冻饿。</strong></p>
+<p><strong>「公厚敛焉，陈氏厚施焉，民归之矣。」</strong></p>
+<p><strong>——公室收得多，陈氏给得多，百姓就归了陈氏。</strong></p>
+<p><strong>这就是「民不畏威，则大威至」的前一刻：</strong></p>
+<p><strong>百姓不是不怕，是没地方可去的时候才怕；一旦有另一个门开着，他们就走。</strong></p>
+<p><strong>而那个「大威」，不是天降的，是</strong> 从堂上那位身边空出去的人，聚到别人家去了<strong>。</strong></p>
+<p><strong>这是晏婴在两千五百年前做的诊断：</strong></p>
+<p><strong>威压不会让人服从，只会让人换一个主人。</strong></p>
+<p>一句分辨：鞋便宜假腿贵，不是刑罚严，是人已经不怕了——他在找另一扇门。</p>
+<hr />
+<h2 id="三核心词专释七组一张表">三、核心词专释：七组，一张表</h2>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>威</td>
+<td>《说文》「威，姑也」</td>
+<td>婆婆，女的拿着斧</td>
+<td>坐在堂上让屋里不敢出声</td>
+</tr>
+<tr class="even">
+<td>狎</td>
+<td>《说文》「犬可习也」</td>
+<td>狗熟到贴人</td>
+<td>挤得贴在一起</td>
+</tr>
+<tr class="odd">
+<td>厌</td>
+<td>《说文》「笮也」</td>
+<td>压</td>
+<td>两个「厌」是同一个动作的两头</td>
+</tr>
+<tr class="even">
+<td>见</td>
+<td>读为「现」</td>
+<td>显出来</td>
+<td>让人看见</td>
+</tr>
+<tr class="odd">
+<td>爱</td>
+<td>《说文》「行貌」</td>
+<td>惜、护</td>
+<td>不把自己贱卖</td>
+</tr>
+<tr class="even">
+<td>贵</td>
+<td>《说文》「物不贱也」从贝</td>
+<td>价钱高</td>
+<td>给自己标价</td>
+</tr>
+<tr class="odd">
+<td>彼／此</td>
+<td>指示代词</td>
+<td>那一端／这一端</td>
+<td>一道选择题</td>
+</tr>
+</tbody>
+</table></div>
+<p>七字里，「威」「狎」「贵」三个要单独展开。</p>
+<hr />
+<h2 id="四威坐在堂上的那位手里有斧">四、威：坐在堂上的那位，手里有斧</h2>
+<p>「威」，金文从女、从戌。</p>
+<p><strong>「戌」，是斧。</strong></p>
+<p><strong>一个女人，手里有一把斧。</strong></p>
+<p><strong>而《说文》给它的训是「姑也」——婆婆。</strong></p>
+<p><strong>许慎还引了汉律：「妇告威姑。」</strong></p>
+<p><strong>所以「威」在汉代还是个活着的称呼：「威姑」就是「君姑」，就是婆婆。</strong></p>
+<p><strong>这个训极硬，它把「威」从「抽象的威严」拉回到一个屋里：</strong></p>
+<p><strong>威不是刀，是那位坐在堂上的人。</strong></p>
+<p><strong>她不喊，不骂，不动手。她只是坐在那儿。</strong></p>
+<p><strong>全家的声音就低下去。</strong></p>
+<p><strong>这就是「威」的运作方式：不靠力气，靠「在那儿」。</strong></p>
+<p><strong>而这个字形（女＋斧）说清了它的底：</strong></p>
+<p><strong>斧是备着的，不是用的。</strong></p>
+<p><strong>一用，威就没了——用斧的人，变成打人的人；打人的人，是会被还手的。</strong></p>
+<p><strong>所以「民不畏威」这四个字，是极可怕的诊断：</strong></p>
+<p><strong>备着的那把斧，已经被人看穿了。</strong></p>
+<p><strong>看穿之后，堂上那位还在，但这个家已经不认这个堂了。</strong></p>
+<p><strong>「则大威至」——「大威」不是更大的刑罚。</strong></p>
+<p><strong>是</strong> 连「威」这个机制本身都失效之后，剩下的那个东西<strong>。</strong></p>
+<p><strong>晏婴说的「民归之矣」，就是那个东西：不是乱，是「换门」。</strong></p>
+<p>一句分辨：威是备着的斧，不是用的斧；一用，就只剩打人，没有威。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="72" data-stem="ch72a-yi-wei-po-po">
+<svg viewBox="0 0 380 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="威从女从戌：一位坐堂的婆婆，斧备着不用；斧一落下，威就没了" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="712" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 二 章 · 威</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一位坐堂的婆婆</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">民不畏威，则大威至。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「威」，《说文》「姑也」，从女从戌——戌是斧：一个女人，手里备着一把斧。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">她不说话，全家不敢出声：这就是威的原型。</text>
+<text x="24" y="150" font-size="4.8" fill="#4A5C55">一、备而不用：堂上不动，屋里自静</text>
+<rect x="26" y="162" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="88" y="268" width="110" height="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="78" y="260" width="130" height="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="68" y="252" width="150" height="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="148" cy="218" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M136,228 L160,228 L162,258 L134,258 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="150" y="298" font-size="4.2" fill="#6E6459" text-anchor="middle">坐堂</text>
+<line x1="212" y1="278" x2="212" y2="222" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M210,214 L232,210 Q244,224 232,242 L210,236 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="230" y1="212" x2="230" y2="240" stroke="#2F2A24" stroke-width="0.6" opacity="0.7"/>
+<text x="216" y="300" font-size="4.2" fill="#A2503B" text-anchor="middle">斧备着</text>
+<circle cx="238" cy="246" r="5" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M230,253 L246,253 L247,274 L229,274 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="268" cy="246" r="5" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M260,253 L276,253 L277,274 L259,274 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="298" cy="246" r="5" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M290,253 L306,253 L307,274 L289,274 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="286" y="294" font-size="4.2" fill="#6E6459" text-anchor="middle">不出一声</text>
+<line x1="34" y1="278" x2="330" y2="278" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="324" font-size="4.6" fill="#4A5C55" text-anchor="middle">斧没动，声先低：不说话的那位，才让满屋的人不敢出声</text>
+<text x="24" y="346" font-size="4.8" fill="#A2503B">二、斧一落：就只剩打人，威也就没了</text>
+<rect x="26" y="358" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="88" y="464" width="110" height="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="78" y="456" width="130" height="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="68" y="448" width="150" height="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="148" cy="402" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M136,412 L160,412 L162,442 L134,442 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="160" y1="416" x2="182" y2="396" stroke="#2F2A24" stroke-width="1"/>
+<line x1="182" y1="396" x2="188" y2="372" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M186,366 L206,362 Q220,378 206,394 L186,388 Z" fill="#A2503B" fill-opacity="0.3" stroke="#A2503B" stroke-width="1"/>
+<circle cx="236" cy="438" r="5" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M228,445 L244,445 L245,466 L227,466 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="224" y1="450" x2="214" y2="442" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="274" cy="438" r="5" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M266,445 L282,445 L283,466 L265,466 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="286" y1="450" x2="296" y2="442" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="306" cy="438" r="5" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M298,445 L314,445 L315,466 L297,466 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="318" y1="450" x2="328" y2="442" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="220" y1="420" x2="232" y2="412" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="34" y1="470" x2="330" y2="470" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="526" font-size="4.6" fill="#4A5C55" text-anchor="middle">斧一落下，屋里就只剩躲与还手：被怕的那位，不再坐得住</text>
+<text x="24" y="542" font-size="4.8" fill="#2F2A24">「民不畏威，则大威至」：不是他们要来打，是那个家自己在散。</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">威靠的是「我在这儿」这一件事；一动手，就换成「我打得过你」。</text>
+<text x="24" y="576" font-size="5.0" fill="#4A5C55">前者不用斧，后者只剩斧——所以威亡在用斧那一年。</text>
+<line x1="24" y1="592" x2="338" y2="592" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="600" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="615" font-size="5.2" fill="#2F2A24" text-anchor="middle">威从女从戌，戌者斧也；斧备而不用，用则威亡。</text>
+<text x="190" y="628" font-size="4.7" fill="#4A5C55" text-anchor="middle">坐在那儿不动的那位，才叫威；一动，就只剩打。</text>
+<line x1="20" y1="654" x2="360" y2="654" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="668" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="684" font-size="8.4" fill="#2F2A24">威从女从戌，戌者斧也；《说文》曰「姑也」——姑者，妇之尊长。</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">斧备而不用，用则威亡；用斧者为人所还，还则堂不能安。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、威：坐在堂上的那位，手里有斧」</i><b>一位坐堂的婆婆</b>读图一句：威从女从戌，戌者斧也；《说文》曰「姑也」——姑者，妇之尊长。</figcaption>
+</figure>
+<h2 id="五狎狗熟到贴人">五、狎：狗熟到贴人</h2>
+<p>「无狎其所居」。</p>
+<p><strong>「狎」，《说文》「犬可习也。从犬甲声。」</strong></p>
+<p><strong>「可习」，是「能被驯熟」。</strong></p>
+<p><strong>所以「狎」的本义是：狗跟人混熟了。</strong></p>
+<p><strong>熟到什么程度？贴上来，蹭你，挨你，赶不走。</strong></p>
+<p><strong>而本章用「狎」说「其所居」——百姓住的地方。</strong></p>
+<p><strong>历来注家把「狎」读为「狭」，解成「逼仄」。这条通假是对的，但《说文》给的那个画面更有用：</strong></p>
+<p><strong>「狎」不是「窄」，是「挤得贴在一起」。</strong></p>
+<p><strong>人跟人挤在一处，像一窝狗。</strong></p>
+<p><strong>这就是「狎其所居」：不是房子小，是没有距离。</strong></p>
+<p><strong>而「无狎其所居」，是给他们留出距离。</strong></p>
+<p><strong>距离这个词，在这一章极要紧：</strong></p>
+<p><strong>威是「我在上面，你在下面」——这是距离，是垂直的；</strong><br />
+<strong>狎是「你我贴在一起」——这是没有距离，是水平的。</strong></p>
+<p><strong>一个是压，一个是挤。</strong></p>
+<p><strong>压是自上而下，挤是彼此之间。</strong></p>
+<p><strong>而两样都会把人逼死：压死，或者挤死。</strong></p>
+<p>一句分辨：狎不是房子窄，是人和人贴在一处，像一窝狗。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="72" data-stem="ch72b-yi-wo-gou">
+<svg viewBox="0 0 380 716" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="狎是犬可习——熟到贴人；不是屋窄，是没有了距离" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="716" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 二 章 · 狎</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一窝挤着的狗</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">无狎其所居，无厌其所生。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「狎」，《说文》「犬可习也」——狗熟到能贴在人身上，就是狎。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">所以狎不是说屋子小，是说人跟人之间没有一寸距离。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、贴成一窝：屋子不小，都挤在一个角上</text>
+<rect x="26" y="162" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M46,204 L176,172 L306,204 L306,284 L46,284 Z" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="46" y1="284" x2="330" y2="284" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="96" cy="218" r="6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M86,226 L106,226 L108,258 L84,258 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="114" cy="246" rx="15" ry="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="99" cy="241" r="4.6" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="122" cy="260" rx="15" ry="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="107" cy="255" r="4.6" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="92" cy="256" rx="15" ry="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="77" cy="251" r="4.6" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="108" cy="272" rx="15" ry="8" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="93" cy="267" r="4.6" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="214" y="244" font-size="4.5" fill="#A2503B">一窝挤在一角</text>
+<text x="214" y="256" font-size="4.2" fill="#6E6459">屋还空着大半</text>
+<text x="190" y="328" font-size="4.6" fill="#4A5C55" text-anchor="middle">房子并没变小：是身与身之间先没了空</text>
+<text x="24" y="350" font-size="4.8" fill="#4A5C55">二、让开一线：狗各归一处，人才住得下</text>
+<rect x="26" y="362" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M46,404 L176,372 L306,404 L306,484 L46,484 Z" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="46" y1="484" x2="330" y2="484" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="96" cy="418" r="6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M86,426 L106,426 L108,458 L84,458 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="64" cy="458" rx="14" ry="7.5" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="50" cy="454" r="4.4" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="104" cy="466" rx="14" ry="7.5" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="90" cy="462" r="4.4" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="154" cy="458" rx="14" ry="7.5" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="140" cy="454" r="4.4" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="128" cy="472" rx="14" ry="7.5" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="114" cy="468" r="4.4" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="214" y="444" font-size="4.5" fill="#4A5C55">各归一处</text>
+<text x="214" y="456" font-size="4.2" fill="#6E6459">中间留出一条</text>
+<text x="190" y="528" font-size="4.6" fill="#4A5C55" text-anchor="middle">不狎不是赶走谁，是让每一头都有一处自己的地方</text>
+<text x="24" y="544" font-size="4.8" fill="#2F2A24">「无狎其所居」：住的地方，先得留出一寸不属于任何人的空。</text>
+<text x="24" y="560" font-size="4.8" fill="#2F2A24">挤到贴人，看着是亲，其实是没处可退：退无可退，话就不好说。</text>
+<text x="24" y="578" font-size="5.0" fill="#4A5C55">所以这一句跟上一句连着：威要有堂上的距离，居要有身间的距离。</text>
+<line x1="24" y1="594" x2="338" y2="594" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="602" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="617" font-size="5.2" fill="#2F2A24" text-anchor="middle">狎者，犬可习也，熟而贴人；非屋之窄，乃无距也。</text>
+<text x="190" y="630" font-size="4.7" fill="#4A5C55" text-anchor="middle">让开一寸，人才住得下去。</text>
+<line x1="20" y1="656" x2="360" y2="656" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="670" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="686" font-size="8.4" fill="#2F2A24">无狎其所居，无厌其所生。</text>
+<text x="20" y="702" font-size="8.4" fill="#2F2A24">狎者，犬可习也，熟而贴人；非屋之窄，乃无距也。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、狎：狗熟到贴人」</i><b>一窝挤着的狗</b>读图一句：无狎其所居，无厌其所生。</figcaption>
+</figure>
+<h2 id="六厌两个厌是同一个动作的两头">六、厌：两个「厌」，是同一个动作的两头</h2>
+<p>「无厌其所生。夫唯不厌，是以不厌。」</p>
+<p><strong>「厌」，繁体「厭」，《说文》「笮也」——压。</strong></p>
+<p><strong>从厂从猒：厂是山崖，猒是「饱也」。</strong></p>
+<p><strong>一只吃饱的兽，压在山崖底下。又饱，又压。</strong></p>
+<p><strong>所以这三个「厌」字（一个「无厌」，两个「不厌」），本来都是「压」。</strong></p>
+<p><strong>通行注解把它们分成两个义：前一个是「压榨」，后一个是「厌弃」。</strong></p>
+<p><strong>分得对，但分了以后，那个因果就断了——「压榨」和「厌弃」为什么会有因果？</strong></p>
+<p><strong>若不分，因果是现成的：</strong></p>
+<p><strong>「无厌其所生」——不要压住他的生。</strong><br />
+<strong>「夫唯不厌」——正因为你不压。</strong><br />
+<strong>「是以不厌」——所以他没觉得被压。</strong></p>
+<p><strong>压的人和不被压的人，感受的是同一个东西：那个重量。</strong></p>
+<p><strong>你把重量加上去，他背上就有；你撤掉，他背上就没有。</strong></p>
+<p><strong>所以「是以不厌」不是「所以他喜欢你」，是「所以他没觉得你在」。</strong></p>
+<p><strong>这一层极重要：它把「民心」从一种「态度」变成了一个「体感」。</strong></p>
+<p><strong>百姓喜不喜欢你，这事说不清；百姓背上有没有重量，一摸就知道。</strong></p>
+<p>一句分辨：压和被压是同一个重量；不是你对他好，是他背上没有东西。</p>
+<hr />
+<h2 id="七自知不自见不让人看见的那一份">七、自知不自见：不让人看见的那一份</h2>
+<p>「是以圣人自知不自见。」</p>
+<p><strong>「见」，读为「现」——显出来。</strong></p>
+<p><strong>「自知」是往里看，「自见」是往外摆。</strong></p>
+<p><strong>这两个不矛盾，只是方向相反：一个人可以同时很知道自己、又很不想让人知道。</strong></p>
+<p><strong>而老子把这两件事排成了一道取舍：要前者，不要后者。</strong></p>
+<p><strong>为什么？第七十一章给了答案：</strong></p>
+<p><strong>「自知」这个动作，一旦变成「自见」，就变成了「报靶」。</strong></p>
+<p><strong>你把自己的「知」摆出来给人看，就得有人来评判；有人评判，你就得维持那个「准」。</strong></p>
+<p><strong>于是「知」变成了一个要维护的东西。</strong></p>
+<p><strong>而一维护，就不准了。</strong></p>
+<p><strong>所以「不自见」不是谦虚，是</strong> 不给自己的「知」上一个价<strong>。</strong></p>
+<p><strong>这一点，与下一句「不自贵」是同一件事的两面：一个是不摆出来，一个是不标价。</strong></p>
+<p>一句分辨：自知是往里看，自见是往外摆；一摆出来，就得维持，一维持就不准。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="72" data-stem="ch72c-yi-gan-cheng">
+<svg viewBox="0 0 380 716" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="贵从贝，是价钱：自贵是给自己贴价签，自爱是不把自己当货" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="716" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 二 章 · 贵</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一杆秤</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">自知不自见，自爱不自贵。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「贵」，《说文》「物不贱也」，从贝——贵是价钱，不是德性。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">自爱是同一杆秤的另一头：不把自己贱卖。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、自贵：先给自己贴一张价签</text>
+<rect x="26" y="162" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="196" y1="196" x2="196" y2="282" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="150" y1="192" x2="248" y2="200" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="150" y1="192" x2="150" y2="202" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M150,202 q0,6 -6,8 q6,2 6,8" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="134" y="218" width="34" height="30" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="151" y="230" font-size="5.6" fill="#2F2A24" text-anchor="middle">我</text>
+<rect x="202" y="214" width="46" height="26" fill="#A2503B" fill-opacity="0.16" stroke="#A2503B" stroke-width="1"/>
+<text x="225" y="224" font-size="4.2" fill="#A2503B" text-anchor="middle">价签</text>
+<text x="225" y="234" font-size="4.2" fill="#A2503B" text-anchor="middle">很贵</text>
+<line x1="166" y1="218" x2="202" y2="218" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 3"/>
+<path d="M248,196 l8,10 l-16,0 Z" fill="#2F2A24" fill-opacity="0.4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="60" y1="282" x2="322" y2="282" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="328" font-size="4.6" fill="#4A5C55" text-anchor="middle">货上贴价签，秤就只称价钱：先标了，剩下的都是比价</text>
+<text x="24" y="350" font-size="4.8" fill="#4A5C55">二、自爱：不上秤盘，不把自己当货</text>
+<rect x="26" y="362" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="196" y1="396" x2="196" y2="482" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="150" y1="392" x2="248" y2="400" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M150,400 q0,6 -6,8 q6,2 6,8" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M248,396 l8,10 l-16,0 Z" fill="#2F2A24" fill-opacity="0.4" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M134,416 Q150,428 166,416" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="134" y1="416" x2="150" y2="414" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="166" y1="416" x2="150" y2="414" stroke="#B9A98F" stroke-width="0.6"/>
+<text x="150" y="436" font-size="4.0" fill="#6E6459" text-anchor="middle">空盘</text>
+<circle cx="108" cy="408" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M96,418 L120,418 L122,458 L94,458 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="120" y1="424" x2="134" y2="444" stroke="#2F2A24" stroke-width="1"/>
+<line x1="130" y1="444" x2="146" y2="444" stroke="#2F2A24" stroke-width="1"/>
+<line x1="130" y1="448" x2="144" y2="448" stroke="#2F2A24" stroke-width="0.6" opacity="0.6"/>
+<text x="110" y="392" font-size="4.2" fill="#4A5C55">手摊着，不上秤</text>
+<line x1="103" y1="458" x2="99" y2="482" stroke="#2F2A24" stroke-width="1"/>
+<line x1="113" y1="458" x2="117" y2="482" stroke="#2F2A24" stroke-width="1"/>
+<line x1="60" y1="482" x2="322" y2="482" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="528" font-size="4.6" fill="#4A5C55" text-anchor="middle">自爱不是抬价，是不把自己挂上去：不上盘，就不必被人称</text>
+<text x="24" y="544" font-size="4.8" fill="#2F2A24">自见是把自己摆出来给人看；自知是知道自己在哪儿。</text>
+<text x="24" y="560" font-size="4.8" fill="#2F2A24">自贵是贴价签；自爱是惜身。一杆秤，两头的话不一样。</text>
+<text x="24" y="578" font-size="5.0" fill="#4A5C55">「去彼取此」：把价签取下，把身子留住。</text>
+<line x1="24" y1="594" x2="338" y2="594" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="602" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="617" font-size="5.2" fill="#2F2A24" text-anchor="middle">自知不自见，自爱不自贵；故去彼取此。</text>
+<text x="190" y="630" font-size="4.7" fill="#4A5C55" text-anchor="middle">取的是身子，去的是那张价签。</text>
+<line x1="20" y1="656" x2="360" y2="656" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="670" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="686" font-size="8.4" fill="#2F2A24">自知不自见，自爱不自贵。</text>
+<text x="20" y="702" font-size="8.4" fill="#2F2A24">故去彼取此。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、自知不自见：不让人看见的那一份」</i><b>一杆秤</b>读图一句：自知不自见，自爱不自贵。</figcaption>
+</figure>
+<h2 id="八自爱不自贵一个惜身一个标价">八、自爱不自贵：一个惜身，一个标价</h2>
+<p>「自爱不自贵」。</p>
+<p><strong>「贵」，《说文》「物不贱也。从贝臾声。」</strong></p>
+<p><strong>从「贝」——贵是价钱。</strong></p>
+<p><strong>所以「自贵」的字面是：自己给自己定一个不贱的价。</strong></p>
+<p><strong>这句话里的动作极具体：</strong></p>
+<p><strong>自贵的人，在给自己贴价签。</strong></p>
+<p><strong>他要人知道他不便宜，要人知道他不该被这样对待，要人知道他的时间、他的意见、他的位置值多少。</strong></p>
+<p><strong>而「自爱」——「爱」，《说文》「行貌」，本义不好用；但「爱」在先秦的用法极稳定：惜。</strong></p>
+<p><strong>惜者，不轻弃。</strong></p>
+<p><strong>所以「自爱」是：不把自己当货。</strong></p>
+<p><strong>这两句一对，一杆秤就立起来了：</strong></p>
+<p><strong>自贵：我值多少。</strong><br />
+<strong>自爱：我不卖。</strong></p>
+<p><strong>一个是定价，一个是拒绝交易。</strong></p>
+<p><strong>妙在老子把这两个放在一起，还排了个先后：先「自爱」，后说「不自贵」。</strong></p>
+<p><strong>意思很清楚：</strong></p>
+<p><strong>你得先「不卖」，才不必「标价」。</strong></p>
+<p><strong>反过来，一个已经标了价的人，一定是打算卖的。</strong></p>
+<p>一句分辨：自贵是贴价签，自爱是不当货；先不卖，才不必标价。</p>
+<hr />
+<h2 id="九去彼取此全书三次的同一道选择题">九、去彼取此：全书三次的同一道选择题</h2>
+<p>「故去彼取此」。</p>
+<p><strong>「彼」和「此」，是代词——那一端、这一端。</strong></p>
+<p><strong>这一句在《老子》全书出现三次：</strong></p>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>彼（去）</th>
+<th>此（取）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第十二章</td>
+<td>五色、五音、五味、驰骋畋猎、难得之货</td>
+<td>为腹不为目</td>
+</tr>
+<tr class="even">
+<td>第三十八章</td>
+<td>薄、华</td>
+<td>厚、实</td>
+</tr>
+<tr class="odd">
+<td>第七十二章</td>
+<td>自见、自贵</td>
+<td>自知、自爱</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三次都是同一件事：在一组相反的东西里，砍掉一半。</strong></p>
+<p><strong>而三次都有一个共同点：被去掉的那一半，都是「往外」的；被留下的那一半，都是「往里」的。</strong></p>
+<p><strong>五色是往外看，为腹是往里养；</strong><br />
+<strong>华是往外饰，实是往里存；</strong><br />
+<strong>自见自贵是往外摆，自知自爱是往里守。</strong></p>
+<p><strong>所以「去彼取此」不是一句修辞，是全书的一条刀法：</strong></p>
+<p><strong>凡往外走的，砍掉；凡往里收的，留下。</strong></p>
+<p><strong>这条刀法，和第四十八章「为道日损」是同一把刀。</strong></p>
+<p>一句分辨：全书三次「去彼取此」，砍的都是往外那一半。</p>
+<hr />
+<h2 id="十专题对位本章与第十一十三三十八四十八六十五六十六六十七七十七十一八十一章的十条接线">十、专题对位：本章与第十一、十三、三十八、四十八、六十五、六十六、六十七、七十、七十一、八十一章的十条接线</h2>
+<p><strong>一、与第十一章：有之以为利，无之以为用。</strong></p>
+<p>「无狎其所居」，就是留出那个虚位。<strong>器空了才有用，屋空了才住人。</strong></p>
+<p><strong>二、与第十三章：贵大患若身。</strong></p>
+<p>那一章讲「贵身」，本章讲「自爱不自贵」——<strong>贵身是惜身，自贵是标价，一字之差，两个方向。</strong></p>
+<p><strong>三、与第三十八章：去彼取此。</strong></p>
+<p>同一句，同一把刀。<strong>那一章砍的是「薄」与「华」，本章砍的是「自见」与「自贵」。</strong></p>
+<p><strong>四、与第四十八章：为道日损。</strong></p>
+<p>损就是「去彼」。<strong>每一次「去」，都是损。</strong></p>
+<p><strong>五、与第六十五章：与物反矣。</strong></p>
+<p>世人多要「自见」「自贵」，圣人反过来。<strong>「反」在这一章最日常：不过是把价签撕了。</strong></p>
+<p><strong>六、与第六十六章：天下乐推而不厌。</strong></p>
+<p>那一章的「厌」是「压得慌」；本章的「厌」是同一个字。<strong>两章合起来，是这个字的完整用法。</strong></p>
+<p><strong>七、与第六十七章：三宝之儉。</strong></p>
+<p>「无厌其所生」，就是儉——<strong>不把生机榨干，就是收着。</strong></p>
+<p><strong>八、与第七十章：被褐怀玉。</strong></p>
+<p>被褐＝不自见，怀玉＝自知自爱。<strong>本章是那五个字的注解。</strong></p>
+<p><strong>九、与第七十一章：知不知。</strong></p>
+<p>自知的第一层，是知道自己不知道。<strong>不自见，是不把这个「知道」摆出来。</strong></p>
+<p><strong>十、与第八十一章：为而不争。</strong></p>
+<p>不自贵，就不争高下。<strong>不争的根，在这一章：你不给自己标价，就没人能跟你比价。</strong></p>
+<hr />
+<h2 id="十一模型对位一位坐堂的婆婆一窝挤着的狗一杆秤">十一、模型对位：一位坐堂的婆婆、一窝挤着的狗、一杆秤</h2>
+<p><strong>第一，一位坐堂的婆婆。</strong> 威从女从戌——备着的斧，不是用的斧。她不动手，屋里就静；她一动手，就只剩打人。</p>
+<p><strong>第二，一窝挤着的狗。</strong> 狎是「犬可习」——熟到贴人。不是房子窄，是没有距离。</p>
+<p><strong>第三，一杆秤。</strong> 贵从贝，是价钱。自贵是贴价签，自爱是不当货。</p>
+<p><strong>三样都指向同一件事：距离。</strong></p>
+<p><strong>婆婆与家人之间要有距离（否则只剩打人）；人与人的住处要有距离（否则挤成一窝）；人与自己的价值之间要有距离（否则一身都是价签）。</strong></p>
+<p>一句分辨：堂上讲垂直的距离，狗讲水平的距离，秤讲跟自己的距离。</p>
+<hr />
+<h2 id="十二与第一至七十一章的闭环">十二、与第一至七十一章的闭环</h2>
+<p>一：观妙——不自见，是留着妙不摆出来。</p>
+<p>二：不尚贤——不标价，就不必争价。</p>
+<p>三：不贵难得之货——贵从贝，本章把「贵」从物挪到人身上，再撕掉。</p>
+<p>四：道冲——冲是空，空才有距离。</p>
+<p>五：天地不仁——天不偏爱，也不逼人。</p>
+<p>六：谷神不死——谷是空处，空才不死。</p>
+<p>七：天长地久——久，因为不压。</p>
+<p>八：上善若水——水不压物，故能到。</p>
+<p>九：持而盈之——满了就溢；挤满了就散。</p>
+<p>十：载营魄抱一——抱一，是不分裂成「摆出来那个」和「真的那个」。</p>
+<p>十一：虚位——不狎其所居，就是留虚位。</p>
+<p>十二：五色令人目盲——第一次「去彼取此」。</p>
+<p>十三：宠辱若惊——自贵的人最怕辱。</p>
+<p>十四：夷希微——不可见，故不自见。</p>
+<p>十五：深不可识——不让人识，也不自显。</p>
+<p>十六：致虚守静——静才留得出距离。</p>
+<p>十七：太上不知有之——最好的在上者，人不知道他在。</p>
+<p>十八：大道废有仁义——威用到极处，才想起德。</p>
+<p>十九：绝圣弃智——弃的是那个要摆出来的智。</p>
+<p>二十：绝学无忧——不学「怎么标价」。</p>
+<p>二十一：孔德之容——德的样子，是「唯道是从」。</p>
+<p>二十二：曲则全——曲，是承认自己有弯。</p>
+<p>二十三：希言自然——话少，距离就出来了。</p>
+<p>二十四：企者不立——踮着脚站，站不住。</p>
+<p>二十五：有物混成——混成，是不给自己划界标价。</p>
+<p>二十六：重为轻根——静为躁君，威亦然。</p>
+<p>二十七：善行无辙迹——不留痕，也不留价签。</p>
+<p>二十八：知其雄守其雌——知而不摆，就是守雌。</p>
+<p>二十九：天下神器——不可执，也不可「加压」。</p>
+<p>三十：物壮则老——威壮则废。</p>
+<p>三十一：兵者不祥——威压就是兵。</p>
+<p>三十二：知止——不狎不厌，就是止。</p>
+<p>三十三：自知者明——本章的第一句。</p>
+<p>三十四：弗为主——不为主，也不去主别人。</p>
+<p>三十五：执大象——执那道刻线，不执那把斧。</p>
+<p>三十六：微明——明在微处，不在堂上。</p>
+<p>三十七：守无为——不压，就是无为。</p>
+<p>三十八：上德不德——第三次「去彼取此」。</p>
+<p>三十九：昔之得一者——得一，是得那一根。</p>
+<p>四十：反者道之动——反，是把往外那一半砍掉。</p>
+<p>四十一：大器免成——不必成那个「贵」的器。</p>
+<p>四十二：冲气以为和——冲是空，空才和。</p>
+<p>四十三：至柔驰骋——至柔能入无间，因为不压。</p>
+<p>四十四：知足知止——自爱是不贪。</p>
+<p>四十五：大成若缺——留着缺，就不必标价。</p>
+<p>四十六：知足之足——知不足才是足。</p>
+<p>四十七：不见而明——不见，正是本章的「不自见」。</p>
+<p>四十八：为道日损——损就是去彼。</p>
+<p>四十九：无常心——不以自己的价为心。</p>
+<p>五十：善摄生——不榨干生机。</p>
+<p>五十一：玄德——生而不有，长而不宰。</p>
+<p>五十二：知子守母——守母，是守那个空处。</p>
+<p>五十三：盗夸——自见自贵，就是盗夸。</p>
+<p>五十四：善建不拔——建在低处，拔不动。</p>
+<p>五十五：含德之厚——赤子不标价。</p>
+<p>五十六：玄同——挫锐解纷，不摆自己。</p>
+<p>五十七：以正治国——正是那道线，不是那把斧。</p>
+<p>五十八：闷闷——闷闷的政，民不觉得重。</p>
+<p>五十九：啬——收着，就是不榨。</p>
+<p>六十：两不相伤——不压，就不伤。</p>
+<p>六十一：大者宜为下——下，就是留距离。</p>
+<p>六十二：万物之奥——奥是最低那个角。</p>
+<p>六十三：图难于易——压人起于一句、一事。</p>
+<p>六十四：辅而不塑——辅是托，不是压。</p>
+<p>六十五：不打光——不照人，就是不逼人「见」。</p>
+<p>六十六：善下之——乐推而不厌，本章的正面。</p>
+<p>六十七：三宝——俭，是不榨。</p>
+<p>六十八：不武——戈在手，脚不动，就是「威备而不用」。</p>
+<p>六十九：为客——不为主，也不做那个「压人」的主。</p>
+<p>七十：怀玉——被褐＝不自见，怀玉＝自知自爱。</p>
+<p>七十一：病病——自知的第一层。</p>
+<hr />
+<h2 id="十三儒道校准-8">十三、儒道校准</h2>
+<p>这一章的两句，孔子和孟子都说过，而且说得比老子更细。</p>
+<p><strong>先说「威」。</strong></p>
+<p><strong>《论语·为政》：</strong></p>
+<p><strong>「道之以政，齐之以刑，民免而无耻；道之以德，齐之以礼，有耻且格。」</strong></p>
+<p><strong>——用政令引导，用刑罚整齐，百姓只求免罪，不要脸；用德引导，用礼整齐，百姓有耻，而且归服。</strong></p>
+<p><strong>「民免而无耻」五个字，就是「民不畏威」的心理机制：</strong></p>
+<p><strong>他们不是服了，是在算怎么躲过去。</strong></p>
+<p><strong>躲得过去，就不怕；躲不过去，就走。</strong></p>
+<p><strong>而「有耻且格」四个字，是「不厌」的儒家说法：「格」，是来。</strong></p>
+<p><strong>再说「不厌」。</strong></p>
+<p><strong>《孟子·离娄下》：</strong></p>
+<p><strong>「君之视臣如手足，则臣视君如腹心；君之视臣如犬马，则臣视君如国人；君之视臣如土芥，则臣视君如寇仇。」</strong></p>
+<p><strong>——你把我当土芥，我把你当仇人。</strong></p>
+<p><strong>这句和「夫唯不厌，是以不厌」几乎是一句对译。</strong></p>
+<p><strong>孟子说得更直：你怎么看我，我怎么看你，一一对应。</strong></p>
+<p><strong>老子说得更省：你不压，他不厌。</strong></p>
+<p><strong>一个讲「报」，一个讲「不报」——老子不去算那个对应，他只是说：把重量撤掉。</strong></p>
+<p><strong>这里要挡一手：</strong> 不能说儒家只讲宽、不讲猛。<strong>孔子明确讲过「宽猛相济」：</strong></p>
+<p><strong>《左传·昭公二十年》：「政宽则民慢，慢则纠之以猛；猛则民残，残则施之以宽。宽以济猛，猛以济宽，政是以和。」</strong></p>
+<p><strong>——宽了百姓怠慢，就用猛来纠；猛了百姓伤残，就用宽来补。</strong></p>
+<p><strong>孔子一点也不天真。</strong></p>
+<p><strong>而这一章给「猛」划了一条线：</strong></p>
+<p><strong>「无狎其所居，无厌其所生。」</strong></p>
+<p><strong>孔子讲的是「宽猛的比例」，老子讲的是「猛不能越过的那条线」。</strong></p>
+<p><strong>一个有配比，一个有底线。</strong></p>
+<p><strong>再挡一手：</strong> 也不能把老子读成「不要任何约束」。<strong>他刚说完「民不畏威，则大威至」——他承认有「威」这个东西，只是说它不能靠。</strong></p>
+<p><strong>最后一句要挡：</strong> 这一章不能被读成「仁政」。<strong>「无狎无厌」不是恩惠，是撤掉重量。恩惠是「我给你」，撤重量是「我不加你」——后者比前者难，因为它不图回报。</strong></p>
+<hr />
+<h2 id="十四避坑要点-8">十四、避坑要点</h2>
+<p><strong>一、把「威」读成「威严」。</strong></p>
+<p>《说文》「威，姑也」，从女从戌。<strong>威是备着的斧，不是用的斧。</strong></p>
+<p><strong>二、把「狎」读成「亲近」。</strong></p>
+<p>《说文》「犬可习也」——狗熟到贴人。<strong>狎是挤得没有距离，不是亲。</strong></p>
+<p><strong>三、把两个「厌」分成两个意思就完事。</strong></p>
+<p>两个「厌」都是「压」。<strong>分开了因果就断了：你不压，他才不觉得被压。</strong></p>
+<p><strong>四、把「自贵」读成「自尊」。</strong></p>
+<p>贵从贝，是价钱。<strong>自贵是给自己贴价签。</strong></p>
+<p><strong>五、把「自爱」读成「爱惜羽毛」。</strong></p>
+<p>自爱是「不当货」——不卖，不是护着不让人碰。</p>
+<p><strong>六、把「去彼取此」读成一句套话。</strong></p>
+<p>全书三次，每次都是一道选择题：<strong>砍掉往外那一半。</strong></p>
+<p><strong>七、把这一章读成「仁政宣传」。</strong></p>
+<p>不是恩惠，是撤重量。<strong>恩惠要人记，撤重量不要人记。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+威是坐在堂上的那位，不说话，全家不敢出声。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+民不畏威，那位已经不被怕了。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+自知自爱，不自见自贵：压和被压是同一个动作的两头。</p>
+</blockquote>
+<h2 id="十五本章结语-8">十五、本章结语</h2>
+<p><strong>这一章里最狠的一个字是「威」。</strong></p>
+<p><strong>《说文》「威，姑也」——婆婆。</strong></p>
+<p><strong>一个女人，手里有一把斧，坐在堂上。</strong></p>
+<p><strong>她不喊，不骂，不动手。她只是坐在那儿，全家的声音就低下去。</strong></p>
+<p><strong>这就是「威」的全部运作方式：靠「在那儿」，不靠力气。</strong></p>
+<p><strong>而斧是备着的，不是用的。一用，威就没了——用斧的人变成打人的人，打人的人会被还手。</strong></p>
+<p><strong>所以「民不畏威，则大威至」是一句诊断：</strong></p>
+<p><strong>备着的那把斧，已经被人看穿了。</strong></p>
+<p><strong>看穿之后，堂还在，家已经不认这个堂了。</strong></p>
+<p><strong>晏婴在齐国看见的，就是这个：屦贱踊贵。</strong></p>
+<p><strong>鞋便宜，假腿贵。不是因为刑罚严，是因为被砍的人太多。</strong></p>
+<p><strong>而同一段话里，百姓的脚已经走到陈氏那边去了。</strong></p>
+<p><strong>「民归之矣」——那个「大威」，不是天降的，是从堂上身边空出去的人，聚到别人家去了。</strong></p>
+<p><strong>后面两句是老子给的办法，都很朴素：</strong></p>
+<p><strong>「无狎其所居」——别把人挤成一窝狗。</strong><br />
+<strong>「无厌其所生」——别把重量一直压在他背上。</strong></p>
+<p><strong>而「夫唯不厌，是以不厌」这八个字，是全章最省的一句因果：</strong></p>
+<p><strong>你不压，他不觉得被压。</strong></p>
+<p><strong>不是他喜欢你。是他背上没有东西。</strong></p>
+<p><strong>最后四句回到自己身上：自知不自见，自爱不自贵。</strong></p>
+<p><strong>「贵」从贝，是价钱。自贵就是给自己贴价签。</strong></p>
+<p><strong>自爱是同一杆秤上的另一半：不当货。</strong></p>
+<p><strong>你得先不卖，才不必标价。</strong></p>
+<p><strong>反过来，一个已经标了价的人，一定是打算卖的。</strong></p>
+<hr />
+<h2 id="本章金句-71">本章金句</h2>
+<p align="center">
+民不畏威，则大威至。
+</p>
+<p align="center">
+威从女从戌，戌者斧也；《说文》曰「姑也」——姑者，妇之尊长。
+</p>
+<p align="center">
+一女持斧，坐于堂上，不呼不骂而不动；
+</p>
+<p align="center">
+满室之声自低——此威之所以为威。
+</p>
+<p align="center">
+斧备而不用，用则威亡；
+</p>
+<p align="center">
+用斧者为人所还，还则堂不能安。
+</p>
+<p align="center">
+无狎其所居，无厌其所生。
+</p>
+<p align="center">
+狎者，犬可习也，熟而贴人；
+</p>
+<p align="center">
+非屋之窄，乃无距也。
+</p>
+<p align="center">
+厌者，笮也，压也；
+</p>
+<p align="center">
+饱兽压于崖下，又饱又压。
+</p>
+<p align="center">
+夫唯不厌，是以不厌。
+</p>
+<p align="center">
+三「厌」本一字：与之者压，受之者亦压；
+</p>
+<p align="center">
+压与被压，一重之两头。
+</p>
+<p align="center">
+故不厌者，非其悦我，乃其背无物也。
+</p>
+<p align="center">
+是以圣人自知不自见，自爱不自贵。
+</p>
+<p align="center">
+自知者向内观，自见者向外摆；
+</p>
+<p align="center">
+一摆则须维持，维持则不复准。
+</p>
+<p align="center">
+贵从贝，价也；自贵者，自贴其价签。
+</p>
+<p align="center">
+爱者，惜也；自爱者，不以身为货。
+</p>
+<p align="center">
+先不卖，斯不必标价；
+</p>
+<p align="center">
+已标价者，必已拟售。
+</p>
+<p align="center">
+故去彼取此。
+</p>
+<p align="center">
+全书三言「去彼取此」：十二去五色，卅八去薄华，此章去自见自贵。
+</p>
+<p align="center">
+三去皆一法：凡向外者砍之，凡向内者留之。
+</p>
+<p align="center">
+晏婴观齐而叹：屦贱踊贵。
+</p>
+<p align="center">
+鞋贱者，买者少；踊贵者，刖者众。
+</p>
+<p align="center">
+威至极处，人不复畏，唯觅他门；
+</p>
+<p align="center">
+「民归之矣」——此即大威之所由来。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>威是坐在堂上的那位，不说话，全家不敢出声。</td></tr>
+<tr class="even"><td>行</td><td>今天不靠沉默压人。</td></tr>
+<tr class="odd"><td>归</td><td>自知自爱，不自见自贵。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-71">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>前面七十一章，讲人要觉察“自以为知”的病根，破除内在知见上的傲慢。本章把这个修养落到治世与立身：</p>
+<p>当民众不再畏惧上位者威压的时候，更大的祸乱之威就要到来。为政者、行道者，不可挤压百姓安身的空间，不要压榨、扰害百姓赖以生存的根基。</p>
+<p>这同样是效法天则：天道虽有肃杀，却不会逼迫万物、穷尽生机；天道容万物自化，所以万物不怨离天道。</p>
+<p>对内对应修身：自知而不自我彰显，自爱守身而不把自己看得高贵特殊。</p>
+<p>“自知”承接七十一章的自知边界、知其不知；“不自见、不自贵”承接七十章被褐怀玉、不向外耀。</p>
+<p>世人的常态是：有知就要彰显、有德就要显贵、有权就要施压；圣人反向而行，守虚、留空间、不压迫，正是六十五章“与物反矣”。</p>
+<p>一句话终极总纲：</p>
+<p>当百姓不再畏惧外在威压之时，巨大的祸乱危机就要降临；</p>
+<p>不要挤压百姓安居的处所，不要压榨扰害百姓谋生的生机；</p>
+<p>正因为在上者不压榨扰害百姓，百姓才不会厌弃背离。</p>
+<p>所以圣人，有自知之明却不自我显扬，懂得自爱守身却不自视高贵。</p>
+<p>因此舍弃“自见、自贵”这一端，选取“自知、自爱”这一端。</p>
+<p>时代语境：春秋晚期，苛政、重赋、严刑、高压日益增多。统治者倚仗权势之威，逼迫百姓，不断挤压民众生存空间。老子看见，威压只能维持一时；一旦威压突破底线，民众不再畏惧威慑，秩序就会彻底崩塌。这不是纵容放任，是效法天道“辅万物之自然”，给生机留出虚空余地，对应第十一章“无之以为用”。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>民不畏威，则大威至</p>
+<p>威：金文，本是威仪、震慑之力。此处第一层，是人施加的威压、权势威慑；第二层“大威”，不是人的刑罚，是秩序崩坏之后生发的大乱、天罚一般的祸威。</p>
+<p>这句话的深层：威压是一种“有为的强执”，属于“有”的边界控制。依靠威慑管控，本身就已经离道。当人心不再畏惧这套人为的威慑，蓄积的矛盾爆发，大威随之而至。</p>
+<p>对照六十九章“祸莫大于轻敌”：为政者轻视底层生机、恃强施压，本质同是强妄之病。</p>
+<p>无狎其所居，无厌其所生</p>
+<p>狎（xiá）：狭，逼迫、挤迫、局促。不要把百姓的生存空间挤压逼仄。</p>
+<p>厌：本义是饱足，引申为压迫、耗竭、扰攘压榨。不耗尽百姓谋生的资养、不持续侵扰他们的生计。</p>
+<p>天道运化，给万物留有余地；人道效法天则，治理同样要留空间，不把生机榨干。对应第十一章杯中空虚，虚空方能承载功用。一旦空间被填满、生机被穷尽，功用便消失。</p>
+<p>夫唯不厌，是以不厌</p>
+<p>前一个厌：动词，压榨、扰害、穷尽生机；</p>
+<p>后一个厌：厌弃、背离、反抗。</p>
+<p>正因为在上者不去压榨扰害众生，众生才不会厌弃、反叛。</p>
+<p>这是因果的天则：施压迫之“有”，必招来对抗；守虚容之“无”，方能长久相安。</p>
+<p>是以圣人自知不自见，自爱不自贵</p>
+<p>自知：承接七十一章，知晓自身边界、知其不知，清醒内观，不妄造、不妄断。属于向内的体知（阳、妙）。</p>
+<p>自见（xiàn）：自我显露、向外炫耀、强行展示自己的高明、主张、威势，执着于向外彰显其“有”。</p>
+<p>自爱：贵身、爱身，守住自身本有的生机德性（承接十三章贵身爱身），养护本真，不向外耗散。</p>
+<p>自贵：自我抬高，以为自身高人一等，居于万物、众人之上，生出我慢。</p>
+<p>这里形成清晰取舍：自知、自爱为取；自见、自贵为彼，当舍去。</p>
+<p>和七十章“被褐怀玉”高度同频：内在怀玉自知自爱，外在不显露、不自贵。</p>
+<p>故去彼取此</p>
+<p>彼：自见、自贵、向外彰显、施压控制、执有的一端；</p>
+<p>此：自知、自爱、守虚、容让、顺自然天则的一端。</p>
+<p><strong>全书81章体系联动锚点</strong></p>
+<p>第一章：有无相生。自见、自贵是向外执“有”；自知、自爱，守住内在虚妙。</p>
+<p>第十一章：有之以为利，无之以为用。不狎不厌，就是留出虚空余地。</p>
+<p>十三章：贵身爱身。本章自爱，正是贵身思想的延伸落地。</p>
+<p>六十五章：与物反矣。世人好自显、自贵、以威压人；圣人反向，自知内敛。</p>
+<p>六十七章：三宝之俭。不压榨、不耗竭生机，即是俭的外现。</p>
+<p>七十章：被褐怀玉。不自见不自贵，就是怀玉而不向外张扬。</p>
+<p>七十一章：自知、知边界，破除自以为知的我慢，是自知的源头。</p>
+<p>八十一章：为而不争。不自贵、不施压，不争高下，是为而不争的立身根基。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章承接上一章对内认知的自省，把修身的戒慢、守虚，延伸到待人、治世的尺度。</p>
+<p>依靠威压、逼迫、压榨来管控，是一种强妄有为。万事万物都需要虚空的余地来承载生机；把空间挤迫、生机耗尽，秩序的根基就会动摇，大乱随之而来。</p>
+<p>圣人效法天则，明白两个根本取舍：对内，清醒自知，看见认知的边界，不逞己知向外彰显；养护自身本真，自爱而不生出高傲，不以自身为尊贵。</p>
+<p>去自见、自贵之“有”，取自知、自爱之“无”。不压迫众生，不彰显自我，容万物自化，这便是行道者落在世间的分寸。</p>
+<p>继续推进融合</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。帛书多「之」「將」「矣」，语气更重。<br />
+〔三〕字书：《说文解字》「威，姑也，从女从戌。汉律曰：妇告威姑」「狎，犬可习也，从犬甲声」「厌，笮也」「贵，物不贱也，从贝臾声」「见，视也」，见第三至第八节。<br />
+〔四〕史证：《左传·昭公三年》晏婴论齐「屦贱踊贵」「民参其力，二入于公」「公厚敛焉，陈氏厚施焉，民归之矣」，杜预注「踊，刖足者屦，言刖多」。见第二节。<br />
+〔五〕儒道对读：《论语·为政》「道之以政，齐之以刑，民免而无耻」、《孟子·离娄下》「君之视臣如土芥，则臣视君如寇仇」、《左传·昭公二十年》孔子「宽以济猛，猛以济宽，政是以和」。见第十三节。<br />
+〔六〕内证：参本书第十一章（无之以为用）、第十三章（贵大患若身）、第三十八章（去彼取此）、第四十八章（为道日损）、第六十六章（乐推而不厌）、第七十章（被褐怀玉）、第七十一章（知不知）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

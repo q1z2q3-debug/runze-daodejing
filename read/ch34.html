@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三十四章｜大道汜兮</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch33.html" data-next="ch35.html"><h1 id="第三十四章大道汜兮">第三十四章｜大道汜兮</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第九章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+大道汜兮，其可左右。
+</p>
+<p align="center">
+万物恃之而生而不辞，功成不名有，
+</p>
+<p align="center">
+衣养万物而不为主。
+</p>
+<p align="center">
+常无欲，可名于小；
+</p>
+<p align="center">
+万物归焉而不为主，可名为大。
+</p>
+<p align="center">
+以其终不自为大，故能成其大。
+</p>
+<hr />
+<h2 id="本章导读-33">本章导读</h2>
+<p>前十四章，讲的全是「人」：人该怎么放下强合的执念——不强为、不恃兵、不执名、不向外争胜。</p>
+<p>到本章，第一次把镜头完全转向道：<strong>道自己，是怎么做的。</strong></p>
+<p>答案只有两个字：<strong>不主。</strong></p>
+<p>世人求「大」，求的是做主：统御、归一、掌控、同化——把人家的东西收进我的秩序。<br />
+道之「大」，恰恰是不做主：承载、流布、滋养、放任——<strong>让你的东西还是你的。</strong></p>
+<p><strong>同一件事，两个朝向：做主，就是合；不主，就是和。</strong></p>
+<p>所以本章不只是一章，它是本书「和／合」这条线的<strong>最后一块压舱石</strong>：前面十四章证明「人不该强合」，本章证明「道本来就不强合」。</p>
+<p>一个给戒律，一个给依据。<strong>戒律之所以不必痛，因为道本来就是这样活的。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>道之大在不做主：承载、流布、不辞、不名有；终不自为大，故能成其大。</p>
+<h2 id="本章原文-33">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+大道汜兮，其可左右。万物恃之而生而不辞，功成不名有，衣养万物而不为主。常无欲，可名于小；万物归焉而不为主，可名为大。以其终不自为大，故能成其大。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：道汎兮，其可左右也。成功遂事而弗名有也。万物归焉而弗为主。恒无欲也，可名于小。万物归焉而弗为主，可名于大。是以圣人之能成大也，以其不为大也，故能成大。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「汜」，王弼本；帛书作「汎」。《说文》「汎，浮也」；「汜，水别复入水也」。二字义近而不同：<strong>汎是浮在水面、无处不到，汜是水从主流分出又回流入主流。</strong> 本章从帛书作「汎」。「兮」帛书多作「呵」，全书通例。「恃」，《说文》「赖也」。「辞」，《说文》「讼也」，引申为推却——「不辞」是不推掉。「衣养」，衣者覆盖包裹，养者供给。「主」，《说文》「灯中火主也」，本义灯芯之火。「恒无欲」，通行本作「常无欲」，避汉文帝刘恒讳（详见第七节）。帛书前一处「万物归焉而弗为主」与后一处同句，通行本前一处作「衣养万物而不为主」，两存而本书从帛书（详见第八节）。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>大道汎兮，其可左右：浮在水面，无处不到，不属一边。</td></tr>
+<tr class="even"><td>用</td><td>万物恃之而生而不辞，功成不名有，衣养万物而不为主。</td></tr>
+<tr class="odd"><td>落</td><td>以其终不自为大，故能成其大。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：做主就是合，不主就是和；道不主，故戒律不必痛。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>汎</strong></td><td>浮也（帛书）；汜为水分复入</td><td>浮在水面，无处不到</td></tr>
+<tr class="even"><td><strong>左右</strong></td><td>两边</td><td>其可左右：不属一边</td></tr>
+<tr class="odd"><td><strong>恃</strong></td><td>赖</td><td>万物恃之而生</td></tr>
+<tr class="even"><td><strong>辞</strong></td><td>讼，引申推却</td><td>不辞：不推掉</td></tr>
+<tr class="odd"><td><strong>衣养</strong></td><td>衣者覆盖，养者供给</td><td>衣养万物</td></tr>
+<tr class="even"><td><strong>主</strong></td><td>《说文》灯中火主，本义灯芯</td><td>不为主：不做主</td></tr>
+<tr class="odd"><td><strong>大</strong></td><td>所成之大</td><td>终不自为大，故能成其大</td></tr>
+</tbody></table></div>
+<h2 id="一位置从人怎么做到道本来怎样">一、位置：从「人怎么做」到「道本来怎样」</h2>
+<p>把第十四章到本章连起来看，会发现一个很整齐的换手：</p>
+<p><strong>第二十八至三十三章，六章全是戒律。</strong> 知雄守雌、神器不可为、兵不可恃、胜而不美、制名知止、向内自胜——<strong>每一条都在管住人。</strong></p>
+<p><strong>本章一句戒律也没有。</strong></p>
+<p>它只描述：道是怎么对待万物的。</p>
+<p>这个次序不是随手安排的。<strong>戒律给人压力，描述给人底气。</strong> 一个人若只知道「不许强合」，他会一直紧绷；知道了「道从来就是这样」，他才敢松手——<strong>因为他松手不是放弃，是跟着走。</strong></p>
+<p>一句分辨：<strong>前十四章说的是「不要做」，本章说的是「本来就不必做」。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一个主盟与司勋的世界">二、本章依托的社会背景：一个「主盟」与「司勋」的世界</h2>
+<p>这一章用的每一个词——大、主、功、名、有——<strong>在春秋都是硬邦邦的制度词。</strong></p>
+<p><strong>一、「主」，在当时最重的用法之一是「主盟」。</strong></p>
+<p>盟要有一个主盟者：谁做主，谁定次序，谁先歃血。<strong>「主」不是一个谦辞，是一个位子。</strong></p>
+<p><strong>二、「大」，在当时首先是一个军政量词。</strong></p>
+<p>大国、小国，说的是疆域、军赋、能征多少兵、能召多少国来会。<strong>「大」在当时就是「占的地方宽、使的人多」。</strong></p>
+<p><strong>三、「功」，是要登记、分类、命名的。</strong></p>
+<p>《周礼·夏官·司勋》：「司勋掌六乡赏地之法，以等其功。王功曰勋，国功曰功，民功曰庸，事功曰劳，治功曰力，战功曰多。」</p>
+<p><strong>六种功劳，六个名目，一本册子。</strong></p>
+<p>也就是说：<strong>一个人干了事，制度第一件事是给他的事取个名字，第二件事是按名字给他一份地。</strong> 功成了，就要「名」，就要「有」——<strong>这是当时的通则。</strong></p>
+<p><strong>四、而「不朽」，也是靠「立」的。</strong></p>
+<p>《左传·襄公二十四年》载叔孙豹论三不朽：「太上有立德，其次有立功，其次有立言，虽久不废，此之谓不朽。」</p>
+<p><strong>三不朽里，两样是「立」。</strong> 立者，立起来让人看得见。</p>
+<p><strong>五、于是本章的每一句，都是逆着这套制度说的。</strong></p>
+<p>世人：有功要名，有名要有，有要为主，为主才大。<br />
+本章：<strong>功成而不名有，归焉而不为主，不为大而能成大。</strong></p>
+<p>一句分辨：<strong>在一个「主盟」「司勋」「三不朽」的世界里说「弗为主」「弗名有」，不是清高，是拆台。</strong></p>
+<hr />
+<h2 id="三汎没有一个中心">三、「汎」：没有一个中心</h2>
+<p>「汎」，《说文》「浮也」——<strong>浮在水面上。</strong></p>
+<p>浮在水面有个特点：<strong>它到哪儿都在，可它没有固定的据点。</strong> 水涨它高，水落它低，它贴着整个水面。</p>
+<p>通行本作「汜」，《说文》「水别复入水也」——水从主流分出，又回流入主流。那是<strong>有主流、有支流、有回路</strong>的结构。</p>
+<p>两个字都通，但取向相反：</p>
+<p><strong>汜，是有主有从的，水有个「正路」。</strong><br />
+<strong>汎，是无主无从的，水就是铺开。</strong></p>
+<p><strong>所以本章从帛书作「汎」，因为这一章要说的，正是「没有中心」。</strong></p>
+<p>对照当时的政治想象：君主高居上位，居中而制四方——<strong>那是一个有中心的结构。</strong> 道不是。<strong>道是场域，不是王座。</strong></p>
+<p>一句分辨：<strong>有中心，就有等级；有等级，就有归一；有归一，就是合。</strong></p>
+<hr />
+<h2 id="四其可左右不专据一边">四、「其可左右」：不专据一边</h2>
+<p>这四个字最容易读反。</p>
+<p>旧注有一种读法是「道可以被人左右、任人支配」。<strong>这一读必须挡掉</strong>：全章通篇在说「弗为主」，若首句就说「道可任人摆布」，全章立不起来，且与「天下神器不可为」正相冲。</p>
+<p>本句的正读是：<strong>可左可右——左也行，右也行，不专据一处。</strong></p>
+<p>「可」不是「被许可」，是「都行」。</p>
+<p>细看这两个字的用法：<strong>「左右」在先秦常指位次与亲疏</strong>（左尊右卑、左吉右凶，见第三十一章）。说「可左右」，意思是<strong>它不在那个位次表上</strong>。</p>
+<p>一句分辨：<strong>道不站左边，也不站右边；它不占位，所以无所不在。</strong></p>
+<hr />
+<h2 id="五成功遂事而弗名有功是记的名是领的">五、「成功遂事而弗名有」：功是记的，名是领的</h2>
+<p>通行本作「功成不名有」。帛书多「遂事」二字，且多一个「也」。</p>
+<p>先看这三个动词的组合：</p>
+<p><strong>成，是事做成了。遂，是事走通了。「名」，是给它取名。「有」，是把它认领为自己的。</strong></p>
+<p>合起来，这一句的意思是：<strong>事成了、走通了，道不给它取名，也不把它记在自己名下。</strong></p>
+<p>这一句的分量，要放在当时的制度里才看得清：<strong>功是要「等」的（《周礼》「以等其功」），是要记入册子的，是要换成赏地的。</strong></p>
+<p><strong>道做了天下最大的一件事——万物靠它而生、而成——却一样也没登记。</strong></p>
+<p>对照第十七章：「功成事遂，百姓皆谓我自然。」</p>
+<p><strong>两章用的是同一组词，说的却是两头：</strong> 十七章说百姓不知道有谁在管；本章说道连自己都不认领。</p>
+<p>再看第二章「功成而弗居。夫唯弗居，是以不去」——<strong>那是从人说，这是从道说。</strong></p>
+<p>一句分辨：<strong>居功，是求合的第一块砖：我成就你，所以你属于我，所以我有权定义你。道把这块砖抽掉了。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="34" data-stem="ch34c-gong-ce">
+<svg viewBox="0 0 380 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="功成而不名有：天下最大的一件事，册子上没有登记" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="592" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 四 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">功 劳 册</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">万物恃之而生而不辞，功成不名有。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">《周礼·夏官·司勋》：「掌六乡赏地之法，以等其功。」——王功曰勋，国功曰功，民功曰庸，</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459">事功曰劳，治功曰力，战功曰多。功成了，就要取名、就要认领——这是当时的通则。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、有册：功成，则名之、有之</text>
+<rect x="26" y="164" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="64" y="184" width="252" height="86" fill="#F6EFE0" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="190" y1="184" x2="190" y2="270" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="78" y="194" width="32" height="24" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="94" y="205" font-size="4.8" fill="#A2503B" text-anchor="middle">勋</text>
+<text x="94" y="214" font-size="3.4" fill="#A87C6C" text-anchor="middle">王功</text>
+<line x1="84" y1="221" x2="104" y2="221" stroke="#A2503B" stroke-width="0.5"/>
+<rect x="116" y="194" width="32" height="24" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="132" y="205" font-size="4.8" fill="#A2503B" text-anchor="middle">功</text>
+<text x="132" y="214" font-size="3.4" fill="#A87C6C" text-anchor="middle">国功</text>
+<line x1="122" y1="221" x2="142" y2="221" stroke="#A2503B" stroke-width="0.5"/>
+<rect x="154" y="194" width="32" height="24" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="170" y="205" font-size="4.8" fill="#A2503B" text-anchor="middle">庸</text>
+<text x="170" y="214" font-size="3.4" fill="#A87C6C" text-anchor="middle">民功</text>
+<line x1="160" y1="221" x2="180" y2="221" stroke="#A2503B" stroke-width="0.5"/>
+<rect x="78" y="226" width="32" height="24" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="94" y="237" font-size="4.8" fill="#A2503B" text-anchor="middle">劳</text>
+<text x="94" y="246" font-size="3.4" fill="#A87C6C" text-anchor="middle">事功</text>
+<line x1="84" y1="253" x2="104" y2="253" stroke="#A2503B" stroke-width="0.5"/>
+<rect x="116" y="226" width="32" height="24" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="132" y="237" font-size="4.8" fill="#A2503B" text-anchor="middle">力</text>
+<text x="132" y="246" font-size="3.4" fill="#A87C6C" text-anchor="middle">治功</text>
+<line x1="122" y1="253" x2="142" y2="253" stroke="#A2503B" stroke-width="0.5"/>
+<rect x="154" y="226" width="32" height="24" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="170" y="237" font-size="4.8" fill="#A2503B" text-anchor="middle">多</text>
+<text x="170" y="246" font-size="3.4" fill="#A87C6C" text-anchor="middle">战功</text>
+<line x1="160" y1="253" x2="180" y2="253" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="202" y1="200" x2="302" y2="200" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="202" y1="204" x2="302" y2="204" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<line x1="202" y1="216" x2="302" y2="216" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="202" y1="220" x2="302" y2="220" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<line x1="202" y1="232" x2="302" y2="232" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="202" y1="236" x2="302" y2="236" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<line x1="202" y1="248" x2="302" y2="248" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="202" y1="252" x2="302" y2="252" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<text x="252" y="194" font-size="4.0" fill="#8A7C69" text-anchor="middle">记名 · 领有</text>
+<rect x="322" y="242" width="22" height="22" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.9"/>
+<text x="333" y="257" font-size="4.4" fill="#A2503B" text-anchor="middle">勋</text>
+<text x="190" y="288" font-size="4.3" fill="#2F2A24" text-anchor="middle">记了名，就认领了；认领了，就成了「有」</text>
+<text x="24" y="310" font-size="5.1" fill="#4A5C55">二、无记：最大那件事，册上空着</text>
+<rect x="26" y="322" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="64" y="342" width="252" height="86" fill="#F6EFE0" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="190" y1="342" x2="190" y2="428" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="78" y="352" width="32" height="24" fill="none" stroke="#BEB2A0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<rect x="116" y="352" width="32" height="24" fill="none" stroke="#BEB2A0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<rect x="154" y="352" width="32" height="24" fill="none" stroke="#BEB2A0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<rect x="78" y="384" width="32" height="24" fill="none" stroke="#BEB2A0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<rect x="116" y="384" width="32" height="24" fill="none" stroke="#BEB2A0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<rect x="154" y="384" width="32" height="24" fill="none" stroke="#BEB2A0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="252" y="362" font-size="4.6" fill="#4A5C55" text-anchor="middle">万物恃之而生</text>
+<text x="252" y="376" font-size="4.4" fill="#4A5C55" text-anchor="middle">而不辞</text>
+<text x="252" y="394" font-size="3.9" fill="#8A7C69" text-anchor="middle">功成 · 不名有</text>
+<line x1="202" y1="406" x2="302" y2="406" stroke="#A2503B" stroke-width="0.6"/>
+<text x="252" y="418" font-size="4.2" fill="#A2503B" text-anchor="middle">此页无姓名</text>
+<text x="190" y="446" font-size="4.3" fill="#2F2A24" text-anchor="middle">事成了、走通了——道不给它取名，也不把它记在自己名下</text>
+<line x1="24" y1="466" x2="356" y2="466" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="474" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="490" font-size="4.7" fill="#2F2A24" text-anchor="middle">居功，是求合的第一块砖：我成就你，所以你属于我，所以我能够定义你。</text>
+<text x="190" y="503" font-size="4.6" fill="#4A5C55" text-anchor="middle">道把这块砖抽掉了——万物归焉，而弗为主。</text>
+<line x1="20" y1="520" x2="360" y2="520" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="534" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="550" font-size="8.4" fill="#2F2A24">功成了不取名，也不记在自己名下。</text>
+<text x="20" y="566" font-size="8.4" fill="#2F2A24">万物归焉而弗为主：归是真的归，主是不做主。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「五、「成功遂事而弗名有」：功是记的，名是领的」</i><b>功劳册</b>读图一句：功成了不取名，也不记在自己名下。</figcaption>
+</figure>
+<h2 id="六万物归焉而弗为主归而不主">六、「万物归焉而弗为主」：归而不主</h2>
+<p>这是全章最要紧的一句，也是全书最锋利的一句心法：<strong>归而不主，聚而不割，多而不一。</strong></p>
+<p>先看「主」这个字的本相。</p>
+<p>「主」，《说文》「灯中火主也」——<strong>本义是灯芯上那一点火。</strong></p>
+<p>一盏灯，只有一个火头；所有的光都从那儿出来，所有的飞蛾都向那儿去。<strong>这就是「主」的原型：一个中心，万物向它。</strong></p>
+<p>而老子说：<strong>道不当那个火头。</strong></p>
+<p>万物确实都归向它——<strong>归是真的归，主是不做主。</strong> 这两件事同时成立，才叫「和」：</p>
+<p><strong>归，是万物自己走过来的；主，是我伸手去管。</strong> 走过来与伸手管，差着整整一层。</p>
+<p><strong>而一切人间治理的衰败，都败在这一句上：</strong></p>
+<p>万物归我，我便做主。一做主，接下来的动作是固定的：<strong>定义、分类、筛选、淘汰、切割、统一、同化。</strong></p>
+<p><strong>不是做主的人坏，是做主的位子会自己长出这些动作。</strong> 因为你一旦「主」了，你就必须回答：谁合格、谁不合格、谁排第几。<strong>这些问题一被问出来，合就已经发生了。</strong></p>
+<p>一句分辨：<strong>一主，即落合；不主，方为和。</strong></p>
+<hr />
+<h2 id="七恒无欲也可名于小小的两种意思">七、「恒无欲也，可名于小」：小的两种意思</h2>
+<p>先说「恒」。</p>
+<p>帛书作「恒无欲」，通行本作「常无欲」——<strong>「常」是避汉文帝刘恒讳改的。</strong></p>
+<p>本章又一处，与第一章、第三十二章同例；全表见附录十二。</p>
+<p>第一章「非恒道也」改作「非常道」；<br />
+第三十二章「道恒无名」改作「道常无名」；<br />
+本章「恒无欲也」改作「常无欲」。</p>
+<p><strong>三处同一讳，说明通行本的改字不是偶误，当是一次系统的避讳改写；全书逐章比对见附录十二。</strong></p>
+<p>这个字很要紧。「常」容易被读成「经常」，「恒」才是「从来如此、不因谁而改」。</p>
+<p>所以这句该读作：<strong>它从来就没有那种欲——不是有时候没有，是根本没有过。</strong></p>
+<p><strong>那种欲是什么？</strong> 是改造万物、统一万物、主宰万物、占有万物的意志。<strong>不是食欲、色欲、名欲，是「我要你变成我要的样子」这一念。</strong></p>
+<p>再看「小」。</p>
+<p>「小」，《说文》「物之微也」。</p>
+<p>世人说小，是卑微、无力、说不上话。<br />
+道之「小」，是<strong>不显、不彰、不主、不宰、不争、不割。</strong></p>
+<p>这两层「小」共用一个字，方向却相反：<strong>世人的小是「没占到地方」，道的小是「不去占地方」。</strong></p>
+<p>与第三十二章接上：「朴虽小，天下莫能臣。」</p>
+<p><strong>两章的小，是一枚硬币的两面：第三十二章的小，是形上切不开；本章的小，是意志上不伸张。</strong> ——<strong>没有形状可以被切，所以也没有手可以伸进来。</strong></p>
+<p>一句分辨：<strong>能小，是因为它从不伸手；不伸手，才没人能握住它。</strong></p>
+<hr />
+<h2 id="八万物归焉而弗为主可名于大同一句两个名">八、「万物归焉而弗为主，可名于大」：同一句，两个名</h2>
+<p>这里有一个版本上的硬事实，值得摊开说。</p>
+<p><strong>帛书甲乙本，这一句与前一句一字不差：「万物归焉而弗为主」。</strong></p>
+<p><strong>通行本把前一处改成了「衣养万物而不为主」，后一处保留「万物归焉而不为主」。</strong></p>
+<p>于是同一个「不为主」，被说了两遍：<strong>一遍叫小，一遍叫大。</strong></p>
+<p>通行本这一改，读起来顺了（前句讲养育，后句讲归附），<strong>可也把本章最要紧的结构抹掉了。</strong></p>
+<p>因为帛书这个重复不是抄错，是<strong>刻意的同语异名</strong>：</p>
+<p><strong>同一件事——不为主——从一面看，是「小」；从另一面看，是「大」。</strong></p>
+<p><strong>小</strong>，是从它自己看：它不伸张、不认领、不做主，所以显得微小。<br />
+<strong>大</strong>，是从万物看：正因为它不做主，万千差异才都能归过来，所以显得大。</p>
+<p><strong>这就是本章的枢纽：大不是小之外另修的一层，大是小自己长出来的结果。</strong></p>
+<p>而「大」这个字的本相，恰好把这件事说尽（详见下一节）。</p>
+<p>一句分辨：<strong>世人求大，是往大里做；道之大，是往小里做出来的。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="34" data-stem="ch34b-yi-ju-liang-du">
+<svg viewBox="0 0 380 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同一个「不为主」：从它自己看是小，从万物看是大" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="690" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 四 章 · 同 语 异 名</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一句两读：小与大</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">帛书这一句写了两遍，不是抄错，是同语异名。</text>
+<rect x="20" y="104" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="124" font-size="10.4" fill="#2F2A24" text-anchor="middle" letter-spacing="1.5">万物归焉而弗为主</text>
+<text x="190" y="146" font-size="6.9" fill="#8A7C69" text-anchor="middle">帛书甲、乙本：前后两处一字不差；通行本把前一处改成「衣养万物」，结构就没了。</text>
+<circle cx="190" cy="250" r="28" fill="none" stroke="#2F2A24" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="190" y="254" font-size="7.6" fill="#6E6459" text-anchor="middle">不主</text>
+<circle cx="190.0" cy="158.0" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="190.0" y1="158.0" x2="190.0" y2="216.0" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="244.1" cy="175.6" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="244.1" y1="175.6" x2="210.0" y2="222.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="277.5" cy="221.6" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="277.5" y1="221.6" x2="222.3" y2="239.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="277.5" cy="278.4" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="277.5" y1="278.4" x2="222.3" y2="260.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="244.1" cy="324.4" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="244.1" y1="324.4" x2="210.0" y2="277.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="190.0" cy="342.0" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="190.0" y1="342.0" x2="190.0" y2="284.0" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="135.9" cy="324.4" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="135.9" y1="324.4" x2="170.0" y2="277.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="102.5" cy="278.4" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="102.5" y1="278.4" x2="157.7" y2="260.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="102.5" cy="221.6" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="102.5" y1="221.6" x2="157.7" y2="239.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="135.9" cy="175.6" r="2.6" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="135.9" y1="175.6" x2="170.0" y2="222.5" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="20" y="216" font-size="13" fill="#4A5C55">小</text>
+<text x="20" y="233" font-size="6.8" fill="#6E6459">从它自己看</text>
+<text x="20" y="246" font-size="6.8" fill="#6E6459">不伸张</text>
+<text x="20" y="258" font-size="6.8" fill="#6E6459">不认领</text>
+<text x="20" y="270" font-size="6.8" fill="#6E6459">不做主</text>
+<text x="342" y="216" font-size="13" fill="#A2503B">大</text>
+<text x="342" y="233" font-size="6.8" fill="#6E6459" text-anchor="end">从万物看</text>
+<text x="342" y="246" font-size="6.8" fill="#6E6459" text-anchor="end">归是真的归</text>
+<text x="342" y="258" font-size="6.8" fill="#6E6459" text-anchor="end">差异都进来</text>
+<text x="342" y="270" font-size="6.8" fill="#6E6459" text-anchor="end">不必改成一样</text>
+<text x="190" y="354" font-size="7.6" fill="#6E6459" text-anchor="middle">归，是万物自己走过来的；主，是我伸手去管。</text>
+<rect x="20" y="372" width="162" height="96" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="198" y="372" width="162" height="96" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="392" font-size="8.4" fill="#4A5C55">何以为小</text>
+<text x="32" y="410" font-size="7.2" fill="#6E6459">不显、不彰、不宰、不争、不割</text>
+<text x="32" y="426" font-size="7.2" fill="#6E6459">能小，是因为它从不伸手；</text>
+<text x="32" y="440" font-size="7.2" fill="#6E6459">不伸手，才没人能握住它。</text>
+<text x="32" y="458" font-size="6.9" fill="#A2503B">形上切不开，意志上不伸张</text>
+<text x="210" y="392" font-size="8.4" fill="#A2503B">何以为大</text>
+<text x="210" y="410" font-size="7.2" fill="#6E6459">正因不做主，万千差异都能归来</text>
+<text x="210" y="426" font-size="7.2" fill="#6E6459">大不是小之外另修的一层，</text>
+<text x="210" y="440" font-size="7.2" fill="#6E6459">是小自己长出来的结果。</text>
+<text x="210" y="458" font-size="6.9" fill="#A2503B">往大里做，越做越窄</text>
+<rect x="20" y="480" width="340" height="92" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="495" font-size="7.2" fill="#2F2A24">「欲」本书读作发心、志求：从谷从欠——谷能容能纳，欠有所向往。</text>
+<text x="32" y="510" font-size="7.2" fill="#6E6459">它是中性的那股力，不是后世窄化的贪念。</text>
+<text x="32" y="528" font-size="7.2" fill="#6E6459">第三章所戒，是攀缘之欲：依附外标而生的求。</text>
+<text x="32" y="546" font-size="6.9" fill="#A2503B">本章「恒无欲」：不是把欲掐掉，是那一念从不把场填满、锁死——</text>
+<text x="32" y="560" font-size="6.9" fill="#A2503B">不改造、不统一、不主宰、不占有，那一支从来不发作。</text>
+<path d="M264,494 L282,526 L300,494" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="282" cy="520" r="2.4" fill="#A2503B"/>
+<line x1="282" y1="514" x2="282" y2="498" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 2"/>
+<text x="282" y="542" font-size="6.2" fill="#8A7C69" text-anchor="middle">谷能容，欠向往</text>
+<text x="282" y="556" font-size="6.2" fill="#A2503B" text-anchor="middle">一股中性的力</text>
+<rect x="20" y="584" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="602" font-size="8.4" fill="#2F2A24" text-anchor="middle">世人求大，是往大里做；道之大，是往小里做出来的。</text>
+<text x="190" y="618" font-size="7.4" fill="#6E6459" text-anchor="middle">「大」本是一人张两臂：张开只抱一抱，垂着怀里是整个天地。</text>
+<line x1="20" y1="636" x2="360" y2="636" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="650" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="666" font-size="8.4" fill="#2F2A24">能小，是因为它从不伸手；不伸手，才没人能握住它。</text>
+<text x="20" y="682" font-size="8.4" fill="#2F2A24">世人求大，是往大里做；道之大，是往小里做出来的。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、「万物归焉而弗为主，可名于大」：同一句，两个名」</i><b>一句两读：小与大</b>读图一句：能小，是因为它从不伸手；不伸手，才没人能握住它。</figcaption>
+</figure>
+<h2 id="九大这个字本来是一个人张开两臂">九、「大」这个字，本来是一个人张开两臂</h2>
+<p>「大」，《说文》「天大，地大，人亦大，故大象人形」——<strong>它的字形，是一个正面站立、张开双臂的人。</strong></p>
+<p><strong>所以「大」这个字从造字那天起，量的就是「占的地方有多宽」。</strong></p>
+<p>这一层放在本章，锋利到有点扎人：</p>
+<p><strong>世人所谓的大，就是张开手臂占地方——疆域、军赋、盟主、归一、我说了算。它的度量单位是「占了多少」。</strong></p>
+<p><strong>而道之大，是手臂垂着的。</strong></p>
+<p>它不张臂，可万物都在它里面；它不占位，可没有一处不在它里面。</p>
+<p><strong>一个张开两臂的人，怀里的东西有限；一个不张臂的人，才可能什么都不漏。</strong></p>
+<p>这就把「小／大」这对看似矛盾的说法，落到了实处：</p>
+<p><strong>不是老子在玩玄虚的辩证，是「大」这个字本来就指着「占地」，而道偏偏在「不占地」这一点上最大。</strong></p>
+<p>一句分辨：<strong>张开手臂，抱住的只有一抱；手臂垂着，怀里是整个天地。</strong></p>
+<hr />
+<h2 id="十以其终不自为大故能成其大唯一的自指句">十、「以其终不自为大，故能成其大」：唯一的自指句</h2>
+<p>全章都是说道，只有这一句是<strong>道在说自己为什么能成其大</strong>——而且说得很克制：不是「我很大」，是「我不把自己做大」。</p>
+<p>「为」，是做、是造、是经营。</p>
+<p>「自为大」三个字很重：<strong>自己给自己做大</strong>——扩张、加码、立威、要人承认。</p>
+<p><strong>这是一条自我指涉的回路：越想被看作大，越要用力；越用力，越显出那个「我」在那儿；「我」越显，容人的地方就越窄。</strong></p>
+<p>「终」字（通行本）与「不为大」（帛书）之间，有一层小异：</p>
+<p>通行本「以其终不自为大」——<strong>「终」字把「不为大」拉成了整整一生的姿态，自始至终。</strong><br />
+帛书「以其不为大也，故能成大」——<strong>作判断句，更像一条定理：不为大，所以成大。</strong></p>
+<p>两存，义理同归。</p>
+<p>一句分辨：<strong>主动求合的，必小；无心守和的，乃大。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="34" data-stem="ch34-bu-zhu">
+<svg viewBox="0 0 380 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一主，即落合；不主，方为和" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="618" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 四 章 · 三 个 本 义</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">不主，故能成其大</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">道是场域，不是王座。</text>
+<rect x="20" y="108" width="340" height="96" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="20" y="208" width="340" height="96" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="20" y="308" width="340" height="124" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<line x1="44" y1="178" x2="76" y2="178" stroke="#DCCBB0" stroke-width="1"/>
+<path d="M60,178 l-6,-8 l12,0 z" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M60,148 q5,7 0,12 q-5,-5 0,-12 z" fill="#A2503B" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="104" y1="142" x2="66" y2="154" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="107" cy="142" r="2.2" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="104" y1="154" x2="66" y2="154" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="107" cy="154" r="2.2" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="104" y1="166" x2="66" y2="154" stroke="#C9B79A" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="107" cy="166" r="2.2" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<text x="122" y="134" font-size="8.6" fill="#2F2A24">主：一个中心，万物向它</text>
+<text x="122" y="150" font-size="7.4" fill="#6E6459">「主」本义是灯芯上那一点火，</text>
+<text x="122" y="164" font-size="7.4" fill="#6E6459">一盏灯只有一个火头，光都从那儿出。</text>
+<text x="122" y="186" font-size="7.0" fill="#A2503B">做主，就要回答谁合格、谁排第一。</text>
+<path d="M34,240 q30,-8 60,0 q30,8 60,0 l0,22 q-30,-8 -60,0 q-30,8 -60,0 z" fill="#DCE5DF" stroke="#B9C7BE" stroke-width="0.8"/>
+<path d="M40,250 q22,-3 44,0 q22,3 44,0" fill="none" stroke="#9FB0A6" stroke-width="0.7"/>
+<path d="M40,258 q22,-3 44,0 q22,3 44,0" fill="none" stroke="#9FB0A6" stroke-width="0.7"/>
+<path d="M40,266 q22,-3 44,0 q22,3 44,0" fill="none" stroke="#9FB0A6" stroke-width="0.7"/>
+<rect x="50" y="244" width="8" height="1.5" fill="#D8B27A"/>
+<rect x="70" y="244" width="8" height="1.5" fill="#D8B27A"/>
+<rect x="90" y="244" width="8" height="1.5" fill="#D8B27A"/>
+<rect x="112" y="244" width="8" height="1.5" fill="#D8B27A"/>
+<rect x="132" y="244" width="8" height="1.5" fill="#D8B27A"/>
+<text x="160" y="242" font-size="8.6" fill="#4A5C55">汎：浮在水面，到处都在</text>
+<text x="160" y="258" font-size="7.4" fill="#6E6459">水涨它高，水落它低，贴着整个水面；</text>
+<text x="160" y="272" font-size="7.4" fill="#6E6459">没有固定据点，也不分正路与支路。</text>
+<text x="160" y="290" font-size="7.0" fill="#A2503B">有中心，就有等级；有等级，就是合。</text>
+<circle cx="62" cy="332" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="62" y1="336" x2="62" y2="358" stroke="#2F2A24" stroke-width="1"/>
+<path d="M62,342 l-22,-5 M62,342 l22,-5" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M62,358 l-9,16 M62,358 l9,16" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="34" y1="332" x2="90" y2="332" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 2"/>
+<text x="62" y="396" font-size="6.6" fill="#A2503B" text-anchor="middle">张臂：量占多宽</text>
+<circle cx="126" cy="332" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="126" y1="336" x2="126" y2="358" stroke="#2F2A24" stroke-width="1"/>
+<path d="M126,340 l-4,18 M126,340 l4,18" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M126,358 l-9,16 M126,358 l9,16" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M104,326 q22,-16 44,0" fill="none" stroke="#4A5C55" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="126" y="396" font-size="6.6" fill="#4A5C55" text-anchor="middle">垂臂：怀里天地</text>
+<text x="154" y="330" font-size="7.4" fill="#6E6459">「大」本是一人张开两臂的样子，</text>
+<text x="154" y="344" font-size="7.4" fill="#6E6459">量的只是占的地方有多宽。</text>
+<text x="154" y="364" font-size="7.6" fill="#2F2A24">张开，抱住的只有一抱；</text>
+<text x="154" y="378" font-size="7.6" fill="#2F2A24">垂着，怀里是整个天地。</text>
+<text x="154" y="412" font-size="6.8" fill="#A2503B">世人的大是把世界收进来，道的大是让它不必进来。</text>
+<rect x="20" y="436" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="454" font-size="8.6" fill="#2F2A24" text-anchor="middle">功成而不名有，万物归焉而不为主。</text>
+<text x="190" y="470" font-size="7.8" fill="#6E6459" text-anchor="middle">同一个「不为主」：从它自己看是小，从万物看是大。</text>
+<line x1="20" y1="488" x2="360" y2="488" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="502" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="518" font-size="8.4" fill="#2F2A24">张开手臂，抱住的只有一抱；手臂垂着，怀里是整个天地。</text>
+<text x="20" y="534" font-size="8.4" fill="#2F2A24">世人的大，是把世界收进来；道的大，是让世界不必进来。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「十、「以其终不自为大，故能成其大」：唯一的自指句」</i><b>不主故能成其大</b>读图一句：张开手臂，抱住的只有一抱；手臂垂着，怀里是整个天地。</figcaption>
+</figure>
+<h2 id="十一与第二十至三十三章的闭环">十一、与第二十至三十三章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>汎而无主，功成不名有</td>
+<td>万物自归，成其大</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一、希言、知雄守雌</td>
+<td>归朴</td>
+</tr>
+<tr class="odd">
+<td>侯王</td>
+<td>守朴，制名而知止</td>
+<td>万物自宾</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>自知、自胜、知足、守位</td>
+<td>明、强、富、寿</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>有功必居，归我必主</td>
+<td>求大而不得大</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，曲全洼盈。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：「强为之名曰大」——人勉强给它取的名。<br />
+第二十六章：重为轻根，静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知雄守雌，大制不割。<br />
+第二十九章：天下神器，和不是合。<br />
+第三十章：兵是强合的极端形态。<br />
+第三十一章：胜而不美，以丧礼处之。<br />
+第三十二章：「朴虽小」——切不开。<br />
+第三十三章：自知自胜，向内熄掉求合之心。</p>
+<p>本章：<strong>道本体现身——归而不主，不为其大，故成其大。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道。</strong></p>
+<p>第十四节之前，全是「人该怎样」；本节之后，第一次看见「道本来怎样」。<strong>戒律到此有了依据，不再是硬忍。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·常人</td>
+<td>有功要记，有名要认，有人归附便要做主</td>
+</tr>
+<tr class="even">
+<td>治流·儒者</td>
+<td>以德统天下，以礼正名分，以教化归一</td>
+</tr>
+<tr class="odd">
+<td>体道·圣人</td>
+<td>功成不名有，万物归而不为主，不为大而成大</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十二儒道校准-5">十二、儒道校准</h2>
+<p><strong>一、儒家的「大」，是有内容的。</strong></p>
+<p>以德统天下、以礼正名分、以教化归一、以善道合万民。</p>
+<p>这一套不是空话，它有明确的落点：<strong>把散的人重新接进一套共同的秩序里</strong>。所以它必然要问「谁该在哪个位子上」，也必然要答「怎样的人才配」。</p>
+<p><strong>它的终点，是一个「善的合」。</strong></p>
+<p><strong>二、老子的「大」，恰恰不落在「合」上。</strong></p>
+<p>以虚容天下、以静守自性、以不为主、以无欲护万异。</p>
+<p>它不问「谁配」，因为它不做主；它不排位次，因为它不占位。<strong>它的终点，是万异并存之和。</strong></p>
+<p><strong>三、分野就在这八个字上：</strong></p>
+<p><strong>儒家：大＝一统之合。</strong><br />
+<strong>老子：大＝万异之和。</strong></p>
+<p><strong>这里要挡一手</strong>：不能说儒家虚伪、霸道。<strong>儒家要的那个「合」，是当时唯一能让大规模人群不再互杀的东西</strong>——礼、名分、教化，都是止血的绷带。老子不是不知道这一点，他说的是另一层：<strong>绷带止得住血，止不住那个想把人捏成一个样子的手。</strong></p>
+<p>一句收束：<strong>一个把天下理成一个家，一个让天下各自是家。</strong></p>
+<hr />
+<h2 id="十三避坑要点-4">十三、避坑要点</h2>
+<ol type="1">
+<li><strong>把「其可左右」读成「道可任人支配」。</strong> 全章通篇「弗为主」，首句若说道可被摆布，全章立不起来，且与「天下神器不可为」相冲。正读是「左也行右也行，不专据一处」。</li>
+<li><strong>把「无欲」读成禁欲、没有欲望。</strong> 本章的欲，专指「改造万物、统一万物」的那种意志，不是食欲色欲。<strong>读成禁欲，就把一章的政治哲学降成了苦行。</strong></li>
+<li><strong>把「小／大」读成老子自相矛盾的玄谈。</strong> 帛书两处同句，是刻意的同语异名：同一件「不为主」，自看则小，物看则大。<strong>不是矛盾，是一个东西的两面。</strong></li>
+<li><strong>把「弗名有」读成道不承认自己干了活。</strong> 是「不登记、不认领」，不是「否认」。<strong>道做了天下最大的功，只是不落自己的名字。</strong></li>
+<li><strong>把「万物归焉」读成万物归顺于一位君主式的道。</strong> 「归」是万物自己走来的，「主」才是伸手去管。本章要说的正是：<strong>归而不主。</strong></li>
+<li><strong>把「不为大」读成谦虚、客气、场面话。</strong> 它是一条机制：<strong>自己给自己做大的，容人的地方越窄。</strong></li>
+<li><strong>把「圣人能成大」读成最终还是要「大」。</strong> 老子没有否定大，他换掉了大的定义：<strong>不是占地多，是漏得少。</strong></li>
+<li><strong>把本章读成纯形而上，与治世无关。</strong> 全章用的词——主、功、名、有、大——全是当时的制度词。<strong>它是一篇极硬的政治批评。</strong></li>
+</ol>
+<hr />
+<h2 id="十四本章结语-4">十四、本章结语</h2>
+<p>这一章，从头到尾只做一件事：<strong>把「大」这个字，从地上拿起来。</strong></p>
+<p>世人说大，是张开两臂占地方：疆域、军赋、盟主、名分、我说了算。<strong>它量的是「占了多少」。</strong></p>
+<p>道之大，是手臂垂着：万物靠它生，它不说这是我养的；万物归它来，它不伸手管；功成了，它不登记。</p>
+<p><strong>所以它小。它小得没有一个中心，小得不在位次表上，小得不认领任何一件事。</strong></p>
+<p><strong>可正因为如此，它大——万千差异，都还能保持自己是差异，又都归到一处。</strong></p>
+<p>这一句是全章的枢纽：<strong>大不是小之外另修的一层，大是小自己长出来的结果。</strong></p>
+<p>于是最后那句自指，才说得那么平：<strong>它不把自己做大，所以成了大。</strong></p>
+<p>一句收束：<strong>世人的大，是把世界收进来；道的大，是让世界不必进来。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+承载而不做主：让别人的东西还是别人的。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+功成不名有：做完就走，名留在事上。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不自为大，故能成其大：把「大」让出去，才拿得住。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+做主就是合，不主就是和——这一条，放在人身上一样成立。</p>
+</blockquote>
+<h2 id="本章金句-33">本章金句</h2>
+<blockquote>
+<p>同一个「不为主」：从它自己看是小，从万物看是大。</p>
+<p>「大」这个字，本来就是一个人张开两臂的样子——它量的是占的地方有多宽。</p>
+<p>张开手臂，抱住的只有一抱；手臂垂着，怀里是整个天地。</p>
+<p>归，是万物自己走过来的；主，是我伸手去管。差着整整一层。</p>
+<p>一做主，就要回答谁合格、谁排第一；这些问题一问出来，合就已经发生了。</p>
+<p>居功，是求合的第一块砖；道把这块砖抽掉了。</p>
+<p>世人的大，是把世界收进来；道的大，是让世界不必进来。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>做主就是合，不主就是和。</td></tr>
+<tr class="even"><td>行</td><td>今天不替别人做决定。</td></tr>
+<tr class="odd"><td>归</td><td>终不自为大，故能成其大。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-33">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三十四章｜终极深度贯通定稿（和/合体系闭环版）</p>
+<p>版本依据</p>
+<p>帛书甲、乙本合参：道汎兮，其可左右也。成功遂事而弗名有也。万物归焉而弗为主。恒无欲也，可名于小。万物归焉而弗为主，可名于大。是以圣人之能成大也，以其不为大也，故能成大。</p>
+<p>承接全书绝对主线（20–33章终极串联）</p>
+<p>前文层层递进、层层收束：</p>
+<ul>
+<li><p>28章：知雄守雌并列，有能力而不执能力</p></li>
+<li><p>29章：区分和与合，天下神器不可人为强合</p></li>
+<li><p>30–31章：武力是强合的极致，止乱而不强取</p></li>
+<li><p>32章：守朴、制名知止，不以名相切割万物</p></li>
+<li><p>33章：向内自胜，断除向外征服、同化、求合之心</p></li>
+</ul>
+<p>本章是道的终极德性显化：</p>
+<p>前面讲「人该如何放下强合」，</p>
+<p>本章讲「道为什么天然是大和、永远不强合」。</p>
+<p>本章是整部《道德经》「大和不合」的最高证明。</p>
+<p>本章终极定位（全书最关键的分水岭章）</p>
+<p>人类一切治理、修行、纷争、执念，全部卡在两个字：</p>
+<p>做主。（求合）</p>
+<p>大道一切运化、生生、包容、恒久，全部卡在两个字：</p>
+<p>不主。（守和）</p>
+<p>人类认知的「大」＝合</p>
+<p>世人眼中的伟大：</p>
+<p>统御、归一、掌控、同化、统一、做主、收纳万物入我秩序。</p>
+<p>——这全部是人为之合。</p>
+<p>大道真实的「大」＝和</p>
+<p>道的伟大：</p>
+<p>承载、流布、滋养、放任、不切割、不统一、不主宰、不占有。</p>
+<p>——这是自然之和。</p>
+<p>本章核心惊天辩证：</p>
+<p>真正的大，恰恰是因为它从不主动做大、从不做主、从不强合。</p>
+<p><strong>一、逐句终极深解（无漏义理）</strong></p>
+<p>道汎兮，其可左右也。</p>
+<p>汎：漫流、遍在、平铺、无中心、无偏向。</p>
+<p>道不像君王高居上位、定点统治。</p>
+<p>道是场域式存在：</p>
+<p>左右上下、无处不有，均匀平铺、自然流布。</p>
+<p>重点深意：</p>
+<p>有中心、有主宰、有上下尊卑＝合</p>
+<p>无中心、遍在滋养、平等承载＝和</p>
+<p>道是「大和之场」，不是「统一之君」。</p>
+<p>成功遂事而弗名有也。</p>
+<p>万物依道而生、依道而成、依道而化。</p>
+<p>事事成就、万物繁盛，道从来不把功劳归给自己。</p>
+<p>人类强合逻辑：</p>
+<p>我成就你 → 你属于我 → 我有权定义你、规范你、改造你。</p>
+<p>（功成必居、有功必执、有果必夺）</p>
+<p>大道和化逻辑：</p>
+<p>我成就你 → 你自成其性 → 你自有其命 → 我不占有、不索取、不改造。</p>
+<p>居功，是人心求合的第一源头。</p>
+<p>不有，是大道守和的第一根本。</p>
+<p>万物归焉而弗为主。</p>
+<p>万物自然奔赴大道、回归大道、依托大道。</p>
+<p>万物自动归宗，但是——道绝不做万物的主宰。</p>
+<p>这是全书最核心的一句心法：</p>
+<p>归而不主，聚而不割，多而不一。</p>
+<p>万物归向道，是自然共振之和；</p>
+<p>道不主宰万物，所以永远不落入人为归一之合。</p>
+<p>所有人间治理衰败，都败在：</p>
+<p>「万物归我，我必做主」。</p>
+<p>一做主，就开始：</p>
+<p>定义、分类、筛选、淘汰、切割、统一、同化。</p>
+<p>——一主，即落合；不主，方为和。</p>
+<p>恒无欲也，可名于小。</p>
+<p>何谓无欲？</p>
+<p>没有「改造万物、统一万物、主宰万物、占有万物」的意志。</p>
+<p>世人认为的小：卑微、无力、无作为。</p>
+<p>道的「小」是：</p>
+<p>不显、不彰、不主、不宰、不争、不割、不强行。</p>
+<p>对应28章「复归于朴」：</p>
+<p>朴最小、最微、最不起眼，却不被任何东西役使。</p>
+<p>无欲、不造作、不强合，故名小。</p>
+<p>万物归焉而弗为主，可名于大。</p>
+<p>万千品类、万千自性、万千差异，全部归向它。</p>
+<p>它容纳所有参差、所有不同、所有多元，不修剪、不统一、不筛选。</p>
+<p>世人的大：</p>
+<p>吞并差异、抹平不同、归一制式、唯我独尊。（合）</p>
+<p>大道的大：</p>
+<p>含藏差异、守护不同、百花齐放、万物并育。（和）</p>
+<p>能容万异，才是真大；</p>
+<p>强归一同，皆是伪大。</p>
+<p>是以圣人之能成大也，以其不为大也，故能成大。</p>
+<p>终极反转心法：</p>
+<p>圣人之所以成就伟大，</p>
+<p>恰恰因为他终生不追求世人那种「做大、做主、统一、掌控」的大。</p>
+<p>世人「为大」＝向外扩张意志、强行同化世界。</p>
+<p>圣人「不为大」＝收敛主宰欲、守护万物自化。</p>
+<p>一句锁死全书：</p>
+<p>主动求合者，必小；</p>
+<p>无心守和者，乃大。</p>
+<p><strong>二、本章大小辩证终极破译（千古误解彻底破除）</strong></p>
+<p>俗解错误</p>
+<p>小=渺小卑微</p>
+<p>大=宽广宏大</p>
+<p>真解（道学唯一正解）</p>
+<ul>
+<li><p>道之小：无欲、无主、无执、不造作、不强合、不自矜（守雌、守静、守朴）</p></li>
+<li><p>道之大：包容、遍在、承载、万异共存、生生不息、万物自宾（大和无疆）</p></li>
+</ul>
+<p>小，是德性本体；</p>
+<p>大，是运化格局。</p>
+<p>因为内里极致谦卑、不执不大（小），</p>
+<p>所以外在极致包容、无不容纳（大）。</p>
+<p>这是28章「守雌成雄」的同构逻辑：</p>
+<p>守柔方成刚、守静方成动、守朴方成器、不为大方成大。</p>
+<p><strong>三、全书 20–34 章超级闭环（终极咬合）</strong></p>
+<ol type="1">
+<li><p>破世俗价值（20）</p></li>
+<li><p>唯道是从（21）</p></li>
+<li><p>抱一不争、曲全洼盈（22）</p></li>
+<li><p>希言自然、不造作（23）</p></li>
+<li><p>破除一切自矜自伐赘行（24）</p></li>
+<li><p>道法自然，无强为（25）</p></li>
+<li><p>重静戒躁，不轻易动用主宰意志（26）</p></li>
+<li><p>袭明无弃，不取舍不割裂（27）</p></li>
+<li><p>知雄守雌、知白守黑、知荣守辱（28）</p></li>
+<li><p>和/合彻底分家，天下神器不可强为（29）</p></li>
+</ol>
+<p>11–12. 兵为强合极致，止乱不乐杀（30–31）</p>
+<ol start="11" type="1">
+<li><p>制名知止，不以名切割朴（32）</p></li>
+<li><p>自知自胜，断除向外求合之心（33）</p></li>
+<li><p>道本体：归而不主、大而不为，自然大和不强行合（34）</p></li>
+</ol>
+<p>整套链条零断点、零矛盾、完全自洽。</p>
+<p><strong>四、儒道终极分野（本章定乾坤）</strong></p>
+<p>儒家之大：</p>
+<p>以德统天下、以礼正名分、以教化归一、以善道合万民。</p>
+<p>核心：成大、做主、化人、归一、致合</p>
+<p>老子之大：</p>
+<p>以虚容天下、以静守自性、以不为主、以无欲护万异。</p>
+<p>核心：不为大、不做主、不化人、不强行、守和</p>
+<p>儒家：大＝一统之合</p>
+<p>老子：大＝万异之和</p>
+<p><strong>五、本章终极总括（一句话道尽天道）</strong></p>
+<p>**凡有主宰、有标准、有统一、有修剪、有同化，皆是人为强求之合，终有穷尽；</p>
+<p>唯无主、无执、无割、无取、无大之心，能容万物参差自化，是天地永恒自然之和。</p>
+<p>人为求大者，必败；</p>
+<p>大道不为大者，大成。**</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章于「道汎兮」「恒无欲也」从帛书（通行本作「大道汜兮」「常无欲」），异文与用字详见〔二〕。帛书异文：帛书作「道汎兮」「成功遂事而弗名有也」「恒无欲也」，通行本作「大道汜兮」「功成不名有」「常无欲」；帛书前一处亦作「万物归焉而弗为主」，通行本作「衣养万物而不为主」，本书从帛书，说见第八节。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本；末句帛书作「是以圣人之能成大也，以其不为大也」。<br />
+〔三〕他说：《说文解字》「汎，浮也」「汜，水别复入水也」「恃，赖也」「辞，讼也」「主，灯中火主也」「小，物之微也」「大，大象人形」，见第三至九节；《周礼·夏官·司勋》「以等其功」六功之说，见第二节；《左传·襄公二十四年》叔孙豹论三不朽，见第二节。<br />
+〔四〕内证：参本书第二章（功成而弗居）、第十七章（功成事遂，百姓皆谓我自然）、第二十五章（强为之名曰大）、第三十二章（朴虽小，天下莫能臣）、第三十三章（自胜者强）。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第八章｜上善若水</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch07.html" data-next="ch09.html"><h1 id="第八章上善若水">第八章｜上善若水</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第一章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+上善若水。
+</p>
+<p align="center">
+水善利万物而不争，处众人之所恶，故几于道。
+</p>
+<p align="center">
+居善地，心善渊，与善仁，言善信，政善治，事善能，动善时。
+</p>
+<p align="center">
+夫唯不争，故无尤。
+</p>
+<hr />
+<h2 id="本章导读-7">本章导读</h2>
+<p>前七章一直在说「道怎样」，这一章第一次给出一个可以看着学的样子：<strong>水。</strong></p>
+<p>全章分三层：一句总纲（上善若水），一层理由（利万物而不争、处众人之所恶、故几于道），一套结构（七善），一句收口（夫唯不争，故无尤）。</p>
+<p>两个字的读法决定全章成败。<strong>「若」是像，不是是</strong>——水只是趋近道，「几于道」，不等于道。<strong>「善」是取向，不是标签</strong>——不是世俗意义的好心，是主动选择顺道而行。</p>
+<p>读成「水就是道」，就把它供起来了；读成「善就是善良」，就把它道德化了。都不是老子。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>水只是趋近道，不是道；七善是一套可看着学的结构，收在「不争故无尤」。</p>
+<h2 id="本章原文-7">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+上善若水。水善利万物而不争，处众人之所恶，故几于道。居善地，心善渊，与善仁，言善信，政善治，事善能，动善时。夫唯不争，故无尤。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「恶」，此处读 wù，厌弃、嫌弃。「几」，读 jī，接近、近乎。「政」，帛书作「正」，谓端正、理顺；此处取「主持一个场域」之义，不作政治论。「尤」，咎也，过失与怨悔。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>上善若水——「若」是像，不是是；水只是「几于道」，不等于道。</td></tr>
+<tr class="even"><td>用</td><td>利万物而不争，处众人之所恶；七善：居善地、心善渊、与善仁、言善信、政善治、事善能、动善时。</td></tr>
+<tr class="odd"><td>落</td><td>夫唯不争，故无尤。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：善是取向，不是标签：读成「水就是道」就供起来了，读成「善就是善良」就道德化了。</p>
+<h2 id="核心词">核心词｜8 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>善</strong></td><td>取向，非标签</td><td>上善：主动顺道而行</td></tr>
+<tr class="even"><td><strong>若</strong></td><td>像，不是是</td><td>上善若水</td></tr>
+<tr class="odd"><td><strong>几</strong></td><td>接近</td><td>几于道</td></tr>
+<tr class="even"><td><strong>渊</strong></td><td>深静</td><td>心善渊</td></tr>
+<tr class="odd"><td><strong>与</strong></td><td>给予</td><td>与善仁</td></tr>
+<tr class="even"><td><strong>信</strong></td><td>征验</td><td>言善信</td></tr>
+<tr class="odd"><td><strong>治</strong></td><td>理顺</td><td>政善治</td></tr>
+<tr class="even"><td><strong>能</strong></td><td>胜任</td><td>事善能</td></tr>
+</tbody></table></div>
+<h2 id="一总纲上善若水四个字拆开读">一、总纲：上善若水，四个字拆开读</h2>
+<p><strong>上</strong>——不是高高在上。是方向、取向，往道的方向靠。它不是位置上的高处，是修为的方向。</p>
+<p><strong>善</strong>——不是单纯的好心、施舍，是导向、是选择：生命自主的取舍，选择顺道而行。它的内核是「为而不争」。</p>
+<p><strong>若</strong>——如同、效法、趋近。是仿象、贴近，不是等同。所以后文才说「几于道」。</p>
+<p><strong>水</strong>——一个看得见、摸得着、天天在身边的参照物。</p>
+<p>四个字连起来：<strong>最高的取向，是像水那样活着。</strong> 是取向，不是已经抵达的终点；是持续效法、持续回归的过程，不是一个可以一劳永逸拿下的位置。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="08" data-stem="ch08-shang-shan">
+<svg viewBox="0 0 760 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="上善若水：四个字拆开读，一条象落到底" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="760" height="600" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 章 · 取 象</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">上善若水</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">「若」是像，不是是；「善」是取向，不是标签。</text>
+<rect x="50" y="140" width="160" height="96" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="130" y="178" font-size="22" fill="#2F2A24" text-anchor="middle">上</text>
+<text x="130" y="202" font-size="8.4" fill="#6E6459" text-anchor="middle">是方向，不是位置</text>
+<text x="130" y="218" font-size="8.4" fill="#6E6459" text-anchor="middle">往道的方向靠</text>
+<rect x="218" y="140" width="160" height="96" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="298" y="178" font-size="22" fill="#2F2A24" text-anchor="middle">善</text>
+<text x="298" y="202" font-size="8.4" fill="#6E6459" text-anchor="middle">是取向，不是标签</text>
+<text x="298" y="218" font-size="8.4" fill="#6E6459" text-anchor="middle">选择顺道而行</text>
+<rect x="386" y="140" width="160" height="96" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="466" y="178" font-size="22" fill="#2F2A24" text-anchor="middle">若</text>
+<text x="466" y="202" font-size="8.4" fill="#6E6459" text-anchor="middle">是像它，不是是它</text>
+<text x="466" y="218" font-size="8.4" fill="#6E6459" text-anchor="middle">所以后文只说几于道</text>
+<rect x="554" y="140" width="160" height="96" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="634" y="178" font-size="22" fill="#4A5C55" text-anchor="middle">水</text>
+<text x="634" y="202" font-size="8.4" fill="#6E6459" text-anchor="middle">一个看得见的参照</text>
+<text x="634" y="218" font-size="8.4" fill="#6E6459" text-anchor="middle">天天在脚边</text>
+<path d="M568,224 q16,8 28,1 q13,-8 22,2 q11,9 24,0" fill="none" stroke="#4A5C55" stroke-width="1.2"/>
+<text x="58" y="272" font-size="12.5" fill="#A2503B" letter-spacing="1">利 万 物</text>
+<text x="196" y="272" font-size="9.8" fill="#5F564C">托着它生，也接着它朽；全程在场，自性不改</text>
+<line x1="52" y1="294" x2="708" y2="294" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="58" y="318" font-size="12.5" fill="#A2503B" letter-spacing="1">不  争</text>
+<text x="196" y="318" font-size="9.8" fill="#5F564C">不夺位，不居功；为而不抓</text>
+<line x1="52" y1="340" x2="708" y2="340" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="58" y="364" font-size="12.5" fill="#A2503B" letter-spacing="1">处  下</text>
+<text x="196" y="364" font-size="9.8" fill="#5F564C">安在众人不要的地方；不靠位置定义自己</text>
+<rect x="52" y="420" width="656" height="78" fill="#F6EFE0" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="380" y="446" font-size="11" fill="#A2503B" text-anchor="middle" letter-spacing="1">几 于 道 —— 是接近，不是等同</text>
+<text x="380" y="468" font-size="9.4" fill="#5F564C" text-anchor="middle">水有形，道无体。学水学得再像，也只是靠近。</text>
+<text x="380" y="486" font-size="9.4" fill="#5F564C" text-anchor="middle">把参照物当成终点，就又多了一尊像。</text>
+<line x1="20" y1="532" x2="360" y2="532" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="546" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="562" font-size="8.4" fill="#2F2A24">上善若水，水善利万物而不争。</text>
+<text x="20" y="578" font-size="8.4" fill="#2F2A24">「若」是像，不是是；「善」是取向，不是标签。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、总纲：上善若水，四个字拆开读」</i><b>上善若水</b>读图一句：上善若水，水善利万物而不争。</figcaption>
+</figure>
+<h2 id="二背景治水与争水">二、背景：治水与争水</h2>
+<p>春秋是治水的时代，也是争水的时代。</p>
+<p>井田制下，沟洫纵横，灌溉有秩；川泽之利归王室，诸侯争之则起兵。堤防的修筑、水道的有无，常常决定一国的丰歉。水多则患，水少则旱；治水者要顺地势，不能逆水性。</p>
+<p>「处众人之所恶」，说的是低洼卑湿之地。人往高处住，水往低处流；低处是人人不愿待的地方，水却在那里聚。江海能为百谷王，正因为它把自己放在最低处。</p>
+<p>另一路是「水」作德性的比附。《论语·雍也》记孔子语：「知者乐水，仁者乐山。」水流动不居，像智者；山安稳不动，像仁者。这是以水喻人。</p>
+<p>老子也喻人，但喻法不同：他不说水「像」什么，他说水「在做什么」——利万物、不争、处下、随形、能攻坚。</p>
+<hr />
+<h2 id="三水的底层本体不变相在流转">三、水的底层：本体不变，相在流转</h2>
+<p>这一层借一个现代的说法作比：水，不论是一杯清水，还是一盆洗过东西的浊水，在外人眼里干净与污秽判然有别；可它本身的构成没有变——H₂O 还是 H₂O。</p>
+<p>老子当然不知道分子式。这个比方的用处只有一个：<strong>把「本体」和「相」分开。</strong></p>
+<p>净、秽、贵、贱、美、丑，都是人贴上去的评判标签，属于相，不属于水的本体。本体独立、恒定，却可以流入万千容器、承载万千运化，不被所承载的东西改变自己。</p>
+<p>这就是「水」这一象真正的价值：<strong>能入一切境，不改其性。</strong></p>
+<p>学水，学的就是这个。身处任何境遇，不把外境的评价当成自己的定性。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="08" data-stem="ch08b-yi-chu-di-chu">
+<svg viewBox="0 0 760 1162" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海、云、雨、河在循环，污水死水茶水尿也都是它——形态在变，本体不变" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="760" height="1162" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 章 · 本 体</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">形态在变，本体不变</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">净、秽、贵、贱，都是人贴上去的标签——属于相，不属于水。</text>
+<text x="24" y="152" font-size="9.6" fill="#4A5C55">一、它在转：海、云、雨、河，一直在换衣服</text>
+<rect x="24" y="164" width="712" height="300" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="40" y="380" width="680" height="84" fill="#E4EAE0" stroke="none"/>
+<path d="M40,380 Q60.0,375 80,380 Q100.0,385 120,380 Q140.0,375 160,380 Q180.0,385 200,380 Q220.0,375 240,380 Q260.0,385 280,380 Q300.0,375 320,380 Q340.0,385 360,380 Q380.0,375 400,380 Q420.0,385 440,380 Q460.0,375 480,380 Q500.0,385 520,380 Q540.0,375 560,380 Q580.0,385 600,380 Q620.0,375 640,380 Q660.0,385 680,380 Q700.0,375 720,380" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="56" y="372" font-size="8.4" fill="#6E6459">海</text>
+<text x="380" y="432" font-size="30" fill="#4A5C55" text-anchor="middle">H<tspan dy="7.2" font-size="19.8">2</tspan><tspan dy="-7.2" font-size="30">O</tspan></text>
+<ellipse cx="232.0" cy="224.0" rx="15.0" ry="11.0" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/><ellipse cx="252.0" cy="216.0" rx="19.0" ry="14.0" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/><ellipse cx="272.0" cy="225.0" rx="13.0" ry="10.0" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="412.0" cy="220.0" rx="15.0" ry="11.0" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/><ellipse cx="432.0" cy="212.0" rx="19.0" ry="14.0" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/><ellipse cx="452.0" cy="221.0" rx="13.0" ry="10.0" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="250" y="190" font-size="8.4" fill="#6E6459" text-anchor="middle">云</text>
+<line x1="356" y1="250" x2="364" y2="312" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="376" y1="250" x2="384" y2="312" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="396" y1="250" x2="404" y2="312" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="416" y1="250" x2="424" y2="312" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="436" y1="250" x2="444" y2="312" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="456" y1="250" x2="464" y2="312" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="492" y="282" font-size="8.4" fill="#6E6459" text-anchor="middle">雨</text>
+<path d="M470,314 C 560,322 610,350 672,374" fill="none" stroke="#4A5C55" stroke-width="2.6"/>
+<path d="M468,320 C 558,328 608,356 674,378" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<text x="646" y="310" font-size="8.4" fill="#6E6459" text-anchor="middle">河</text>
+<path d="M88,370 q7,-18 0,-30 q-7,-16 2,-26" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="120" y1="372" x2="120" y2="260" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="150" y="316" font-size="8.4" fill="#6E6459">蒸发</text>
+<line x1="206" y1="242" x2="224" y2="216" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="470" y1="224" x2="486" y2="248" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="690" y1="348" x2="664" y2="374" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="356" y="364" font-size="9" fill="#A2503B" text-anchor="middle">上天是汽，落地是雨，汇流是河，归处是海——换的只是相。</text>
+<text x="24" y="500" font-size="9.6" fill="#4A5C55">二、人间的水：洗过的、放坏的、泡开的、尿出来的</text>
+<rect x="24" y="512" width="712" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<polygon points="80,530 140,530 133,596 87,596" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<polygon points="83,548 137,548 131,594 89,594" fill="#B9AE93" stroke="none"/>
+<rect x="98" y="560" width="4" height="3" fill="#6E6459"/>
+<rect x="116" y="570" width="4" height="3" fill="#6E6459"/>
+<rect x="124" y="556" width="4" height="3" fill="#6E6459"/>
+<rect x="106" y="582" width="4" height="3" fill="#6E6459"/>
+<text x="110" y="622" font-size="9.4" fill="#2F2A24" text-anchor="middle">污水</text>
+<text x="110" y="638" font-size="8" fill="#6E6459" text-anchor="middle">洗过的，渣还浮着</text>
+<polygon points="260,530 320,530 313,596 267,596" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<polygon points="263,548 317,548 311,594 269,594" fill="#9FAE8E" stroke="none"/>
+<line x1="264" y1="548" x2="316" y2="548" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="280" cy="564" r="2.2" fill="#5F7250"/>
+<circle cx="298" cy="574" r="2.2" fill="#5F7250"/>
+<text x="290" y="622" font-size="9.4" fill="#2F2A24" text-anchor="middle">死水</text>
+<text x="290" y="638" font-size="8" fill="#6E6459" text-anchor="middle">放坏的，不动、发绿</text>
+<polygon points="440,530 500,530 493,596 447,596" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<polygon points="443,548 497,548 491,594 449,594" fill="#B98A52" stroke="none"/>
+<path d="M444,548 Q453.0,546 462,548 Q471.0,550 480,548 Q488.0,546 496,548" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="470" y="622" font-size="9.4" fill="#2F2A24" text-anchor="middle">茶</text>
+<text x="470" y="638" font-size="8" fill="#6E6459" text-anchor="middle">泡开的，汤色深了</text>
+<polygon points="620,530 680,530 673,596 627,596" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<polygon points="623,548 677,548 671,594 629,594" fill="#D8C070" stroke="none"/>
+<circle cx="638" cy="550" r="2.6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="652" cy="550" r="2.6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="664" cy="550" r="2.6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="650" y="622" font-size="9.4" fill="#2F2A24" text-anchor="middle">尿</text>
+<text x="650" y="638" font-size="8" fill="#6E6459" text-anchor="middle">尿出来的，起了泡</text>
+<text x="380" y="670" font-size="9.2" fill="#A2503B" text-anchor="middle">这四样倒进海里，还是同一水——人给它贴的是名，不是性。</text>
+<text x="24" y="720" font-size="9.6" fill="#4A5C55">三、支点在哪儿：相上，还是本体</text>
+<rect x="24" y="732" width="350" height="236" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="386" y="732" width="350" height="236" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="34" y="882" width="330" height="74" fill="#E4EAE0" stroke="none"/>
+<path d="M34,882 Q55.0,876 76,882 Q97.0,888 118,882 Q139.0,876 160,882 Q181.0,888 202,882 Q223.0,876 244,882 Q265.0,888 286,882 Q307.0,876 328,882 Q346.0,888 364,882" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="80" y1="870" x2="310" y2="856" stroke="#2F2A24" stroke-width="2"/>
+<line x1="195" y1="863" x2="195" y2="882" stroke="#A2503B" stroke-width="1.6"/>
+<circle cx="195" cy="882" r="2" fill="#A2503B"/>
+<circle cx="274" cy="834" r="5" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="269" y1="839" x2="247" y2="863" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="247" y1="863" x2="237" y2="878" stroke="#A2503B" stroke-width="1"/>
+<line x1="247" y1="863" x2="256" y2="879" stroke="#A2503B" stroke-width="1"/>
+<text x="199" y="762" font-size="10" fill="#A2503B" text-anchor="middle" letter-spacing="1">支点长在相上</text>
+<text x="199" y="784" font-size="8.4" fill="#6E6459" text-anchor="middle">要好位置、好评价、好名声</text>
+<text x="199" y="932" font-size="9.4" fill="#A2503B" text-anchor="middle">相一动，人就翻</text>
+<rect x="396" y="882" width="330" height="74" fill="#E4EAE0" stroke="none"/>
+<path d="M396,882 Q417.0,876 438,882 Q459.0,888 480,882 Q501.0,876 522,882 Q543.0,888 564,882 Q585.0,876 606,882 Q627.0,888 648,882 Q669.0,876 690,882 Q708.0,888 726,882" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="561" y1="860" x2="561" y2="936" stroke="#2F2A24" stroke-width="2"/>
+<rect x="501" y="936" width="120" height="16" fill="#DDE4D8" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="561" cy="828" r="5" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="561" y1="833" x2="561" y2="854" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="561" y1="854" x2="553" y2="870" stroke="#2F2A24" stroke-width="1"/>
+<line x1="561" y1="854" x2="569" y2="870" stroke="#2F2A24" stroke-width="1"/>
+<text x="561" y="762" font-size="10" fill="#4A5C55" text-anchor="middle" letter-spacing="1">支点在本体</text>
+<text x="561" y="784" font-size="8.4" fill="#6E6459" text-anchor="middle">万相来了都能承、都能应</text>
+<text x="466" y="914" font-size="9.4" fill="#4A5C55">相照旧变，人不翻</text>
+<text x="561" y="948" font-size="7.4" fill="#2F2A24" text-anchor="middle">本体</text>
+<rect x="24" y="994" width="712" height="60" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="380" y="1020" font-size="10" fill="#2F2A24" text-anchor="middle">几于道落回人身：不是把外境摆平，是把支点挪进来。</text>
+<text x="380" y="1040" font-size="9" fill="#5F564C" text-anchor="middle">逆境照样来，只是不再添一层自造的苦——这才叫无尤。</text>
+<line x1="20" y1="1090" x2="360" y2="1090" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="1104" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="1120" font-size="8.4" fill="#2F2A24">故几于道。</text>
+<text x="20" y="1136" font-size="8.4" fill="#2F2A24">能入一切境，不改其性——几于道，就在这里。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、水的底层：本体不变，相在流转」</i><b>一处低处</b>读图一句：故几于道。</figcaption>
+</figure>
+<h2 id="四水善利万物而不争处众人之所恶">四、水善利万物而不争，处众人之所恶</h2>
+<p>水利万物：滋养、承载、冲洗、运送。它托着万物生发，也接着万物腐朽归藏，全程参与生灭，自性不改。</p>
+<p>而它「不争」——不与万物争先，不夺其位，不居其功。</p>
+<p>「处众人之所恶」：人往高处走，水往低处流。人厌弃低处，水安住低处。这一句是全章最实的一笔：<strong>它把自己放在别人不要的位置上，而且安。</strong></p>
+<p>能够安在低处，是因为它不靠位置来定义自己。位置高一点低一点，对它没有分别——它有别的东西可以立。</p>
+<hr />
+<h2 id="五故几于道几乎不是等于">五、故几于道：几乎，不是等于</h2>
+<p>「几」，接近、近乎。</p>
+<p>水有形，道无体；水可见、可量、可盛，道不可见、不可量、不可盛。所以水只是最像道的一样东西，是通往道的参照，不是道本身。</p>
+<p>这个「几」字留了余地，也留了分寸：学水学得再像，也只是靠近。<strong>把参照物当成终点，就又多了一尊像。</strong></p>
+<hr />
+<h2 id="六七善一套联动的结构不是七条戒律">六、七善：一套联动的结构，不是七条戒律</h2>
+<p>七句常被读成七条并列的品德，各自打分。不是。它们是一套有次序的结构：先安身，再安心；心安了才有待人之仁、言语之信；仁信立住了，才谈得上理事、处事、行动。</p>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>七善</th>
+<th>所向</th>
+<th>一句落点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>居善地</td>
+<td>地</td>
+<td>择处而安，不以外境荣辱定义自己</td>
+</tr>
+<tr class="even">
+<td>心善渊</td>
+<td>渊</td>
+<td>深潭涵容，来相皆受，本体不动</td>
+</tr>
+<tr class="odd">
+<td>与善仁</td>
+<td>仁</td>
+<td>推己及人，施予不带分别取舍</td>
+</tr>
+<tr class="even">
+<td>言善信</td>
+<td>信</td>
+<td>表里如一，说到即做到</td>
+</tr>
+<tr class="odd">
+<td>政善治</td>
+<td>治</td>
+<td>顺势疏导，不强行管控割裂</td>
+</tr>
+<tr class="even">
+<td>事善能</td>
+<td>能</td>
+<td>随物赋形，入方则方，入圆则圆</td>
+</tr>
+<tr class="odd">
+<td>动善时</td>
+<td>时</td>
+<td>时至则起，时未至则守</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第一组：居与心，一外一内。</strong><br />
+「居善地」，不是挤进繁华高位、人人争抢的好地方，是适合自己、顺应本性之地——也可以是众人嫌弃的低处。身在何处，就安然安住何处。<br />
+「心善渊」，渊是深潭，幽深、涵容、沉静。外境千变万化，有清有浊；内心要像深潭：不起浮躁好恶，容纳一切来相，而本体的安定不动。居是外在的安顿，渊是内在的根基，互为支撑。</p>
+<p><strong>第二组：与与言，存心与兑现。</strong><br />
+「与」是给予、交往、待人接物；「仁」是忠恕——推己及人，平等相待。水滋养万物，不分尊卑净秽；施予时也不带分别取舍。<br />
+「言善信」，是这份存心落到言语上的标尺：如水的润泽一样恒常真实，表里如一。与是存心，言是兑现；存心不兑现，只是好心。</p>
+<p><strong>第三组：政、事、动，落地的一环。</strong><br />
+「政善治」，主持一个场域——一家、一队、一处差事——顺势疏导，不硬切硬管，让本有的秩序自己理出来。<br />
+「事善能」，遇事随物赋形，水入方器则方，入圆器则圆；不是没有原则，是不跟容器较劲。<br />
+「动善时」，一切行动等时机：时未至则静守，时至则起。</p>
+<p>三者互相咬合：事与能互为支撑，动与时互为约束，政与治互为表里。这一组是仁与信落地之后才生得出的智慧——存心不正而先学手段，学到的只是技巧。</p>
+<p>七句串成一条链：<strong>外在安身 → 内在持守 → 待人存心 → 言语守诺 → 理事顺应、处事灵活、动止合时。</strong> 全都立在同一个底层上：本体独立不变，对外随缘应化。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="08" data-stem="ch08c-qi-jie-tong-guan">
+<svg viewBox="0 0 380 754" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="七善是一条链：不是七条戒律；链底是同一个本体" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="754" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 章 · 七 善</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根七节管</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">居善地，心善渊，与善仁，言善信，政善治，事善能，动善时。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">七句常被读成七条并列的品德，各自打分。不是：它有次序，也有同一个底。</text>
+<text x="190" y="128" font-size="4.9" fill="#6E6459" text-anchor="middle">先安身，再安心；心安了才有仁、有信；仁信立住，才谈得上理事、处事、动止。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">反例·劈成七节：各盛一点，各打一个勾</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="35" y="230" width="30" height="46" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="37" y="246" width="26" height="28" fill="#E4EAE0" stroke="none"/>
+<line x1="37" y1="246" x2="63" y2="246" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="47" y1="204" x2="51" y2="214" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="51" y1="214" x2="59" y2="198" stroke="#A2503B" stroke-width="1.1"/>
+<text x="50.0" y="294" font-size="4.5" fill="#2F2A24" text-anchor="middle">地</text>
+<text x="50.0" y="306" font-size="3.9" fill="#6E6459" text-anchor="middle">一勾</text>
+<rect x="80" y="230" width="30" height="46" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="82" y="246" width="26" height="28" fill="#E4EAE0" stroke="none"/>
+<line x1="82" y1="246" x2="108" y2="246" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="92" y1="204" x2="96" y2="214" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="96" y1="214" x2="104" y2="198" stroke="#A2503B" stroke-width="1.1"/>
+<text x="95.5" y="294" font-size="4.5" fill="#2F2A24" text-anchor="middle">渊</text>
+<text x="95.5" y="306" font-size="3.9" fill="#6E6459" text-anchor="middle">一勾</text>
+<rect x="126" y="230" width="30" height="46" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="128" y="246" width="26" height="28" fill="#E4EAE0" stroke="none"/>
+<line x1="128" y1="246" x2="154" y2="246" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="138" y1="204" x2="142" y2="214" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="142" y1="214" x2="150" y2="198" stroke="#A2503B" stroke-width="1.1"/>
+<text x="141.0" y="294" font-size="4.5" fill="#2F2A24" text-anchor="middle">仁</text>
+<text x="141.0" y="306" font-size="3.9" fill="#6E6459" text-anchor="middle">一勾</text>
+<rect x="172" y="230" width="30" height="46" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="174" y="246" width="26" height="28" fill="#E4EAE0" stroke="none"/>
+<line x1="174" y1="246" x2="200" y2="246" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="184" y1="204" x2="188" y2="214" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="188" y1="214" x2="196" y2="198" stroke="#A2503B" stroke-width="1.1"/>
+<text x="186.5" y="294" font-size="4.5" fill="#2F2A24" text-anchor="middle">信</text>
+<text x="186.5" y="306" font-size="3.9" fill="#6E6459" text-anchor="middle">一勾</text>
+<rect x="217" y="230" width="30" height="46" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="219" y="246" width="26" height="28" fill="#E4EAE0" stroke="none"/>
+<line x1="219" y1="246" x2="245" y2="246" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="229" y1="204" x2="233" y2="214" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="233" y1="214" x2="241" y2="198" stroke="#A2503B" stroke-width="1.1"/>
+<text x="232.0" y="294" font-size="4.5" fill="#2F2A24" text-anchor="middle">治</text>
+<text x="232.0" y="306" font-size="3.9" fill="#6E6459" text-anchor="middle">一勾</text>
+<rect x="262" y="230" width="30" height="46" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="264" y="246" width="26" height="28" fill="#E4EAE0" stroke="none"/>
+<line x1="264" y1="246" x2="290" y2="246" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="274" y1="204" x2="278" y2="214" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="278" y1="214" x2="286" y2="198" stroke="#A2503B" stroke-width="1.1"/>
+<text x="277.5" y="294" font-size="4.5" fill="#2F2A24" text-anchor="middle">能</text>
+<text x="277.5" y="306" font-size="3.9" fill="#6E6459" text-anchor="middle">一勾</text>
+<rect x="308" y="230" width="30" height="46" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="310" y="246" width="26" height="28" fill="#E4EAE0" stroke="none"/>
+<line x1="310" y1="246" x2="336" y2="246" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="320" y1="204" x2="324" y2="214" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="324" y1="214" x2="332" y2="198" stroke="#A2503B" stroke-width="1.1"/>
+<text x="323.0" y="294" font-size="4.5" fill="#2F2A24" text-anchor="middle">时</text>
+<text x="323.0" y="306" font-size="3.9" fill="#6E6459" text-anchor="middle">一勾</text>
+<text x="190" y="330" font-size="4.5" fill="#A2503B" text-anchor="middle">分开摆：各自打分，水在每一节停着——七善成了七条互不相干的戒律</text>
+<text x="24" y="360" font-size="5.2" fill="#4A5C55">二、接成一根：一节通了，下一节才满</text>
+<rect x="26" y="372" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="40" y="426" width="300" height="24" fill="#E4EAE0" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="83" y1="423" x2="83" y2="453" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="86" y1="423" x2="86" y2="453" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="126" y1="423" x2="126" y2="453" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="129" y1="423" x2="129" y2="453" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="169" y1="423" x2="169" y2="453" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="172" y1="423" x2="172" y2="453" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="211" y1="423" x2="211" y2="453" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="214" y1="423" x2="214" y2="453" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="254" y1="423" x2="254" y2="453" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="257" y1="423" x2="257" y2="453" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="297" y1="423" x2="297" y2="453" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="300" y1="423" x2="300" y2="453" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="61.42857142857143" y="414" font-size="4.5" fill="#2F2A24" text-anchor="middle">地</text>
+<line x1="53.42857142857143" y1="437" x2="71.42857142857143" y2="437" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<text x="104.28571428571428" y="414" font-size="4.5" fill="#2F2A24" text-anchor="middle">渊</text>
+<line x1="96.28571428571428" y1="437" x2="114.28571428571428" y2="437" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<text x="147.14285714285714" y="414" font-size="4.5" fill="#2F2A24" text-anchor="middle">仁</text>
+<line x1="139.14285714285714" y1="437" x2="157.14285714285714" y2="437" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<text x="190.0" y="414" font-size="4.5" fill="#2F2A24" text-anchor="middle">信</text>
+<line x1="182.0" y1="437" x2="200.0" y2="437" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<text x="232.85714285714283" y="414" font-size="4.5" fill="#2F2A24" text-anchor="middle">治</text>
+<line x1="224.85714285714283" y1="437" x2="242.85714285714283" y2="437" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<text x="275.71428571428567" y="414" font-size="4.5" fill="#2F2A24" text-anchor="middle">能</text>
+<line x1="267.71428571428567" y1="437" x2="285.71428571428567" y2="437" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<text x="318.57142857142856" y="414" font-size="4.5" fill="#2F2A24" text-anchor="middle">时</text>
+<line x1="310.57142857142856" y1="437" x2="328.57142857142856" y2="437" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arr2)"/>
+<line x1="28" y1="437" x2="38" y2="437" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<line x1="342" y1="437" x2="352" y2="437" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="30" y="414" font-size="4.2" fill="#A2503B">身</text>
+<text x="350" y="414" font-size="4.2" fill="#A2503B" text-anchor="end">事</text>
+<rect x="30" y="498" width="320" height="26" fill="#E4EAE0" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="46" y1="454" x2="46" y2="498" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="334" y1="454" x2="334" y2="498" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="190" y="516" font-size="4.5" fill="#2F2A24" text-anchor="middle">同一底层：本体不变，才随缘应化</text>
+<text x="190" y="538" font-size="4.2" fill="#6E6459" text-anchor="middle">不跟容器较劲的不是没原则，是先把身、心、存心摆正，手段才接得上</text>
+<text x="24" y="568" font-size="5.0" fill="#2F2A24">第一组居与心，一外一内；第二组与与言，存心与兑现；第三组政、事、动，落地的一环。</text>
+<text x="24" y="584" font-size="5.0" fill="#2F2A24">三者互相咬合：事与能互为支撑，动与时互为约束，政与治互为表里。</text>
+<text x="24" y="602" font-size="4.9" fill="#4A5C55">存心不正而先学手段，学到的只是技巧——七善不是七处各自使劲。</text>
+<line x1="24" y1="620" x2="338" y2="620" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="628" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="644" font-size="6.0" fill="#2F2A24" text-anchor="middle">七善是一条链，不是七条戒律；</text>
+<text x="190" y="656" font-size="6.0" fill="#4A5C55" text-anchor="middle">链底是同一个本体：不变，才随缘。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">居善地，心善渊，与善仁，言善信，政善治，事善能，动善时。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">七善是一条链，不是七条戒律。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「六、七善：一套联动的结构，不是七条戒律」</i><b>一根七节管</b>读图一句：居善地，心善渊，与善仁，言善信，政善治，事善能，动善时。</figcaption>
+</figure>
+<h2 id="七夫唯不争故无尤">七、夫唯不争，故无尤</h2>
+<p>「不争」不是躺平不作为。水一直在动、在承、在养——它是<strong>为而不争</strong>。</p>
+<p>不争，是不去争世人追逐的那些标签、地位、美名；也不抗拒世人厌弃的境遇。不把一切作为拿去喂养小我，不跟着好坏净秽的分别心拉扯。</p>
+<p>「尤」，是咎、是怨，是执念带来的过失与心里那点过不去。</p>
+<p>正因为向外应物无穷、向内守住本体不动，不卷进「趋好避坏」的循环，怨咎从根上就没了着落。</p>
+<p><strong>不是没有逆境，是逆境来了，心不抗拒、不摇摆，不再生出新的咎。</strong> 逆境照样来，只是它不再添一层自造的苦。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+不争者非不为，为而不抓；<br />
+无尤者非无逆境，逆境不起新咎。</p>
+</blockquote>
+<hr />
+<h2 id="八守中的落点支点在本体不在相">八、守中的落点：支点在本体，不在相</h2>
+<p>第五章说守中不是钉在某一端。这一章给出了那个「中」到底立在哪儿。</p>
+<p>普通人的心，黏在「好相」那一端：要好位置、好评价、好名声，遇坏相就躲、就抗。整颗心随着外相起落，支点长在相上，相一动，人就翻。</p>
+<p>至善这套心思，支点放在不变的本体上：万相来了都能承接、能顺应，不偏执取舍。相照旧变，支点不跟着跑。</p>
+<p>这就是「几于道」在人身这一层的落地：不是把外境摆平，是把支点挪进来。</p>
+<hr />
+<h2 id="九八章连读">九、八章连读</h2>
+<p>第三章：虚其心，清掉净秽荣辱的分别执念，心里腾出空，才做得成「渊」。<br />
+第十三章：破我执，忧患的根是把自我绑在外境标签上；水的本体不变，正是破这个执念的象。<br />
+第四十章：反者道之动——世人单向趋高喜净，水平等接纳高低清浊，不偏向一端。<br />
+第四章：道冲虚空，对应「心善渊」，容万相而本体不扰。<br />
+第五章：橐龠开合，对应「动善时」，缘来则应，缘去则息。<br />
+第六章：玄牝绵绵，万物生灭代谢，水全程参与而质不变，是生生之德的显化。<br />
+第七章：天地不自生，化育而不为养己；这一章把它落成一套可学的心思：化物而不起好恶，本体恒一。</p>
+<p>一句收束：<strong>前七章讲理，这一章给样子。</strong></p>
+<hr />
+<h2 id="十儒道校准-3">十、儒道校准</h2>
+<p><strong>一、孔子的水，是德性的镜子。</strong> 「知者乐水」，看水而见己，见己之通达流转。这是以人为主、以物为鉴。</p>
+<p><strong>二、老子的水，是结构的范本。</strong> 水没有固定形状，所以随处可安；水不争高，所以能聚百川；水至柔，所以能穿石。他不问水像谁，他问水凭什么做到这些。</p>
+<p><strong>三、两条路都指向人，但方向相反。</strong> 一条是从人出发找印证，一条是从物出发改位置。「处众人之所恶，故几于道」——不是学水的德，是学水把自己放到哪儿。</p>
+<p>一句收束：<strong>孔子临水照见自己，老子临水照见位置——照见自己的人要修德，照见位置的人要挪身。</strong></p>
+<hr />
+<h2 id="十一避坑要点-3">十一、避坑要点</h2>
+<p><strong>境界上的五个坑</strong></p>
+<ol type="1">
+<li><strong>水＝道。</strong> 「几于道」的「几」是接近，不是等同；水是参照，不是终点。</li>
+<li><strong>善＝善良、好心。</strong> 此处的善是取向与选择，内核是为而不争，不是道德评分。</li>
+<li><strong>不争＝躺平、不作为。</strong> 水一直在承、在养、在动；不争是不争标签，不是不办事。</li>
+<li><strong>处众人之所恶＝故意自苦、故意贬低自己。</strong> 是安住低处而不以为苦，不是把低处做成姿态。</li>
+<li><strong>本体不变＝麻木、无所谓。</strong> 是定性不被外境改写，不是感受被磨平。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="6" type="1">
+<li><strong>把七善当七条并列的品德逐条打勾。</strong> 它是有次序的结构：身心先安，仁信才立，理事之智才生得出。</li>
+<li><strong>先学「事善能」「动善时」的技巧，跳过「与善仁」「言善信」。</strong> 存心不正而先学手段，学到的只是圆滑。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+「若」是像，不是是：水只是几于道，别把它供起来。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+善是取向，不是标签：不是世俗的好心，是主动顺道走。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+七善是一套可看着学的结构，收在「不争故无尤」。</p>
+</blockquote>
+<h2 id="十二本章结语-3">十二、本章结语</h2>
+<p>这一章其实只给了一个可以日日验的活法：<strong>把自己放在别人不要的位置上，还能安；别人贴上来的标签，还能不认。</strong></p>
+<p>水没有什么本事，它只是不为标签所动，所以能入一切器、经一切境、养一切物，而它自己还是水。</p>
+<p>人若也能这样，就不必争了——不争，不是让，是没什么可让的。</p>
+<hr />
+<h2 id="本章金句-7">本章金句</h2>
+<blockquote>
+<p>上善若水，善是取向，不是标签。</p>
+<p>利万物而不争，处下而自安。</p>
+<p>净秽是相，本体不改；故几于道，几非即是。</p>
+<p>居安、心渊、与仁、言信、政治、事能、动时，一体七面。</p>
+<p>不争者非不为，为而不抓；</p>
+<p>无尤者非无逆境，逆境不起新咎。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>水只是几于道，不是道。</td></tr>
+<tr class="even"><td>行</td><td>今天往低处走一步，不争那一句。</td></tr>
+<tr class="odd"><td>归</td><td>不争，故无尤。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-7">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第八章｜融合这张思维导图框架的深度完整版解读</p>
+<p>承接一路贯通的义理脉络：</p>
+<p>道本如如，自性自持、自然无为；守中，不是卡在一个固定平衡点，而是不被对待相、分别心钉死在任何一端，能顺运化起落，而内在根本不移。第六章玄牝，是生生不息、能出能归的本源；第七章讲天地不自生，运化不以滋养自身为目的，放下抓取利己之心，而后自性成全。</p>
+<p>这张图把本章定位为至善（方向性追求）思维，以「上善若水」为总纲，底层锚定水的本质——也就是水文化的内核：本体恒定不变，只是外在承载、形态、境遇在流转，再把七善拆成结构化的关系模型，我们把这套框架、字意注解、箭头逻辑，和之前的洞见完整融合。</p>
+<p>原文：</p>
+<p>上善若水。水善利万物而不争，处众人之所恶（wù），故几（jī）于道。居善地，心善渊，与善仁，言善信，政善治，事善能，动善时。夫唯不争，故无尤。</p>
+<p>前置脉络串联回顾</p>
+<p><strong>第三章</strong>　虚其心，涤除外欲带来的执念，还本心虚空</p>
+<p><strong>第十三章</strong>　破我执，忧患起于把自我捆绑在外境的高下、贵贱、净秽之上</p>
+<p><strong>第四十章</strong>　反者道之动，一切对待相，都是相对而起，本无固定不变的标签</p>
+<p><strong>第四章</strong>　道沖虚而弗盈，容纳万象，不与任何一端对立</p>
+<p><strong>第五章</strong>　橐龠开合，一动一静，运化不息，本体寂然</p>
+<p><strong>第六章</strong>　玄牝绵绵，生生、归藏，循环无尽</p>
+<p><strong>第七章</strong>　天地不自生，化育万物而不为养己；圣人后身、外身，放下以小我为终点的抓取</p>
+<p><strong>一、总纲：上善若水【至善，是一个方向性追求，不是一个已经抵达的终点】</strong></p>
+<p>图中拆分四个字：上 / 善 / 若 / 水</p>
+<ul>
+<li><p>上：不是高高在上，是方向、取向，是往道的方向靠拢，是至高的趋向；不是位置上的高处，是修为的方向。</p></li>
+<li><p>善：图注——导向、趋于、选择。它不是单纯的好心、布施，是生命自主的取舍导向，选择顺道而行；内核是为而不争。</p></li>
+<li><p>若：如同、效法、趋近。是仿象、贴近，不是等同。对应原文“几于道”。</p></li>
+<li><p>水：底层根基 。</p></li>
+</ul>
+<p>净水也好、代谢浊水也好，在外人眼里有干净、污秽的巨大分别；但从水本身，分子结构不变。一切净秽、贵贱、美丑，都是人附加的评判标签，不属于水的本体。</p>
+<p>这就是图里「水文化」的根基：本体独立恒定，却可以融入万千事物、承载万千运化，不被承载物改变自身。</p>
+<p>依水而居，就是效法这个特质：身处任何境遇，不被外境的评价带走自己的本心。</p>
+<p>水利万物而不争，安处在众人厌弃的低处。它承载万物生发，也承载万物腐朽归藏，全程参与生灭，自性不改。</p>
+<p>道也是如此，承载万象而不被万象牵动；水有形，道无体，所以水只是趋近道，是我们通往至善的参照。至善是方向，不是一个静止的终点，是持续效法、持续回归自性的过程。</p>
+<p><strong>二、七善 · 结构图拆解（匹配图里的箭头关系）</strong></p>
+<p>图用连线，把七善分成五组联动关系，不是孤立七条戒律，是一套自洽的心智结构：</p>
+<ol type="1">
+<li>居 → 地｜居善地</li>
+</ol>
+<p>箭头：居指向地。</p>
+<p>居，就是立身、安身、选择所处的位置与处境。</p>
+<p>善地，不是繁华高位、人人争抢的好地方，是适合自己、顺应本性之地，可以是众人嫌弃的低处。</p>
+<p>核心：身在何处，就安然安住何处，不以外境荣辱定义自我。</p>
+<ol start="2" type="1">
+<li>心 → 渊｜心善渊</li>
+</ol>
+<p>箭头：心指向渊。</p>
+<p>渊是深潭，幽深、涵容、沉静。</p>
+<p>外在境遇千变万化、有清有浊，内心要像深潭，不起浮躁好恶，容纳一切来相，而本心的本体安定不动。</p>
+<p>居善地是外在安顿，心善渊是内在根基，一外一内互为支撑。</p>
+<ol start="3" type="1">
+<li>与 → 仁｜与善仁</li>
+</ol>
+<p>箭头：与指向仁。</p>
+<p>与，是给予、交往、待人接物。</p>
+<p>仁，是忠恕之法（图中标注）：推己及人，平等相待。如水滋养，不分对象尊卑净秽，施予的时候不带分别取舍。</p>
+<ol start="4" type="1">
+<li>言 → 信｜言善信</li>
+</ol>
+<p>箭头：言指向信。</p>
+<p>言语、承诺，如水的润泽一样恒常真实，表里如一，不虚伪、不欺瞒。</p>
+<p>与善仁是待人的存心，言善信是存心落实在言语上的标尺。</p>
+<ol start="5" type="1">
+<li>政↔︎治，事↔︎能，动↔︎时（十字交叉联动）｜政善治、事善能、动善时</li>
+</ol>
+<p>十字结构，是行动层面的闭环：</p>
+<ul>
+<li><p>政善治：为政、理事，顺势疏导，不强行管控割裂，追求内外合一（图注：内外合一），理顺本有的秩序；</p></li>
+<li><p>事善能：面对事务，随物赋形，灵活适配，有水入方则方、入圆则圆的能力；</p></li>
+<li><p>动善时：一切行动，等待时机，时机未至静守，时机成熟而起。</p></li>
+</ul>
+<p>动与时互相约束，事与能互相支撑，政与治互为表里。</p>
+<p>这一组，是内在仁、信，落地到做事、治理、行动的整套运用。</p>
+<p>整组七善逻辑链：</p>
+<p>外在安身（居善地）→内在持守（心善渊）→待人存心（与善仁）→言语守诺（言善信）→理事有为、顺势应变、顺时进退（政善治、事善能、动善时）</p>
+<p>全部建立在同一个底层：如水一般，本体独立不变，对外随缘应化（图注：独立团，喻自性独立，不依附外境评价）。</p>
+<p><strong>三、收尾：夫唯不争，故无尤</strong></p>
+<p>整套至善思维的总落脚点，就是“不争”。</p>
+<p>这里的不争，不是躺平不作为。水一直在运化、承载、滋养，为而不争。</p>
+<p>不争，是不去争夺世人追逐的标签、地位、美名，不抗拒世人厌弃的境遇；不把所有作为，拿来服务、喂养小我，不跟着好坏净秽的分别心拉扯。</p>
+<p>尤，是咎、怨、执念带来的过错与内心牵绊。</p>
+<p>正因为这套心智，向外应物无穷，向内守住自性本体不动，不卷入向外抓取、趋避分别的循环，所以从根源上消弭怨咎、烦恼。</p>
+<p>不是没有逆境，而是逆境来了，本心不抗拒、不摇摆，不会再生出新的执念之咎。</p>
+<p>全章脉络串联</p>
+<p><strong>第三章</strong>　虚其心，清扫净秽荣辱的分别执念，留出本心虚空，才能做“渊”</p>
+<p><strong>第十三章</strong>　破我执，忧患根源就是把自我绑定在外境标签上；水的H₂O本体不变，正是破这个执念的象</p>
+<p><strong>第四十章</strong>　反者道之动：世人单向趋高喜净；水平等接纳高低清浊，不偏向一端</p>
+<p><strong>第四章</strong>　道沖虚空，对应心善渊，容纳万相而本体不扰动</p>
+<p><strong>第五章</strong>　橐龠开合，对应动善时，因缘来则应，因缘去则息</p>
+<p><strong>第六章</strong>　玄牝绵绵，万物生灭代谢，水全程参与而质不变，是本源生生之德的显化</p>
+<p><strong>第七章</strong>　天地不自生，化育而不为养己；本章升级为一套完整的方向性思维：至善，效法水，化物而不起好恶，本体恒一</p>
+<p>义理边界，规避偏解</p>
+<ol type="1">
+<li><p>“至善是方向性追求”非常关键：它不是一个可以一劳永逸达成的终点，是持续往道靠拢的取向，所以叫“若水、几于道”，不等于道。</p></li>
+<li><p>善的定义重新校准：善=导向、选择，不是世俗的善良；是主动选择顺道的活法，内核是为而不争。</p></li>
+<li><p>H₂O这个底层意象的价值：区分「本体」和「相」。所有好坏、干净污秽，都是外在之相；本体自独立、自恒定，也就是图里标注的“独立团”，自性不依附外界评价。</p></li>
+<li><p>七善不是分开的七条品德，是一套联动系统：心安、身安之后，才有仁、信；存心仁信，才会生出顺势治理、灵活处事、顺时而动的智慧。</p></li>
+<li><p>守中的落点：普通人的心黏在“好相”一端；这套至善思维，支点放在不变的自性本体上，万相来了都可以承接、顺应，不偏执取舍。</p></li>
+</ol>
+<p>总括收束</p>
+<p>至善，是一种朝向大道的方向性追求，上善若水就是这套思维的总纲。</p>
+<p>水的底层，是恒定不变的H₂O。</p>
+<p>世人给它贴上清水、浊水的标签，分出美丑贵贱，生出取舍好恶；</p>
+<p>但水的本体从来不受这些标签改变，它可以流向高处，也安住众人厌弃的低处，润泽承载万物，参与万物完整的生灭，为而不争。</p>
+<p>我们效法水，建立七层联动的心智：</p>
+<p>立身择地而安，内心幽深涵容；待人以忠恕仁厚，言语守信不欺；理事顺势疏导，处事灵活通达，行动顺时而发。</p>
+<p>自性独立一如，对外随缘应化，内外合一。</p>
+<p>正因为不追逐世人看重的高下之名，不困在好坏分别之中，</p>
+<p>作为而不抓取，应物而不失本，因此远离我执带来的怨咎过失。</p>
+<p>玄牝为源，橐龠为动；</p>
+<p>相由外境起，本体自独立。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》。<br />
+〔三〕内证：参本书第五章、第三章、第十三章、第四十章、第四章、第六章、第七章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

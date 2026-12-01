@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二章｜天下皆知美之为美</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch01.html" data-next="ch03.html"><h1 id="第二章天下皆知美之为美">第二章｜天下皆知美之为美</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第一章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+天下皆知美之为美，斯恶已；皆知善之为善，斯不善已。
+</p>
+<p align="center">
+有无相生，难易相成，长短相形，<br>高下相倾，音声相和，前后相随。
+</p>
+<p align="center">
+是以圣人处无为之事，行不言之教。
+</p>
+<p align="center">
+万物作焉而不辞，生而不有，为而不恃，<br>功成而弗居。夫唯弗居，是以不去。
+</p>
+<hr />
+<h2 id="本章导读-1">本章导读</h2>
+<p>第一章破「名」，第二章就落到「名」的身后：一旦立起一个标准，量得到的是美，量不到的便成了恶。</p>
+<p>全章三段。前段说执名如何生出对立；中段摆出六组对偶，说明对立之前，它们本是相生的；后段说圣人怎么做事——事照做，界照立，只是不把任何一端钉死。</p>
+<p>这一章最容易读偏的两处：把「无为」读成少做事，把「不有」读成不要成果。两处都不是。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>执一个名，就生出对立；六组对偶原本相生。无为不是少做事，不有不是不要成果。</p>
+<h2 id="本章原文-1">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天下皆知美之为美，斯恶已；皆知善之为善，斯不善已。<br />
+有无相生，难易相成，长短相形，高下相倾，音声相和，前后相随。<br />
+是以圣人处无为之事，行不言之教。<br />
+万物作焉而不辞，生而不有，为而不恃，功成而弗居。<br />
+夫唯弗居，是以不去。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天下皆知美之为美，斯恶已——立起一个标准，量不到的那一半就成了敌。</td></tr>
+<tr class="even"><td>用</td><td>有无相生，难易相成，长短相形，高下相倾，音声相和，前后相随：六组本是对立之前先相生。</td></tr>
+<tr class="odd"><td>落</td><td>处无为之事，行不言之教；生而不有，为而不恃，功成而弗居。夫唯弗居，是以不去。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：事照做，界照立，只是不把任何一端钉死。</p>
+<h2 id="核心词">核心词｜10 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>美</strong></td><td>所好</td><td>立标则恶随之</td></tr>
+<tr class="even"><td><strong>善</strong></td><td>所是</td><td>立标则不善随之</td></tr>
+<tr class="odd"><td><strong>相生</strong></td><td>彼此倚存</td><td>有无、难易等六组</td></tr>
+<tr class="even"><td><strong>相成</strong></td><td>彼此成就</td><td>对立之前先相生</td></tr>
+<tr class="odd"><td><strong>形</strong></td><td>显形相较</td><td>长短相形</td></tr>
+<tr class="even"><td><strong>倾</strong></td><td>倚</td><td>高下相倾</td></tr>
+<tr class="odd"><td><strong>和</strong></td><td>相济</td><td>音声相和</td></tr>
+<tr class="even"><td><strong>无为</strong></td><td>不以己意推事</td><td>不是少做事</td></tr>
+<tr class="odd"><td><strong>不有</strong></td><td>不据为己有</td><td>不是不要成果</td></tr>
+<tr class="even"><td><strong>弗居</strong></td><td>不居功</td><td>唯弗居，是以不去</td></tr>
+</tbody></table></div>
+<h2 id="一底层总纲一动两仪自生">一、底层总纲：一动，两仪自生</h2>
+<p>无极即道：无名、无分际、无对立，是尚未被标定的妙。</p>
+<p>太极一动，显化两仪，生出对偶。对偶不是毛病，是生机自带的分际——阴阳相依，互相涵摄，流转共振。这就是「和」的根：各守边界、差异共振，才涌得出新东西。</p>
+<p>人心一立名，定一个唯一标准，偏爱一端、排斥另一端，相生的对偶就生出对立。对立之后，人又总想消掉另一面、强行归一，这才落入「合」：抹平边界，强制统一，生机僵死。</p>
+<p>一条链要看清楚：<strong>本然对偶 →（执名取一端）→ 二元对立 →（欲消另一面）→ 强行之「合」。</strong> 对立不是「合」；对立是滑向「合」的前一步。</p>
+<p>全章两层递进：第一层，对立起于执名；第二层，圣人读懂对偶的法度，行「无 · 为」。</p>
+<hr />
+<h2 id="二背景标尺裂了之后">二、背景：标尺裂了之后</h2>
+<p>春秋中叶以后，价值标尺裂了。</p>
+<p>王纲解纽，礼乐征伐自诸侯出，旧的分寸失效；诸子各自立说，重新定义何为善、何为恶、何为君子、何为小人。标尺一多，品评之风就起：乡里相誉，士人相标，一个人成不成器，往往由别人的一句话定。</p>
+<p>「天下皆知美之为美」不是一句抽象的玄谈，是当时的实景：美要被人认作美，善要被人称作善。称的人越多，标尺越硬；标尺越硬，不被称的人越无处安放。</p>
+<p>于是有了两套动作：一套是立标杆，把某些德行抬到高处，供人效法；一套是贴标签，把不合标杆的人划到低处。立与贴，本是同一件事的两面。</p>
+<p>老子看见的是：标杆一旦立起，「丑」就同时被造出来了——不是先有丑，再立美；是立美的那一刻，丑才成立。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="02" data-stem="ch02b-yi-gen-biao-gan">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一根标杆立起来，两侧的影子同时落地：丑不是先有的，是立美那一刻才有的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 章 · 标</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根标杆</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天下皆知美之为美，斯恶已。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「美」不是东西的性质，是一句评语；评语要有刻度，刻度先要立一根杆。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">杆一立，量得到的叫美，量不到的当场成了恶——恶是被这一杆造出来的，不是原来就有。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、未立标：地上只有东西</text>
+<rect x="26" y="164" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="260" x2="330" y2="260" stroke="#2F2A24" stroke-width="1"/>
+<rect x="78" y="240" width="26" height="20" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<rect x="150" y="246" width="34" height="14" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<rect x="226" y="234" width="22" height="26" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="60" y1="260" x2="57" y2="253" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="60" y1="260" x2="63" y2="254" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="118" y1="260" x2="115" y2="253" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="118" y1="260" x2="121" y2="254" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="196" y1="260" x2="193" y2="253" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="196" y1="260" x2="199" y2="254" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="262" y1="260" x2="259" y2="253" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="262" y1="260" x2="265" y2="254" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="306" y1="260" x2="303" y2="253" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="306" y1="260" x2="309" y2="254" stroke="#B9A98F" stroke-width="0.7"/>
+<text x="190" y="280" font-size="4.5" fill="#4A5C55" text-anchor="middle">东西都在，只是没人给它排位：没有「美」，也就没有「恶」</text>
+<text x="190" y="292" font-size="4.5" fill="#8A7C69" text-anchor="middle">空地一片</text>
+<text x="24" y="314" font-size="5.2" fill="#A2503B">二、立标：一杆落地，两侧同时有了名字</text>
+<rect x="26" y="326" width="328" height="170" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="442" x2="330" y2="442" stroke="#2F2A24" stroke-width="1"/>
+<line x1="190" y1="442" x2="190" y2="350" stroke="#2F2A24" stroke-width="1.6"/>
+<rect x="177" y="338" width="26" height="12" fill="#2F2A24" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="190" y1="352" x2="190" y2="352" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="190" y1="354" x2="190" y2="354" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="190" y1="356" x2="190" y2="356" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="190" y1="358" x2="190" y2="358" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="190" y1="358" x2="197" y2="349" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="190" y1="376" x2="197" y2="367" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="190" y1="394" x2="197" y2="385" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="190" y1="412" x2="197" y2="403" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="190" y1="430" x2="197" y2="421" stroke="#B9A98F" stroke-width="0.5"/>
+<path d="M178,442 L76,442 L84,428 L178,420 z" fill="#E8DCC2" stroke="none"/>
+<line x1="170" y1="439" x2="170" y2="430" stroke="#CDBA97" stroke-width="0.5"/>
+<line x1="150" y1="439" x2="150" y2="430" stroke="#CDBA97" stroke-width="0.5"/>
+<line x1="130" y1="439" x2="130" y2="430" stroke="#CDBA97" stroke-width="0.5"/>
+<line x1="110" y1="439" x2="110" y2="430" stroke="#CDBA97" stroke-width="0.5"/>
+<line x1="90" y1="439" x2="90" y2="430" stroke="#CDBA97" stroke-width="0.5"/>
+<path d="M202,442 L304,442 L296,428 L202,420 z" fill="#D8CBAC" stroke="none"/>
+<line x1="210" y1="439" x2="210" y2="430" stroke="#BFA77F" stroke-width="0.5"/>
+<line x1="230" y1="439" x2="230" y2="430" stroke="#BFA77F" stroke-width="0.5"/>
+<line x1="250" y1="439" x2="250" y2="430" stroke="#BFA77F" stroke-width="0.5"/>
+<line x1="270" y1="439" x2="270" y2="430" stroke="#BFA77F" stroke-width="0.5"/>
+<line x1="290" y1="439" x2="290" y2="430" stroke="#BFA77F" stroke-width="0.5"/>
+<text x="128" y="412" font-size="8.0" fill="#A2503B" text-anchor="middle">美</text>
+<text x="128" y="456" font-size="4.5" fill="#A2503B" text-anchor="middle">量得到的</text>
+<text x="252" y="412" font-size="8.0" fill="#6E6459" text-anchor="middle">恶</text>
+<text x="252" y="456" font-size="4.5" fill="#6E6459" text-anchor="middle">量不到的</text>
+<text x="190" y="494" font-size="4.5" fill="#4A5C55" text-anchor="middle">两侧的影子同时落地：杆立之前，一片影子也没有</text>
+<text x="190" y="508" font-size="4.5" fill="#8A7C69" text-anchor="middle">影子不是原本就有的</text>
+<text x="24" y="520" font-size="5.2" fill="#2F2A24">标尺一立，另一半就被判了罪——罪的来处，是那把尺，不是那个人。</text>
+<text x="24" y="536" font-size="5.2" fill="#2F2A24">所以「斯恶已」不是骂人，是记账：这一杆立下去，账上同时记了一笔善、一笔恶。</text>
+<text x="24" y="554" font-size="5.2" fill="#4A5C55">要收的不是恶人，是那一杆——杆收了，账才平。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="6.0" fill="#2F2A24" text-anchor="middle">不是先有丑，再立美；</text>
+<text x="190" y="608" font-size="6.0" fill="#4A5C55" text-anchor="middle">是立美那一刻，丑才成立。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">天下皆知美之为美，斯恶已。</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">立美那一刻，丑才成立——不是先有丑，再立美。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「二、背景：标尺裂了之后」</i><b>一根标杆</b>读图一句：天下皆知美之为美，斯恶已。</figcaption>
+</figure>
+<h2 id="三四个锚点本章术语">三、四个锚点：本章术语</h2>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>术语</th>
+<th>所指</th>
+<th>在第一章的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>自在之有</td>
+<td>势能收敛、划出边界、显化形迹</td>
+<td>有名；常有观徼</td>
+</tr>
+<tr class="even">
+<td>执取之有</td>
+<td>人心附加的权属绑定，把自在之有收编进自我名相</td>
+<td>「生而不有」所破的那个「有」</td>
+</tr>
+<tr class="odd">
+<td>无</td>
+<td>含藏势能、可容可流、不被钉死的生机妙场</td>
+<td>无名；常无观妙</td>
+</tr>
+<tr class="even">
+<td>无 · 为</td>
+<td>为是发动、立界、造载体；无是全程不锁死、不抓取、不强合</td>
+<td>常「无」，欲以观其妙</td>
+</tr>
+</tbody>
+</table></div>
+<p>四个词里，本章要拆的只有一个：<strong>执取之有</strong>。自在之有是万物显现的必要依托，不拆；拆的是人往上加的那层权属绑定。</p>
+<hr />
+<h2 id="四天下皆知美之为美斯恶已">四、天下皆知美之为美，斯恶已</h2>
+<p>无极之中，本没有美恶、善不善。</p>
+<p>选定一种形态，叫作「美」，把它当成唯一标准——这道人为的边界一立，不合标准的部分，同时被标为「恶」。善与不善，同理。</p>
+<p>不是事物自带美丑善恶，是执名立标，生出对立。</p>
+<p>放到认知上，这就是自以为是的起点：把自己的认知模型当成实相，拿一把固定标尺，去裁大道流动不息的妙。</p>
+<p>名只是路标。把路标当终点，相生的对偶，就成了困住自己的牢笼。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+不是事物有善恶，是标尺有偏全；<br />
+一立标准，另一半就被判了罪。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="02" data-stem="ch02-liu-zu">
+<svg viewBox="0 0 420 648" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六组对偶：六个关系字，不可互换" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="420" height="648" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 章 · 对 照</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">六组对偶</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">六句六字，不是六次同义；认出是哪一种关系，才知该护哪一处。</text>
+<text x="89" y="114" font-size="9" fill="#6E6459" text-anchor="middle" letter-spacing="1">一 端</text>
+<text x="210" y="114" font-size="9" fill="#6E6459" text-anchor="middle" letter-spacing="1">关 系 字</text>
+<text x="331" y="114" font-size="9" fill="#6E6459" text-anchor="middle" letter-spacing="1">另 一 端</text>
+<rect x="20" y="126" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<rect x="262" y="126" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="89" y="152" font-size="14" fill="#A2503B" text-anchor="middle">有</text>
+<text x="210" y="146" font-size="17" fill="#2F2A24" text-anchor="middle">生</text>
+<text x="210" y="161" font-size="8.4" fill="#4A5C55" text-anchor="middle" letter-spacing="1">互为源</text>
+<text x="331" y="152" font-size="14" fill="#A2503B" text-anchor="middle">无</text>
+<rect x="20" y="172" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<rect x="262" y="172" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="89" y="198" font-size="14" fill="#A2503B" text-anchor="middle">难</text>
+<text x="210" y="192" font-size="17" fill="#2F2A24" text-anchor="middle">成</text>
+<text x="210" y="207" font-size="8.4" fill="#4A5C55" text-anchor="middle" letter-spacing="1">互为功</text>
+<text x="331" y="198" font-size="14" fill="#A2503B" text-anchor="middle">易</text>
+<rect x="20" y="218" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<rect x="262" y="218" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="89" y="244" font-size="14" fill="#A2503B" text-anchor="middle">长</text>
+<text x="210" y="238" font-size="17" fill="#2F2A24" text-anchor="middle">形</text>
+<text x="210" y="253" font-size="8.4" fill="#4A5C55" text-anchor="middle" letter-spacing="1">互为尺</text>
+<text x="331" y="244" font-size="14" fill="#A2503B" text-anchor="middle">短</text>
+<rect x="20" y="264" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<rect x="262" y="264" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="89" y="290" font-size="14" fill="#A2503B" text-anchor="middle">高</text>
+<text x="210" y="284" font-size="17" fill="#2F2A24" text-anchor="middle">倾</text>
+<text x="210" y="299" font-size="8.4" fill="#4A5C55" text-anchor="middle" letter-spacing="1">互为势</text>
+<text x="331" y="290" font-size="14" fill="#A2503B" text-anchor="middle">下</text>
+<rect x="20" y="310" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<rect x="262" y="310" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="89" y="336" font-size="14" fill="#A2503B" text-anchor="middle">音</text>
+<text x="210" y="330" font-size="17" fill="#2F2A24" text-anchor="middle">和</text>
+<text x="210" y="345" font-size="8.4" fill="#4A5C55" text-anchor="middle" letter-spacing="1">互为应</text>
+<text x="331" y="336" font-size="14" fill="#A2503B" text-anchor="middle">声</text>
+<rect x="20" y="356" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<rect x="262" y="356" width="138" height="40" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="89" y="382" font-size="14" fill="#A2503B" text-anchor="middle">前</text>
+<text x="210" y="376" font-size="17" fill="#2F2A24" text-anchor="middle">随</text>
+<text x="210" y="391" font-size="8.4" fill="#4A5C55" text-anchor="middle" letter-spacing="1">互为序</text>
+<text x="331" y="382" font-size="14" fill="#A2503B" text-anchor="middle">后</text>
+<text x="210" y="420" font-size="9.8" fill="#A2503B" text-anchor="middle">六个字，六种作用方式；塌成一句，后面就无据可依</text>
+<rect x="20" y="436" width="380" height="84" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="34" y="464" font-size="12.5" fill="#2F2A24">是以圣人处无为之事</text>
+<text x="34" y="486" font-size="10.5" fill="#6E6459">不立这把尺，故不随之起倒；行不言之教，事成而不居。</text>
+<text x="34" y="506" font-size="10.5" fill="#A2503B">执一岸，必被另一岸牵着走。</text>
+<line x1="20" y1="580" x2="360" y2="580" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="594" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="610" font-size="8.4" fill="#2F2A24">有无相生，难易相成。</text>
+<text x="20" y="626" font-size="8.4" fill="#2F2A24">六句六字，不是六次同义；认准是哪一种关系，才知该护哪一处。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、天下皆知美之为美，斯恶已」</i><b>六组对偶</b>读图一句：有无相生，难易相成。</figcaption>
+</figure>
+<h2 id="五六组对偶六个关系字">五、六组对偶：六个关系字</h2>
+<p>六组不是六种修辞，是同一次显化在六个维度上的样子。要紧的是每组的第二个字——<strong>生、成、形、倾、和、随</strong>。</p>
+<p>老子六次换字，不是同义反复。若六句都只是「互相依赖」，六句便是一句，换字的手艺就丢了。判准只有一条：每组第二个字，都在说这两者<strong>以什么方式</strong>互为条件。</p>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>对偶</th>
+<th>关系字</th>
+<th>造字本义</th>
+<th>关系类型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>有无相生</td>
+<td>生</td>
+<td>草木从土中长出（甲骨文象形）</td>
+<td>互为本源：同时成立，无先后</td>
+</tr>
+<tr class="even">
+<td>难易相成</td>
+<td>成</td>
+<td>《说文》「成，就也」，从戊从丁</td>
+<td>互为功：两方合力，才成就同一件事</td>
+</tr>
+<tr class="odd">
+<td>长短相形</td>
+<td>形</td>
+<td>《说文》「形，象形也」，从彡</td>
+<td>互为尺：比照才显形，只涉显现</td>
+</tr>
+<tr class="even">
+<td>高下相倾</td>
+<td>倾</td>
+<td>《说文》「倾，仄也」，从人从顷</td>
+<td>互为势：有差才有流向</td>
+</tr>
+<tr class="odd">
+<td>音声相和</td>
+<td>和</td>
+<td>《说文》「和，相应也」；古字「龢」从龠从禾，训「调」</td>
+<td>互为应：异质守节，应答生第三物</td>
+</tr>
+<tr class="even">
+<td>前后相随</td>
+<td>随</td>
+<td>《说文》「随，从也」，从辵从隋</td>
+<td>互为序：相接成流，不可截断</td>
+</tr>
+</tbody>
+</table></div>
+<p>六个字，六种作用方式：生是互为源，成是互为功，形是互为尺，倾是互为势，和是互为应，随是互为序。</p>
+<h3 id="其一-有无相生互为本源">其一 · 有无相生：互为本源</h3>
+<p>「生」，甲骨文象草木自土中长出，是由微而显的那个过程。用在「有」「无」之间，说的不是谁生谁，是两方一同成立。</p>
+<p>无了虚场，「有」只是一堆填死的实心：有形而无用。无了边界，「无」便散成一片抓不住的流：有容而无托。这两者不是母子，是同一体显出的两面——第一章说「同出而异名」，正是此意：同时显，没有先后。</p>
+<p>误读有两种。一种读成因果：先有「无」，再由「无」生出「有」，成了创生神话。一种读成实体：把「无」当成一样东西，再追问它怎么变出另一样东西。前者把共成读成先后，后者把符号读成实物。</p>
+<p>这一句是六句的根。后面五句，都是它换一个维度再显一次。</p>
+<h3 id="其二-难易相成互为功">其二 · 难易相成：互为功</h3>
+<p>「成」，《说文》「就也」，从戊从丁——戊是斧，丁是钉，都是落定、就位之物。所以「成」从来落在事上，不落在物上。</p>
+<p>难与易不是一件事的两端，是同一件事的两个必需环节：没有易处垫底，难处无从着手；没有难处收束，易处也不成其为「做成了一件难事」。易是难的阶梯，难是易的成就处。两方合力，事才立起来，这才叫「相成」。</p>
+<p>误读是把「相成」读成「可以互换」。互换只是条件变了之后的结果，不是关系本身；关系是互补成事，一旦互换，原来那件事已经换了。</p>
+<p>落到做事上，一病最常见：只挑易处，避着难处。避开了难，易也就没有可成之事，手上永远只是零碎动作，成不了一件事。</p>
+<h3 id="其三-长短相形互为尺">其三 · 长短相形：互为尺</h3>
+<p>「形」，《说文》「象形也」，从彡——彡是毛发、纹路，是描出来的轮廓。所以「形」只讲显形，不讲生成；六个字里它最轻。</p>
+<p>「长」不是物性，是一段比出来的迹。脱离短的对照，长这个字就没有所指。要害不在「长好短坏」，在于<strong>一切尺度都依托参照系</strong>：尺换了，长短跟着换，物没有动。</p>
+<p>误读是把它读成相对主义——「长短本无实」。无实的是「长」这个标签，不是那根木。尺可变，物仍在。这正是「常有观徼」的功课：看得见轮廓，也记得轮廓是比出来的。</p>
+<h3 id="其四-高下相倾互为势">其四 · 高下相倾：互为势</h3>
+<p>「倾」，《说文》「仄也」，从人从顷，本义偏侧、倾注，是水自高处往低处走那个姿态。</p>
+<p>所以高下不是等级，是落差。落差即是势，势即是流动的由头。高处的德性在肯倾，低处的德性在能受；一处不肯倾、一处不能受，流动就停。</p>
+<p>误读有两头。一头读成等级天然合理：把「倾」当成高者理应压低的凭据。一头读成高必被推翻：把「倾」当成败预言。原文只说倾——倾是势能流动，不带权力的正当性，也不带结局。</p>
+<p>这一句是后文「功成而弗居」的伏线：占住高位不肯倾，势不再流，位也就守不住。</p>
+<h3 id="其五-音声相和互为应">其五 · 音声相和：互为应</h3>
+<p>「和」，《说文》「相应也」；古字作「龢」，从龠（编管乐器）从禾，训「调」。和本是音声之事：一唱一应，各自成声。</p>
+<p>这是全章的枢纽，因为「和」与「合」的分界就在这个字上。和，是两套节律互不吞并，在应答里生出第三样东西——乐章；合，是把两套并成一套，只留一个声音。</p>
+<p>误读是把「和」读成「和谐即无分歧」。恰恰相反：和的前提是不同，而且各自守得住自己的边界。第四十二章「冲气以为和」，和的是气，不是把气抹平。</p>
+<h3 id="其六-前后相随互为序">其六 · 前后相随：互为序</h3>
+<p>「随」，《说文》「从也」，从辵（行走）从隋。随是从，是继。</p>
+<p>时间这一维的对偶只能相随：先后不能互为源，故不能相生；时间没有高低，故不能相倾；前后不并立应答，故不能相和。它只说一件事——<strong>时序不可截断</strong>。</p>
+<p>误读是读成宿命：「前后既定，只能跟着走」。随是承接，不是任命；后者顺前者，顺的是势，不是命。截断，才是把一段流动钉成一个点。</p>
+<h3 id="六字不可互换">六字不可互换</h3>
+<p>六个字排下来，是一条从深到浅的梯度：相生（本体，互为源）→ 相成（事功，互为功）→ 相倾（动力，互为势）→ 相和（共振，互为应）→ 相形（量度，互为尺）→ 相随（时序，互为序）。</p>
+<p>老子六次换字，是把「对偶如何起作用」分成六种写法。全部读成「互相依赖」，六句就塌成一句；塌了，后面「处无为之事」也就没有依据——因为你不知道要护的是哪一种关系。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+六句六字，不是六次同义；<br />
+认清是哪一种关系，才知该护哪一处。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="02" data-stem="ch02c-liang-zhi-guan">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="和是两套管各自守节、一唱一应；合是把两套并成一套，只留一个声音" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 章 · 和</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">两只管子</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">音声相和：一唱一应，各自成声。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「龢」从龠从禾，龠是编管——和这个字本来就说的是吹管之事，不是抹平。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">两管长短不同，各发各的声；一吹一应，声在中间才成了第三样东西。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、和：两管各守其节，应答生第三物</text>
+<rect x="26" y="164" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M104.0,204 L104.0,296 q8.0,8 16,0 L120.0,204 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="112" cy="204" rx="8.0" ry="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="112" y="196" font-size="4.5" fill="#2F2A24" text-anchor="middle">长管</text>
+<path d="M188.0,234 L188.0,296 q8.0,8 16,0 L204.0,234 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="196" cy="234" rx="8.0" ry="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="196" y="226" font-size="4.5" fill="#2F2A24" text-anchor="middle">短管</text>
+<path d="M104,220 q-12.0,-24 -24,0" fill="none" stroke="#A2503B" stroke-width="0.7" opacity="0.5"/>
+<path d="M104,220 q-16.0,-32 -32,0" fill="none" stroke="#A2503B" stroke-width="0.7" opacity="0.5"/>
+<path d="M104,220 q-20.0,-40 -40,0" fill="none" stroke="#A2503B" stroke-width="0.7" opacity="0.5"/>
+<text x="44" y="212" font-size="4.5" fill="#A2503B">一唱</text>
+<path d="M214,248 q11.0,-22 22,0" fill="none" stroke="#4A5C55" stroke-width="0.7" opacity="0.5"/>
+<path d="M214,248 q15.0,-30 30,0" fill="none" stroke="#4A5C55" stroke-width="0.7" opacity="0.5"/>
+<path d="M214,248 q19.0,-38 38,0" fill="none" stroke="#4A5C55" stroke-width="0.7" opacity="0.5"/>
+<text x="266" y="240" font-size="4.5" fill="#4A5C55">一应</text>
+<path d="M136,200 q14,-6 28,0" fill="none" stroke="#8A7C69" stroke-width="0.6" opacity="0.55"/>
+<path d="M136,194 q14,-6 28,0" fill="none" stroke="#8A7C69" stroke-width="0.6" opacity="0.55"/>
+<path d="M136,188 q14,-6 28,0" fill="none" stroke="#8A7C69" stroke-width="0.6" opacity="0.55"/>
+<text x="150" y="176" font-size="4.5" fill="#6E6459" text-anchor="middle">第三样：和声</text>
+<line x1="40" y1="296" x2="330" y2="296" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="314" font-size="4.5" fill="#4A5C55" text-anchor="middle">两管互不吞并，各守边界——和的前提是不同</text>
+<text x="190" y="328" font-size="4.5" fill="#8A7C69" text-anchor="middle">和：一唱一应，各自成声</text>
+<text x="24" y="358" font-size="5.2" fill="#A2503B">二、合：两管并成一根，只剩一个声音</text>
+<rect x="26" y="370" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M172,386 L172,482 q18,8 36,0 L208,386 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="190" cy="386" rx="18" ry="3.6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="40" y1="482" x2="330" y2="482" stroke="#2F2A24" stroke-width="1"/>
+<path d="M198,402 q20.0,-40 40,0" fill="none" stroke="#6E6459" stroke-width="0.7" opacity="0.45"/>
+<path d="M198,402 q24.0,-48 48,0" fill="none" stroke="#6E6459" stroke-width="0.7" opacity="0.45"/>
+<path d="M198,402 q28.0,-56 56,0" fill="none" stroke="#6E6459" stroke-width="0.7" opacity="0.45"/>
+<text x="216" y="448" font-size="4.5" fill="#6E6459">只剩一个声音</text>
+<text x="190" y="498" font-size="4.5" fill="#4A5C55" text-anchor="middle">第二管不见了，第一管也没有变得更响——是少了一个声音，不是多了一个</text>
+<text x="190" y="512" font-size="4.5" fill="#8A7C69" text-anchor="middle">合：抹平边界，只留一套</text>
+<text x="24" y="542" font-size="5.2" fill="#2F2A24">和不是「没有分歧」，恰是「有分歧而各自站得住」。</text>
+<text x="24" y="558" font-size="5.2" fill="#2F2A24">老子要护的就是这一处：不把两套并成一套，才生得出第三样东西。</text>
+<text x="24" y="576" font-size="5.2" fill="#4A5C55">合是把差异抹掉换来的安静；和是差异还在，却已经应上了。</text>
+<line x1="24" y1="594" x2="338" y2="594" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="602" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="618" font-size="6.0" fill="#2F2A24" text-anchor="middle">和是听得见的第三声，</text>
+<text x="190" y="630" font-size="6.0" fill="#4A5C55" text-anchor="middle">合是只剩一个声音的安静。</text>
+<line x1="20" y1="656" x2="360" y2="656" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="670" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="686" font-size="8.4" fill="#2F2A24">音声相和，前后相随。</text>
+<text x="20" y="702" font-size="8.4" fill="#2F2A24">和是异质守节、应答生第三物；合是抹平边界，只留一个声音。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「五、六组对偶：六个关系字」</i><b>两只管子</b>读图一句：音声相和，前后相随。</figcaption>
+</figure>
+<h2 id="六处无为之事行不言之教">六、处无为之事，行不言之教</h2>
+<p>读懂对偶相生，才读得懂这两句；读不懂，无为就只剩一个境界标签。</p>
+<p><strong>处无为之事。</strong> 「事」就是「为」：托举、搭建、护持、立边界、造载体——实实在在促成耦合，让迹显出来，如同造器立壁、撑开容器之利，绝不是无事可做。</p>
+<p>「无」是这件事内嵌的法度：不预设唯一结局，不强行统一节律，不抓取执取之有，不用单一标准裁剪万物；允许对偶流转，给相生留出虚场与回旋。</p>
+<p>一句收：<strong>创有立利，留虚养用；事照做，但不锁死结果、不霸占生机。</strong></p>
+<p><strong>行不言之教。</strong> 不言，不是闭口。这里的「言」，是固化的名相、封死的评判、强行对齐的模板、唯一的标准答案。</p>
+<p>不言之教，是在「为」的全过程守住「无」：不把自己认定的美善强加于人，不切断别人内在的对偶相生；以场域托举，让他在自己的节律里长出来。</p>
+<p>这也是「自以为非」的落地：清楚自己手里只是一套模型，不是实相。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+事要做足，手要松开；<br />
+立界为托举，不为圈禁。</p>
+</blockquote>
+<hr />
+<h2 id="七万物作焉而不辞为的起点">七、万物作焉而不辞：为的起点</h2>
+<p>万物顺着本然的节律生发，自行显出美丑、高下、长短。圣人不催它，也不拦它——<strong>不拒其自生，只承接托举</strong>。这就是「为」的起点。</p>
+<p>「辞」在这里是推拒、辞谢。不辞，不是不说话，是不推掉眼前这份生发之势。</p>
+<p>这一句的位置极要紧：它是全章从「观」转到「为」的那一转折。前面讲怎么看，到这里开始讲怎么接。接得住，才谈得上后面三句。</p>
+<hr />
+<h2 id="八生而不有为而不恃功成而弗居">八、生而不有，为而不恃，功成而弗居</h2>
+<p><strong>生而不有。</strong> 生，是助缘一物从无名的妙，显成自在之有，长出它自己的边界与名分——即第一章「有名，万物之母」。</p>
+<p>不有，是不再往上叠一层执取之有：不用我的名相、我的模型，去占有、定义、锁死这份新生的有名。万物本源于道，各有独立的名分与演化之势，不是谁的附属造物。圣人是助缘，不是主宰。</p>
+<p>要紧的一句：<strong>不否定事物自在的边界形迹，只是不把它划进自己的权属。</strong></p>
+<p><strong>为而不恃。</strong> 持续护持，持续作为，但不倚仗这份作为生出优越，不索取特权，不固化一个「施予者」的身份。生而不有，落在诞生的那一刻；为而不恃，落在托举的全程。</p>
+<p><strong>功成而弗居。</strong> 事成之后，不把自己钉在「高、善、美」那一端，不霸占对偶的一极。此句正接「高下相倾」：一守高位，对偶的流动就断了，生机随即停住。</p>
+<p><strong>夫唯弗居，是以不去。</strong> 正因从生发之初就不叠执取之有，不用自我名相锁住万物，相生的链条不断，生生之用才长久不散。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+生它，不占它；成它，不据它。<br />
+不居一端，才不失其全。</p>
+</blockquote>
+<hr />
+<h2 id="九放回全书主线">九、放回全书主线</h2>
+<ul>
+<li><strong>接第一章</strong>：道是无极；名，是人心切两仪、抓一端。常无观妙，看未被锁死的势能；常有观徼，看显出的边界形迹。同出而异名，谓之玄。</li>
+<li><strong>接第十一章</strong>：处无为之事，就是立有形之利，守内部之用；不填满虚，不执着壳。</li>
+<li><strong>接第四十二章</strong>：道（无极）→ 一（太极整全）→ 二（两仪对偶）→ 三（冲气交互）→ 万物。本章铺开的正是「二」——对偶如何靠冲气相和而不息；「音声相和」，就是「冲气以为和」最直白的一张图。</li>
+<li><strong>接认知</strong>：跳出愚昧山峰，接住完整的两仪流转，不困在单一偏好里。</li>
+</ul>
+<hr />
+<h2 id="十儒道校准">十、儒道校准</h2>
+<p><strong>一、孔子以仁定善恶，标准是有本的。</strong> 「唯仁者能好人，能恶人」——能好能恶，因为心里有一把经过修的尺，不是随众起哄。</p>
+<p><strong>二、老子指出的不是标准错了，是标准自带对立。</strong> 「皆知美之为美，斯恶已；皆知善之为善，斯不善已」。尺一立，两端同时成立；人一旦站到「善」这一端，「不善」就成了他要防、要斥、要与之争的东西。</p>
+<p><strong>三、「处无为之事，不言之教」不是取消标准，是不把标准做成擂台。</strong> 万物作焉而不辞，生而不有，为而不恃——事情做了，不挂自己的名。</p>
+<p>一句收束：<strong>孔子给人一把经得起问的尺，老子提醒人：尺是人削的，削的时候已经选过长短。</strong></p>
+<hr />
+<h2 id="十一避坑要点">十一、避坑要点</h2>
+<p>先分两类：一类把境界读错，一类把做法做错。</p>
+<p><strong>境界上的三个坑</strong></p>
+<ol type="1">
+<li><strong>无为＝躺平、少做事。</strong> 无是内在法度，不是删减外在动作。托举、搭建、护持一样不少，拆掉的只是锁死、抓取、强合。</li>
+<li><strong>接纳对偶＝好坏不分。</strong> 对偶自有分际，大道自有法度；不偏爱一端、不打压另一端，不等于纵容毁掉共振通道的强梁。</li>
+<li><strong>生而不有＝不要成果。</strong> 不有，是不叠权属绑定；可以促成它显成自在之有，但不能垄断它的本源、定义与去向。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="4" type="1">
+<li><strong>不言之教＝放任不管。</strong> 不拿固化标准强压改造，是托引留白，不是撤手。</li>
+<li><strong>功成弗居＝拒绝认可。</strong> 不居，是不把成果当成固化的高位据点；成果只是流转中的一站，不是终点。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+事照做，界照立，只是不把任何一端钉死。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无为不是少做事，不有也不是不要成果。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+立起一个标准，量不到的那一半就成了敌人。</p>
+</blockquote>
+<h2 id="十二本章结语">十二、本章结语</h2>
+<p>一章讲完，其实只说一件事：<strong>对偶是活的，标准是死的。</strong></p>
+<p>活的对偶，各有边界，互相涵摄，共振生新；死的标准，只认一端，把另一半判成敌人，再想把它抹掉。前者是「和」，后者是「合」。</p>
+<p>圣人的做法在中间：界照立，事照做，物照生，功照成——只是不占、不恃、不居。手松着，生机才流得过去。</p>
+<hr />
+<h2 id="本章金句-1">本章金句</h2>
+<blockquote>
+<p>无极本无对，一动起两仪。</p>
+<p>有无为根柢，六迹各相依。</p>
+<p>执名取一端，相生转为敌；处为常含无，冲和自不息。</p>
+<p>生不夺其名，为不恃其资；功成不驻位，玄门永不离。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>立一个标准，量不到的那一半就成了敌人。</td></tr>
+<tr class="even"><td>行</td><td>今天只立界，不钉死。</td></tr>
+<tr class="odd"><td>归</td><td>事照做，界照立。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-1">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p><strong>第二章</strong>　皆知美之为美，斯恶已</p>
+<p>（定稿 · 体系对齐：太极两仪、本然对偶、和/合、容器模型、「无·为」、双层「有」、紧扣第一章有名无名、徼妙、自以为非认知模型）</p>
+<p>原文（王弼本）</p>
+<p>天下皆知美之为美，斯恶已；皆知善之为善，斯不善已。</p>
+<p>有无相生，难易相成，长短相形，高下相倾，音声相和，前后相随。</p>
+<p>是以圣人处无为之事，行不言之教。万物作焉而不辞，生而不有，为而不恃，功成而弗居。夫唯弗居，是以不去。</p>
+<p>心法总锚</p>
+<p>无极即道，本无名、无分际、无对立，是未被标定的妙。太极一动，显化两仪，生出本然对偶。</p>
+<p>对偶本身是生机自带的分际，阴阳相依、互相涵摄、流转共振，是「和」的根基：各守边界、差异共振，方能涌新生机。</p>
+<p>人心一旦立名、设定单一标准、偏爱一端、排斥另一端，原本相生的对偶，就生出二元对立；对立之后，人又总想消去另一面、强行归一，落入「合」——抹平边界、强制统一、生机僵死。</p>
+<p>本章两层递进：</p>
+<p>第一层：对立起于执名；六组对偶是两仪在不同维度的显化，根在有无，呼应第一章无名、有名。</p>
+<p>第二层：圣人读懂对偶相生的法度，践行「无·为」：带着无的开放底色，去行托举的实事。</p>
+<p>前置核心术语（全文锚点）</p>
+<p>自在之有：势能收敛、划出边界、显化形迹，即是「有名」，是常有观徼；中性，是万物显现的必要依托。</p>
+<p>执取之有：人心附加的权属绑定，把万物本自的有名，收编进自我名相框架，认定为“属于我、由我定义、由我主宰”，正是「生而不有」所要破除的“有”。</p>
+<p>无：不是空无，是含藏势能、流动基底、不被钉死、可供相生涌现的生机妙场，对应常无观妙。</p>
+<p>无·为：为，是发动、建边界、造载体、促成耦合；无，是行动全程不锁死、不抓取、不强合的内在法度。</p>
+<p><strong>一、天下皆知美之为美，斯恶已；皆知善之为善，斯不善已</strong></p>
+<p>无极之中，本没有美、恶、善、不善这类价值标签。</p>
+<p>当我们选定某一种形态，定义为「美」，并把它当成唯一标准，这一道人为的认知边界一旦建立，不符合标准的部分，同步被标记为恶；善与不善同理。</p>
+<p>不是事物自带善恶美丑，是执名立标，生出对立。</p>
+<p>放到认知模型里，这就是愚昧山峰的起点：把自己的认知模型等同于实相，用一套固定标尺，裁剪大道流动不息的妙。</p>
+<p>名，只是路标；拿路标当作终点，原本相生的对偶，就变成困住自己的牢笼。</p>
+<p><strong>二、有无相生，难易相成，长短相形，高下相倾，音声相和，前后相随</strong></p>
+<p>六组对偶，是太极两仪在六个维度的显化，根对偶即是「有无」，对应第十一章容器模型、四十二章“一生二”：</p>
+<ol type="1">
+<li>有无相生（根对偶）</li>
+</ol>
+<p>自在之有，为边界、构件、载体，提供「有之以为利」；无，为虚场、势能，承载「无之以为用」。形迹与中空同步显现，无先后之分，正是第一章“无名、有名同出而异名”。</p>
+<ol start="2" type="1">
+<li>难易相成（行动维度）</li>
+</ol>
+<p>难、易不是事物固有属性，只是通路阻滞与否的相对状态；条件变化，二者可以互相消长转化。</p>
+<ol start="3" type="1">
+<li>长短相形（尺度维度）</li>
+</ol>
+<p>长依托短才得以显现，脱离对照，长短这个概念便不复存在。长短只是比照而生的迹，不是事物本身的本质。</p>
+<ol start="4" type="1">
+<li>高下相倾（位势维度）</li>
+</ol>
+<p>高自带向下流动的势能，低自带承接蓄藏的机能。位势本是动态流转，不是凝固的等级，为后文「功成弗居」埋下伏笔。</p>
+<ol start="5" type="1">
+<li>音声相和（和合核心）</li>
+</ol>
+<p>不同音声各守边界、自有节律，彼此共振，方成乐章。</p>
+<p>区分：保留差异、通道常开、共振相生，是和；抹平差异、强行统一、同化归一，是合。这一句，就是四十二章「冲气以为和」最直观的范例。</p>
+<ol start="6" type="1">
+<li>前后相随（时序维度）</li>
+</ol>
+<p>有前必有后，承接相续，是连续流动的时序对偶，不可人为截断。</p>
+<p>太极图示提示：阴阳两仪不是割裂的两半，阴中有阳、阳中有阴，相依共存。</p>
+<p>✅ 本然对偶：共生、转化、共振，生机由此展开</p>
+<p>❌ 人为执取：偏执一端，把相生转为争斗</p>
+<p><strong>三、是以圣人处无为之事，行不言之教</strong></p>
+<p>读懂对偶相生，方能读懂「无·为」与「不言」，不再把无为简化成一个境界标签。</p>
+<p>处无为之事</p>
+<p>「事」即是「为」：托举、搭建、护持、建立边界、创造有形载体，实实在在促成生机耦合、迹的显化，如同造器立壁、撑开容器之利，绝非无事可做。</p>
+<p>「无」是这件事内嵌的法度底色：不预设唯一结局、不强行统一节律、不抓取执取之有、不用单一标准裁剪万物；允许对偶流转，给相生留虚场、留回旋通道，不走「以合驭和」的妄为路线。</p>
+<p>简言之：创有立利，留虚养用；做事，但不锁死结果、不霸占生机。</p>
+<p>行不言之教</p>
+<p>不言，不是闭口沉默。</p>
+<p>这里的「言」，是固化的名相、封死的评判、强行对齐的模板、唯一标准答案。</p>
+<p>不言之教，是在引导这件“为”之中守住「无」：不把自己认定的美善强加于人，不切断他人内在对偶相生的通道；以场域托举，让对方内在自然相和生长。</p>
+<p>这是「自以为非」元认知的落地：清楚自身认知只是模型，不等于实相。</p>
+<p><strong>四、万物作焉而不辞，生而不有，为而不恃，功成而弗居。夫唯弗居，是以不去</strong></p>
+<p>万物顺着本然的节律生发，自行显化美丑、高下、长短等对偶分际。圣人不主动去催发，也不抗拒这份生机的自然展开，坦然承接托举，这就是「为」的起点。</p>
+<p>生而不有</p>
+<p>生，是助缘事物从无名之妙，显化为自在之有，长出它自身的边界与名分，也就是第一章“有名，万物之母”的显化过程。</p>
+<p>不有，是不叠加一层执取之有：不用我的名相、我的认知模型，去占有、定义、锁死这份新生的“有名”。万物本源来自大道，自有独立的名分与演化势能，不是圣人的附属造物。圣人只是助缘，而非主宰。</p>
+<p>重点：不否定事物自在的边界形迹，只是不把它划归到自我的权属之下。</p>
+<p>为而不恃</p>
+<p>持续护持、持续作为，但是不依仗这份作为生出优越感、索取主体特权，不固化一个“施予者”的身份。</p>
+<p>生而不有，落在事物诞生显化的节点；为而不恃，落在持续托举的全程。</p>
+<p>功成而弗居</p>
+<p>事成之后，不把自己钉死在「高、善、美」这一端，不霸占对偶的一极。呼应「高下相倾」：一旦固守高位，对偶流动的闭环断裂，生机就此停滞。</p>
+<p>夫唯弗居，是以不去：</p>
+<p>正因为从生发之初便不叠加执取之有，不用自我名相锁住万物，相生链条不会斩断，生生不息的大道之用，才长久不会消散。</p>
+<p><strong>五、全书主线锚定</strong></p>
+<ol type="1">
+<li><p>对接第一章：道为无极；名，是人心切割两仪、抓取一端；常无观妙，看见未被执念锁死的生机势能；常有观徼，看见对偶显化的边界形迹；二者同出而异名，谓之玄。</p></li>
+<li><p>对接第十一章容器模型：处无为之事，就是搭建有形边界之「利」，守护内部虚场之「用」，不填满虚、不执着壳。</p></li>
+<li><p>对接第四十二章生发链：道（无极）→一（太极整全潜能）→二（两仪对偶）→三（冲气交互通道）→万物；本章就是铺开“二”，演示对偶如何依靠冲气相和生生不息。</p></li>
+<li><p>认知层面：跳出愚昧山峰，接纳完整两仪流转，不困在单一价值偏好之中。</p></li>
+</ol>
+<p><strong>六、避坑要点</strong></p>
+<ol type="1">
+<li>误区：无为=躺平、少做事</li>
+</ol>
+<p>纠正：「无」是内在法度，不是删减外在动作。托举、搭建、护持的「为」一样不少，只是拆掉执念里的锁死、抓取、强合。</p>
+<ol start="2" type="1">
+<li>误区：接纳对偶=好坏不分、放任妄行</li>
+</ol>
+<p>纠正：本然对偶自有分际，大道自有法度；只是不人为偏爱一端、打压另一端。不强行抹平差异，不等于纵容破坏共振通道的强梁妄为。</p>
+<ol start="3" type="1">
+<li>误区：生而不有=不要成果、不要付出</li>
+</ol>
+<p>纠正：不有，是不叠加执取式的权属绑定；可以促成它显化自在之有，但不垄断它的本源、定义与走向。</p>
+<ol start="4" type="1">
+<li>误区：不言之教=放任不管</li>
+</ol>
+<p>纠正：不拿固化标准强压改造，是托引留白，不是放弃护持。</p>
+<ol start="5" type="1">
+<li>误区：功成弗居=拒绝认可</li>
+</ol>
+<p>纠正：不居，是不把成果当成固化的高位据点；成果只是生机流转的一站，不是终点。</p>
+<p>收束金句</p>
+<p>无极本无对，一动起两仪；</p>
+<p>有无为根柢，六迹各相依。</p>
+<p>执名取一端，相生转为敌；</p>
+<p>处为常含无，冲和自不息。</p>
+<p>生不夺其名，为不恃其资；</p>
+<p>功成不驻位，玄门永不离。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕字书：许慎《说文解字》（见第五节）。<br />
+〔三〕内证：参本书第一章、第四十二章、第十一章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

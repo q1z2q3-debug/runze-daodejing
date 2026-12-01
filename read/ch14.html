@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第十四章｜视之不见，名曰夷</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch13.html" data-next="ch15.html"><h1 id="第十四章视之不见名曰夷">第十四章｜视之不见，名曰夷</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第三章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+视之不见，名曰夷；听之不闻，名曰希；搏之不得，名曰微。
+</p>
+<p align="center">
+此三者不可致诘，故混而为一。
+</p>
+<p align="center">
+其上不皦，其下不昧。绳绳兮不可名，复归于无物。
+</p>
+<p align="center">
+是谓无状之状，无物之象，是谓惚恍。
+</p>
+<p align="center">
+迎之不见其首，随之不见其后。
+</p>
+<p align="center">
+执古之道，以御今之有。能知古始，是谓道纪。
+</p>
+<hr />
+<h2 id="本章导读-13">本章导读</h2>
+<p>前面十几章，老子一层层往下拆：拆功业之执、拆掌控之执、拆感官之执、拆认知之执、拆主宰之执。</p>
+<p>到这一章，他拆的是最后那层底：<strong>人凭什么认定自己所感知的，就是世界的真实？</strong></p>
+<p>人有三样工具——眼、耳、手。看得见、听得见、摸得着，就算「有」；看不见、听不见、摸不着，就算「无」。这套判定用了几千年，从没被怀疑过。</p>
+<p>老子这一章做的事只有一件：把那套判定，从「真理标准」降回「局部工具」。</p>
+<p>眼耳手探不到的，不等于不存在；探得到的，也不等于就是全部。道不在感官之外藏着，是感官这套系统本就不足以探测它。</p>
+<p>这不是神秘化，是把「人的尺度」与「道的尺度」分开。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>眼耳手只探局部，不是真伪之尺；撤掉「以感官定真实」这层底，才见无状之状的道纪。</p>
+<h2 id="本章原文-13">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+视之不见，名曰夷；听之不闻，名曰希；搏之不得，名曰微。此三者不可致诘，故混而为一。其上不皦，其下不昧。绳绳兮不可名，复归于无物。是谓无状之状，无物之象，是谓惚恍。迎之不见其首，随之不见其后。执古之道，以御今之有。能知古始，是谓道纪。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「夷」，旧注谓无色，一说平、灭。「希」，无声。「微」，无形。「致诘」，追究、追问；诘，问也。「皦」，明、白。「昧」，暗。「绳绳」，连绵不绝之貌。「惚恍」，若有若无、不可定形。「古始」，本始，一切存在之共同源头。「纪」，纲纪、条理；「道纪」谓道之总纲。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>道无色、无声、无形，三者不可致诘，故混而为一。</td></tr>
+<tr class="even"><td>用</td><td>不皦不昧、绳绳不可名，复归于无物——此谓无状之状。</td></tr>
+<tr class="odd"><td>落</td><td>执古之道以御今之有；能知古始，是谓道纪。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：感官是局部工具，不是真理标准：探不到，不等于没有。</p>
+<h2 id="核心词">核心词｜9 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>夷</strong></td><td>平、灭；旧注无色</td><td>视之不见</td></tr>
+<tr class="even"><td><strong>希</strong></td><td>稀；旧注无声</td><td>听之不闻</td></tr>
+<tr class="odd"><td><strong>微</strong></td><td>隐；旧注无形</td><td>搏之不得</td></tr>
+<tr class="even"><td><strong>诘</strong></td><td>问</td><td>不可致诘：问不到底</td></tr>
+<tr class="odd"><td><strong>皦</strong></td><td>明、白</td><td>不皦：不明晃</td></tr>
+<tr class="even"><td><strong>昧</strong></td><td>暗</td><td>不昧：也不全黑</td></tr>
+<tr class="odd"><td><strong>绳绳</strong></td><td>连绵不绝</td><td>不可名，复归无物</td></tr>
+<tr class="even"><td><strong>惚恍</strong></td><td>若有若无</td><td>无状之状，无物之象</td></tr>
+<tr class="odd"><td><strong>纪</strong></td><td>纲纪、条理</td><td>道纪：道之总纲</td></tr>
+</tbody></table></div>
+<h2 id="一总旨破以感官定真实">一、总旨：破「以感官定真实」</h2>
+<p>这是全书里最锋利的一刀，也是最容易被读成玄虚的一章。</p>
+<p>先看清它到底在拆什么。人有一句从未说出口的默认：<strong>我能感知的，就是真的；我感知不到，就是不存在的。</strong> 这句话不是事实判断，是习惯。习惯久了，就成了标准；成了标准，人就用自己那副尺，去度量一切，包括度量那个生出了这把尺的东西。</p>
+<p>这一章要拆的，正是这副尺的越权。</p>
+<p>拆完之后不是落入虚无：不是说「什么都是假的」。恰恰相反——它把「真实」分成两层：万象是可感、可遇、可体验的；道是不可感的，却是万象得以成立的那个背景。</p>
+<p>人可以做两件事：遇见万象，归依于道。<strong>遇不到道，只能归于道。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="14" data-stem="ch14-ding-bu-zhu-de-bian">
+<svg viewBox="0 0 380 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="无状之状，无物之象：边看得见，却定不住" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="540" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 四 章 · 道 体</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">定不住的边</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">一固定，就只能是一物；不固定，才能是一切物的背景。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">它没有一切有形物象的形状，却能生一切形状。</text>
+<text x="190" y="128" font-size="4.9" fill="#6E6459" text-anchor="middle">不是它藏得深，是它根本没有一副定得住的脸。</text>
+<text x="24" y="156" font-size="5.1" fill="#A2503B">一、无状之状：框在，边却定不住</text>
+<line x1="36" y1="170" x2="36" y2="266" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="36" y1="170" x2="98" y2="170" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="104" y1="170" x2="110" y2="170" stroke="#2F2A24" stroke-width="1.0" opacity="0.5"/>
+<line x1="113" y1="170" x2="119" y2="170" stroke="#2F2A24" stroke-width="1.0" opacity="0.5"/>
+<line x1="122" y1="170" x2="128" y2="170" stroke="#2F2A24" stroke-width="1.0" opacity="0.5"/>
+<line x1="128" y1="176" x2="128" y2="184" stroke="#2F2A24" stroke-width="1.0" opacity="0.45"/>
+<line x1="128" y1="199" x2="128" y2="207" stroke="#2F2A24" stroke-width="1.0" opacity="0.45"/>
+<line x1="128" y1="222" x2="128" y2="230" stroke="#2F2A24" stroke-width="1.0" opacity="0.45"/>
+<line x1="128" y1="245" x2="128" y2="253" stroke="#2F2A24" stroke-width="1.0" opacity="0.45"/>
+<line x1="36" y1="266" x2="128" y2="266" stroke="#2F2A24" stroke-width="1.0" stroke-dasharray="8 6" opacity="0.7"/>
+<text x="82" y="282" font-size="4.5" fill="#6E6459" text-anchor="middle">四边都在，只是凑不成一个死框</text>
+<text x="150" y="212" font-size="4.5" fill="#8A7C69">这边还没定死</text>
+<rect x="278" y="186" width="16" height="16" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="286" y="178" font-size="4.6" fill="#6E6459" text-anchor="middle">方</text>
+<circle cx="300" cy="226" r="8" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="300" y="246" font-size="4.6" fill="#6E6459" text-anchor="middle">圆</text>
+<path d="M280,274 L290,260 L300,274 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="288" y="288" font-size="4.6" fill="#6E6459" text-anchor="middle">角</text>
+<line x1="134" y1="204" x2="271" y2="194" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+<line x1="130" y1="224" x2="287" y2="222" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+<line x1="134" y1="244" x2="275" y2="266" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+<text x="190" y="300" font-size="4.8" fill="#4A5C55" text-anchor="middle">无物之象：形从这里生，它自己不成形。</text>
+<text x="24" y="326" font-size="4.7" fill="#6E6459">它不给自己定形，所以能当一切形的底；框若钉死成一格，就只能装那一格的东西。</text>
+<rect x="20" y="342" width="340" height="42" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="190" y="357" font-size="5.2" fill="#2F2A24" text-anchor="middle">是谓惚恍：非空非有，非动非静。</text>
+<text x="190" y="373" font-size="4.9" fill="#4A5C55" text-anchor="middle">不是糊里糊涂，是没有固定相——所以能显一切相。</text>
+<line x1="190" y1="400" x2="190" y2="452" stroke="#DCCBB0" stroke-width="0.7"/>
+<text x="34" y="412" font-size="5.2" fill="#A2503B">固定</text>
+<text x="34" y="428" font-size="4.6" fill="#6E6459">一张脸、一种说法、</text>
+<text x="34" y="442" font-size="4.6" fill="#6E6459">一个答案。只能是一物。</text>
+<text x="214" y="412" font-size="5.2" fill="#4A5C55">不固定</text>
+<text x="214" y="428" font-size="4.6" fill="#6E6459">无状之状，无物之象，</text>
+<text x="214" y="442" font-size="4.6" fill="#6E6459">才做得万物共同的底。</text>
+<line x1="20" y1="468" x2="360" y2="468" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="482" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="498" font-size="8.4" fill="#2F2A24">无状之状，无物之象。</text>
+<text x="20" y="514" font-size="8.4" fill="#2F2A24">一固定就只能是一物；不固定，才能是一切物的背景。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、总旨：破「以感官定真实」」</i><b>定不住的边</b>读图一句：无状之状，无物之象。</figcaption>
+</figure>
+<h2 id="二背景铸鼎象物">二、背景：铸鼎象物</h2>
+<p>「象」在春秋是一件极重的东西。</p>
+<p>《左传·宣公三年》记王孙满对楚子问鼎： 「昔夏之方有德也，远方图物，贡金九牧，铸鼎象物，百物而为之备，使民知神奸。」——把远方的物画下来，铸在鼎上，让百姓知道什么是神、什么是奸。</p>
+<p>这是「象」的原始功能：以图像立共识，以共识定吉凶。鼎上的象，是公共知识，也是权力。</p>
+<p>「象」的另一路是天象：日食、星孛、彗见，史官记之，以为征兆。看得见，才说得上；说得上，才治得了。</p>
+<p>老子这一章，一路把这层剥掉：视之不见、听之不闻、搏之不得——不是象不清楚，是它根本不在感官的范围内。最后落在「无状之状，无物之象」：没有形状的形状，没有物形的象。</p>
+<hr />
+<h2 id="三视之不见名曰夷">三、视之不见，名曰夷</h2>
+<p>眼睛能见的，全部是色相客体：有色、有相、有边界、有形态、有生灭。</p>
+<p>道无色、无界、无形态。不是它藏起来了，是视觉这套系统，探测不到本体。</p>
+<p>人最深的那层目盲就在这里：把「看得见」等同于「真实」，把「看不见」等同于「不存在」。这不是眼的问题，是判定的问题——<strong>用自己的感官维度，锁死了世界的宽度。</strong></p>
+<blockquote>
+<p><strong>心 法</strong><br />
+不见，非无；是目不及。</p>
+</blockquote>
+<hr />
+<h2 id="四听之不闻名曰希">四、听之不闻，名曰希</h2>
+<p>耳朵只能捕捉有声、有振、有起伏的现象。</p>
+<p>道无声、无响、不与静相对。不是它寂静，是它超越了动静这对分别。</p>
+<p>人爱追声音、追喧嚣、追共振的情绪；可道不在喧嚣里，也不在寂静里——它在一切动静升起之前的那个本底。</p>
+<hr />
+<h2 id="五搏之不得名曰微">五、搏之不得，名曰微</h2>
+<p>人习惯用触觉、实体、质量来判定存在：能抓到、能握住、能掂出分量，才算真。</p>
+<p>道无质、无体、无实物可抓。不是它微小到摸不着，是它根本不落入物质这一维。</p>
+<p>这一句最要紧，因为它连着一整串：人的占有、抓取、掌控、主宰，全部建立在「有物可抓」这个前提上。到了道这里——无可抓，无可占，无可宰。</p>
+<p><strong>你的主宰欲之所以在道面前失效，不是因为你不努力，是因为这里没有可抓的东西。</strong></p>
+<hr />
+<h2 id="六此三者不可致诘故混而为一">六、此三者不可致诘，故混而为一</h2>
+<p>夷（无色）、希（无声）、微（无质）。</p>
+<p>人最大的一个误区，是总想把道拆开、分析、定义、追问：它是什么颜色？什么声音？什么形态？多少能量？什么规律？</p>
+<p>凡可诘、可分、可拆的，都是客体现象。道不落这一层。</p>
+<p>所以「不可致诘」，不是问不出来，是<strong>问的人与所问之物，本不在同一个层面</strong>。</p>
+<p>「混而为一」的「一」，不是数量上的一，是分别还未生起时的那个整全：无分割、无对立、无层次、无内外。</p>
+<p>第十章那个「抱一」，到这里才算落地：抱一不是抱一种能量、一种状态、一种境界，是回归一切分别之前的那个本体。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="14" data-stem="ch14b-san-zhi-tan-zhen">
+<svg viewBox="0 0 380 766" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="眼耳手探不到，不等于没有：把标准降回工具" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="766" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 四 章 · 三 样 工 具</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">三支探针</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">视之不见名曰夷，听之不闻名曰希，搏之不得名曰微。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">人能感知的就算有、感知不到的就算无——这是习惯，不是标准。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">夷：无色；希：无声；微：无质。三样都不是「没有」，是「不及」。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、三支探针伸进去：各探一段，都在半路上断了</text>
+<rect x="26" y="164" width="328" height="202" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="150" y="182" width="180" height="170" fill="#F1EDE2" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="5 4"/>
+<text x="240.0" y="196" font-size="4.6" fill="#8A7C69" text-anchor="middle">道·场：不在三样工具的射程里</text>
+<circle cx="40" cy="222" r="7" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="40" y="225" font-size="4.7" fill="#2F2A24" text-anchor="middle">眼</text>
+<line x1="48" y1="222" x2="204" y2="222" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="204" y1="222" x2="212" y2="222" stroke="#DCCBB0" stroke-width="1.0" stroke-dasharray="2 3"/>
+<circle cx="217" cy="222" r="4.5" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="226" y="225" font-size="5.2" fill="#A2503B">夷</text>
+<circle cx="40" cy="256" r="7" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="40" y="259" font-size="4.7" fill="#2F2A24" text-anchor="middle">耳</text>
+<line x1="48" y1="256" x2="204" y2="256" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="204" y1="256" x2="212" y2="256" stroke="#DCCBB0" stroke-width="1.0" stroke-dasharray="2 3"/>
+<circle cx="217" cy="256" r="4.5" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="226" y="259" font-size="5.2" fill="#A2503B">希</text>
+<circle cx="40" cy="290" r="7" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="40" y="293" font-size="4.7" fill="#2F2A24" text-anchor="middle">手</text>
+<line x1="48" y1="290" x2="204" y2="290" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="204" y1="290" x2="212" y2="290" stroke="#DCCBB0" stroke-width="1.0" stroke-dasharray="2 3"/>
+<circle cx="217" cy="290" r="4.5" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="226" y="293" font-size="5.2" fill="#A2503B">微</text>
+<line x1="217" y1="210" x2="217" y2="302" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="3 4" opacity="0.8"/>
+<text x="217" y="316" font-size="4.2" fill="#A2503B" text-anchor="middle">三支都停在这一道界上</text>
+<text x="100" y="354" font-size="4.5" fill="#A2503B" text-anchor="middle">探不到的地方不是空的，</text>
+<text x="100" y="364" font-size="4.5" fill="#A2503B" text-anchor="middle">是探针够不着。</text>
+<text x="24" y="380" font-size="5.2" fill="#4A5C55">二、收针：遇不到，只能归；遇见要伸手，归依要收手</text>
+<rect x="26" y="392" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="120" y="410" width="210" height="124" fill="#F1EDE2" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="5 4"/>
+<text x="225.0" y="424" font-size="4.6" fill="#8A7C69" text-anchor="middle">道·场</text>
+<line x1="36" y1="514" x2="70" y2="514" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="36" y1="522" x2="70" y2="522" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="36" y1="530" x2="70" y2="530" stroke="#DCCBB0" stroke-width="0.9"/>
+<text x="52" y="546" font-size="4.6" fill="#8A7C69" text-anchor="middle">三支针搁下</text>
+<circle cx="84" cy="446" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="84" y1="452" x2="84" y2="480" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="84" y1="480" x2="77" y2="492" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="84" y1="480" x2="91" y2="492" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="98" y1="458" x2="118" y2="458" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="100" y="452" font-size="4.6" fill="#4A5C55">归</text>
+<text x="190" y="560" font-size="4.5" fill="#4A5C55" text-anchor="middle">物可遇，道只能归：方向不同，姿势也不同</text>
+<text x="24" y="580" font-size="5.0" fill="#2F2A24">眼耳手是工具，不是真理的裁判；探得到的是万象，探不到的是万象的背景。</text>
+<text x="24" y="596" font-size="5.0" fill="#2F2A24">「不可致诘」不是问不出来，是问的人与所问之物本不在一个层面。</text>
+<text x="24" y="614" font-size="4.9" fill="#4A5C55">混而为一的「一」，不是数量的一，是分别还没有生起时的那个整全。</text>
+<line x1="24" y1="632" x2="338" y2="632" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="640" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="656" font-size="6.0" fill="#2F2A24" text-anchor="middle">探不到不等于没有，</text>
+<text x="190" y="668" font-size="6.0" fill="#4A5C55" text-anchor="middle">探得到也不等于全部。</text>
+<line x1="20" y1="694" x2="360" y2="694" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="708" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="724" font-size="8.4" fill="#2F2A24">视之不见名曰夷，听之不闻名曰希，搏之不得名曰微。</text>
+<text x="20" y="740" font-size="8.4" fill="#2F2A24">探不到的地方不是空的，是探针够不着。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、此三者不可致诘，故混而为一」</i><b>三支探针</b>读图一句：视之不见名曰夷，听之不闻名曰希，搏之不得名曰微。</figcaption>
+</figure>
+<h2 id="七其上不皦其下不昧">七、其上不皦，其下不昧</h2>
+<p>人世间只有二元：明与暗、清与浊、高与低、显与隐。人永远在二元里取舍、分别、评判。</p>
+<p>道超越二元：不明亮，不昏暗；不彰显，不隐藏。无对立，无偏向，无取舍，无高低。</p>
+<p>凡人在相对里活，道在绝对里运行。</p>
+<p>这一句也是对第五章「守中」的又一重解释：守中之所以不能钉在任一端，正因为所守的那个东西根本不在这条两端之间的线上。</p>
+<hr />
+<h2 id="八绳绳兮不可名复归于无物">八、绳绳兮不可名，复归于无物</h2>
+<p>「绳绳」，连绵不绝、生生不息。它一直在起作用，却永远无法命名、无法归类。</p>
+<p>「复归于无物」——不是没有东西，是没有任何可以成为「客体」的物象。</p>
+<p>万物是「有物」：可感、可观、可遇、可体验。道是「无物」：不是客体，是本体。</p>
+<p><strong>你可以遇见万物，你永远无法遇见道。你只能归于道。</strong></p>
+<p>这句话是全章的枢。遇，是两物相对；归，是一物还家。方向不同，姿势也不同——遇见要伸手，归依要收手。</p>
+<hr />
+<h2 id="九无状之状无物之象是谓惚恍">九、无状之状，无物之象，是谓惚恍</h2>
+<p>这是全章最高的一层定义。</p>
+<p>它没有一切有形物象的形状，却能生一切形状；它没有一切客体现象的表象，却能显一切万象。</p>
+<p>「惚恍」，非空非有、非动非静、非明非暗、非存非灭。</p>
+<p>凡人有个执：一定要有一个确定的样子，才肯承认它在。道恰恰是没有固定相，所以能显一切相。</p>
+<p><strong>一固定，就只能是一物；不固定，才能是一切物的背景。</strong></p>
+<hr />
+<h2 id="十迎之不见其首随之不见其后">十、迎之不见其首，随之不见其后</h2>
+<p>人活在时间、因果、先后、始末之中，凡事必有开头、过程、结尾。</p>
+<p>道无始无终、无前无后，不在时间这条链上。</p>
+<p>人总想溯源，想掌控开头，想预判结尾，想安排命运。这是主宰欲最深处的一层。</p>
+<p>这一句把它击穿：你追不到源头，抓不住终点，掌控不了道。<strong>只能顺流、合道、安命。</strong></p>
+<hr />
+<h2 id="十一执古之道以御今之有">十一、执古之道，以御今之有</h2>
+<p>这是全章唯一的落地功夫。</p>
+<p>「古之道」，不是「古老的道理」，是亘古不变、从未变异的大道本体；「今之有」，是当下一切有形世界：一切客体、一切人事、一切境遇、一切感官万象。</p>
+<p>「执道御有」，真义只有一层：<strong>不拿自己的认知、欲望、主观去驾驭世界；拿那个不变的道，来安顿、应对当下的一切现象。</strong></p>
+<p>不是主宰万物，是用道的维度，放下所有掌控的执念。</p>
+<p>你改不了万象流转，但你可以改自己与万象相处的方式。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+以不变应万变，不是驭世，是安己。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="14" data-stem="ch14c-gu-sheng-yu-jin">
+<svg viewBox="0 0 380 724" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="执古之道，以御今之有：一根准绳，量得住今天的手" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="724" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 四 章 · 准 绳</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根准绳</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">执古之道，以御今之有；能知古始，是谓道纪。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">今之尺各说各话：同一样东西，谁量谁是数。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">古始是一切存在共同的源头；执古，是用那根共同的绳去量。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、三把今尺：同一只箱，量出三个数</text>
+<rect x="26" y="164" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="60" y="208" width="56" height="48" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="60" y1="224" x2="116" y2="224" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="60" y1="240" x2="116" y2="240" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="120" y1="214" x2="198" y2="214" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="135.6" y1="211" x2="135.6" y2="217" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="151.2" y1="211" x2="151.2" y2="217" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="166.8" y1="211" x2="166.8" y2="217" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="182.4" y1="211" x2="182.4" y2="217" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="212" y="216" font-size="4.8" fill="#A2503B">三</text>
+<line x1="120" y1="230" x2="214" y2="230" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="138.8" y1="227" x2="138.8" y2="233" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="157.6" y1="227" x2="157.6" y2="233" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="176.4" y1="227" x2="176.4" y2="233" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="195.2" y1="227" x2="195.2" y2="233" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="228" y="232" font-size="4.8" fill="#A2503B">五</text>
+<line x1="120" y1="246" x2="230" y2="246" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="142.0" y1="243" x2="142.0" y2="249" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="164.0" y1="243" x2="164.0" y2="249" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="186.0" y1="243" x2="186.0" y2="249" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="208.0" y1="243" x2="208.0" y2="249" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="244" y="248" font-size="4.8" fill="#A2503B">七</text>
+<text x="190" y="302" font-size="4.7" fill="#A2503B" text-anchor="middle">甲、乙、丙三把今尺，各有各的刻：同一只箱，量出三个数</text>
+<text x="24" y="330" font-size="5.2" fill="#4A5C55">二、一根古绳：拉直了，箱子挂上去，只得一个数</text>
+<rect x="26" y="342" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M52,408 q140,8 276,0" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<circle cx="52" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="75" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="98" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="121" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="144" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="167" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="190" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="213" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="236" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="259" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="282" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="305" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="328" cy="411" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="52" y="398" font-size="4.2" fill="#4A5C55">古·本始</text>
+<text x="328" y="398" font-size="4.2" fill="#4A5C55" text-anchor="end">今·有</text>
+<line x1="166" y1="410" x2="166" y2="430" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="140" y="430" width="52" height="46" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="140" y1="445" x2="192" y2="445" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="140" y1="461" x2="192" y2="461" stroke="#DCCBB0" stroke-width="0.7"/>
+<text x="196" y="452" font-size="4.1" fill="#4A5C55">一个数：同一根绳上的同一个结</text>
+<text x="52" y="506" font-size="4.7" fill="#4A5C55">绳绳兮不可名：它一直在起作用，却始终没有名字</text>
+<text x="24" y="538" font-size="4.9" fill="#2F2A24">古不是过去，是本始：一切存在共同的源头。执古不是复古，是拿那根共同的绳来量今天。</text>
+<text x="24" y="554" font-size="4.9" fill="#2F2A24">御不是驭世，是安己：手里的物有了定数，人就不必再拿自己的尺去争一个高低。</text>
+<text x="24" y="572" font-size="4.9" fill="#4A5C55">能知古始，是谓道纪——知道了万物的来处，才有一根不被风向吹弯的准绳。</text>
+<line x1="24" y1="590" x2="338" y2="590" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="598" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="614" font-size="6.0" fill="#2F2A24" text-anchor="middle">执古之道，以御今之有；</text>
+<text x="190" y="626" font-size="6.0" fill="#4A5C55" text-anchor="middle">不是驭世，是安己。</text>
+<line x1="20" y1="652" x2="360" y2="652" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="666" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="682" font-size="8.4" fill="#2F2A24">执古之道，以御今之有；能知古始，是谓道纪。</text>
+<text x="20" y="698" font-size="8.4" fill="#2F2A24">古不是过去，是本始：一根不被风向吹弯的准绳。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十一、执古之道，以御今之有」</i><b>一根准绳</b>读图一句：执古之道，以御今之有；能知古始，是谓道纪。</figcaption>
+</figure>
+<h2 id="十二能知古始是谓道纪">十二、能知古始，是谓道纪</h2>
+<p>「古始」，天地万物、一切存在、一切生命的共同本源。「道纪」，是道唯一的根本纲纪。</p>
+<p>懂了这一章，就懂了全书的总纲：所有有形万物都是次生显化，所有生灭现象都是短暂流转，唯一不变的是道的本体。</p>
+<p>知道「道纪」的人，不再执物象、不再执得失、不再执掌控、不再执自我、也不再执自己那点感知。</p>
+<p><strong>活在万象里，心在本源中。</strong></p>
+<hr />
+<h2 id="十三全章贯通把人的位置钉到最底一层">十三、全章贯通：把人的位置钉到最底一层</h2>
+<p>第八章：水流动不息，万物不可占有。<br />
+第九章：功成身退，功业不可把持。<br />
+第十章：玄德无宰，长而不宰，对外租客、对内主人。<br />
+第十二章：天门开阖，感知有限，不役于物。<br />
+第十四章：连「我所感知即真实」这条最后的依据也拆了——唯一真实，是不可见、不可抓、不可宰的道体。</p>
+<p>四层收完，世界观闭合：</p>
+<p>对外——万物是独立客体，我只是暂住的人，不占有、不主宰、不掌控。<br />
+对感官——视听触皆有限，不拿所见当全部。<br />
+对自我——心念与修持自己做主，合道守一。<br />
+对大道——不觅、不求、不抓、不问、不控，只是归从、顺应、安住。</p>
+<hr />
+<h2 id="十四儒道校准">十四、儒道校准</h2>
+<p><strong>一、《易》的路数是「制器者尚其象」。</strong> 观象于天，取象于物，然后制成器、定成法、系以辞，让不可见者变得可传、可学、可用。这是文明最了不起的技术之一。</p>
+<p><strong>二、老子不否认象的功用，他指出象的边界。</strong> 凡可象者，皆已被限定；道若可象，就已被限定成一个「什么」。故曰「绳绳不可名，复归于无物」。</p>
+<p><strong>三、「执古之道，以御今之有」是这一章真正的落点。</strong> 不是抛弃象，是用古之道来驾驭今天的器物与制度——道无形，器有形，以无形御有形。</p>
+<p>一句收束：<strong>《易》把不可见铸成可见，老子提醒：铸出来的那个，已经不是原来那个了。</strong></p>
+<hr />
+<h2 id="十五避坑要点">十五、避坑要点</h2>
+<p><strong>境界上的四个坑</strong></p>
+<ol type="1">
+<li><strong>这一章＝神秘主义、不可知论。</strong> 它说的是感官这套工具的限度，不是「什么都不可知」；可知的是万象，不可执为真实的是万象背后的那个体。</li>
+<li><strong>不见、不闻、不得＝什么都没有。</strong> 三句都是「不及」，不是「不存在」。</li>
+<li><strong>惚恍＝糊里糊涂、模棱两可。</strong> 惚恍是不定形，不是没立场；「执古之道，以御今之有」恰恰是全章最实的一句。</li>
+<li><strong>复归于无物＝归于死寂。</strong> 是归于「不是客体」，不是归于空无；它绳绳不绝，一直在起作用。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="5" type="1">
+<li><strong>拿「不可见」当借口，废掉感官。</strong> 眼耳手照样用，只是不再把它们当真理的法庭。</li>
+<li><strong>把「归道」做成「求道」。</strong> 求是伸手，归是收手；一求，就又多了一个「我要得到它」的我在前面挡着。</li>
+</ol>
+<hr />
+<h2 id="十六本章结语">十六、本章结语</h2>
+<p>这一章通篇在讲「抓不到」。</p>
+<p>抓不到颜色、抓不到声音、抓不到形体；问不出、分不开、迎不见首、随不见后。人一路抓空，最后才明白：<strong>不是道藏得深，是自己一直在用一双只能抓物的手，去抓一个不是物的东西。</strong></p>
+<p>手放下，就归了。</p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+看得见的是全图的一角，不是全图。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+探不到，不等于没有：先把尺子放下，再说有没有。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+执古以御今：手里握的是来处，不是答案。</p>
+</blockquote>
+<h2 id="本章金句-13">本章金句</h2>
+<blockquote>
+<p>视之不见非无，是目不及；</p>
+<p>听之不闻非寂，是耳不及。</p>
+<p>搏之不得非虚，是手不及；</p>
+<p>三者混一，分别在未起之先。</p>
+<p>执古御今，不是驭世，是安己；</p>
+<p>知古始者，身在万象，心在本源。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>探不到，不等于没有。</td></tr>
+<tr class="even"><td>行</td><td>把「我看不见」改说成「我不必看见」。</td></tr>
+<tr class="odd"><td>归</td><td>无状之状，才叫道纪。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-13">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第十四章 终极深度完整版解读</p>
+<p>核心总旨（全章定魂）</p>
+<p>前面十二章，老子层层破执：</p>
+<p>破功业之执、破掌控之执、破感官之执、破认知之执、破主宰之执。</p>
+<p>到第十四章，老子直接破开人类最大的终极执念——「以自己的感知，定义世界的真实」。</p>
+<p>人类最深的傲慢、一切痛苦、一切对立、一切主宰妄想，根源只有一个：</p>
+<p>只相信自己看得见、听得见、摸得着的东西，把有限感官当成真理标准。</p>
+<p>本章彻底推翻这套人性底层程序：</p>
+<p>你能感知的，只是极小的表象片段；</p>
+<p>真正的大道本源，完全不在人类眼、耳、手、认知的捕捉范围之内。</p>
+<p>道，不是更细微的物、不是更高的能量、不是更玄的现象。</p>
+<p>道是一切现象得以存在、一切客体得以运行、一切感知得以发生的绝对背景。</p>
+<p>你是地球租客，万物是独立客体，可体验、不可主宰；</p>
+<p>而道，是承载你、承载万物、承载所有生灭的永恒本体。</p>
+<p>你不能看见它、听见它、抓住它、定义它、掌控它、占有它。</p>
+<p>只能顺它、循它、归它、合它。</p>
+<p>这就是本章全部奥义。</p>
+<p>逐句终极深度解读</p>
+<p>视之不见，名曰夷</p>
+<p>眼睛所能见的，全部是「色相客体」。</p>
+<p>有色、有相、有边界、有形态、有生灭。</p>
+<p>但大道无色、无界、无形态。</p>
+<p>不是它隐藏，是视觉这套系统，根本探测不到本体。</p>
+<p>人类本能执念：看得见=真实，看不见=不存在。</p>
+<p>这就是最深的目盲——被自己的感官维度锁死真相。</p>
+<p>听之不闻，名曰希</p>
+<p>耳朵只能捕捉有声、有振动、有起伏的现象。</p>
+<p>大道无声、无响、无波动对立。</p>
+<p>不是寂静，是超越动静二元。</p>
+<p>人喜欢追逐声音、追逐喧嚣、追逐情绪共振；</p>
+<p>真正的道，不在喧嚣里、不在寂静里，</p>
+<p>在所有动静升起之前的本底。</p>
+<p>搏之不得，名曰微</p>
+<p>人习惯用触觉、实体、质量来判定“存在”。</p>
+<p>能抓到、摸到、握住，才叫真实。</p>
+<p>大道无质、无体、无实物可抓。</p>
+<p>不是微小，是完全不落入物质维度。</p>
+<p>人类一切占有、抓取、掌控、主宰，</p>
+<p>全部建立在“有物可抓”的前提下。</p>
+<p>到了大道这里，无可抓、无可占、无可宰。</p>
+<p>此三者不可致诘，故混而为一</p>
+<p>夷（无色）、希（无声）、微（无质）。</p>
+<p>人类的最大误区：</p>
+<p>总想把道拆解、分析、定义、追问——</p>
+<p>它是什么颜色？什么声音？什么形态？什么能量？什么规律？</p>
+<p>凡是可诘、可分、可拆解的，都是客体现象。</p>
+<p>真正的道：</p>
+<p>不可分割、不可定义、不可量化、不可观测。</p>
+<p>浑然一体，无分别、无对立、无层次、无内外。</p>
+<p>这就是「一」。</p>
+<p>第十章的抱一，至此终于彻底落地：</p>
+<p>抱一，不是抱能量、抱状态、抱境界。</p>
+<p>是回归一切分别之前的唯一本体。</p>
+<p>其上不皦，其下不昧</p>
+<p>人类世界只有二元：明/暗、清/浊、高/低、显/隐。</p>
+<p>我们永远在二元里取舍、分别、评判。</p>
+<p>大道超越二元：</p>
+<p>不明亮、不昏暗、不彰显、不隐藏。</p>
+<p>无对立、无偏向、无取舍、无高低。</p>
+<p>凡人活在相对里，</p>
+<p>大道运行在绝对里。</p>
+<p>绳绳兮不可名，复归于无物</p>
+<p>绳绳：连绵不绝、生生不息、永恒运化。</p>
+<p>它一直在起作用，却永远无法命名、无法定义、无法归类。</p>
+<p>复归于无物——</p>
+<p>不是没有东西，</p>
+<p>是没有任何可以成为“客体”的物象。</p>
+<p>万物皆是“有物”，可感、可观、可遇、可体验；</p>
+<p>道是“无物”，不是客体，是本体。</p>
+<p>你可以遇见万物，</p>
+<p>你永远无法遇见道。</p>
+<p>你只能归于道。</p>
+<p>是谓无状之状，无物之象，是谓惚恍</p>
+<p>这是全章最顶级的定义：</p>
+<p>它没有一切有形物象的形状，</p>
+<p>却能生出一切形状；</p>
+<p>它没有一切客体现象的表象，</p>
+<p>却能显现一切万象。</p>
+<p>惚恍＝非空非有、非动非静、非明非暗、非存非灭。</p>
+<p>凡人执着：一定要有一个确定的样子。</p>
+<p>大道：没有固定相，所以能显一切相。</p>
+<p>租客心态最深升华：</p>
+<p>万象有相、有生灭、有来去、可短暂体验；</p>
+<p>大道无相、无来去、无生灭、不可触碰。</p>
+<p>迎之不见其首，随之不见其后</p>
+<p>人活在时间、因果、先后、始末之中。</p>
+<p>凡事必有开头、过程、结尾。</p>
+<p>大道：无始无终、无前无后、不在时间链条里。</p>
+<p>人总想溯源、总想掌控开头、预判结尾、掌控命运。</p>
+<p>这是终极主宰欲。</p>
+<p>本章彻底击碎：</p>
+<p>你追不到源头，抓不住终点，掌控不了道。</p>
+<p>只能顺流、合道、安命、无为。</p>
+<p>执古之道，以御今之有</p>
+<p>这是本章唯一的落地修行功夫。</p>
+<p>古之道：不是古老，是亘古不变、从未变异的大道本体规律。</p>
+<p>今之有：当下一切有形世界、一切客体、一切人事、一切境遇、一切感官万象。</p>
+<p>执道御有，真实义理只有一层：</p>
+<p>不拿你的认知、你的欲望、你的主观去驾驭世界；</p>
+<p>拿永恒大道，来安顿、统御、应对当下一切现象。</p>
+<p>不是主宰万物，</p>
+<p>是用道的维度，放下所有掌控执念。</p>
+<p>你无法改变万象流转，</p>
+<p>但你可以改变你如何与万象相处。</p>
+<p>租客终极心法：</p>
+<p>以不变大道，应万变世间；</p>
+<p>以本心自主，对客体无常。</p>
+<p>能知古始，是谓道纪</p>
+<p>古始：天地万物、一切存在、一切生命的共同本源。</p>
+<p>道纪：大道唯一的根本纲纪、终极逻辑。</p>
+<p>读懂这一章，你就懂了整个道德经的总纲：</p>
+<p>所有有形万物，都是次生显化；</p>
+<p>所有生灭现象，都是短暂流转；</p>
+<p>唯一真实、永恒、不变的，只有道的本体。</p>
+<p>知「道纪」的人：</p>
+<p>不再执着物象、不再执着得失、不再执着掌控、不再执着自我、不再执着感官。</p>
+<p>活在万象里，心在本源中。</p>
+<p>整套体系终极贯通（最终缝合所有章节）</p>
+<ol type="1">
+<li><p>第八章 上善若水：万物流动、不可占有</p></li>
+<li><p>第九章 功成身退：功业无常、不可把持</p></li>
+<li><p>第十章 玄德无宰：生命无执、长而不宰</p></li>
+<li><p>第十二章 感官止欲：感知有限、不役于物</p></li>
+<li><p>本章终极封顶：</p></li>
+</ol>
+<p>连你感知的真实，都只是狭窄假象；</p>
+<p>唯一真实，是不可见、不可抓、不可宰的大道本体。</p>
+<p>你的世界观彻底闭环</p>
+<ul>
+<li><p>对外：万物是独立客体，我是地球租客，不占有、不主宰、不掌控。</p></li>
+<li><p>对感官：视听触皆有限，不执所见为真。</p></li>
+<li><p>对自我：人生心念自己做主，合道守一。</p></li>
+<li><p>对大道：不觅、不求、不抓、不问、不控，只是归从、顺应、安住。</p></li>
+</ul>
+<p>一句话终极定章</p>
+<p>凡人以感官定真实，</p>
+<p>至人以大道统万象；</p>
+<p>万象皆可体验不可主宰，</p>
+<p>大道唯可归依不可掌控。</p>
+<p>继续</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕内证：参本书第十章、第五章、第八章、第九章、第十二章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

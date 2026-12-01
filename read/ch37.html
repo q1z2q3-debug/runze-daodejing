@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三十七章｜道常无为</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch36.html" data-next="ch38.html"><h1 id="第三十七章道常无为">第三十七章｜道常无为</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第八章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+道常无为而无不为。
+</p>
+<p align="center">
+侯王若能守之，万物将自化。
+</p>
+<p align="center">
+化而欲作，吾将镇之以无名之朴。
+</p>
+<p align="center">
+镇之以无名之朴，夫将不欲。
+</p>
+<p align="center">
+不欲以静，天下将自正。
+</p>
+<hr />
+<h2 id="本章导读-36">本章导读</h2>
+<p>上一章给了一双眼睛：看见盛衰往复，看见张到极处必收，然后把手收回去。</p>
+<p>这一章问的是下一步：<strong>手收回去之后，放在哪儿？</strong></p>
+<p>答案不是「放在自己身上」这么简单。因为自己身上也有一个会动手的东西——<strong>那个想安排、想纠正、想让它变成我想要的样子</strong>的东西。</p>
+<p>所以本章给了一味药，只有两个字：<strong>朴。</strong></p>
+<p><strong>它不是压制，不是说服，不是讲道理，是一块没雕过的木头压在那儿。</strong></p>
+<p><strong>压住的不是那个人，是那点火。</strong></p>
+<p>还有一层，属于全书的骨架：<strong>通行本把本章收在《道经》之末。</strong> 上篇开篇说「道可道，非恒道；名可名，非恒名」，收尾说「无为」与「无名之朴」——<strong>一个收在无为，一个收在无名。首尾是同一句话的两头。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>无为而万物自化；欲作则镇以无名之朴，无欲以静而天下自定。</p>
+<h2 id="本章原文-36">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+道常无为而无不为。侯王若能守之，万物将自化。化而欲作，吾将镇之以无名之朴。无名之朴，夫亦将无欲。不欲以静，天下将自定。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：道恒无为而无不为。侯王若能守之，万物将自化。化而欲作，吾将镇之以无名之朴。镇之以无名之朴，夫将不欲。不欲以静，天下将自正。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「恒」帛书作「恒」，通行本作「常」，避汉文帝刘恒讳（详见第四节）。「为」，甲骨文从手从象，会手牵象以役使之义——「为」的原型是驱使，不是做事。「化」，《说文》「教行也」——化字本带一个「教」。「作」，《说文》「起也」。「镇」，《说文》「博压也」，本义是压住。「朴」，《说文》「木素也」——木之未加斧斤者。「正」，《说文》「是也，从止，一以止」。末句帛书作「自正」、通行本作「自定」，本书从帛书，说见第十一节。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>道常无为而无不为；侯王若能守之，万物将自化。</td></tr>
+<tr class="even"><td>用</td><td>化而欲作，吾将镇之以无名之朴——朴是没雕过的木头，压住的不是人，是那点火。</td></tr>
+<tr class="odd"><td>落</td><td>无欲以静，天下将自定（本章收《道经》之末，与首章「无名」对）。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：手收回来之后，不放自己身上，放在那块没雕的木头上。</p>
+<h2 id="一位置从看见到按住">一、位置：从「看见」到「按住」</h2>
+<p>第三十六章讲观：看得见往复，就不伸手。</p>
+<p>本章讲守：<strong>手不伸了，可心里那股劲还在，怎么办？</strong></p>
+<p><strong>这是修行最实的一步。</strong> 因为「不伸手」可以靠忍，忍得住一时，忍不住一世；而「朴」不是忍，是<strong>换一个地方站</strong>——站到那块没有雕过的木头上，手上的劲自己就散了。</p>
+<p>再看全章的结构，其实是一个三段：</p>
+<p><strong>守 → 自化 →（欲作）→ 镇 → 不欲 → 静 → 自正。</strong></p>
+<p><strong>中间那个括号，是全章的转折：理想状态是自化，可自化里会生出一个岔路口——欲作。</strong></p>
+<p><strong>老子没有否认这个岔路口。他承认它必然出现，然后给了一味药。</strong></p>
+<p>一句分辨：<strong>他不假设人性本静，他假设那点火一定会起来，所以先备好了压它的东西。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景侯王这两个字已经是战国的口气">二、本章依托的社会背景：「侯王」这两个字，已经是战国的口气</h2>
+<p><strong>一、「侯王」连称，是战国才通行的说法。</strong></p>
+<p>春秋的位次是公、侯、伯、子、男；「王」只有一个（周天子）。<strong>到战国，诸侯纷纷称王，「侯王」才成为一个可以连读的词。</strong></p>
+<p><strong>这两个字，把本章的时代坐标钉住了：那正是变法最烈、法令最密的年代。</strong></p>
+<p><strong>二、而「以法度主动匡正」正是那个时代的主流。</strong></p>
+<p>公元前五一三年，晋国铸刑鼎，把范宣子的刑书铸在鼎上公之于众。</p>
+<p>《左传·昭公二十九年》记孔子的反应，只有一句：<strong>「晋其亡乎！失其度矣。」</strong></p>
+<p><strong>孔子担心的不是条文不公，是「度」没了</strong>——上位者不再用尺度去衡量，而是把尺度刻死在鼎上，谁都能拿它来量。</p>
+<p><strong>三、与此前郑国铸刑书（见第三十六章）连起来看，这就是同一个时代议题：</strong></p>
+<p><strong>秩序到底靠什么维持——靠上位者的裁量，还是靠一套人人可见的条文？</strong></p>
+<p><strong>四、老子的回答，两边都不站。</strong></p>
+<p>他说：<strong>不靠裁量，也不靠条文，靠「朴」。</strong></p>
+<p><strong>条文是「名」，裁量是「为」。他两个都放下了，去守那个「无名」的、「无为」的底。</strong></p>
+<p>一句分辨：<strong>同一个时代，孔子看见「失度」，老子看见「越正」——一个想恢复尺度，一个想回到没有尺度的地方。</strong></p>
+<hr />
+<h2 id="三核心词专释十个字一张表">三、核心词专释：十个字，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:32.2%"><col style="width:37.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>无为</td>
+<td>为，手牵象以役使</td>
+<td>不起主宰、役使之心</td>
+</tr>
+<tr class="even">
+<td>无不为</td>
+<td>—</td>
+<td>万物自己长，没有一物被拦住</td>
+</tr>
+<tr class="odd">
+<td>守</td>
+<td>持而不失</td>
+<td>向内对齐，不是抓握把持</td>
+</tr>
+<tr class="even">
+<td>自化</td>
+<td>化，本训「教行」</td>
+<td>自己变，没有人教</td>
+</tr>
+<tr class="odd">
+<td>欲作</td>
+<td>作，「起也」</td>
+<td>那股向外攀的劲起来了</td>
+</tr>
+<tr class="even">
+<td>镇</td>
+<td>「博压也」，压住</td>
+<td>用朴压住，不是用刀压</td>
+</tr>
+<tr class="odd">
+<td>无名之朴</td>
+<td>朴，「木素也」</td>
+<td>未被命名的原木，一切分化的底</td>
+</tr>
+<tr class="even">
+<td>不欲</td>
+<td>—</td>
+<td>不再向外抓，不再增益自己</td>
+</tr>
+<tr class="odd">
+<td>静</td>
+<td>审也，安定</td>
+<td>不向外驰，不是不动</td>
+</tr>
+<tr class="even">
+<td>自正</td>
+<td>正，「从止」</td>
+<td>各自走到该停的那一点</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表里最要紧的是两行：<strong>「为」的原型是役使，「化」的本训带一个「教」字。</strong></p>
+<p><strong>两个字合起来，正是老子要撤掉的那套东西：一个人去驱使，一个人去教化。他把「为」撤成「无为」，把「化」还给万物自己去「自化」。</strong></p>
+<hr />
+<h2 id="四道恒无为这是第四处避讳">四、「道恒无为」：这是第四处避讳</h2>
+<p>帛书作「道恒无为」，通行本作「道常无为」——<strong>「常」是避汉文帝刘恒讳改的。</strong></p>
+<p>本章又一处，与前三章同例；全表见附录十二。</p>
+<p>第一章「非恒道也」→「非常道」<br />
+第三十二章「道恒无名」→「道常无名」<br />
+第三十四章「恒无欲也」→「常无欲」<br />
+本章「道恒无为」→「道常无为」</p>
+<p><strong>逐章比对既已见九章十二处，通行本对「恒」的改写当为一次系统避讳；逐条依据见附录十二。</strong></p>
+<p>这个字很要紧：「常」容易被读成「经常」，而「恒」是「从来如此、不因谁而改」。</p>
+<p><strong>所以这一句不是「道经常无为」，是「道从来没有为过，也永远不会为」。</strong></p>
+<p>一句分辨：<strong>「常」是一个频率词，「恒」是一个本性词；这一字之差，决定这一句是描述还是定义。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="37" data-stem="ch37c-yi-zhan-deng">
+<svg viewBox="0 0 380 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="它什么也没做，可没有一样东西没被照到" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="606" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 七 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一 盏 灯</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">道恒无为而无不为。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">「为」从爪从象，是一只手在上面；无为，撤的不是事，是那只手。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459">灯不推任何东西，可满室皆明——不做的那个，恰恰成全了所有的做。</text>
+<text x="24" y="152" font-size="5.0" fill="#4A5C55">一、有为：一件一件来</text>
+<rect x="40" y="180" width="300" height="104" fill="#D6CFBD" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M96,258 q-4,-22 12,-22 q16,0 12,22 Z" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="150" y="248" width="86" height="7" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="158" y1="255" x2="158" y2="282" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="228" y1="255" x2="228" y2="282" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="266" y="260" width="22" height="5" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="268" y="266" width="22" height="5" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="270" y="272" width="22" height="5" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="78" cy="222" r="50" fill="#F7F1DE" stroke="none"/>
+<circle cx="66" cy="226" r="5" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="66" y1="231" x2="66" y2="258" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="66" y1="258" x2="58" y2="272" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="66" y1="258" x2="75" y2="272" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="66" y1="242" x2="88" y2="234" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M86,232 l6,0 M89,232 l0,6" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M85,238 q4,9 1,14 q-5,-5 -1,-14" fill="#F3E6C0" stroke="#A2503B" stroke-width="0.7"/>
+<text x="190" y="296" font-size="4.5" fill="#2F2A24" text-anchor="middle">照完这头，那头还黑；事一件一件做，总有照不到的地方</text>
+<text x="24" y="322" font-size="5.0" fill="#4A5C55">二、无为：灯挂在屋子当中</text>
+<rect x="40" y="350" width="300" height="104" fill="#F7F1DE" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M96,428 q-4,-22 12,-22 q16,0 12,22 Z" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="150" y="418" width="86" height="7" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="158" y1="425" x2="158" y2="452" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="228" y1="425" x2="228" y2="452" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="266" y="430" width="22" height="5" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="268" y="436" width="22" height="5" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="270" y="442" width="22" height="5" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="190" y1="350" x2="190" y2="374" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M173,392 q17,-22 34,0 Z" fill="#F3E6C0" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="190" cy="392" rx="17" ry="3" fill="#F8EBC4" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="165.8" y1="395" x2="146" y2="416" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.55"/>
+<line x1="177.9" y1="395" x2="168" y2="416" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.55"/>
+<line x1="190.0" y1="395" x2="190" y2="416" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.55"/>
+<line x1="202.1" y1="395" x2="212" y2="416" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.55"/>
+<line x1="214.2" y1="395" x2="234" y2="416" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.55"/>
+<text x="190" y="466" font-size="4.5" fill="#2F2A24" text-anchor="middle">它不推任何一件东西，可没有一样没被照到</text>
+<line x1="24" y1="480" x2="356" y2="480" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="488" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="504" font-size="4.9" fill="#2F2A24" text-anchor="middle">无为而无不为：不做的那个，恰恰成全了所有的做。</text>
+<text x="190" y="517" font-size="4.6" fill="#4A5C55" text-anchor="middle">手撤了，事一件没少——象照走。</text>
+<line x1="20" y1="534" x2="360" y2="534" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="548" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="564" font-size="8.4" fill="#2F2A24">它什么也没做，可没有一样东西没被照到。</text>
+<text x="20" y="580" font-size="8.4" fill="#2F2A24">不做的那个，恰恰成全了所有的做。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「四、「道恒无为」：这是第四处避讳」</i><b>一盏灯</b>读图一句：它什么也没做，可没有一样东西没被照到。</figcaption>
+</figure>
+<h2 id="五为这个字本来是手牵大象">五、「为」这个字，本来是手牵大象</h2>
+<p>「为」，甲骨文从手从象——<strong>一只手牵着大象干活。</strong></p>
+<p>（许慎《说文》释「为」为「母猴也」，后世多不从，甲骨字形才是正解。）</p>
+<p><strong>所以「为」的原型，不是「做事」，是「役使」。</strong></p>
+<p><strong>它的画面里有两只活物：一个人，一头象；一个人在前头牵，一头象在后头走。</strong></p>
+<p><strong>这就是老子要撤掉的那个动作。</strong> 撤掉的不是「做事」，是「牵」——<strong>不牵着谁走。</strong></p>
+<p>「无不为」则是另一头：<strong>万物自己长，没有一物被拉住。</strong> 不是道去包揽，是道不拦。</p>
+<p>一句分辨：<strong>无为是不牵，无不为是不拦；中间那个被牵被拦的，从来没有别人，是万物。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="37" data-stem="ch37a-wei-shou-xiang">
+<svg viewBox="0 0 380 484" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="无为撤掉的不是事，是那只手" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="484" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 七 章 · 为</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">手牵象，与自化</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">「为」从爪从象：一只手在上，一只象在下。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="118" font-size="5.2" fill="#2F2A24" text-anchor="middle">道常无为而无不为。侯王若能守之，万物将自化。</text>
+<text x="190" y="130" font-size="5.2" fill="#6E6459" text-anchor="middle">化而欲作，吾将镇之以无名之朴。</text>
+<rect x="20" y="144" width="162" height="122" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="198" y="144" width="162" height="122" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="162" font-size="8.2" fill="#A2503B">为：爪在象上</text>
+<text x="210" y="162" font-size="8.2" fill="#4A5C55">无为：手撤了</text>
+<ellipse cx="80" cy="220" rx="23" ry="13" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="104" cy="210" r="8.5" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M98,206 q-4,-7 3,-8 q4,0 4,6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M110,214 q7,9 2,18 q-2,4 1,6" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="108" y1="218" x2="115" y2="220" stroke="#2F2A24" stroke-width="0.6"/>
+<circle cx="106" cy="208" r="0.9" fill="#2F2A24"/>
+<line x1="64" y1="232" x2="64" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="74" y1="232" x2="74" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="86" y1="232" x2="86" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="95" y1="232" x2="95" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M72,176 q7,-5 14,-1" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M74,177 l0,7 M79,177 l0,7 M85,178 l0,7" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M79,184 q14,12 22,22" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<text x="32" y="254" font-size="5.2" fill="#6E6459">手一动，象才动。</text>
+<ellipse cx="252" cy="220" rx="23" ry="13" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="276" cy="210" r="8.5" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M270,206 q-4,-7 3,-8 q4,0 4,6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M282,214 q7,9 2,18 q-2,4 1,6" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="280" y1="218" x2="287" y2="220" stroke="#2F2A24" stroke-width="0.6"/>
+<circle cx="278" cy="208" r="0.9" fill="#2F2A24"/>
+<line x1="236" y1="232" x2="236" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="246" y1="232" x2="246" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="258" y1="232" x2="258" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="267" y1="232" x2="267" y2="244" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M236,182 q14,4 26,-2" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="4 3"/>
+<text x="238" y="174" font-size="5.2" fill="#A2503B">绳落在地上</text>
+<line x1="222" y1="206" x2="206" y2="200" stroke="#4A5C55" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="210" y="254" font-size="5.2" fill="#6E6459">象照走：撤的不是事，是手。</text>
+<rect x="20" y="278" width="340" height="96" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="296" font-size="8.2" fill="#A2503B">化：路是别人指的</text>
+<text x="200" y="296" font-size="8.2" fill="#4A5C55">自化：方向从内起</text>
+<circle cx="58" cy="328" r="4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="58" y1="332" x2="58" y2="346" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M58,346 l-4,8 M58,346 l4,8" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="150" cy="328" r="4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="150" y1="332" x2="150" y2="346" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M150,346 l-4,8 M150,346 l4,8" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="238" cy="328" r="4" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="238" y1="332" x2="238" y2="346" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M238,346 l-4,8 M238,346 l4,8" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="300" cy="328" r="4" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="300" y1="332" x2="300" y2="346" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M300,346 l-4,8 M300,346 l4,8" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="66" y1="326" x2="138" y2="326" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="102" y="320" font-size="5.2" fill="#A2503B" text-anchor="middle">教</text>
+<text x="104" y="370" font-size="5.2" fill="#6E6459" text-anchor="middle">「化」本带一个「教」：方向由外给。</text>
+<path d="M294,328 a6,6 0 0 1 12,0" fill="none" stroke="#4A5C55" stroke-width="0.6" stroke-dasharray="3 2"/>
+<path d="M289,328 a11,11 0 0 1 22,0" fill="none" stroke="#4A5C55" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="300" y="308" font-size="8.0" fill="#4A5C55" text-anchor="middle">自</text>
+<text x="300" y="370" font-size="5.2" fill="#6E6459" text-anchor="middle">加一个「自」：同一条路，掉头走。</text>
+<rect x="20" y="386" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="403" font-size="5.2" fill="#2F2A24" text-anchor="middle">「为」是那只牵着象的手：象的每一步，都算在它身上。</text>
+<text x="190" y="418" font-size="5.2" fill="#6E6459" text-anchor="middle">无为：手拿开，象自己走——事一件没少。</text>
+<line x1="20" y1="434" x2="360" y2="434" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="448" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="464" font-size="8.4" fill="#2F2A24">「为」的原型是一只手牵着象：无为撤掉的不是事，是那只手。</text>
+<text x="20" y="480" font-size="8.4" fill="#2F2A24">「化」字本带一个「教」；老子加了一个「自」——同一条路，方向反了。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、「为」这个字，本来是手牵大象」</i><b>手牵象，与自化</b>读图一句：「为」的原型是一只手牵着象：无为撤掉的不是事，是那只手。</figcaption>
+</figure>
+<h2 id="六自化化字本带一个教">六、「自化」：化字本带一个「教」</h2>
+<p>「化」这个字，许慎训「教行也」——<strong>上面的人教，下面的人跟着变。</strong></p>
+<p><strong>字里就藏着一个人对另一个人的改造。</strong></p>
+<p>而老子在这里加了一个「自」：<strong>自化。</strong></p>
+<p><strong>同一条路，方向反了：</strong><br />
+<strong>「化」是人家来教你、改你；「自化」是你自己长成你该有的样子。</strong></p>
+<p>与第三十二章「万物将自宾」正好配成一对：<strong>那边说万物自己来作客，这边说万物自己变。</strong></p>
+<p><strong>而「自化」这三个字，是全书「自」字系列的一环：自宾、自均、自正、自化、自朴。</strong></p>
+<p><strong>老子几乎把所有动词前面都加了一个「自」——这就是他的政治学：不是「我让你怎样」，是「你自己怎样」。</strong></p>
+<p>一句分辨：<strong>凡是加「自」的地方，都是他把手撤回去的地方。</strong></p>
+<hr />
+<h2 id="七化而欲作作就是起">七、「化而欲作」：作，就是「起」</h2>
+<p>「作」，《说文》「起也」。</p>
+<p><strong>这个字很朴素：它不是「坏」，是「起来了」。</strong></p>
+<p><strong>而「欲」，在这里要小心——本书第一章把「欲」读作发心、志求，是中性的那股力（常「无」，欲以观其妙；常「有」，欲以观其徼）。</strong></p>
+<p><strong>本章的「欲作」，是那股力开始向外攀。</strong> 同一个字，一处说它本身，一处说它走岔。</p>
+<p><strong>老子承认它必然来：</strong></p>
+<p><strong>演化会生出分化，分化会生出分别，分别一起，就有了「我要多一点」的念头。</strong></p>
+<p><strong>这不是道德问题，是「化」这个动作的副产品。</strong> 只要有分别，就有取舍；有取舍，就有攀缘。</p>
+<p>一句分辨：<strong>不是人变坏了，是「分」这件事自己长出了「要」。</strong></p>
+<hr />
+<h2 id="八镇一块原木压住">八、「镇」：一块原木压住</h2>
+<p>「镇」，《说文》「博压也」——<strong>本义是压住。</strong> 这个字到今天还活着：镇纸、镇压。</p>
+<p><strong>字面是压。这一点不必回避。</strong></p>
+<p><strong>可要看压的是什么、用什么压。</strong></p>
+<p><strong>用的是「无名之朴」——一块没上漆、没雕花、没上色的原木。</strong></p>
+<p><strong>这不是拿刀压，是拿木头压；不是压死，是压住不让它翻起来。</strong></p>
+<p><strong>这个分别极要紧：</strong></p>
+<p><strong>刀压，压的是人；木压，压的是那口气。</strong><br />
+<strong>刀压，让人不敢动；木压，让那口气自己散。</strong></p>
+<p><strong>所以「镇」在这里不是镇压，是「以静制动」的那个动——把一块重的东西放在翘起来的那一头，它自己就落回去了。</strong></p>
+<p>一句分辨：<strong>用刀压人，人会反弹；用木压火，火会自己熄。</strong></p>
+<hr />
+<h2 id="九无名之朴不加东西才有力量">九、「无名之朴」：不加东西，才有力量</h2>
+<p>「朴」，《说文》「木素也」——<strong>木之未加斧斤者。</strong></p>
+<p>第三十二章已经用过这个字，那里说的是「朴虽小，天下莫能臣」。<strong>本章多了一个限定：「无名」。</strong></p>
+<p><strong>朴是「未加工」，无名是「未命名」。</strong></p>
+<p><strong>两层叠起来，是同一件事的两个方向：</strong></p>
+<p><strong>没有斧子碰过它，所以它还有无限的可能；没有名字贴过它，所以它还不属于任何一个类别。</strong></p>
+<p><strong>而它的力量，恰恰来自「什么都没加」。</strong></p>
+<p>这一条听着反常识——<strong>我们通常以为力量来自增加：更多的资源、更强的能力、更硬的规矩。</strong></p>
+<p><strong>可这一章说的是：那股向外攀的劲，是被「多」喂大的；你要它停，不能靠再加一样东西，要靠撤到「什么都没有加」的那一层。</strong></p>
+<p>一句分辨：<strong>压住火的不是更多的柴，是把它从柴上挪开。</strong></p>
+<hr />
+<h2 id="十不欲以静静不是不动">十、「不欲以静」：静不是不动</h2>
+<p>「静」，《说文》「审也」——<strong>明察、安定。</strong></p>
+<p>第二十六章说过一句，这里要接上：<strong>静不是不动，是动的发令处。</strong></p>
+<p><strong>所以「不欲以静」不是「不想了、不动了」，是「那股劲不起头了」。</strong></p>
+<p><strong>静的对立面，不是「动」，是「驰」——心往外跑。</strong></p>
+<p><strong>一个人可以很忙而很静，也可以坐着不动而很躁。分别不在身体，在那股劲有没有向外扯。</strong></p>
+<p>一句分辨：<strong>静不是把手脚捆住，是让那股劲不必扯。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="37" data-stem="ch37b-pu-yu-jing">
+<svg viewBox="0 0 380 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="用刀压人，人会反弹；用木压火，火会自己熄" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="592" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 七 章 · 朴</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">朴 · 静 · 自正</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">那块木头没上漆、没雕花、没有名字。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="118" font-size="8.0" fill="#2F2A24" text-anchor="middle">化而欲作，吾将镇之以无名之朴。</text>
+<text x="190" y="130" font-size="5.2" fill="#6E6459" text-anchor="middle">不欲以静，天下将自正。</text>
+<rect x="20" y="144" width="340" height="118" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="162" font-size="8.2" fill="#2F2A24">镇：一块原木，不加一文</text>
+<rect x="44" y="206" width="70" height="16" rx="2" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="52" y1="212" x2="108" y2="210" stroke="#8A7C69" stroke-width="0.5"/>
+<line x1="52" y1="218" x2="106" y2="217" stroke="#8A7C69" stroke-width="0.5"/>
+<path d="M46,242 q-6,-8.0 0,-16 q6,8.0 0,16 z" fill="#EFD9CE" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M113,242 q-6,-6.5 0,-13 q6,6.5 0,13 z" fill="#EFD9CE" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="58" cy="240" r="1.2" fill="#A2503B" opacity="0.7"/>
+<circle cx="66" cy="240" r="1.2" fill="#A2503B" opacity="0.7"/>
+<circle cx="98" cy="240" r="1.2" fill="#A2503B" opacity="0.7"/>
+<line x1="38" y1="242" x2="74" y2="238" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="52" y1="238" x2="116" y2="242" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="40" y="202" font-size="5.2" fill="#6E6459">没上漆、没雕花、没名字</text>
+<text x="126" y="236" font-size="5.2" fill="#4A5C55">火不靠扑，靠断柴</text>
+<circle cx="214" cy="222" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="214" y1="226" x2="214" y2="240" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="208" y1="206" x2="222" y2="202" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="222" y1="202" x2="232" y2="200" stroke="#A2503B" stroke-width="0.9"/>
+<line x1="214" y1="206" x2="214" y2="196" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="232" y="218" font-size="5.2" fill="#A2503B">刀压：越压越弹</text>
+<text x="32" y="254" font-size="5.2" fill="#6E6459">「镇」不是压服，是压住那股要起的劲。</text>
+<rect x="20" y="274" width="340" height="110" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="292" font-size="8.2" fill="#4A5C55">静：心不往外扯</text>
+<text x="200" y="292" font-size="8.2" fill="#A2503B">驰：人坐着，心在跑</text>
+<line x1="40" y1="346" x2="150" y2="346" stroke="#DCCBB0" stroke-width="0.9"/>
+<circle cx="86" cy="320" r="4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="86" y1="324" x2="86" y2="340" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M86,340 l-8,6 M86,340 l8,6" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M80,346 l-3,3 M92,346 l3,3" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="86" y="376" font-size="5.2" fill="#4A5C55" text-anchor="middle">忙，也静</text>
+<circle cx="240" cy="340" r="4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="240" y1="344" x2="240" y2="358" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M236,358 l-8,8 M236,358 l14,8" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M244,332 q26,-20 52,-6" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="4 3"/>
+<line x1="280" y1="320" x2="300" y2="328" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<text x="240" y="376" font-size="5.2" fill="#A2503B" text-anchor="middle">坐，也躁</text>
+<text x="200" y="308" font-size="5.2" fill="#6E6459">静的反面不是动，是驰。</text>
+<rect x="20" y="396" width="340" height="84" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="414" font-size="8.2" fill="#2F2A24">自正：各归其位</text>
+<line x1="38" y1="460" x2="150" y2="460" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="86" y1="460" x2="86" y2="452" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="74" cy="452" rx="9" ry="5" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M80,448 l3,-4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="104" y="454" font-size="5.2" fill="#6E6459">止：脚走到该停的地方</text>
+<text x="190" y="414" font-size="8.2" fill="#A2503B">定：要一个人去平</text>
+<line x1="188" y1="460" x2="300" y2="460" stroke="#2F2A24" stroke-width="0.6"/>
+<ellipse cx="228" cy="452" rx="9" ry="5" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M214,442 q14,-8 28,0" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<text x="252" y="454" font-size="5.2" fill="#A2503B">有人按着，才叫定</text>
+<text x="32" y="474" font-size="5.2" fill="#6E6459">「正」从止：不是被纠正，是自己走到该停的那一点。</text>
+<rect x="20" y="492" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="509" font-size="8.0" fill="#2F2A24" text-anchor="middle">压住火的不是更多的柴，是把它从柴上挪开。</text>
+<text x="190" y="524" font-size="5.2" fill="#6E6459" text-anchor="middle">木头什么都没加，所以压得住。</text>
+<line x1="20" y1="540" x2="360" y2="540" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="554" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="570" font-size="8.4" fill="#2F2A24">压住火的不是更多的柴，是把它从柴上挪开。</text>
+<text x="20" y="586" font-size="8.4" fill="#2F2A24">静的对立面不是「动」，是「驰」。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「十、「不欲以静」：静不是不动」</i><b>朴 · 静 · 自正</b>读图一句：压住火的不是更多的柴，是把它从柴上挪开。</figcaption>
+</figure>
+<h2 id="十一天下将自正正是脚走到该停的地方">十一、「天下将自正」：正是「脚走到该停的地方」</h2>
+<p>这一句有一个版本分歧，值得说清。</p>
+<p><strong>帛书作「天下将自正」，通行本作「天下将自定」。本书从帛书。</strong></p>
+<p>理由在字上：</p>
+<p><strong>「正」，《说文》「是也，从止，一以止」——字形是一只脚，走到该停的地方停下。</strong></p>
+<p><strong>「定」，《说文》「安也」——是平定、安稳。</strong></p>
+<p><strong>两个字的差别，正是本章的差别：</strong></p>
+<p><strong>「定」是被平定的，一定要有人去平；</strong><br />
+<strong>「正」是各归其位的，是各自走到自己那一点上。</strong></p>
+<p><strong>而「自正」的「自」，把这个方向钉死了：不是被纠正，是自己正。</strong></p>
+<p>这与第三十二章咬合：<strong>那里说「知止」，止是地基；这里说「自正」，正是脚落在地基上。</strong></p>
+<p><strong>知止是知道边在哪儿，自正是各自站回自己的边内。</strong></p>
+<p>一句分辨：<strong>「定」需要一个人，正不需要；「自正」这两个字里，没有第二个人的位置。</strong></p>
+<hr />
+<h2 id="十二与第二十至三十六章的闭环">十二、与第二十至三十六章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>恒无为，不牵不拦</td>
+<td>万物自化</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一、希言、守重守静</td>
+<td>归朴</td>
+</tr>
+<tr class="odd">
+<td>侯王</td>
+<td>守之，不以名裁物</td>
+<td>万物自宾</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>欲作则镇之以朴</td>
+<td>不欲而静，天下自正</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>以意规划，以利器校正</td>
+<td>越治越乱</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，曲全洼盈。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君——静是动的发令处。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：果而勿强。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止，朴虽小。<br />
+第三十三章：自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，执的是自己。<br />
+第三十六章：微明观往复，守渊藏器。</p>
+<p>本章：<strong>守无为，以朴镇躁，归静而自正。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·常人</td>
+<td>主动安排、掌控结果；一见偏离预期就出手纠正，越纠越躁</td>
+</tr>
+<tr class="even">
+<td>治流·儒者</td>
+<td>以礼乐教化引导，主动匡正偏差，把人扶进秩序</td>
+</tr>
+<tr class="odd">
+<td>体道·守朴者</td>
+<td>不妄为；躁动起时回到朴，不压制，只让它自己散</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十三儒道校准-2">十三、儒道校准</h2>
+<p><strong>一、儒家的前提是「有偏差」。</strong></p>
+<p>世道会偏，人也会偏，所以要有人去扶：仁义、礼乐、教化、刑政。</p>
+<p><strong>这个前提在经验上是对的</strong>——人确实会偏。</p>
+<p><strong>二、老子的前提是「偏有个源头」。</strong></p>
+<p><strong>偏不是一个需要被纠正的状态，是一个需要被追问的现象：那股劲是从哪儿起来的？</strong></p>
+<p><strong>扶得了一次偏差，扶不了那股劲；劲还在，纠正完还会再偏。</strong></p>
+<p><strong>三、所以分野不在「该不该扶」，在「先扶还是先撤」。</strong></p>
+<p><strong>儒家：见偏则扶，以教化匡正，一次一次扶。</strong><br />
+<strong>老子：见偏则问源，先撤那股劲；劲散了，偏自己落回去。</strong></p>
+<p><strong>这里要挡一手</strong>：不能说儒家「只治标」。<strong>礼乐教化在儒家那里是养人的，不只是纠错的</strong>——它养的是「不愿偏」的心。<strong>老子要的也是这个，只是他不相信「教」能达到，他只相信「朴」能达到。</strong></p>
+<p>一句收束：<strong>一个教人别偏，一个让人不必偏。</strong></p>
+<hr />
+<h2 id="十四避坑要点-2">十四、避坑要点</h2>
+<ol type="1">
+<li><strong>把「无为」读成什么都不做。</strong> 它是「不役使」：甲骨文的「为」是一只手牵着象。<strong>撤掉的是那只手，不是那件事。</strong></li>
+<li><strong>把「无不为」读成「道包办一切」。</strong> 它是不拦，不是代劳。<strong>万物自己长，道只是不挡住。</strong></li>
+<li><strong>把「守」读成把持、攥住。</strong> 同第三十五章的「执」：向内对齐，不是向外抓握。</li>
+<li><strong>把「自化」读成放任不管。</strong> 自化的前提是不横加干涉，不是不闻不问；<strong>「不干涉」是有守的，不是空的。</strong></li>
+<li><strong>把「欲作」读成情欲、贪欲。</strong> 它是那股向外攀缘的劲——<strong>本书第一章的「欲」是发心志求，本章是那股力走岔的样子。</strong></li>
+<li><strong>把「镇」读成镇压、压制。</strong> 字面是「压」，可压的是那口气，不是那个人；<strong>用的是原木，不是刀。</strong></li>
+<li><strong>把「无名之朴」读成一个玄虚境界。</strong> 朴是「木素」——没上漆没雕花的木头；<strong>它的力量来自「没有加东西」，不是什么神秘状态。</strong></li>
+<li><strong>把「静」读成不动、不想、放空。</strong> 静是动的发令处；<strong>静的对立面是「驰」，不是「动」。</strong></li>
+<li><strong>把「自正」读成「被纠正好了」。</strong> 本章从帛书作「正」不从「定」：<strong>「定」需要一个人，「自正」里没有第二个人的位置。</strong></li>
+<li><strong>把本章读成「上篇讲完了，可以收工」。</strong> 它其实是上篇的收口：<strong>开篇「道可道」「名可名」，收在「无为」「无名」——首尾是同一句话的两头。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+无为不是不管，是不替它安排。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+朴是那块没雕的木头：压的是那点火，不是那个人。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无欲以静，天下自定。</p>
+</blockquote>
+<h2 id="十五本章结语-2">十五、本章结语</h2>
+<p>读这一章，最容易漏掉的是它的次序。</p>
+<p><strong>它先给理想：守之，万物自化。</strong><br />
+<strong>再给现实：可自化里会长出「欲作」。</strong><br />
+<strong>最后给药：镇之以无名之朴。</strong></p>
+<p><strong>三步，一步都不省。</strong> 少了第三步，这一章就成了空想的无为；只有第三步，这一章就成了权术的镇定。<strong>老子把三步都给全了，才叫「守」。</strong></p>
+<p>而那位「侯王」，其实不只是侯王。<strong>每个人心里都有一个想安排一切的主宰者</strong>——它安排自己的日程、安排别人的反应、安排未来的样子。</p>
+<p><strong>对它，没有别的办法。讲道理，它更会说；下决心，它更会立誓。</strong></p>
+<p><strong>只能放一块木头在那儿。</strong></p>
+<p><strong>那块木头没上漆、没雕花、没有名字。它什么都不加，所以它压得住。</strong></p>
+<p>一句收束：<strong>上篇从「道可道」起，到「无为」收；从「名可名」起，到「无名」收——一部《道经》，首尾是同一件事。</strong></p>
+<hr />
+<h2 id="本章金句-36">本章金句</h2>
+<blockquote>
+<p>「为」的原型是一只手牵着象：无为撤掉的不是事，是那只手。</p>
+<p>「化」字本带一个「教」；老子加了一个「自」——同一条路，方向反了。</p>
+<p>不是人变坏了，是「分」这件事自己长出了「要」。</p>
+<p>用刀压人，人会反弹；用木压火，火会自己熄。</p>
+<p>压住火的不是更多的柴，是把它从柴上挪开。</p>
+<p>静的对立面不是「动」，是「驰」。</p>
+<p>「定」需要一个人，「自正」里没有第二个人的位置。</p>
+<p>凡是加「自」的地方，都是他把手撤回去的地方。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>手收回来，放在那块没雕的木头上。</td></tr>
+<tr class="even"><td>行</td><td>今天不安排别人的事。</td></tr>
+<tr class="odd"><td>归</td><td>无欲以静，天下自定。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-36">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三十七章｜深度贯通定稿</p>
+<p>帛书原文：道恒无为而无不为。侯王若能守之，万物将自化。化而欲作，吾将镇之以无名之朴。镇之以无名之朴，夫将不欲。不欲以静，天下将自正。</p>
+<p>王弼通行本：道常无为而无不为。侯王若能守之，万物将自化。化而欲作，吾将镇之以无名之朴。无名之朴，夫亦将无欲。不欲以静，天下将自定。</p>
+<p>承接脉络：上一章（三十六章）以歙张、强弱、兴废、取与的往复变化，开出「微明」的观照之眼，区分了顺道而为与借势用术；懂得观运化、不妄运机谋、守渊藏器。本章承接这份观照，落到道本身的特质，以及守道而行的实践。</p>
+<p>本章核心关键词：无为、无不为、守、自化、欲作、镇、无名之朴、不欲、静、自正。</p>
+<p><strong>一、本章定位</strong></p>
+<p>前面章节，一层一层在破除向外的主宰、操控、逞强之心：不执强势、不妄用利器、看清盛衰循环。</p>
+<p>到本章，回到道本身的本然状态，给出修行与治理的根本标尺：道的作为方式，是「无为而无不为」。</p>
+<p>这里的无为，延续我们之前校准的读法：拆开为「无·为」，不是空无一物、什么都不做；是不以主观主宰之心去造作、去强行规划、去抓取控制。</p>
+<p>无不为，不是刻意去包揽一切功业，是万物依托道，自然而然生生不息，各成其性。</p>
+<p>全章的重心，不在“做什么事”，而在守住一个根本：无名之朴。万物自化是理想状态；当躁动的意欲生发之时，回归朴，归于静，万物自会归正。</p>
+<p><strong>二、核心词专释</strong></p>
+<p>无为：无，是不生出主宰、控制、占有之心；为，是自然的生发、承载、长养。不凭一己意志强行干预、改造万物本然的节律。</p>
+<p>无不为：不是主动去完成万千事务，是道不阻拦、不支配，万物自有生发、演化、成就的能力，一切生机得以自然展开。</p>
+<p>守：不是抓握、把持，同前面「执大象」的执，是向内对齐、持守这份本心与准则，不向外追逐、不偏移。</p>
+<p>自化：万物自身演化、自发生长，不需要外在的强力安排、塑造。</p>
+<p>欲作：这里的欲，延续第一章的字义，不是单纯情欲，是向外攀缘、向外抓取、想要改变、想要占有、想要增益的心智取向；作，就是发动、躁动起来。</p>
+<p>镇：不是镇压、压制、打压。是安定、收敛、安住，以朴的力量平复躁动，让浮动的心息止下来。</p>
+<p>无名之朴：本章枢纽。朴，未经雕琢的本真状态；无名，就是不被标签、定义、价值评判所框定。朴，是一切分化之前的本根。</p>
+<p>不欲：不再向外攀缘、抓取、造作，不再升起过度的改造欲、占有欲。</p>
+<p>静：心念不向外驰逐、不躁动，回归安稳的本态。</p>
+<p>自正：万物各归其本位，各顺其本性，不需要外力强行校正。</p>
+<p><strong>三、逐句深度贯通解读</strong></p>
+<p>道恒无为而无不为。</p>
+<p>道长久保持无为的状态，却又无不为。</p>
+<p>道没有一个“我要做成什么”的目标，没有主宰的意志，不会去设计、操控、催促万物，这就是无为。</p>
+<p>但万物依托道而存在，四时流转、生生相续，万物各自演化、自成其形，没有一物被道阻碍，这就是无不为。</p>
+<p>无为，是道的发心；无不为，是自然呈现出来的结果。</p>
+<p>这一句，也是全书“无为”的总纲。</p>
+<p>侯王若能守之，万物将自化。</p>
+<p>侯王，是这里的喻体，既指治理者，也可以泛指每一个人，我们自身心念的主宰者。</p>
+<p>若能守住道的无为准则，不凭着自己的喜好、野心、构想去强行改造、安排，万物就会自化。</p>
+<p>自化，不是放任不管，是不横加干涉，给万物留出依循本性生长的空间。对应上一章“顺道而为”：不逆节律，不主动助推、不刻意收割，任物自展。</p>
+<p>化而欲作，吾将镇之以无名之朴。</p>
+<p>万物在自然演化之中，会生出向外攀缘、抓取、躁动的取向，也就是欲作。</p>
+<p>演化本身会生出分化、分别，分别一起，就容易向外追逐、想要增益、想要掌控。</p>
+<p>这时的办法，不是去压制、去对抗这份躁动，而是以无名之朴来镇。</p>
+<p>朴，是没有被雕琢、命名、分别的本根。回到朴，就是放下所有人为的标准、标签、得失判断，回到本真。</p>
+<p>镇，是安住、收敛，以朴的沉静，稳住浮动向外的心智。</p>
+<p>镇之以无名之朴，夫将不欲。不欲以静，天下将自正。</p>
+<p>一旦安住于无名之朴，向外攀缘抓取的取向就会慢慢止息。</p>
+<p>不再向外追逐、造作，心念便归于静。</p>
+<p>这里的天下，既指天下万物，也指我们自身内在的身心世界。心念静下来，不再妄起主宰、改造的念头，万物、万事自然回归它本来的秩序，这就是自正。</p>
+<p>不是依靠强力去纠正、规整，是躁动的源头平息之后，秩序自然显现。</p>
+<p><strong>四、全书闭环（联动前文）</strong></p>
+<ol type="1">
+<li><p>道境：道恒常无为，不主宰、不造作；万物依托道而自化，躁动起时，以朴归静，而后自正。</p></li>
+<li><p>孔德：惟道是从，抱一、希言、重静；袭明包容，知雄守雌，大制不割；天下神器不可妄为；不得已用兵，果而勿强、胜而不美；守朴，制名而知止；自知自胜，收敛向外征服之心；滋养万物而不主宰，不为大而成大；执大象，向内自对齐；以微明观往复，分清顺道而为与有心之术，守渊藏器；守无为之本，以无名朴镇躁动，归静而自正。</p></li>
+<li><p>体道之人：知晓无为不是搁置不为，是不起主宰造作之心；允许万物自化；当向外攀缘的躁动升起，不强行压制，回归无名之朴，安住沉静，静待一切归位。</p></li>
+<li><p>失道之人：以自己的意志去规划、改造、管控，总想主动塑造结果；一旦局面不合心意，便动用手段、利器去强行校正，不断激发躁动，越治越纷乱。</p></li>
+</ol>
+<p>人格对照：</p>
+<ul>
+<li><p>常人：习惯主动安排、掌控结果，看见偏离预期，就急于出手干预、纠正，不断生出欲作。</p></li>
+<li><p>儒家：以礼乐教化引导人建立秩序，主动匡正偏差。</p></li>
+<li><p>老子视角：秩序的根基在于朴与静；优先不妄为，躁动升起之时，回归本朴，而不是以强力去矫正。</p></li>
+</ul>
+<p>20章：看破世俗价值，守母归根</p>
+<p>21章：体察道之精信</p>
+<p>22章：抱一，洼则盈、曲则全</p>
+<p>23章：多言数穷，希言自然</p>
+<p>24章：破自见、自伐、自矜赘行</p>
+<p>25章：道法自然，无强为</p>
+<p>26章：重为轻根，静为躁君</p>
+<p>27章：袭明，无弃无割</p>
+<p>28章：知雄守雌并行，复归于朴</p>
+<p>29章：天下神器不可妄为</p>
+<p>30章：兵，不得已而用，果而勿强</p>
+<p>31章：兵为不祥之器，胜而不美</p>
+<p>32章：守朴，制名而知止</p>
+<p>33章：自知自胜，收敛向外征服之心</p>
+<p>34章：滋养万物而不为主，不为大而成大</p>
+<p>35章：执大象，执是自对齐而非向外掌控；大道淡而不穷</p>
+<p>36章：观微明，察有形万物往复循环；辨顺道与术，守渊藏柔</p>
+<p>本章：道常无为而无不为；守道则万物自化；欲作之时，镇之以无名之朴，静而自正</p>
+<p><strong>五、儒道立场校准</strong></p>
+<p>儒家认为，世道有偏差，需要人主动以仁义礼乐教化、引导，匡扶秩序。</p>
+<p>老子看见，一切向外的躁动、纷乱，根源是向外攀缘的意欲；最好的路径，是守住无为，回归无名之朴，令躁动平息，万物自正。</p>
+<p>儒家重在主动教化匡救；老子重在不妄造作，归朴守静，任万物自化自正。</p>
+<p><strong>六、总括</strong></p>
+<p>道恒常无为，没有主宰造作之心，却令万物生生不息，是为无不为。</p>
+<p>持守这份无为，万物便能顺着本性自化。演化之中，向外攀缘、抓取的躁动会生发，这时不是以强力压制，而是安住于无名之朴。</p>
+<p>无名之朴，是未被分别、标签雕琢的本真。安住于朴，向外追逐的意欲就会止息；心念归于沉静，天下自然回归本有的秩序。</p>
+<p>本章承接上一章微明的观照，把观化的智慧落到实践：看懂盛衰循环，不妄运机谋，最终要守持无为，回归朴静，不向外主宰，允许万物自化自正。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章于末句「天下将自正」从帛书（通行本作「天下将自定」），异文与用字详见〔二〕。帛书异文三处：帛书作「道恒无为」（通行本作「道常无为」）、帛书重出「镇之以无名之朴」（通行本省作「无名之朴」）、帛书末句作「天下将自正」（通行本作「天下将自定」）。末句本书从帛书，说见第十一节。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「化，教行也」「作，起也」「镇，博压也」「朴，木素也」「正，是也，从止」「静，审也」「定，安也」，见第五至十一节；「为」字甲骨文从手从象，说见第五节；《左传·昭公二十九年》晋铸刑鼎、孔子「晋其亡乎，失其度矣」，见第二节。<br />
+〔四〕内证：参本书第一章（道可道，非恒道；名可名，非恒名；常「无」欲以观其妙）、第十六章（归根曰静）、第二十六章（静为躁君）、第二十八章（复归于朴）、第三十二章（知止，朴虽小，天下莫能臣）、第三十四章（弗为主）、第三十五章（执大象）、第三十六章（微明）。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

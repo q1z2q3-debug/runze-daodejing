@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十一章｜病病</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch70.html" data-next="ch72.html"><h1 id="第七十一章病病">第七十一章｜病病</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第二十一章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+知不知，尚矣；
+</p>
+<p align="center">
+不知知，病也。
+</p>
+<p align="center">
+圣人不病，以其病病，
+</p>
+<p align="center">
+是以不病。
+</p>
+<hr />
+<h2 id="本章导读-70">本章导读</h2>
+<p>这一章只有十四个字，说的却是一件极具体的事：<strong>报靶</strong>。</p>
+<p><strong>「知」这个字，从矢、从口。</strong></p>
+<p><strong>矢是箭，口是报靶的那个口。</strong></p>
+<p><strong>箭射出去，射中了，喊一声——这就是「知」。</strong></p>
+<p><strong>所以「知」的本义是「命中」，不是一个「有」的状态。</strong></p>
+<p><strong>射中了才叫知。没射中，就是不中。</strong></p>
+<p><strong>这一层一立，「知不知」和「不知知」这两句就活了：</strong></p>
+<p><strong>「知不知」——知道自己这一箭没射中。</strong><br />
+<strong>「不知知」——没射中，还报了中。</strong></p>
+<p><strong>而「病」，《说文》「病，疾加也。」</strong></p>
+<p><strong>疾是小病，病是加重了的。</strong></p>
+<p><strong>所以「不知知，病也」不是一句「不懂装懂」的轻责，是一句诊断：</strong></p>
+<p><strong>这不是小毛病，是已经加重了的病。</strong></p>
+<p><strong>报错了靶，还敢报，这个病会一路传下去——下一步就是照着错的靶子调箭。</strong></p>
+<p>一句分辨：知是箭射中了，不知是没中；没中还报中，就是病。</p>
+<hr />
+<h2 id="本章章指-28">本章章指</h2>
+<p>知晓自己有所不知，这份自知是很高明的；明明不知道，却自以为知晓，这是认知上的沉疴。圣人之所以没有这种认知之病，是因为他把「自以为知」当成需要警惕的疾患，时时警省，因此不会染上此病。</p>
+<hr />
+<h2 id="本章原文-70">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+知不知，尚矣；不知知，病也。圣人不病，以其病病，是以不病。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：「知不知，尚矣；不知知，病矣。是以聖人之不病也，以其病病也，是以不病。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书两处皆作「病矣」，通行作「病也」。「圣人之不病也」多一「之」字、「也」字——「……之……也」是先秦判断句的常式，把它当话题提出来再断。末句帛书亦作「是以不病」，与前句重，是重言之法，不是衍文。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>知不知，上；不知知，病——「知」是箭中靶，口是报靶的那个口。</td></tr>
+<tr class="even"><td>用</td><td>夫唯病病，是以不病——「病」是疾加：疾是小病，病是加重了的。</td></tr>
+<tr class="odd"><td>落</td><td>圣人不病，以其病病，是以不病。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：没中还报中，不是轻责，是一句诊断。</p>
+<h2 id="一位置上一章讲没人接本章讲为什么接不住">一、位置：上一章讲没人接，本章讲为什么接不住</h2>
+<p>第七十章讲「吾言甚易知，天下莫能知」——话不难，没人做。</p>
+<p><strong>本章给那个「莫能知」一个更里面的原因：不是听不懂，是</strong> 报错了靶还不知道<strong>。</strong></p>
+<p><strong>这是一个比「笨」严重得多的问题：</strong></p>
+<p><strong>笨的人知道自己笨，会问；报错靶的人以为自己中了，不会问。</strong></p>
+<p><strong>所以本章的位置极关键：它把七十章的「莫能知」从「外部原因」翻到了「内部机制」。</strong></p>
+<p><strong>前面七章（六十五至七十）是一条线：</strong></p>
+<p><strong>六十五讲不打光，六十六讲站低处，六十七讲三宝，六十八讲停刀，六十九讲让位，七十讲怀里揣着什么。</strong></p>
+<p><strong>到本章，忽然往里一收：</strong></p>
+<p><strong>讲了这么多，你自己那个「知」准不准？</strong></p>
+<p>一句分辨：上一章说没人接，本章说没人接是因为手里那把尺本身就是歪的。</p>
+<hr />
+<h2 id="二本章依托的社会背景一个能把是非说反的人">二、本章依托的社会背景：一个能把是非说反的人</h2>
+<p>春秋末年，郑国出过一个极特别的人：邓析。</p>
+<p><strong>《吕氏春秋·离谓》记他：</strong></p>
+<p><strong>「邓析……与民之有狱者约：大狱一衣，小狱襦裤。民之献衣襦裤而学讼者，不可胜数。」</strong></p>
+<p><strong>——他跟要打官司的人收学费：大案一件上衣，小案一条裤子。来交衣裤学打官司的人，数不清。</strong></p>
+<p><strong>他教的是什么？</strong></p>
+<p><strong>同篇说：「以非为是，以是为非，是非无度，而可与不可日变。」</strong></p>
+<p><strong>——把错的說成对的，把对的說成错的；是非没有标准，可与不可一天一变。</strong></p>
+<p><strong>这就是「不知知」走到极处的样子：</strong></p>
+<p><strong>他不是不懂，他太懂了——懂到能替任何一方把话说圆。</strong></p>
+<p><strong>而《左传·定公九年》记了他的下场：</strong></p>
+<p><strong>「郑驷歂杀邓析，而用其竹刑。」</strong></p>
+<p><strong>——郑国的执政杀了邓析，却用了他的《竹刑》。</strong></p>
+<p><strong>人杀了，东西留下了。</strong></p>
+<p><strong>这是春秋最冷的一条记录：一个把「知」用到没有边界的人，最后被自己的东西替代。</strong></p>
+<p><strong>而这件事里，最要紧的不是他，是那些「献衣襦裤而学讼」的人。</strong></p>
+<p><strong>他们学到的不是法，是「怎么说都行」。</strong></p>
+<p><strong>一旦「怎么说都行」，报靶就没有意义了——靶子本身可以画在箭落的地方。</strong></p>
+<p><strong>老子这一章，正是对这件事的一句话断案。</strong></p>
+<p>一句分辨：把靶画在箭落的地方，就永远射中；邓析教的正是这个。</p>
+<hr />
+<h2 id="三核心词专释五组一张表">三、核心词专释：五组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>知</td>
+<td>从矢从口</td>
+<td>箭射中，报靶</td>
+<td>命中，不是一个「有」</td>
+</tr>
+<tr class="even">
+<td>尚</td>
+<td>与「上」通</td>
+<td>上等</td>
+<td>上等，不是「崇尚」</td>
+</tr>
+<tr class="odd">
+<td>病</td>
+<td>《说文》「疾加也」</td>
+<td>疾加重了</td>
+<td>重病，不是小毛病</td>
+</tr>
+<tr class="even">
+<td>病病</td>
+<td>前一「病」为动词</td>
+<td>以……为病</td>
+<td>把它当病，是唯一的治法</td>
+</tr>
+<tr class="odd">
+<td>不病</td>
+<td>无此病</td>
+<td>不是全知</td>
+<td>边界还在，病不在</td>
+</tr>
+</tbody>
+</table></div>
+<p>五字里，「知」「病」「病病」三个要单独展开。</p>
+<hr />
+<h2 id="四知箭射中了喊一声">四、知：箭射中了，喊一声</h2>
+<p>「知」这个字，甲骨文从矢、从口。</p>
+<p><strong>矢是箭；口，是喊。</strong></p>
+<p><strong>箭射出去，射中了靶，喊一声——这是「知」。</strong></p>
+<p><strong>所以「知」这个字里有三样东西：</strong></p>
+<p><strong>一、一支射出去的箭（矢）；</strong><br />
+<strong>二、一个靶（没画出来，但在场）；</strong><br />
+<strong>三、一声报（口）。</strong></p>
+<p><strong>「知」不是「我脑子里有个东西」，是「我这一箭，中了」。</strong></p>
+<p><strong>这个字形给了一条极硬的标尺：</strong></p>
+<p><strong>知，是可以验的。</strong></p>
+<p><strong>射中了就是中了，没中就是没中——靶在那儿，不由你说。</strong></p>
+<p><strong>而「不知」，不是「脑子里没有」，是「这一箭没中」。</strong></p>
+<p><strong>所以「知不知」这四个字，画的是这样一个人：</strong></p>
+<p><strong>他射了一箭，走过去看靶，看见箭在靶外——然后他说：没中。</strong></p>
+<p><strong>这是「尚」——上等。</strong></p>
+<p><strong>为什么上等？因为下一步他知道该往哪儿调。</strong></p>
+<p><strong>而「不知知」是：走过去看了，箭在靶外，他说：中了。</strong></p>
+<p><strong>这不是撒谎，撒谎的人知道自己在撒谎。</strong></p>
+<p><strong>这是那个「病」：他真的看见了靶外那支箭，但脑子里那支还在靶上。</strong></p>
+<p>一句分辨：知是箭中靶；知不知是走过去看了，说没中。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="71" data-stem="ch71a-yi-zhi-jian">
+<svg viewBox="0 0 380 708" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知从矢从口：箭出而中，报之于口；箭还在弦上，不叫知" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="708" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 一 章 · 知</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一支箭</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知不知，尚矣；不知知，病也。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「知」从矢从口：矢是箭，口是报靶的那个口——射中了，喊一声，才叫知。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">所以知是「命中」这件事，不是一个揣在胸里的「有」。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、未出弦：箭在手，靶还没验</text>
+<rect x="26" y="162" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M78,190 Q110,228 78,266" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="78" y1="190" x2="78" y2="266" stroke="#2F2A24" stroke-width="0.9" opacity="0.85"/>
+<line x1="60" y1="228" x2="158" y2="228" stroke="#2F2A24" stroke-width="1.2"/>
+<polygon points="158,228 148,224 148,232" fill="#2F2A24"/>
+<line x1="64" y1="222" x2="70" y2="228" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="64" y1="234" x2="70" y2="228" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="70" y1="222" x2="76" y2="228" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="70" y1="234" x2="76" y2="228" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="290" cy="228" r="16" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="290" cy="228" r="7" fill="none" stroke="#B9A98F" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="290" y="258" font-size="4.2" fill="#6E6459" text-anchor="middle">靶还在远处</text>
+<text x="118" y="214" font-size="4.5" fill="#A2503B">箭搭在弦上</text>
+<text x="190" y="318" font-size="4.6" fill="#4A5C55" text-anchor="middle">没射出去的，是打算，不是知：靶还没说话</text>
+<text x="24" y="340" font-size="4.8" fill="#A2503B">二、已出弦：箭在靶上，这一下才叫知</text>
+<rect x="26" y="352" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M72,386 Q104,420 72,454" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="72" y1="386" x2="72" y2="454" stroke="#2F2A24" stroke-width="0.9" opacity="0.85"/>
+<text x="84" y="454" font-size="4.2" fill="#6E6459">弦松了</text>
+<circle cx="264" cy="420" r="26" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="264" cy="420" r="17" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="264" cy="420" r="7" fill="#A2503B" fill-opacity="0.35" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="196" y1="414" x2="260" y2="421" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="202" y1="408" x2="208" y2="414" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="202" y1="420" x2="208" y2="414" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="208" y1="408" x2="214" y2="414" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="208" y1="420" x2="214" y2="414" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="264" y="460" font-size="4.5" fill="#2F2A24" text-anchor="middle">靶</text>
+<text x="150" y="398" font-size="4.5" fill="#A2503B">箭出而中</text>
+<text x="190" y="516" font-size="4.6" fill="#4A5C55" text-anchor="middle">射中了才知道中没中：知是箭与靶碰上的那一下，不是想出来的</text>
+<text x="24" y="532" font-size="4.8" fill="#2F2A24">所以「知不知」不是谦虚话：他知道自己这一箭偏了——偏在哪儿，也说得出来。</text>
+<text x="24" y="548" font-size="4.8" fill="#2F2A24">而「不知知」是另一回事：箭在靶外，他嘴上说中。</text>
+<text x="24" y="566" font-size="5.0" fill="#4A5C55">《说文》「病，疾加也」：疾是小病，病是加重了的——报错靶，是会加重的。</text>
+<line x1="24" y1="582" x2="338" y2="582" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="590" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="605" font-size="5.2" fill="#2F2A24" text-anchor="middle">知从矢从口：箭出去，中了，才报得出口。</text>
+<text x="190" y="618" font-size="4.7" fill="#4A5C55" text-anchor="middle">胸中之知不必有靶；矢口之知，先得有一张靶。</text>
+<line x1="20" y1="644" x2="360" y2="644" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="658" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="674" font-size="8.4" fill="#2F2A24">知不知，尚矣；不知知，病也。</text>
+<text x="20" y="690" font-size="8.4" fill="#2F2A24">知从矢从口：箭出而中，报之于口。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、知：箭射中了，喊一声」</i><b>一支箭</b>读图一句：知不知，尚矣；不知知，病也。</figcaption>
+</figure>
+<h2 id="五尚上等不是崇尚">五、尚：上等，不是崇尚</h2>
+<p>「知不知，尚矣。」</p>
+<p><strong>「尚」这个字，与「上」通。</strong></p>
+<p><strong>帛书作「尚矣」，通行本亦作「尚」——读作「上」。</strong></p>
+<p><strong>所以这句是「上等」，不是「崇尚」。</strong></p>
+<p><strong>一字之差，句子从「提倡一件事」变成「给一件事定级」。</strong></p>
+<p><strong>「知不知」不是一种美德，是一个等级。</strong></p>
+<p><strong>老子在这里做的是一个排序，不是一次表彰：</strong></p>
+<p><strong>第一格：不知（什么都不知道）</strong><br />
+<strong>第二格：知不知（知道自己不知道）</strong><br />
+<strong>第三格：不知知（不知道却以为知道）</strong></p>
+<p><strong>注意第三格的位置：它在「不知」之下，不在之上。</strong></p>
+<p><strong>什么都不知道的人，还有救——他会问。</strong><br />
+<strong>不知道却以为知道的人，没有入口——他不问。</strong></p>
+<p><strong>这就是「尚」这个字的全部分量：它不是夸，是分级。</strong></p>
+<p>一句分辨：尚是上等，不是崇尚；报错靶的人比不知道的人更低，因为他不问。</p>
+<hr />
+<h2 id="六病疾加是加重了的">六、病：疾加，是加重了的</h2>
+<p>「不知知，病也。」</p>
+<p><strong>《说文》「病，疾加也。」</strong></p>
+<p><strong>《说文》另有「疾，病也」——两个字互训，但训的方向不同：</strong></p>
+<p><strong>「疾」是起点，「病」是「疾」加了。</strong></p>
+<p><strong>加，是加重。</strong></p>
+<p><strong>所以先秦说病，是有层次的：</strong></p>
+<p><strong>《论语·子罕》「子疾病」——孔子先「疾」，后「病」，是两层。</strong><br />
+<strong>《左传》里说「疾」，多半是还能治；说「病」，多半是起不来了。</strong></p>
+<p><strong>老子在这里用「病」不用「疾」，是给这件事定了严重程度：</strong></p>
+<p><strong>这不是一个可以放着的毛病，是一个已经加重的病。</strong></p>
+<p><strong>而「病」这个字从「疒」从「丙」。「疒」是倚着——一个人靠在墙上的样子。</strong></p>
+<p><strong>所以「病」的字形里，有一个人已经靠下去了。</strong></p>
+<p><strong>「不知知」的人，就是那个靠在墙上还说「我没事」的人。</strong></p>
+<p>一句分辨：疾是起点，病是加重；靠在墙上说没事的，就是这一格。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="71" data-stem="ch71b-yi-zhang-ba">
+<svg viewBox="0 0 380 714" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="靶在那儿，不由你说：有环才有落点，没环说什么都不算" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="714" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 一 章 · 靶</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张靶</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知不知，尚矣；不知知，病也。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">靶不在你手里：它立在那儿，环纹是它自己带的，箭落在几环由它说。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">这是「知」可验的全部理由——靶一挪，就没有靶了。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、有环：落点由靶说</text>
+<rect x="26" y="162" width="328" height="142" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="176" cy="224" r="40" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="176" cy="224" r="27" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="176" cy="224" r="14" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="176" cy="224" r="4.4" fill="#A2503B" stroke="none"/>
+<text x="230" y="218" font-size="4.2" fill="#6E6459">环是靶自带的</text>
+<line x1="90" y1="258" x2="150" y2="252" stroke="#2F2A24" stroke-width="1.3"/>
+<polygon points="150,252 140,246 144,255" fill="#2F2A24"/>
+<line x1="98" y1="252" x2="104" y2="258" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="98" y1="264" x2="104" y2="258" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="104" y1="252" x2="110" y2="258" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="104" y1="264" x2="110" y2="258" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="116" y="274" font-size="4.5" fill="#A2503B">箭在二环外</text>
+<line x1="220" y1="224" x2="216" y2="224" stroke="#4A5C55" stroke-width="0.1"/>
+<text x="190" y="320" font-size="4.6" fill="#4A5C55" text-anchor="middle">靶不动，箭动：中不中，是靶说的，不是射的人说的</text>
+<text x="24" y="342" font-size="4.8" fill="#A2503B">二、无环：说什么都不算数</text>
+<rect x="26" y="354" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="176" cy="418" r="40" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="148" y1="390" x2="204" y2="446" stroke="#DCCBB0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<line x1="204" y1="390" x2="148" y2="446" stroke="#DCCBB0" stroke-width="0.9" stroke-dasharray="4 4"/>
+<circle cx="176" cy="418" r="41" fill="none" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="122" y1="396" x2="156" y2="406" stroke="#2F2A24" stroke-width="1"/>
+<polygon points="156,406 148,401 149,409" fill="#2F2A24"/>
+<line x1="160" y1="414" x2="194" y2="424" stroke="#2F2A24" stroke-width="1"/>
+<polygon points="194,424 186,419 187,427" fill="#2F2A24"/>
+<line x1="138" y1="432" x2="172" y2="442" stroke="#2F2A24" stroke-width="1"/>
+<polygon points="172,442 164,437 165,445" fill="#2F2A24"/>
+<text x="230" y="408" font-size="4.5" fill="#A2503B">没有环</text>
+<text x="230" y="422" font-size="4.2" fill="#6E6459">落在哪儿都</text>
+<text x="230" y="434" font-size="4.2" fill="#6E6459">可以叫「中」</text>
+<text x="190" y="518" font-size="4.6" fill="#4A5C55" text-anchor="middle">环是靶的，不是你画的：环一擦掉，箭就成了自己给自己判的</text>
+<text x="24" y="534" font-size="4.8" fill="#2F2A24">所以「知不知」的「不知」，是有靶可对的不知：他知道自己偏了，靶还在。</text>
+<text x="24" y="550" font-size="4.8" fill="#2F2A24">而「不知知」先把环擦掉，再说「都在里圈」。</text>
+<text x="24" y="568" font-size="5.0" fill="#4A5C55">靶一旦成了随身之物，箭就再也没有偏过——这不是本事，是病。</text>
+<line x1="24" y1="584" x2="338" y2="584" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="592" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="607" font-size="5.2" fill="#2F2A24" text-anchor="middle">靶在彼，不由我说。</text>
+<text x="190" y="620" font-size="4.7" fill="#4A5C55" text-anchor="middle">验证的意思是：有一件东西，你说不动它。</text>
+<line x1="20" y1="646" x2="360" y2="646" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="660" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="676" font-size="8.4" fill="#2F2A24">知不知，尚矣；不知知，病也。</text>
+<text x="20" y="692" font-size="8.4" fill="#2F2A24">知者，命中之事，非胸中之有。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、病：疾加，是加重了的」</i><b>一张靶</b>读图一句：知不知，尚矣；不知知，病也。</figcaption>
+</figure>
+<h2 id="七病病把它当病是唯一的治法">七、病病：把它当病，是唯一的治法</h2>
+<p>「圣人不病，以其病病，是以不病。」</p>
+<p><strong>「病病」这两个字，是先秦极常见的句式：「以……为病」。</strong></p>
+<p><strong>《论语·里仁》「君子病无能焉」——君子以「无能」为病。</strong><br />
+<strong>《论语·卫灵公》「君子病没世而名不称焉」——以「到死无名」为病。</strong></p>
+<p><strong>所以「病病」＝「以病为病」＝把那件事当成病。</strong></p>
+<p><strong>这个句式的关键在「当」字：</strong></p>
+<p><strong>不是「治病」，是「认病」。</strong></p>
+<p><strong>而这一章的全部机锋就在这儿：</strong></p>
+<p><strong>「病」这个东西，唯一的治法就是「认」。</strong></p>
+<p><strong>认了，它才开始被处理；不认，什么药都进不去。</strong></p>
+<p><strong>所以「以其病病，是以不病」不是「因为他治病，所以没病」，是：</strong></p>
+<p><strong>因为他一直把「自以为知」当成病，所以这个病一直没长起来。</strong></p>
+<p><strong>这里有一个人人都会问的问题：</strong></p>
+<p><strong>「圣人」是不是什么都懂，所以不病？</strong></p>
+<p><strong>不是。上一句「知不知，尚矣」就是说：上等的人是「知道自己不知道」的人。</strong></p>
+<p><strong>如果圣人全知，他就不需要「知不知」了。</strong></p>
+<p><strong>所以圣人和常人的差别不在「知道多少」，在「报靶准不准」：</strong></p>
+<p><strong>常人报错了靶，会一直报下去；圣人一发现报错，立刻改口。</strong></p>
+<p><strong>「病病」不是一次性的事，是持续的。</strong></p>
+<p>一句话分辨：病病是以它为病；唯一能进得去的药，是「认」。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="71" data-stem="ch71c-yi-bao-ba">
+<svg viewBox="0 0 380 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="报靶的三种人：不报、照实报、把靶画在箭落的地方" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="720" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 一 章 · 病</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一个报靶的人</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">圣人不病，以其病病。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「病」，《说文》「疾加也」：疾是小病，病是加重了的——报错一次，往后每箭都「中」。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">不报的还没射；照实报的说偏了；报错的，把靶画在箭落的地方。</text>
+<text x="24" y="150" font-size="4.8" fill="#4A5C55">一、照实报：箭在靶外，曰「偏矣」——此为上等</text>
+<rect x="26" y="162" width="328" height="142" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="232" cy="220" r="32" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="232" cy="220" r="20" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="232" cy="220" r="6" fill="#A2503B" fill-opacity="0.35" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="124" y1="272" x2="176" y2="274" stroke="#2F2A24" stroke-width="1.2"/>
+<polygon points="176,274 166,270 166,278" fill="#2F2A24"/>
+<line x1="128" y1="268" x2="134" y2="272" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="128" y1="276" x2="134" y2="272" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="70" y1="280" x2="330" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<text x="214" y="268" font-size="4.2" fill="#4A5C55">箭落在靶外</text>
+<circle cx="84" cy="224" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M73,234 L95,234 L96,266 L72,266 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="72" y1="238" x2="58" y2="258" stroke="#2F2A24" stroke-width="1"/>
+<line x1="96" y1="238" x2="110" y2="228" stroke="#2F2A24" stroke-width="1"/>
+<line x1="79" y1="266" x2="76" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="89" y1="266" x2="92" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<text x="128" y="218" font-size="5.0" fill="#4A5C55">「偏矣」</text>
+<text x="190" y="320" font-size="4.6" fill="#4A5C55" text-anchor="middle">他不改靶，只改口：说偏，就是把自己的箭让给靶去判</text>
+<text x="24" y="342" font-size="4.8" fill="#A2503B">二、报错：把靶套在箭落处，曰「中矣」——此为病</text>
+<rect x="26" y="354" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="196" cy="406" r="30" fill="#FBF6EC" fill-opacity="0.6" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="196" cy="406" r="4" fill="#A2503B" fill-opacity="0.4" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="162" y1="410" x2="200" y2="406" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="156" y="372" font-size="4.0" fill="#2F2A24">箭</text>
+<text x="236" y="372" font-size="4.2" fill="#A2503B">靶被拎过来</text>
+<circle cx="292" cy="398" r="20" fill="none" stroke="#B9A98F" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="292" y="430" font-size="4.0" fill="#6E6459" text-anchor="middle">原位空了</text>
+<circle cx="120" cy="406" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M109,416 L131,416 L132,450 L108,450 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="131" y1="420" x2="170" y2="420" stroke="#2F2A24" stroke-width="1"/>
+<line x1="114" y1="450" x2="111" y2="478" stroke="#2F2A24" stroke-width="1"/>
+<line x1="126" y1="450" x2="129" y2="478" stroke="#2F2A24" stroke-width="1"/>
+<text x="126" y="398" font-size="5.0" fill="#A2503B">「中矣」</text>
+<text x="190" y="522" font-size="4.6" fill="#4A5C55" text-anchor="middle">靶一挪，箭就永远中：此后每一箭都由他这双手判</text>
+<text x="24" y="538" font-size="4.8" fill="#2F2A24">第三种最危险，不是因为他撒谎。撒谎的人知道自己撒。</text>
+<text x="24" y="554" font-size="4.8" fill="#2F2A24">病是另一种：眼里看见靶外的箭，胸里那支还在靶心——两样都在，他信后者。</text>
+<text x="24" y="572" font-size="5.0" fill="#4A5C55">「病病」不是治病，是认病：把「自以为知」当成病来盯，才不染这个病。</text>
+<line x1="24" y1="588" x2="338" y2="588" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="596" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="611" font-size="5.2" fill="#2F2A24" text-anchor="middle">病病者，以之为病也，非治之也，乃认之也。</text>
+<text x="190" y="624" font-size="4.7" fill="#4A5C55" text-anchor="middle">先认这一句「我可能报错了」，靶才回得来。</text>
+<line x1="20" y1="650" x2="360" y2="650" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="664" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">《说文》曰：病，疾加也。</text>
+<text x="20" y="696" font-size="8.4" fill="#2F2A24">病者，目中见靶外之箭，胸中箭犹在靶。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、病病：把它当病，是唯一的治法」</i><b>一个报靶的人</b>读图一句：《说文》曰：病，疾加也。</figcaption>
+</figure>
+<h2 id="八专题对位本章与第一三十三四十七四十八六十五七十章的六条接线">八、专题对位：本章与第一、三十三、四十七、四十八、六十五、七十章的六条接线</h2>
+<p><strong>一、与第一章：观妙与观徼。</strong></p>
+<p>「不知知」是执徼——把一个边界当成了全部。<strong>「知不知」是留着那个未观到的妙。</strong></p>
+<p><strong>二、与第三十三章：「自知者明」。</strong></p>
+<p>自知是明，自知其不知是更高的明。<strong>本章是那一句的落实。</strong></p>
+<p><strong>三、与第四十七章：「其知弥少」。</strong></p>
+<p>向外搜得越多，越以为知道。<strong>那是「不知知」的加速器。</strong></p>
+<p><strong>四、与第四十八章：「为道日损」。</strong></p>
+<p>损的就是那些「报错的靶」。<strong>损到「无为」，是损到不再报错。</strong></p>
+<p><strong>五、与第六十五章：「知」与「智」。</strong></p>
+<p>那一章说「智多」是国之贼。<strong>本章说「不知知」是病。两个是对同一件事的两种说法：智多，是因为靶报错了还一直报。</strong></p>
+<p><strong>六、与第七十章：「夫唯无知」。</strong></p>
+<p>上一章说世人缺那一格；本章说：缺不可怕，可怕的是不知道自己缺。</p>
+<hr />
+<h2 id="九模型对位一支箭一张靶一个报靶的人">九、模型对位：一支箭、一张靶、一个报靶的人</h2>
+<p><strong>第一，一支箭。</strong> 「知」从矢——它必须是射出去的，不是一个放在脑子里的东西。</p>
+<p><strong>第二，一张靶。</strong> 靶在那儿，不由你说。<strong>这是「知」可验的全部理由。</strong></p>
+<p><strong>第三，一个报靶的人。</strong> 「知」从口——报，是这件事的最后一环。</p>
+<p><strong>报靶的人有三种：</strong></p>
+<p><strong>不报的（不知）——他还没射；</strong><br />
+<strong>照实报的（知不知）——他说：偏了；</strong><br />
+<strong>报错的（不知知）——他把靶画在箭落的地方。</strong></p>
+<p><strong>第三种最危险，因为他此后每一箭都「中」。</strong></p>
+<p>一句分辨：箭要射出去，靶在那儿不动，报的人只有一个诚实的选择。</p>
+<hr />
+<h2 id="十与第一至七十章的闭环">十、与第一至七十章的闭环</h2>
+<p>一：观妙——知不知，是留着妙那一半。</p>
+<p>二：不尚贤——不以「多知」为贤。</p>
+<p>三：不贵难得之货——不贵「知道得多」。</p>
+<p>四：道冲而用之——冲是虚，虚才装得下「不知」。</p>
+<p>五：天地不仁——天不替人报靶。</p>
+<p>六：谷神不死——那个源不靠「知」维持。</p>
+<p>七：天长地久——久，是因为不争。</p>
+<p>八：上善若水——水往低处，知也往低处。</p>
+<p>九：持而盈之——知盈则溢。</p>
+<p>十：载营魄抱一——抱一，是不分那两支箭。</p>
+<p>十一：虚位——虚位才容得下「不知」。</p>
+<p>十二：五色令人目盲——见闻多则盲。</p>
+<p>十三：宠辱若惊——报错靶的人，最怕人看靶。</p>
+<p>十四：夷希微——不可见，故不可尽知。</p>
+<p>十五：深不可识——那一章的「不可识」，本章的「知不知」。</p>
+<p>十六：致虚守静——静才看得见靶。</p>
+<p>十七：太上不知有之——最好的人不被知，也不自以为了解人。</p>
+<p>十八：大道废有仁义——「知」的繁盛，是道的衰。</p>
+<p>十九：绝圣弃智——弃的是报错的靶。</p>
+<p>二十：绝学无忧——绝学，是绝那种「越学越确定」的学。</p>
+<p>二十一：孔德之容——德的样子，是「唯道是从」。</p>
+<p>二十二：曲则全——曲，是承认自己弯。</p>
+<p>二十三：希言自然——话少，靶才清。</p>
+<p>二十四：企者不立——踮着脚的人，站不住。</p>
+<p>二十五：有物混成——混成，是不分别。</p>
+<p>二十六：重为轻根——静为躁君，知亦然。</p>
+<p>二十七：善行无辙迹——不留痕，也不留「我知」的痕。</p>
+<p>二十八：知其雄守其雌——知道，但守在不知那一头。</p>
+<p>二十九：天下神器——不可执，也不可「知定」。</p>
+<p>三十：物壮则老——知壮则病。</p>
+<p>三十一：兵者不祥——争胜之知最不祥。</p>
+<p>三十二：知止——知止，就是知不知。</p>
+<p>三十三：自知者明——本章的直接上游。</p>
+<p>三十四：弗为主——不为主，也不去主别人的知。</p>
+<p>三十五：执大象——执那道刻线。</p>
+<p>三十六：微明——明在微处。</p>
+<p>三十七：守无为——无为，是无「必知」。</p>
+<p>三十八：上德不德——有德的人不觉得自己有德。</p>
+<p>三十九：昔之得一者——得一，是得那一根。</p>
+<p>四十：反者道之动——反，所以难行。</p>
+<p>四十一：大器免成——不必成「博学」那个器。</p>
+<p>四十二：冲气以为和——知多则气不和。</p>
+<p>四十三：至柔驰骋——至柔能入无间，知不能。</p>
+<p>四十四：知足知止——知止，就是知不知。</p>
+<p>四十五：大成若缺——留着那个缺。</p>
+<p>四十六：知足之足——知不足才是足。</p>
+<p>四十七：不见而明——不靠搜。</p>
+<p>四十八：为道日损——损的是错靶。</p>
+<p>四十九：无常心——不以自己的知为心。</p>
+<p>五十：善摄生——不多知，是摄生。</p>
+<p>五十一：玄德——生而不有，也不「知而有」。</p>
+<p>五十二：知子守母——守母，是守那一格。</p>
+<p>五十三：盗夸——多知而炫，是盗夸。</p>
+<p>五十四：善建不拔——建在「不知」上，拔不动。</p>
+<p>五十五：含德之厚——赤子不知而厚。</p>
+<p>五十六：玄同——挫锐解纷，不辩。</p>
+<p>五十七：以正治国——正是那道线。</p>
+<p>五十八：闷闷——闷闷的人不多说。</p>
+<p>五十九：啬——少报一句，也是啬。</p>
+<p>六十：两不相伤——不去「知定」别人。</p>
+<p>六十一：大者宜为下——被褐是下。</p>
+<p>六十二：万物之奥——奥是最低那个角。</p>
+<p>六十三：图难于易——易处下手。</p>
+<p>六十四：辅而不塑——不塑别人的知。</p>
+<p>六十五：不打光——不照人，就是不逼人「知」。</p>
+<p>六十六：善下之——被褐是善下。</p>
+<p>六十七：三宝——儉，是不多说。</p>
+<p>六十八：不武——不耀那个「知」。</p>
+<p>六十九：为客——不敢为主，也不敢「主」道理。</p>
+<p>七十：怀玉——玉揣着，是因为靶还没确认。</p>
+<hr />
+<h2 id="十一儒道校准-5">十一、儒道校准</h2>
+<p>这一章有一句几乎完全对应的儒家话，而且极短：</p>
+<p><strong>《论语·为政》：</strong></p>
+<p><strong>「知之为知之，不知为不知，是知也。」</strong></p>
+<p><strong>——知道的就说知道，不知道的就说不知道，这就是「知」。</strong></p>
+<p><strong>这句话是孔子对子路说的。子路好勇，也好强不知以为知。</strong></p>
+<p><strong>把两句放在一起，差别只有一处，却极有意思：</strong></p>
+<p><strong>孔子把「承认不知」定义为</strong> 「知」<strong>。</strong><br />
+<strong>老子把「承认不知」定义为</strong> 「上」<strong>。</strong></p>
+<p><strong>一个说：这是聪明。</strong><br />
+<strong>一个说：这是上等。</strong></p>
+<p><strong>方向差一点点：一个还在这条线上（智），一个已经越过这条线（上）。</strong></p>
+<p><strong>而更值得注意的是：孔子也说过一句更狠的：</strong></p>
+<p><strong>《论语·述而》：</strong> 「盖有不知而作之者，我无是也。」</p>
+<p><strong>——有那种不知道却去创作的人，我不是。</strong></p>
+<p><strong>「不知而作」——这四个字，正是「不知知」。</strong></p>
+<p><strong>所以「不知知，病也」这一句，孔子会同意的。</strong></p>
+<p><strong>两家在这一章几乎没有分歧。</strong></p>
+<p><strong>真正的分歧在「怎么治」：</strong></p>
+<p><strong>孔子的治法是「学」——不知就去学，学了就知。</strong><br />
+<strong>老子的治法是「病病」——不学也可以，但要一直把它当病。</strong></p>
+<p><strong>这两个治法，对应两种对人的判断：</strong></p>
+<p><strong>孔子认为「不知」是</strong> 可以补上的<strong>——有教，有学，有问。</strong><br />
+<strong>老子认为「不知」是</strong> 补不完的<strong>——边界永远在，所以只能守着。</strong></p>
+<p><strong>这里要挡一手：</strong> 不能说老子「反对学习」。<strong>他写了五千言，还在「强」着被人写。他反对的是「学成之后以为自己知道」这件事，不是反对学。</strong></p>
+<p><strong>再挡一手：</strong> 也不能说孔子「以为人能全知」。《论语·子路》「君子于其所不知，盖阙如也」——<strong>对自己不知道的，就空着。</strong>「阙如」两个字，就是「知不知」的儒家做法。</p>
+<p><strong>最后要挡的是：</strong> 这一章不能被读成「谦虚使人进步」这类鸡汤。<strong>「知不知」不是态度，是一个动作：走过去看靶。</strong></p>
+<hr />
+<h2 id="十二避坑要点-6">十二、避坑要点</h2>
+<p><strong>一、把「知不知」读成「谦虚」。</strong></p>
+<p>谦虚是姿态，知不知是动作。<strong>得走过去看靶，才叫知不知。</strong></p>
+<p><strong>二、把「知」读成「脑子里有个东西」。</strong></p>
+<p>知从矢从口——是箭射中了、报了一声。<strong>知是可验的。</strong></p>
+<p><strong>三、把「病」读成「缺点」。</strong></p>
+<p>《说文》「病，疾加也」。<strong>这是加重了的，不是可以放着的。</strong></p>
+<p><strong>四、把「病病」读成「讨厌病」。</strong></p>
+<p>是「以病为病」——把它当成病来对待。<strong>认，是唯一能进得去的药。</strong></p>
+<p><strong>五、把「圣人不病」读成「圣人全知」。</strong></p>
+<p>上一句刚说「知不知，尚矣」——<strong>上等的人也知道自己不知道。圣人和常人的差别在报靶准不准，不在知道多少。</strong></p>
+<p><strong>六、把「尚」读成「崇尚」。</strong></p>
+<p>尚与「上」通。<strong>这是分级，不是表彰。</strong></p>
+<p><strong>七、把这一章读成「不懂装懂」四个字。</strong></p>
+<p>「不懂装懂」还承认有个「懂」；<strong>「不知知」是连靶都重画了——不是装，是真信。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+知从矢从口：射中了，报靶那一声才叫知。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+没中还报中，不是轻责，是一句诊断。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+病病：把「自以为知」当病防着，才不病。</p>
+</blockquote>
+<h2 id="十三本章结语-7">十三、本章结语</h2>
+<p><strong>这一章只有十四个字，说的是一个动作：看靶。</strong></p>
+<p><strong>「知」从矢从口——箭射出去，中不中，靶在那儿，不由你说。</strong></p>
+<p><strong>所以「知」不是「我脑子里有」，是「我这一箭中了」。</strong></p>
+<p><strong>「知不知」——走过去看，箭在靶外，他说：偏了。这是上等。</strong></p>
+<p><strong>「不知知」——走过去看，箭在靶外，他说：中了。</strong></p>
+<p><strong>这不是撒谎。撒谎的人知道自己在撒。</strong></p>
+<p><strong>这是那个「病」：他真的看见了靶外那支箭，但脑子里那支还在靶上。</strong></p>
+<p><strong>而《说文》「病，疾加也」——疾是起点，病是加重。</strong></p>
+<p><strong>加重之后，下一步就是照着错靶调箭。</strong></p>
+<p><strong>春秋末年有一个人把这套做到了极处：邓析。</strong></p>
+<p><strong>「以非为是，以是为非，是非无度」——他能替任何一方把话说圆。</strong></p>
+<p><strong>所以他把靶画在箭落的地方。</strong></p>
+<p><strong>此后每一箭都中。</strong></p>
+<p><strong>郑国执政杀了他，却用了他的《竹刑》——人杀了，东西留下了。</strong></p>
+<p><strong>这一章给的治法只有一条：「病病」。</strong></p>
+<p><strong>把这件事当成病。</strong></p>
+<p><strong>认了，药才进得去；不认，什么药都进不去。</strong></p>
+<hr />
+<h2 id="本章金句-70">本章金句</h2>
+<p align="center">
+知不知，尚矣；不知知，病也。
+</p>
+<p align="center">
+知从矢从口：箭出而中，报之于口。
+</p>
+<p align="center">
+故知者，命中之事，非胸中之有。
+</p>
+<p align="center">
+靶在彼，不由我说；
+</p>
+<p align="center">
+走过去看，箭在靶外，曰：偏矣——此为上等。
+</p>
+<p align="center">
+走过去看，箭在靶外，曰：中矣——此为病。
+</p>
+<p align="center">
+非诳也。诳者自知其诳；
+</p>
+<p align="center">
+病者，目中见靶外之箭，胸中箭犹在靶。
+</p>
+<p align="center">
+《说文》曰：病，疾加也。
+</p>
+<p align="center">
+疾者始，病者加；加之不已，则依错靶而调箭。
+</p>
+<p align="center">
+圣人不病，以其病病，是以不病。
+</p>
+<p align="center">
+病病者，以之为病也，非治之也，乃认之也。
+</p>
+<p align="center">
+认则药入，不认则百药皆隔。
+</p>
+<p align="center">
+不知者犹可问，不知知者无门；
+</p>
+<p align="center">
+故其位在「不知」之下，不在其上。
+</p>
+<p align="center">
+邓析以非为是，以是为非，是非无度；
+</p>
+<p align="center">
+是把靶画在箭落之处，此后箭箭皆中。
+</p>
+<p align="center">
+郑人杀之而用其竹刑——
+</p>
+<p align="center">
+人亡而术存，病乃传于众手。
+</p>
+<p align="center">
+故曰：知之为知之，不知为不知，是知也；
+</p>
+<p align="center">
+此孔子之「智」；
+</p>
+<p align="center">
+知不知，尚矣，此老子之「上」。
+</p>
+<p align="center">
+一在线上，一越线外；
+</p>
+<p align="center">
+其始同，其守异。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>射中了报靶那一声，才叫知。</td></tr>
+<tr class="even"><td>行</td><td>今天把自己没中那一箭，如实报出来。</td></tr>
+<tr class="odd"><td>归</td><td>病病：把「自以为知」当病防。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-70">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>七十章讲：大道简易，难在世人不肯以道为则；本章进一步追问病根：世人的病根，藏在自己的认知里面。</p>
+<p>世人最大的迷惑，是分不清两种知：</p>
+<p>一种是自知其有所不知，收敛自己的认知边界，不妄自铺张、不强行定义万物，这是合于天道虚静的知（妙、阳）；</p>
+<p>另一种是把自己不知道、没有证到的东西，当成已经确知的定论，以有限的见闻去框定无穷大道，这就是认知之病（徼、阴）。</p>
+<p>这一章承接上古“则天”的义理：天不妄显，四时有序，不把自身强加于万物；体道之人效法这个天则，明白人的认知本有边界，不逞己知。</p>
+<p>七十章区分了「知」和「则」；本章告诉我们：就算是“知”，也存在真伪、高下之别。</p>
+<p>真正的行道，不只是听懂大道，更要时时觉察自己认知的边界，不陷入“自以为知”的妄念。</p>
+<p>一句话终极总纲：</p>
+<p>知晓自己有所不知，这份自知是很高明的；</p>
+<p>明明不知道，却自以为知晓，这是认知上的沉疴。</p>
+<p>圣人之所以没有这种认知之病，是因为他把“自以为知”当成需要警惕的疾患，时时警省，因此不会染上此病。</p>
+<p>时代语境：春秋游士、辩者、智者，多以博闻善辩、无所不知为荣，争相输出主张、裁断是非，用一套人为的认知框架去改造天下。老子反过来说，认知的最高修养，是看见自身认知的局限，不妄用己知。这同样是“与物反矣”：世人以多知夸耀为贵，道人以知止、知无知为上。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>知不知，尚矣</p>
+<p>知：此处是体认、觉知。</p>
+<p>不知：不是一无所知，是自知边界，明白在大道面前，人的见闻、思辨有不可跨越的局限；不强行用分别之知去穷尽“玄之又玄”的道。</p>
+<p>尚：上，高、尊。不是世俗的博学之高，是认知修养层面的高。</p>
+<p>这一句，是观妙的起点：懂得留白、存虚，不把自己的认知当成全部真相，契合“无”的虚性。对照第十一章杯喻，虚空方能容物；认知上留这份“不知”的余地，才不会被固有的成见锁死。</p>
+<p>不知知，病也</p>
+<p>第一个不知：客观上没有证知、没有看清、没有体察。</p>
+<p>第二个知：主观上认定自己已经知晓，形成固化的见解、定论。</p>
+<p>病：疾患、偏弊，不是小病，是认知上的遮蔽。一旦落入“不知而自以为知”，就会执着自己的成见，向外去裁断、改造、争辩，背离无为。</p>
+<p>这正是世人读经、处世最常见的病：拿片面见闻、一己立场，当成大道本身。</p>
+<p>圣人不病，以其病病，是以不病</p>
+<p>病病：前一个“病”是动词，以……为病，警惕、厌避这个疾患；后一个“病”，就是“不知而自以为知”的认知遮蔽。</p>
+<p>圣人不是天生什么都知道，他和常人一样有认知边界；差别在于，圣人恒常警省，把“自以为知”当成隐患，时时觉察、勘破，所以不会陷入这种遮蔽。</p>
+<p>承接七十章：很多人哪怕听懂了“则天法道”的道理，依然会落入此病——拿着自己理解出来的“道”，去评判一切，这就是不知知之病。</p>
+<p><strong>全书81章体系联动锚点</strong></p>
+<p>第一章：常无欲以观其妙。能安于“不知”的边界，才可以入妙；执着必知，困在徼的分别之中。</p>
+<blockquote>
+<p><strong>编校按</strong>：此处「常无欲以观其妙」为原稿连读，存旧。本书分读：常「无」，欲以观其妙；常「有」，欲以观其徼。</p>
+</blockquote>
+<p>二十章：我独泊兮其未兆，和光同尘，不持显见之知炫耀。</p>
+<p>四十七章：不出户知天下，重点不是向外见闻，是不依靠向外搜集信息形成偏执认知。</p>
+<p>六十五章：与物反矣。世人尚智、尚多知；道者知止、知其不知。</p>
+<p>七十章：承接“知我者希”，很多人只是浅层字面之知，落入“不知知”的病。</p>
+<p>六十七–六十九章：兵道之中，轻敌本质就是“不知知”——不知对方虚实，自以为胜，正是此病，对应“祸莫大于轻敌”。</p>
+<p>八十一章：为而不争。自知边界，不持己知去强争是非，是不争的内在根基。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章承接上一章“则天法道”的修行标尺，向内建立认知的戒规。</p>
+<p>人的认知本是有限的，最高的认知修养，是看见这份有限，安于有所不知，不强行把一切纳入自己的理解框架。</p>
+<p>“不知而自以为知”，是根深蒂固的遮蔽：成见由此而生，争辩、妄为、轻慢、轻敌，全部由此萌发。</p>
+<p>圣人的修持，不是获得全知，而是建立持续的觉察：始终把“自以为知”当作需要提防的病根，时时自省勘破。</p>
+<p>这是从明理（知我）走向以身为则（则我）必经的关口：懂得守住认知的虚空边界，不被自己的见解困住，方能长久顺承天则，行于大道。</p>
+<p>继续融合解读</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本，见第一节。<br />
+〔三〕字书：《说文解字》「知，词也，从口从矢」「病，疾加也」「疾，病也」，见第四至第六节。「病」从疒丙声，「疒」象倚著之形。<br />
+〔四〕史证：《左传·定公九年》「郑驷歂杀邓析，而用其竹刑」；《吕氏春秋·离谓》邓析「以非为是，以是为非，是非无度」及「大狱一衣，小狱襦裤」。见第二节。<br />
+〔五〕儒道对读：《论语·为政》「知之为知之，不知为不知，是知也」、《论语·述而》「盖有不知而作之者，我无是也」、《论语·子路》「君子于其所不知，盖阙如也」、《论语·里仁》「君子病无能焉」。见第七节、第十一节。<br />
+〔六〕内证：参本书第一章（观妙观徼）、第三十三章（自知者明）、第四十七章（其知弥少）、第四十八章（为道日损）、第六十五章（智多）、第七十章（夫唯无知）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

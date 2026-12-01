@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十五章｜食税</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch74.html" data-next="ch76.html"><h1 id="第七十五章食税">第七十五章｜食税</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第二十四章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+民之饥，以其上食税之多，是以饥。
+</p>
+<p align="center">
+民之难治，以其上之有为，是以难治。
+</p>
+<p align="center">
+民之轻死，以其上求生之厚，是以轻死。
+</p>
+<p align="center">
+夫唯无以生为者，是贤于贵生。
+</p>
+<hr />
+<h2 id="本章导读-74">本章导读</h2>
+<p>这一章有一个字，把「民之难治」的病根反过来了。</p>
+<p><strong>「治」，《说文》「治，水。出东莱曲城阳丘山，南入海。」</strong></p>
+<p><strong>「治」的本义是一条河的名字。</strong></p>
+<p><strong>由河引申为「治水」，再由治水引申为「治理」。</strong></p>
+<p><strong>所以「治」这个字，从一开始就是</strong> 治水<strong>——不是管人。</strong></p>
+<p><strong>而治水的道理，人人都懂：水不能堵，只能疏。</strong></p>
+<p><strong>你筑堤，水就涨；堤越高，水越凶。</strong></p>
+<p><strong>所以「民之难治」四个字，若按字的本义读，是一个反讽：</strong></p>
+<p><strong>百姓为什么「难治」？因为你在「治」他——用堵的办法。</strong></p>
+<p><strong>而《老子》帛书本作「民之不治」，通行本作「民之难治」。</strong></p>
+<p><strong>一字之差，分量不同：「难治」是「难」，「不治」是「根本治不了」。</strong></p>
+<p><strong>「以其上之有为」——「有为」是什么？就是筑堤。</strong></p>
+<p>第二个字，是「饥」。</p>
+<p><strong>《说文》有两个字，古人不混用：</strong></p>
+<p><strong>「飢，饿也。」——肚子空。</strong><br />
+<strong>「饑，谷不熟为饑。」——年成不好。</strong></p>
+<p><strong>「飢」是人祸，「饑」是天灾。</strong></p>
+<p><strong>本章用的是「飢」。</strong></p>
+<p><strong>老子不说「民之饑」（荒年），说「民之飢」（肚子空）——</strong></p>
+<p><strong>他不给天灾留位置。</strong></p>
+<p>第三个，是「贤」。</p>
+<p><strong>《说文》「贤，多才也。从贝臾声。」</strong></p>
+<p><strong>从「贝」——「贤」这个字，本义与「财」有关。</strong></p>
+<p><strong>而本章「是贤于贵生」，用「贤」作「胜过」。</strong></p>
+<p><strong>也就是说，老子用了一个「从贝」的字，来比较两种活法，然后说：那个不给自己加厚的，更「贤」。</strong></p>
+<p><strong>在「财」这个字根上，他把账算反了。</strong></p>
+<p>一句分辨：治是治水，饥是肚子空，贤是从贝的字却用来算反账。</p>
+<hr />
+<h2 id="本章章指-32">本章章指</h2>
+<p>百姓之所以遭受饥荒，是因为在上者收取赋税太多，因此陷于饥困。百姓之所以难以治理，是因为在上者多所妄为、强作兴造，因此难以安定治理。百姓之所以铤而走险、轻于赴死，是因为在上者过分厚养自身、奢求奉养，因此民众不再畏惧死亡。所以，那不刻意厚养自身、不以奢厚求生为要务的人，远比一味看重、厚养自身的人，更合于大道。</p>
+<hr />
+<h2 id="本章原文-74">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+民之饥，以其上食税之多，是以饥。民之难治，以其上之有为，是以难治。民之轻死，以其上求生之厚，是以轻死。夫唯无以生为者，是贤于贵生。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「民之飢者，以其上食稅之多也，是以飢。民之不治者，以其上之有以為也，是以不治。民之輕死者，以其上求生生之厚也，是以輕死。夫唯無以生為者，是賢於貴生也。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书两处异文要紧：一、「民之不治」，通行作「民之难治」——「不治」是「治不了」，「难治」是「难」；二、「求生生之厚」，通行作「求生之厚」，帛书重一「生」字。此外帛书多「者」「也」，是先秦判断句常式。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>民之饥，以其上食税之多——「飢」是肚子空，「饑」才是年成不好；本章用的是飢。</td></tr>
+<tr class="even"><td>用</td><td>民之难治，以其上之有为；民之轻死，以其上求生之厚。</td></tr>
+<tr class="odd"><td>落</td><td>夫唯无以生为者，是贤于贵生——贤从贝，用一个价钱字来算这笔账。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：老子不给天灾留位置：肚子空，是人祸。</p>
+<h2 id="一位置上一章讲不能杀本章讲不必杀">一、位置：上一章讲不能杀，本章讲不必杀</h2>
+<p>第七十四章说：杀人这活儿不归你，你代班，斧头砍你的手。</p>
+<p><strong>本章接着往上游走一步：为什么会有那么多人「该杀」？</strong></p>
+<p><strong>答案在三句「以其上」里。</strong></p>
+<p><strong>「以其上食税之多」「以其上之有为」「以其上求生之厚」——</strong></p>
+<p><strong>三句的主语，都不是「民」。</strong></p>
+<p><strong>这是《老子》全书最集中的一次归因转换：</strong></p>
+<p><strong>七十二章说「民不畏威」，威是上给的；</strong><br />
+<strong>七十四章说「民不畏死」，死是上拿来吓人的；</strong><br />
+<strong>本章说「民之轻死」，轻死是上逼出来的。</strong></p>
+<p><strong>三步连读，是一条完整的因果链：</strong></p>
+<p><strong>上厚取 → 民饥 → 民轻死 → 刑无效 → 上更重刑 → 民更轻死。</strong></p>
+<p><strong>而这条链的起点，是「厚」这个字。</strong></p>
+<p><strong>注意「厚」：本章三次说「上」，三个动词，都是往上加：</strong></p>
+<p><strong>食税之「多」、有为、求生之「厚」。</strong></p>
+<p><strong>多、为、厚——三个字，同一个动作：加。</strong></p>
+<p>一句分辨：三句「以其上」，主语都不在民——这是全书最集中的一次归因转换。</p>
+<hr />
+<h2 id="二本章依托的社会背景二吾犹不足">二、本章依托的社会背景：二，吾犹不足</h2>
+<p>「民之饥，以其上食税之多」——这句话在《论语》里有一个现场。</p>
+<p><strong>《论语·颜渊》：</strong></p>
+<p><strong>「哀公问于有若曰：『年饥，用不足，如之何？』」</strong></p>
+<p><strong>——年成不好，用度不够，怎么办？</strong></p>
+<p><strong>有若答：「盍彻乎？」</strong></p>
+<p><strong>「彻」，是十取一的税制。</strong></p>
+<p><strong>哀公说：「二，吾犹不足，如之何其彻也？」</strong></p>
+<p><strong>——收两成我都不够，怎么还能收一成？</strong></p>
+<p><strong>有若答了那句极重的话：</strong></p>
+<p><strong>「百姓足，君孰与不足？百姓不足，君孰与足？」</strong></p>
+<p><strong>——百姓够了，您怎么会不够？百姓不够，您怎么会够？</strong></p>
+<p><strong>这段对话极短，但把本章的头一句说尽了：</strong></p>
+<p><strong>「二，吾犹不足」——就是「食税之多」。</strong></p>
+<p><strong>「年饥」——就是「民之飢」。</strong></p>
+<p><strong>而「用不足」三个字，是「上」的自我叙述：我不是贪，我是不够用。</strong></p>
+<p><strong>而「不够用」这件事，从来没有上限——因为「用」是上者自己定的。</strong></p>
+<p><strong>同一件事，《左传·哀公十一年》还有一次，说话的人是孔子。</strong></p>
+<p><strong>季孙想按田亩加征赋税，派冉有去问孔子。</strong></p>
+<p><strong>孔子先推说不知道；问了三次，最后私下跟冉有说：</strong></p>
+<p><strong>「君子之行也，度于礼，施取其厚，事举其中，敛从其薄。」</strong></p>
+<p><strong>——君子办事，按礼来定分寸：给出去的要厚，用力要适中，</strong> 收进来的要从薄<strong>。</strong></p>
+<p><strong>接着一句更狠：</strong></p>
+<p><strong>「若不度于礼，而贪冒无厌，则虽以田赋，将又不足。」</strong></p>
+<p><strong>——若不按礼，贪而无厌，那么即使加了田赋，还是会不够。</strong></p>
+<p><strong>「贪冒无厌」四个字，和本章的「求生之厚」是一件事。</strong></p>
+<p><strong>而「虽以田赋，将又不足」这七个字，是本节的判词：</strong></p>
+<p><strong>加征不会解决「不足」——因为「不足」不是一个数目，是一个方向。</strong></p>
+<p><strong>方向朝外，加多少都不够。</strong></p>
+<p>一句分辨：「二，吾犹不足」不是贪，是「不够用」；而「不够用」从来没有上限。</p>
+<hr />
+<h2 id="三核心词专释七组一张表-3">三、核心词专释：七组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>饥（飢）</td>
+<td>《说文》「饿也」</td>
+<td>肚子空</td>
+<td>人祸，不是荒年（饑）</td>
+</tr>
+<tr class="even">
+<td>治</td>
+<td>《说文》「治，水。出东莱……」</td>
+<td>一条河</td>
+<td>治水，不是管人</td>
+</tr>
+<tr class="odd">
+<td>有为</td>
+<td>上之妄作</td>
+<td>筑堤</td>
+<td>层层加堵</td>
+</tr>
+<tr class="even">
+<td>厚</td>
+<td>《说文》「厚，山陵之厚也」</td>
+<td>加厚</td>
+<td>上者三个动作的共同方向</td>
+</tr>
+<tr class="odd">
+<td>贵</td>
+<td>《说文》「物不贱也」从贝</td>
+<td>价钱</td>
+<td>给命标价</td>
+</tr>
+<tr class="even">
+<td>贤</td>
+<td>《说文》「多才也」从贝</td>
+<td>与财有关</td>
+<td>作「胜」用，算反账</td>
+</tr>
+<tr class="odd">
+<td>无以生为</td>
+<td>—</td>
+<td>不为自己厚养</td>
+<td>全章落点</td>
+</tr>
+</tbody>
+</table></div>
+<p>七字里，「饥」「治」「贤」「贵」四个要单独展开。</p>
+<hr />
+<h2 id="四饥肚子空不是年成不好">四、饥：肚子空，不是年成不好</h2>
+<p>「民之饥，以其上食税之多，是以饥。」</p>
+<p><strong>古书里「饥」是两个字，不能混。</strong></p>
+<p><strong>「飢」，《说文》「饿也。从食几声。」——肚子空。</strong><br />
+<strong>「饑」，《说文》「谷不熟为饑。」——年成不好。</strong></p>
+<p><strong>前者是人祸，后者是天灾。</strong></p>
+<p><strong>本章用的是「飢」。</strong></p>
+<p><strong>这一层极要紧：老子不说「民之饑」——不说荒年。</strong></p>
+<p><strong>他把天灾这个变量拿掉了。</strong></p>
+<p><strong>因为若说「饑」，责任在天；说「飢」，责任在人。</strong></p>
+<p><strong>而本章紧接着就给了那个「人」：「以其上食税之多」。</strong></p>
+<p><strong>所以这一句的完整意思是：</strong></p>
+<p><strong>百姓的肚子空，不是因为天，是因为上面收得太多。</strong></p>
+<p><strong>「多」这个字是全句的重点。</strong></p>
+<p><strong>老子没有说「食税」是恶——税本身不是恶，是「多」是恶。</strong></p>
+<p><strong>「多」是一个相对词：多相对于什么？相对于「够」。</strong></p>
+<p><strong>而「够」的标准在谁手里？在「上」手里。</strong></p>
+<p><strong>所以「多」这件事，永远无法从「上」的口中说出来——</strong></p>
+<p><strong>哀公说的那句「二，吾犹不足」，就是证明：从他的账本看，二不多。</strong></p>
+<p><strong>从百姓的碗看，二就是多。</strong></p>
+<p><strong>两本账，永远对不上。</strong></p>
+<p>一句分辨：饥是肚子空，不是荒年；「多」的标准在上者账本里，永远不多。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="75" data-stem="ch75a-yi-zhi-kong-wan">
+<svg viewBox="0 0 380 750" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="同是饿，一个字归天，一个字归人" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="750" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 五 章 · 飢</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只空碗</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">民之饥，以其上食税之多，是以饥。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">飢，《说文》「饿也」——肚子空；饑，《说文》「谷不熟」——年成不好。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">本章用的是飢：老子不给天灾留位置。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、饑：谷不熟，账在天上</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="286" x2="330" y2="286" stroke="#2F2A24" stroke-width="1"/>
+<line x1="44" y1="266" x2="160" y2="264" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="44" y1="273" x2="160" y2="271" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="44" y1="280" x2="160" y2="278" stroke="#DCCBB0" stroke-width="0.7"/>
+<path d="M76,284 Q84,256 102,254 Q120,256 134,282" stroke="#2F2A24" stroke-width="1.3" fill="none"/>
+<line x1="96" y1="258" x2="82" y2="246" stroke="#2F2A24" stroke-width="1"/>
+<line x1="110" y1="254" x2="116" y2="240" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="136" cy="282" rx="7" ry="4" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="228" y1="284" x2="228" y2="214" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="228" y1="236" x2="212" y2="226" stroke="#2F2A24" stroke-width="1"/>
+<line x1="228" y1="224" x2="244" y2="214" stroke="#2F2A24" stroke-width="1"/>
+<path d="M228,214 q-6,-14 0,-22 q6,8 0,22" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="272" y="224" font-size="4.5" fill="#A2503B">饑：谷不熟</text>
+<text x="272" y="236" font-size="4.5" fill="#6E6459">穗是空的</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">饑是天灾：年成不好，怨不到人身上</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、飢：肚子空，账在人身上</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="504" x2="330" y2="504" stroke="#2F2A24" stroke-width="1"/>
+<path d="M64,440 Q92,496 120,440" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="62" y1="440" x2="122" y2="440" stroke="#2F2A24" stroke-width="1.3"/>
+<ellipse cx="92" cy="440" rx="30" ry="5" fill="none" stroke="#B9A98F" stroke-width="0.6" stroke-dasharray="2 2"/>
+<text x="92" y="486" font-size="4.5" fill="#6E6459" text-anchor="middle">碗里什么也没有</text>
+<path d="M224,412 L286,412 L276,478 L234,478 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M224,412 q31,-22 62,0" fill="#DED2B8" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="228" y1="426" x2="282" y2="426" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="232" y1="440" x2="278" y2="440" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="236" y1="454" x2="274" y2="454" stroke="#B9A98F" stroke-width="0.6"/>
+<text x="255" y="450" font-size="4.5" fill="#A2503B" text-anchor="middle">食税之多</text>
+<path d="M126,462 Q168,448 220,428" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="220,428 208,426 212,436" fill="#A2503B"/>
+<text x="166" y="474" font-size="4.2" fill="#A2503B">取之于下</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">碗是空的，斗是满的：这一空一满，都在人的账上</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">《说文》「飢，饿也」，肚子空；「饑，谷不熟」，年成不好——两个字从来不混。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">老子不说「民之饑」，说「民之飢」：他把天灾这个变量拿掉了。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">天灾不在账上，账上只有人。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">民之饥，以其上食税之多，是以饥。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">饿，不是天给的。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">民之饥，以其上食税之多，是以饥。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">飢者，《说文》曰「饿也」，腹空也；饑者，「谷不熟」也。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、饥：肚子空，不是年成不好」</i><b>一只空碗</b>读图一句：民之饥，以其上食税之多，是以饥。</figcaption>
+</figure>
+<h2 id="五治这个字本来是一条河">五、治：这个字本来是一条河</h2>
+<p>「民之难治，以其上之有为，是以难治。」</p>
+<p><strong>「治」，《说文》「治，水。出东莱曲城阳丘山，南入海。」</strong></p>
+<p><strong>它先是一条河的名字。</strong></p>
+<p><strong>由河到「治水」，由治水到「治理」——这条引申链，是汉语里最重要的一条隐喻链。</strong></p>
+<p><strong>所以「治」这个字的核心，不是「管」，是</strong> 疏<strong>。</strong></p>
+<p><strong>治水的人都知道：水不能堵。</strong></p>
+<p><strong>你筑一道堤，水涨一寸；你筑十道堤，水找一个缺口。</strong></p>
+<p><strong>而「以其上之有为」——「有为」就是筑堤。</strong></p>
+<p><strong>上一层政令，是一道堤；一次徭役，是一道堤；一回变改法度，又是一道堤。</strong></p>
+<p><strong>百姓被一层层围住，水就没了去处。</strong></p>
+<p><strong>水没有去处，只有两个反应：要么漫过去，要么从底下钻出去。</strong></p>
+<p><strong>漫过去是乱，钻出去是逃。</strong></p>
+<p><strong>而这两种，在「上」的账本上都记作「难治」。</strong></p>
+<p><strong>妙在帛书作「民之不治」。</strong></p>
+<p><strong>「不治」两个字，比「难治」更狠：不是难，是根本治不了。</strong></p>
+<p><strong>因为治不了的原因，就在「治」这个动作本身：你在堵。</strong></p>
+<p><strong>这一层还接上了全书另一条线：第八章「上善若水」，第六十六章「江海所以能为百谷王者，以其善下之」。</strong></p>
+<p><strong>老子全书讲水，讲的都是「水的走法」；本章讲「治」，讲的还是水的走法。</strong></p>
+<p><strong>一个治水的人，不会去怪水。</strong></p>
+<p>一句分辨：治是治水，不是管人；水没有去处，只有漫过去或钻出去。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="75" data-stem="ch75b-yi-tiao-he">
+<svg viewBox="0 0 380 742" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="治本来是水名：治水的要诀是疏，不是堵" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="742" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 五 章 · 治</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条河</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">民之难治，以其上之有为，是以难治。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">治，《说文》「治，水。出东莱曲城阳丘山，南入海」——它先是一条河的名字。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">由河到治水，由治水到治理：治这个字的核心，不是管，是疏。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、一条河：它自己会走</text>
+<rect x="26" y="162" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M40,236 Q120,228 200,236 Q280,244 340,238" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M40,274 Q120,266 200,274 Q280,282 340,276" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M46,255 q18,6 36,0 q18,-6 36,0 q18,6 36,0 q18,-6 36,0 q18,6 36,0 q18,-6 36,0 q18,6 36,0 q18,-6 36,0" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<polygon points="332,254 322,249 322,259" fill="#4A5C55"/>
+<text x="190" y="208" font-size="4.5" fill="#6E6459" text-anchor="middle">水在两岸之间，自己往下走</text>
+<text x="190" y="326" font-size="4.6" fill="#4A5C55" text-anchor="middle">治者，水名：一条河不需要人来管它</text>
+<text x="24" y="350" font-size="4.8" fill="#4A5C55">二、筑堤：堵一次，水就找一次缝</text>
+<rect x="26" y="362" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M40,418 Q190,410 340,420" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M40,478 Q190,470 340,480" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M46,440 q20,6 40,0 q20,-6 40,0 q20,6 40,0 q20,-6 40,0 q20,6 40,0" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<text x="64" y="456" font-size="4.2" fill="#4A5C55">水涨上来了</text>
+<rect x="108" y="424" width="13" height="56" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<rect x="174" y="424" width="13" height="52" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<rect x="240" y="424" width="13" height="48" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<path d="M120,422 Q134,396 152,414" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="152,418 144,408 158,406" fill="#A2503B"/>
+<text x="196" y="396" font-size="4.2" fill="#A2503B">漫过去：乱</text>
+<path d="M178,480 Q192,502 214,488" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="214,490 202,484 206,498" fill="#A2503B"/>
+<text x="196" y="510" font-size="4.2" fill="#A2503B" text-anchor="middle">钻出去：逃</text>
+<text x="258" y="446" font-size="4.2" fill="#6E6459">一层政令</text>
+<text x="258" y="458" font-size="4.2" fill="#6E6459">一道堤</text>
+<text x="190" y="530" font-size="4.6" fill="#4A5C55" text-anchor="middle">堵得越多，水越要找缝：堵出来的难，不叫难治</text>
+<text x="24" y="554" font-size="4.8" fill="#2F2A24">帛书作「民之不治」：不是难，是根本治不了——因为病根就在「治」这个动作上。</text>
+<text x="24" y="570" font-size="4.8" fill="#2F2A24">一个治水的人，不会去怪水。</text>
+<text x="24" y="588" font-size="5.0" fill="#4A5C55">水没有去处，只有两个反应：要么漫过去，要么从底下钻出去。</text>
+<line x1="24" y1="606" x2="338" y2="606" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="614" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="629" font-size="5.2" fill="#2F2A24" text-anchor="middle">民之难治，以其上之有为，是以难治。</text>
+<text x="190" y="642" font-size="4.7" fill="#4A5C55" text-anchor="middle">难治者，堵之所致也。</text>
+<line x1="20" y1="670" x2="360" y2="670" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="684" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">民之难治，以其上之有为，是以难治。</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">治者，《说文》曰「治，水，出东莱曲城阳丘山，南入海」——本为水名。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、治：这个字本来是一条河」</i><b>一条河</b>读图一句：民之难治，以其上之有为，是以难治。</figcaption>
+</figure>
+<h2 id="六求生之厚给养加厚给命加价">六、求生之厚：给养加厚，给命加价</h2>
+<p>「民之轻死，以其上求生之厚，是以轻死。」</p>
+<p><strong>这一句里有两个动作，方向相同，都是「加」。</strong></p>
+<p><strong>「厚」，《说文》「厚，山陵之厚也。从厂。」——本义是山陵的厚度。</strong></p>
+<p><strong>所以「厚」是一个具体的量：堆起来有多高。</strong></p>
+<p><strong>「求生之厚」，就是把「生」这件事堆厚：吃要厚、住要厚、用要厚、面子要厚。</strong></p>
+<p><strong>而上一章（第七十二章）已经说过「贵」：</strong></p>
+<p><strong>「贵」，《说文》「物不贱也。从贝」——贵是价钱。</strong></p>
+<p><strong>所以本章最后一句的「贵生」，是</strong> 给命标价<strong>。</strong></p>
+<p><strong>「求生之厚」是加量，「贵生」是抬价。</strong></p>
+<p><strong>一个把日子堆高，一个把自己的命标贵。</strong></p>
+<p><strong>这两件事合起来，就是「上」的全部活法。</strong></p>
+<p><strong>而代价在哪？下一句没说，因为它不用说：</strong></p>
+<p><strong>堆高的那一头，是空下去的另一头。</strong></p>
+<p><strong>《孟子·梁惠王上》把这个画面画出来了：</strong></p>
+<p><strong>「庖有肥肉，厩有肥马，民有饥色，野有饿莩，此率兽而食人也。」</strong></p>
+<p><strong>——厨房里有肥肉，马厩里有肥马，百姓脸上有饥色，野外有饿死的人。这是领着野兽来吃人。</strong></p>
+<p><strong>「肥」与「饥」，是同一头猪的两头。</strong></p>
+<p><strong>孟子用了「率兽食人」四个字，比任何算术都准：</strong></p>
+<p><strong>你不是在收税，你是在用兽的胃口吃人。</strong></p>
+<p><strong>而「民之轻死」这四个字，就长在这个画面上：</strong></p>
+<p><strong>当活着比死更费劲，死就不算威胁了。</strong></p>
+<p><strong>第七十四章说「民不畏死，奈何以死惧之」——本章给出了那个「不畏」的来源。</strong></p>
+<p>一句分辨：厚是加量，贵是抬价；肥的那一头，就是饥的那一头。</p>
+<hr />
+<h2 id="七贤于贵生一个从贝的字算了一笔反账">七、贤于贵生：一个从「贝」的字，算了一笔反账</h2>
+<p>「夫唯无以生为者，是贤于贵生。」</p>
+<p><strong>「贤」，《说文》「贤，多才也。从贝臾声。」</strong></p>
+<p><strong>从「贝」——这个字的本义，与「财」有关。</strong></p>
+<p><strong>段玉裁注这一条时说，「才」字各本或作「财」，两说并存。</strong></p>
+<p><strong>无论如何，「贤」的字根里有「贝」，是可以肯定的。</strong></p>
+<p><strong>而「贤」在先秦有一个极常见的用法：作「胜」讲。</strong></p>
+<p><strong>「贤于」就是「胜过」。</strong></p>
+<p><strong>所以这一句的字面是：</strong></p>
+<p><strong>「不为自己厚养的人，胜过给自己命标价的人。」</strong></p>
+<p><strong>而妙在「贤」这个字从贝。</strong></p>
+<p><strong>用「一个从贝的字」来比较两种活法，等于把账本摊开：</strong></p>
+<p><strong>一种活法，是把「生」当资产，越厚越好，越贵越好；</strong></p>
+<p><strong>另一种活法，是不把「生」当资产。</strong></p>
+<p><strong>而老子说：第二种更「贤」。</strong></p>
+<p><strong>这是在一个以「贝」为字根的字上，把账算反了。</strong></p>
+<p><strong>「无以生为」四个字要读准：不是「不要活」。</strong></p>
+<p><strong>是「不拿『生』当一件事去经营」。</strong></p>
+<p><strong>「为」这个字，在这里是「经营」「谋」的意思。</strong></p>
+<p><strong>所以「无以生为」＝「不把养生当成一桩事业」。</strong></p>
+<p><strong>这一层极重要，因为它挡住了两种误读：</strong></p>
+<p><strong>一、不是苦行。老子没有叫你饿着。</strong></p>
+<p><strong>二、不是不要命。老子刚说完「上求生之厚」是病根——他反对的是「厚」，不是「生」。</strong></p>
+<p><strong>他不反对活，他反对「经营活」。</strong></p>
+<p><strong>而这两个字的分别，在「为」上：</strong></p>
+<p><strong>活着，是「生」；把活着当事业去经营，是「为生」。</strong></p>
+<p><strong>前者是自然，后者是项目。</strong></p>
+<p>一句分辨：贤从贝，却用来算反账；老子不反对活，反对把活当成一桩事业。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="75" data-stem="ch75c-yi-gan-cheng">
+<svg viewBox="0 0 380 742" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两个从贝的字：一个算账，一个算反账" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="742" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 五 章 · 贤</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一杆秤</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">夫唯无以生为者，是贤于贵生。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">厚是加量，贵是抬价：贵从贝，贤也从贝。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">老子用一个从贝的字，比较两种活法——在贝的字根上把账算反了。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、一头堆高，一头空落</text>
+<rect x="26" y="162" width="328" height="156" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="274" x2="330" y2="274" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="72" y1="248" x2="308" y2="218" stroke="#2F2A24" stroke-width="2.2"/>
+<polygon points="182,230 192,231 187,270" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="72" y1="248" x2="54" y2="258" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="72" y1="248" x2="90" y2="258" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M52,258 Q72,280 92,258" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="60.0" y="258" width="24" height="9" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="62.0" y="248" width="20" height="9" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="64.0" y="238" width="16" height="9" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="40" y="294" font-size="4.2" fill="#A2503B">求生之厚：往上堆</text>
+<line x1="308" y1="218" x2="292" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="308" y1="218" x2="324" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M290,234 Q308,256 326,234" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="308" y="270" font-size="4.2" fill="#6E6459" text-anchor="middle">民之飢：空下去</text>
+<text x="190" y="334" font-size="4.6" fill="#4A5C55" text-anchor="middle">堆高其一端，空落其另一端：肥与飢，一豕之两头</text>
+<text x="24" y="358" font-size="4.8" fill="#4A5C55">二、同一杆秤，反过来称一次</text>
+<rect x="26" y="370" width="328" height="156" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="486" x2="330" y2="486" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="72" y1="458" x2="308" y2="428" stroke="#2F2A24" stroke-width="2.2"/>
+<polygon points="182,440 192,441 187,480" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="72" y1="458" x2="54" y2="468" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="72" y1="458" x2="90" y2="468" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M52,468 Q72,490 92,468" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="40" y="508" font-size="4.2" fill="#4A5C55">无以生为：空着</text>
+<line x1="308" y1="428" x2="292" y2="444" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="308" y1="428" x2="324" y2="444" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M290,444 Q308,466 326,444" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="296" y="430" width="24" height="15" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="303" cy="435" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<text x="308" y="480" font-size="4.2" fill="#A2503B" text-anchor="middle">贵生：给命标价</text>
+<text x="190" y="510" font-size="4.5" fill="#4A5C55" text-anchor="middle">贤：从贝而作「胜」用——空的那头，胜了</text>
+<text x="190" y="542" font-size="4.6" fill="#4A5C55" text-anchor="middle">不反对活，反对把活当成一桩事业</text>
+<text x="24" y="566" font-size="4.8" fill="#2F2A24">「无以生为」不是不要活，是不拿「生」当一件事去经营：活着是自然，经营活是项目。</text>
+<text x="24" y="582" font-size="4.8" fill="#2F2A24">所以这一句不劝人饿着，也不劝人轻生——它反对的是「厚」，不是「生」。</text>
+<text x="24" y="600" font-size="5.0" fill="#4A5C55">于贝之字根上，算了一笔反账。</text>
+<line x1="24" y1="618" x2="338" y2="618" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="626" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="641" font-size="5.2" fill="#2F2A24" text-anchor="middle">夫唯无以生为者，是贤于贵生。</text>
+<text x="190" y="654" font-size="4.7" fill="#4A5C55" text-anchor="middle">生者自然也，为生者项目也。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">夫唯无以生为者，是贤于贵生。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">贤者，《说文》曰「多才也」，从贝——本与财相关。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、贤于贵生：一个从「贝」的字，算了一笔反账」</i><b>一杆秤</b>读图一句：夫唯无以生为者，是贤于贵生。</figcaption>
+</figure>
+<h2 id="八专题对位本章与第八十一三十二四十四十八五十九六十六六十七七十二七十三七十四八十一章的十二条接线">八、专题对位：本章与第八、十一、三十二、四十、四十八、五十九、六十六、六十七、七十二、七十三、七十四、八十一章的十二条接线</h2>
+<p><strong>一、与第八章：上善若水。</strong></p>
+<p>治是治水。<strong>水性的治，是疏，不是堵。</strong></p>
+<p><strong>二、与第十一章：无之以为用。</strong></p>
+<p>给民生留虚位。<strong>留虚位，就是不筑那么多堤。</strong></p>
+<p><strong>三、与第三十二章：知止。</strong></p>
+<p>「多」的反面是「止」。<strong>知止，就是知道「够」在哪儿。</strong></p>
+<p><strong>四、与第四十章：反者道之动。</strong></p>
+<p>上者越想「厚」，下者越「薄」。<strong>这是全书最直白的一次「反」。</strong></p>
+<p><strong>五、与第四十八章：为道日损。</strong></p>
+<p>本章的三个「上」，全是「益」；<strong>损，就是把这三个「益」减掉。</strong></p>
+<p><strong>六、与第五十九章：啬。</strong></p>
+<p>「啬」是收。<strong>「敛从其薄」四个字，是「啬」在税上的落地。</strong></p>
+<p><strong>七、与第六十六章：善下之。</strong></p>
+<p>下，是不往上堆。<strong>「厚」是往上堆。</strong></p>
+<p><strong>八、与第六十七章：三宝之儉。</strong></p>
+<p>儉是「约」，是绳缠束。<strong>不厚取，就是把自己束住。</strong></p>
+<p><strong>九、与第七十二章：无厌其所生。</strong></p>
+<p>「厌」是压。<strong>食税之多，正是「厌其所生」。</strong></p>
+<p><strong>十、与第七十三章：勇于敢则杀。</strong></p>
+<p>「有为」是最大的勇于敢——<strong>因为它一次动，动的是万人。</strong></p>
+<p><strong>十一、与第七十四章：民不畏死。</strong></p>
+<p>那一章问「奈何以死惧之」，本章答「以其上求生之厚」。</p>
+<p><strong>十二、与第八十一章：利而不害。</strong></p>
+<p>不夺民生以自厚，就是「不害」；不多取，就是「不争」。</p>
+<hr />
+<h2 id="九模型对位一只空碗一条河一杆秤">九、模型对位：一只空碗、一条河、一杆秤</h2>
+<p><strong>第一，一只空碗。</strong> 飢，是肚子空。<strong>空是人祸，不是天灾。</strong></p>
+<p><strong>第二，一条河。</strong> 治，本义是水名。<strong>治水不堵，堵则漫。</strong></p>
+<p><strong>第三，一杆秤。</strong> 贤从贝，贵从贝。<strong>两个从贝的字，一个算账，一个算反账。</strong></p>
+<p><strong>三样合起来，是一件事：</strong></p>
+<p><strong>碗空，是因为上面把水拦住了；水被拦住，是因为上面在算账；而算的那本账，字根是「贝」。</strong></p>
+<p>一句分辨：碗、河、秤——三样东西，一条因果。</p>
+<hr />
+<h2 id="十与第一至七十四章的闭环">十、与第一至七十四章的闭环</h2>
+<p>一：观妙——妙在「够」那个点上，不在「多」上。</p>
+<p>二：不尚贤——「贤」在本章被重新定义：不以厚生为贤。</p>
+<p>三：不贵难得之货——「贵」从贝，本章把「贵生」也归到这一类。</p>
+<p>四：道冲——冲是空，空才容得下民的生。</p>
+<p>五：天地不仁——天不偏爱，也不多取。</p>
+<p>六：谷神不死——谷是空处，空才不死。</p>
+<p>七：天长地久——久，因为不多取。</p>
+<p>八：上善若水——水不争；治水不堵。</p>
+<p>九：持而盈之——盈则溢；厚则薄。</p>
+<p>十：载营魄抱一——抱一，是不把「生」分成「我的」和「别人的」。</p>
+<p>十一：虚位——留虚位，就是不筑那么多堤。</p>
+<p>十二：五色令人目盲——厚的开端，是「看见好的」。</p>
+<p>十三：宠辱若惊——怕不足的人，才拼命加厚。</p>
+<p>十四：夷希微——那条「够」的线，看不见。</p>
+<p>十五：深不可识——不可识，所以不敢说自己「不够用」。</p>
+<p>十六：致虚守静——静，才听得见碗空的声音。</p>
+<p>十七：太上不知有之——最好的在上者，人不知他在收多少。</p>
+<p>十八：大道废有仁义——「敛从其薄」变成美德时，说明「薄」已经很少见。</p>
+<p>十九：绝圣弃智——弃的是「我会算账」的自信。</p>
+<p>二十：绝学无忧——不学怎么加征。</p>
+<p>二十一：孔德之容——德的样子，是「唯道是从」。</p>
+<p>二十二：曲则全——曲，是不硬撑那个「厚」。</p>
+<p>二十三：希言自然——少说，也少取。</p>
+<p>二十四：企者不立——踮脚去够那个「厚」，站不住。</p>
+<p>二十五：有物混成——混成，是不划「我的」「你的」。</p>
+<p>二十六：重为轻根——重是根；厚是轻。</p>
+<p>二十七：善行无辙迹——不留痕，因为不多取。</p>
+<p>二十八：知其雄守其雌——知雄而守雌，就是不往上堆。</p>
+<p>二十九：天下神器——不可执；「厚」就是执。</p>
+<p>三十：物壮则老——厚到极处就是薄。</p>
+<p>三十一：兵者不祥——兵是最大的「多取」。</p>
+<p>三十二：知止——知止，就是知道「够」。</p>
+<p>三十三：自知者明——明，是看见自己那本账偏了。</p>
+<p>三十四：弗为主——不为主，就不去定「够」的标准。</p>
+<p>三十五：执大象——执那道刻线，不执自己的账本。</p>
+<p>三十六：微明——明在微处；「够」也在微处。</p>
+<p>三十七：守无为——无为，是不加那三个「多」。</p>
+<p>三十八：上德不德——不以为自己有德，就不敢说自己「不够用」。</p>
+<p>三十九：昔之得一者——一，是那条唯一的线。</p>
+<p>四十：反者道之动——反，是上厚则下薄。</p>
+<p>四十一：大器免成——不必成那个「厚生」的器。</p>
+<p>四十二：冲气以为和——冲是空，和是有余。</p>
+<p>四十三：至柔驰骋——至柔能入无间，因为不硬堵。</p>
+<p>四十四：知足知止——知足，是不再加。</p>
+<p>四十五：大成若缺——留着缺，就是留余。</p>
+<p>四十六：知足之足——知足之足，是「够」这个字在人心里落地。</p>
+<p>四十七：不见而明——不见，才看得见碗空。</p>
+<p>四十八：为道日损——损，是把三个「多」减掉。</p>
+<p>四十九：无常心——不以自己的「用度」为心。</p>
+<p>五十：善摄生——善摄生的人，不把生当事业。</p>
+<p>五十一：玄德——生而不有：连生都不占有，何况厚养。</p>
+<p>五十二：知子守母——守母，是守那个「够」。</p>
+<p>五十三：盗夸——「食税之多」到极处，就是盗夸。</p>
+<p>五十四：善建不拔——建在薄处，拔不动。</p>
+<p>五十五：含德之厚——这个「厚」是德厚，不是食厚。</p>
+<p>五十六：玄同——挫锐解纷，是不让「多」聚成尖。</p>
+<p>五十七：以正治国——正是那道线；「多」是越线。</p>
+<p>五十八：闷闷——闷闷的政，收得少，也不显。</p>
+<p>五十九：啬——啬是收，也是「敛从其薄」。</p>
+<p>六十：两不相伤——不多取，就不伤。</p>
+<p>六十一：大者宜为下——下，是把自己的份额放低。</p>
+<p>六十二：万物之奥——奥是最低那个角。</p>
+<p>六十三：图难于易——「多」起于一成两成。</p>
+<p>六十四：辅而不塑——辅是托，不是抽。</p>
+<p>六十五：不打光——不照人，就是不把人照成「该交的」。</p>
+<p>六十六：善下之——下，是不往上堆。</p>
+<p>六十七：三宝——儉，是不厚取。</p>
+<p>六十八：不武——戈在手，脚不动，就是不伸手。</p>
+<p>六十九：为客——不为客而为主，就是「多取」。</p>
+<p>七十：怀玉——被褐是不厚其外。</p>
+<p>七十一：病病——「孰知其故」，是知道自己算不清那本账。</p>
+<p>七十二：不厌——不厌其所生，本章正是它的病根说明。</p>
+<p>七十三：天网——疏而不失；厚取的人，账也在网里。</p>
+<p>七十四：司杀——你代班杀的那些人，是这一章逼出来的。</p>
+<hr />
+<h2 id="十一儒道校准-6">十一、儒道校准</h2>
+<p>这一章里，孔子和孟子都上过场，而且说的是同一件事。</p>
+<p><strong>先说孔子。</strong></p>
+<p><strong>「敛从其薄」四个字（《左传·哀公十一年》），是他的税制主张。</strong></p>
+<p><strong>而《论语·八佾》「礼，与其奢也，宁俭」——是他的用度主张。</strong></p>
+<p><strong>一进一出，两面都薄。</strong></p>
+<p><strong>所以「俭」这件事，儒道是通的。</strong></p>
+<p><strong>分野在</strong> 为什么薄<strong>：</strong></p>
+<p><strong>儒家说：厚取则民困，民困则君危——因果落在</strong> 国<strong>上。</strong><br />
+<strong>老子说：厚取则民轻死，民轻死则刑无效——因果落在</strong> 生<strong>上。</strong></p>
+<p><strong>一个算的是「社稷」，一个算的是「肚子」。</strong></p>
+<p><strong>再说孟子。</strong></p>
+<p><strong>「庖有肥肉，厩有肥马，民有饥色，野有饿莩，此率兽而食人也。」</strong></p>
+<p><strong>这句话的力道，比本章还重。</strong></p>
+<p><strong>老子只说「食税之多」，孟子直接说「率兽食人」——</strong></p>
+<p><strong>老子在算账，孟子在骂。</strong></p>
+<p><strong>而两家用的是同一个字：飢。</strong></p>
+<p><strong>「民有饥色」——孟子也不说「饑」。</strong></p>
+<p><strong>两个人都把天灾从账上划掉了。</strong></p>
+<p><strong>这里要挡一手：</strong> 老子不是反对税。</p>
+<p><strong>「食税之多」——恶在「多」，不在「税」。</strong></p>
+<p><strong>若老子反税，他不会写「以其上食税之多」，他会写「以其上食税」。</strong></p>
+<p><strong>加一个「多」，是精确的刀。</strong></p>
+<p><strong>再挡一手：</strong> 本章也不是「均贫富」的主张。</p>
+<p><strong>老子没有说「把厚的分给薄的」，他说的是「上不要加厚」。</strong></p>
+<p><strong>这两件事差别极大：</strong></p>
+<p><strong>均贫富要动别人的手；「上不多取」只动自己的手。</strong></p>
+<p><strong>老子一辈子只动自己的手。</strong></p>
+<p><strong>最后一条要挡：</strong> 也不能把「无以生为」读成「不顾生死」。</p>
+<p><strong>「无以生为」是「不把生当事业去经营」，不是「不活了」。</strong></p>
+<p><strong>老子反对的是「经营」，不是「活着」。</strong></p>
+<p><strong>这一层若读错，整章就成了苦行论——而苦行也是「为生」的一种：</strong></p>
+<p><strong>把「不养」当成一桩事业，同样是经营。</strong></p>
+<p>一句分辨：儒道都主张薄，一个算社稷，一个算肚子；老子只动自己的手。</p>
+<hr />
+<h2 id="十二避坑要点-7">十二、避坑要点</h2>
+<p><strong>一、把「饥」读成「荒年」。</strong></p>
+<p>「飢」是肚子空，「饑」是谷不熟。<strong>本章用「飢」，老子不给天灾留位置。</strong></p>
+<p><strong>二、把「难治」读成「百姓刁」。</strong></p>
+<p>治本义是水名，引申为治水。<strong>百姓难治，因为你在堵。</strong></p>
+<p><strong>三、把「有为」读成「做事」。</strong></p>
+<p>「有为」在这里是「筑堤」：一层政令一道堤。</p>
+<p><strong>四、把「贵生」读成「爱惜生命」。</strong></p>
+<p>贵从贝，是价钱。<strong>「贵生」是给命标价。</strong></p>
+<p><strong>五、把「贤」读成「贤德」。</strong></p>
+<p>贤从贝，本与财有关，此处作「胜」。<strong>老子在一个从贝的字上，把账算反了。</strong></p>
+<p><strong>六、把「无以生为」读成「不要活」。</strong></p>
+<p>是不把养生当事业。<strong>苦行也是一种「为生」。</strong></p>
+<p><strong>七、把本章读成「均贫富」。</strong></p>
+<p>老子说的是「上不要加厚」，不是「把厚的分给薄的」。<strong>一个动自己的手，一个动别人的手。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+治本是一条河的名字：治水是疏，不是堵。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+民之难治，因为你在用堵的办法治他。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+肚子空，是人祸，不是天灾。</p>
+</blockquote>
+<h2 id="十三本章结语-8">十三、本章结语</h2>
+<p><strong>这一章有三句「以其上」。</strong></p>
+<p><strong>三句的主语，都不在民。</strong></p>
+<p><strong>「食税之多」「有为」「求生之厚」——三个动词，都是往上加。</strong></p>
+<p><strong>多、为、厚，同一个动作：加。</strong></p>
+<p><strong>而第一句「民之饥」，那个「饥」字值得单独停一下。</strong></p>
+<p><strong>古书里「飢」与「饑」不混用：「飢」是肚子空，「饑」是年成不好。</strong></p>
+<p><strong>本章用「飢」。</strong></p>
+<p><strong>老子不说荒年，只说肚子空——他把天灾从账上划掉了。</strong></p>
+<p><strong>而「多」这个字，是全句的刀。</strong></p>
+<p><strong>税不是恶，多才是恶。而「多」相对于「够」，那个「够」的标准，在「上」的账本里。</strong></p>
+<p><strong>哀公说「二，吾犹不足」——从他的账本看，二不多。</strong></p>
+<p><strong>从百姓的碗看，二就是多。</strong></p>
+<p><strong>两本账，永远对不上。</strong></p>
+<p><strong>第二句「民之难治」，那个「治」字更值得停。</strong></p>
+<p><strong>《说文》「治，水。出东莱曲城阳丘山，南入海。」——它先是一条河的名字。</strong></p>
+<p><strong>所以「治」的核心不是管，是疏。</strong></p>
+<p><strong>你筑一道堤，水涨一寸；你筑十道，水找一个缺口。</strong></p>
+<p><strong>帛书作「民之不治」——不是难，是根本治不了。</strong></p>
+<p><strong>因为治不了的原因，就在「治」这个动作：你在堵。</strong></p>
+<p><strong>第三句「求生之厚」，落在两个从贝的字上：</strong></p>
+<p><strong>「厚」是加量，「贵」是抬价。</strong></p>
+<p><strong>一个把日子堆高，一个把命标贵。</strong></p>
+<p><strong>而代价不必说：堆高的那一头，就是空下去的另一头。</strong></p>
+<p><strong>孟子把它画出来了：「庖有肥肉，厩有肥马，民有饥色，野有饿莩。」</strong></p>
+<p><strong>「肥」与「饥」，是同一头猪的两头。</strong></p>
+<p><strong>最后一句「贤于贵生」，妙在「贤」这个字从贝。</strong></p>
+<p><strong>老子用一个「与财有关」的字，比较两种活法，然后说：那个不给自己加厚的，更「贤」。</strong></p>
+<p><strong>在一个以贝为字根的字上，他把账算反了。</strong></p>
+<p><strong>而「无以生为」不是「不要活」。</strong></p>
+<p><strong>是不拿「生」当一桩事业去经营。</strong></p>
+<p><strong>活着，是「生」；把活着当事业，是「为生」。</strong></p>
+<p><strong>前者是自然，后者是项目。</strong></p>
+<hr />
+<h2 id="本章金句-74">本章金句</h2>
+<p align="center">
+民之饥，以其上食税之多，是以饥。
+</p>
+<p align="center">
+飢者，《说文》曰「饿也」，腹空也；饑者，「谷不熟」也。
+</p>
+<p align="center">
+老子言飢不言饑——天灾不在账上，账上只有人。
+</p>
+<p align="center">
+税非恶也，多则为恶；多者，对「够」而言。
+</p>
+<p align="center">
+而「够」之标准，在上者之账本中；
+</p>
+<p align="center">
+「二，吾犹不足」——从其账看，二不多；从民之碗看，二即多。
+</p>
+<p align="center">
+民之难治，以其上之有为，是以难治。
+</p>
+<p align="center">
+治者，《说文》曰「治，水，出东莱曲城阳丘山，南入海」——本为水名。
+</p>
+<p align="center">
+故治之要，非管也，疏也。
+</p>
+<p align="center">
+筑一堤，水涨一寸；筑十堤，水觅一隙。
+</p>
+<p align="center">
+帛书作「民之不治」——非难也，乃不可治也；
+</p>
+<p align="center">
+不可治之由，正在「治」之一字：堵也。
+</p>
+<p align="center">
+民之轻死，以其上求生之厚，是以轻死。
+</p>
+<p align="center">
+厚者，加量；贵者，抬价；贵从贝，价也。
+</p>
+<p align="center">
+堆高其一端，空落其另一端；
+</p>
+<p align="center">
+「庖有肥肉，厩有肥马，民有饥色」——肥与饥，一豕之两头。
+</p>
+<p align="center">
+夫唯无以生为者，是贤于贵生。
+</p>
+<p align="center">
+贤者，《说文》曰「多才也」，从贝——本与财相关。
+</p>
+<p align="center">
+老子取一从贝之字，较两种活法，而曰不加厚者贤：
+</p>
+<p align="center">
+于贝之字根上，算了一笔反账。
+</p>
+<p align="center">
+无以生为者，非不欲生也，不以生为事业也。
+</p>
+<p align="center">
+生者，自然也；为生者，项目也。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>治本是一条河的名字：治水是疏，不是堵。</td></tr>
+<tr class="even"><td>行</td><td>今天把一件堵着的事，改成疏。</td></tr>
+<tr class="odd"><td>归</td><td>肚子空，是人祸。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-74">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>七十四章讲，当民不畏死，死刑威慑便失去效用。本章继续向下追问：民何以不畏死、轻死？</p>
+<p>根源不在百姓本性顽劣，而在居上位者索取过重、奢养自厚、妄自兴作。在上者执着于厚养自身、增益己有，不断汲取下层的生机资粮，民生被持续压榨，生存根基日渐枯竭。当活下去的代价过于沉重，百姓便不再惜生，于是轻死犯难。</p>
+<p>这是则天思想在民生层面的落地：天道运化，取予有度、不耗竭生源；人君效法天则，当知俭、知止，不无限度索取。世人多以为，治国要积极有为、厚自奉养；老子反向点明：过多的有为、过重的索取，正是祸乱之源。真正高明的治者，不把“厚养自我”当成目标，不耗夺众生之生以奉一己之生。</p>
+<p>一句话终极总纲：</p>
+<p>百姓之所以遭受饥荒，是因为在上者收取赋税太多，因此陷于饥困。</p>
+<p>百姓之所以难以治理，是因为在上者多所妄为、强作兴造，因此难以安定治理。</p>
+<p>百姓之所以铤而走险、轻于赴死，是因为在上者过分厚养自身、奢求奉养，因此民众不再畏惧死亡。</p>
+<p>所以，那不刻意厚养自身、不以奢厚求生为要务的人，远比一味看重、厚养自身的人，更合于大道。</p>
+<p>时代语境：春秋晚期，列国赋税层层加码，统治者奢靡营建、频繁徭役、征战兴作，不断消耗民力。上层厚自奉养，底层生计凋敝。老子所见：在上者“贵生”，不断为自己谋求丰厚供养，代价就是掠夺万民的生机。生机被夺，民不聊生，自然轻死，严刑诛杀也无法管控。本章和七十四章互为表里：民轻死，不是喜欢作乱，是生存之路被挤占；此时再用刑杀，便是连续两层的妄为。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>民之饥，以其上食税之多，是以饥</p>
+<p>上：在上位的统治者。</p>
+<p>食税：取税以供自身用度、供养。</p>
+<p>税本身不是恶，但是“多”，就是过度汲取。执着于不断充盈自己所有（执有），不断抽取百姓赖以维生的资源。百姓本有的生存虚空余地被挤占，生机不足，于是饥荒生起。</p>
+<p>承接七十二章“无厌其所生”：厌，就是压榨、耗尽。食税过多，正是厌其所生。</p>
+<p>民之难治，以其上之有为，是以难治</p>
+<p>有为：此处不是一般的做事，是上位者依自己的意志、欲望，不断兴造、规制、征役、变改法度，强施加于百姓。属于向外扩张、强行改造万物的“勇于敢”。</p>
+<p>每一层额外的有为，都会给底层增添负担、束缚。百姓被层层政令、徭役裹挟，失其自然安和，因此愈发难以治理。</p>
+<p>对照七十三章勇于敢：上位者的有为，常常是自恃智识权柄，强行安排规划，逆百姓自然之生机。</p>
+<p>民之轻死，以其上求生之厚，是以轻死</p>
+<p>求生之厚：厚奉、厚养，千方百计追求丰厚的物质供养、安逸享乐，不断增益自身。上位者把自我生命的安逸丰厚当成第一目标，不断向外索取。</p>
+<p>当上层无休止以“厚生”为目标，搜刮资财，民生底线被击穿，活着变成一件极其艰难痛苦之事。两相比较，死亡反而不再可怖，于是民轻死，不惧刑诛。</p>
+<p>这就衔接七十四章“民不畏死”的源头：求生太厚，是因；民轻死，是果。</p>
+<p>夫唯无以生为者，是贤于贵生</p>
+<p>无以生为：不把厚养自身、奢靡奉生当成追逐的目标，不去耗费万民之力来增益一己之供养。不是不爱惜生命，是不向外攫取资源来厚奉自我。</p>
+<p>贵生：把自我厚养放在首位，向外追逐丰厚供养，执着于养护这一有形之身（徼、有）。</p>
+<p>贤：胜、高明，合于道。</p>
+<p>这一句是本章落脚点：行道者懂得守虚知止，不向外掠夺生机奉养自身，这种境界，远胜于执着厚养一己之身。</p>
+<p>对照前文「敬而不畏、勇于不敢」同属一套取舍范式：有贵生之本心，而不向外厚取以求生。</p>
+<p><strong>全书81章体系联动锚点</strong></p>
+<p>第一章：有无相生。贵生，执着有形供养之“有”；无以生为，守虚、不向外攫取。</p>
+<p>第十一章：无之以为用。给民生留出虚空余地、生存空间，生机方能持续发挥功用。</p>
+<p>六十五章：与物反矣。世人皆厚自贵生；道者不以厚生为追逐目标。</p>
+<p>六十七章：三宝之俭。不贪求厚养、不过度索取，正是俭德的体现。</p>
+<p>七十二章：无狎其所居，无厌其所生。本章是对“厌其所生”根源的阐释。</p>
+<p>七十四章：民不畏死。本章解释民不畏死、轻死从何而来，形成完整因果链条。</p>
+<p>七十三章：勇于敢则杀。厚取奢养、妄作兴造，都是上位者的勇于敢。</p>
+<p>八十一章：为而不争、利而不害。不夺民生以自厚，便是不害、不争。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章承接上一章对刑杀的反思，继续往根源处追索：民轻死、不畏刑威，病根不在民众，而在上位者的贪欲与妄为。</p>
+<p>上位者一味追求自身供养丰厚，不断重税、妄作，持续抽取底层的生机。百姓赖以生存的空间与资养被不断压缩，活下去已经万分艰难，自然不再畏惧死亡，于是轻死犯难。此时再动用杀伐威慑，就是错上加错的僭越妄为。</p>
+<p>则天的治理，效法天道：天道生生，却不为自己积蓄、厚养。体道的上位者明白“无以生为”的分寸：爱惜生命，但不掠夺他人生机来肥厚一己之身。守俭、知止，给万民留出生存的虚空余地，不耗竭生源，才是长久的治道。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。帛书作「民之不治」，通行作「民之难治」；帛书「求生生之厚」，通行作「求生之厚」，重一「生」字；帛书多「者」「也」。<br />
+〔三〕字书：《说文解字》「飢，饿也」「饑，谷不熟为饑」「治，水，出东莱曲城阳丘山，南入海」「厚，山陵之厚也」「贵，物不贱也，从贝」「贤，多才也，从贝臾声」，见第三至第七节。<br />
+〔四〕史证：《论语·颜渊》哀公「年饥，用不足」「二，吾犹不足」与有若「百姓足，君孰与不足」；《左传·哀公十一年》孔子「敛从其薄」「贪冒无厌，则虽以田赋，将又不足」。见第二节。<br />
+〔五〕儒道对读：《孟子·梁惠王上》「庖有肥肉，厩有肥马，民有饥色，野有饿莩，此率兽而食人也」、《论语·八佾》「礼，与其奢也，宁俭」。见第十一节。<br />
+〔六〕内证：参本书第八章（上善若水）、第十一章（虚位）、第三十二章（知止）、第五十九章（啬）、第六十六章（善下之）、第七十二章（无厌其所生）、第七十四章（民不畏死）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

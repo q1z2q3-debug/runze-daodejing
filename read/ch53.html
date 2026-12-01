@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十三章｜大道甚夷</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch52.html" data-next="ch54.html"><h1 id="第五十三章大道甚夷">第五十三章｜大道甚夷</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十三章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+使我介然有知，行于大道，唯施是畏。
+</p>
+<p align="center">
+大道甚夷，而人好径。
+</p>
+<p align="center">
+朝甚除，田甚芜，仓甚虚；
+</p>
+<p align="center">
+服文采，带利剑，厌饮食，财货有余；
+</p>
+<p align="center">
+是谓盗夸。非道也哉！
+</p>
+<hr />
+<h2 id="本章导读-52">本章导读</h2>
+<p>上一章讲一个人怎么收口、怎么归母；<strong>这一章把眼睛抬起来，看这个世道。</strong></p>
+<p><strong>而这一章最重要的三个字，本义全都比今天更狠：</strong></p>
+<p><strong>「径」，《说文》「步道也」——只能走人、走不了车的小路。</strong><br />
+<strong>「盗」，《说文》「私利物也」——羡慕人家那件器物，起了私心。</strong><br />
+<strong>「夸」，《说文》「奢也」——字形从大从亏：往大里说，说到亏空。</strong></p>
+<p><strong>所以「盗夸」不是「强盗夸口」，是：把公的东西说成自己的，再往大里说。</strong></p>
+<p><strong>而「径」这个字最刺人：那条捷径，窄到只容一个人过。</strong></p>
+<hr />
+<h2 id="本章章指-10">本章章指</h2>
+<p>倘若我真切有所体察认知，行走在大道之上，唯一要警惕的，就是偏离正道、斜行妄为。大道本是平坦安稳的，可世人偏偏喜欢去走那些抄近、取巧的邪曲小路。朝堂修治得富丽洁净，农田却荒芜不耕，粮仓空虚无储；上层之人身着华彩锦衣，身佩锋利宝剑，饱享珍馐美食，私藏财货绰绰有余。这种行径，就叫做盗夸，是背离大道的。</p>
+<h2 id="本章原文-52">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+使我介然有知，行于大道，唯施是畏。大道甚夷，而民好径。朝甚除，田甚芜，仓甚虚；服文采，带利剑，厌饮食，财货有余；是谓盗夸。非道也哉！</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：使我介有知，行于大道，唯他是畏。大道甚夷，民甚好径。朝甚除，田甚芜，仓甚虚；服文采，带利剑，厌食而赍财有余；是谓盗夺，非道也。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书「唯他是畏」，「他」读为「施」（邪行）。帛书作「民甚好径」，通行本作「而人好径」。帛书「厌食而赍财有余」「是谓盗夺」，通行本作「盗夸」；「夸」训「奢」，与「夺」义相足。「施」读 yí，通「迤」，斜行。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>大道甚夷，而民好径——「径」是步道，只走人走不了车。</td></tr>
+<tr class="even"><td>用</td><td>朝甚除，田甚芜，仓甚虚；而服文采、带利剑、厌饮食、财货有余。</td></tr>
+<tr class="odd"><td>落</td><td>是谓盗夸，非道也哉——盗是私利物，夸从大从亏：往大里说，说到亏空。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：把公的说成自己的，再往大里说。</p>
+<h2 id="一位置五十二章向内收本章向外看">一、位置：五十二章向内收，本章向外看</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。</p>
+<p><strong>十三章下来，全部功夫都在「一个人怎么退」。</strong></p>
+<p><strong>而本章第一次把舞台换成外面：一条路，和走路的人。</strong></p>
+<p><strong>所以本章是一把尺：前面所有的内修，到了这里，要拿到街上去量一量。</strong></p>
+<p>一句分辨：<strong>上一章量自己，本章量世道；同一把尺，先量里，再量外。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一座台一句什么才叫美">二、本章依托的社会背景：一座台，一句「什么才叫美」</h2>
+<p><strong>一、「朝甚除」的「除」，本义是台阶。</strong></p>
+<p><strong>《说文》「除，殿陛也」——殿前的台阶。</strong></p>
+<p><strong>所以这一句说的不是「朝堂很干净」，是「台阶修得很讲究」。</strong></p>
+<p><strong>那个时代最讲究的一样东西，正是台。</strong></p>
+<p><strong>《国语·楚语上》记：楚灵王作章华之台，与伍举一同登上去，问：美不美？</strong></p>
+<p><strong>伍举的回答，是先秦论「美」最硬的一段：</strong></p>
+<p><strong>「夫美也者，上下、内外、小大、远近皆无害焉，故曰美。」</strong></p>
+<p><strong>——什么叫美？上上下下、里里外外、大大小小、远远近近，都没有被损害，这才叫美。</strong></p>
+<p><strong>接着他说：若于目观则美，用于财用则匮，是聚民利以自封而瘠民也，胡美之为？</strong></p>
+<p><strong>——眼睛看着美，可财用因此亏空，这是聚民之利来肥自己、瘦百姓，算什么美？</strong></p>
+<p><strong>这一段与老子这一章，是同一个话：</strong></p>
+<p><strong>台阶修得越高，田就越荒；台越美，仓就越虚。</strong></p>
+<p><strong>二、「径」这个字，本义是一件很土的事实。</strong></p>
+<p><strong>《说文》「径，步道也」——只能步行的小路。</strong></p>
+<p><strong>古时路分等级：容得下车马的叫「道」，容不下车、只容人走的叫「径」。</strong></p>
+<p><strong>所以「好径」这两个字，不是抽象的「爱走捷径」，是一个很具体的画面：</strong></p>
+<p><strong>放着能通车的大路不走，偏去挤那条只容一个人过的小路。</strong></p>
+<p><strong>而小路的好处是：近。小路的坏处是：只有一个人过得去。</strong></p>
+<p><strong>这就是「私」的形状。</strong></p>
+<p><strong>三、还有那把剑。</strong></p>
+<p><strong>「带利剑」——春秋是青铜剑的时代。吴越之剑出土极精，剑身有暗纹，千年不锈。</strong></p>
+<p><strong>剑在那个时代不只是兵器，是身份的佩饰：一个人佩什么剑、剑有多长，都写着他的位置。</strong></p>
+<p>一句分辨：<strong>那个时代最体面的三样东西——高台、锦衣、利剑；老子一句「盗夸」，把三样一起归了案。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-8">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>介然</td>
+<td>分明、耿介</td>
+<td>不是博闻，是分明</td>
+</tr>
+<tr class="even">
+<td>施</td>
+<td>「旗貌」，通「迤」</td>
+<td>斜着走</td>
+</tr>
+<tr class="odd">
+<td>夷</td>
+<td>「平也」</td>
+<td>平坦、无奇</td>
+</tr>
+<tr class="even">
+<td>径</td>
+<td>「步道也」</td>
+<td>只容一人的小路</td>
+</tr>
+<tr class="odd">
+<td>除</td>
+<td>「殿陛也」</td>
+<td>台阶修得讲究</td>
+</tr>
+<tr class="even">
+<td>芜</td>
+<td>「秽也」</td>
+<td>田里长满荒草</td>
+</tr>
+<tr class="odd">
+<td>厌</td>
+<td>饱足</td>
+<td>吃到不想吃</td>
+</tr>
+<tr class="even">
+<td>盗</td>
+<td>「私利物也」</td>
+<td>把公的当自己的</td>
+</tr>
+<tr class="odd">
+<td>夸</td>
+<td>「奢也」，从大从亏</td>
+<td>往大里说，说到亏</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是最后两个字。</strong></p>
+<p><strong>「盗」训「私利物也」：从次从皿——羡慕人家那件器物。</strong></p>
+<p><strong>「夸」训「奢也」：字形从大从亏——往大里说，说到亏空。</strong></p>
+<p><strong>两个字合起来，是对一种人的全部判词：先起羡，再往大里说。</strong></p>
+<p>一句分辨：<strong>「盗」是羡人家的器，「夸」是大而亏；一个起于眼红，一个止于空。</strong></p>
+<hr />
+<h2 id="四使我介然有知这个介字是分明">四、使我介然有知：这个「介」字是「分明」</h2>
+<p><strong>「介」，《说文》「画也」——界划；引申为「介然」，分明、耿介。</strong></p>
+<p><strong>「介然有知」不是「知识很多」，是「分得清」：知道哪条是大路，哪条是小路。</strong></p>
+<p><strong>而这一句最要紧的是一个「使」字：使我——假如我。</strong></p>
+<p><strong>老子在这里罕见地用了一个假设句：如果我真有这么一点分明的知。</strong></p>
+<p><strong>这个语气很轻，也很重：轻，是它不像宣判；重，是它把整章的分量，压在一个「假如」上。</strong></p>
+<p>一句分辨：<strong>「介」是分得清；这一章不是骂人，是先把尺举起来，再说「假如我分得清」。</strong></p>
+<hr />
+<h2 id="五唯施是畏畏的不是危险是斜">五、唯施是畏：畏的不是危险，是斜</h2>
+<p><strong>「施」读 yí，通「迤」——斜行、偏出去。</strong></p>
+<p><strong>而「施」的本义是「旗貌」：旗子飘起来的样子。</strong></p>
+<p><strong>旗杆是直的，旗面是斜的；风一吹，那面旗就一直偏着。</strong></p>
+<p><strong>所以这个字，画的正是「偏」的样子：不是倒，是斜着飘。</strong></p>
+<p><strong>「唯施是畏」：走在大路上，唯一怕的，是斜出去。</strong></p>
+<p><strong>注意这一句怕的东西：不是强盗，不是猛兽，不是路断。</strong></p>
+<p><strong>怕的是自己那一点点偏。</strong></p>
+<p><strong>这一点非常要紧：全章对外批判之前，先对内立了一条戒——</strong></p>
+<p><strong>看世道之前，先看自己的脚有没有偏。</strong></p>
+<p>一句分辨：<strong>怕的不是路有坑，是脚有斜；坑看得见，斜看不见。</strong></p>
+<hr />
+<h2 id="六大道甚夷夷是平">六、大道甚夷：夷是「平」</h2>
+<p><strong>「夷」，《说文》「平也」——从大从弓。</strong></p>
+<p><strong>大路的样子，就是平：没有高低，没有转弯，没有一处需要你显本事。</strong></p>
+<p><strong>这也就是本章最不讨喜的地方：平的东西，不快。</strong></p>
+<p><strong>一条平路走起来，一天走三十里，明天还是三十里；它不给你惊喜。</strong></p>
+<p><strong>而人的心，是要惊喜的。</strong></p>
+<p>一句分辨：<strong>「夷」是平；平的东西最大的毛病，是不给人惊喜。</strong></p>
+<hr />
+<h2 id="七而人好径径是只容一人的路">七、而人好径：径是只容一人的路</h2>
+<p><strong>「径」，《说文》「步道也」——只容步行的小路。</strong></p>
+<p><strong>这一句是全章的枢纽，也是最容易被读浅的一句。</strong></p>
+<p><strong>「好径」不是「爱偷懒」，是「爱那条只有一个人过得去的路」。</strong></p>
+<p><strong>为什么爱它？因为它近；因为大路上人多。</strong></p>
+<p><strong>大路是公共的：谁都走得，谁都不快。小路是私的：只容一人，所以快，也只利一人。</strong></p>
+<p><strong>这就是「私」的全部形状：不是坏，是窄。</strong></p>
+<p><strong>而窄的路走多了，就成了窄的人。</strong></p>
+<p>一句分辨：<strong>「径」是步道：快，是因为窄；窄，是因为只打算一个人过。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="53" data-stem="ch53a-liang-tiao-lu">
+<svg viewBox="0 0 380 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="大道甚夷，而人好径：径是步道，窄到只容一个人过" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="606" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 三 章 · 路</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">两条路</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">大道甚夷，而人好径。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「夷」，《说文》「平也」；「径」，《说文》「步道也」——只能步行、容不下车的小路。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">古时路分等级：容得下车马的叫「道」，只容人走的叫「径」。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、大道：平、宽，谁都能走，谁也不快</text>
+<rect x="24" y="178" width="332" height="46" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="24" y1="189" x2="356" y2="189" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="24" y1="200" x2="356" y2="200" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="24" y1="211" x2="356" y2="211" stroke="#DCCBB0" stroke-width="0.45"/>
+<circle cx="70" cy="188" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="70" y1="191" x2="70" y2="202" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="130" cy="188" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="130" y1="191" x2="130" y2="202" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="200" cy="188" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="200" y1="191" x2="200" y2="202" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="268" cy="188" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="268" y1="191" x2="268" y2="202" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="320" cy="188" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="320" y1="191" x2="320" y2="202" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="190" y="168" font-size="4.6" fill="#4A5C55" text-anchor="middle">夷：没有高低，没有转弯，没有一处要你显本事</text>
+<text x="24" y="254" font-size="5.2" fill="#A2503B">二、小径：放着大道不走，偏去挤那一条</text>
+<rect x="24" y="294" width="332" height="46" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="24" y1="305" x2="356" y2="305" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="24" y1="316" x2="356" y2="316" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="24" y1="327" x2="356" y2="327" stroke="#DCCBB0" stroke-width="0.45"/>
+<path d="M40,268 L336,356" stroke="#A2503B" stroke-width="3.2" opacity="0.55"/>
+<path d="M40,268 L336,356" stroke="#A2503B" stroke-width="0.45"/>
+<circle cx="196" cy="300" r="3.4" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<line x1="196" y1="303" x2="196" y2="312" stroke="#A2503B" stroke-width="0.9"/>
+<text x="242" y="260" font-size="4.8" fill="#A2503B" text-anchor="middle">径：只容一人过</text>
+<line x1="242" y1="264" x2="242" y2="304" stroke="#A2503B" stroke-width="0.35" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="300" y="368" font-size="4.6" fill="#A2503B">快，是因为窄</text>
+<text x="300" y="378" font-size="4.5" fill="#6E6459">窄，是因为只打算</text>
+<text x="300" y="387" font-size="4.5" fill="#6E6459">一个人过</text>
+<text x="24" y="402" font-size="5.2" fill="#2F2A24">一条路宽不宽，看的不是石头，是走的人打算带几个一起走。</text>
+<text x="24" y="418" font-size="5.0" fill="#2F2A24">大道是公共的：谁都走得，谁都不快；小路是私的：只容一人，所以快，也只利一人。</text>
+<text x="24" y="434" font-size="5.2" fill="#4A5C55">窄的路走多了，就成了窄的人——这就是「私」的全部形状：不是坏，是窄。</text>
+<line x1="24" y1="452" x2="338" y2="452" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="460" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="476" font-size="6.0" fill="#2F2A24" text-anchor="middle">「径」是步道：快，是因为窄；</text>
+<text x="190" y="488" font-size="6.0" fill="#4A5C55" text-anchor="middle">窄，是因为只打算一个人过。</text>
+<line x1="20" y1="514" x2="360" y2="514" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="528" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="544" font-size="8.4" fill="#2F2A24">「径」是步道：快，是因为窄；窄，是因为只打算一个人过。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「七、而人好径：径是只容一人的路」</i><b>两条路</b>读图一句：「径」是步道：快，是因为窄；窄，是因为只打算一个人过。</figcaption>
+</figure>
+<h2 id="八朝甚除田甚芜仓甚虚三句话一个方向">八、朝甚除，田甚芜，仓甚虚：三句话，一个方向</h2>
+<p><strong>这三句是同一个动作的三处痕迹，方向完全一致：往上，往下，往空。</strong></p>
+<p><strong>「朝甚除」：台阶往上修。</strong><br />
+<strong>「田甚芜」：田往下荒。</strong><br />
+<strong>「仓甚虚」：仓往空走。</strong></p>
+<p><strong>一个社会的力气，是有数的：力气往台阶上使，田里就没有力气；田里没有力气，仓里就空。</strong></p>
+<p><strong>这不是道德问题，是算术问题。</strong></p>
+<p><strong>而这三句排在一起，还有一个更冷的意思：</strong></p>
+<p><strong>台阶和田，是同一年的两件事。你在修台阶的那一年，田在荒。</strong></p>
+<p>一句分辨：<strong>台阶越高，田越荒，仓越虚；这三句不是三件事，是一件事的三个刻度。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="53" data-stem="ch53b-yi-zuo-tai">
+<svg viewBox="0 0 380 476" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="朝甚除，田甚芜，仓甚虚：三句话，一件事的三个刻度" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="476" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 三 章 · 台</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一座台</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">朝甚除，田甚芜，仓甚虚。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「除」，《说文》「殿陛也」——不是朝堂很干净，是台阶修得很讲究。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">一个社会的力气是有数的：力气往台阶上使，田里就没有力气。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">同一年的两件事：台在修，田在荒</text>
+<line x1="24" y1="254" x2="130" y2="254" stroke="#2F2A24" stroke-width="1"/>
+<line x1="34" y1="254" x2="31" y2="240" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="34" y1="254" x2="37" y2="244" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="50" y1="254" x2="47" y2="234" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="50" y1="254" x2="53" y2="238" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="66" y1="254" x2="63" y2="240" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="66" y1="254" x2="69" y2="244" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="82" y1="254" x2="79" y2="234" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="82" y1="254" x2="85" y2="238" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="98" y1="254" x2="95" y2="240" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="98" y1="254" x2="101" y2="244" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="114" y1="254" x2="111" y2="234" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="114" y1="254" x2="117" y2="238" stroke="#4A5C55" stroke-width="0.7"/>
+<text x="74" y="268" font-size="5.0" fill="#4A5C55" text-anchor="middle">田甚芜</text>
+<text x="74" y="278" font-size="4.5" fill="#6E6459" text-anchor="middle">秽也：长满荒草</text>
+<rect x="146" y="230" width="48" height="24" fill="#F2EADA" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="194" y="206" width="48" height="48" fill="#F2EADA" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="242" y="182" width="48" height="72" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="194" y="176" font-size="5.0" fill="#A2503B" text-anchor="middle">朝甚除</text>
+<circle cx="248" cy="162" r="4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="248" y1="166" x2="248" y2="182" stroke="#2F2A24" stroke-width="1"/>
+<path d="M240,178 L248,170 L256,178" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="254" y1="168" x2="264" y2="184" stroke="#A2503B" stroke-width="0.8"/>
+<text x="326" y="174" font-size="5.0" fill="#A2503B" text-anchor="middle">仓甚虚</text>
+<rect x="300" y="192" width="52" height="62" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M296,192 L326,174 L356,192" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="306" y1="210" x2="346" y2="210" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="306" y1="222" x2="346" y2="222" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="306" y1="234" x2="346" y2="234" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 3"/>
+<text x="326" y="236" font-size="5.0" fill="#8A7E70" text-anchor="middle">空</text>
+<line x1="122" y1="224" x2="168" y2="210" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="126" y="208" font-size="4.6" fill="#A2503B">力气</text>
+<text x="126" y="218" font-size="4.5" fill="#6E6459">往这儿使</text>
+<text x="24" y="298" font-size="5.2" fill="#2F2A24">三句是一个动作的三处痕迹：台阶往上修，田往下荒，仓往空走。</text>
+<text x="24" y="314" font-size="5.0" fill="#2F2A24">这不是道德问题，是算术问题：力气往台阶上使，田里就没有力气；田里没力气，仓里就空。</text>
+<text x="24" y="330" font-size="5.2" fill="#4A5C55">站在上面的人看不见下面；站在下面的人数得清上面有几级。</text>
+<line x1="24" y1="348" x2="338" y2="348" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="356" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="372" font-size="6.0" fill="#2F2A24" text-anchor="middle">台阶越高，田越荒，仓越虚；</text>
+<text x="190" y="384" font-size="6.0" fill="#4A5C55" text-anchor="middle">这三句不是三件事，是一件事的三个刻度。</text>
+<line x1="20" y1="410" x2="360" y2="410" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="424" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="440" font-size="8.4" fill="#2F2A24">台阶越高，田越荒，仓越虚；这三句不是三件事，是一件事的三个刻度。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、朝甚除，田甚芜，仓甚虚：三句话，一个方向」</i><b>一座台</b>读图一句：台阶越高，田越荒，仓越虚；这三句不是三件事，是一件事的三个刻度。</figcaption>
+</figure>
+<h2 id="九服文采带利剑厌饮食财货有余四样都是看得见">九、服文采，带利剑，厌饮食，财货有余：四样都是「看得见」</h2>
+<p><strong>这四样，有一个共同点：全在表面。</strong></p>
+<p><strong>文采是穿的，剑是佩的，饮食是吃的，财货是摆的。</strong></p>
+<p><strong>四样都看得见，四样都能被旁人看见。</strong></p>
+<p><strong>而那个看不见的，是田和仓。</strong></p>
+<p><strong>这就是「盗夸」的机制：把看得见的那一面堆到极处，把看不见的那一面掏到极处。</strong></p>
+<p><strong>「厌」，《说文》「饱也」——吃到不想再吃。</strong></p>
+<p><strong>一个字写尽了一种状态：不是不够，是够了还吃，吃到厌。</strong></p>
+<p>一句分辨：<strong>四样全在明处，两样全在暗处；明处越亮，暗处越黑。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="53" data-stem="ch53c-yi-zhi-bei">
+<svg viewBox="0 0 380 628" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="盗夸：把看得见的那面堆到极处，把看不见的那面掏到极处" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="628" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 三 章 · 杯</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只杯</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">服文采，带利剑，厌饮食，财货有余；是谓盗夸。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「盗」，《说文》「私利物也」——从次从皿：羡慕人家那件器物；「夸」从大从亏：往大里说，说到亏。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">杯壁越厚，中间越空；可这个空不是有用的空，是被抽干的空。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、留出来的空：壁在里面，空能装</text>
+<rect x="96" y="162" width="188" height="88" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="110" y="176" width="160" height="66" fill="#FDFAF2" stroke="none" stroke-width="0"/>
+<rect x="110" y="208" width="160" height="34" fill="#DCE6DE" stroke="none" stroke-width="0"/>
+<line x1="110" y1="208" x2="270" y2="208" stroke="#4A5C55" stroke-width="0.6"/>
+<text x="190" y="232" font-size="4.8" fill="#4A5C55" text-anchor="middle">水</text>
+<text x="190" y="182" font-size="4.6" fill="#8A7E70" text-anchor="middle">空腔</text>
+<text x="190" y="266" font-size="4.6" fill="#6E6459" text-anchor="middle">壁：我自己留出来的厚度</text>
+<text x="24" y="290" font-size="5.2" fill="#A2503B">二、抽走的空：壁被掏薄（虚线是原来的腔），底穿了洞</text>
+<rect x="96" y="302" width="188" height="88" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="110" y="316" width="160" height="74" fill="none" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<polygon points="110,316 270,316 200,392 180,392" fill="#EFE8D8" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="96" y1="390" x2="176" y2="390" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="204" y1="390" x2="284" y2="390" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="180" y1="392" x2="200" y2="392" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="190" y1="398" x2="190" y2="424" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="190" y="368" font-size="4.6" fill="#A2503B" text-anchor="middle">被抽干</text>
+<text x="190" y="354" font-size="4.5" fill="#6E6459" text-anchor="middle">看不见的那面：田与仓</text>
+<text x="300" y="324" font-size="4.5" fill="#6E6459">看得见</text>
+<text x="300" y="334" font-size="4.5" fill="#6E6459">的那面：锦衣</text>
+<text x="300" y="344" font-size="4.5" fill="#6E6459">利剑财货</text>
+<text x="190" y="436" font-size="4.6" fill="#A2503B" text-anchor="middle">底一穿，就只剩响了</text>
+<text x="24" y="456" font-size="5.2" fill="#2F2A24">四样全在明处，两样全在暗处；明处越亮，暗处越黑。</text>
+<text x="24" y="472" font-size="5.2" fill="#2F2A24">同样是空，一种是留出来的，一种是被抽走的：留出来的能装，抽走的那只剩响。</text>
+<text x="24" y="488" font-size="5.2" fill="#4A5C55">一个是杯，一个是坑。</text>
+<line x1="24" y1="506" x2="338" y2="506" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="514" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="530" font-size="6.0" fill="#2F2A24" text-anchor="middle">留出来的空能装，抽出来的空只剩响；</text>
+<text x="190" y="542" font-size="6.0" fill="#4A5C55" text-anchor="middle">两个都是空，一个是杯，一个是坑。</text>
+<line x1="20" y1="568" x2="360" y2="568" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="582" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="598" font-size="8.4" fill="#2F2A24">留出来的空能装，抽出来的空只剩响；两个都是空，一个是杯，一个是坑。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「九、服文采，带利剑，厌饮食，财货有余：四样都是「看得见」」</i><b>一只杯</b>读图一句：留出来的空能装，抽出来的空只剩响；两个都是空，一个是杯，一个是坑。</figcaption>
+</figure>
+<h2 id="十是谓盗夸盗是私利物夸是大而亏">十、是谓盗夸：盗是「私利物」，夸是「大而亏」</h2>
+<p><strong>「盗」，《说文》「私利物也」——从次从皿。</strong></p>
+<p><strong>次，是羡慕；皿，是器物。羡慕人家那件器物，就是盗的起点。</strong></p>
+<p><strong>这个训释很值得停一下：它不说「偷」，说「私利」——把本来不是你的东西，在心里划成你的。</strong></p>
+<p><strong>所以「盗」的第一步不在手上，在眼里。</strong></p>
+<p><strong>「夸」，《说文》「奢也」——字形从大从亏：往大里说，说到亏。</strong></p>
+<p><strong>两个字合起来：先在心里把公的划成私的，再往大里说，说到亏空。</strong></p>
+<p><strong>这就是「盗夸」的完整动作：不是抢，是划；不是抢完就跑，是抢完还要摆出来。</strong></p>
+<p><strong>而帛书作「盗夺」——夺，是强取。</strong></p>
+<p><strong>「夸」与「夺」，一个说手段，一个说姿态；两存正好，因为这件事两样都有。</strong></p>
+<p>一句分辨：<strong>「盗」起于眼红，「夸」止于空；先在心里划过来，再在人前说出来。</strong></p>
+<hr />
+<h2 id="十一非道也哉这一句是叹不是判">十一、非道也哉：这一句是叹，不是判</h2>
+<p><strong>「非道也哉」——四个字，一个「哉」。</strong></p>
+<p><strong>「哉」是语气词，是叹。</strong></p>
+<p><strong>老子全书很少这样收尾：多数章收在一句冷话上，本章收在一声叹上。</strong></p>
+<p><strong>为什么叹？因为这一章看见的东西，不只是「有人做错了」，是「这条路本来那么好走」。</strong></p>
+<p><strong>一条平路，走的人偏偏去挤那条小路；挤的人越多，那条小路越窄，平路上越没人。</strong></p>
+<p><strong>叹的是这个：不是没人知道大路，是大路太慢了。</strong></p>
+<p>一句分辨：<strong>「非道也哉」不是判词，是一声叹；叹的不是有人走错，是那条平路没人走。</strong></p>
+<hr />
+<h2 id="十二内外一证上一章收口本章看街">十二、内外一证：上一章收口，本章看街</h2>
+<p><strong>这一节是把两章并起来看，因为它们是同一件事的里和外。</strong></p>
+<p><strong>第五十二章对内：塞其兑、闭其门——收口。</strong><br />
+<strong>本章对外：朝甚除、田甚芜——看这个世道的口，是开着的还是收着的。</strong></p>
+<p><strong>而两章共用同一个字：径。</strong></p>
+<p><strong>上一章的「径」，是心自己走的那条斜路：开其兑，济其事。</strong><br />
+<strong>本章的「径」，是这个世道走的那条斜路：放着平路不走，去挤那条只容一人的。</strong></p>
+<p><strong>一个是私，一个是私的放大。</strong></p>
+<p><strong>所以本章可以看作第五十二章的一次投影：心里的那个「窄」，投到墙上，就是一座高台和一个空仓。</strong></p>
+<p><strong>这一层也与第四十九章接得上：那把量人的尺，量到自己身上，就是「我要更多」；量到天下，就是「这一国之利，归我」。</strong></p>
+<p>一句分辨：<strong>心里的那条步道，放大之后就是朝堂的台阶；同一个窄，两个尺寸。</strong></p>
+<hr />
+<h2 id="十三模型对位一条大道一条小径一只越来越窄的杯子">十三、模型对位：一条大道、一条小径、一只越来越窄的杯子</h2>
+<p><strong>把本章放回坐标，它是三层。</strong></p>
+<p><strong>一、路那一层。</strong></p>
+<p><strong>大道是「夷」：平、宽、谁都能走、谁也不快。</strong><br />
+<strong>小径是「步道」：窄、快、只容一人。</strong></p>
+<p><strong>一条路宽不宽，看的不是石头，是走的人打算带几个一起走。</strong></p>
+<p><strong>二、台阶那一层。</strong></p>
+<p><strong>「除」是台阶：一级一级往上，每一级都是把力气往上使。</strong></p>
+<p><strong>台阶这东西有个特点：站在上面的人看不见下面，站在下面的人数得清上面有几级。</strong></p>
+<p><strong>三、杯子那一层。</strong></p>
+<p><strong>杯壁越厚，中间越空。</strong></p>
+<p><strong>「朝甚除」是把杯壁往上抹，「仓甚虚」是中间那个空越来越大——可这个空不是有用的空，是被抽干的空。</strong></p>
+<p><strong>同样是空，一种是留出来的，一种是被抽走的。</strong></p>
+<p>一句分辨：<strong>留出来的空能装，抽出来的空只剩响；两个都是空，一个是杯，一个是坑。</strong></p>
+<hr />
+<h2 id="十四与第二十至五十二章的闭环">十四、与第二十至五十二章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其路</th>
+<th>其果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>体道</td>
+<td>夷（平、宽）</td>
+<td>仓实、田治</td>
+</tr>
+<tr class="even">
+<td>俗世</td>
+<td>径（窄、快）</td>
+<td>一身之利</td>
+</tr>
+<tr class="odd">
+<td>盗</td>
+<td>「私利物」，起于羡</td>
+<td>划公为私</td>
+</tr>
+<tr class="even">
+<td>夸</td>
+<td>「奢也」，大而亏</td>
+<td>摆出来，说到空</td>
+</tr>
+<tr class="odd">
+<td>治流</td>
+<td>朝除、田芜、仓虚</td>
+<td>盗夸</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋，无有入无间。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母，归明袭常。</p>
+<p>本章：<strong>「径」是步道（窄到只容一人），「盗」是私利物（起于眼红），「夸」是奢（大而亏）；一条平路没人走，一座高台一片荒田。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·好径</td>
+<td>知道大路慢，走了小路；走久了，只剩自己一个人在路上</td>
+</tr>
+<tr class="even">
+<td>治流·盗夸</td>
+<td>台阶修到三层，田荒了三成；宴上佩剑，仓里没粮</td>
+</tr>
+<tr class="odd">
+<td>体道·行夷</td>
+<td>走那条不快的路；不抄近；不把别人的东西算成自己的</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-5">十五、儒道校准</h2>
+<p><strong>一、儒家对这件事的态度，比老子还激烈，只是说法不同。</strong></p>
+<p><strong>《论语·雍也》「犁牛之子骍且角，虽欲勿用，山川其舍诸」——讲的是用人不问出身。</strong></p>
+<p><strong>而孔子骂得最重的一句是「不义而富且贵，于我如浮云」（《论语·述而》）。</strong></p>
+<p><strong>同样是看不过去，儒家给的是一个明确的「义」字：该拿的不该拿的，有一条线。</strong></p>
+<p><strong>二、分歧不在骂不骂，在「用什么止住」。</strong></p>
+<p><strong>儒家用礼：把台阶的高度、宴席的规格、佩剑的长短，一样样定死。你越不了那个数，就没有盗夸的余地。</strong></p>
+<p><strong>老子不信这一套：因为定数的那只手，本身也在台阶上。</strong></p>
+<p><strong>他不去改那个数，他去说那条路：路平，就不用抢。</strong></p>
+<p><strong>三、这里要挡一手：不能说礼没用。</strong></p>
+<p><strong>礼是把「夸」压住的最实用的一招：人间的攀比，多半是从「他家的台阶比我高一级」开始的。</strong></p>
+<p><strong>礼一规定，那一级就攀不动了。这非常有效。</strong></p>
+<p><strong>老子要说的更深一层：数能管住台阶，管不住脚——脚还是想去那条小路。</strong></p>
+<p>一句收束：<strong>儒家量台阶，老子量脚；一个把数定死，一个把路放宽。</strong></p>
+<hr />
+<h2 id="十六避坑要点-5">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把「使我介然有知」读成「我知识广博」。</strong> 「介」是界划、分明——<strong>分得清哪条是大路。</strong></li>
+<li><strong>漏掉那个「使」字。</strong> 这是一个假设句：<strong>假如我真有这么一点分明的知；语气很轻，分量很重。</strong></li>
+<li><strong>把「施」读成「施舍」。</strong> 读 yí，通「迤」，斜行；本义是「旗貌」——<strong>旗杆直，旗面斜。</strong></li>
+<li><strong>把「唯施是畏」读成「怕外来的危险」。</strong> 怕的是自己那一点偏；<strong>坑看得见，斜看不见。</strong></li>
+<li><strong>把「夷」读成「夷狄」。</strong> 此处只取「平」义；<strong>同一个字，一边是平坦，一边是他者，不要串。</strong></li>
+<li><strong>把「径」读成抽象的「捷径」。</strong> 《说文》「步道也」——<strong>只容步行、容不下车的小路；快，是因为窄。</strong></li>
+<li><strong>把「朝甚除」读成「朝堂很干净」。</strong> 「除，殿陛也」——<strong>台阶修得很讲究。</strong></li>
+<li><strong>把「田芜」「仓虚」读成背景描写。</strong> 这两句是<strong>算术</strong>：力气往台阶上使，田里就没有力气。</li>
+<li><strong>把「盗夸」读成「强盗夸口」。</strong> 「盗」训「私利物」，起于羡慕；「夸」训「奢」，大而亏。</li>
+<li><strong>把「厌饮食」读成「讨厌吃饭」。</strong> 「厌」是饱——<strong>够了还吃，吃到厌。</strong></li>
+<li><strong>把「非道也哉」读成判词。</strong> 那是一个「哉」——<strong>一声叹：那条平路没人走。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+径是只容一个人走的小路，走上了，别人就得让。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+盗夸：把公的说成自己的，再往大里说。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+大道甚夷，人偏要挑那条窄的走。</p>
+</blockquote>
+<h2 id="十七本章结语-5">十七、本章结语</h2>
+<p>这一章是全书少有的「现场」：一条路，一座台，一片荒田，一桌吃厌了的席。</p>
+<p><strong>而它没有停在骂人上。</strong></p>
+<p><strong>它先立了一个「假如」——假如我分得清；再立了一个「怕」——怕自己斜出去。</strong></p>
+<p><strong>然后才把眼睛抬起来看这个世道。</strong></p>
+<p><strong>所以这一章的次序，本身就是它的道理：先看脚，再看街。</strong></p>
+<p><strong>最后那一声叹，叹的不是有人坏，是那条平路空着。</strong></p>
+<p>一句收束：<strong>这一章不劝人做好人，劝人走那条慢路；慢路上人多，就不窄了。</strong></p>
+<hr />
+<h2 id="本章金句-52">本章金句</h2>
+<blockquote>
+<p>「盗」是羡人家的器，「夸」是大而亏；一个起于眼红，一个止于空。</p>
+</blockquote>
+<blockquote>
+<p>「介」是分得清；这一章不是骂人，是先把尺举起来，再说「假如我分得清」。</p>
+</blockquote>
+<blockquote>
+<p>怕的不是路有坑，是脚有斜；坑看得见，斜看不见。</p>
+</blockquote>
+<blockquote>
+<p>「夷」是平；平的东西最大的毛病，是不给人惊喜。</p>
+</blockquote>
+<blockquote>
+<p>「径」是步道：快，是因为窄；窄，是因为只打算一个人过。</p>
+</blockquote>
+<blockquote>
+<p>台阶越高，田越荒，仓越虚；这三句不是三件事，是一件事的三个刻度。</p>
+</blockquote>
+<blockquote>
+<p>四样全在明处，两样全在暗处；明处越亮，暗处越黑。</p>
+</blockquote>
+<blockquote>
+<p>「盗」起于眼红，「夸」止于空；先在心里划过来，再在人前说出来。</p>
+</blockquote>
+<blockquote>
+<p>「非道也哉」不是判词，是一声叹；叹的不是有人走错，是那条平路没人走。</p>
+</blockquote>
+<blockquote>
+<p>心里的那条步道，放大之后就是朝堂的台阶；同一个窄，两个尺寸。</p>
+</blockquote>
+<blockquote>
+<p>留出来的空能装，抽出来的空只剩响；两个都是空，一个是杯，一个是坑。</p>
+</blockquote>
+<blockquote>
+<p>这一章不劝人做好人，劝人走那条慢路；慢路上人多，就不窄了。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>大道很平，人偏要走那条只容一人的小路。</td></tr>
+<tr class="even"><td>行</td><td>今天不抄近路，走那条走得慢的。</td></tr>
+<tr class="odd"><td>归</td><td>把公的说成自己的，就是盗夸。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-52">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>五十二章向内，讲体道者知子守母、塞兑闭门、归元袭常的内修功夫；</p>
+<p>第五十三章向外，把大道的标尺拿到世间现实，对照世道、人君、世人的行为，做外境的勘验。</p>
+<p>大道本身平坦坦荡，世人却偏爱走险曲小径；庙堂华美、农田荒芜、仓廪空虚，在上者奢靡挥霍，这不是依道而行，是窃夺资源、夸耀浮华的“盗夸”。</p>
+<p>倘若我真切有所体察认知，行走在大道之上，唯一要警惕的，就是偏离正道、斜行妄为。大道本是平坦安稳的，可世人偏偏喜欢去走那些抄近、取巧的邪曲小路。</p>
+<p>朝堂修治得富丽洁净，农田却荒芜不耕，粮仓空虚无储；上层之人身着华彩锦衣，身佩锋利宝剑，饱享珍馐美食，私藏财货绰绰有余。这种行径，就叫做盗夸，是背离大道的。</p>
+<p>时代背景：春秋晚期，礼治表层尚存，贵族上层不断搜刮民财。宫室台榭持续兴建，徭役加重；农人弃田，国力根基掏空。外在威仪、华贵，只是掠夺之后的炫耀，和五十一章“生而不有、长而不宰”的玄德完全相反。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>使我介然有知，行于大道，唯施是畏</p>
+<p>介然有知：不是广博见闻的知，是清晰、真切、分明的体察，是五十二章“见小曰明”那一类觉察。不是书本知识，是体道之后的真知。</p>
+<p>施（yí）：斜行、偏斜、偏离，走岔路。</p>
+<p>行者走在大道之上，最大的戒惧，不是外物凶险，而是心念、行为慢慢偏斜，滑入邪径。</p>
+<p>对应上一章：向外开兑、追逐外缘，就是“施”，就是偏离母本，沉落于子。</p>
+<p>大道甚夷，而人好径</p>
+<p>夷：平坦、平直，大道本身平易、简素，没有繁复花哨的装饰，不追求机巧捷径。</p>
+<p>径：小路、斜路、捷径、旁曲之道。</p>
+<p>世人的心性，不耐大道的平淡质朴，总想寻找更快获益、彰显自我的捷径。</p>
+<p>大道是守母、守虚、知止；径，就是向外攀缘、投机、刻意增益，追求有形之“有”。</p>
+<p>这一句，是全章总对比：道的特质是平易，人的习气是喜巧、喜径。</p>
+<p>朝甚除，田甚芜，仓甚虚</p>
+<p>朝甚除：朝堂、宫室修整得十分洁净华美，雕饰不断。除，修治、清扫翻新。</p>
+<p>田甚芜：耕地荒芜，农人无力耕作。徭役、赋税挤压，民生根基荒废。</p>
+<p>仓甚虚：国家储备粮仓空虚。</p>
+<p>三层画面：上层的居所越精致，底层的生产、国家的根基就越是衰败。</p>
+<p>这里是“重其有，失其本”：执着外在华丽的边界物象，掏空支撑自身存续的生机根基。对照五十章“生生之厚”——刻意厚养外在形质，反损根本。</p>
+<p>服文采，带利剑，厌饮食，财货有余</p>
+<p>服华美的锦绣，佩戴锋利宝剑，美食饱足、厌腻不再想吃，私藏财货堆积富余。</p>
+<p>这一组，写上位者的状态：向外不断堆砌“有”，不断加厚边界、彰显自我。</p>
+<p>文采是外表彰显，利剑是威权威慑，饮食财货是物质占有。刚好和五十一章玄德相反：玄德生而不有，这里是取而占有、恃而夸耀。</p>
+<p>是谓盗夸。非道也哉！</p>
+<p>盗夸：盗，窃取、掠夺民生根基；夸，夸耀、张扬、炫示。</p>
+<p>掠夺万物民力之后，拿得来的资财来装点、炫耀自己，就是盗夸。</p>
+<p>不是说他们是普通盗贼；他们依托权位，掏空根基，再用掠夺所得彰显尊荣，是最高层级的窃夺夸耀。</p>
+<p>大道是“生而不有，长而不宰”；盗夸是夺而有之，据而夸之，彻底背道。</p>
+<p><strong>核心专题对照：本章和五十二章内外呼应</strong></p>
+<p>五十二章（内修）：开其兑，济其事，终身不救——心念向外追逐，逐子忘母。</p>
+<p>五十三章（外验）：大道甚夷，而人好径——世人向外择取捷径，追逐浮华之有。</p>
+<ul>
+<li><p>内：自己的心，贪外缘、走斜路；</p></li>
+<li><p>外：上位执政，贪浮华、夺根本，盗而自夸。</p></li>
+</ul>
+<p>内在向外驰求的习气，投射到社会治理层面，就是盗夸。</p>
+<p>同时对照知雄守雌：雄是彰显、夸耀、强势；盗夸，就是极致的“雄”，是没有收敛、没有守持的刚强彰显。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>介然有知：清晰真切的体道之明，见小之知</p>
+<p>施（yí）：偏斜、背离正道，滑向邪途</p>
+<p>夷：平坦平易，大道本貌，质朴无巧</p>
+<p>径：斜曲小路、投机捷径，机巧旁道</p>
+<p>朝甚除：宫室朝堂修治华美洁净</p>
+<p>芜：田地荒芜，本根荒废</p>
+<p>仓虚：储备耗空，生机根基枯竭</p>
+<p>文采：锦绣华服，外在彰显的纹饰</p>
+<p>厌饮食：饮食丰足，饱厌无度</p>
+<p>盗夸：掠夺民本，以所得来夸耀张扬，背离玄德</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>如果我们拥有真切分明的体道之知，行走在大道之中，最需要警惕的就是行止偏斜、误入歧途。大道本身平坦平易、朴素简单，可是世人大多不耐平淡，偏爱投机取巧的捷径小路。</p>
+<p>这种偏好捷径、追逐浮华的习气，落在为政之中，就呈现出一幅割裂的景象：朝堂宫室修葺得富丽光鲜，赖以生存的农田却大片荒芜，国家储备粮仓空空如也；在上之人身穿锦绣华服，佩戴利剑彰显威势，美食享用不尽，私人财货囤积富余。</p>
+<p>这种掏空万民根基、掠夺资源之后再向外炫耀的行为，老子命名为盗夸。这完全不符合大道。</p>
+<p>五十一章的玄德，生养万物而不占有、不主宰；而盗夸，恰恰是夺取本不属于自己的生机资财，牢牢占有，并且向外夸耀。</p>
+<p>上一章教人向内收敛感官、回守本源，是对内调心；本章是向外勘验世间景象：内心好径、追逐浮华的习气外显，便是盗夸。内修和外证，是一体两面。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：向外驰求知少，内照方明天道</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「唯他是畏」「民甚好径」「厌食而赍财有余」「是谓盗夺」；「他」读为「施」，「夺」与「夸」义相足。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「施，旗貌」「夷，平也」「径，步道也」「除，殿陛也」「芜，秽也」「盗，私利物也」「夸，奢也」，见第三、五、六、七、八、十节；《国语·楚语上》伍举论章华之台「皆无害焉，故曰美」，见第二节；《论语·述而》「不义而富且贵，于我如浮云」，见第十五节。<br />
+〔四〕内证：参本书第三十一章（胜而不美）、第三十四章（弗为主，不为大）、第四十四章（多藏必厚亡）、第四十八章（为道日损）、第五十章（生生之厚）、第五十一章（生而不有）、第五十二章（开其兑，济其事）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

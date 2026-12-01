@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十九章｜契</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch78.html" data-next="ch80.html"><h1 id="第七十九章契">第七十九章｜契</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十五章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+和大怨，必有余怨；安可以为善？
+</p>
+<p align="center">
+是以圣人执左契，而不责于人。
+</p>
+<p align="center">
+有德司契，无德司彻。
+</p>
+<p align="center">
+天道无亲，常与善人。
+</p>
+<hr />
+<h2 id="本章导读-78">本章导读</h2>
+<p>这一章只有四句，却把全书里最难说清的一件事说清了：<strong>手里有凭据，为什么不去要。</strong></p>
+<p>而它用的那个字，是全书唯一一次讲「凭据」的字：<strong>契</strong>。</p>
+<p>《说文》解「契」为「大约也」——「约」是缠束，是约束，是双方拧在一起的一根绳。而「契」的古文从「㓞」，「㓞」是刻。<strong>刻木为信，一剖两半，各执其一，合则相符。</strong></p>
+<p>所以「契」这个东西，天生是<strong>一半</strong>。</p>
+<p>它不能一个人用完。它的一半的价值，全在另一半那里。</p>
+<p>而老子在这一章说：<strong>圣人手里握着这一半，不去要那另一半。</strong></p>
+<p>这一句是全章的要害，也是全书最不显眼的一次自我克制。它不是宽容，不是大度，是<strong>明明可以要，偏不去要</strong>。</p>
+<p><strong>这一章要读出的，就是「不去要」这三个字的分量。</strong></p>
+<hr />
+<h2 id="本章章指-36">本章章指</h2>
+<p>深重的怨恨一旦形成，再出面调和，裂痕不能彻底消弭，必留隐伏的余怨——这不是真正的善。</p>
+<p>真正的善，在于源头不制造对立、不持续索取、不向人追责索求。</p>
+<p>圣人即便手握可以追责、索偿的凭据，也不启动清算。</p>
+<p>有德者只存凭据而不追索；无德者时时计量、盘剥、索取。</p>
+<p>天道没有私爱偏爱，恒常扶助合于大道的人。</p>
+<hr />
+<h2 id="本章原文-78">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+和大怨，必有余怨；安可以为善？是以圣人执左契，而不责于人。有德司契，无德司彻。天道无亲，常与善人。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+帛书甲本作「执右契」，乙本作「执左契」；「有德司契，无德司彻」两本同；末句「天道无亲，常与善人」诸本全同。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「和」，调和、调解，是怨已生成之后的补救。「左契」，契券剖分后的一半，旧注两说并存（详见小注与第四节）。「责」，《说文》「求也」，是本字本义，索债、追责、清算皆从此出。「彻」，此处指周代税法「彻」，取「通共计之」之义。「亲」，《说文》「至也」——「无亲」是不到谁家门口，不是无情。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>和大怨，必有余怨，安可以为善？</td></tr>
+<tr class="even"><td>用</td><td>圣人执左契而不责于人——契刻木为信，一剖两半，天生只是一半。</td></tr>
+<tr class="odd"><td>落</td><td>有德司契，无德司彻；天道无亲，常与善人。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：明明可以要，偏不去要：这不是宽容，是大度之外的一次自我克制。</p>
+<h2 id="一位置上一章讲水本章讲木">一、位置：上一章讲水，本章讲木</h2>
+<p>第七十八章把话说到「正言若反」，说尽了：能受一国之垢的人，才配做社稷之主。这一章不再讲水，讲<strong>木头</strong>。</p>
+<p>水是无形之物，怎么流都不改变自己；木头是有形之物，一剖两半，就再也合不回原来那一根。</p>
+<p><strong>这是全书从「无形」转到「有形」的一道门。</strong></p>
+<p>前面几章讲的是心的状态：柔、受、任、不争。这一章讲的是一个具体的东西：<strong>半片木头上刻着字</strong>。</p>
+<p>而老子要说的，正是这个具体东西怎么用、怎么不用。</p>
+<p><strong>《老子》全书写器物的地方不少：弓、水、谷、器、舟舆、甲兵。但写「凭据」的，只有这一处。</strong></p>
+<p>凭据这个东西比弓比水都难办。弓和水，你不用它，它就在那儿；凭据你不用它，它也在那儿——<strong>但它一直在替你要。</strong></p>
+<p>一张契放在抽屉里，就算你三年不看它，它也在向对方索债。<strong>契是有主张的物。</strong></p>
+<p>所以「执而不责」，不只是克制手，是克制一件有主张的东西。</p>
+<p><strong>这一章的难，在这里。</strong></p>
+<p>一句分辨：水不用它，它安静；契不用它，它替你说话——所以「不责」比「不争」难。</p>
+<hr />
+<h2 id="二本章依托的社会背景两次弭兵">二、本章依托的社会背景：两次弭兵</h2>
+<p>「和大怨」三个字，在春秋有具体的所指。</p>
+<p>春秋二百四十年，列国会盟无数，规模最大的两次，都叫「弭兵」——弭，是止息。</p>
+<p><strong>第一次在公元前五七九年</strong>，宋国大夫华元促成，晋楚两国在宋国西门外盟誓。<br />
+<strong>第二次在公元前五四六年</strong>，宋国大夫向戌促成，会于宋。</p>
+<p>第二次的规模更大：晋、楚、齐、秦以及鲁、卫、郑、宋、陈、蔡、许、曹、邾、滕等十余国，全部到会。盟辞说：<strong>「凡晋、楚无相加戎，好恶同之，同恤菑危，备救凶患。」</strong></p>
+<p>这是春秋史上最像「和平条约」的一份文件。</p>
+<p>而它换来了什么？</p>
+<p>《左传·襄公二十七年》记：盟会之后，楚国人提出一个要求——<strong>「请晋、楚之从交相见也」</strong>。意思是：原本跟从晋国的国家，也要去朝见楚国；原本跟从楚国的，也要去朝见晋国。</p>
+<p>这一条一落地，小国的负担翻了一倍。</p>
+<p>原本只朝一家，现在要朝两家；原本只备一份贡，现在要备两份。贡赋、路费、使节的往返，全压在那些夹在中间的小国身上。</p>
+<p><strong>弭兵之会止住了大国之间的兵，把成本转给了小国。</strong></p>
+<p>这就是「和大怨，必有余怨」的原样。</p>
+<p><strong>兵是停了，怨没停。</strong> 怨从战场上移到了朝贡的路上，从士卒的身上移到了使节的车上。</p>
+<p>而《左传》还记了另一件事：向戌自以为促成弭兵有功，向宋君请封。<strong>他请求的封邑，是「免余邑六十」</strong>——六十个邑。子罕批评他：「凡诸侯小国，晋、楚所以兵威之。畏而后上下慈和，慈和而后能安靖其国家，以事大国，所以存也。无威则骄，骄则乱生，乱生必灭，所以亡也。」</p>
+<p>子罕的意思是：小国之所以还能存在，是因为怕。你现在把「怕」拿掉了，小国就骄，骄就乱，乱就亡。</p>
+<p>这话很硬，也很不客气。而它说出了一件事：<strong>在春秋的秩序里，「和」本身也是一种力量关系。</strong></p>
+<p>向戌的六十邑最终没拿到，但他落了一个名声。</p>
+<p><strong>「和大怨」的人，往往自己就是从中取利的人。</strong></p>
+<p>这一层，是老子这一章没有说、但读《左传》能读出来的东西。</p>
+<p>一句分辨：兵停了，贡加倍——怨没有消失，只是换了一条路走。</p>
+<hr />
+<h2 id="三核心词专释七组一张表-5">三、核心词专释：七组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>形体与本义</th>
+<th>在本章的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>和</td>
+<td>龢，从龠从禾，本是乐声相应</td>
+<td>怨已生成之后的调停，是末端</td>
+</tr>
+<tr class="even">
+<td>契</td>
+<td>从㓞（刻），刻木为信，一剖两半</td>
+<td>凭据，天生是一半</td>
+</tr>
+<tr class="odd">
+<td>责</td>
+<td>从贝，朿声，朿是树上的刺</td>
+<td>索求，带着刺去要</td>
+</tr>
+<tr class="even">
+<td>司</td>
+<td>从反后，把「君」翻过来</td>
+<td>掌管，是守不是用</td>
+</tr>
+<tr class="odd">
+<td>彻</td>
+<td>从彳从攴从育，本义是「通」</td>
+<td>周代税名，取「通共计之」</td>
+</tr>
+<tr class="even">
+<td>亲</td>
+<td>从見，本义是「至」——到</td>
+<td>无亲＝不到谁家门口</td>
+</tr>
+<tr class="odd">
+<td>善</td>
+<td>从誥从羊，与「義」「美」同意</td>
+<td>合道，不是世俗的行善</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="四契一片木头剖成两半">四、契：一片木头，剖成两半</h2>
+<p>「契」这个字，值得单开一节。</p>
+<p>《说文》：<strong>「契，大约也。」</strong></p>
+<p>「约」是缠束。《说文》「约，缠束也」——一根绳缠上去，就是把两边捆在一起。所以「契」的本义不是「纸」，是<strong>约束</strong>。</p>
+<p>而它的古文从「㓞」。「㓞」，《说文》「刻也」。<strong>所以「契」的字形里带着一把刀。</strong></p>
+<p>合起来：<strong>用刀在木上刻出齿，剖成两半，各执其一，将来合起来对齿。</strong></p>
+<p>这是先秦最通行的信用技术。借贷、买卖、盟约、调兵，都用这个。</p>
+<p>它的原理极简单：<strong>任何一方都改不了自己那一半，因为改了就对不上。</strong></p>
+<p>所以「契」这个东西，一半的价值全在另一半。<strong>一个人手里的契，是一句只说了一半的话。</strong></p>
+<p>而「左契」「右契」之分，旧注两说并存：</p>
+<p><strong>一说：债权人执左，债务人执右。</strong> 这是历代注《老子》最通行的说法，本书正文从此说，因为通行本与帛书乙本都作「左契」，且「执左契而不责」的义理，正需要一个「本来有权要」的位置。</p>
+<p><strong>一说：献者（付出方）执右。</strong>《礼记·曲礼》有「献粟者执右契」——献出粮食的人拿着右契。若此说成立，则持右契的才是付出方。</p>
+<p>而帛书甲本正作「执右契」，与《曲礼》这一句恰好合上。</p>
+<p><strong>这两说谁对，本书不判。</strong> 判了也不影响义理：无论左还是右，<strong>手里握着的那一半，都是一个可以拿去要的东西。</strong></p>
+<p>而这个「可以要」的位置，正是本章的立足点。</p>
+<p><strong>如果一个人手里什么都没有，他的「不责」不是德，是无。</strong> 一个乞丐不催债，因为他没有债。</p>
+<p><strong>「执左契而不责」的分量，全在「执」字上。</strong> 先有「执」，才有「不责」。</p>
+<p>一句分辨：不催债的德，只在手里有契的人身上成立。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="79" data-stem="ch79a-ban-pian-mu">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="契剖开了，所以只剩一半；它不响，但它一直在" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 九 章 · 契</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">半片木</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以圣人执左契，而不责于人。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">契，刻木为信：一剖两半，债权人执左，负债者执右。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">两半只有并起来才看得出齿；分开时，各自只是一块木。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、一剖两半：齿要对得上</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="86" y="206" width="46" height="88" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="150" y="206" width="46" height="88" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="134" y1="206" x2="134" y2="294" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="132" y1="220" x2="118" y2="220" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="136" y1="220" x2="150" y2="220" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="132" y1="240" x2="118" y2="240" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="136" y1="240" x2="150" y2="240" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="132" y1="260" x2="118" y2="260" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="136" y1="260" x2="150" y2="260" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="132" y1="280" x2="118" y2="280" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="136" y1="280" x2="150" y2="280" stroke="#2F2A24" stroke-width="1.4"/>
+<text x="108" y="192" font-size="4.5" fill="#A2503B" text-anchor="middle">左契</text>
+<text x="172" y="192" font-size="4.5" fill="#6E6459" text-anchor="middle">右契</text>
+<text x="216" y="236" font-size="4.5" fill="#A2503B">齿对得上，</text>
+<text x="216" y="248" font-size="4.5" fill="#6E6459">才认得出这一份</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">剖开过，所以只剩一半：它记得住，是靠那道齿</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、执在手上，但不伸出去</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="500" x2="330" y2="500" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="120" cy="410" r="8" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M110,424 L130,424 L132,470 L108,470 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="110" y1="470" x2="108" y2="498" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="130" y1="470" x2="132" y2="498" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="122" y="436" width="26" height="34" rx="2" fill="#DED2B8" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="122" y1="442" x2="134" y2="442" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="122" y1="451" x2="134" y2="451" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="122" y1="460" x2="134" y2="460" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="136" y="432" font-size="4.2" fill="#A2503B">左契在手上</text>
+<circle cx="272" cy="414" r="7" fill="none" stroke="#B9A98F" stroke-width="1"/>
+<path d="M264,426 L280,426 L282,466 L262,466 Z" fill="none" stroke="#B9A98F" stroke-width="1"/>
+<text x="272" y="484" font-size="4.2" fill="#B9A98F" text-anchor="middle">欠他的人</text>
+<path d="M150,454 L204,454" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="204" y1="448" x2="204" y2="460" stroke="#A2503B" stroke-width="1.2"/>
+<text x="204" y="472" font-size="4.2" fill="#A2503B" text-anchor="middle">停在这里</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">执而不责：有凭据，却不用它去索</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">大怨既成，和亦有痕；善者不待其成。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">契不响，账出声：一个只存着，一个天天在算。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">有而不取，是为有德。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">是以圣人执左契，而不责于人。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">执契而不责。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">是以圣人执左契，而不责于人。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">契者，刻木为信，一剖两半；左契在债权人手，右契在负债者手。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、契：一片木头，剖成两半」</i><b>半片木</b>读图一句：是以圣人执左契，而不责于人。</figcaption>
+</figure>
+<h2 id="五责这个字念起来就带刺">五、责：这个字念起来就带刺</h2>
+<p>「责」，《说文》：<strong>「求也。从贝，朿声。」</strong></p>
+<p>「贝」是钱。「朿」，是树上的刺——《说文》「朿，木芒也，象形」。</p>
+<p><strong>所以「责」这个字，一边是钱，一边是刺。</strong></p>
+<p>它是形声字，「朿」是声符。但声符选的是「刺」，不是别的字，这件事本身有意味：<strong>这个字念出来，就带着扎人的意思。</strong></p>
+<p>「责」在先秦的用法很宽：索债、追责、问责、苛责、责成、责罚，全是它。</p>
+<p>而它落到治理上，就是<strong>征收</strong>。</p>
+<p>《孟子·滕文公上》讲三代税法：「夏后氏五十而贡，殷人七十而助，周人百亩而彻，其实皆什一也。」</p>
+<p>三代都收十分之一，办法不同：贡是交定额，助是借力代耕，彻是通算。</p>
+<p><strong>「彻」这个字，在这里第一次和「责」站到了一起。</strong></p>
+<p>一句分辨：责是贝加刺——钱和扎人的东西，本来就长在同一个字里。</p>
+<hr />
+<h2 id="六彻一个讲通的字被用成了抽的名">六、彻：一个讲「通」的字，被用成了「抽」的名</h2>
+<p>这是本章最需要细看的一个字。</p>
+<p>「彻」，《说文》：<strong>「通也。」</strong> 从彳（走）、从攴（击）、从育（生育）。<strong>它的本义是通透、贯通。</strong></p>
+<p>「贯彻」「透彻」「彻夜」「彻骨」——今天这些词用的还是「通」这个义。</p>
+<p>而它同时是周代的税名。</p>
+<p>《孟子》说「周人百亩而彻」，又说「彻者，彻也」——用一个「彻」字去解「彻」，等于说：<strong>这个税之所以叫「彻」，就是因为它「通」。</strong></p>
+<p>通的什么？通共计之。<strong>不按一块一块地算，按整片田通算，取十分之一。</strong></p>
+<p>这本来是三代税法里最讲道理的一种：丰年多收，荒年少收，通盘算账。</p>
+<p><strong>但「通」这个动作，一旦握在征税的人手里，就翻了个面。</strong></p>
+<p>通，从「看得透」变成了「算得清」；从「贯通」变成了「通抽」；从「体谅整片田的丰歉」，变成了「把整片田都过一遍秤」。</p>
+<p><strong>同一个字，一边是通透，一边是通抽。</strong></p>
+<p>而这个翻身，在春秋晚期有非常具体的年份。</p>
+<p>鲁国宣公十五年（前五九四）「初税亩」——第一次不问公田私田，按亩收税。<br />
+鲁国哀公十二年（前四八三）「用田赋」——在税亩之外，再按田亩加征军赋。</p>
+<p>从「初税亩」到「用田赋」，一百一十年，加了两次。</p>
+<p>而《左传·哀公十一年》记季孙氏要推行田赋时，孔子的话：「君子之行也，度于礼，施取其厚，事举其中，<strong>敛从其薄</strong>。如是，则以丘亦足矣。若不度于礼，而贪冒无厌，则虽以田赋，将又不足。」</p>
+<p><strong>「贪冒无厌，则虽以田赋，将又不足」——这一句，正是「无德司彻」的注脚。</strong></p>
+<p>加了田赋，还是不够。因为问题不在税率，在「无厌」。</p>
+<p><strong>「司彻」的可怕，不在于它收十分之一，在于它把「通」变成了常态的动作。</strong></p>
+<p>一次通算是体谅，天天通算就是盘剥。<strong>「司」这个字一加上去，通就变成了职业。</strong></p>
+<p>一句分辨：「彻」本是通透，一旦天天通算，通透就成了通抽。</p>
+<hr />
+<h2 id="七司契与司彻手里拿的是什么">七、司契与司彻：手里拿的是什么</h2>
+<p>现在看这一对。</p>
+<p><strong>「司」，《说文》「臣司事于外者，从反后。」</strong></p>
+<p>「后」是君。「司」是把「后」这个字翻过来——君在屋里坐，臣在外头办事。<strong>同一个字翻个面，就从「发号」变成了「承办」。</strong></p>
+<p>所以「司」这个字，本身就带着「手里拿着东西、替人守着」的意思。</p>
+<p>那么「司契」和「司彻」，手里各拿的是什么？</p>
+<p><strong>司契：手里拿的是那半片木。</strong></p>
+<p>半片木是死的，它不会自己去找人来要。你把它放在匣子里，它就一直在匣子里。</p>
+<p><strong>守着半片木的人，守的是「有一笔账在那儿，但我不去动它」。</strong></p>
+<p><strong>司彻：手里拿的是算盘，是账簿，是那片田的通盘账。</strong></p>
+<p>账是活的。它每个月都要重算一遍，每算一遍都要找出新的可收之处。</p>
+<p><strong>守着账的人，守的是「这个月还差多少」。</strong></p>
+<p><strong>一个守着「有而不取」，一个守着「取而不尽」。</strong></p>
+<p>而这两个姿态的差别，不在能力，在<strong>手里拿的东西的性质</strong>：</p>
+<p><strong>契是死的，所以可以不动；账是活的，所以天天在动。</strong></p>
+<p>老子把这两个并列，一句判死：「有德司契，无德司彻。」</p>
+<p><strong>德与不德，不在收不收，在你手里那件东西是不是天天替你动。</strong></p>
+<p>一句分辨：契不催人，账天天催人——所以守契的是德，守账的不是。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="79" data-stem="ch79b-yi-zhang-zhang">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="契只存着，账天天在算" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 九 章 · 彻</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张账</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">有德司契，无德司彻。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">彻，通也：通篇算过的账。它每月重算，所以永远有新数。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">契刻着齿，账写着数：一个记得住，一个算得清。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、账摊开着：天天在算</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M92,206 L188,214 L188,280 L92,272 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M284,206 L188,214 L188,280 L284,272 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="102" y1="220" x2="176" y2="224" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="200" y1="224" x2="274" y2="220" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="102" y1="231" x2="176" y2="235" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="200" y1="235" x2="274" y2="231" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="102" y1="242" x2="176" y2="246" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="200" y1="246" x2="274" y2="242" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="102" y1="253" x2="176" y2="257" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="200" y1="257" x2="274" y2="253" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="102" y1="264" x2="176" y2="268" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="200" y1="268" x2="274" y2="264" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="228" y1="196" x2="240" y2="254" stroke="#2F2A24" stroke-width="1.6"/>
+<path d="M240,254 l-4,8 l6,-1" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="298" font-size="4.5" fill="#A2503B" text-anchor="middle">彻：通篇算过，条条都记得</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">它不出声，但它天天在动</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、账合上了：只存那一块木</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="112" y="426" width="60" height="56" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="112" y1="440" x2="172" y2="440" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="156" y1="426" x2="156" y2="482" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M112,454 q-12,4 -6,14 q8,-6 6,-14" fill="none" stroke="#A2503B" stroke-width="1"/>
+<text x="142" y="502" font-size="4.2" fill="#6E6459" text-anchor="middle">账合了，绳子系上</text>
+<rect x="222" y="418" width="30" height="70" rx="2" fill="#DED2B8" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="222" y1="428" x2="236" y2="428" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="222" y1="440" x2="236" y2="440" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="222" y1="452" x2="236" y2="452" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="252" y="502" font-size="4.2" fill="#A2503B" text-anchor="middle">只剩这块木</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">司契者只存凭据，不算那一遍</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">账每算一遍，就多一遍的数；契不重算，齿还是那道齿。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">无德司彻：不是算错了，是算得太勤。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">有德司契，无德司彻。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">有德司契，无德司彻。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">契记齿，账记数。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">有德司契，无德司彻。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">彻者，通也；司彻者，通篇算之，故其数日新。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、司契与司彻：手里拿的是什么」</i><b>一张账</b>读图一句：有德司契，无德司彻。</figcaption>
+</figure>
+<h2 id="八亲无亲不是无情">八、亲：无亲不是无情</h2>
+<p>「天道无亲」，四个字最容易被读成冷酷。</p>
+<p>「亲」，《说文》：<strong>「至也。」</strong></p>
+<p>「至」是到、是抵达。「亲」的本义是「到跟前」，所以引申为亲近、亲爱。</p>
+<p>那么「无亲」是什么意思？</p>
+<p><strong>是不到谁的家门口。</strong></p>
+<p>天道的运行，不挑门。它不下到某一个人的院子里去，不为某一家多说一句好话。</p>
+<p>这不是无情，这是<strong>不进门</strong>。</p>
+<p>而这一层，正好和「执左契而不责」是同构的：</p>
+<p><strong>圣人手里有契，但不上门；天道有力，但不进门。</strong></p>
+<p>两个「不」，是同一个不：<strong>不把自己的位置，伸到别人的门口去。</strong></p>
+<p>而反过来说：<strong>一上门，就有亲；一有亲，就有疏；一有疏，就有怨。</strong></p>
+<p><strong>怨是从「亲」开始的，不是从「疏」开始的。</strong> 你对我好，我就指望你一直对我好；你这次没对我好，我就记下这一笔。</p>
+<p>第七十九章讲的「余怨」，根子就在这里。</p>
+<p>一句分辨：亲是「至」——到门前；不进门，才无怨。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="79" data-stem="ch79c-yi-gan-cheng">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="天道无亲：它不进门，就挂在门口" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 九 章 · 亲</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一杆秤</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天道无亲，常与善人。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">它不挑东西，什么都称；它不进门，就挂在门口。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">「无亲」不是无情，是不认人：两边一样重，它才平。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、什么都称：不分亲疏</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="72" y1="218" x2="308" y2="218" stroke="#2F2A24" stroke-width="2.2"/>
+<polygon points="182,216 192,216 187,188" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="34" y1="258" x2="330" y2="258" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="72" y1="218" x2="56" y2="240" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="72" y1="218" x2="88" y2="240" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M54,240 Q72,260 90,240" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="62" y="224" width="20" height="14" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="308" y1="218" x2="292" y2="240" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="308" y1="218" x2="324" y2="240" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M290,240 Q308,260 326,240" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M292,240 q16,-14 32,0" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="72" y="278" font-size="4.2" fill="#6E6459" text-anchor="middle">一块石</text>
+<text x="308" y="278" font-size="4.2" fill="#6E6459" text-anchor="middle">一捧谷</text>
+<text x="190" y="278" font-size="4.5" fill="#A2503B" text-anchor="middle">什么都称</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">它不挑东西：石与谷，两盘一样重就平</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、不进门：挂在门口</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="498" x2="330" y2="498" stroke="#2F2A24" stroke-width="1"/>
+<rect x="86" y="406" width="96" height="92" fill="#F2EADA" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="134" y1="406" x2="134" y2="498" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="126" cy="454" r="2" fill="#2F2A24"/>
+<circle cx="142" cy="454" r="2" fill="#2F2A24"/>
+<text x="134" y="516" font-size="4.2" fill="#6E6459" text-anchor="middle">门里</text>
+<line x1="238" y1="394" x2="238" y2="418" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="214" y1="418" x2="262" y2="418" stroke="#2F2A24" stroke-width="2"/>
+<polygon points="232,416 242,416 237,396" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="212" y1="418" x2="206" y2="450" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="216" y1="418" x2="222" y2="450" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="260" y1="418" x2="254" y2="450" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="264" y1="418" x2="270" y2="450" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M204,450 Q214,464 224,450" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M252,450 Q262,464 272,450" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="238" y="476" font-size="4.2" fill="#A2503B" text-anchor="middle">挂在门外</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">不入门者，与善人居：它不进谁家，才称得平</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">「无亲」不是无情：亲是偏向，无亲是不偏向。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">天道不进谁家门，所以它称谁家的东西都一样重。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">天道无亲，故不入门；不入门者，与善人居。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">天道无亲，常与善人。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">无亲者，不偏向也。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">天道无亲，常与善人。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">亲者，近也；无亲者，不偏向也。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、亲：无亲不是无情」</i><b>一杆秤</b>读图一句：天道无亲，常与善人。</figcaption>
+</figure>
+<h2 id="九善人善不是行善">九、善人：善不是行善</h2>
+<p>「常与善人」的「善」，不是「好人」的善。</p>
+<p>《说文》：<strong>「善，吉也。从誥，从羊。此与義、美同意。」</strong></p>
+<p>「善」与「義」与「美」同构，三个字上面都是「羊」。羊在祭祀里是「祥」的载体，所以这一族字的本义都落在「合宜」上，不落在「好心」上。</p>
+<p><strong>善的本义是「合宜」，不是「善良」。</strong></p>
+<p>所以「善人」不是「行善的人」，是<strong>「行事合宜的人」</strong>——顺道、不妄取、不结怨的人。</p>
+<p>而「与」这个字，《说文》「党与也」，繁体从四只手抬一样东西。</p>
+<p><strong>「与」不是给，是站到一边。</strong></p>
+<p>所以「常与善人」不是「老天奖赏好人」，是<strong>「天道总是站在合宜的那一边」</strong>。</p>
+<p>不是福报式的赏善罚恶。<strong>是位置性的：你站在哪儿，那边就有人。</strong></p>
+<p>而这一句放在全章的末尾，正好把前面的话全部翻了个面：</p>
+<p>前面说「执左契而不责」，说的是<strong>人可以不去要</strong>；<br />
+最后说「天道无亲，常与善人」，说的是<strong>不去要的人，不是没人管</strong>。</p>
+<p><strong>他不去讨，天道替他站着。</strong></p>
+<p>一句分辨：与不是给，是站边——你不要，不是你没有。</p>
+<hr />
+<h2 id="十专题对位本章与第七八十一三十八四十六五十八七十五七十七七十八八十八十一章的十一条接线">十、专题对位：本章与第七、八、十一、三十八、四十六、五十八、七十五、七十七、七十八、八十、八十一章的十一条接线</h2>
+<p><strong>一、与第六十四章「慎终如始」。</strong> 怨是「终」，不结怨是「始」。老子讲慎终，也讲慎始；这一章慎的是始。</p>
+<p><strong>二、与第七十二章「无狎其所居，无厌其所生」。</strong> 厌是压。「司彻」就是厌的制度化：把「压」变成每月一次的通算。</p>
+<p><strong>三、与第七十五章「食税之多」。</strong> 那一章说上食税多，民饥。这一章给出了税的动作名：彻。<strong>「食税之多」是结果，「司彻」是动作。</strong></p>
+<p><strong>四、与第七十七章「损有余而补不足」。</strong> 天道是损有余，人之道是损不足以奉有余。<strong>「司彻」正是「损不足以奉有余」的收税版。</strong></p>
+<p><strong>五、与第七十八章「受国之垢」。</strong> 那一章讲承担，这一章讲不要。<strong>承担是往里收，不要是往外止。一收一止，是同一件事的两面。</strong></p>
+<p><strong>六、与第三十八章「上德不德」。</strong> 那一章说礼是「忠信之薄」而「乱之首」。<strong>「和大怨」也是同一类：矛盾已成的补救。</strong> 礼是失道之后的补，和是失和之后的补。</p>
+<p><strong>七、与第十一章「有之以为利，无之以为用」。</strong> 契是「有」，是凭据、是权力；「不责」是「无」，是那个不被启动的空位。<strong>契在那儿，空位也在那儿。</strong></p>
+<p><strong>八、与第八章「上善若水」。</strong> 水不争先，处下，纳垢。<strong>契不催人，不上门，不进门——这是水德落在木头上的样子。</strong></p>
+<p><strong>九、与第五十八章「其政闷闷」。</strong> 那一章说「其政察察，其民缺缺」。察察就是司彻：什么都算得清，什么都查得到。<strong>「闷闷」是司契，「察察」是司彻。</strong></p>
+<p><strong>十、与第四十六章「罪莫大于可欲」。</strong> 帛书本此章多「罪莫大于可欲，祸莫大于不知足，咎莫大于欲得」三句。<strong>「司彻」的动力，正是「可欲」。</strong></p>
+<p><strong>十一、与第八十章「小国寡民」。</strong> 全章最紧的一条，另起一节说。</p>
+<hr />
+<h2 id="十一模型对位半片木一张账一杆秤">十一、模型对位：半片木、一张账、一杆秤</h2>
+<p>本章有三个物象，对应三层：</p>
+<p><strong>第一层，半片木——契。</strong></p>
+<p>它剖开过，所以它只剩一半。它刻着齿，所以它记得住。它不响，但它一直在。</p>
+<p><strong>对应的，是「有而不取」的位置。</strong></p>
+<p><strong>第二层，一张账——彻。</strong></p>
+<p>它通篇算过，所以它什么都记得。它每月重算，所以它永远有新数。它不出声，但它天天在动。</p>
+<p><strong>对应的，是「取而不尽」的动作。</strong></p>
+<p><strong>第三层，一杆秤——天道。</strong></p>
+<p>它不挑东西，什么都称。它不进门，就挂在门口。它不说话，但两边一样重。</p>
+<p><strong>对应的，是「无亲而与」的尺度。</strong></p>
+<p>三样东西摆在一起，差别一目了然：</p>
+<p><strong>木是死的，账是活的，秤是公的。</strong></p>
+<p><strong>死的可以守，活的必然催，公的不必求。</strong></p>
+<p>一句分辨：守得住的只有死物——所以德在契上，不在账上。</p>
+<hr />
+<h2 id="十二与第一至第七十八章的闭环">十二、与第一至第七十八章的闭环</h2>
+<p><strong>与第一章「道可道，非恒道」。</strong> 契是「可道」的东西——它刻着字，能对上齿。而老子整部书在讲那个不能被刻下的东西。<strong>这一章难得地讲了一件可以刻的东西，讲的是怎么不刻第二刀。</strong></p>
+<p><strong>与第十一章的杯喻。</strong> 杯壁是「有」，虚位是「无」。契是杯壁，不责是那个虚位。<strong>杯子能装，是因为中间空着；人能容，是因为手上有契却不伸出去。</strong></p>
+<p><strong>与第十六章「知常容，容乃公，公乃全」。</strong> 「公」这个字，全章都在用：天道无亲，就是公；执契不责，就是不偏。</p>
+<p><strong>与第四十章「反者道之动」。</strong> 「和大怨」是往前补，「执左契」是往回退。<strong>补是动，退是不动；老子说动的那一头，是反。</strong></p>
+<p><strong>与第五十七章「以正治国」。</strong> 正，是不偏。<strong>司契是正，司彻是察。</strong> 察者自以为明，其实是偏。</p>
+<p><strong>与第六十六章「善下之」。</strong> 江海在最低处，所以能装。<strong>执契的人，把自己放在「可以要而没要」的位置上，也是最低处。</strong></p>
+<p><strong>与第七十六章「柔脆」。</strong> 木强则折。<strong>契是木，剖开了，反而能用千年；整根木头没剖，只能当柴。</strong></p>
+<p><strong>与第七十八章「受国之垢」。</strong> 上一章收在「正言若反」，这一章开头就是「必有余怨」——<strong>反的下一句，是余。</strong></p>
+<p><strong>与第八十章。</strong> 见下节。</p>
+<p>一句分辨：七十八章讲「受」，七十九章讲「不受」，八十一章讲「不争」——中间这一「不受」，是最难的一步。</p>
+<hr />
+<h2 id="十三儒道校准-9">十三、儒道校准</h2>
+<p>这一章与儒家有一处惊人的重合，也有一处明确的分野。</p>
+<p><strong>先看重合。</strong></p>
+<p>《论语·颜渊》：<strong>「听讼，吾犹人也，必也使无讼乎！」</strong></p>
+<p>孔子审案子，说自己和别人差不多；他要做的，是让案子根本不发生。</p>
+<p><strong>「使无讼」三个字，与老子「安可以为善」是同一个方向：都认为事后处理不算高明，源头不生才算。</strong></p>
+<p>《论语·学而》「礼之用，和为贵」——「和」也是儒家要的。<br />
+《孟子·公孙丑下》「天时不如地利，地利不如人和」——「人和」更是儒家的核心。</p>
+<p><strong>所以「和」这个字，儒道都要。</strong></p>
+<p><strong>再看分野。</strong></p>
+<p><strong>儒家治「和」，靠的是礼与让。</strong> 让，是事先把位置排好：谁先谁后，谁多谁少，排定了就不争。<br />
+<strong>老子治「和」，靠的是不取。</strong> 不取，是事先把手收回来：本来可以拿，不拿。</p>
+<p><strong>一个排位置，一个收手。</strong></p>
+<p>排位置要有一个人来排，所以儒家需要一个「君子」站在中间；收手不需要人排，所以老子说「圣人执左契而不责」——<strong>圣人也在场，但他不排，他只是不伸。</strong></p>
+<p>而这一层的分别，落到制度上就极清楚：</p>
+<p><strong>儒家的方案是「均」</strong>——不患寡而患不均，把分配调好。<br />
+<strong>老子的方案是「不取」</strong>——连「分」这个动作都不启动。</p>
+<p><strong>均，还是要有人来分；不取，是没人分。</strong></p>
+<p>《论语·季氏》「不患寡而患不均，不患贫而患不安」——这是极好的政策。<br />
+《老子》第七十七章「天之道，损有余而补不足」——这是机制。</p>
+<p><strong>政策要人执行，机制自己运行。</strong></p>
+<p><strong>而这一章说的「司彻」，正是「均」被做坏之后的样子：</strong> 均本来要人算，算久了就成了彻；彻本来要通盘，通久了就成了抽。</p>
+<p><strong>所以「有德司契，无德司彻」这八个字，是在给一切「要人来算」的制度提醒：算得越勤，越像无德。</strong></p>
+<h3 id="这里要挡一手">这里要挡一手</h3>
+<p>这一章最容易被读成两种，都要挡。</p>
+<p><strong>第一手：读成「不必还债」。</strong></p>
+<p>不是。老子反对的不是「债」，是「以索债为常态」。<br />
+契还在，账还在，该守的信还在。他只是说：<strong>不要把「要」变成你每天的姿势。</strong></p>
+<p>一个社会完全不追债，信用就死了。老子没有主张这个。他主张的是：<strong>能要的人，少要一点；不要把它当成职业。</strong></p>
+<p><strong>第二手：读成「不要调解」。</strong></p>
+<p>不是。「和大怨」不是错，是次选。<br />
+第七十九章把话说得很清楚：<strong>「安可以为善？」——这是反问，意思是「这怎么能算好」。</strong></p>
+<p>不算好，但也不坏。<strong>战火起来了，总要有人去停。</strong> 向戌跑了两次弭兵，止住了多少场仗，这是实功。</p>
+<p>老子只是提醒：<strong>弭兵止得住兵，止不住怨；因为怨不在兵上，在贡上。</strong></p>
+<p><strong>第三手，还要防一手：读成「天道奖善」。</strong></p>
+<p>「常与善人」不是「做好事有好报」。这是位置判断，不是因果报应。<br />
+<strong>你站到合宜的位置上，那个位置就站得住；你站到不合宜的位置上，那个位置自己会塌。</strong></p>
+<p><strong>天道不奖，也不罚；它只是不进门。</strong></p>
+<p>一句分辨：儒道都要「和」，一个靠排位置，一个靠收手——排要人，收不要人。</p>
+<hr />
+<h2 id="十四避坑要点-9">十四、避坑要点</h2>
+<p><strong>一、把「执左契」读成「放弃债权」。</strong></p>
+<p>不是。执，是握着。握着而不责，前提是握着。<strong>放弃了就不叫执。</strong></p>
+<p><strong>二、把「有德司契」读成「不管账」。</strong></p>
+<p>不是不管，是「存而不用」。契要存好，齿要对得上，这是本分；<strong>不主动催讨，才是德。</strong></p>
+<p><strong>三、把「司彻」读成「收税本身有罪」。</strong></p>
+<p>不是。税是文明的成本，不收就没有公共的事。<br />
+<strong>老子反对的是「无厌」：加了还嫌不够。</strong>《左传》哀公十一年孔子那句「贪冒无厌，则虽以田赋，将又不足」，说的正是这个。</p>
+<p><strong>四、把「天道无亲」读成「天道无情」。</strong></p>
+<p>「亲」的本义是「至」——到。无亲是不进门，不是没有心。<br />
+<strong>不进门的天道，比进门的天道更靠得住：因为它不挑门。</strong></p>
+<p><strong>五、把「善人」读成「好人」。</strong></p>
+<p>善是合宜，不是善良。「善人」是「行事合宜的人」。<strong>这一区别，决定了「常与善人」不是奖赏，是位置。</strong></p>
+<p><strong>六、把这一章读成「个人修养」。</strong></p>
+<p>它是治道。全章四个动作：「和」「执」「司」「与」，四个都是位置问题，不是心情问题。<strong>老子在这里说的不是「你要宽厚」，是「你不要把手伸出去」。</strong></p>
+<p>一句分辨：避坑的关键只有一条——把每个字都当动词读，别当形容词读。</p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+契天生是一半，价值全在另一半。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+握着那一半，不去要那一半。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不结怨，是源头不制造对立。</p>
+</blockquote>
+<h2 id="本章结语-4">本章结语</h2>
+<p>怨恨一旦深重，事后和解也必留余痕，并非善策。</p>
+<p>体道的圣人，虽握有索偿追责的凭据，却不向人苛责索取。</p>
+<p>有德者存信而不追索；无德者终日计量盘剥、索取增益。</p>
+<p>天道无私，长久安稳，只属于那些合道、不妄取、不结怨的人。</p>
+<p><strong>这一章，是第八十章的前置心法。</strong></p>
+<p><strong>而它留下的那半片木，正是下一章要放下的东西。</strong></p>
+<hr />
+<h2 id="本章金句-78">本章金句</h2>
+<p align="center">
+大怨既成，和亦有痕；
+</p>
+<p align="center">
+善者不待其成。
+</p>
+<p align="center">
+执契而不责，
+</p>
+<p align="center">
+有而不取，是为有德。
+</p>
+<p align="center">
+天道无亲，故不入门；
+</p>
+<p align="center">
+不入门者，与善人居。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>契天生是一半，价值全在另一半。</td></tr>
+<tr class="even"><td>行</td><td>今天握着那一半，不去要。</td></tr>
+<tr class="odd"><td>归</td><td>有德司契，无德司彻。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-78">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>以下为本章讨论中原稿的原话，按节归拢，一字未改。它与上文互为印证：上文是解，此处是稿。</p>
+</blockquote>
+<p><strong>本章总纲</strong></p>
+<p>本章是治道与人际法则，承接第三十八章秩序滑落、第七十七章天之道、第七十八章水德，同时作为第八十章「小国寡民」的前置根基。</p>
+<p>老子的核心判断：深重的怨恨一旦形成，事后再去调和、补偿、安抚，裂痕无法彻底消弭，必然留存隐伏的余怨。这不是真正的善。</p>
+<p>真正的善，在于源头不制造对立、不持续索取、不向人追责索求。圣人即便手握可以向对方追责、索偿的凭据，也不启动清算。有德者只存凭据而不追索；无德者时时算计、盘剥、索取。天道没有私爱偏爱，恒常扶助合于大道的人。</p>
+<p>放到春秋背景看：列国征伐、贵族盘剥、赋税加重、盟约反复，大量怨恨，都是长期索取与压迫累积而成；等到民怨沸腾、邦国结仇，再临时调解、补偿，已经治标难治本。</p>
+<p><strong>关键字古义考辨</strong></p>
+<p>和：调和、调解、平息争端。是怨恨已经生成之后的补救手段，不是从根源止怨。春秋诸侯会盟、弭兵之会，都属于这类「和」，约定停战修好，但利益矛盾根基未除，余怨常在。</p>
+<p>左契：上古刻木为契，一剖两半，债权人执左契，作为索偿凭证；负债者持右契。帛书甲本有「右契」异文，属于版本差异。契，是借贷、约定的信用凭据。执左契，代表拥有索取、追责的正当凭据。</p>
+<p>责：索债、追责、苛责、清算。先秦贵族、封君，常凭借契约、礼法向底层、附庸、属国索取贡赋劳役，即为「责」。</p>
+<p>司契：掌管契约，保管凭证，但不主动催讨、清算。是施而不索的姿态。</p>
+<p>司彻：彻，周代传统税法，彻法为按田亩抽取赋税。在春秋语境引申为持续计量、盘剥、索取、清算得失。各国陆续改革税制、加重征敛，正是「司彻」的现实写照。执政者以索取为常态，极易积累民怨。</p>
+<p>无亲：没有私相偏爱、徇私庇护，不是冷漠无情。天道的运行是客观恒常的，不因为身份、权势而倾斜。</p>
+<p>善人：合道、顺自然、不妄取、不结怨之人，不等同于世俗单纯行善的好人。</p>
+<p><strong>逐句疏解</strong></p>
+<p>和大怨，必有余怨；安可以为善？</p>
+<p>深重的矛盾、巨大的怨恨已经生根之后，再出面调停、补偿、劝和，表面争端平息，但裂痕不会彻底消失，隐怨会留存下来，等待时机再次爆发。</p>
+<p>春秋最典型的例子：诸侯弭兵会盟、订立盟约停战，暂时止战，但土地、人口、贡赋的争夺根基没有解决，盟约随时可以撕毁，怨恨反复再起。贵族与底层之间，横征之后再行小恩小惠安抚，同样无法消弭长久积压的怨愤。</p>
+<p>老子点明：事后调和，属于末端补救，算不上上等的善。最好的治理，是不让怨恨生成。</p>
+<p>是以圣人执左契，而不责于人。</p>
+<p>圣人手里，即便握着法理、契约上可以索偿、追责的凭据，也不主动去催讨、追责、索取。</p>
+<p>他拥有索取的权力与凭据，却选择放下清算。不是放弃是非底线，是不把「计较、追索、追偿」变成常态。</p>
+<p>对照第八十章：社群自足，没有频繁的索取、交易、征伐的纠缠，自然不必走到「责于人」这一步。</p>
+<p>有德司契，无德司彻。</p>
+<p>有德者，如同保管契约：凭证安放在那里，守住约定的本分，但不主动上门催索、清算。施予在先，不把索取当成理所当然。</p>
+<p>无德的治理模式，如同掌管赋税彻法，时时刻刻计量、盘查、抽取、索取，以不断获取、增益有余为目标。</p>
+<p>春秋晚期，各国为争霸扩充财力、兵力，不断加重赋税、征役，就是「司彻」的现实写照，也是民怨兴起的直接来源。</p>
+<p>天道无亲，常与善人。</p>
+<p>天道没有私情偏爱，不会单独眷顾某一方、某一个君主。它只是依照恒常法则运行：人的行事如果契合大道——不争、不妄取、不持续盘剥、不制造对立怨恨，自然处在长久安稳的态势之中。</p>
+<p>不是福报式的赏善罚恶。顺道而行，长久自安；持续攫取、不断结怨，本身背离天道，终将自受其弊。</p>
+<p><strong>全书脉络互证</strong></p>
+<p>承接第七十八章水德：水受垢、处下，不与人争责、争利；本章进一步落实人际、邦国治理，不责、不索，源头止怨。</p>
+<p>承接第八十章：小国寡民，安俗自足，没有频繁的利害往来、索求盘剥，正是「不结大怨」的社群方案。两章连续，逻辑紧密。</p>
+<p>承接第三十八章：礼是失道之后的补救；同样，「和大怨」也是矛盾已经生成之后的补救，都属于末端。</p>
+<p>呼应第十一章有无框架：契是「有」，是凭据、权力；不责，是无执，不被索取之心驱动。</p>
+<p><strong>义理边界澄清</strong></p>
+<p>误区一：老子主张欠债不必偿还、是非不用厘清。<br />
+正解：他反对的，是把追责、清算、索取作为常态化的治理与交往模式，时时计较得失，持续制造对立。该守的信、该承担的本分仍在，只是不主动以追索、清算为要务。</p>
+<p>误区二：天道无亲等于天道冷酷无情；常与善人等于行善就有回报。<br />
+正解：天道客观运化，没有人情好恶；「与」是顺势相助，不是刻意奖赏。合道，就是不向外掠夺、不持续结怨。</p>
+<p>误区三：本章反对调解矛盾。<br />
+正解：调解是不得已的次选；最高目标，是从根源不制造怨恨。</p>
+<p><strong>本章小结</strong></p>
+<p>怨恨一旦深重，事后和解也必留余痕，并非善策。体道的圣人，虽握有索偿追责的凭据，却不向人苛责索取。有德者存信而不追索；无德者终日计量盘剥、索取增益。天道无私，长久安稳，只属于那些合道、不妄取、不结怨的人。</p>
+<p>这一章，是第八十章小国寡民的前置心法：社群安宁的根基，不在于争端之后反复调停，而在于从源头减少索取、清算与对立。</p>
+<hr />
+<blockquote>
+<p><strong>注 释</strong></p>
+<p>〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本据《马王堆汉墓帛书〈老子〉》。<br />
+〔二〕「契」，《说文》「大约也」，古文从㓞；㓞，《说文》「刻也」。刻木为信、剖分为二之说，见《周礼·地官·质人》「书契」及历代注疏。<br />
+〔三〕「左契」「右契」两说并存：《礼记·曲礼》「献粟者执右契」为一说之据，帛书甲本作「执右契」正与之合；本书正文从通行本与帛书乙本之「左契」，不判去取。<br />
+〔四〕「责」，《说文》「求也，从贝，朿声」；朿，《说文》「木芒也，象形」。<br />
+〔五〕「彻」，《说文》「通也」；税名之「彻」见《孟子·滕文公上》「周人百亩而彻」。<br />
+〔六〕史证：《左传·襄公二十七年》弭兵之会与「请晋、楚之从交相见」；《左传·宣公十五年》「初税亩」；《左传·哀公十一年》孔子「敛从其薄」「贪冒无厌，则虽以田赋，将又不足」；《左传·哀公十二年》「用田赋」。<br />
+〔七〕经证·儒道对读：《论语·颜渊》「必也使无讼乎」；《论语·学而》「礼之用，和为贵」；《论语·季氏》「不患寡而患不均」；《孟子·公孙丑下》「地利不如人和」。<br />
+〔八〕今语辨：「责」今天多指「责任」，古义偏于「索求」；「司」今天多指「公司」「司职」，古义是「承接、掌管」。<br />
+〔九〕内证：参本书第七、八、十一、三十八、四十、四十六、五十八、六十四、六十六、七十二、七十五、七十六、七十七、七十八、八十、八十一章。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

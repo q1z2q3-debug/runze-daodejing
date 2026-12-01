@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十章｜怀玉</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch69.html" data-next="ch71.html"><h1 id="第七十章怀玉">第七十章｜怀玉</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第十五章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+吾言甚易知，甚易行。
+</p>
+<p align="center">
+天下莫能知，莫能行。
+</p>
+<p align="center">
+言有宗，事有君。
+</p>
+<p align="center">
+夫唯无知，是以不我知。
+</p>
+<p align="center">
+知我者希，则我者贵。
+</p>
+<p align="center">
+是以圣人被褐而怀玉。
+</p>
+<hr />
+<h2 id="本章导读-69">本章导读</h2>
+<p>「则我者贵」的「则」，已经是全书最要紧的一个字——但你锁定的那个本义，还可以再往下落一层。</p>
+<p><strong>「则」的金文，从鼎、从刀。</strong></p>
+<p><strong>鼎是礼器；刀在鼎上刻一道线。</strong></p>
+<p><strong>《说文》给「则」的训是四个字：「则，等画物也。」</strong></p>
+<p><strong>「等」，是齐；「画」，是划。</strong></p>
+<p><strong>「则」就是「在鼎上划一道线，用来把东西比齐」的那道刻痕。</strong></p>
+<p><strong>所以「则我者贵」不是「赞同我」「学我」「效仿我」，是：</strong></p>
+<p><strong>把我当成那道刻线。</strong></p>
+<p><strong>而《易·系辞》「天垂象，圣人则之」——天先垂了一道，圣人把它刻在鼎上。</strong></p>
+<p><strong>一垂一刻，是同一个动作的两半。</strong></p>
+<p>第二个画面在末句：「被褐而怀玉」。</p>
+<p><strong>「褐」，《说文》「编枲袜也。一曰粗衣」——麻编的短衣，是贱者的衣服。</strong></p>
+<p><strong>「玉」，不是装饰。</strong></p>
+<p><strong>玉挂出来，是装饰；玉揣在怀里，是信物。</strong></p>
+<p><strong>所以这句话画的是：外面穿贱者的衣，怀里揣着贵者的信。</strong></p>
+<p><strong>「被褐」是「跟他们一样」，「怀玉」是「不一样的那一点」。</strong></p>
+<p><strong>老子那个时代，有一群人只做到了前半句。</strong></p>
+<p>一句分辨：则是鼎上那道刻线，不是效仿；玉挂出来是装饰，揣着才是信物。</p>
+<hr />
+<h2 id="本章章指-27">本章章指</h2>
+<p>大道之言极其简易、极其可行，只因世人只用分别外求之知，不能则天法道、以道为则，所以举世难知、举世难行；我的言说有万法归宗之本，我的行事有天道主宰之根；能读懂大道本心的人已然稀少，能效法天道、以道为终身法度的人最为珍贵；所以体道圣人，外混尘俗、质朴无华，内怀天道美玉、则天而行。</p>
+<hr />
+<h2 id="本章原文-69">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+吾言甚易知，甚易行。天下莫能知，莫能行。言有宗，事有君。夫唯无知，是以不我知。知我者希，则我者贵。是以圣人被褐而怀玉。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：「吾言甚易知也，甚易行也，而天下莫之能知也，莫之能行也。言有宗，事有君。夫唯無知也，是以不我知。知我者希，則我者貴矣。是以聖人被褐而懷玉。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书多「也」字，句气更缓。「莫之能知」是宾语前置，通行作「莫能知」。「則我者貴」帛书多「矣」字。诸本末句皆作「被褐而懷玉」，「被」读为「披」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>吾言甚易知，甚易行；天下莫能知，莫能行——言有宗，事有君。</td></tr>
+<tr class="even"><td>用</td><td>唯无知，是以不我知；知我者希，则我者贵（「则」是鼎上那道刻线）。</td></tr>
+<tr class="odd"><td>落</td><td>被褐而怀玉：麻衣在外，玉在内。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：易知易行，难在无人肯按那道刻线比齐自己。</p>
+<h2 id="一位置上一章讲让本章讲为什么没人接">一、位置：上一章讲让，本章讲为什么没人接</h2>
+<p>第六十九章讲「不敢为主而为客」——把「谁先动」的名分让出去。</p>
+<p><strong>本章忽然换了口气，不是讲道理，是讲一件心事。</strong></p>
+<p><strong>全章第一句就在抱怨：「吾言甚易知，甚易行。天下莫能知，莫能行。」</strong></p>
+<p><strong>这是《老子》八十一章里唯一一章直接说「我的话没人听」。</strong></p>
+<p><strong>所以本章的读法不能从「道理」入手，要从「人」入手。</strong></p>
+<p><strong>老子在这里做了三件事：</strong></p>
+<p><strong>一、承认自己在说话，而且说了很多（五千言）；</strong><br />
+<strong>二、承认没有人照做；</strong><br />
+<strong>三、解释为什么，并且给出一个「什么样的人才算接住了」的标准。</strong></p>
+<p><strong>而这个标准，就是那个「则」字。</strong></p>
+<p>一句分辨：前面七十章都在讲道，这一章讲讲道的人；全章是一段自白。</p>
+<hr />
+<h2 id="二本章依托的社会背景一群穿麻衣的人">二、本章依托的社会背景：一群穿麻衣的人</h2>
+<p>老子晚年，有一群人和他穿得一样。</p>
+<p><strong>《论语·微子》记了几个人：</strong></p>
+<p><strong>楚狂接舆，走过孔子的车旁唱歌：「凤兮凤兮，何德之衰！往者不可谏，来者犹可追。」</strong></p>
+<p><strong>长沮、桀溺，在田里耕地，子路问路，他们不答路，答的是：「滔滔者天下皆是也，而谁以易之？」</strong></p>
+<p><strong>荷蓧丈人，扛着锄草的筐，子路问他见没见过夫子，他说：「四体不勤，五谷不分，孰为夫子？」然后把拐杖插在地里继续除草。</strong></p>
+<p><strong>这些人都有一个共同点：他们看明白了，然后不说了。</strong></p>
+<p><strong>接舆唱歌，唱完就走；长沮桀溺耕田，耕完就散；荷蓧丈人除草，除完就关门。</strong></p>
+<p><strong>《论语》把这些人归在「逸民」一类。</strong></p>
+<p><strong>而老子和他们不一样。</strong></p>
+<p><strong>《史记·老子韩非列传》记：</strong></p>
+<p><strong>「老子修道德，其学以自隐无名为务。居周久之，见周之衰，乃遂去。至关，关令尹喜曰：子将隐矣，强为我著书。于是老子乃著书上下篇，言道德之意五千余言而去，莫知其所终。」</strong></p>
+<p><strong>——他本来是要隐的，走到关口，被拦下来，被「强」着写了五千言。</strong></p>
+<p><strong>这就是「被褐而怀玉」的传记版本：</strong></p>
+<p><strong>穿得和那群隐者一样（被褐），可他怀里有东西（怀玉）。</strong></p>
+<p><strong>那群隐者怀里也有东西，但他们不肯拿出来。</strong></p>
+<p><strong>所以本章末句的那个「而」字极重：</strong></p>
+<p><strong>「被褐」和「怀玉」之间，是一个「而」。</strong></p>
+<p><strong>穿褐衣的人很多；穿褐衣而怀里揣着玉的，极少。</strong></p>
+<p>一句分辨：接舆唱完就走，长沮耕完就散；老子也穿麻衣，可他坐在关口写书。</p>
+<hr />
+<h2 id="三核心词专释八组一张表">三、核心词专释：八组，一张表</h2>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>易</td>
+<td>本义蜥蜴，借为变易</td>
+<td>平实、不绕</td>
+<td>不是「简单」，是「直」</td>
+</tr>
+<tr class="even">
+<td>宗</td>
+<td>《说文》「尊祖庙也」从宀从示</td>
+<td>屋里放着神主</td>
+<td>话有它的祖宗</td>
+</tr>
+<tr class="odd">
+<td>君</td>
+<td>《说文》「尊也」从尹从口</td>
+<td>发号令的人</td>
+<td>事有它的主子</td>
+</tr>
+<tr class="even">
+<td>无</td>
+<td>不是「没有」</td>
+<td>缺那一格</td>
+<td>缺的是体证之知</td>
+</tr>
+<tr class="odd">
+<td>希</td>
+<td>《说文》「罕也」</td>
+<td>少</td>
+<td>少，不是「高」</td>
+</tr>
+<tr class="even">
+<td>则</td>
+<td>《说文》「等画物也」，金文从鼎从刀</td>
+<td>鼎上刻的那道线</td>
+<td>把我当刻线</td>
+</tr>
+<tr class="odd">
+<td>被</td>
+<td>读为「披」</td>
+<td>披在身上</td>
+<td>选择，不是境遇</td>
+</tr>
+<tr class="even">
+<td>褐</td>
+<td>《说文》「编枲袜也」</td>
+<td>麻编粗衣</td>
+<td>贱者之服</td>
+</tr>
+</tbody>
+</table></div>
+<p>八字里，「则」「褐」「宗」三个要单独展开。</p>
+<hr />
+<h2 id="四易知易行不是简单是直">四、易知易行：不是「简单」，是「直」</h2>
+<p>「吾言甚易知，甚易行。」</p>
+<p><strong>「易」这个字，本义是蜥蜴——蜥蜴善变，所以借为「变易」。</strong></p>
+<p><strong>而「易」的另一路引申，是「平易」「简易」——不难、不绕。</strong></p>
+<p><strong>老子说「甚易知」，不是说自己的话「浅」，是说自己的话「直」。</strong></p>
+<p><strong>直在哪儿？直在没有门槛。</strong></p>
+<p><strong>整部五千言，落到实处只有几条：虚静、守柔、不争、慈俭、不敢为先、辅万物自然。</strong></p>
+<p><strong>没有仪式，没有秘传，没有师承，没有「非其人勿授」。</strong></p>
+<p><strong>这在先秦是极罕见的：</strong></p>
+<p><strong>孔子的学问要「束脩」才入门；</strong><br />
+<strong>兵家的东西是「国之利器，不可示人」；</strong><br />
+<strong>方术、星占、卜筮，都要有专门的家法。</strong></p>
+<p><strong>而老子说：我这几条，谁都能听懂，谁都能做。</strong></p>
+<p><strong>「天下莫能知，莫能行」——问题就来了。</strong></p>
+<p><strong>如果话不难，为什么没人做？</strong></p>
+<p><strong>答案在下一句：「言有宗，事有君。」</strong></p>
+<p>一句分辨：易不是浅，是直；没有门槛的话，偏偏没人走。</p>
+<hr />
+<h2 id="五宗与君话的祖宗事的主子">五、宗与君：话的祖宗，事的主子</h2>
+<p>「言有宗，事有君。」</p>
+<p><strong>「宗」，《说文》「尊祖庙也。从宀从示。」</strong></p>
+<p><strong>「示」，是神主；「宀」，是屋。</strong></p>
+<p><strong>宗，就是「屋里放着神主的那个地方」。</strong></p>
+<p><strong>所以「言有宗」——我的话有个祖宗。它不是凭空生出来的，它有一个来源，而且那个来源是「被供着的」。</strong></p>
+<p><strong>「君」，《说文》「君，尊也。从尹，发号，故从口。」</strong></p>
+<p><strong>尹，是治理；口，是发号。</strong></p>
+<p><strong>所以「君」是「发号令的那个人」。</strong></p>
+<p><strong>「事有君」——我做的每件事，都有一个发令的。</strong></p>
+<p><strong>这两句合起来，是老子对自己那五千言的自我定位：</strong></p>
+<p><strong>它不是一堆格言，它有一根；</strong><br />
+<strong>它不是一套方法，它有一个主。</strong></p>
+<p><strong>而这根和主是什么，就是上一章说的「则」——</strong></p>
+<p><strong>宗是「天垂象」那一头，君是「圣人则之」那一头。</strong></p>
+<p><strong>话从哪儿来（宗），事往哪儿去（君）。</strong></p>
+<p><strong>一头是源，一头是主。</strong></p>
+<p><strong>这一句也是读《老子》的方法：八十一条，没有一条是孤立的。</strong></p>
+<p><strong>凡是读出一条与另一条打架的，多半是没找到那个宗。</strong></p>
+<p>一句分辨：宗是屋里供着的神主，君是开口发令的人；话有源，事有主。</p>
+<hr />
+<h2 id="六夫唯无知缺的不是信息是那一格">六、夫唯无知：缺的不是信息，是那一格</h2>
+<p>「夫唯无知，是以不我知。」</p>
+<p><strong>这句最容易读成「因为世人无知，所以不懂我」——一句抱怨。</strong></p>
+<p><strong>但「无知」在这里不是「愚蠢」。</strong></p>
+<p><strong>它是「缺那一格」。</strong></p>
+<p><strong>世人有的知很多：分别之知（这是好那是坏）、利害之知（这对我有利）、机巧之知（怎么绕过去）、胜负之知（怎么赢他）。</strong></p>
+<p><strong>四样都有，而且极精。</strong></p>
+<p><strong>缺的是第五样：体证之知——</strong> 不是「知道有这回事」，是「自己走过一遍」。</p>
+<p><strong>这一层区别，在《老子》里有个极明确的尺子：</strong></p>
+<p><strong>第一章说「常无，欲以观其妙」——这个「观」，是鹳鸟静立久察，不是看一眼。</strong></p>
+<p><strong>看一眼得到的，是分别之知；久察得到的，才是体证之知。</strong></p>
+<p><strong>而世人恰恰没有那个「久」。</strong></p>
+<p><strong>所以「莫能知」不是智力问题，是</strong> 「没有在那儿站过」<strong>。</strong></p>
+<p><strong>这也解释了「莫能行」：</strong></p>
+<p><strong>没站过的人，听见「不争」会点头；真到了要争的时候，他手里没有别的东西可抓。</strong></p>
+<p><strong>知道一条路和走过一条路，是两件事。</strong></p>
+<p>一句分辨：世人四样知都有，缺的是「走过一遍」那一格。</p>
+<hr />
+<h2 id="七则鼎上刻的那道线">七、则：鼎上刻的那道线</h2>
+<p>现在到本章那个字。</p>
+<p><strong>「知我者希，则我者贵。」</strong></p>
+<p><strong>「则」的金文，从鼎、从刀。</strong></p>
+<p><strong>鼎是礼器；刀，是在鼎上刻。</strong></p>
+<p><strong>《说文》「则，等画物也。从刀从贝。」</strong></p>
+<p><strong>许慎说「从贝」，那是据小篆；金文实际从鼎。而「等画物」这个训，正好把动作说清了：</strong></p>
+<p><strong>「等」，是齐；「画」，是划。</strong></p>
+<p><strong>「则」＝在鼎上划一道线，用来把东西比齐。</strong></p>
+<p><strong>所以「则」的本义不是「规则」，不是「效法」，是「那道刻痕」。</strong></p>
+<p><strong>一道刻在铜上的线，谁都可以拿去比。</strong></p>
+<p><strong>而《易·系辞》给的那句话，正是这个动作的天上版：</strong></p>
+<p><strong>「天垂象，圣人则之。」</strong></p>
+<p><strong>天先垂下一道——日月运行、四时代谢、生长收藏，那就是天划的线。</strong></p>
+<p><strong>圣人看见那道线，把它刻在鼎上。</strong></p>
+<p><strong>一垂，一刻，是同一个动作的两半。</strong></p>
+<p><strong>于是「则我者贵」这四个字，落成了极具体的一句：</strong></p>
+<p><strong>不是「赞同我」，不是「学我」，不是「以我为榜样」——</strong></p>
+<p><strong>是「拿我去比」。</strong></p>
+<p><strong>拿我那道线，去量自己的事。</strong></p>
+<p><strong>这一层，与「知我」正好分开：</strong></p>
+<p><strong>知我，是「听懂了」——脑子里过了一遍；</strong><br />
+<strong>则我，是「拿去量」——手上开始比。</strong></p>
+<p><strong>听懂的人，可以很多；拿去量的人，极少。</strong></p>
+<p><strong>所以「知我者希，则我者贵」不是两句牢骚，是一道分层：</strong></p>
+<p><strong>希，是少；贵，是重。</strong></p>
+<p><strong>少的是听众，重的是那把尺。</strong></p>
+<p>一句分辨：则是鼎上那道刻痕，不是榜样；听懂是脑子过一遍，则是拿它去量。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="70" data-stem="ch70a-yi-dao-ke-xian">
+<svg viewBox="0 0 380 676" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="鼎上划一道线，长短不齐的东西都拿来比；它不是道理，是尺子" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="676" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 章 · 则</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一道刻线</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知我者希，则我者贵。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「则」，《说文》「等画物也」，金文从鼎从刀——在鼎上划一道线，用来把东西比齐。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">比齐的不是东西，是那道刻痕；把我当成它，才叫「则我」。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、比齐：长短不齐的木，对着同一道线</text>
+<rect x="26" y="162" width="328" height="134" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M64,192 L120,192 L117,230 L67,230 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M67,192 L67,185 L77,185 L77,192" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M107,192 L107,185 L117,185 L117,192" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="75" y1="230" x2="70" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="92" y1="230" x2="92" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="109" y1="230" x2="114" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<text x="92" y="224" font-size="4.5" fill="#6E6459" text-anchor="middle">鼎</text>
+<line x1="70" y1="206" x2="330" y2="206" stroke="#A2503B" stroke-width="1.6"/>
+<text x="330" y="201" font-size="4.8" fill="#A2503B" text-anchor="end">则</text>
+<rect x="168" y="232" width="13" height="58" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="174.5" y1="230" x2="174.5" y2="206" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="218" y="250" width="13" height="40" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="224.5" y1="248" x2="224.5" y2="206" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="3 3"/>
+<rect x="268" y="270" width="13" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="274.5" y1="268" x2="274.5" y2="206" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="34" y1="290" x2="346" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="310" font-size="4.6" fill="#4A5C55" text-anchor="middle">线不评价长短：它只把长短显出来，比齐了，谁长谁短自己看见</text>
+<text x="24" y="330" font-size="4.8" fill="#A2503B">二、一垂一刻：天上那道，刻到鼎上这道</text>
+<rect x="26" y="342" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M52,386 Q190,350 328,386" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<text x="58" y="380" font-size="4.6" fill="#6E6459" text-anchor="middle">天</text>
+<line x1="152" y1="368" x2="152" y2="390" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="190" y1="368" x2="190" y2="390" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<line x1="228" y1="368" x2="228" y2="390" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="190" y="362" font-size="4.2" fill="#A2503B" text-anchor="middle">垂 象</text>
+<path d="M164,408 L216,408 L213,442 L167,442 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M167,408 L167,401 L177,401 L177,408" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M203,408 L203,401 L213,401 L213,408" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="60" y1="464" x2="320" y2="464" stroke="#2F2A24" stroke-width="1"/>
+<line x1="175" y1="442" x2="170" y2="464" stroke="#2F2A24" stroke-width="1"/>
+<line x1="190" y1="442" x2="190" y2="464" stroke="#2F2A24" stroke-width="1"/>
+<line x1="205" y1="442" x2="210" y2="464" stroke="#2F2A24" stroke-width="1"/>
+<line x1="170" y1="421" x2="210" y2="421" stroke="#A2503B" stroke-width="1.6"/>
+<line x1="190" y1="392" x2="190" y2="404" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="200" y="400" font-size="4.0" fill="#4A5C55">刻</text>
+<text x="292" y="424" font-size="4.2" fill="#4A5C55" text-anchor="middle">圣人则之</text>
+<text x="190" y="498" font-size="4.6" fill="#4A5C55" text-anchor="middle">天先垂了一道，圣人把它刻下来：一垂一刻，是同一个动作的两半</text>
+<text x="24" y="514" font-size="4.8" fill="#2F2A24">则不是效仿。效仿是照着做，则是在自己这口鼎上划同一道线。</text>
+<text x="24" y="530" font-size="4.8" fill="#2F2A24">线一划下，长短就显出来；人一站上去，自己就知道差在哪。</text>
+<text x="24" y="548" font-size="5.0" fill="#4A5C55">故曰「则我者贵」：贵不在人多，在那道线被当真过。</text>
+<line x1="24" y1="564" x2="338" y2="564" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="572" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="587" font-size="5.2" fill="#2F2A24" text-anchor="middle">则不评价，只显出来；天垂一道，人刻一道。</text>
+<text x="190" y="600" font-size="4.7" fill="#4A5C55" text-anchor="middle">把我当成那道刻线：不是学我，是拿我比。</text>
+<line x1="20" y1="626" x2="360" y2="626" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="640" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="656" font-size="8.4" fill="#2F2A24">吾言甚易知，甚易行；天下莫能知，莫能行。</text>
+<text x="20" y="672" font-size="8.4" fill="#2F2A24">易者，非浅也，直也；无仪式，无秘传，无门槛——而无人走，故难不在道。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「七、则：鼎上刻的那道线」</i><b>一道刻线</b>读图一句：吾言甚易知，甚易行；天下莫能知，莫能行。</figcaption>
+</figure>
+<h2 id="八被褐怀玉玉挂出来是装饰揣着是信物">八、被褐怀玉：玉挂出来是装饰，揣着是信物</h2>
+<p>「是以圣人被褐而怀玉。」</p>
+<p><strong>「被」，读为「披」。</strong></p>
+<p><strong>「褐」，《说文》「编枲袜也。一曰粗衣。」</strong></p>
+<p><strong>枲，是麻。褐是麻编的粗衣——贱者之服。</strong></p>
+<p><strong>春秋的衣裳是有等级的：贵族穿丝帛，庶人穿麻褐。</strong></p>
+<p><strong>所以「被褐」是一个动作，不是境遇：他披上了那件不属于他的衣服。</strong></p>
+<p><strong>而「怀玉」——</strong></p>
+<p><strong>玉在先秦不是饰物，是礼器、是信物。</strong></p>
+<p><strong>圭、璧、璋、琮，都是拿在手上、揣在怀里、用在盟誓和朝聘上的。</strong></p>
+<p><strong>玉挂出来，是装饰；玉揣在怀里，是凭证。</strong></p>
+<p><strong>所以这四个字画的是一个人：</strong></p>
+<p><strong>外面是贱者的样子，怀里是使者的凭证。</strong></p>
+<p><strong>这个形象，老子那个时代有实物：</strong></p>
+<p><strong>《论语·乡党》记孔子夸子路：「衣敝缊袍，与衣狐貉者立而不耻者，其由也与！」</strong></p>
+<p><strong>——穿着破絮袍，跟穿狐皮貉皮的人站在一起，不觉得丢人，只有子路能做到。</strong></p>
+<p><strong>那是「被褐」的儒家版：不以贫为耻。</strong></p>
+<p><strong>而老子多了一个「怀玉」。</strong></p>
+<p><strong>子路的破袍子里，是子路的骨头；老子的麻衣里，是一块玉。</strong></p>
+<p><strong>一个是「我不在乎穿什么」，一个是「我带着东西来」。</strong></p>
+<p><strong>这就是那一「而」字的分量。</strong></p>
+<p>一句分辨：褐是选择不是境遇；玉挂出来是装饰，揣着才是凭证。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="70" data-stem="ch70b-yi-jian-ma-yi">
+<svg viewBox="0 0 380 692" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="褐是贱者之服；披上它不是穷，是不打算靠这个说话" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="692" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 章 · 褐</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一件麻衣</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以圣人被褐而怀玉。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「褐」，《说文》「编枲袜也，一曰粗衣」——麻编的粗衣，贱者的衣裳。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">「被」读为「披」：是穿上去的动作，不是落到身上的境遇。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、褐：麻编的粗衣，面上没有话</text>
+<rect x="26" y="162" width="328" height="142" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="102" y1="186" x2="194" y2="186" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="104" y1="186" x2="110" y2="198" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="192" y1="186" x2="186" y2="198" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="148" y1="186" x2="148" y2="196" stroke="#2F2A24" stroke-width="1"/>
+<path d="M138,196 L148,210 L158,196 L167,204 L172,232 L163,232 L165,274 L131,274 L133,232 L124,232 L129,204 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="134" y1="220" x2="162" y2="220" stroke="#7A6E60" stroke-width="0.5" opacity="0.75"/>
+<line x1="134" y1="231" x2="162" y2="231" stroke="#7A6E60" stroke-width="0.5" opacity="0.75"/>
+<line x1="134" y1="242" x2="162" y2="242" stroke="#7A6E60" stroke-width="0.5" opacity="0.75"/>
+<line x1="134" y1="253" x2="162" y2="253" stroke="#7A6E60" stroke-width="0.5" opacity="0.75"/>
+<line x1="134" y1="264" x2="162" y2="264" stroke="#7A6E60" stroke-width="0.5" opacity="0.75"/>
+<line x1="139" y1="226" x2="139" y2="231" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<line x1="157" y1="226" x2="157" y2="231" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<line x1="139" y1="239" x2="139" y2="244" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<line x1="157" y1="239" x2="157" y2="244" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<line x1="139" y1="252" x2="139" y2="257" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<line x1="157" y1="252" x2="157" y2="257" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<line x1="139" y1="265" x2="139" y2="270" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<line x1="157" y1="265" x2="157" y2="270" stroke="#7A6E60" stroke-width="0.5" opacity="0.55"/>
+<text x="188" y="216" font-size="4.5" fill="#4A5C55">褐：编枲，</text>
+<text x="188" y="228" font-size="4.5" fill="#4A5C55">贱者之服</text>
+<text x="188" y="248" font-size="4.5" fill="#6E6459">面上没有话</text>
+<text x="190" y="318" font-size="4.6" fill="#4A5C55" text-anchor="middle">麻衣不亮，也不拦：它只是让人看不出他带着什么</text>
+<text x="24" y="338" font-size="4.8" fill="#A2503B">二、被：主动披上，不是穷得只剩这件</text>
+<rect x="26" y="350" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="60" y1="380" x2="132" y2="380" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="96" y1="380" x2="96" y2="386" stroke="#2F2A24" stroke-width="1"/>
+<path d="M86,386 L96,400 L106,386 L116,394 L121,422 L112,422 L114,474 L78,474 L80,422 L71,422 L76,394 Z" fill="#A2503B" fill-opacity="0.14" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M84,416 q6,-5 12,0 q6,5 12,0" fill="none" stroke="#A2503B" stroke-width="0.7" opacity="0.8"/>
+<path d="M84,434 q6,-5 12,0 q6,5 12,0" fill="none" stroke="#A2503B" stroke-width="0.7" opacity="0.8"/>
+<path d="M84,452 q6,-5 12,0 q6,5 12,0" fill="none" stroke="#A2503B" stroke-width="0.7" opacity="0.8"/>
+<text x="96" y="490" font-size="4.2" fill="#A2503B" text-anchor="middle">锦：挂出来说话</text>
+<line x1="126" y1="412" x2="158" y2="434" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="158,434 150,432 153,440" fill="#A2503B"/>
+<text x="142" y="450" font-size="4.0" fill="#A2503B" text-anchor="middle">脱下</text>
+<circle cx="246" cy="402" r="7" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M234,412 L258,412 L260,450 L232,450 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="236" y1="418" x2="256" y2="418" stroke="#7A6E60" stroke-width="0.5" opacity="0.7"/>
+<line x1="236" y1="426" x2="256" y2="426" stroke="#7A6E60" stroke-width="0.5" opacity="0.7"/>
+<line x1="236" y1="434" x2="256" y2="434" stroke="#7A6E60" stroke-width="0.5" opacity="0.7"/>
+<line x1="236" y1="442" x2="256" y2="442" stroke="#7A6E60" stroke-width="0.5" opacity="0.7"/>
+<line x1="234" y1="416" x2="226" y2="438" stroke="#2F2A24" stroke-width="1"/>
+<line x1="258" y1="416" x2="266" y2="438" stroke="#2F2A24" stroke-width="1"/>
+<line x1="240" y1="450" x2="233" y2="474" stroke="#2F2A24" stroke-width="1"/>
+<line x1="252" y1="450" x2="259" y2="474" stroke="#2F2A24" stroke-width="1"/>
+<text x="246" y="490" font-size="4.2" fill="#4A5C55" text-anchor="middle">被褐：跟他一样</text>
+<text x="190" y="512" font-size="4.6" fill="#4A5C55" text-anchor="middle">披上麻衣，是不靠衣裳说话；站进同一排，才听得见同一句话</text>
+<text x="24" y="528" font-size="4.8" fill="#2F2A24">褐不是穷的记号。穷是只剩这件，被褐是还有别的，故意不穿出来。</text>
+<text x="24" y="544" font-size="4.8" fill="#2F2A24">老子那个时代，多得是只做到前半句的人：一身麻衣，走得很响。</text>
+<text x="24" y="562" font-size="5.0" fill="#4A5C55">所以下一句才要紧：衣是贱者的，怀里那块是贵者的。</text>
+<line x1="24" y1="578" x2="338" y2="578" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="586" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="601" font-size="5.2" fill="#2F2A24" text-anchor="middle">褐是贱者之服，被是主动披上。</text>
+<text x="190" y="614" font-size="4.7" fill="#4A5C55" text-anchor="middle">外面一样，是「跟他们一样」；不一样的那一点，揣着。</text>
+<line x1="20" y1="640" x2="360" y2="640" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="654" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="670" font-size="8.4" fill="#2F2A24">吾言甚易知，甚易行；天下莫能知，莫能行。</text>
+<text x="20" y="686" font-size="8.4" fill="#2F2A24">易者，非浅也，直也；无仪式，无秘传，无门槛——而无人走，故难不在道。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、被褐怀玉：玉挂出来是装饰，揣着是信物」</i><b>一件麻衣</b>读图一句：吾言甚易知，甚易行；天下莫能知，莫能行。</figcaption>
+</figure>
+
+<figure class="yili-fig" data-ch="70" data-stem="ch70c-yi-kuai-hui-yu">
+<svg viewBox="0 0 380 692" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="玉挂出来是装饰，揣在怀里是信物：一个给人看，一个给人用" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="692" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 章 · 玉</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一块揣着的玉</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以圣人被褐而怀玉。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">玉不是装饰。挂着，是让人看见；揣着，是带着一件要来办的事。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">同一块玉，位置一换，意思就换：佩是招牌，怀是凭证。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、佩：挂在人前，先被看见，再被估价</text>
+<rect x="26" y="162" width="328" height="142" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="152" y1="186" x2="228" y2="186" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M172,186 L190,206 L208,186" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<line x1="190" y1="206" x2="190" y2="216" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M190,216 L197,222 L190,240 L183,222 Z" fill="#4A5C55" fill-opacity="0.35" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="183" y1="224" x2="197" y2="224" stroke="#4A5C55" stroke-width="0.6" opacity="0.8"/>
+<line x1="96" y1="216" x2="178" y2="226" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="4 3"/>
+<polygon points="178,226 171,223 175,232" fill="#A2503B"/>
+<line x1="284" y1="216" x2="202" y2="226" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="4 3"/>
+<polygon points="202,226 195,223 199,232" fill="#A2503B"/>
+<line x1="190" y1="274" x2="190" y2="246" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="4 3"/>
+<polygon points="190,246 183,243 187,252" fill="#A2503B"/>
+<circle cx="88" cy="206" r="6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="292" cy="206" r="6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="190" cy="286" r="6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="190" y="302" font-size="4.6" fill="#4A5C55" text-anchor="middle">佩：挂着的是招牌，人先看见它，再给你定价</text>
+<text x="24" y="322" font-size="4.8" fill="#A2503B">二、怀：揣在衣襟里，外面看不出，里面是一件要来办的事</text>
+<rect x="26" y="334" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="170" cy="374" r="8" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M156,384 L184,384 L186,434 L154,434 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M164,384 Q176,402 174,432" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M165,406 L172,412 L165,428 L158,412 Z" fill="#4A5C55" fill-opacity="0.22" stroke="#4A5C55" stroke-width="1" stroke-dasharray="2 2"/>
+<path d="M185,390 Q191,406 183,412" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M183,412 Q179,416 174,414" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M183,412 Q180,420 175,420" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="164" y1="434" x2="156" y2="462" stroke="#2F2A24" stroke-width="1"/>
+<line x1="176" y1="434" x2="184" y2="462" stroke="#2F2A24" stroke-width="1"/>
+<text x="214" y="400" font-size="4.5" fill="#4A5C55">怀：带着一件</text>
+<text x="214" y="412" font-size="4.5" fill="#4A5C55">要来办的事</text>
+<text x="214" y="430" font-size="4.2" fill="#6E6459">外头看不出</text>
+<text x="190" y="496" font-size="4.6" fill="#4A5C55" text-anchor="middle">同一块玉，一换位置就换了意思：挂着是招牌，揣着是凭证</text>
+<text x="24" y="512" font-size="4.8" fill="#2F2A24">佩玉的人，走到哪儿都在报自己的价；怀玉的人，走到哪儿都在等那件事。</text>
+<text x="24" y="528" font-size="4.8" fill="#2F2A24">老子说「不贵难得之货」——不是嫌玉，是不把玉挂出去当话使。</text>
+<text x="24" y="546" font-size="5.0" fill="#4A5C55">所以末句是三层：麻衣是壳，玉是里子，揣是那个「我来有事」。</text>
+<line x1="24" y1="562" x2="338" y2="562" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="570" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="585" font-size="5.2" fill="#2F2A24" text-anchor="middle">玉挂出来是装饰，揣在怀里是信物。</text>
+<text x="190" y="598" font-size="4.7" fill="#4A5C55" text-anchor="middle">被褐是我跟你一样，怀玉是我不一样的那一点。</text>
+<line x1="20" y1="624" x2="360" y2="624" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="638" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="654" font-size="8.4" fill="#2F2A24">吾言甚易知，甚易行；天下莫能知，莫能行。</text>
+<text x="20" y="670" font-size="8.4" fill="#2F2A24">易者，非浅也，直也；无仪式，无秘传，无门槛——而无人走，故难不在道。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、被褐怀玉：玉挂出来是装饰，揣着是信物」</i><b>一块揣着的玉</b>读图一句：吾言甚易知，甚易行；天下莫能知，莫能行。</figcaption>
+</figure>
+<h2 id="九专题对位本章与第一二十四十四十七五十五五十六六十五六十七至六十九八十一章的十条接线">九、专题对位：本章与第一、二十、四十、四十七、五十五、五十六、六十五、六十七至六十九、八十一章的十条接线</h2>
+<p><strong>一、与第一章：徼与妙。</strong></p>
+<p>世人观徼（边界、分别），圣人观妙（生机）。本章的「无知」，就是缺了观妙那一格。</p>
+<p><strong>二、与第二十章：「我独泊兮其未兆」。</strong></p>
+<p>那一章讲「我跟众人不一样」，本章讲「不一样在哪儿」——怀里有玉。</p>
+<p><strong>三、与第四十章：「反者道之动」。</strong></p>
+<p>世人逐有，圣人归无；方向相反，所以「莫能行」不是难，是反。</p>
+<p><strong>四、与第四十七章：「不出户知天下」。</strong></p>
+<p>那一章说不靠向外搜集；本章说世人搜了一辈子，缺的恰恰是那一格。</p>
+<p><strong>五、与第五十五章：赤子。</strong></p>
+<p>赤子没有分别之知，所以「含德之厚」。<strong>本章的「知不知」，是成人重新回到那个位置。</strong></p>
+<p><strong>六、与第五十六章：和光同尘。</strong></p>
+<p>「被褐」就是和光同尘的行持：外表跟他们一样。</p>
+<p><strong>七、与第六十五章：「与物反矣」。</strong></p>
+<p>世人尚多知，圣人尚知止。<strong>「反」在认知上的具体样子。</strong></p>
+<p><strong>八、与第六十七至六十九章：三宝、不武、为客。</strong></p>
+<p>那三章全是「则天」的具体法度——不武是天的「戢」，为客是天的「不先」。</p>
+<p><strong>九、与第七十一章：「知不知」。</strong></p>
+<p>本章说「夫唯无知」，下一章把这句拆开：知道自己不知道，是上等；不知道却以为知道，是病。</p>
+<p><strong>十、与第八十一章：「为而不争」。</strong></p>
+<p>则天而行，最后落到「不争」；不争的根，是不拿自己的知去量别人。</p>
+<hr />
+<h2 id="十模型对位一道刻线一件麻衣一块揣着的玉">十、模型对位：一道刻线、一件麻衣、一块揣着的玉</h2>
+<p><strong>第一，一道刻线。</strong> 鼎上划的那道，谁都能拿去比。它不是道理，是尺子。</p>
+<p><strong>第二，一件麻衣。</strong> 褐是贱者之服。披上它，不是穷，是「不打算靠这个说话」。</p>
+<p><strong>第三，一块揣着的玉。</strong> 玉是凭证。揣着，是「我来是有事的」。</p>
+<p><strong>三样对应三层：标准（拿什么量）、外表（让人看见什么）、内里（带着什么来）。</strong></p>
+<p>一句分辨：刻线是尺，麻衣是壳，玉是那个「来意」。</p>
+<hr />
+<h2 id="十一与第一至六十九章的闭环">十一、与第一至六十九章的闭环</h2>
+<p>一：观妙——本章缺的那一格，就是妙。</p>
+<p>二：不尚贤——不以「多知」为贤。</p>
+<p>三：不贵难得之货——玉不挂出来。</p>
+<p>四：道冲——话有宗，宗在虚处。</p>
+<p>五：天地不仁——天垂象，不垂情。</p>
+<p>六：谷神不死——宗是那个不死的源。</p>
+<p>七：天长地久——则天，是学它的久。</p>
+<p>八：上善若水——水不争，故易行。</p>
+<p>九：持而盈之——知多而盈，就溢。</p>
+<p>十：载营魄抱一——抱一，是抱那一格。</p>
+<p>十一：虚位——怀玉的人，怀里是虚位。</p>
+<p>十二：五色令人目盲——多知如多色，看多了瞎。</p>
+<p>十三：宠辱若惊——被褐的人不惊。</p>
+<p>十四：夷希微——道不可见，故「莫能知」。</p>
+<p>十五：古之善为士——那一章的「深不可识」，本章的「莫能知」。</p>
+<p>十六：致虚守静——静才生那一格。</p>
+<p>十七：太上不知有之——最好的人，人不知道他。</p>
+<p>十八：大道废有仁义——多知的时代，是道废的时代。</p>
+<p>十九：绝圣弃智——弃的是分别之知。</p>
+<p>二十：绝学无忧——那一章的「独」，本章的「希」。</p>
+<p>二十一：孔德之容——德的样子，是「唯道是从」。</p>
+<p>二十二：曲则全——不争，故能全。</p>
+<p>二十三：希言自然——话少，宗才清。</p>
+<p>二十四：企者不立——多知的人站不住。</p>
+<p>二十五：有物混成——那个「混成」，正是「不分别」。</p>
+<p>二十六：重为轻根——静为躁君，知亦然。</p>
+<p>二十七：善行无辙迹——则天的人，不留痕。</p>
+<p>二十八：知其雄守其雌——知是雄，守是雌。</p>
+<p>二十九：天下神器——不可执，也不可「知定」。</p>
+<p>三十：物壮则老——知壮则病。</p>
+<p>三十一：兵者不祥——争胜之知，最不祥。</p>
+<p>三十二：知止——本章的「知不知」，就是止。</p>
+<p>三十三：自知者明——自知，是那条分界线的起点。</p>
+<p>三十四：弗为主——不为主，也不去「主」别人的知。</p>
+<p>三十五：执大象——执那道刻线。</p>
+<p>三十六：微明——明在微处，不在多知。</p>
+<p>三十七：守无为——无为，是无「必知」。</p>
+<p>三十八：上德不德——有德的人不觉得自己有德。</p>
+<p>三十九：昔之得一者——得一，是得那一根。</p>
+<p>四十：反者道之动——反，所以难行。</p>
+<p>四十一：大器免成——不必成「博学」那个器。</p>
+<p>四十二：冲气以为和——知多则气不和。</p>
+<p>四十三：至柔驰骋——至柔能入无间，知不能。</p>
+<p>四十四：知足知止——知止，就是知不知。</p>
+<p>四十五：大成若缺——留着那个缺，是留着那一格。</p>
+<p>四十六：知足之足——知不足，才是足。</p>
+<p>四十七：不见而明——不靠搜，靠静。</p>
+<p>四十八：为道日损——损的就是那些「知」。</p>
+<p>四十九：无常心——不以自己的知为心。</p>
+<p>五十：善摄生——不多知，是摄生。</p>
+<p>五十一：玄德——生而不有，也不「知而有」。</p>
+<p>五十二：知子守母——守母，就是守那一格。</p>
+<p>五十三：盗夸——多知而炫，是盗夸。</p>
+<p>五十四：善建不拔——建在「不知」上，拔不动。</p>
+<p>五十五：含德之厚——赤子不知而厚。</p>
+<p>五十六：玄同——挫锐解纷，不辩。</p>
+<p>五十七：以正治国——正是那道线。</p>
+<p>五十八：闷闷——闷闷的人不多说。</p>
+<p>五十九：啬——少说一句，也是啬。</p>
+<p>六十：两不相伤——不去「知定」别人，就不伤。</p>
+<p>六十一：大者宜为下——被褐是下。</p>
+<p>六十二：万物之奥——奥是那个最低的角，玉揣在那儿。</p>
+<p>六十三：图难于易——易处下手，因为本来就易。</p>
+<p>六十四：辅而不塑——不去塑别人的知。</p>
+<p>六十五：不打光——不照人，就是不逼人「知」。</p>
+<p>六十六：善下之——被褐是善下。</p>
+<p>六十七：三宝——儉，是不多说。</p>
+<p>六十八：不武——不耀，就是不耀那个「知」。</p>
+<p>六十九：为客——不敢为主，也不敢「主」道理。</p>
+<hr />
+<h2 id="十二儒道校准-8">十二、儒道校准</h2>
+<p>「人不知」这件事，孔子谈得最多，而且谈得比老子松弛。</p>
+<p><strong>《论语·学而》：</strong> 「人不知而不愠，不亦君子乎？」</p>
+<p><strong>——别人不了解我，我不恼，这不就是君子吗。</strong></p>
+<p><strong>《论语·宪问》：</strong> 「不患人之不己知，患其不能也。」</p>
+<p><strong>——不愁别人不知道自己，愁自己没本事。</strong></p>
+<p><strong>《论语·卫灵公》：</strong> 「君子病没世而名不称焉。」</p>
+<p><strong>——君子担心到死自己的德行不被称道。</strong></p>
+<p><strong>这三句放在一起，能看出儒家的态度：</strong></p>
+<p><strong>不恼，但还是在意的。</strong></p>
+<p><strong>孔子要「称」——不是要名声，是要「有个说法」。所以他一辈子在教，在游，在找能听懂的人。</strong></p>
+<p><strong>而老子这一章，把「人不知」这件事故意推到极处：</strong></p>
+<p><strong>「天下莫能知，莫能行。」</strong></p>
+<p><strong>他不是「不愠」，他是</strong> 不打算再解释了<strong>。</strong></p>
+<p><strong>他只做一件事：把玉揣好，把褐披上。</strong></p>
+<p><strong>这是两家真正的分野：</strong></p>
+<p><strong>儒家认为「人不知」是</strong> 可以解决的<strong>——教、学、游、说，慢慢就有人懂了。</strong><br />
+<strong>老子认为「人不知」是</strong> 结构性的<strong>——坐标系不同，说多少也过不去。</strong></p>
+<p><strong>所以儒家办教育，道家不办。</strong></p>
+<p><strong>这里要挡一手：</strong> 不能说老子「看不起人」。<strong>他明明写了五千言——真看不起，就不写。</strong></p>
+<p><strong>「被褐而怀玉」这五个字，就是最硬的证据：他披上麻衣（不争这个），但他没把玉扔了（不放弃这个）。</strong></p>
+<p><strong>再挡一手：</strong> 也不能说儒家「求名」。<strong>孔子那句「没世而名不称」，下一句是「君子疾没世而名不称焉」，讲的是「德行无所称述」，不是「名声不响」。</strong></p>
+<p><strong>最后要挡的是：</strong> 这一章不能被读成「老子很孤独」。<strong>孤独是情绪，本章讲的是结构：能听懂的人少，能拿去量的人更少。</strong></p>
+<hr />
+<h2 id="十三避坑要点-8">十三、避坑要点</h2>
+<p><strong>一、把「易知易行」读成「浅显」。</strong></p>
+<p>易是「平直」，不是「浅」。<strong>浅是内容少，平是没门槛。</strong></p>
+<p><strong>二、把「莫能知」读成「世人愚蠢」。</strong></p>
+<p>不是智力，是坐标系相反。<strong>缺的不是信息，是「走过一遍」那一格。</strong></p>
+<p><strong>三、把「则」读成「效仿」。</strong></p>
+<p>《说文》「等画物也」，金文从鼎从刀。<strong>则是鼎上那道刻线，是拿去量的尺。</strong></p>
+<p><strong>四、把「被褐」读成「穷」。</strong></p>
+<p>褐是贱者之服，而「被」是动作。<strong>披上它，是选择不靠衣裳说话。</strong></p>
+<p><strong>五、把「怀玉」读成「藏才」。</strong></p>
+<p>玉是信物。<strong>揣着，是「我来是有事的」，不是「我有本事不显」。」</strong></p>
+<p><strong>六、把「知我者希」读成「孤高自赏」。</strong></p>
+<p>希是「少」，是事实陈述，不是姿态。</p>
+<p><strong>七、把「宗」「君」读成「宗旨」「主题」。</strong></p>
+<p>宗是屋里供着的神主，君是开口发令的人。<strong>话有源，事有主。</strong></p>
+<hr />
+<h2 id="十四本章结语-7">十四、本章结语</h2>
+<p><strong>这一章是《老子》八十一章里唯一一章直说「我的话没人听」。</strong></p>
+<p><strong>「吾言甚易知，甚易行。天下莫能知，莫能行。」</strong></p>
+<p><strong>话说得极平：没有仪式，没有秘传，没有门槛。</strong></p>
+<p><strong>而没人做。</strong></p>
+<p><strong>原因他给了两句：「言有宗，事有君。」</strong></p>
+<p><strong>话有个祖宗，事有个主子。而那个祖宗和主子，是天垂下来的那道线。</strong></p>
+<p><strong>所以这一章真正的重量，落在「则」这个字上。</strong></p>
+<p><strong>金文从鼎从刀；《说文》「等画物也」。</strong></p>
+<p><strong>则就是鼎上划的那道刻痕——一道谁都能拿去比的线。</strong></p>
+<p><strong>「则我者贵」不是「以我为榜样」，是「拿我去量」。</strong></p>
+<p><strong>听懂的人多，拿尺的人少。</strong></p>
+<p><strong>最后五个字，把这一章收成一个人：</strong></p>
+<p><strong>「被褐而怀玉。」</strong></p>
+<p><strong>麻衣是贱者的衣服，玉是使者的凭证。</strong></p>
+<p><strong>外面是「我跟你们一样」，怀里是「我带着事来」。</strong></p>
+<p><strong>那个时代有一群人做到了前半句——接舆唱歌、长沮耕田、荷蓧丈人除草，看明白了就不说了。</strong></p>
+<p><strong>老子也穿麻衣，可他坐在关口，被「强」着写了五千言。</strong></p>
+<p><strong>这就是那一「而」字：穿褐衣的人很多，穿褐衣而怀里揣着玉的，极少。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+易知易行，难在没人肯按那道刻线比齐自己。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+被褐怀玉：麻衣在外，玉在内，不必换过来穿。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+知我者希，则我者贵：被少数人认出，已经够。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+「则」是鼎上那道刻线：先把自己量准，别忙着量别人。</p>
+</blockquote>
+<h2 id="本章金句-69">本章金句</h2>
+<p align="center">
+吾言甚易知，甚易行；天下莫能知，莫能行。
+</p>
+<p align="center">
+易者，非浅也，直也；
+</p>
+<p align="center">
+无仪式，无秘传，无门槛——
+</p>
+<p align="center">
+而无人走，故难不在道。
+</p>
+<p align="center">
+言有宗，事有君。
+</p>
+<p align="center">
+宗者，宀下之神主；君者，尹口之发令。
+</p>
+<p align="center">
+话有其源，事有其主；八十一章，一根贯穿。
+</p>
+<p align="center">
+夫唯无知，是以不我知。
+</p>
+<p align="center">
+世人分别之知、利害之知、机巧之知、胜负之知，四者皆精；
+</p>
+<p align="center">
+所缺者一格：体证之知。
+</p>
+<p align="center">
+知是一条路，行是走过这条路。
+</p>
+<p align="center">
+知我者希，则我者贵。
+</p>
+<p align="center">
+则从鼎从刀，刀刻鼎上，一道痕也；
+</p>
+<p align="center">
+《说文》曰「等画物」——等者齐，画者划。
+</p>
+<p align="center">
+天垂象，圣人则之：一垂一刻，两半一事。
+</p>
+<p align="center">
+则我者，非效我也，乃以我为尺。
+</p>
+<p align="center">
+是以圣人被褐而怀玉。
+</p>
+<p align="center">
+褐者，编枲粗衣，贱者之服；被者，披之，是选非遇。
+</p>
+<p align="center">
+玉挂则饰，玉揣则信。
+</p>
+<p align="center">
+接舆歌而去，长沮耕而散，荷蓧丈人除而闭门；
+</p>
+<p align="center">
+老子亦麻衣，然坐于关，被强而书五千言。
+</p>
+<p align="center">
+褐同而玉异——此一「而」字，全章之重。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>易知易行，难在没人肯照那道刻线比齐自己。</td></tr>
+<tr class="even"><td>行</td><td>挑一件小事，按刻线比齐自己一次。</td></tr>
+<tr class="odd"><td>归</td><td>怀玉，不必让人看见。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-69">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>整部《道德经》只有两套认知：</p>
+<p>世俗认知：逐有、向外、分别、机巧、争胜、彰显（徼/阴）</p>
+<p>圣人认知：归无、向内、守朴、收敛、不争、则天（妙/阳）</p>
+<p>自第一章「有无玄妙」立宗，四十章「反者道之动」定反向法则，六十五章「与物反矣」点明圣俗分流，直至本章彻底宣判世人行道难的根本病因：</p>
+<p>道是天垂自然之象，本简、本平、本易知易行；</p>
+<p>世人执有逐末，不用「则天法道」的范式认知，故终身不识、终身不行。</p>
+<p>本章核心金句「知我者希，则我者贵」，是全书最高修行层级划分：</p>
+<ul>
+<li><p>知我：听闻、理解、明理（认知层）</p></li>
+<li><p>则我：天垂象，圣人则之（践行层、法度层、天人合一层）</p></li>
+</ul>
+<p>这是上古圣王最高传承：观天象、法天道、立人行。</p>
+<p>老子将此上古圣法，直接落地为整部五千言的唯一行道标准。</p>
+<p>本章之后，全书彻底进入内证自知、守道自守、敬畏天道、不妄不强的终极修行序列，直通81章「利而不害、为而不争」的道果。</p>
+<p><strong>一句话终极总纲</strong></p>
+<p>大道之言极其简易、极其可行，只因世人只用分别外求之知，不能则天法道、以道为则，所以举世难知、举世难行；</p>
+<p>我的言说有万法归宗之本，我的行事有天道主宰之根；</p>
+<p>能读懂大道本心的人已然稀少，能效法天道、以道为终身法度的人最为珍贵；</p>
+<p>所以体道圣人，外混尘俗、质朴无华，内怀天道美玉、则天而行。</p>
+<p><strong>时代语境深度解读（春秋乱世症结）</strong></p>
+<p>春秋诸子百家，皆在人为造法、向外立术：</p>
+<p>兵家争胜、纵横争利、儒墨争义、游士争名。</p>
+<p>所有人都在造有为、造智巧、造边界、造争夺。</p>
+<p>唯独老子传承上古无为圣道：</p>
+<p>不人造法，只则天法道。</p>
+<p>世人学的是「人术」，老子传的是「天则」。</p>
+<p>术繁则难，道简则易；世人舍简逐繁、舍天从人，故而易知之道，成天下最难之行。</p>
+<p><strong>逐句终极字源+古义+则天体系深解</strong></p>
+<p>吾言甚易知，甚易行。天下莫能知，莫能行。</p>
+<p>言（造字溯源）：从口从舌，出言立宗。此处非口语，是整部道德经天人体系、自然法则。</p>
+<p>易知易行：</p>
+<p>道无玄奥，全部落地就是：虚静、守柔、不争、慈俭、不敢为先、辅万物自然。</p>
+<p>全部是日用取舍、动静进退、待人接物、治国用兵的平实法则。</p>
+<p>莫能知、莫能行：</p>
+<p>不是智力不足，是认知坐标系彻底相反。</p>
+<p>世人习惯「观徼逐有」，圣人法则「观妙归无」。</p>
+<p>世人喜欢有为、彰显、进取、争胜；大道守无为、内敛、退让、护生。</p>
+<p>方向相反，故虽至简，终身不契。</p>
+<p>言有宗，事有君。</p>
+<p>宗（金文本义）：宗庙、万法归往、唯一本源。</p>
+<p>——一切言说，宗主为道。</p>
+<p>君（甲骨文本义）：主宰、内在法度、天之所命。</p>
+<p>——一切行事，主宰为天则。</p>
+<p>此句破后世碎片化读经：</p>
+<p>81章无一句孤立、无一义矛盾。</p>
+<p>修身、治国、用兵、处世、守柔、守弱、无为、不争，同源同宗、同遵天则。</p>
+<p>夫唯无知，是以不我知。</p>
+<p>无知（核心区分）：</p>
+<p>非愚昧，是无「则天法道」的体证之知。</p>
+<p>世人拥有的是：分别之知、利害之知、机巧之知、胜负之知（阴/徼）。</p>
+<p>缺失的是：归根之知、玄妙之知、顺天之行、法道之则（阳/妙）。</p>
+<p>认知维度不同，永远无法同频。</p>
+<p>知我者希，则我者贵【本章终极核心·则天本义锁定】</p>
+<p>希：稀少、脱俗、不随世俗。</p>
+<p>则（终极正解·上古圣传）</p>
+<p>金文：从鼎、从刀。</p>
+<p>鼎=天道固定范式、天垂万象；</p>
+<p>刀=刻画、取法、对标、恪守准绳。</p>
+<p>则的最高古义唯一出处：《易·系辞》「天垂象，圣人则之」</p>
+<p>上天垂示自然天象、天道运化；圣人不取人欲、不取世法，唯取法天道，以天为则、以道为轨。</p>
+<p>两层绝对层级（全书修行分水岭）</p>
+<p>听懂道理、理解体系、明白是非，属于头脑认知。</p>
+<p>世间读书人多可做到。</p>
+<p>不是赞同、不是效仿、不是学习。</p>
+<p>是彻底切换人生法度——</p>
+<p>舍弃世人一切人为标准、价值标准、胜负标准，</p>
+<p>完全以道为天则，事事则天、步步法道。</p>
+<p>这是圣王修为、天人合一，极罕、极贵。</p>
+<p>老子本章深意</p>
+<p>世人皆学术，</p>
+<p>稀有能明道，</p>
+<p>至贵能则天法道。</p>
+<p>是以圣人被褐而怀玉</p>
+<p>被褐：粗麻布衣、外无光华、不彰显、不炫耀、不争高、不斗智。</p>
+<p>对应：和光同尘、光而不耀、后其身、不敢为天下先。</p>
+<p>怀玉：玉喻天道玄德、天则本心。</p>
+<p>内守天则、外不彰形。</p>
+<p>圣人之所以超凡，不在才华，不在智谋，在于终身恪守天则、无为顺天。</p>
+<p><strong>全书81章体系超级联动（闭环锚点）</strong></p>
+<p>第一章：徼妙之分——世人执徼，圣人则妙，是本章「知/则」的认知源头</p>
+<p>四十章：反者道之动——世人顺欲，圣人则天反向</p>
+<p>五十五章：赤子含德——天真顺天，无人伪机心</p>
+<p>五十六章：和光同尘——被褐怀玉的行持落地</p>
+<p>六十五章：与物反矣——圣俗反向，唯则天者能大顺</p>
+<p>六十七–六十九章：三宝、不争、哀兵、退守——全部是「则天」的具体法度</p>
+<p>八十一章：为而不争、利而不害——则天行道的终极道果</p>
+<p><strong>全章终极融合总解（定稿结语）</strong></p>
+<p>本章是老子五千言的自序总钥、天人法则的终极判词。</p>
+<p>大道本是天垂自然之象，极简、极易、平实日用。</p>
+<p>天下之所以无人能知、无人能行，</p>
+<p>只因世人毕生追逐人智、人术、人欲、人为，</p>
+<p>丢失上古圣人则天法道的唯一正宗范式。</p>
+<p>听懂道理的人已少，</p>
+<p>能以天道为终身法度、事事则天而行的人，至为珍贵。</p>
+<p>故而圣人处世：</p>
+<p>外表混同凡俗、不逞聪明、不显高明，</p>
+<p>内里怀持天道至玉、恪守天则、顺道无为。</p>
+<p>知是悟道入门，</p>
+<p>则是成圣究竟。</p>
+<p>天垂万象，唯圣人能则之。</p>
+<p>——《道德经第七十章·终稿》继续融合解读</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本，见第一节。「莫之能知」为宾语前置，通行作「莫能知」。<br />
+〔三〕字书：《说文解字》「则，等画物也」「宗，尊祖庙也，从宀从示」「君，尊也，从尹，发号，故从口」「希，罕也」「褐，编枲袜也，一曰粗衣」，见第三至第八节。「则」金文从鼎从刀，据容庚《金文编》。<br />
+〔四〕经证：《易·系辞》「天垂象，圣人则之」，见第七节。<br />
+〔五〕史证：《史记·老子韩非列传》老子过关、尹喜强为著书；《论语·微子》楚狂接舆、长沮桀溺、荷蓧丈人；《论语·乡党》「衣敝缊袍」。见第二节、第八节。<br />
+〔六〕儒道对读：《论语·学而》「人不知而不愠」、《论语·宪问》「不患人之不己知」、《论语·卫灵公》「君子病没世而名不称焉」。见第十二节。<br />
+〔七〕内证：参本书第一章（观妙观徼）、第二十章（我独泊兮）、第四十七章（不出户）、第五十五章（含德之厚）、第六十五章（与物反）、第七十一章（知不知）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十九章｜治人事天</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch58.html" data-next="ch60.html"><h1 id="第五十九章治人事天">第五十九章｜治人事天</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第十四章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+治人事天，莫若啬。
+</p>
+<p align="center">
+夫唯啬，是谓早服；
+</p>
+<p align="center">
+早服谓之重积德；
+</p>
+<p align="center">
+重积德则无不克；
+</p>
+<p align="center">
+无不克则莫知其极；
+</p>
+<p align="center">
+莫知其极，可以有国；
+</p>
+<p align="center">
+有国之母，可以长久。
+</p>
+<p align="center">
+是谓深根固柢，长生久视之道。
+</p>
+<hr />
+<h2 id="本章导读-58">本章导读</h2>
+<p>上一章把尺子收起来了。</p>
+<p><strong>这一章给一个动作：收。</strong></p>
+<p><strong>「啬」，《说文》「爱濇也」——从「來」、从「回」。</strong></p>
+<p><strong>「來」是麦子，「回」是围着囤转一圈收进去。</strong></p>
+<p><strong>所以「啬」的本义不是「省」，是「收庄稼入仓」。</strong></p>
+<p><strong>而「积」从禾，「克」训「肩」——</strong></p>
+<p><strong>本章三个关键字，是一整套农事：收、堆、扛。</strong></p>
+<p>一句分辨：<strong>啬不是舍不得给，是把收下来的拢回仓里；这一章不是讲节俭，是讲收成。</strong></p>
+<hr />
+<h2 id="本章章指-16">本章章指</h2>
+<p>治理百姓、养护自身、承奉天机，没有比「啬」更为根本的。唯有懂得收敛蓄藏，便是早早顺服于大道；早早顺服大道，就是持续厚重地积德；德能厚积，则无往而不契合道的力量；契合大道之力，它的作用深远，没有穷尽；把握这份无穷的生机，才可以执掌邦国；把握住邦国赖以存续的道母，才能够长治久安。这就是根深蒂固、长久安住的长生久视之道。</p>
+<hr />
+<h2 id="本章原文-58">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+治人事天，莫若啬。夫唯啬，是谓早服；早服谓之重积德；重积德则无不克；无不克则莫知其极；莫知其极，可以有国；有国之母，可以长久。是谓深根固柢，长生久视之道。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本与通行本此章文字基本一致，「早服」作「蚤服」，「蚤」即「早」；「深根固柢」作「深根固氐」，「氐」读为「柢」。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「蚤」通「早」，先秦「早」多作「蚤」。「氐」通「柢」，指树的主根。两处皆字通而义同，不另立异文。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>治人事天，莫若啬——啬从「來」从「回」，是收麦入仓，不是省。</td></tr>
+<tr class="even"><td>用</td><td>夫唯啬，是谓早服；早服谓之重积德，重积德则无不克。</td></tr>
+<tr class="odd"><td>落</td><td>有国之母，可以长久；是谓深根固柢，长生久视之道。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：三个关键字是一整套农事：收（啬）、堆（积）、扛（克，训肩）。</p>
+<h2 id="一位置上一章收尺本章收粮">一、位置：上一章收尺，本章收粮</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言。<br />
+第五十七章：以正治国。<br />
+第五十八章：其政闷闷。</p>
+<p><strong>上一章讲的是「别量」；这一章讲的是「别漏」。</strong></p>
+<p><strong>量是往外使，漏是往里失。</strong></p>
+<p><strong>一个往外收手，一个往里收口。</strong></p>
+<p><strong>而这一章的动作最朴素：庄稼熟了，收进仓。</strong></p>
+<p>一句分辨：<strong>上一章把尺子收进袖子，这一章把粮食收进仓里。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一条九年之蓄的国策">二、本章依托的社会背景：一条「九年之蓄」的国策</h2>
+<p><strong>「啬」这个字落在治国上，不是比喻——周代真有这套账。</strong></p>
+<p><strong>《礼记·王制》：「国无九年之蓄曰不足，无六年之蓄曰急，无三年之蓄曰非其国也。」</strong></p>
+<p><strong>九年之蓄叫「足」，六年叫「急」，三年都没有，就不算一个国了。</strong></p>
+<p><strong>一个国的资格，是拿仓里的粮算的。</strong></p>
+<p><strong>而《诗经·周颂·丰年》：「丰年多黍多稌，亦有高廪，万亿及秭。」</strong></p>
+<p><strong>高廪就是高高的粮仓；「万亿及秭」是那时的计量单位，一级一级往上数。</strong></p>
+<p><strong>收了，堆起来，数得清——这就是「啬」和「积」的实物背景。</strong></p>
+<p><strong>再看耗的那一头：春秋列国常年征战、大兴土木、奢靡攀比。</strong></p>
+<p><strong>《左传》里「输粟」「请籴」的记载反复出现——一国没粮，要向别国借。</strong></p>
+<p><strong>粮一借，这个国的话就轻了。</strong></p>
+<p>一句分辨：<strong>那时代量一个国的强弱，先量它的仓；老子说「啬」，说的是仓里那件事。</strong></p>
+<hr />
+<h2 id="三核心词专释十组一张表-1">三、核心词专释：十组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>啬</td>
+<td>从來从回，收麦入仓</td>
+<td>收，不是省</td>
+</tr>
+<tr class="even">
+<td>治人</td>
+<td>治，从水从台</td>
+<td>理顺，不是压服</td>
+</tr>
+<tr class="odd">
+<td>事天</td>
+<td>事，从史从又</td>
+<td>承奉节律</td>
+</tr>
+<tr class="even">
+<td>早服</td>
+<td>服，用、行</td>
+<td>早上路</td>
+</tr>
+<tr class="odd">
+<td>积</td>
+<td>从禾，聚也</td>
+<td>一捆一捆往仓里堆</td>
+</tr>
+<tr class="even">
+<td>克</td>
+<td>「肩也」</td>
+<td>用肩扛住</td>
+</tr>
+<tr class="odd">
+<td>极</td>
+<td>屋脊，尽头</td>
+<td>顶点</td>
+</tr>
+<tr class="even">
+<td>国</td>
+<td>从囗从或</td>
+<td>有界的这一片</td>
+</tr>
+<tr class="odd">
+<td>母</td>
+<td>生它的那个</td>
+<td>本源</td>
+</tr>
+<tr class="even">
+<td>柢</td>
+<td>木的主根</td>
+<td>直着扎下去那根</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「啬」「积」「克」三个——三个字原先都在田里。</strong></p>
+<p>一句分辨：<strong>啬是收，积是堆，克是扛；这一章的字，一半是农具。</strong></p>
+<hr />
+<h2 id="四治人事天莫若啬啬是从來从回">四、治人事天，莫若啬：啬是从來从回</h2>
+<p><strong>「啬」，《说文》「爱濇也」——从「來」、从「回」。</strong></p>
+<p><strong>「來」的甲骨文是一株麦子；「回」是围着转一圈。</strong></p>
+<p><strong>麦子收下来，围着囤转一圈，收进去。</strong></p>
+<p><strong>所以这个字的本义是「收成入仓」，不是「舍不得给」。</strong></p>
+<p><strong>这也解释了它后来为什么变成「吝啬」：</strong></p>
+<p><strong>收进仓里的人，看上去就是不肯往外拿。</strong></p>
+<p><strong>可老子用的，是收的那个动作，不是不肯的那个态度。</strong></p>
+<p><strong>第五十五章讲「益生」——往外加；本章讲「啬」——往回收。</strong></p>
+<p><strong>一个加，一个收；加的人越加越薄，收的人越收越厚。</strong></p>
+<p>一句分辨：<strong>啬是收麦入仓，不是捂着不给；一个动作，两种人做出来是两回事。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="59" data-stem="ch59a-yi-kou-dun">
+<svg viewBox="0 0 380 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="治人事天，莫若啬：啬从來从回，是收庄稼入仓" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="640" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 九 章 · 啬</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一口囤</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">治人事天，莫若啬。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「啬」，《说文》「爱濇也」，从「來」（麦子）、从「回」（围着囤转一圈收进去）。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以啬的本义不是「省」，是「收庄稼入仓」。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、收：围着麦地转一圈，拢回仓里</text>
+<line x1="24" y1="268" x2="240" y2="268" stroke="#2F2A24" stroke-width="1"/>
+<line x1="52" y1="268" x2="52" y2="214" stroke="#4A5C55" stroke-width="1.1"/>
+<ellipse cx="52" cy="208" rx="3" ry="6" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<line x1="52" y1="204" x2="48" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="52" y1="204" x2="52" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="52" y1="204" x2="56" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="52" y1="224" x2="45" y2="216" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="74" y1="268" x2="74" y2="214" stroke="#4A5C55" stroke-width="1.1"/>
+<ellipse cx="74" cy="208" rx="3" ry="6" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<line x1="74" y1="204" x2="70" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="74" y1="204" x2="74" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="74" y1="204" x2="78" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="74" y1="224" x2="67" y2="216" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="96" y1="268" x2="96" y2="214" stroke="#4A5C55" stroke-width="1.1"/>
+<ellipse cx="96" cy="208" rx="3" ry="6" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<line x1="96" y1="204" x2="92" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="96" y1="204" x2="96" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="96" y1="204" x2="100" y2="196" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="96" y1="224" x2="89" y2="216" stroke="#4A5C55" stroke-width="0.6"/>
+<rect x="155.0" y="204" width="46" height="64" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M155.0,204 C163.0,192 193.0,192 201.0,204" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="155.0" y1="250" x2="201.0" y2="250" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="155.0" y1="235" x2="201.0" y2="235" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="155.0" y1="220" x2="201.0" y2="220" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="155.0" y1="205" x2="201.0" y2="205" stroke="#DCCBB0" stroke-width="0.4"/>
+<path d="M159.0,213 C170,207 186,207 197.0,213" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="166.5" cy="215" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<circle cx="172.25" cy="215" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<circle cx="178.0" cy="215" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<circle cx="183.75" cy="215" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<path d="M104,212 C132,182 168,182 176,210" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<path d="M172,206 L176,212 L181,205" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<text x="110" y="176" font-size="4.6" fill="#4A5C55">收进去</text>
+<text x="178" y="282" font-size="4.6" fill="#4A5C55" text-anchor="middle">仓：满了才叫啬</text>
+<text x="24" y="308" font-size="5.0" fill="#A2503B">二、不是舍不得给：是往回拢，不是往外撒</text>
+<line x1="24" y1="426" x2="240" y2="426" stroke="#2F2A24" stroke-width="1"/>
+<path d="M96,386 L136,386 L128,426 L104,426 Z" fill="#EFE6D4" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="106" cy="374" r="2" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="116" cy="366" r="2" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="2 2"/>
+<circle cx="126" cy="358" r="2" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="124" y="364" font-size="4.6" fill="#A2503B">往外撒：那是给，不是啬</text>
+<text x="124" y="376" font-size="4.5" fill="#6E6459">撒完了，仓是空的</text>
+<rect x="199.0" y="362" width="46" height="64" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M199.0,362 C207.0,350 237.0,350 245.0,362" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="199.0" y1="408" x2="245.0" y2="408" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="199.0" y1="393" x2="245.0" y2="393" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="199.0" y1="378" x2="245.0" y2="378" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="199.0" y1="363" x2="245.0" y2="363" stroke="#DCCBB0" stroke-width="0.4"/>
+<path d="M203.0,371 C214,365 230,365 241.0,371" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="210.5" cy="373" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<circle cx="216.25" cy="373" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<circle cx="222.0" cy="373" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<circle cx="227.75" cy="373" r="1.6" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<text x="222" y="440" font-size="4.5" fill="#4A5C55" text-anchor="middle">拢回来：仓是实的</text>
+<text x="24" y="466" font-size="4.8" fill="#2F2A24">「啬」从來、从回：來是麦子，回是围着囤转一圈，把麦子赶进仓。</text>
+<text x="24" y="482" font-size="4.8" fill="#2F2A24">所以啬不是舍不得给，是先把该收的收回来；一个动作，两种人做出来是两回事。</text>
+<text x="24" y="498" font-size="5.2" fill="#4A5C55">这一章不是讲节俭，是讲收成。</text>
+<line x1="24" y1="516" x2="338" y2="516" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="524" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="540" font-size="5.6" fill="#2F2A24" text-anchor="middle">啬不是舍不得给，是把收下来的拢回仓里；</text>
+<text x="190" y="552" font-size="6.0" fill="#4A5C55" text-anchor="middle">这一章不是讲节俭，是讲收成。</text>
+<line x1="20" y1="578" x2="360" y2="578" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="592" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="608" font-size="8.4" fill="#2F2A24">啬不是舍不得给，是把收下来的拢回仓里；这一章不是讲节俭，是讲收成。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、治人事天，莫若啬：啬是从來从回」</i><b>一口囤</b>读图一句：啬不是舍不得给，是把收下来的拢回仓里；这一章不是讲节俭，是讲收成。</figcaption>
+</figure>
+<h2 id="五夫唯啬是谓早服服是早上路">五、夫唯啬，是谓早服：服是早上路</h2>
+<p><strong>「服」有「用」「行」的意思：服事、服行。</strong></p>
+<p><strong>所以「早服」是「早上路」，不是「早投降」。</strong></p>
+<p><strong>这一层区别，决定了整章的口气：</strong></p>
+<p><strong>不是被大道征服了才服，是自己趁早上了这条路。</strong></p>
+<p><strong>而「早」到什么程度？</strong></p>
+<p><strong>《说文》里没有答案，但第五十二章有：「知止」。</strong></p>
+<p><strong>知止是在还没走远的时候就停；早服是在还没动身的时候就上来。</strong></p>
+<p><strong>大多数人修行，是走错了再回头；早服，是压根没往岔路上走。</strong></p>
+<p>一句分辨：<strong>早服不是早认输，是早上路；多数人是走岔了才回，他是没往岔路走。</strong></p>
+<hr />
+<h2 id="六早服谓之重积德积从禾">六、早服谓之重积德：积从禾</h2>
+<p><strong>「积」，《说文》「聚也」——从禾。</strong></p>
+<p><strong>积的是庄稼。</strong></p>
+<p><strong>所以「重积德」这个说法，本义上是「一捆一捆地往仓里堆」。</strong></p>
+<p><strong>「重」是层叠，不是「重要」。</strong></p>
+<p><strong>德不是做出来的，是堆出来的：一层压一层，压得实。</strong></p>
+<p><strong>而堆的前提，是先有收成——所以「啬」在前，「积」在后。</strong></p>
+<p><strong>没有收的动作，堆什么呢？</strong></p>
+<p><strong>这一句是全书里对「积德」最不道德化的一次说法：</strong></p>
+<p><strong>积德不是往外做好事，是往里码货。</strong></p>
+<p>一句分辨：<strong>积德是码货，不是做好事；德是堆出来的，堆的前提是先收。</strong></p>
+<hr />
+<h2 id="七重积德则无不克克是肩膀">七、重积德则无不克：克是肩膀</h2>
+<p><strong>「克」，《说文》「肩也」——象人肩上担着东西。</strong></p>
+<p><strong>所以「无不克」不是「战无不胜」，是「什么都扛得住」。</strong></p>
+<p><strong>这个字义一出，整章的味道就变了：</strong></p>
+<p><strong>不是打赢，是担得起。</strong></p>
+<p><strong>德厚的人，不是把外物压下去，是把它担起来。</strong></p>
+<p><strong>第四十章讲「弱者道之用」——柔不是软，是能把力卸到自己身上。</strong></p>
+<p><strong>而肩膀这个意象最准：扛的人不出声，被扛的东西也不出声。</strong></p>
+<p>一句分辨：<strong>克是肩，不是刀；「无不克」不是打遍天下，是天下事都担得起。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="59" data-stem="ch59b-yi-gen-bian-dan">
+<svg viewBox="0 0 380 648" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="重积德则无不克：克训「肩」，是担得起，不是打遍天下" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="648" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 九 章 · 克</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根扁担</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">重积德则无不克。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「积」从禾，是一袋一袋码起来；「克」训「肩」，是扛得起。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以「无不克」不是打遍天下，是天下事都担得起。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一根扁担两头沉：担得起，才走得远</text>
+<line x1="24" y1="278" x2="250" y2="278" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="114" cy="206" r="6" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="114" y1="212" x2="114" y2="248" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="100" y1="220" x2="128" y2="220" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="114" y1="248" x2="102" y2="278" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="114" y1="248" x2="126" y2="278" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="56" y1="220" x2="172" y2="220" stroke="#2F2A24" stroke-width="2"/>
+<line x1="56" y1="220" x2="56" y2="226" stroke="#2F2A24" stroke-width="0.5"/>
+<path d="M40,226 L72,226 L67,276 L45,276 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="46" y1="234" x2="66" y2="234" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="46" y1="244" x2="66" y2="244" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="46" y1="254" x2="66" y2="254" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="172" y1="220" x2="172" y2="226" stroke="#2F2A24" stroke-width="0.5"/>
+<path d="M156,226 L188,226 L183,276 L161,276 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="162" y1="234" x2="182" y2="234" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="162" y1="244" x2="182" y2="244" stroke="#DCCBB0" stroke-width="0.4"/>
+<line x1="162" y1="254" x2="182" y2="254" stroke="#DCCBB0" stroke-width="0.4"/>
+<text x="56" y="292" font-size="4.5" fill="#6E6459" text-anchor="middle">一头：担子</text>
+<text x="172" y="292" font-size="4.5" fill="#6E6459" text-anchor="middle">另一头：也担着</text>
+<text x="196" y="200" font-size="4.8" fill="#4A5C55">克是肩：</text>
+<text x="196" y="212" font-size="4.5" fill="#6E6459">担得起，不是打得过</text>
+<text x="24" y="318" font-size="5.2" fill="#A2503B">积是码货：一袋一袋往上堆，才堆得高</text>
+<line x1="24" y1="434" x2="250" y2="434" stroke="#2F2A24" stroke-width="1"/>
+<rect x="101.0" y="416" width="30" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="107.0" y1="427" x2="125.0" y2="427" stroke="#DCCBB0" stroke-width="0.4"/>
+<rect x="99.0" y="398" width="34" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="105.0" y1="409" x2="127.0" y2="409" stroke="#DCCBB0" stroke-width="0.4"/>
+<rect x="97.0" y="380" width="38" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="103.0" y1="391" x2="129.0" y2="391" stroke="#DCCBB0" stroke-width="0.4"/>
+<rect x="95.0" y="362" width="42" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="101.0" y1="373" x2="131.0" y2="373" stroke="#DCCBB0" stroke-width="0.4"/>
+<rect x="93.0" y="344" width="46" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="99.0" y1="355" x2="133.0" y2="355" stroke="#DCCBB0" stroke-width="0.4"/>
+<text x="150" y="394" font-size="4.8" fill="#A2503B">积：从禾，是码货</text>
+<text x="150" y="406" font-size="4.5" fill="#6E6459">德是堆出来的，堆的前提是先收</text>
+<text x="116" y="448" font-size="4.6" fill="#6E6459" text-anchor="middle">底下一袋是「啬」收回来的</text>
+<text x="24" y="474" font-size="5.0" fill="#2F2A24">积德是码货，不是做好事：德是堆出来的，堆的前提是先收。</text>
+<text x="24" y="490" font-size="5.0" fill="#2F2A24">克是肩，不是刀：「无不克」不是打遍天下，是天下事都担得起。</text>
+<text x="24" y="506" font-size="4.8" fill="#4A5C55">担子两头都沉，人才走得稳；只挑轻的那头，走两步就歪。</text>
+<line x1="24" y1="524" x2="338" y2="524" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="532" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="548" font-size="5.6" fill="#2F2A24" text-anchor="middle">克是肩，不是刀；「无不克」不是打遍天下，</text>
+<text x="190" y="560" font-size="6.0" fill="#4A5C55" text-anchor="middle">是天下事都担得起。</text>
+<line x1="20" y1="586" x2="360" y2="586" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="600" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="616" font-size="8.4" fill="#2F2A24">克是肩，不是刀；「无不克」不是打遍天下，是天下事都担得起。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、重积德则无不克：克是肩膀」</i><b>一根扁担</b>读图一句：克是肩，不是刀；「无不克」不是打遍天下，是天下事都担得起。</figcaption>
+</figure>
+<h2 id="八无不克则莫知其极有边界的东西才有顶点">八、无不克则莫知其极：有边界的东西才有顶点</h2>
+<p><strong>「极」，《说文》「栋也」——屋脊。</strong></p>
+<p><strong>屋脊是一间屋子最高的那一根。</strong></p>
+<p><strong>所以「极」是顶点，是那个到不了更高的地方。</strong></p>
+<p><strong>而「莫知其极」的意思是：这东西没有屋脊。</strong></p>
+<p><strong>凡往外扩张的，一定有顶点：到了顶，就「物壮则老」（第五十五章）。</strong></p>
+<p><strong>凡往里蓄的，没有顶：因为仓可以再加一层，而屋顶加不上去。</strong></p>
+<p><strong>这一句是全章转轴：从「扛得住」转到「没有边」。</strong></p>
+<p><strong>没有边，才装得下一个国。</strong></p>
+<p>一句分辨：<strong>往外长的都有屋脊，往里蓄的没有；有屋脊的东西，到顶就老。</strong></p>
+<hr />
+<h2 id="九莫知其极可以有国有国之母可以长久">九、莫知其极，可以有国；有国之母，可以长久</h2>
+<p><strong>「有国」不是「夺取政权」。</strong></p>
+<p><strong>「国」从囗从或——一个有边界的这一片。</strong></p>
+<p><strong>一个没有顶点的人，才装得下这一片。</strong></p>
+<p><strong>而「有国之母」——母是生它的那个。</strong></p>
+<p><strong>第五十二章已经把这个词立死了：「既得其母，以知其子；既知其子，复守其母，没身不殆。」</strong></p>
+<p><strong>治国也是这句话：万民万象是子，大道是母。</strong></p>
+<p><strong>抓住政令、军备、财货，是抓子；抓住那个让生机自己长出来的东西，是抓母。</strong></p>
+<p><strong>子会换，母不换。</strong></p>
+<p>一句分辨：<strong>有国是有那一片，有国之母是有那一片的根；抓着子的人，换一任就换一套。</strong></p>
+<hr />
+<h2 id="十是谓深根固柢柢是直着扎下去那根">十、是谓深根固柢：柢是直着扎下去那根</h2>
+<p><strong>「根」与「柢」是两个词。</strong></p>
+<p><strong>「柢」训「木根也」，段注引「柢，本也」——树的主根、本根。</strong></p>
+<p><strong>所以这一句是两个方向：</strong></p>
+<p><strong>根是横着铺开的，柢是直着扎下去的。</strong></p>
+<p><strong>铺开的那一层，抓的是面上的土；扎下去的那一根，抓的是下面的水。</strong></p>
+<p><strong>「深」是往下，「固」是四塞（第三十六章立过）。</strong></p>
+<p><strong>深根固柢合起来：横的铺满，竖的扎死。</strong></p>
+<p><strong>第五十四章的「善建者不拔」，讲的是立；本章的「深根固柢」，讲的是扎。</strong></p>
+<p><strong>立在地上，扎进土里；一个防人拔，一个防风吹。</strong></p>
+<p>一句分辨：<strong>根是横着铺的，柢是竖着扎的；铺满一层挡不住风，扎死一根才挡得住。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="59" data-stem="ch59c-yi-ke-shu">
+<svg viewBox="0 0 380 718" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="深根固柢：根是横着铺的，柢是竖着扎的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="718" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 九 章 · 根柢</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一棵树</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是谓深根固柢，长生久视之道。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">「根」是横着铺开的那一层须；「柢」，《说文》「木根也」，是那根往下扎死的主根。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">铺满一层挡不住风；扎死一根，才挡得住。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、只有根：横着铺一层，风一来就歪</text>
+<line x1="24" y1="266" x2="240" y2="266" stroke="#2F2A24" stroke-width="1"/>
+<line x1="150" y1="266" x2="158" y2="196" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="154.8" y1="222" x2="132.8" y2="200" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="156.4" y1="210" x2="176.4" y2="190" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="130.0" cy="196" r="12" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<circle cx="178.4" cy="186" r="13" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<path d="M150,268 C127.6,280 105.19999999999999,282 94,288" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M150,268 C133.2,280 116.4,282 108,288" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M150,268 C138.8,280 127.6,282 122,288" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M150,268 C161.2,280 172.4,282 178,288" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M150,268 C166.8,280 183.6,282 192,288" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M150,268 C172.4,280 194.8,282 206,288" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="150" y1="266" x2="158" y2="196" stroke="#DCCBB0" stroke-width="0.4" stroke-dasharray="3 3"/>
+<line x1="196" y1="220" x2="176" y2="222" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="198" y="214" font-size="4.8" fill="#A2503B">风</text>
+<text x="150" y="300" font-size="4.6" fill="#A2503B" text-anchor="middle">根浅、铺得广：一层皮毛，挡不住风</text>
+<text x="24" y="336" font-size="5.2" fill="#4A5C55">二、有柢：一根扎死，风还在，树不动</text>
+<line x1="24" y1="468" x2="240" y2="468" stroke="#2F2A24" stroke-width="1"/>
+<line x1="150" y1="468" x2="150" y2="398" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="150.0" y1="424" x2="128.0" y2="402" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="150.0" y1="412" x2="170.0" y2="392" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="126.0" cy="398" r="12" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<circle cx="172.0" cy="388" r="13" fill="none" stroke="#4A5C55" stroke-width="0.5"/>
+<path d="M150,470 C134.0,478 118.0,480 110,484" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<path d="M150,470 C141.2,478 132.4,480 128,484" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<path d="M150,470 C158.8,478 167.6,480 172,484" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<path d="M150,470 C166.0,478 182.0,480 190,484" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<line x1="150" y1="468" x2="150" y2="518" stroke="#A2503B" stroke-width="2.4"/>
+<line x1="150" y1="494" x2="138" y2="508" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="150" y1="502" x2="162" y2="516" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="196" y1="422" x2="176" y2="424" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="198" y="416" font-size="4.8" fill="#A2503B">风还在</text>
+<text x="196" y="478" font-size="4.8" fill="#4A5C55">柢：竖着扎死一根</text>
+<text x="150" y="536" font-size="4.6" fill="#4A5C55" text-anchor="middle">长生久视：久不是远，是扎得住</text>
+<text x="24" y="552" font-size="4.9" fill="#2F2A24">往外长的都有屋脊：树有顶，屋有顶，到顶就开始老。</text>
+<text x="24" y="568" font-size="4.9" fill="#2F2A24">往里蓄的没有顶：仓越满越稳，柢越扎越深，都不长「顶」。</text>
+<text x="24" y="584" font-size="4.7" fill="#4A5C55">「久视」是看得久，不是看得远；「长生」在这本书里，从不指肉身不坏。</text>
+<line x1="24" y1="602" x2="338" y2="602" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="610" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="626" font-size="5.2" fill="#2F2A24" text-anchor="middle">根是横着铺的，柢是竖着扎的；铺满一层挡不住风，</text>
+<text x="190" y="638" font-size="6.0" fill="#4A5C55" text-anchor="middle">扎死一根才挡得住。</text>
+<line x1="20" y1="664" x2="360" y2="664" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="678" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="694" font-size="8.4" fill="#2F2A24">根是横着铺的，柢是竖着扎的；铺满一层挡不住风，扎死一根才挡得住。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、是谓深根固柢：柢是直着扎下去那根」</i><b>一棵树</b>读图一句：根是横着铺的，柢是竖着扎的；铺满一层挡不住风，扎死一根才挡得住。</figcaption>
+</figure>
+<h2 id="十一长生久视这里要挡一手">十一、长生久视：这里要挡一手</h2>
+<p><strong>「长生久视」这四个字，后世被读成了肉身不死。</strong></p>
+<p><strong>汉代以后的神仙方术，把这句当成炼丹的依据，越读越远。</strong></p>
+<p><strong>先看字：「视」是「瞻也」——一直看着。</strong></p>
+<p><strong>所以「久视」是看得久，不是看得远。</strong></p>
+<p><strong>而「长生」，在这本书的语境里，一直指的是生机的绵长，不是肉身的不坏。</strong></p>
+<p><strong>第五十五章刚讲过：「物壮则老」——凡有形的，都会到顶。</strong></p>
+<p><strong>既然有形的东西都会到顶，那么追求肉身不到顶，就是「益生」，就是「求壮」。</strong></p>
+<p><strong>所以这四个字，恰恰是反着读的：</strong></p>
+<p><strong>不是说「活得久」，是说「根扎得深，所以不急着长」。</strong></p>
+<p><strong>这里要挡一手：把「长生久视」读成不死，是把本章读回了它要治的那个病。</strong></p>
+<p>一句分辨：<strong>久视是看得久，不是看得远；「长生」在这本书里从不指肉身不坏。</strong></p>
+<hr />
+<h2 id="十二专题对位本章与第五十二五十五五十四五十七五十六四十三章的六条接线">十二、专题对位：本章与第五十二、五十五、五十四、五十七、五十六、四十三章的六条接线</h2>
+<p><strong>一、与第五十二章：啬就是塞兑闭门的地面版。</strong></p>
+<p><strong>塞兑闭门是不让往外看；啬是不让往外漏。</strong></p>
+<p><strong>一个管入口，一个管出口。</strong></p>
+<p><strong>二、与第五十五章：啬与益生，是同一个动作的两个方向。</strong></p>
+<p><strong>益生往里加，啬往里收；加的人越加越薄，收的人越收越厚。</strong></p>
+<p><strong>三、与第五十四章：重积德就是建，深根固柢就是不拔。</strong></p>
+<p><strong>建是立起来，扎是扎下去；善建者不拔，深根者不倒。</strong></p>
+<p><strong>四、与第五十七章：无事，就是治国层面的啬。</strong></p>
+<p><strong>不兴事、不加令，就是不往外漏民力。</strong></p>
+<p><strong>五、与第五十六章：玄同是境界，啬是护住境界的功夫。</strong></p>
+<p><strong>心一直往外评判，玄同就住不住；啬就是那个把门关上的动作。</strong></p>
+<p><strong>六、与第四十三章：无为之益，一半在啬。</strong></p>
+<p><strong>不为，所以不耗；不耗，所以德厚。</strong></p>
+<p>一句分辨：<strong>第五十二章管入口，第五十五章管方向，第五十四章管扎，第五十七章管省，第五十六章管住，第四十三章管不耗；本章把六样合成一个「收」字。</strong></p>
+<hr />
+<h2 id="十三模型对位一座仓一条主根一副肩膀">十三、模型对位：一座仓、一条主根、一副肩膀</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、仓那一层。</strong></p>
+<p><strong>啬是收麦入仓，积是一捆一捆堆；仓有底，没有顶。</strong></p>
+<p><strong>二、根那一层。</strong></p>
+<p><strong>根横着铺，柢竖着扎；铺的挡风，扎的吃水。</strong></p>
+<p><strong>三、肩那一层。</strong></p>
+<p><strong>克是肩担物；扛的人不出声，被扛的也不出声。</strong></p>
+<p>一句分辨：<strong>收进仓、扎下根、担上肩；这一章三件事，全是往里使的力。</strong></p>
+<hr />
+<h2 id="十四与第二十至五十八章的闭环">十四、与第二十至五十八章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>其形</th>
+<th>其字</th>
+<th>其分寸</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>啬</td>
+<td>从來从回</td>
+<td>收，不是省</td>
+</tr>
+<tr class="even">
+<td>早服</td>
+<td>服，行</td>
+<td>早上路</td>
+</tr>
+<tr class="odd">
+<td>积</td>
+<td>从禾</td>
+<td>码货</td>
+</tr>
+<tr class="even">
+<td>克</td>
+<td>肩也</td>
+<td>担得起</td>
+</tr>
+<tr class="odd">
+<td>极</td>
+<td>栋也</td>
+<td>到顶就老</td>
+</tr>
+<tr class="even">
+<td>柢</td>
+<td>木的主根</td>
+<td>竖着扎死</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器；固训四塞。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母，塞兑闭门。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚，戒益生。<br />
+第五十六章：知者不言，玄同。<br />
+第五十七章：以正治国，无事。<br />
+第五十八章：其政闷闷，方而不割。</p>
+<p>本章：<strong>「啬」从來从回是收麦入仓，「积」从禾是码货，「克」训肩是担得起，深根固柢是横铺竖扎；一个「收」字，统起全章。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平 → 站住 → 并着 → 收粮。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·散</td>
+<td>一年到头忙，忙完了不知道忙出了什么；仓是空的，人是累的</td>
+</tr>
+<tr class="even">
+<td>治流·耗</td>
+<td>拿存量换增量，拿本金换利息；声势越大，底子越薄</td>
+</tr>
+<tr class="odd">
+<td>体道·啬</td>
+<td>收得比花得少一点，仓里总有一层陈粮；不显眼，但一年不缺</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-8">十五、儒道校准</h2>
+<p><strong>一、儒家在这个题目上，算的是三笔账。</strong></p>
+<p><strong>《论语·颜渊》子贡问政，孔子答：「足食，足兵，民信之矣。」</strong></p>
+<p><strong>粮食、兵备、民心，三样。</strong></p>
+<p><strong>老子只算一样：啬。</strong></p>
+<p><strong>二、差别不在要不要「足」，在「足」从哪儿来。</strong></p>
+<p><strong>儒家的「足食」，是设法让仓里有粮——轻徭薄赋、不违农时，都是往外求。</strong><br />
+<strong>老子的「啬」，是先别往外漏——不漏，仓自然满。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家不懂蓄。</strong></p>
+<p><strong>《孟子·梁惠王上》讲「鸡豚狗彘之畜，无失其时」，讲得非常具体。</strong></p>
+<p><strong>儒家极清楚蓄的道理；只是儒家还愿意去「为」，老子连「为」都省了。</strong></p>
+<p>一句收束：<strong>儒家设法把仓装满，老子先把自己那个洞堵上；一个往外求，一个往里守。</strong></p>
+<hr />
+<h2 id="十六避坑要点-8">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把「啬」读成「吝啬小气」。</strong> 「啬」从來从回——<strong>是收麦入仓</strong>，不是捂着不给。</li>
+<li><strong>把「啬」读成「节俭」。</strong> 节俭是花得少，<strong>啬是收得住</strong>；前者管支出，后者管入仓。</li>
+<li><strong>把「早服」读成「早早服从」。</strong> 「服」有「行」义——<strong>是早上路</strong>，不是早认输。</li>
+<li><strong>把「重积德」读成「多做好事」。</strong> 「积」从禾——<strong>是码货</strong>；德是堆出来的，不是捐出来的。</li>
+<li><strong>把「无不克」读成「战无不胜」。</strong> 「克」训「肩」——<strong>是什么都扛得住。</strong></li>
+<li><strong>把「莫知其极」读成「深不可测」。</strong> 「极」是屋脊——<strong>是说它没有顶</strong>；往外长的都有顶，往里蓄的没有。</li>
+<li><strong>把「有国」读成「夺取政权」。</strong> 那是「取天下」的事；<strong>本章的「有国」是装得下这一片。</strong></li>
+<li><strong>把「根」和「柢」当同一个字。</strong> 根横着铺，<strong>柢竖着扎</strong>；铺的挡风，扎的吃水。</li>
+<li><strong>把「长生久视」读成肉身不死。</strong> 「视」是瞻——<strong>久视是看得久</strong>；本书的「长生」从不指肉身不坏。</li>
+<li><strong>把这一章读成「保守」。</strong> 收不是不种；<strong>啬是先收再种，不是不种。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+啬不是舍不得给，是把收下来的拢回仓里。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+积从禾，是一堆一堆码起来；克训肩，是扛得住。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+根深柢固：收得住，才守得久。</p>
+</blockquote>
+<h2 id="十七本章结语-8">十七、本章结语</h2>
+<p>这一章是全书里最像农书的一章。</p>
+<p><strong>它不讲玄理，讲收成。</strong></p>
+<p><strong>收，是因为知道一年只有那么多；</strong><br />
+<strong>堆，是因为知道明年还会旱；</strong><br />
+<strong>扛，是因为知道天下的事总要有人担。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么多，教人怎么把已有的拢住。</strong></p>
+<hr />
+<h2 id="本章金句-58">本章金句</h2>
+<blockquote>
+<p>啬不是舍不得给，是把收下来的拢回仓里；这一章不是讲节俭，是讲收成。</p>
+</blockquote>
+<blockquote>
+<p>上一章把尺子收进袖子，这一章把粮食收进仓里。</p>
+</blockquote>
+<blockquote>
+<p>啬是收麦入仓，不是捂着不给；一个动作，两种人做出来是两回事。</p>
+</blockquote>
+<blockquote>
+<p>早服不是早认输，是早上路；多数人是走岔了才回，他是没往岔路走。</p>
+</blockquote>
+<blockquote>
+<p>积德是码货，不是做好事；德是堆出来的，堆的前提是先收。</p>
+</blockquote>
+<blockquote>
+<p>克是肩，不是刀；「无不克」不是打遍天下，是天下事都担得起。</p>
+</blockquote>
+<blockquote>
+<p>往外长的都有屋脊，往里蓄的没有；有屋脊的东西，到顶就老。</p>
+</blockquote>
+<blockquote>
+<p>有国是有那一片，有国之母是有那一片的根；抓着子的人，换一任就换一套。</p>
+</blockquote>
+<blockquote>
+<p>根是横着铺的，柢是竖着扎的；铺满一层挡不住风，扎死一根才挡得住。</p>
+</blockquote>
+<blockquote>
+<p>久视是看得久，不是看得远；「长生」在这本书里从不指肉身不坏。</p>
+</blockquote>
+<blockquote>
+<p>收进仓、扎下根、担上肩；这一章三件事，全是往里使的力。</p>
+</blockquote>
+<blockquote>
+<p>这一章不教人怎么多，教人怎么把已有的拢住。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>啬是收庄稼入仓。</td></tr>
+<tr class="even"><td>行</td><td>今天把散在外面的，收拢回来。</td></tr>
+<tr class="odd"><td>归</td><td>收得住，才守得久。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-58">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>五十八章讲祸福流转、价值无常，圣人不执是非苛察，守持中和分寸。本章向内收束，给出贯穿修身、治国的根本功法——啬。</p>
+<p>全书一直在对治同一个病根：向外耗散。感官向外追逐、心念向外评判、为政向外增设管控、欲望向外索取彰显，都是不断消耗本根精气与德能（子层面不断向外发光、攀缘）。</p>
+<p>“啬”不是吝啬小气，是收敛、蓄藏、不妄耗，是守母的核心功夫。</p>
+<p>这条次第链条：啬 → 早服 → 重积德 → 无不克 → 有国 → 长久。</p>
+<p>从个体摄生，延伸到守护邦国生机，最终抵达深根固柢。它承接五十五章赤子“精之至”的内守，承接五十二章塞兑闭门、用光归明，也承接五十七、五十八章无事闷闷之政：无论是修身还是治国，长久之道，不在不断增益、扩张、管控，而在蓄藏本根，不妄耗生机。</p>
+<p>治理百姓、养护自身、承奉天机，没有比“啬”更为根本的。</p>
+<p>唯有懂得收敛蓄藏，便是早早顺服于大道；早早顺服大道，就是持续厚重地积德；德能厚积，则无往而不契合道的力量；契合大道之力，它的作用深远，没有穷尽；把握这份无穷的生机，才可以执掌邦国；把握住邦国赖以存续的道母，才能够长治久安。</p>
+<p>这就是根深蒂固、长久安住的长生久视之道。</p>
+<p>时代背景：春秋列国常年征战、大兴土木、奢靡攀比。君主多向外扩张、征敛、炫耀，耗损民力，也耗损自身。老子观察：不管是人的生命，还是一国的生机，都有本源存量；持续向外透支，必然速朽。啬，就是对治这种无休止向外消耗的核心原则。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>治人事天，莫若啬</p>
+<p>治人：两层，对内治理自身心念，对外治理百姓。</p>
+<p>事天：承奉天的生机节律，不违自然。天，不是人格神，是大道运化的恒常节律。</p>
+<p>啬：收敛、藏蓄、省约，不随意耗散精气、心神、民力。不是舍不得给予，是杜绝无意义、向外攀缘式的耗散。</p>
+<p>对比：世人的选择是“益生”（五十五章），向外加添、增益、扩张；老子的选择是啬，向内收敛、守住存量，不妄泄。</p>
+<p>修身：不驰逐五色五味，塞兑闭门，不耗散精神；治国：不兴无为之师、不兴奇物奢靡、不层层设察察之政，不耗损民力。二者同用一“啬”。</p>
+<p>夫唯啬，是谓早服</p>
+<p>早服：早早归服、顺服于道。</p>
+<p>不是等到祸患出现、生机亏虚之后才去补救，而是在心念刚刚向外发动、消耗刚刚萌芽之时，就收摄回来，归向道母。</p>
+<p>对照五十二章“知止”：知止，就是早服。不等到耗散已成、祸患成型才去制止，在源头收摄。</p>
+<p>很多修持都是事后补救；早服，是在起心动念之初就守啬，是从根源上不随外缘流转。</p>
+<p>早服谓之重积德</p>
+<p>重积德：持续、厚重地涵养积德。德，是道落实在生命中的生机能力，不是外在善行的标签。</p>
+<p>德不是向外做很多好事积攒出来的，而是少耗损、少扰动，本有的生机不流失，自然厚积。</p>
+<p>这和常人理解完全相反：世人以为积德要向外不断作为、布施、彰显；老子的积德，核心是减少妄耗。</p>
+<p>对应五十三章盗夸：盗夸是向外彰显、消耗；重积德是内敛藏蓄。</p>
+<p>重积德则无不克</p>
+<p>克：胜任、契合、通达，不是战胜别人。</p>
+<p>德厚，内在根基稳固，面对外缘的祸福、变动、纷争，都能从容应对，不被牵动、不被耗垮。</p>
+<p>不是去征服外物，而是自身德能充足，任何境遇都可以安然承接、运化。呼应四十章弱者道之用：以蓄藏柔弱之德，应万千变动。</p>
+<p>无不克则莫知其极</p>
+<p>内在蓄藏的生机，依托大道，没有边界、没有穷尽，看不到它的终点。</p>
+<p>凡向外扩张的事物，必有边界、必有顶点，到顶点就物壮则老（五十五章）。而向内蓄藏的德，依托虚寂之母，没有上限，不会走到壮盛衰败的节点。</p>
+<p>莫知其极，可以有国</p>
+<p>有国：执掌、保有邦国。</p>
+<p>不是靠权谋、军备、严刑法令来守住国家；而是君主自身做到啬、早服、重积德，自身根基深固，才可以承载一国万民。</p>
+<p>五十四章善建不拔：善建，就是这里的积德扎根。善建者，以啬为功。</p>
+<p>有国之母，可以长久</p>
+<p>国之母：邦国赖以存续的本源，也就是清静无为、生机自遂的大道。</p>
+<p>抓住本源，而不是执着政令、军备、财货这些“子”层面的有形资源，才可以长久。</p>
+<p>串联五十二章：“既得其母，以知其子；既知其子，复守其母，没身不殆。”治国，同样是知万民万象之子，而守住大道之母。</p>
+<p>是谓深根固柢，长生久视之道</p>
+<p>根，向外汲取养分；柢，向下扎入深处的本根。根、柢合在一起，是生命的根基。</p>
+<p>长生久视：不是肉身永生不死。长生，生机绵长不衰；久视，长久安住于大道之中，清明不昧。</p>
+<p>赤子精和内蕴，是天然的蓄藏；啬，是后天主动修持，把这份藏蓄稳稳守住，扎根于道。</p>
+<p>这是本章的收束，也是修身与治国共同的归宿。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动五十五章【物壮则老，戒益生】：益生是向外加码、求壮；啬是向内收敛蓄藏，避免生机透支。一正一反，构成对照。赤子天然啬，没有向外攀缘耗散；成人需要主动修习啬。</p>
+<p>联动五十二章【塞兑闭门，守母知止】：啬就是塞兑闭门的内在心法，不令心神向外追逐耗散，复守其母。早服，就是知止在念头萌发之初。</p>
+<p>联动五十四章【善建不拔，善抱不脱】：重积德，就是在建这个生命之根、邦国之根；深根固柢，就是善建的最终结果。</p>
+<p>联动五十七、五十八章【闷闷之政、无事】：闷闷、无事，就是治国层面的啬：不妄生事端、不苛察扰民，不耗散民之生机。察察之政，就是不啬，持续消耗民心民力。</p>
+<p>联动五十六章【和光同尘、玄同】：玄同是内心境界，啬是护持这个境界的持续功夫。如果心神不断向外耗散、评判、攀缘，玄同无法安住。</p>
+<p>联动四十三章【无为之益】：无为的益处，很大一部分就体现在啬：不妄为，所以不妄耗，德得以厚积。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>啬：收敛蓄藏，省约不妄耗，护持生机根本，非世俗吝啬</p>
+<p>治人：对内调伏自心，对外治理百姓</p>
+<p>事天：顺承大道自然的生机节律，不妄作为</p>
+<p>早服：在扰动萌芽之时，及早归服守持大道</p>
+<p>重积德：持续厚蓄内在生机之德，核心在不妄耗</p>
+<p>无不克：德厚根基足，一切境遇皆可从容运化承接</p>
+<p>莫知其极：依托道母，生机蕴藏无尽，没有穷尽顶点</p>
+<p>有国之母：邦国长治久安的本源，清静无为的大道</p>
+<p>深根固柢：向下扎根稳固，生机之本不摇</p>
+<p>长生久视：生机绵长、本明长久清明，不是肉身永生</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>无论是调伏自身心念，还是治理万民、顺承自然节律，最根本的功夫就是啬。收敛心神、精气、民力，杜绝无意义的向外耗散。</p>
+<p>懂得啬，便能在心念扰动刚刚萌发时，早早归向大道；持续这样涵养，就是厚重积德。德蓄养深厚，面对世间种种变化都可以从容运化；这份依托大道的生机，无穷无尽。以此根基承载邦国，守住邦国赖以存续的大道本源，方能长久安定。</p>
+<p>这便是深根固柢、生机绵长、清明常驻的大道。</p>
+<p>全书前面铺陈了守母、塞兑、玄同、无事、闷闷之政，本章给出落地的持续功法：一切长久，不在于向外争取、增加、管控、彰显，而在于向内藏蓄，不妄耗本根。</p>
+<p>赤子是天然蓄藏的范本，而啬，是成年人主动回归这份本态的路径。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本「早服」作「蚤服」、「深根固柢」作「深根固氐」，皆字通义同。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕他说：《说文解字》「啬，爱濇也」「积，聚也」「克，肩也」「极，栋也」，见第四、六、七、八节；《礼记·王制》「国无九年之蓄曰不足」、《诗经·周颂·丰年》「亦有高廪」，见第二节；《论语·颜渊》「足食，足兵，民信之矣」、《孟子·梁惠王上》「无失其时」，见第十五节。<br />
+〔四〕内证：参本书第三十六章（固训四塞）、第四十章（弱者道之用）、第四十三章（无为之益）、第五十二章（知子守母；塞兑闭门）、第五十四章（善建者不拔）、第五十五章（益生；物壮则老）、第五十六章（玄同）、第五十七章（无事）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

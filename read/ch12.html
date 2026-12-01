@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第十二章｜五色令人目盲</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch11.html" data-next="ch13.html"><h1 id="第十二章五色令人目盲">第十二章｜五色令人目盲</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第三章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+五色令人目盲；五音令人耳聋；
+</p>
+<p align="center">
+五味令人口爽；驰骋畋猎，令人心发狂；
+</p>
+<p align="center">
+难得之货，令人行妨。
+</p>
+<p align="center">
+是以圣人为腹不为目，故去彼取此。
+</p>
+<hr />
+<h2 id="本章导读-11">本章导读</h2>
+<p>第十章问「天门开阖，能为雌乎」，问的是那道门该怎么守。这一章把门打开，逐样看里面进来什么：色、声、味、驰逐、珍货。</p>
+<p>五句排下来，像一份失守清单。但老子说的失守，不是外物打进来，是<strong>接收那一头自己垮了</strong>。</p>
+<p>全章真正的分界只有一句：<strong>受于身，不如治于身。</strong></p>
+<p>色、声、味都是天地本来就在的客体，它们落到感官上，是被动到来的相遇，本身无所谓善恶。修行不是把门封死，是把「怎么接」这件事收回来自己管。</p>
+<p>末句「为腹不为目」，也不是不要眼耳，是不把人生的重心交给不断变化的外表。王弼注说得最干净：为腹者，以物养己；为目者，以物役己。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>五色、五音、五味是一份失守清单：失守不在外物打进来，是接收那一头自己垮了；为腹不为目，受于身不如治于身。</p>
+<h2 id="本章原文-11">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+五色令人目盲；五音令人耳聋；五味令人口爽；驰骋畋猎，令人心发狂；难得之货，令人行妨。是以圣人为腹不为目，故去彼取此。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「爽」，失也，谓失其本正，非今语「爽快」。「畋猎」，田猎，逐禽兽。「妨」，害也，「行妨」谓害其行止分寸。「为腹不为目」，王弼注谓「为腹者，以物养己；为目者，以物役己」。「彼」「此」承上文：彼指目，指外驰之「有」；此指腹，指内足之「无」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>五色、五音、五味、驰骋畋猎、难得之货：五句排下来，是一份失守清单。</td></tr>
+<tr class="even"><td>用</td><td>失守不在外物打进来，是接收那一头自己垮了——「爽」是失其本正，不是爽快。</td></tr>
+<tr class="odd"><td>落</td><td>圣人为腹不为目，故去彼取此：受于身，不如治于身。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不是把门封死，是把「怎么接」这件事收回来自己管。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>爽</strong></td><td>失也，失其本正</td><td>非今语「爽快」</td></tr>
+<tr class="even"><td><strong>畋猎</strong></td><td>田猎逐禽兽</td><td>令人心发狂</td></tr>
+<tr class="odd"><td><strong>妨</strong></td><td>害</td><td>行妨：害其分寸</td></tr>
+<tr class="even"><td><strong>腹</strong></td><td>内足</td><td>为腹：以物养己</td></tr>
+<tr class="odd"><td><strong>目</strong></td><td>外驰</td><td>不为目：勿以物役己</td></tr>
+<tr class="even"><td><strong>彼</strong></td><td>指目，指外驰之有</td><td>去彼</td></tr>
+<tr class="odd"><td><strong>此</strong></td><td>指腹，指内足之无</td><td>取此</td></tr>
+</tbody></table></div>
+<h2 id="一总纲受于身不如治于身">一、总纲：受于身，不如治于身</h2>
+<p>「受于身」，是外物到来，感官被动接住。色来了就看见，声来了就听见，味来了就尝到。这一步不由人做主，也无善恶可言。</p>
+<p>「治于身」，是接住之后怎么办：我拿它养自己，还是让它役我；我看过就放下，还是看过就想留。</p>
+<p>修行的手脚全在第二步。</p>
+<p>世间一种常见的读法，是把这一章读成禁欲：别看、别听、别吃、别玩。那是把门封死。门封死了，人也死了——第十章说的是「能为雌」，不是「能闭门」。</p>
+<p>老子的办法反过来：<strong>门照开，权收回。</strong></p>
+<p>色、声、味、货，是天地这个居所里本来就有的景致。作为暂住的人，你有资格欣赏、体验，没有资格占有、绑架，也没有资格要求景致恒常不变、永远取悦你。</p>
+<p>一旦把「体验」变成「我要掌控、留住、独享」，就从观物变成了执物：明明还在看，其实已经看不见了——觉知被欲望顶替，这就是下文五个「盲、聋、爽、狂、妨」。</p>
+<hr />
+<h2 id="二背景感官的盛宴">二、背景：感官的盛宴</h2>
+<p>春秋贵族的生活，是感官的盛宴。</p>
+<p>五色：青、赤、黄、白、黑，各有等级。服色僭越，是政治事件；染织之工，耗费极大。</p>
+<p>五音：宫、商、角、徵、羽。编钟编磬，一套动辄数十件；郑卫之音流行，被视作淫；雅乐用于祀与朝，是身份的标记。</p>
+<p>五味：鼎俎之实，牛羊豕鱼，调和有法。宴享之数，见于《礼记》《仪礼》，一餐之费，可当一户之产。</p>
+<p>驰骋畋猎：春蒐、夏苗、秋狝、冬狩，本是讲武之礼，也是贵族最大的乐。车马逐兽，一日百里。</p>
+<p>难得之货：远方的犀、象、珠、玉，本地的璧、珩、佩。一件宝器，可以换几座城。</p>
+<p>老子不否认这些物本身，他指出的是：官能越用越钝。看得越多，越看不见；听得越杂，越听不清。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="12" data-stem="ch12b-tian-men-wu-lu">
+<svg viewBox="0 0 380 770" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="门照开，权收回：受于身，不如治于身" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="770" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 二 章 · 天 门</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">五路进门</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">五色令人目盲；五音令人耳聋；五味令人口爽。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="6.2" fill="#2F2A24" text-anchor="middle">失守不是外物打进来，是接收那一头自己垮了：色、声、味本无善恶。</text>
+<text x="190" y="128" font-size="6.2" fill="#6E6459" text-anchor="middle">「天门」是耳目口鼻那道门；门可以开，权要在自己手里。</text>
+<text x="24" y="152" font-size="6.6" fill="#A2503B">一、受于身：五样一律进到身里，人成了货架</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="74" y1="192" x2="74" y2="314" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="98" y1="192" x2="98" y2="314" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="66" y1="190" x2="106" y2="190" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="86" y="184" font-size="5.0" fill="#A89577" text-anchor="middle">天门</text>
+<rect x="32" y="210" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="219.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">色</text>
+<rect x="32" y="229" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="238.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">声</text>
+<rect x="32" y="248" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="257.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">味</text>
+<rect x="32" y="267" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="276.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">驰</text>
+<rect x="32" y="286" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="295.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">货</text>
+<line x1="216" y1="186" x2="216" y2="322" stroke="#E6D8C2" stroke-width="0.7" stroke-dasharray="4 3"/>
+<text x="216" y="180" font-size="5.0" fill="#A89577" text-anchor="middle">内</text>
+<line x1="104" y1="222" x2="252" y2="222" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="104" y1="241" x2="252" y2="241" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="104" y1="260" x2="252" y2="260" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="104" y1="279" x2="252" y2="279" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="104" y1="298" x2="252" y2="298" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<rect x="258" y="204" width="60" height="80" rx="4" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="262" y="208" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="275" y="217.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">色</text>
+<rect x="292" y="208" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="305" y="217.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">声</text>
+<rect x="262" y="223" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="275" y="232.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">味</text>
+<rect x="292" y="223" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="305" y="232.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">驰</text>
+<rect x="274" y="268" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="287" y="277.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">货</text>
+<text x="288" y="298" font-size="5.5" fill="#2F2A24" text-anchor="middle">身</text>
+<text x="292" y="324" font-size="5.3" fill="#A2503B" text-anchor="middle">塞满了：里头没有一处是自己的</text>
+<text x="292" y="336" font-size="5.3" fill="#6E6459" text-anchor="middle">以物役己：他被物占着</text>
+<text x="24" y="360" font-size="6.6" fill="#4A5C55">二、治于身：门照开，东西先在门口过一手</text>
+<rect x="26" y="372" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="74" y1="400" x2="74" y2="522" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="98" y1="400" x2="98" y2="522" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="66" y1="398" x2="106" y2="398" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="86" y="392" font-size="5.0" fill="#A89577" text-anchor="middle">天门</text>
+<rect x="32" y="418" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="427.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">色</text>
+<rect x="32" y="437" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="446.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">声</text>
+<rect x="32" y="456" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="465.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">味</text>
+<rect x="32" y="475" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="484.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">驰</text>
+<rect x="32" y="494" width="26" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="45" y="503.6" font-size="4.9" fill="#2F2A24" text-anchor="middle">货</text>
+<line x1="216" y1="394" x2="216" y2="530" stroke="#E6D8C2" stroke-width="0.7" stroke-dasharray="4 3"/>
+<text x="216" y="388" font-size="5.0" fill="#A89577" text-anchor="middle">内</text>
+<rect x="106" y="456" width="19" height="17" rx="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="108.0" y="447" width="3.4" height="10" rx="1.7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="112.4" y="447" width="3.4" height="10" rx="1.7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="116.8" y="447" width="3.4" height="10" rx="1.7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="121.2" y="447" width="3.4" height="10" rx="1.7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="120" y="444" font-size="5.0" fill="#4A5C55" text-anchor="middle">接住</text>
+<line x1="132" y1="430" x2="206" y2="430" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="134" y1="430" x2="134" y2="446" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="204" y1="430" x2="204" y2="446" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="132" y1="468" x2="206" y2="468" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="134" y1="468" x2="134" y2="484" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="204" y1="468" x2="204" y2="484" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="138" y="416" width="22" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="149" y="425.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">色</text>
+<rect x="162" y="416" width="22" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="173" y="425.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">味</text>
+<rect x="152" y="454" width="22" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="163" y="463.4" font-size="4.5" fill="#2F2A24" text-anchor="middle">声</text>
+<rect x="262" y="412" width="56" height="80" rx="4" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="290" cy="454" r="9" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="290" y="457" font-size="4.8" fill="#4A5C55" text-anchor="middle">心</text>
+<text x="290" y="506" font-size="5.5" fill="#2F2A24" text-anchor="middle">身</text>
+<text x="292" y="520" font-size="5.3" fill="#4A5C55" text-anchor="middle">身上是空的，心口那一处是静的</text>
+<text x="292" y="534" font-size="5.3" fill="#6E6459" text-anchor="middle">以物养己：拿它养身，不让它役心</text>
+<text x="24" y="568" font-size="6.4" fill="#2F2A24">「受于身」，是外物到来、感官被动接住，这一步不由人做主；「治于身」是接住之后怎么办。</text>
+<text x="24" y="584" font-size="6.4" fill="#2F2A24">门照开，权收回：色、声、味是天地本来就有的景致，可以欣赏，不可以占有、绑架。</text>
+<text x="24" y="602" font-size="6.3" fill="#4A5C55">一旦把「体验」变成「我要留住、独享」，就从观物变成了执物——明明还在看，其实已经看不见。</text>
+<text x="24" y="618" font-size="6.2" fill="#A2503B">五样都到门口：色、声、味接住，驰与货不取——用它，不占它。</text>
+<line x1="24" y1="636" x2="338" y2="636" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="644" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="660" font-size="7.6" fill="#2F2A24" text-anchor="middle">色不盲人，逐色者自盲；</text>
+<text x="190" y="672" font-size="7.6" fill="#4A5C55" text-anchor="middle">门照开，权收回。</text>
+<line x1="20" y1="698" x2="360" y2="698" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="712" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">五色令人目盲；五音令人耳聋；五味令人口爽。</text>
+<text x="20" y="744" font-size="8.4" fill="#2F2A24">门照开，权收回：五样都进来，人就成了货架。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「二、背景：感官的盛宴」</i><b>五路进门</b>读图一句：五色令人目盲；五音令人耳聋；五味令人口爽。</figcaption>
+</figure>
+<h2 id="三五色令人目盲观而不惰">三、五色令人目盲｜观而不惰</h2>
+<p>青赤黄白黑，是色相本身。</p>
+<p>「目盲」，不是视力坏了，是<strong>觉知的失明</strong>。</p>
+<p>人一旦执着于好看的物象，就会不自觉地拿色相去评判、分别、追逐：眼睛只盯着浮华的表层，看不见事物背后本来的道，也看不见万物各自独立的自性。</p>
+<p>「观而不惰」的意思是：可以看，但觉知不能懈怠。看见色彩、看见景象，知道它来了，也知道它会散；欣赏，但不攀附、不贪恋、不非得把这一幅景象牢牢攥住。</p>
+<p>觉知一懈怠，人就被色相牵着走，玄览之上，落下第一层尘。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+色不盲人，逐色者自盲。</p>
+</blockquote>
+<hr />
+<h2 id="四五音令人耳聋享而不溺">四、五音令人耳聋｜享而不溺</h2>
+<p>角徵宫商羽，是音声的本体。</p>
+<p>「耳聋」，不是听不见，是听不到内在的本音，听不到安静。</p>
+<p>音声可以欣赏，可以随它起伏，这是「享」。「溺」，是沉溺：把情绪、喜悦、价值全部寄放在声音上，声音一停，心里就空、就躁。</p>
+<p>「享而不溺」：音声是过客，我也是过客，相逢只是一时的共振。我可以听，但不把心安放在声音里面。</p>
+<p>这正合第十章的「守雌」：感官向外敞开，内里的静定根基不挪走，不跟着声响往外狂奔。</p>
+<hr />
+<h2 id="五五味令人口爽品而不酗">五、五味令人口爽｜品而不酗</h2>
+<p>酸苦甘辛咸，是味道的本然。</p>
+<p>「爽」在这里是失、是差——<strong>失其本正</strong>，不是今语的「爽快」。</p>
+<p>味蕾本来分得清清淡本真的滋味；长期追浓逐厚，感知的标尺就被扭曲，再也尝不出平淡里的本味。<strong>不是味道变了，是尺子歪了。</strong></p>
+<p>「酗」不只是纵酒，是一切无节制的刺激索取。</p>
+<p>「品而不酗」：品尝是滋养生命，酗是无休止地要刺激。食物用来养这副色身，不用来持续喂养欲望。</p>
+<p>《素问·上古天真论》说「甘其食」，本意正是这个：安于本味，不在浓烈里不断加码。</p>
+<hr />
+<h2 id="六驰骋畋猎令人心发狂">六、驰骋畋猎，令人心发狂</h2>
+<p>「驰骋畋猎」，是一切向外追逐、竞赛、找新鲜、追目标的模式。</p>
+<p>「发狂」不是精神错乱，是<strong>心神离了本位，营魄散了</strong>——正是第十章说的「不能抱一」。</p>
+<p>追逐有一个自带的陷阱：快感短暂，满足之后很快落空，于是转头追下一个。心永远悬在外面，不在当下，常在渴求、等待、焦灼里打转。</p>
+<p>底下仍是那颗主宰之心：我想抓住刺激、抓住胜利、抓住快乐，我想让快感持续发生。可所有追来的快感，本身就是流动的客体，从来不由人掌控。</p>
+<p><strong>追得越紧，越抓不住；抓不住，越要追。</strong></p>
+<hr />
+<h2 id="七难得之货令人行妨">七、难得之货，令人行妨</h2>
+<p>「难得之货」，是珍宝、稀缺资源、名望，是别人求而不得的那些标签。</p>
+<p>「行妨」，是本心、行为、分寸被妨害。</p>
+<p>一旦认定某件东西珍贵、且「属于我」，占有之心就起来了，第十章「生而不有」那条边界当场破掉。为了得到它、留住它，人会生出比较、算计、争夺，一步步放下原本守着的底线。</p>
+<p>这里最要紧的一层错认是：<strong>万物可以遇见、可以暂用，但不属于暂住的人。</strong> 执着「难得」，就是忘了自己只是过客，把主人妄想当成了权利。</p>
+<hr />
+<h2 id="八为腹不为目故去彼取此">八、为腹不为目：故去彼取此</h2>
+<p>「为腹」与「为目」，是两套不同的生命取向。</p>
+<p><strong>为腹（取此）</strong>：腹，是维持生命的本然滋养，是内在的根基、静定的本心。满足生存本来的需要，安住于质朴，守住抱一。像《素问》说的：甘其食，美其服，安其居，乐其俗——在当下本有的状态里自足，不必向外不断抓取刺激来证明自己、取悦自己。</p>
+<p>这是「治于身」：主动权在我，我来安顿自己的心，不向外索取价值。</p>
+<p><strong>为目（去彼）</strong>：目，是向外的感官追逐、表象诱惑、不断膨胀的欲望。所谓「彼」，就是附在万物之上的那份执念之「有」：我要占有、我要持续享受、我要万物顺着我的心意。</p>
+<p>不是不要眼睛看、不要耳朵听，是不把人生的重心，交付给不断变化的外表。</p>
+<p>王弼注把这一句说得极准：<strong>为腹者，以物养己；为目者，以物役己。</strong> 同一件外物，可以养你，也可以役你；分别不在物，在你是拿它来养，还是被它牵着走。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="12" data-stem="ch12c-wei-fu-bu-wei-mu">
+<svg viewBox="0 0 380 754" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="为腹者，以物养己；为目者，以物役己" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="754" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 二 章 · 腹 与 目</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">为腹不为目</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以圣人为腹不为目，故去彼取此。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.8" fill="#2F2A24" text-anchor="middle">王弼注：为腹者，以物养己；为目者，以物役己。</text>
+<text x="190" y="127" font-size="5.7" fill="#6E6459" text-anchor="middle">同一件外物，可以养你，也可以役你；分别不在物，在谁牵着谁。</text>
+<text x="24" y="152" font-size="6.2" fill="#A2503B">一、为目：一只眼占满，人被一条线牵着往前跑</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="34" y="204" width="26" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="47" y="214.4" font-size="4.4" fill="#2F2A24" text-anchor="middle">色</text>
+<line x1="64" y1="212" x2="106" y2="230" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<rect x="34" y="226" width="26" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="47" y="236.4" font-size="4.4" fill="#2F2A24" text-anchor="middle">声</text>
+<line x1="64" y1="234" x2="106" y2="241" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<rect x="34" y="248" width="26" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="47" y="258.4" font-size="4.4" fill="#2F2A24" text-anchor="middle">味</text>
+<line x1="64" y1="256" x2="106" y2="252" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<rect x="34" y="270" width="26" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="47" y="280.4" font-size="4.4" fill="#2F2A24" text-anchor="middle">驰</text>
+<line x1="64" y1="278" x2="106" y2="263" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<rect x="34" y="292" width="26" height="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="47" y="302.4" font-size="4.4" fill="#2F2A24" text-anchor="middle">货</text>
+<line x1="64" y1="300" x2="106" y2="274" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<path d="M108,248 Q150,221 192,248 Q150,275 108,248 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.3"/>
+<circle cx="150" cy="248" r="11" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="150" cy="248" r="5" fill="#A2503B" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="150" y="292" font-size="5.0" fill="#A2503B" text-anchor="middle">眼越大，越看不见</text>
+<text x="150" y="306" font-size="4.8" fill="#8A7C69" text-anchor="middle">五样都从这一处灌进来</text>
+<circle cx="284" cy="222" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="284" y1="228" x2="298" y2="258" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="296" y1="258" x2="289" y2="270" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="296" y1="258" x2="303" y2="270" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M190,248 Q242,222 288,231" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<circle cx="288" cy="231" r="2.3" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<text x="282" y="316" font-size="5.0" fill="#A2503B" text-anchor="middle">人被牵着，脚在动，眼不在自己</text>
+<text x="282" y="330" font-size="5.0" fill="#6E6459" text-anchor="middle">以物役己：他是物的奴</text>
+<text x="24" y="360" font-size="6.2" fill="#4A5C55">二、为腹：一点食进了肚，人立定不动</text>
+<rect x="26" y="372" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M82,458 q30,32 60,0 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="112" cy="458" rx="30" ry="6" fill="#E4EAE0" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="103" cy="456" r="2.6" fill="#D8C6A0" stroke="#2F2A24" stroke-width="0.5"/>
+<circle cx="119" cy="455" r="2.2" fill="#D8C6A0" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="112" y="496" font-size="5.0" fill="#4A5C55" text-anchor="middle">甘其食：安于本味</text>
+<circle cx="288" cy="426" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="288" y1="432" x2="288" y2="462" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="288" y1="462" x2="281" y2="474" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="288" y1="462" x2="295" y2="474" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="288" cy="450" r="6" fill="#E4EAE0" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="144" y1="456" x2="276" y2="450" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<line x1="40" y1="476" x2="302" y2="476" stroke="#DCCBB0" stroke-width="0.7"/>
+<text x="288" y="520" font-size="5.0" fill="#4A5C55" text-anchor="middle">养身：一口够了，心不必跟着食跑</text>
+<text x="288" y="534" font-size="5.0" fill="#6E6459" text-anchor="middle">以物养己：东西进来，人还在自己这儿</text>
+<text x="24" y="568" font-size="5.9" fill="#2F2A24">「为腹」不是不吃不喝，是重心放在内里的足；「为目」不是不要眼睛，是把重心交给不断变化的外表。</text>
+<text x="24" y="584" font-size="5.9" fill="#2F2A24">外物只给短暂刺激，刺激会钝化，钝化就要求加码——加到最后，人被牵着跑，成了物的奴。</text>
+<text x="24" y="602" font-size="5.8" fill="#4A5C55">所以不是拒绝刺激，是换一个主人：外物来，坦然接纳；外物去，安然放手。</text>
+<line x1="24" y1="620" x2="338" y2="620" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="628" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="644" font-size="7.1" fill="#2F2A24" text-anchor="middle">为腹者，以物养己；</text>
+<text x="190" y="656" font-size="7.1" fill="#4A5C55" text-anchor="middle">为目者，以物役己。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">是以圣人为腹不为目，故去彼取此。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">为腹者，以物养己；为目者，以物役己。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、为腹不为目：故去彼取此」</i><b>为腹不为目</b>读图一句：是以圣人为腹不为目，故去彼取此。</figcaption>
+</figure>
+<h2 id="九与第十章咬合失守点在开阖那一瞬">九、与第十章咬合：失守点在开阖那一瞬</h2>
+<p>第十章给了六道勘验，核心是放下主宰、长而不宰。这一章指出执念从哪里起、在哪一步失守。</p>
+<p>失守点就在天门开阖的那一瞬：感官接触声色五味，本是正常的相遇；就在相遇的当口，心里悄悄升起一句「我想留住它、拥有它、一直有它」——主宰之心就在这儿冒头，玄览蒙尘，营魄分离。</p>
+<p>婴儿天然做得到观而不惰、享而不溺、品而不酗：看见、听见、尝到，体验过就放下，没有长久抓取的执念。成年人被环境一点点驯化，把感官刺激当成快乐的来源，于是慢慢被困住。</p>
+<p>租客的定位也在这里落地：天地万象任我体验，不归我主宰；可以全然感知，但不把安宁寄托在外物上。<strong>外物来，坦然接纳；外物去，安然放手。</strong></p>
+<hr />
+<h2 id="十这一章真正要破的感官即快乐">十、这一章真正要破的：感官即快乐</h2>
+<p>很多人默认：快乐来自好看、好听、好吃、好玩的东西。</p>
+<p>老子点破的是这条链：外物只给短暂刺激；刺激会钝化；钝化就要求加码；加码之后人被牵着跑，成了外物的奴。</p>
+<p>所以不是拒绝刺激，是<strong>换一个主人</strong>：不是外物决定我快不快乐，是我的本心决定我如何回应外物。</p>
+<p>这正是「受于身不如治于身」最深处的一句：外物的到来是被动的、不可控的；如何安放这颗心，是我可以自主的事。</p>
+<p>对外，做谦卑的租客，尊重万物自性，不宰、不有；对内，做本心的主人，观而不执，感而不溺。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="12" data-stem="ch12-jia-ma-de-quan">
+<svg viewBox="0 0 380 554" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="刺激—钝—加码：五句说的不是禁令，是接收那头先垮了" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="554" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 二 章 · 受 体</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">加码的圈</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">看得越多越看不见：不是外物打进来，是尺子先歪了。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">色、声、味本是天地自有的景致，失守不在物，在「我要留住它」。</text>
+<text x="190" y="128" font-size="4.9" fill="#6E6459" text-anchor="middle">门照开，权收回——修行的手脚只在「怎么接」这一步。</text>
+<circle cx="190" cy="218" r="52" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<path d="M-3.2,-3.2 L4.2,0 L-3.2,3.2 z" fill="#A2503B" transform="translate(226.8,254.8) rotate(135)"/>
+<path d="M-3.2,-3.2 L4.2,0 L-3.2,3.2 z" fill="#A2503B" transform="translate(153.2,254.8) rotate(225)"/>
+<path d="M-3.2,-3.2 L4.2,0 L-3.2,3.2 z" fill="#A2503B" transform="translate(153.2,181.2) rotate(315)"/>
+<path d="M-3.2,-3.2 L4.2,0 L-3.2,3.2 z" fill="#A2503B" transform="translate(226.8,181.2) rotate(405)"/>
+<circle cx="190" cy="218" r="36" fill="#FBF6EC" stroke="none"/>
+<text x="190" y="216" font-size="5.0" fill="#A2503B" text-anchor="middle">本味丢了</text>
+<text x="190" y="230" font-size="4.5" fill="#6E6459" text-anchor="middle">尺子歪了</text>
+<text x="250" y="222" font-size="4.8" fill="#A2503B">刺激</text>
+<text x="194" y="282" font-size="4.6" fill="#A2503B">快感（短）</text>
+<text x="130" y="222" font-size="4.8" fill="#A2503B" text-anchor="end">淡了</text>
+<text x="190" y="156" font-size="4.8" fill="#A2503B" text-anchor="middle">再加码</text>
+<text x="190" y="144" font-size="4.0" fill="#8A7C69" text-anchor="middle">（等于更大的刺激）</text>
+<text x="190" y="292" font-size="4.2" fill="#8A7C69" text-anchor="middle">每转一圈，尺子再歪一分</text>
+<text x="24" y="310" font-size="4.9" fill="#A2503B">色</text>
+<text x="44" y="310" font-size="4.6" fill="#6E6459">看得越花，越看不见</text>
+<text x="354" y="310" font-size="4.6" fill="#4A5C55" text-anchor="end">观而不惰</text>
+<text x="24" y="330" font-size="4.9" fill="#A2503B">声</text>
+<text x="44" y="330" font-size="4.6" fill="#6E6459">越满，越听不进</text>
+<text x="354" y="330" font-size="4.6" fill="#4A5C55" text-anchor="end">享而不溺</text>
+<text x="24" y="350" font-size="4.9" fill="#A2503B">味</text>
+<text x="44" y="350" font-size="4.6" fill="#6E6459">越重，越失本味</text>
+<text x="354" y="350" font-size="4.6" fill="#4A5C55" text-anchor="end">品而不酗</text>
+<text x="24" y="370" font-size="4.9" fill="#A2503B">猎</text>
+<text x="44" y="370" font-size="4.6" fill="#6E6459">追得越欢，越收不住</text>
+<text x="354" y="370" font-size="4.6" fill="#4A5C55" text-anchor="end">驰而知返</text>
+<text x="24" y="390" font-size="4.9" fill="#A2503B">货</text>
+<text x="44" y="390" font-size="4.6" fill="#6E6459">越攥，越先绊住脚</text>
+<text x="354" y="390" font-size="4.6" fill="#4A5C55" text-anchor="end">用而不占</text>
+<line x1="24" y1="416" x2="358" y2="416" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="424" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="440" font-size="5.6" fill="#2F2A24" text-anchor="middle">出圈的一手：接住就够，不必再加。</text>
+<text x="190" y="454" font-size="5.0" fill="#4A5C55" text-anchor="middle">看过就放，不必留住——本心不换主人。</text>
+<line x1="20" y1="482" x2="360" y2="482" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="496" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="512" font-size="8.4" fill="#2F2A24">色不盲人，逐色者自盲；音不聋人，溺音者自聋。</text>
+<text x="20" y="528" font-size="8.4" fill="#2F2A24">不是拒绝刺激，是换一个主人。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「十、这一章真正要破的：感官即快乐」</i><b>加码的圈</b>读图一句：色不盲人，逐色者自盲；音不聋人，溺音者自聋。</figcaption>
+</figure>
+<h2 id="十一十二章连读">十一、十二章连读</h2>
+<p>第十章立人的位置（对外租客、对内主人），第十章末问「天门开阖，能为雌乎」；这一章就是那道门的使用心法：门可以开，感知的权利不交给外物。<br />
+第二章讲执名生对立，落在「名」上；这一章讲逐相生失守，落在「相」上——同一条路的两段。<br />
+第三章撤外标（不尚贤、不贵难得之货），这一章把「难得之货」这一条单独摊开，讲它怎么害行。<br />
+第九章说「金玉满堂，莫之能守」，这一章说「难得之货，令人行妨」：前一句讲守不住，后一句讲守的心先坏了自己。</p>
+<p>一句收束：<strong>十章讲人站哪儿，十二章讲门怎么开。</strong></p>
+<hr />
+<h2 id="十二儒道校准-2">十二、儒道校准</h2>
+<p><strong>一、儒家的办法是「节」。</strong> 「非礼勿视，非礼勿听」，以礼给感官划界；乐则「乐而不淫，哀而不伤」，以中和为度。节制是有效的，也是文明的。</p>
+<p><strong>二、老子说，节制仍在「目」的层面打转。</strong> 划了界，人还在界内找乐；定了度，人还在度上比高。只要目标是「悦目」，多与少只是量的差别，不是方向的差别。</p>
+<p><strong>三、「为腹不为目」是换根。</strong> 腹，是受用、是养；目，是追逐、是比。为腹，取的是够；为目，取的是多。够的人不必比，多的人永远不够。</p>
+<p>一句收束：<strong>儒家给感官划一条线，老子问：你为什么非要站在这条线的这一边看？</strong></p>
+<hr />
+<h2 id="十三避坑要点-1">十三、避坑要点</h2>
+<p><strong>境界上的四个坑</strong></p>
+<ol type="1">
+<li><strong>这一章＝禁欲、隔绝声色。</strong> 老子说的是治于身，不是封门；不看不停，人就成了石头。</li>
+<li><strong>目盲＝眼睛坏了。</strong> 是觉知失明：还在看，已经看不见实相。</li>
+<li><strong>口爽＝吃得爽。</strong> 古义正相反，是失其本正，感知的标尺被扭曲。</li>
+<li><strong>去彼取此＝否定外物、仇视享受。</strong> 去的是附在物上的执念之「有」，取的是不附不绑的那份定。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="5" type="1">
+<li><strong>把「不执」做成「不敢」。</strong> 不敢看、不敢听、不敢享受，是另一种被物役——被「不能碰」这条规矩役。</li>
+<li><strong>只改外境，不改接收端。</strong> 换个环境、清空购物车，但看东西的眼神没变，失守点还在原处。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+不是把门封死，是把「怎么接」这件事收回来自己管。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+为腹不为目：以物养己，不是以物役己。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+失守不在外物打进来，在接收那一头自己垮了。</p>
+</blockquote>
+<h2 id="十四本章结语-1">十四、本章结语</h2>
+<p>这一章列了五样东西，五样都不是坏东西：颜色、声音、味道、奔驰、珍宝。</p>
+<p>坏的是那一句在相遇当口冒出来的话——「我要留住它」。</p>
+<p>门开着，风自来去；门里那个人坐着不动，就什么也进不来。</p>
+<hr />
+<h2 id="本章金句-11">本章金句</h2>
+<blockquote>
+<p>五色不盲人，逐色者自盲；</p>
+<p>五音不聋人，溺音者自聋。</p>
+<p>味失其正，非味之罪，是加码；</p>
+<p>心发其狂，非物之过，是追。</p>
+<p>为腹者以物养己，为目者以物役己；</p>
+<p>去彼取此，去的是执，取的是定。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>失守不在外物打进来，在接收那一头。</td></tr>
+<tr class="even"><td>行</td><td>今天把「怎么接」收回来自己定。</td></tr>
+<tr class="odd"><td>归</td><td>为腹不为目，以物养己。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-11">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第十二章 深度整合解读（锚定导图「受于身不如治于身、体用有无、观而不惰/享而不溺/品而不酗」，承接第十章玄德、租客视角、客体独立体系）</p>
+<p>原文</p>
+<p>五色令人目盲；</p>
+<p>五音令人耳聋；</p>
+<p>五味令人口爽；</p>
+<p>驰骋畋猎，令人心发狂；</p>
+<p>难得之货，令人行妨。</p>
+<p>是以圣人为腹不为目，故去彼（有）取此（无）。</p>
+<p>深层总纲</p>
+<p>很多人把这一章简单理解成“远离声色、克制欲望”，这是表层的理解。</p>
+<p>导图点破了核心分界：受于身，不如治于身。</p>
+<p>五色、五音、五味，是天地本来就存在的客体，它们会自然作用到我们的感官，这是「受于身」——是被动到来的相遇，本身没有善恶。</p>
+<p>真正的修行，不是把感官封闭、隔绝外物，而是治理自己这颗接收的心，也就是「治于身」。</p>
+<p>第十章讲“天门开阖，能为雌乎”，天门就是眼耳鼻舌身意；本章就是天门的使用心法：通道可以开放，但是不把感知的权利交给外物。</p>
+<p>同时这里的「彼有、此无」，不是什么都没有的空无：</p>
+<p>彼之“有”，是我们叠加在万物之上的抓取执念、占有期待、主宰妄想；</p>
+<p>此之“无”，是不附着、不捆绑、不要求外物必须满足我的虚灵本心，也就是第十章“涤除玄览”之后干净的觉照。</p>
+<p>我们作为地球的租客，万物是独立的同住客体，风光、声响、滋味都是居所里本来就有的景致。租客有资格欣赏、体验，但没有资格占有、绑架、要求景致恒常不变、永远取悦自己。一旦把“体验”变成“我要掌控、留住、独享”，就是从观物，变成执物。也就是导图所说：执着于物，而失去情——原本清明自在的觉照之情，被物欲遮蔽。</p>
+<p>分层深挖</p>
+<p>五色令人目盲｜观而不惰</p>
+<p>青赤黄白黑，是色相本身。</p>
+<p>目盲，不是视力受损，是觉知的失明。</p>
+<p>当我们执着于好看的物象，就会不自觉用色相去评判、分别、追逐。眼睛只盯着浮华表象，看不见事物背后本来的道，看不见万物独立的自性。</p>
+<p>「观而不惰」的深层意思：可以看，但觉知不能懈怠。</p>
+<p>看见色彩、景象，知道它来了，也知道它会消散；欣赏，但不攀附、不贪恋、不想要牢牢抓住这幅景象。</p>
+<p>一旦觉知懈怠，就会被色相带着走，玄览之上，就落下第一层尘埃。</p>
+<p>五音令人耳聋｜享而不溺</p>
+<p>角徵宫商羽，是音声的本体。</p>
+<p>耳聋，不是听不见，是听不到内在的本音，听不到宁静。</p>
+<p>音声可以欣赏，可以感受它的起伏，这是“享”；溺，是沉溺——把情绪、喜悦、价值全部寄托在声音之上，一旦没有这个声音，内心就空虚躁动。</p>
+<p>「享而不溺」：音声是过客，我也是过客，相逢只是一时共振。我可以聆听，但不把心安放在声音里面。</p>
+<p>对应守雌的内涵：感官向外打开，但是内心的静定根基不收走，不跟着声响向外狂奔。</p>
+<p>五味令人口爽｜品而不酗</p>
+<p>酸苦甘辛咸，是味道的本然。</p>
+<p>古文中的“爽”，是失其本正。味蕾本来可以分辨清淡本真的滋味，长期追逐浓烈厚重的刺激，感知的标尺就被扭曲，再也尝得到平淡之中的本味。</p>
+<p>酗，不只是饮酒放纵，代表无节制的索取刺激。</p>
+<p>「品而不酗」：品尝是滋养生命，酗是无休止的刺激成瘾。食物用来养护色身，而不是用来持续喂养欲望。</p>
+<p>这也是《素问·上古天真论》“甘其食”的本意：安于本味，不在浓烈刺激里面不断加码。</p>
+<p>驰骋畋猎，令人心发狂</p>
+<p>驰骋畋猎，是一切向外追逐、竞赛、寻找新鲜感、追逐目标的模式。</p>
+<p>“发狂”不是精神错乱，是心神脱离本位，营魄离散，就是第十章说的不能抱一。</p>
+<p>追逐有一个陷阱：快感是短暂的，满足之后很快落空，于是继续追逐下一个目标。心永远悬在外面，不在当下，永远处在渴求、等待、焦灼之中。</p>
+<p>这背后依然是主宰之心：我想要抓住刺激、抓住胜利、抓住快乐，我想要掌控快感持续发生。可所有追逐来的快感，本就是流动的客体，不受我的掌控。</p>
+<p>难得之货，令人行妨</p>
+<p>难得之货，珍宝、稀缺资源、名望、别人求而不得的标签。</p>
+<p>行妨，是本心、行为、分寸被妨害。</p>
+<p>当我们认定一件东西珍贵、属于“我”，生起占有之心，玄德“生而不有”的边界就破了。为了留住、得到这件稀缺之物，我们会生出比较、算计、争夺，慢慢放下原本的本心底线。</p>
+<p>这里最核心的误区：万物可以遇见、可以暂时使用，但不属于租客。执着“难得”，就是忘记自己只是过客，升起了主人妄想。</p>
+<p>核心句：是以圣人为腹不为目，故去彼取此</p>
+<p>这里的「为腹」和「为目」，是两套完全不同的生命取向，是体用有无的抉择：</p>
+<p>✅ 为腹（取此，无）：对应生命本体之所需。</p>
+<p>腹，代表维持生命的本然滋养、内在根基、静定的本心。满足生存本来的需要，安住于质朴，守住抱一。</p>
+<p>如同《素问》：甘其食，美其服，安其居，乐其俗。在当下本有的状态里自足，不需要向外不断抓取刺激来证明自己、取悦自己。</p>
+<p>这是治于身：主动权在我，我来安顿自己的心，不向外索取价值。</p>
+<p>❌ 不为目（去彼，有）：目，代表向外的感官追逐、表象诱惑、不断膨胀的欲望。</p>
+<p>“彼”就是附着在万物之上的执念之“有”：我要占有、我要持续享受、我要万物顺着我的心意。</p>
+<p>不是不要眼睛看、不要耳朵听，是不把人生的重心，交付给不断变化的外在表象。</p>
+<p>和整套体系深度咬合</p>
+<p>第十章给了我们修行的六大勘验标准，核心是放下主宰、长而不宰；</p>
+<p>第十二章直接告诉我们：执念从哪里升起，在哪个关口失守。</p>
+<p>失守点，就在天门开合的瞬间：</p>
+<p>感官接触声色五味，本是正常的相遇；</p>
+<p>一旦在相遇的时候，悄悄升起“我想要留住、占有、持续拥有”，主宰之心就悄悄冒出来，玄览蒙尘，营魄分离。</p>
+<p>婴儿之所以柔软，就是天然做到了观而不惰、享而不溺、品而不酗：婴儿看见、听见、尝到，体验过就放下，没有长久抓取的执念；</p>
+<p>成年人慢慢被环境驯化，习惯向外抓取，把感官刺激当成快乐来源，于是一点点被困。</p>
+<p>我们的租客定位在这里落地：</p>
+<p>天地万象任我体验，但不归我主宰；</p>
+<p>我可以全然感知，但是不把自我的安宁寄托在外物上。</p>
+<p>外物来，坦然接纳；外物去，安然放手。</p>
+<p>深层破局：这一章真正要破除的，是“感官即快乐”的执念</p>
+<p>很多人以为：快乐来自好看、好听、好吃、好玩的东西。</p>
+<p>老子点破：外物只提供短暂的刺激，刺激会钝化，于是欲望不断加码，人被欲望牵着跑，变成外物的奴隶。</p>
+<p>不是拒绝刺激，而是换一个主人：</p>
+<p>不是外物决定我快不快乐，是我的本心，决定我如何回应外物。</p>
+<p>这就是「受于身不如治于身」最深刻的含义：</p>
+<p>外物的到来是被动的、不可控的；但如何安放这颗心，是我可以自主做主的事情。</p>
+<p>对外，做谦卑的租客，尊重万物独立的自性，不宰、不占有；</p>
+<p>对内，做本心的主人，观而不执，感而不溺。</p>
+<p>终章收束</p>
+<p>声色滋味皆是天地客，我亦是天地客。</p>
+<p>可观，而不被色相蒙蔽实相；</p>
+<p>可听，而不被喧嚣淹没本心；</p>
+<p>可品，而不被厚味扭曲感知；</p>
+<p>可遇万物，而不起占有主宰之妄。</p>
+<p>去向外攀缘执着的“有”，取向内安住静定的“无”；</p>
+<p>受万物而不役于万物，感声色而不困于声色，是为腹不为目。</p>
+<p>一句话收束：</p>
+<p>感官是连接世界的窗口，不是捆绑自我的枷锁；万物可供相逢，不可据为己宰。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕他说：王弼《老子道德经注》（见第八节）；《黄帝内经·素问·上古天真论》（见第五节、第八节）。<br />
+〔三〕内证：参本书第十章、第二章、第三章、第九章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十章｜绝学无忧</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch19.html" data-next="ch21.html"><h1 id="第二十章绝学无忧">第二十章｜绝学无忧</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第八章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+绝学无忧。
+</p>
+<p align="center">
+唯之与阿，相去几何？善之与恶，相去若何？
+</p>
+<p align="center">
+人之所畏，不可不畏。荒兮其未央哉！
+</p>
+<p align="center">
+众人熙熙，如享太牢，如春登台。
+</p>
+<p align="center">
+我独泊兮其未兆，如婴儿之未孩；
+</p>
+<p align="center">
+儽儽兮若无所归。
+</p>
+<p align="center">
+众人皆有馀，而我独若遗。
+</p>
+<p align="center">
+我愚人之心也哉！沌沌兮！
+</p>
+<p align="center">
+俗人昭昭，我独昏昏；俗人察察，我独闷闷。
+</p>
+<p align="center">
+澹兮其若海，飂兮若无止。
+</p>
+<p align="center">
+众人皆有以，而我独顽似鄙。
+</p>
+<p align="center">
+我独异于人，而贵食母。
+</p>
+<hr />
+<h2 id="本章导读-19">本章导读</h2>
+<p>第三十八章画的是社会：文明一级一级往下滑。这一章画的是人：同一条下滑线上，两种人站的位置不同。</p>
+<p>一种是众人——熙熙、有馀、昭昭、察察、皆有以。另一种是老子自称的那个「我」——泊兮、若遗、愚人、昏昏、闷闷、顽似鄙。</p>
+<p>这一章的难处不在字，在语气。老子通篇用「众人如何／我独如何」的对照，读起来像是赌气，其实不是：他在描述的是一种<strong>位置差</strong>，不是道德差。</p>
+<p>所以他不敢轻慢众人，还特意说了一句「人之所畏，不可不畏」。这一句是全章的平衡锤，丢了它，这一章就变成狂者的自夸。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>众人与「我」是位置差，不是道德差；丢了「人之所畏，不可不畏」，这一章就成狂言。</p>
+<h2 id="本章原文-19">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+绝学无忧。唯之与阿，相去几何？善之与恶，相去若何？人之所畏，不可不畏。荒兮其未央哉！众人熙熙，如享太牢，如春登台。我独泊兮其未兆，如婴儿之未孩；儽儽兮若无所归。众人皆有馀，而我独若遗。我愚人之心也哉！沌沌兮！俗人昭昭，我独昏昏；俗人察察，我独闷闷。澹兮其若海，飂兮若无止。众人皆有以，而我独顽似鄙。我独异于人，而贵食母。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「唯」，恭顺应答；「阿」，怠慢呵斥，旧读 ē。「太牢」，牛羊豕三牲齐备，当时最高规格的宴飨。「未孩」，尚未能笑。「儽儽」，疲散无所依之貌，读 lěi。「沌沌」，浑朴不分。「昭昭」，向外显明自证；「察察」，苛细分辨。「飂」，飘风长行，读 liù。「食母」，以道为养，母谓万物之母。又，「绝学无忧」一句，帛书甲、乙本系于第十九章之末，王弼本移作本章首句；本书从通行本结构，帛书线索存此备考。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>唯之与阿，善之与恶，相去几何——同一条下滑线上，两种人站的位置不同。</td></tr>
+<tr class="even"><td>用</td><td>众人熙熙、有馀、昭昭、察察、皆有以；我独泊兮、若遗、昏昏、闷闷、顽似鄙。</td></tr>
+<tr class="odd"><td>落</td><td>人之所畏，不可不畏；我独异于人，而贵食母。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：这是位置差，不是道德差；丢了「不可不畏」一句，这一章就成了狂者的自白。</p>
+<h2 id="核心词">核心词｜9 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>唯</strong></td><td>恭顺应答</td><td>唯之与阿</td></tr>
+<tr class="even"><td><strong>阿</strong></td><td>怠慢呵斥，读 ē</td><td>相去几何</td></tr>
+<tr class="odd"><td><strong>太牢</strong></td><td>牛羊豕三牲齐备</td><td>最高规格宴飨</td></tr>
+<tr class="even"><td><strong>未孩</strong></td><td>尚未能笑</td><td>如婴儿之未孩</td></tr>
+<tr class="odd"><td><strong>儽儽</strong></td><td>疲散无所依，读 lěi</td><td>若无所归</td></tr>
+<tr class="even"><td><strong>昭昭</strong></td><td>向外显明自证</td><td>俗人昭昭</td></tr>
+<tr class="odd"><td><strong>察察</strong></td><td>苛细分辨</td><td>俗人察察</td></tr>
+<tr class="even"><td><strong>飂</strong></td><td>飘风长行，读 liù</td><td>若无止</td></tr>
+<tr class="odd"><td><strong>食母</strong></td><td>以道为养</td><td>贵食母</td></tr>
+</tbody></table></div>
+<h2 id="一本章定位结构层与心性层">一、本章定位：结构层与心性层</h2>
+<p>第三十八章讲社会结构：文明由本然自化，一级一级滑向人为、强制、浮华的礼制代偿。<br />
+第十八、十九章讲代偿之物兴起之后，伪诈随之而生，并给出「见素抱朴」的方向。</p>
+<p>这一章落到个体：<strong>在同一个崩坏的时代里，两种截然不同的活法。</strong></p>
+<p>天下士民大多栖身于仁义、礼乐、是非、教化这套次生体系之中；体道者主动跳出这套评价框架，回到大道本源。</p>
+<p>所以这一章不是避世，也不是主张无善恶。它在春秋晚期礼乐文明结构性崩坏的现实之下，只区分一件事：<strong>用来救乱的药方，不等于万物本来的本源。</strong></p>
+<hr />
+<h2 id="二背景三件事同时发生">二、背景：三件事同时发生</h2>
+<p>要读懂这一章的对照，先要知道「众人」在熙熙什么。</p>
+<p><strong>一是礼制积久而繁，由情转仪。</strong> 周礼初创于西周，依托宗法血缘，核心是敬与亲，仪节简约，是内在情感的自然外化。历数百年传承，仪节不断叠加。《礼记·礼器》说「经礼三百，曲礼三千」，祭祀、丧葬、朝聘、宴饮、周旋进退，条目细密繁复。《礼记·玉藻》载君子佩玉之制；考古所见春秋高等级墓葬，多见成套组佩，垂拖渐长。礼器与佩饰，从「表达诚敬」变成了身份标识与外在排场。</p>
+<p>礼原本是忠信的外化。形式无限增殖，外在仪节压倒内在诚意——这正是第三十八章「忠信之薄」的现实土壤。</p>
+<p><strong>二是生产力抬升，物质僭越瓦解鼎簋等级。</strong> 西周资源稀缺，以器定等。《公羊传·桓公二年》载「天子九鼎，诸侯七，卿大夫五，士三」，鼎簋、乐舞、车马、宴享的规格，是刚性的身份边界。</p>
+<p>春秋之世，铁犁普及、垦荒拓展、青铜手工业规模化、商贸流通兴起，物资供给持续增加。低阶贵族与富裕的士，已有财力铸造超越身份的礼器、置办丰盛的宴飨；考古所见春秋中晚期「僭鼎」之例不少，西周的器物管控由此被突破。</p>
+<p>宴游之风也就盛行起来。「享太牢、春登台」并非文学夸张：《左传》多次记载诸侯、卿大夫春日宴游、郊祀、高会，出行所配食器酒器齐备奢华。<strong>物资一松动，旧礼制靠「物」锁住欲望的那套机制就失效了</strong>，攀比竞奢成了风气。</p>
+<p><strong>三是王纲解纽，价值标尺裂解。</strong> 《论语·季氏》：「天下有道，则礼乐征伐自天子出；天下无道，则礼乐征伐自诸侯出。」</p>
+<p>王室权威衰落，统一的价值标尺随之崩塌。旧礼失效，诸子各自立说，重新定义善恶、是非、君子小人。孔子以仁补礼，兴办私学，以仁义教化匡正世道；同时游士辩者风起，各家持论相争。</p>
+<p>原本用来修复秩序的善恶标准，很快有了新用途：标榜德行、品评他人、争夺话语权。人人手握一套尺子，是非之辨没有尽头——这就是「荒兮其未央哉」。</p>
+<p>士群体在这三重变局里普遍焦虑，于是分出两条路线：一条以孔子为代表，有为、正名、修礼、行仁，以清晰的标准教化人心，是「治其流」；一条是老子的反思，看见这套补救方案自身会不断繁化、滋生伪装、制造无穷分别，于是向上溯源，是「溯其源」。</p>
+<hr />
+<h2 id="三绝学无忧">三、绝学无忧</h2>
+<p>这里的「学」，特指春秋当世流行的那套次生之学：礼乐之学、名分之学、善恶品评、辩说之术、修身表演之学——失道之后用来救弊的有为之学。</p>
+<p>老子不是否定一切认知，也不是反对读书明理。他所说的「绝」，是<strong>不再把这套人为建构的评判体系，当成生命的终极依托</strong>。</p>
+<p>孔子之学正是这一类「有为之学」：学礼、习仁、明是非，以学救世。老子的「绝学」，是不再卷入这场向外分辨、攀比、求誉的学问竞赛；心神不被那套人为标准牵动，所以无忧。</p>
+<p>若依帛书次第，「绝学无忧」紧接第十九章「见素抱朴，少私寡欲」，一脉相承：放下人为教化的浮华，回到素朴。</p>
+<p>一句分辨：<strong>学是往外装，绝学是往外卸。</strong> 装到满，怕掉；卸到底，无忧。</p>
+<hr />
+<h2 id="四唯之与阿相去几何善之与恶相去若何">四、唯之与阿，相去几何？善之与恶，相去若何？</h2>
+<p>「唯」，恭顺应答，世人视作善、视作尊；「阿」，怠慢呵斥，世人视作恶、视作卑。</p>
+<p>老子不是在现实层面废除善恶，他点的是另一层：<strong>这套善恶、尊卑、褒贬，是周文崩坏之后人为设立的临时标尺，不是大道恒常的本相。</strong></p>
+<p>放到春秋背景就看得清：当时品评之风极盛——行礼的姿态、器物的规格、言谈的措辞，都可以拿来判定你是君子还是小人。一套评价网络铺开，裹挟所有人。</p>
+<p>「相去几何」这三字问得很轻，落点却很重：<strong>两端的距离，是尺子定的，不是事情本身定的。</strong> 同一声应答，在这场里是恭顺，在另一场里就是谄媚。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="20" data-stem="ch20-yi-ba-chi-de-liang-mian">
+<svg viewBox="0 0 380 666" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="唯之与阿，相去几何：一把尺的两面" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="666" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 章 · 独 异</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一把尺的两面</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">唯之与阿，相去几何？善之与恶，相去若何？</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">「唯」是恭顺应答，「阿」是怠慢呵斥——都是人给的判词。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">两端的分寸，是尺定的，不是事定的。</text>
+<rect x="26" y="150" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="52" y="216" width="276" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="60" y1="216" x2="60" y2="227" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="74" y1="216" x2="74" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="88" y1="216" x2="88" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="102" y1="216" x2="102" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="116" y1="216" x2="116" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="130" y1="216" x2="130" y2="227" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="144" y1="216" x2="144" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="158" y1="216" x2="158" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="172" y1="216" x2="172" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="186" y1="216" x2="186" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="200" y1="216" x2="200" y2="227" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="214" y1="216" x2="214" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="228" y1="216" x2="228" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="242" y1="216" x2="242" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="256" y1="216" x2="256" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="270" y1="216" x2="270" y2="227" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="284" y1="216" x2="284" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="298" y1="216" x2="298" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="312" y1="216" x2="312" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="52" y="182" width="30" height="20" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="67" y="196" font-size="5.6" fill="#A2503B" text-anchor="middle">唯</text>
+<rect x="298" y="182" width="30" height="20" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="313" y="196" font-size="5.6" fill="#A2503B" text-anchor="middle">阿</text>
+<line x1="67" y1="202" x2="67" y2="216" stroke="#DCCBB0" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="313" y1="202" x2="313" y2="216" stroke="#DCCBB0" stroke-width="0.8" stroke-dasharray="2 2"/>
+<line x1="72" y1="240" x2="308" y2="240" stroke="#8A7C69" stroke-width="0.7" stroke-dasharray="4 3"/>
+<line x1="80" y1="240" x2="296" y2="240" stroke="#8A7C69" stroke-width="0.7" marker-end="url(#arr)"/>
+<line x1="300" y1="240" x2="88" y2="240" stroke="#8A7C69" stroke-width="0.7" marker-end="url(#arrL)"/>
+<text x="190" y="272" font-size="4.5" fill="#8A7C69" text-anchor="middle">相去几何：这一面上，两端被量成了一段距离</text>
+<text x="24" y="295" font-size="5.0" fill="#A2503B">一、有刻度的一面：两端离得很远，还要问「几 何」</text>
+<rect x="26" y="308" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="52" y="392" width="276" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="56" y1="396" x2="326" y2="396" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="56" y1="401" x2="326" y2="401" stroke="#E6D8C2" stroke-width="0.5"/>
+<path d="M52,366 q-14,10 0,22" fill="none" stroke="#8A7C69" stroke-width="0.7"/>
+<line x1="52" y1="366" x2="56" y2="362" stroke="#8A7C69" stroke-width="0.7" marker-end="url(#arr)"/>
+<rect x="172" y="352" width="30" height="20" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="187" y="366" font-size="5.2" fill="#A2503B" text-anchor="middle">阿</text>
+<rect x="160" y="370" width="30" height="22" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="175" y="385" font-size="5.2" fill="#A2503B" text-anchor="middle">唯</text>
+<text x="190" y="438" font-size="4.5" fill="#8A7C69" text-anchor="middle">翻过来：没有刻度，两端并在一处——只是一声应答</text>
+<text x="24" y="461" font-size="5.0" fill="#4A5C55">二、翻过来的一面：两块牌并在一处</text>
+<text x="24" y="480" font-size="4.9" fill="#2F2A24">尺子有刻度，才有了「几 何」这个问；刻度是人刻的，不是木头上长出来的。</text>
+<text x="24" y="496" font-size="4.9" fill="#2F2A24">同一句应答，这场里是恭顺，换一场就是谄媚——判词在场合手上，不在这句话上。</text>
+<text x="24" y="514" font-size="4.9" fill="#4A5C55">人之所畏，不可不畏：看穿这套规矩，不等于要去撞它。</text>
+<line x1="24" y1="532" x2="338" y2="532" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="540" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="556" font-size="6.0" fill="#2F2A24" text-anchor="middle">唯之与阿，相去几何。</text>
+<text x="190" y="568" font-size="5.2" fill="#4A5C55" text-anchor="middle">尺子定的，不是事定的。</text>
+<line x1="20" y1="594" x2="360" y2="594" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="608" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="624" font-size="8.4" fill="#2F2A24">唯之与阿，相去几何——尺子定的，不是事定的。</text>
+<text x="20" y="640" font-size="8.4" fill="#2F2A24">翻过来看，两端并在一处。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、唯之与阿，相去几何？善之与恶，相去若何？」</i><b>一把尺的两面</b>读图一句：唯之与阿，相去几何——尺子定的，不是事定的。</figcaption>
+</figure>
+<h2 id="五人之所畏不可不畏荒兮其未央哉">五、人之所畏，不可不畏。荒兮其未央哉！</h2>
+<p>这一句是全章的平衡锤。</p>
+<p>老子一边说那套标尺是人为的，一边立刻承认：<strong>世俗共同畏惧的非议与祸辱，在现实里不能轻犯。</strong></p>
+<p>他不做那种刻意对抗世俗的狂者。内心不把这套流转的评判当成终极真相，行为上却不去撞那堵墙。这是分寸，也是老子的老到之处：<strong>看穿一套规矩，与故意去犯它，是两件事。</strong></p>
+<p>「荒兮其未央哉」——那套评价网络铺得又广又远，看不到边。你退出一场评议，还有下一场；你今天不被这一处认可，明天又被另一处衡量。<strong>没有尽头的不是非，是无尽的分辨。</strong></p>
+<hr />
+<h2 id="六众人熙熙我独泊兮其未兆">六、众人熙熙……我独泊兮其未兆</h2>
+<p>「太牢」，牛羊豕三牲齐备，是当时最高规格的宴飨；「春登台」，春日登高游赏。</p>
+<p>对照《左传》所载的贵族宴游郊会，加上物力抬升带来的富余——盛宴、游春、排场社交，就是上层社会主流的快乐来源。</p>
+<p>「众人熙熙」：众人向外抓取，从物、从盛宴、从赞誉、从热闹里获得满足。</p>
+<p>「我独泊兮其未兆」：体道者内心淡泊，不起羡慕、攀求、追逐的欲念征兆。<strong>「未兆」二字极准——不是压住了欲望，是还没起。</strong></p>
+<p>「如婴儿之未孩」：像还不会笑的婴儿，没有好恶、分别、求名之心。</p>
+<p>「儽儽兮若无所归」：松弛散淡，不把功名、礼法、身份当归宿。看着像无处可归，其实是归在道里——<strong>别人看他没有站处，他自己知道站在哪儿。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="20" data-stem="ch20b-yan-yu-jiao-luo">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="众人熙熙，我独泊兮其未兆：宴与角落" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 章 · 未 兆</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">宴与角落</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">众人熙熙，如享太牢，如春登台；我独泊兮其未兆。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">「泊」不是冷，是停在没起念的那一处。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">「未兆」：不是把欲按下去，是它还没起。</text>
+<rect x="26" y="150" width="328" height="156" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="72" cy="220" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="72" y1="224" x2="72" y2="250" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="72" y1="250" x2="67" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="72" y1="250" x2="77" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="72" y1="230" x2="83" y2="222" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M80,214 l10,0 l-2,8 l-6,0 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="72" y1="230" x2="64" y2="242" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="138" cy="220" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="138" y1="224" x2="138" y2="250" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="138" y1="250" x2="133" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="138" y1="250" x2="143" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="138" y1="230" x2="149" y2="222" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M146,214 l10,0 l-2,8 l-6,0 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="138" y1="230" x2="130" y2="242" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="204" cy="220" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="204" y1="224" x2="204" y2="250" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="204" y1="250" x2="199" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="204" y1="250" x2="209" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="204" y1="230" x2="215" y2="222" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M212,214 l10,0 l-2,8 l-6,0 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="204" y1="230" x2="196" y2="242" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="270" cy="220" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="270" y1="224" x2="270" y2="250" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="270" y1="250" x2="265" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="270" y1="250" x2="275" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="270" y1="230" x2="281" y2="222" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M278,214 l10,0 l-2,8 l-6,0 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="270" y1="230" x2="262" y2="242" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="320" cy="220" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="320" y1="224" x2="320" y2="250" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="320" y1="250" x2="315" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="320" y1="250" x2="325" y2="267" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="320" y1="230" x2="331" y2="222" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M328,214 l10,0 l-2,8 l-6,0 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="320" y1="230" x2="312" y2="242" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="48" y1="266" x2="330" y2="266" stroke="#2F2A24" stroke-width="3.4"/>
+<line x1="62" y1="266" x2="62" y2="286" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="316" y1="266" x2="316" y2="286" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="100" cy="263" rx="12" ry="4" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M94,256 l12,0 l-2,6 l-8,0 Z" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="166" cy="263" rx="12" ry="4" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M160,256 l12,0 l-2,6 l-8,0 Z" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="232" cy="263" rx="12" ry="4" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M226,256 l12,0 l-2,6 l-8,0 Z" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="296" cy="263" rx="12" ry="4" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M290,256 l12,0 l-2,6 l-8,0 Z" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="190" y="176" font-size="4.5" fill="#6E6459" text-anchor="middle">案上摆满了，人人手上都有杯</text>
+<text x="190" y="296" font-size="4.5" fill="#8A7C69" text-anchor="middle">熙熙：热闹有个尽头，散席之后各自回家</text>
+<text x="24" y="319" font-size="5.0" fill="#A2503B">一、熙熙：都挤在案后，谁也没有落后</text>
+<rect x="26" y="332" width="328" height="156" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="250" cy="402" r="3.4" fill="none" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="250" y1="406" x2="250" y2="432" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="250" y1="432" x2="245" y2="449" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="250" y1="432" x2="255" y2="449" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="250" y1="412" x2="261" y2="404" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M258,396 l10,0 l-2,8 l-6,0 Z" fill="#F2EADA" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="250" y1="412" x2="242" y2="424" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="296" cy="402" r="3.4" fill="none" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="296" y1="406" x2="296" y2="432" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="296" y1="432" x2="291" y2="449" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="296" y1="432" x2="301" y2="449" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="296" y1="412" x2="307" y2="404" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M304,396 l10,0 l-2,8 l-6,0 Z" fill="#F2EADA" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="296" y1="412" x2="288" y2="424" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="330" cy="402" r="3.4" fill="none" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="330" y1="406" x2="330" y2="432" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="330" y1="432" x2="325" y2="449" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="330" y1="432" x2="335" y2="449" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="330" y1="412" x2="341" y2="404" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M338,396 l10,0 l-2,8 l-6,0 Z" fill="#F2EADA" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="330" y1="412" x2="322" y2="424" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="226" y1="448" x2="340" y2="448" stroke="#DCCBB0" stroke-width="1.4"/>
+<ellipse cx="262" cy="445" rx="12" ry="4" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M256,438 l12,0 l-2,6 l-8,0 Z" fill="#F2EADA" stroke="#DCCBB0" stroke-width="0.7"/>
+<ellipse cx="310" cy="445" rx="12" ry="4" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M304,438 l12,0 l-2,6 l-8,0 Z" fill="#F2EADA" stroke="#DCCBB0" stroke-width="0.7"/>
+<text x="282" y="358" font-size="4.5" fill="#8A7C69" text-anchor="middle">那头还是那场宴</text>
+<line x1="40" y1="448" x2="176" y2="448" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="96" cy="402" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="96" y1="406" x2="96" y2="432" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="96" y1="432" x2="91" y2="449" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="96" y1="432" x2="101" y2="449" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="96" y1="412" x2="87" y2="428" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="96" y1="412" x2="105" y2="428" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="122" cy="408" r="8" fill="none" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="122" y="398" font-size="4.2" fill="#8A7C69" text-anchor="middle">还没起</text>
+<text x="60" y="382" font-size="4.5" fill="#6E6459">手空着，脚下一小块空地</text>
+<text x="190" y="478" font-size="4.5" fill="#8A7C69" text-anchor="middle">别人看他没站处，他自己知道站在哪儿</text>
+<text x="24" y="501" font-size="5.0" fill="#4A5C55">二、独泊：手还空着，欲还没起</text>
+<text x="24" y="520" font-size="4.9" fill="#2F2A24">众人向外抓取：从物、从盛宴、从赞誉、从热闹里取满足。</text>
+<text x="24" y="536" font-size="4.9" fill="#2F2A24">体道者淡泊平顺，不起羡慕攀求的征兆——不是压住，是还没起。</text>
+<text x="24" y="554" font-size="4.9" fill="#4A5C55">如婴儿之未孩：不是不会笑，是还没有好恶分别。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="5.8" fill="#2F2A24" text-anchor="middle">众人熙熙，我独未兆；</text>
+<text x="190" y="608" font-size="5.6" fill="#4A5C55" text-anchor="middle">未兆者，欲未起也。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">众人熙熙，我独未兆；未兆者，欲未起也。</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">泊不是冷，是停在没起念的那一处。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、众人熙熙……我独泊兮其未兆」</i><b>宴与角落</b>读图一句：众人熙熙，我独未兆；未兆者，欲未起也。</figcaption>
+</figure>
+<h2 id="七众人皆有馀而我独若遗我愚人之心也哉沌沌兮">七、众人皆有馀，而我独若遗。我愚人之心也哉！沌沌兮！</h2>
+<p>世人眼里的「有馀」：通晓礼乐、明辨善恶、拥有财富地位、掌握一套立身的礼法学问，自感充盈。</p>
+<p>老子点明：世人所拥有的，全是秩序滑落之后的次生之物。体道者在外人看来，仿佛有所缺失——不精明、不争竞、不刻意彰显德行。</p>
+<p><strong>「愚」不是智力低下，是主动不参与这场精明竞赛。</strong> 「沌沌」，浑朴不分，不刻意切割是非。</p>
+<p>这一句的滋味在于：<strong>「若遗」的「若」字。</strong> 是「好像丢了」，不是真丢了。丢的是那套人人都在攒的东西；攒的东西一丢，人才空得出来。</p>
+<hr />
+<h2 id="八俗人昭昭我独昏昏俗人察察我独闷闷">八、俗人昭昭，我独昏昏；俗人察察，我独闷闷</h2>
+<p>「昭昭」：向外显露明达、彰显德行，处处自证正确。<br />
+「察察」：细密分辨对错、苛察是非，审判他人。</p>
+<p>这正是孔子教化路线落地之后，很容易呈现出来的状态：明辨善恶、严持礼义，用来匡正人心、整顿乱象。<strong>在乱世里，这是必要的托底之功。</strong></p>
+<p>老子洞察它的局限：长期以昭昭、察察为标准，会持续制造分别、苛责、伪装与表演。</p>
+<p>「昏昏」「闷闷」，不是糊涂昏昧，是浑厚内敛：不刻意显扬，不苛细审判，不执着于对外的是非分辨。</p>
+<p>关键区分在此：<strong>孔子的「察察」是救弊的手段；老子警惕的，是把手段当成生命的根基。</strong></p>
+<p>一句分辨：昭昭的人怕别人看不见自己是对的；昏昏的人不怕别人看错自己。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="20" data-stem="ch20c-ju-deng-zhao-ren">
+<svg viewBox="0 0 380 738" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="俗人昭昭，我独昏昏：举灯照人" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="738" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 章 · 昭 与 昏</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">举灯照人</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">俗人昭昭，我独昏昏；俗人察察，我独闷闷。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">昭昭是向外自证正确，察察是拿灯去照人、挑人。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">昏昏闷闷不是糊涂，是不举这盏灯。</text>
+<rect x="26" y="150" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="126" cy="254" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="126" y1="258" x2="126" y2="282" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="126" y1="282" x2="121" y2="298" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="126" y1="282" x2="131" y2="298" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="126" y1="264" x2="142" y2="242" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="126" y1="264" x2="117" y2="276" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M133,242 q9,7 18,0 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="142" cy="242" rx="9" ry="2.6" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M142,241 q-3.5,-5 0,-10 q3.5,5 0,10" fill="none" stroke="#A2503B" stroke-width="1.0"/>
+<path d="M142,242 L232,250 L254,274 L148,248 Z" fill="#F2EADA" stroke="none" opacity="0.75"/>
+<path d="M142,242 L232,250" fill="none" stroke="#DCCBB0" stroke-width="0.6"/>
+<path d="M142,242 L254,274" fill="none" stroke="#DCCBB0" stroke-width="0.6"/>
+<circle cx="244" cy="254" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="244" y1="258" x2="244" y2="282" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="244" y1="282" x2="239" y2="298" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="244" y1="282" x2="249" y2="298" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="245" y1="264" x2="237" y2="256" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="237" y1="256" x2="239" y2="251" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="244" y1="264" x2="234" y2="278" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="250" y="236" font-size="4.5" fill="#6E6459" text-anchor="middle">抬手挡了一下</text>
+<text x="190" y="174" font-size="4.5" fill="#6E6459" text-anchor="middle">灯举在手上，光落在别人脸上</text>
+<text x="190" y="316" font-size="4.5" fill="#8A7C69" text-anchor="middle">昭昭：处处显明自己是对的；察察：照人、挑人</text>
+<text x="24" y="339" font-size="5.0" fill="#A2503B">一、举灯：光照在别人脸上</text>
+<rect x="26" y="352" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M95,492 q9,7 18,0 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="104" cy="492" rx="9" ry="2.6" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M104,491 q-3.5,-5 0,-10 q3.5,5 0,10" fill="none" stroke="#A2503B" stroke-width="1.0"/>
+<ellipse cx="104" cy="492" rx="26" ry="6" fill="#F2EADA" stroke="none" opacity="0.7"/>
+<circle cx="176" cy="448" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="176" y1="452" x2="176" y2="476" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="176" y1="476" x2="171" y2="492" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="176" y1="476" x2="181" y2="492" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="176" y1="458" x2="185" y2="470" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="176" y1="458" x2="167" y2="470" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="222" cy="448" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="222" y1="452" x2="222" y2="476" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="222" y1="476" x2="217" y2="492" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="222" y1="476" x2="227" y2="492" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="222" y1="458" x2="231" y2="470" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="222" y1="458" x2="213" y2="470" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="104" y="508" font-size="4.5" fill="#6E6459" text-anchor="middle">灯搁在地上，只照亮脚下一小块</text>
+<text x="190" y="376" font-size="4.5" fill="#6E6459" text-anchor="middle">灯还是那盏灯，只是不举了</text>
+<text x="190" y="510" font-size="4.5" fill="#8A7C69" text-anchor="middle">没有人再被光照着</text>
+<text x="24" y="533" font-size="5.0" fill="#4A5C55">二、搁下：不再有人被光照着</text>
+<text x="24" y="552" font-size="4.9" fill="#2F2A24">孔子的察察是救弊的手段；老子警惕的，是把手段当成生命的根基。</text>
+<text x="24" y="568" font-size="4.9" fill="#2F2A24">长期以昭昭、察察为标准，会不断制造分别、苛责、伪装与表演。</text>
+<text x="24" y="586" font-size="4.9" fill="#4A5C55">昏昏闷闷是浑厚内敛：不刻意显扬，不苛细审判。</text>
+<line x1="24" y1="604" x2="338" y2="604" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="612" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="628" font-size="5.2" fill="#2F2A24" text-anchor="middle">昭昭者怕人看不见自己对，</text>
+<text x="190" y="640" font-size="5.2" fill="#4A5C55" text-anchor="middle">昏昏者不怕人看错自己。</text>
+<line x1="20" y1="666" x2="360" y2="666" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="680" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="696" font-size="8.4" fill="#2F2A24">昭昭者怕人看不见自己对，昏昏者不怕人看错自己。</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">灯还是那盏灯，只是不举了。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、俗人昭昭，我独昏昏；俗人察察，我独闷闷」</i><b>举灯照人</b>读图一句：昭昭者怕人看不见自己对，昏昏者不怕人看错自己。</figcaption>
+</figure>
+<h2 id="九澹兮其若海飂兮若无止众人皆有以而我独顽似鄙">九、澹兮其若海，飂兮若无止。众人皆有以，而我独顽似鄙</h2>
+<p>世俗之人被礼法、是非、名分、他人评价牢牢框住边界。<br />
+体道者之心，沉静如海，流动如风，不被任何一套次生价值体系锁定。</p>
+<p>「有以」，即有所凭借、有所依托。春秋之世，儒者以仁义礼为依托，游士以辩才策论为依托，贵族以地位礼器为依托——<strong>所有人都在取用这套失道之后的补救工具安身立命。</strong></p>
+<p>世俗看老子：顽固、粗鄙，不懂修身进取，不懂救世的规则。实质上，他是不再依赖这套补救工具，直接归向本源。</p>
+<p>「顽似鄙」的「似」字，又是一处自嘲里的分寸：他知道在别人眼里是这个样子，也不去辩。</p>
+<hr />
+<h2 id="十我独异于人而贵食母">十、我独异于人，而贵食母</h2>
+<p>全章收束。</p>
+<p>众人所贵重的是礼、义、是非、学识、名望——这些是末。老子所贵重的是大道，是万物之母。</p>
+<p>「食母」，以道为养：从本源汲取安顿生命的力量，不靠人为礼法、善恶标准、外在繁华来支撑自己。</p>
+<p><strong>「食」这个字用得好：不是「求」，不是「归」，是吃。</strong> 求是伸手，归是回程，食是日日要用的东西——道不是他偶尔去拜访的地方，是他每天吃的那口饭。</p>
+<hr />
+<h2 id="十一与第三十八章的闭环">十一、与第三十八章的闭环</h2>
+<p>第三十八章的五级滑落，对到人格取向上，是这样一张表。</p>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>俗世所贵</th>
+<th>体道者所处</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>无可名，无可贵</td>
+<td>食母</td>
+</tr>
+<tr class="even">
+<td>德</td>
+<td>有德之名</td>
+<td>不德</td>
+</tr>
+<tr class="odd">
+<td>仁、义</td>
+<td>是非、善恶、君子之名</td>
+<td>昏昏、闷闷</td>
+</tr>
+<tr class="even">
+<td>礼</td>
+<td>仪节、器物、排场</td>
+<td>顽似鄙</td>
+</tr>
+</tbody>
+</table></div>
+<p>看这张表，会发现一件有意思的事：<strong>体道者不是站在「道」那一格上居高临下，他是在每一格里都不领那份名。</strong></p>
+<p>俗世在礼格争排场，他顽似鄙；在义格争是非，他闷闷；在德格争有德之名，他不德。<strong>他不是不在这条下滑线上，他是不在这条线上领奖。</strong></p>
+<hr />
+<h2 id="十二儒道校准-4">十二、儒道校准</h2>
+<p><strong>一、孔子路线有其历史必然性。</strong> 王室衰微、礼制被物力冲击、人心失序，世道需要仁义、善恶、教化来守住文明的底线。这是无可替代的时代担当。</p>
+<p><strong>二、老子批判的对象，不是仁义礼本身，而是把补救性的仁义礼乐当成本源。</strong> 药可以治病，药不能当作饭。</p>
+<p><strong>三、二者不是对立冲突。</strong> 孔子治流，救当下之乱；老子溯源，看见这套文明方案自带的深层弊病——只要以人为标准为本，分别、攀比、伪饰就会不断滋生。</p>
+<p>一句收束：<strong>一个在岸上救人，一个在下游看水从哪儿来。</strong> 救人者不必被讥为不识水源，溯源者也不必被讥为不肯下水。</p>
+<hr />
+<h2 id="十三避坑要点-3">十三、避坑要点</h2>
+<ol type="1">
+<li><strong>读成老子自夸清高。</strong> 「众人如何／我独如何」是位置差，不是道德差；他还特意说「人之所畏，不可不畏」。</li>
+<li><strong>读成反智、反对读书。</strong> 绝的是那套向外分辨攀比的次生之学，不是一切认知。</li>
+<li><strong>读成主张无善恶。</strong> 他说的是这套标尺是人为的、流转的，不是说你可以在现实里任意妄为。</li>
+<li><strong>把「愚」「昏昏」「闷闷」做成装傻。</strong> 装傻仍是表演，仍在昭昭；这里的「愚」是不参赛。</li>
+<li><strong>把「绝学」做成闭门不与世接。</strong> 「人之所畏，不可不畏」已经把这层挡住了：该守的世俗分寸，他一样守。</li>
+<li><strong>把「贵食母」读成玄虚的高峰体验。</strong> 食是日日之养，不是偶一得之的神秘时刻。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+这是位置差，不是道德差。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+丢了「人之所畏，不可不畏」，这一章就成了狂言。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+众人熙熙，我独泊兮：两边都在场，只是站的地方不同。</p>
+</blockquote>
+<h2 id="十四本章结语-3">十四、本章结语</h2>
+<p>这一章最动人的地方，是它没有把自己写成赢家。</p>
+<p>老子列了一串「我独」：独泊、独若遗、独昏昏、独闷闷、独顽似鄙。每一句都像在认输——可他一句一句认下来，最后落在「贵食母」上。</p>
+<p><strong>认输认到底，就不必再赢了。</strong> 这是这一章的底气：他不是赢不了那场竞赛，是那场竞赛的奖品，他不要。</p>
+<p>一句收束：<strong>众人所贵者在末，我所贵者在母；末可争，母不可争——所以不争。</strong></p>
+<hr />
+<h2 id="本章金句-19">本章金句</h2>
+<blockquote>
+<p>唯之与阿，相去几何——尺子定的，不是事定的。</p>
+<p>人之所畏，不可不畏；看穿规矩，不等于去撞规矩。</p>
+<p>众人熙熙，我独未兆；未兆者，欲未起也。</p>
+<p>昭昭者怕人看不见自己对，昏昏者不怕人看错自己。</p>
+<p>众人贵末，我贵食母；末可争，母不可争。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>这是位置差，不是道德差。</td></tr>
+<tr class="even"><td>行</td><td>今天不拿自己的位置当尺子。</td></tr>
+<tr class="odd"><td>归</td><td>人之所畏，不可不畏。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-19">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十章｜深度定稿完整版（史料锚定·体系贯通版）</p>
+<p>王弼通行原文：</p>
+<p>绝学无忧。</p>
+<p>唯之与阿（ē），相去几何？善之与恶，相去若何？人之所畏，不可不畏。荒兮其未央哉！</p>
+<p>众人熙熙，如享太牢，如春登台。我独泊兮其未兆，如婴儿之未孩；儽（lěi）儽兮若无所归。</p>
+<p>众人皆有馀，而我独若遗。我愚人之心也哉！沌（dùn）沌兮！</p>
+<p>俗人昭昭，我独昏昏；俗人察察，我独闷闷。</p>
+<p>澹兮其若海，飂（liù）兮若无止。</p>
+<p>众人皆有以，而我独顽似鄙。</p>
+<p>我独异于人，而贵食母。</p>
+<p>版本说明：帛书甲、乙本“绝学无忧”属于第十九章收尾，王弼本移作本章起句。下文解读以通行本结构展开，同时保留帛书线索作为参照。</p>
+<p>承接前文：38章秩序滑落金字塔（道→德→仁→义→礼）、礼制异化、生产力变革、儒道分野；所有社会背景均标注文献出处。</p>
+<p><strong>一、本章定位</strong></p>
+<p>38章是社会结构层面：文明由本然自化，一步步滑向人为、强制、浮华的礼制代偿体系；18、19章揭示代偿价值兴起之后，伪诈相伴而生，提出“见素抱朴”的方向。</p>
+<p>本章是个体心性层面，记录秩序滑落之后两种截然不同的生命选择：</p>
+<p>天下士民普遍栖身于仁义、礼乐、是非、教化这套次生补救体系之中；体道者主动跳出这套评价框架，回归大道本源。</p>
+<p>本章不是避世、不是主张无善恶，而是在春秋晚期礼乐文明结构性崩坏的现实之下，区分两件事：用来救乱世的药方，不等于万物本来的本源。</p>
+<p><strong>二、本章依托的社会背景（原文引述+史料支撑）</strong></p>
+<ol type="1">
+<li>礼制积久而繁，由情转仪，形式架空本心</li>
+</ol>
+<p>周礼初创于西周，依托宗法血缘，核心是敬、亲，仪节简约，是内在情感自然外化。历经数百年传承，仪节不断叠加增益。</p>
+<p>《礼记·礼器》：“经礼三百，曲礼三千”，祭祀、丧葬、朝聘、宴饮、周旋进退，条目细密繁复。《礼记·玉藻》载君子佩玉之制，春秋晚期贵族葬玉组佩日趋繁长，璎珞垂拖，考古上春秋高等级墓葬多有成套超长组佩，礼器、佩饰从“表达诚敬”变成身份标识、外在排场。</p>
+<p>礼原本是忠信的外化；当形式无限增殖，外在仪节压倒内在诚意，也就是38章所说“忠信之薄”的现实土壤。</p>
+<ol start="2" type="1">
+<li>生产力提升，物质僭越瓦解鼎簋等级制度</li>
+</ol>
+<p>西周资源稀缺，以器定等，《公羊传·桓公二年》：“礼祭，天子九鼎，诸侯七，卿五，大夫三，士一。”鼎簋、乐舞、车马、宴享规格，是刚性的身份边界。</p>
+<p>春秋时期，铁犁普及、垦荒拓展、青铜手工业规模化、商贸流通兴起，物资供给持续增加。低阶贵族、富裕的士阶层，具备财力铸造超越身份等级的礼器、置办丰盛宴飨。考古发现春秋中晚期大量“僭鼎”实例，打破西周的器物管控。</p>
+<p>宴游之风盛行，“享太牢、春登台”并非文学夸张。《左传》多次记载诸侯、卿大夫春日宴游、郊祀、高会，出行配套食器、酒器齐备奢华。物质条件松动之后，旧礼制依靠物资锁定欲望的机制失效，攀比、竞奢成为风气。</p>
+<ol start="3" type="1">
+<li>平王东迁，王纲解纽，价值标准裂解，辩学兴起</li>
+</ol>
+<p>《论语·季氏》：“天下有道，则礼乐征伐自天子出；天下无道，则礼乐征伐自诸侯出。”</p>
+<p>王室权威衰落，统一的价值标尺崩塌。旧礼失效，诸子各自立说，重新定义善恶、是非、君子小人。孔子以仁补礼，兴办私学，以仁义教化匡正世道；同时游士、辩者风起，各家持论相争。</p>
+<p>原本用来修复秩序的善恶标准，很快衍生出新用途：标榜德行、品评他人、争夺话语权。人人手握一套评判尺度，是非辨析没有尽头，正是老子所言“荒兮其未央哉”。《论语》里也可见当时风气：世人极其在意毁誉、名声、君子身份，活在他人的评价之中。</p>
+<ol start="4" type="1">
+<li>士阶层的集体焦虑：两条救世路线分化</li>
+</ol>
+<p>春秋晚期士群体普遍感知秩序崩塌。一条路线以孔子为代表：有为、正名、修礼、行仁，建立清晰善恶标准，教化人心，修补崩坏的人伦，属于“治其流”；另一条是老子的反思路线：看见这套补救方案本身会不断繁化、滋生伪装、制造无穷分别，于是向上溯源，追问万物之本，属于“溯其源”。</p>
+<p><strong>三、逐句深度解读（锚定时代背景，厘清历代误读）</strong></p>
+<p>绝学无忧</p>
+<p>这里的“学”，特指春秋当世流行的次生之学：礼乐之学、名分之学、善恶品评、辩说之术、修身表演之学，也就是失道之后用来救弊的一套有为学问。</p>
+<p>老子不是否定一切认知，不是反对读书明理；他所说的“绝”，是不再把这套人为建构的评判体系当成生命的终极依托。</p>
+<p>孔子之学，正是这一类“有为之学”：学礼、习仁、明是非，以学救世。老子的“绝学”，是不再卷入这套向外分辨、攀比、求誉的学问竞赛，心神不再被这套人为标准牵动，所以无忧。</p>
+<p>结合帛书顺序：“绝学无忧”本承接19章“见素抱朴，少私寡欲”，逻辑一脉相承：放下人为教化的浮华，回归素朴。</p>
+<p>唯之与阿，相去几何？善之与恶，相去若何？人之所畏，不可不畏。荒兮其未央哉！</p>
+<p>唯，恭顺应答，世人视作善、尊；阿，怠慢呵斥，世人视作恶、卑。</p>
+<p>老子不是在现实层面废除善恶，而是点明：这套善恶、尊卑、褒贬，是周文崩坏之后人为设立的临时标尺，不是大道恒常本相。</p>
+<p>放在春秋背景：当时品评风气极盛，行礼的姿态、器物的规格、言谈措辞，都可以用来判定是君子还是小人。这套评价网络铺开，裹挟所有人，没有止境，也就是“荒兮其未央哉”。</p>
+<p>同时老子保持清醒：世俗共同畏惧的非议、祸辱，现实之中不能轻犯，不做刻意对抗世俗的狂者；只是内心不把这套流转的评判，当成终极真相。</p>
+<p>众人熙熙，如享太牢，如春登台。我独泊兮其未兆，如婴儿之未孩；儽儽兮若无所归。</p>
+<p>太牢，牛、羊、豕三牲齐备，是当时最高规格宴飨；春登台，春日登高游赏。对照《左传》记载的贵族宴游、郊会，加上生产力提升带来的物质富余，盛宴、游春、排场社交，是上层社会主流的快乐来源。</p>
+<p>众人向外抓取，从物质、盛宴、赞誉、热闹之中获得满足。</p>
+<p>体道者内心淡泊，不起羡慕、攀求、追逐的欲念征兆；如同还不会嬉笑的婴儿，没有好恶、分别、求名之心；松弛散淡，不把功名、礼法、身份作为自己的归宿。</p>
+<p>看似无所归，实则归于道。</p>
+<p>众人皆有馀，而我独若遗。我愚人之心也哉！沌沌兮！</p>
+<p>世人眼中的“有余”：通晓礼乐、明辨善恶、拥有财富地位、掌握一套立身的礼法学问，自感充盈。</p>
+<p>而老子点明：世人所拥有的，全部是秩序滑落之后的次生之物。体道者在外人眼里，仿佛有所缺失，不精明、不争竞、不刻意彰显德行。</p>
+<p>“愚”不是智力低下，是主动不参与世俗的精明竞赛；沌沌，浑朴不分，不刻意切割是非。</p>
+<p>俗人昭昭，我独昏昏；俗人察察，我独闷闷。</p>
+<p>昭昭：向外显露明达、彰显德行，处处自证正确；</p>
+<p>察察：细密分辨对错、苛察是非，审判他人。</p>
+<p>这正是孔子教化路线落地之后，很容易呈现出来的状态：明辨善恶、严持礼义，用来匡正人心、整顿乱象。在乱世之中，这是必要的托底之功。</p>
+<p>老子洞察它的局限：长期以昭昭、察察为标准，会持续制造分别、苛责、伪装、表演。</p>
+<p>昏昏、闷闷，不是糊涂昏昧，是浑厚内敛，不刻意显扬、不苛细审判，不执着于对外的是非分辨。</p>
+<p>关键区分：孔子的“察察”是救弊的手段；老子警惕的，是把手段当成生命根基。</p>
+<p>澹兮其若海，飂兮若无止。</p>
+<p>世俗之人被礼法、是非、名分、他人评价牢牢框定边界。</p>
+<p>体道者之心，沉静如海，流动如风，不受任何一套次生价值体系锁定，自在无拘。</p>
+<p>众人皆有以，而我独顽似鄙。</p>
+<p>有以，即有所凭借、有所依托。</p>
+<p>春秋之时，儒家以仁义礼为依托，游士以辩才、策论为依托，贵族以地位、礼器排场为依托——所有人都在取用这套失道之后的补救工具安身立命。</p>
+<p>世俗视角看老子，顽固、粗鄙，不懂修身进取、不懂救世的规则；本质上，他不再依赖这套补救工具，直接归向本源。</p>
+<p>我独异于人，而贵食母。</p>
+<p>本章收束总纲：众人所贵重的，是礼、义、是非、学识、名望这些末；老子贵重的，是大道，也就是万物之母。</p>
+<p>食母，以道为养，从大道本源汲取生命安顿的力量，不依靠人为礼法、善恶标准、外在繁华支撑自己。</p>
+<p><strong>四、全书闭环（和38章滑落金字塔严格对应）</strong></p>
+<p>文明滑落层级：</p>
+<ol type="1">
+<li><p>道：本源自化，无需人为设立善恶、礼法</p></li>
+<li><p>德：自然禀赋，不必刻意修持标榜</p></li>
+<li><p>仁义：开始有为，建立标准，修补裂痕</p></li>
+<li><p>礼：形式繁冗、强制约束、攀比伪诈，忠信之薄</p></li>
+</ol>
+<p>对应人格取向：</p>
+<ul>
+<li><p>俗世众人：停留于礼、浮华、评判的外层</p></li>
+<li><p>儒者：居于仁义教化、有为救世的补救层</p></li>
+<li><p>体道者：回归道、朴、母的本源层</p></li>
+</ul>
+<p><strong>五、儒道立场校准（结合时代史实）</strong></p>
+<ol type="1">
+<li><p>孔子路线有其历史必然性：王室衰微、礼制被物质冲击、人心失序，世道需要仁义、善恶、教化来守住文明底线，这是无可替代的时代担当。</p></li>
+<li><p>老子批判的对象，不是仁义礼本身，而是把补救性的仁义礼乐，当成本源。药可以治病，但药不能当作本然的生命根基。</p></li>
+<li><p>二者不是对立冲突：孔子治流，救当下之乱；老子溯源，看见这套文明方案自带的深层弊病——只要以人为标准为本，分别、攀比、伪饰就会不断滋生。</p></li>
+</ol>
+<p><strong>六、总括</strong></p>
+<p>在西周礼乐历经数百年繁化、春秋生产力抬升击穿旧鼎簋等级、王纲解纽、诸子辩说四起、是非品评泛滥的时代背景之下，世人大多追逐宴游、礼乐、名声、是非评判，以精明分辨立身；唯有体道者，剥离一切次生代偿标准，归根守朴，贵食母而从道。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本——「绝学无忧」系于第十九章之末，王弼本移作本章首句，次第不同，义不相违。<br />
+〔三〕他说：《礼记·礼器》《礼记·玉藻》，见第二节；《公羊传·桓公二年》，见第二节；《左传》，见第二、六节；《论语·季氏》，见第二节。<br />
+〔四〕内证：参本书第十八章、第十九章、第三十八章、第十二章、第三章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

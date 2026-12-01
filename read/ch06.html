@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六章｜谷神不死，是谓玄牝</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch05.html" data-next="ch07.html"><h1 id="第六章谷神不死是谓玄牝">第六章｜谷神不死，是谓玄牝</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第二章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+谷神不死，是谓玄牝。
+</p>
+<p align="center">
+玄牝之门，是谓天地根。
+</p>
+<p align="center">
+绵绵若存，用之不勤。
+</p>
+<hr />
+<h2 id="本章导读-5">本章导读</h2>
+<p>第五章说那台风箱虚而不屈、动而愈出。这一章追问一句：<strong>那口气，凭什么一直有？</strong></p>
+<p>答案落在两个象上：一个是<strong>谷</strong>——两山之间的凹陷，虚而能受；一个是<strong>牝</strong>——收纳、承载、孕育的那一侧。虚能受，受而能生，生而不竭，老子给它起了个名字，叫「玄牝」。</p>
+<p>三句话是三级：谷神不死，说那个机能不断；玄牝之门，说它从哪里出入；绵绵若存、用之不勤，说它怎么运行——悠长、细微、似有若无，却取之不竭。</p>
+<p>要紧的是两处不能读歪：「神」不是人格神，是「申」，闪电屈曲之象，指虚中不测的生化势能；「玄牝」不是女性肉身，是牡牝往复的那整套本能。读成神灵，就多了一个主宰；读成性别，就少了一半天地。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>谷虚能受、牝能含生；玄牝之门即天地根，绵绵若存，用之不竭。</p>
+<h2 id="本章原文-5">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+谷神不死，是谓玄牝。玄牝之门，是谓天地根。绵绵若存，用之不勤。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+帛书乙本：谷神不死，是谓玄牝。玄牝之门，是谓天地根。绵绵呵若存，用之不勤。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「谷」，两山间凹陷容水处，取「虚而能受」之象。「神」，初文作「申」，闪电屈曲倏忽之形；此处指虚中不测的生化势能，非人格之神。「牝」，《说文》「畜母也」，与「牡」（畜父）相对，取收纳孕育之一侧。「勤」，旧训为劳、为尽，「不勤」谓不劳不竭。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>谷神不死：谷是两山间的凹陷，虚而能受；神是「申」，闪电屈曲，指虚中不测的生化势能。</td></tr>
+<tr class="even"><td>用</td><td>玄牝之门，是谓天地根——牝是收纳、承载、孕育的那一侧。</td></tr>
+<tr class="odd"><td>落</td><td>绵绵若存，用之不勤——「勤」是劳，不勤是不劳不竭。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：虚能受，受能生，生而不竭：那口气不是存下来的，是一直有的。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>谷</strong></td><td>两山间凹陷容水处</td><td>虚而能受</td></tr>
+<tr class="even"><td><strong>神（申）</strong></td><td>初文作申，闪电屈曲之形</td><td>虚中不测的生化势能，非人格神</td></tr>
+<tr class="odd"><td><strong>牝</strong></td><td>《说文》「畜母也」</td><td>收纳孕育之一侧</td></tr>
+<tr class="even"><td><strong>门</strong></td><td>出入之处</td><td>玄牝之门</td></tr>
+<tr class="odd"><td><strong>根</strong></td><td>木下曰本，根为所依</td><td>天地根</td></tr>
+<tr class="even"><td><strong>绵绵</strong></td><td>连绵微细</td><td>若存：似有若无</td></tr>
+<tr class="odd"><td><strong>勤</strong></td><td>劳、尽</td><td>用之不勤：不劳不竭</td></tr>
+</tbody></table></div>
+<h2 id="一底层总纲生机依托什么而恒在">一、底层总纲：生机依托什么而恒在</h2>
+<p>第五章讲的是「怎么动」——两端开合，支点游走。这一章讲的是「凭什么一直有」——那个动，背后有一台不会熄的机。</p>
+<p>三个层次，一句一句往下按：</p>
+<p><strong>谷神</strong>：虚而能受，受而能生。这个「生」不是有人推，是虚里自带的势能。<br />
+<strong>玄牝</strong>：这份势能不是单向的收纳，是牡牝两端往复转化的一整套本能。<br />
+<strong>玄牝之门</strong>：这套本能出入流通的枢机，一切显化的总根。</p>
+<p>再往下是它的运行方式：绵绵、若存、不勤——悠长、似有若无、不劳不竭。</p>
+<p>一句话：<strong>它不靠用力，所以不会累；它不靠把持，所以不会断。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="06" data-stem="ch06-gu-shen">
+<svg viewBox="0 0 380 558" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="谷、门、一线：玄牝三级" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="558" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 章 · 生 生</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">谷神不死</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">虚能受，受而能生，生而不竭——三级说的是一件事。</text>
+<path d="M 40 172 Q 60 122 96 172" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M 96 172 Q 132 122 152 172" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="30" y1="172" x2="162" y2="172" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="96" y="156" font-size="11" fill="#4A5C55" text-anchor="middle">谷</text>
+<text x="178" y="136" font-size="9" fill="#6E6459">两山之间的凹陷</text>
+<text x="178" y="152" font-size="9" fill="#6E6459">虚而能受；不是被填满的坑</text>
+<text x="178" y="170" font-size="9.5" fill="#A2503B">谷神不死</text>
+<text x="20" y="208" font-size="9" fill="#8A7C69">玄牝之门：它从哪里出入</text>
+<line x1="68" y1="222" x2="68" y2="270" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="124" y1="222" x2="124" y2="270" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="56" y1="222" x2="136" y2="222" stroke="#2F2A24" stroke-width="1"/>
+<line x1="26" y1="248" x2="50" y2="248" stroke="#4A5C55" stroke-width="1" marker-end="url(#arr2)"/>
+<text x="26" y="239" font-size="8.4" fill="#4A5C55">入</text>
+<line x1="130" y1="248" x2="154" y2="248" stroke="#4A5C55" stroke-width="1" marker-end="url(#arr2)"/>
+<text x="146" y="239" font-size="8.4" fill="#4A5C55">出</text>
+<text x="166" y="238" font-size="9" fill="#6E6459">天地根：出也从此，入也从此</text>
+<text x="166" y="256" font-size="9" fill="#6E6459">门不装东西，只给一个进出的口</text>
+<text x="20" y="304" font-size="9" fill="#8A7C69">绵绵若存，用之不勤</text>
+<path d="M 40 338 Q 90 328 140 338 Q 190 348 240 338 Q 290 330 340 338" fill="none" stroke="#A2503B" stroke-width="1.1" opacity="0.8"/>
+<text x="190" y="366" font-size="9" fill="#6E6459" text-anchor="middle">细得几乎看不见，却一直没断</text>
+<rect x="20" y="386" width="340" height="62" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="32" y="408" font-size="9" fill="#2F2A24">「神」不是人格神：是「申」，闪电屈曲之象，虚中不测的势能。</text>
+<text x="32" y="426" font-size="9" fill="#2F2A24">「玄牝」不是性别：是牡牝往复的整套本能，不归男女。</text>
+<text x="32" y="444" font-size="9" fill="#A2503B">读成神灵，多一个主宰；读成肉身，少一半天地。</text>
+<line x1="20" y1="490" x2="360" y2="490" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="504" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="520" font-size="8.4" fill="#2F2A24">谷神不死，是谓玄牝。</text>
+<text x="20" y="536" font-size="8.4" fill="#2F2A24">虚能受，受而能生，生而不竭——三级说的是一件事。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、底层总纲：生机依托什么而恒在」</i><b>谷神不死</b>读图一句：谷神不死，是谓玄牝。</figcaption>
+</figure>
+<h2 id="二背景山谷与玄牝">二、背景：山谷与玄牝</h2>
+<p>「谷神」的「谷」，不是稻谷，是山谷。</p>
+<p>春秋人看地貌，最触目的是川与谷：两山之间的空处，水所归，风所过，草木所生。谷不生产什么，它只是深、只是空；正因为空，水才往那里走，物才在那里聚。</p>
+<p>「玄牝」的「牝」，是雌性、是生殖之门。上古有生殖崇拜，社稷祭祀里，「社」为土神，「稷」为谷神，都是生养之本。先民把「能生」这件事，放在最高的位置：不是谁强，是谁能延续。</p>
+<p>这一章把两个原型并到一处：谷，空而能受；牝，虚而能生。合起来说一件事——生机不在满处，在空处；不在取处，在受处。</p>
+<p>「不死」不是长生。是这股生机不靠某一个形体活着：谷填平了就没有谷，牝绝嗣了就没有牝，而「空而能受」这个结构，绵绵若存，用之不勤。</p>
+<hr />
+<h2 id="三谷虚而能受">三、谷：虚而能受</h2>
+<p>丘陵隆起、向外显发，是牡；溪谷凹陷、含空容纳，是牝。</p>
+<p>谷的本质就是虚、是容纳、是归藏。但它不是空无一物的死寂——是可以承接、可以蕴蓄、可以转化的场。山谷之所以能生，先因为它能受：水往低处走，风在谷里回，草木在谷底长。</p>
+<p>这一层与第四章的「道冲」、第五章的「橐龠」是同一个空的三种说法：第四章说它装不满，第五章说它会开合，这一章说它能受能生。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="06" data-stem="ch06b-yi-kou-gu">
+<svg viewBox="0 0 380 754" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生机不在满处，在空处：满缸不受，空谷能受" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="754" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 章 · 谷</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一口谷</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">谷神不死，是谓玄牝。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「谷」不是稻谷，是山谷：两山之间的空处，水深所归，风所过，草木所生。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">谷不生产什么，它只是深、只是空；正因为空，水才往那里走。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、满缸：装满了，再倒就往外淌</text>
+<rect x="26" y="164" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="60" y1="312" x2="320" y2="312" stroke="#2F2A24" stroke-width="1"/>
+<path d="M132,220 q6,58 14,74 q30,16 74,0 q8,-16 14,-74 z" fill="#D8CBAC" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="190" cy="220" rx="58" ry="9" fill="#D8CBAC" stroke="#2F2A24" stroke-width="1"/>
+<path d="M146,224 q14,-6 28,0" fill="none" stroke="#B39A72" stroke-width="0.6"/>
+<path d="M156,224 q14,-6 28,0" fill="none" stroke="#B39A72" stroke-width="0.6"/>
+<path d="M166,224 q14,-6 28,0" fill="none" stroke="#B39A72" stroke-width="0.6"/>
+<path d="M248,223 q13,20 6,38" fill="none" stroke="#A2503B" stroke-width="1.0"/>
+<path d="M132,223 q-13,18 -6,34" fill="none" stroke="#A2503B" stroke-width="1.0"/>
+<text x="270" y="246" font-size="4.5" fill="#A2503B">倒不进</text>
+<text x="110" y="246" font-size="4.5" fill="#A2503B" text-anchor="end">往下淌</text>
+<path d="M184,168 q-14,10 0,14 q14,-4 0,-14 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="184" y1="168" x2="202" y2="152" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M188,180 q3,10 2,16" fill="none" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="190" y="332" font-size="4.5" fill="#4A5C55" text-anchor="middle">满了就是满了：再多一勺，也只是从口沿淌下去</text>
+<text x="24" y="360" font-size="5.2" fill="#4A5C55">二、空谷：它什么都不装，水自来聚</text>
+<rect x="26" y="372" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M26,522 q56,-96 118,-30 q18,12 32,30 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M354,522 q-56,-96 -118,-30 q-18,12 -32,30 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="26" y1="522" x2="354" y2="522" stroke="#2F2A24" stroke-width="1"/>
+<path d="M150,522 q40,-8 80,0" fill="none" stroke="#8FA6A0" stroke-width="2.0" opacity="0.5"/>
+<path d="M166,520 q3,-10 7,-14" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<path d="M180,520 q3,-10 7,-14" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<path d="M194,520 q3,-10 7,-14" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<path d="M208,520 q3,-10 7,-14" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<rect x="180" y="376" width="20" height="136" fill="#8FA6A0" opacity="0.18"/>
+<line x1="182" y1="376" x2="184" y2="452" stroke="#7E9A93" stroke-width="1.6" opacity="0.9"/>
+<line x1="190" y1="376" x2="192" y2="460" stroke="#7E9A93" stroke-width="1.6" opacity="0.9"/>
+<line x1="198" y1="376" x2="200" y2="468" stroke="#7E9A93" stroke-width="1.6" opacity="0.9"/>
+<line x1="190" y1="468" x2="190" y2="514" stroke="#8FA6A0" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="254" y="406" font-size="4.5" fill="#6E6459">水往低处走</text>
+<path d="M96,442 q40,-8 78,-2" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<path d="M96,452 q40,-8 78,-2" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<text x="96" y="430" font-size="4.5" fill="#8A7C69">风在谷里回</text>
+<text x="190" y="540" font-size="4.5" fill="#4A5C55" text-anchor="middle">谷不去装，也不去留：能受，所以能生</text>
+<text x="24" y="568" font-size="5.2" fill="#2F2A24">生机不在满处，在空处；不在取处，在受处——这是全章第一句的落点。</text>
+<text x="24" y="584" font-size="5.2" fill="#2F2A24">谷填平了就没有谷；能让它一直生的，不是哪一汪水，是那处空一直在。</text>
+<text x="24" y="602" font-size="5.2" fill="#4A5C55">「不死」不是哪一样东西活得久，是「空而能受」这个结构从来不断。</text>
+<line x1="24" y1="620" x2="338" y2="620" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="628" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="644" font-size="6.0" fill="#2F2A24" text-anchor="middle">满的，倒不进；</text>
+<text x="190" y="656" font-size="6.0" fill="#4A5C55" text-anchor="middle">空的，水自来。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">谷神不死，是谓玄牝。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">谷者，两山间之空也；能受故能生，生而不有故不竭——生机不在满处，在空处。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、谷：虚而能受」</i><b>一口谷</b>读图一句：谷神不死，是谓玄牝。</figcaption>
+</figure>
+<h2 id="四神申一道闪电">四、神：申，一道闪电</h2>
+<p>「神」这个字，金文初文作「申」——闪电屈曲、倏忽来去之形。</p>
+<p>这一笔很重要。老子用「神」字，指的不是一个有意志、有情绪、可以祈祷祭祀的主宰，而是<strong>虚中幽微不测、自然发动的生化势能</strong>：它来得突然，去得无迹，你能看见它的作用，抓不住它的形。</p>
+<p>这与第五章「天地不仁」是一条线上的：这个势能任性自持，自然而然，不添私情，不作取舍。它有作用，没有主张。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+有作用，无主张；<br />
+有来去，无形迹。</p>
+</blockquote>
+<hr />
+<h2 id="五不死不是长生">五、不死：不是长生</h2>
+<p>「不死」很容易被读成「长生不老」。不是。</p>
+<p>一切有形、显化的东西——山川、草木、人身、器物——都有成住坏空。牡相之物，有生必有灭。</p>
+<p>不死的，是<strong>虚空孕育生化这个底层机能</strong>。它不受有形物象生灭的限制：器物坏了，制器的能力还在；一季草木枯了，土壤里的生机没断；一个人死了，生养化育那套法则照旧运行。</p>
+<p>所以「不死」说的不是某一样东西活得久，是<strong>那个机能从来不曾断绝</strong>。</p>
+<hr />
+<h2 id="六玄牝不是只落在牝这一端">六、玄牝：不是只落在牝这一端</h2>
+<p>「牝」是收纳、承载、孕育的那一侧；「牡」是释放、显发、向外的那一侧，二者是一组天然的两端。</p>
+<p>「玄」，是幽隐深远，超出简单二元判断，看不见形迹，无法用概念框定。</p>
+<p>世人读「玄牝」，容易只读成「牝」——柔软、含藏、向内。这是一半。玄牝说的是<strong>虚中牡牝能够交互转化、循环生化的整套本能</strong>：既不只是收纳，也不只是张扬；不执着牡的向外，也不困在牝的静止。</p>
+<p>借生命孕育作喻，是最贴近体验的参照：世间一切人为发明，都是在有形层面拆解、组合、改造；唯独生命，是从无形里慢慢孕育成形的。这份造化之妙，超出一切人为创制。</p>
+<p>但这条边界要守住：<strong>玄牝不等于女性肉身，不等于生殖功能。</strong> 母胎孕育只是一个「虚空蕴蓄而后显化」的方便之象。牡牝是遍布天地的通用法则：丘陵与溪谷、开与合、显与隐、收与放，都是它的流转。</p>
+<p>借第四章那副脚手架观一层：这个法则大到山川溪谷，小到一念之间，大而无外、小而无内。身心虚静无扰之时，就是一处微型溪谷，里面自有玄牝之门——芥子纳须弥。</p>
+<hr />
+<h2 id="七玄牝之门天地根">七、玄牝之门：天地根</h2>
+<p>「门」，不是实体的门框门扇。</p>
+<p>门是出入处：不在门板上，在开合之间。所以「玄牝之门」不是某个固定点位，是牡牝两端交互、出入、转化的<strong>枢机</strong>。</p>
+<p>第五章橐龠那个游走的支点，是运化之「中」；玄牝之门，是一切橐龠开合、一切支点流转得以成立的<strong>总源头</strong>，是天地万象生发的根。</p>
+<p>凡从隐到显、从无到有的显化，都经由这道门流出：山川草木、万千器象，都是从这个幽隐无相的通道里生出来的。</p>
+<p>它不在天地之外，不在远处，就在冲虚本身。一旦想把它抓成一个可观测、可定位、可占有的实体，就是硬把它固化到牡或牝的单一一端——通道当场闭塞。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+门在开合处，不在门板上；<br />
+一着手去推，它就成了一堵墙。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="06" data-stem="ch06c-yi-shan-men-zhou">
+<svg viewBox="0 0 380 758" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="门在开合处，不在门板上；一着手去推，它就成了一堵墙" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="758" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 章 · 门</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一扇门轴</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">玄牝之门，是谓天地根。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「门」不是门框门扇：门是出入处，在开合之间。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">玄牝之门不是某个固定点位，是牡牝两端交互出入的那处枢机。</text>
+<text x="24" y="152" font-size="5.2" fill="#4A5C55">一、开：门缝里出得来东西</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="126" y="194" width="128" height="120" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M126,194 L186,200 L186,308 L126,314 z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M254,194 L200,200 L200,308 L254,314 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M193,202 L193,306 L200,308 L200,200 z" fill="#F6E9BF" stroke="none"/>
+<line x1="202" y1="238" x2="222" y2="234" stroke="#D9C07A" stroke-width="0.8" opacity="0.85"/>
+<line x1="202" y1="268" x2="222" y2="264" stroke="#D9C07A" stroke-width="0.8" opacity="0.85"/>
+<line x1="202" y1="298" x2="222" y2="294" stroke="#D9C07A" stroke-width="0.8" opacity="0.85"/>
+<line x1="224" y1="244" x2="252" y2="238" stroke="#D9C07A" stroke-width="0.7" opacity="0.6"/>
+<line x1="224" y1="278" x2="252" y2="272" stroke="#D9C07A" stroke-width="0.7" opacity="0.6"/>
+<rect x="117" y="214" width="9" height="12" fill="#BEA98A" stroke="#2F2A24" stroke-width="0.5"/>
+<rect x="254" y="214" width="9" height="12" fill="#BEA98A" stroke="#2F2A24" stroke-width="0.5"/>
+<rect x="117" y="280" width="9" height="12" fill="#BEA98A" stroke="#2F2A24" stroke-width="0.5"/>
+<rect x="254" y="280" width="9" height="12" fill="#BEA98A" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="112" y="210" font-size="4.5" fill="#A2503B" text-anchor="end">轴</text>
+<text x="300" y="210" font-size="4.5" fill="#4A5C55" text-anchor="end">门缝：显化从这里出去</text>
+<text x="190" y="332" font-size="4.5" fill="#4A5C55" text-anchor="middle">门不在门板上，在两扇之间那道还没合死的缝</text>
+<text x="24" y="364" font-size="5.2" fill="#A2503B">二、推：一着手去定位，缝就没了</text>
+<rect x="26" y="376" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="126" y="406" width="128" height="120" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="190" y1="406" x2="190" y2="526" stroke="#2F2A24" stroke-width="0.6" stroke-dasharray="2 3"/>
+<line x1="132" y1="406" x2="132" y2="526" stroke="#B9A98F" stroke-width="0.4"/>
+<line x1="156" y1="406" x2="156" y2="526" stroke="#B9A98F" stroke-width="0.4"/>
+<line x1="180" y1="406" x2="180" y2="526" stroke="#B9A98F" stroke-width="0.4"/>
+<line x1="204" y1="406" x2="204" y2="526" stroke="#B9A98F" stroke-width="0.4"/>
+<line x1="228" y1="406" x2="228" y2="526" stroke="#B9A98F" stroke-width="0.4"/>
+<rect x="178" y="467" width="24" height="18" rx="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="180.0" y="457.0" width="4" height="12" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="185.6" y="455.0" width="4" height="12" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="191.2" y="455.0" width="4" height="12" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="196.8" y="457.0" width="4" height="12" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="172" y="470" width="9" height="4.4" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="202" y1="478" x2="214" y2="486" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="258" y="450" font-size="4.5" fill="#A2503B">推住了</text>
+<line x1="254" y1="452" x2="236" y2="460" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="190" y="544" font-size="4.5" fill="#A2503B" text-anchor="middle">一遇定位、占有，门当场变成了墙：通道闭塞</text>
+<text x="24" y="572" font-size="5.2" fill="#2F2A24">门是出入处：不在门板，在开合。所以「玄牝之门」不是可找到、可占住的地方。</text>
+<text x="24" y="588" font-size="5.2" fill="#2F2A24">凡从隐到显、从无到有，都经由这道门流出；可它不在天地之外，就在冲虚本身。</text>
+<text x="24" y="606" font-size="5.2" fill="#4A5C55">「绵绵若存」的「若」，正是不许你把「存」把持成一个可守的东西——一守，就没了。</text>
+<line x1="24" y1="624" x2="338" y2="624" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="632" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="648" font-size="6.0" fill="#2F2A24" text-anchor="middle">门在开合处，不在门板上；</text>
+<text x="190" y="660" font-size="6.0" fill="#4A5C55" text-anchor="middle">一着手去推，它就成了一堵墙。</text>
+<line x1="20" y1="686" x2="360" y2="686" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="700" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">玄牝之门，是谓天地根。</text>
+<text x="20" y="732" font-size="8.4" fill="#2F2A24">门在开合处，不在门板上；一着手去推，它就成了一堵墙。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、玄牝之门：天地根」</i><b>一扇门轴</b>读图一句：玄牝之门，是谓天地根。</figcaption>
+</figure>
+<h2 id="八绵绵若存用之不勤">八、绵绵若存，用之不勤</h2>
+<p>「绵绵」，悠长、细微、持续不断，没有剧烈爆发，没有汹涌外放。像生命孕育，是缓慢、无声的滋长，不是瞬间喷涌。</p>
+<p>「若存」，似有又似无。刻意去追、去捕，抓不到实体；可万物生生不息，又证明它一直在起作用。这与第四章「湛兮，似或存」正是一脉。</p>
+<p>「不勤」，勤是劳苦、耗竭。这份生化是自性自然流出，无为而自化，不靠外力催动，也不因持续生发而枯竭。</p>
+<p>对照第五章的「多言数穷」：人带着控制欲、抓取心去主动造作，硬催造化，很快就僵、就竭；玄牝之用没有人为的用力、谋划、干预，是自性自持的流露。</p>
+<p>与「守中」也接得上：放下分别、控制、抓取，守住那个能游走的支点，不偏向牡，不困守牝，身心这处溪谷保持敞开，玄牝之门自然绵绵开启。反过来，一起念刻意去找、去维持这份生生之感，就是造作，就是多言，门就关了。</p>
+<p><strong>「若」是这一句的关键字。</strong> 若存，是像在那里，不是确实在那里——它不许你把「存」把持成一个可守的东西。一守，就没了。</p>
+<hr />
+<h2 id="九六章连读从拆墙到护机到认源">九、六章连读：从拆墙，到护机，到认源</h2>
+<p>第三章：虚其心，护住心里那块空，隔绝外欲扰动。<br />
+第十三章：破我执，拆掉自我固化的边界。<br />
+第四十章：总法则——有生于无，反者道之动。<br />
+第四章：道冲，虚而弗盈，其大无外其小无内；四句功夫消融对立。<br />
+第五章：橐龠之喻；不仁是自性自持；守中是两端之间的活支点。<br />
+第六章：再往下探一层——生机依托什么而恒在；谷神是虚中不测的势能，玄牝是虚中孕育转化的本能，玄牝之门是天地生化总根。</p>
+<p>串成一句话：<strong>三章让开，十三章松手，四十章给法则，四章拆墙，五章护机，六章认源。</strong></p>
+<hr />
+<h2 id="十儒道校准-2">十、儒道校准</h2>
+<p><strong>一、儒家把「社稷」立为国本。</strong> 土与谷，是邦国的两根柱子；祭社稷即祭生存本身。这一层，老子不反，他往下再问一句：土与谷为什么能生？</p>
+<p><strong>二、老子答的是「虚」。</strong> 谷能受，故能聚；牝能虚，故能生。生机不在占有，在留出位置。这与儒家「以德配天」的路数不同：一个问凭什么得天命，一个问天命凭什么能不停地来。</p>
+<p><strong>三、「玄牝之门，是谓天地根」不是玄谈，是把生成还给结构。</strong> 不问是谁在生，只问生的条件是什么——空、柔、能受、不竭。</p>
+<p>一句收束：<strong>儒家守着社稷这座庙，老子问的是：庙里那口空着的鼎，为什么一直盛得满。</strong></p>
+<hr />
+<h2 id="十一避坑要点-2">十一、避坑要点</h2>
+<p><strong>境界上的五个坑</strong></p>
+<ol type="1">
+<li><strong>牡牝＝男女。</strong> 牡牝是收放的象，不分性别、不分内外。母亲孕育只是取象方便。</li>
+<li><strong>神＝有意志的神灵。</strong> 神本字为申，闪电屈曲之象，是变幻不测的自然势能，无思无为主张。</li>
+<li><strong>玄牝只落在牝一端。</strong> 它是牡牝往复的整套本能，只读成「柔、藏、纳」，就丢了一半。</li>
+<li><strong>不死＝肉身长生。</strong> 不死的是生化机能，不是某一具形骸。</li>
+<li><strong>玄牝之门＝一个可找到的地方。</strong> 门是开合处的枢机，一着手去定位、占有，它就闭了。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="6" type="1">
+<li><strong>刻意守「绵绵若存」的感受。</strong> 一旦把持这个状态，就是造作，就是多言，反把门堵上。</li>
+<li><strong>把玄牝当目标去求。</strong> 求玄牝、求证生生之境，都是新立一端；它只能在放下把持时自然显现。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+虚能受，受能生；那口气不是存下来的，是一直有的。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+谷是两山之间的那个凹，能接住，才谈得上生。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+玄牝不是性别，是牡牝往复的那整套本能。</p>
+</blockquote>
+<h2 id="十二本章结语-2">十二、本章结语</h2>
+<p>第六章只回答一个问题：那口气为什么不断。</p>
+<p>因为来处是一个能受的谷，不是一口满的缸；能受，所以能生；能生而不据为己有，所以不竭。</p>
+<p>人要做的不是去催它，是别把它堵上。谷口敞开，风自来去。</p>
+<hr />
+<h2 id="本章金句-5">本章金句</h2>
+<blockquote>
+<p>谷虚而能受，申动不可测。</p>
+<p>所言不死者，非形是机能。</p>
+<p>玄牝非一牝，牡牝相往复；</p>
+<p>门在无相处，天地此中根。</p>
+<p>绵绵如尚存，取之不见竭；</p>
+<p>执存即造作，忘守乃自生。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>那口气不是存下来的，是一直有的。</td></tr>
+<tr class="even"><td>行</td><td>今天不急着补，先让它自己续。</td></tr>
+<tr class="odd"><td>归</td><td>虚能受，受能生。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-5">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第六章｜深度完整版解读（融合图文牡牝意象、古文字溯源，承接前五章体系）</p>
+<p>承接前文核心共识：</p>
+<p>天地之不仁，是任性自持、自然而然，无私情取舍；守中不是固定0.5的静态平衡点，而是两极之间可游移、可往复的动态支点，不黏着任意一端。</p>
+<p>结合这一页素材的三层关键视角融入解读：</p>
+<p>① 取象：丘陵为牡，溪谷为牝；隆起、向外显发为牡；凹陷、虚空收纳为牝，溪谷之虚即是谷之象；</p>
+<p>② 人文喻理：以生命孕育作为方便之喻，生命从无形之中孕育而出，这份造化之妙，超越一切人为创造；</p>
+<p>③ 文字溯源：「神」本字为「申」，是闪电曲折不测之象，代表虚中自生、难以预判的生化势能，并非人格化的神灵。</p>
+<p>帛书乙本原文：</p>
+<p>谷神不死，是谓玄牝。</p>
+<p>玄牝之门，是谓天地根。</p>
+<p>绵绵呵若存，用之不勤。</p>
+<p>通行本对照：</p>
+<p>谷神不死，是谓玄牝。</p>
+<p>玄牝之门，是谓天地根。</p>
+<p>绵绵若存，用之不勤。</p>
+<p>前置脉络串联回顾</p>
+<p>第三章：虚其心，护持内心虚空，不被外欲牵引扰动；</p>
+<p>第十三章：破我执，看见忧患根源，来自死死执守“自我”这一端；</p>
+<p>第四十章：总纲，反者道之动，弱者道之用，万物有生于无；</p>
+<p>第四章：体认道即是沖虚，大而无外、小而无内，虚空本无割裂边界；修行下手处：锉兑、解纷、和光、同尘，消融自我制造的二元对立边界；</p>
+<p>第五章：沖虚不是死寂空无，以橐龠喻天地运化；天地不仁，自性自持、无为自化；守中，是两极之间动态流转的活支点，拒绝人为锁死平衡，妄作则数穷；</p>
+<p>第六章，承接橐龠“虚而不屈，动而愈出”的生生大用，继续向造化最深处溯源：源源不断的生机，究竟依托什么样的本能而恒在？老子借山川牡牝之象，点出谷神玄牝这个生化本源。</p>
+<p><strong>一、谷神不死，是谓玄牝</strong></p>
+<p>谷，对应溪谷之相。丘陵隆起向外，是牡；溪谷凹陷含空，是牝。谷的本质就是虚空、容纳、归藏。它不是空无一物的死寂，是可以承接、蕴蓄、转化的场。</p>
+<p>神，从金文溯源，初文是「申」，取闪电曲折变幻、倏忽来去之象。它代表虚空之中，幽微不测、自然发动的生化势能。这里没有主宰的人格神，没有主观意志、偏爱与算计，就是虚境里本自具备的感应、生发、流变的妙用。延续第五章“天地不仁”的内核：这个势能任性自持，自然而然，不附加私情。</p>
+<p>不死，不是有形生命的长生。一切有形、显化的牡相之物，都有成住坏空；但虚空孕育生化这个底层机能，不受有形物象生灭的限制，恒常不曾断绝。</p>
+<p>玄牝</p>
+<p>牝，本义是收纳、承载、孕育的一侧；牡，是释放、显发、向外的一侧，二者是一组天然的二元两端（0与1）。</p>
+<p>玄，是幽隐深远，超出我们简单二元判断的认知边界，看不见形迹，无法用语言、概念框定。</p>
+<p>页面用母亲孕育生命作为譬喻，是给我们一个最贴近生命体验的参照：世间所有人为发明创造，都是在有形层面改造组合，唯独生命，从无形之中慢慢孕育成型。</p>
+<p>但这里必须守住边界：玄牝不等于女性肉身、不等于生殖功能。母胎孕育，仅仅是方便我们理解“虚空收纳、蕴蓄而后显化”的一个象。牡牝是遍布天地的通用法则：丘陵与溪谷、开合、显隐、收放，全部都是牡牝的流转。</p>
+<p>玄牝，不是单独落在牝这一端，只讲收纳；它是虚空之中，牡与牝能够交互转化、循环生化的整套本能。不执着牡的向外张扬，也不困在牝的静止藏纳。</p>
+<p>辅助观照：</p>
+<p>这个法则大到天地溪谷，小到我们一念之间，大而无外、小而无内。我们身心之内，虚静无扰之时，就是一处微型溪谷，内在自有玄牝之门，也就是芥子纳须弥。</p>
+<p><strong>二、玄牝之门，是谓天地根</strong></p>
+<p>门，不是实体的门框门扇。它不是一个固定点位，是牡牝两端交互、出入流通、转化运化的枢机。</p>
+<p>第五章橐龠那个动态游走的支点，是运化的“中”；而玄牝之门，是一切橐龠开合、一切支点流转得以成立的总源头，是天地万象生发的根本。</p>
+<p>所有从隐到显、从无到有的显化，全部经由这个门流出。有形的山川草木、万千器象，都是从这个幽隐无相的通道里面生发出来。</p>
+<p>它不在天地之外，不在遥远的别处，就在沖虚本身。一旦我们试图把它抓成一个可以观测、定位、占有的实体，就是强行把它固化到牡或者牝单一一端，通道立刻闭塞。</p>
+<p><strong>三、绵绵呵若存，用之不勤</strong></p>
+<p>绵绵：是悠长、细微、持续不断的流淌，没有剧烈爆发、汹涌外放的形态。如同生命孕育，是缓慢、持续、无声的滋长，不是瞬间喷涌。</p>
+<p>若存：似有、又似无。当你刻意追逐、捕捉这份生机的时候，抓不到任何实体；可是万物生生不息，又证明它一直在起作用。和第四章“湛兮似或存”一脉呼应。</p>
+<p>不勤：勤，是劳苦、耗竭。这份生化，是自性自然流出，无为而自化，不需要外力催动，不会因为持续生发而枯竭。</p>
+<p>对照第五章“多言数穷”：人带着控制欲、抓取心主动造作，强行催动造化，很快耗竭困顿；玄牝的绵绵之用，没有人为的用力、谋划、干预，是自性自持的流露。</p>
+<p>与守中体系呼应：</p>
+<p>当我们放下分别、控制、抓取，守住动态支点，不偏向牡、不困守牝，身心溪谷般的虚空保持敞开，玄牝之门自然绵绵开启；一旦起心动念刻意去寻找、去维持这份生生之感，就是落入人为造作，属于多言，谷神便闭塞了。</p>
+<p>全章脉络串联</p>
+<p><strong>第三章</strong>　虚其心，守护虚空，隔绝外欲扰动</p>
+<p><strong>第十三章</strong>　破我执，拆除自我固化的边界</p>
+<p><strong>第四十章</strong>　大道总纲：有生于无，反者道之动</p>
+<p><strong>第四章</strong>　道沖，虚而弗盈，虚空无界；四句功夫消融对立边界</p>
+<p><strong>第五章</strong>　橐龠喻运化；不仁=自性自持自然；守中=两极之间动态支点</p>
+<p><strong>第六章</strong>　以丘陵牡、溪谷牝立象；谷神是虚中不测的生化势能；玄牝为虚中孕育转化的本能；玄牝之门是天地生化总根；生机绵绵悠长，无为取用而永不耗竭。</p>
+<p>义理边界，规避偏解</p>
+<ol type="1">
+<li><p>牡牝是阴阳收放的象，不能简单等同于男女。母亲孕育只是取象方便，玄牝是遍布整个大道的生化机能，不分性别、不分内外。</p></li>
+<li><p>谷神之“神”，回归申（闪电）本义：是变幻不测的自然势能，绝非有意志、有情绪、可以祈祷祭祀的神灵，全程延续大道“不仁”，无私无思。</p></li>
+<li><p>玄牝之门，不是停留在牝的藏纳一端。它是牡牝流转交互的通道，本身就内含“守中”的特质：两端互通、支点流动，不滞两边。</p></li>
+<li><p>“绵绵若存”的“若”是核心。不可以刻意守这个“存”的感受；一旦执着去把持这个状态，就是人为造作，直接背离无为自然。</p></li>
+<li><p>先后次第：玄牝是本源，橐龠是显化之用。先有谷神玄牝绵绵之能，才有橐龠虚而不屈、动而愈出的开合生机。</p></li>
+</ol>
+<p>总括收束</p>
+<p>丘陵为牡，向外显发；溪谷为牝，虚空含藏。</p>
+<p>谷中之虚，蕴藏不测自生之能，是为谷神；虚能孕化、幽隐难察，名为玄牝。</p>
+<p>玄牝之门，是牡牝互通流转的无相枢机，天地万物生发的总根。</p>
+<p>生机绵绵悠长，似有若无；自性缓缓流出，取用无尽，永不劳竭。</p>
+<p>橐龠开合，是它向外显现的作用；溪谷虚空，是它安住的本相。</p>
+<p>不执牡之张扬，不困牝之闭藏；虚静自持，不加人为造作，生生之妙自现。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕字书：许慎《说文解字》。<br />
+〔四〕内证：参本书第五章、第四章、第三章、第十三章、第四十章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

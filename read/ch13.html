@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第十三章｜宠辱若惊，贵大患若身</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch12.html" data-next="ch14.html"><h1 id="第十三章宠辱若惊贵大患若身">第十三章｜宠辱若惊，贵大患若身</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第四章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+宠辱若惊，贵大患若身。
+</p>
+<p align="center">
+何谓宠辱若惊？宠为下，得之若惊，失之若惊，<br>是谓宠辱若惊。
+</p>
+<p align="center">
+何谓贵大患若身？吾所以有大患者，为吾有身；<br>及吾无身，吾有何患？
+</p>
+<p align="center">
+故贵以身为天下，若可寄天下；<br>爱以身为天下，若可托天下。
+</p>
+<hr />
+<h2 id="本章导读-12">本章导读</h2>
+<p>第三章撤的是外在的标——不尚贤、不贵货、不见可欲。这一章往里退一步，问：标撤了，谁还在追？</p>
+<p>答案是那个「我」。宠辱之所以能惊动人，不在宠辱本身有力量，在于人心先把自己交了出去：我的好坏，由别人一句话定。</p>
+<p>全章四段。先破宠辱（得也惊，失也惊）；次说大患的落脚处是一个「身」；再说「无身」不是弃身，是不把「我」钉在这个边界上；末段转出一句最易读反的话——贵身者，方可托天下。</p>
+<p>这一章最容易被读成厌世，也最容易被读成自保。两处都错在把「身」看死了：它不是要毁掉的肉身，是要松开的那个执念之我。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>标撤了，追标的那个「我」还在。无身不是弃身，是不把自己钉在这条边界上。</p>
+<h2 id="本章原文-12">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+宠辱若惊，贵大患若身。<br />
+何谓宠辱若惊？宠为下，得之若惊，失之若惊，是谓宠辱若惊。<br />
+何谓贵大患若身？吾所以有大患者，为吾有身；及吾无身，吾有何患？<br />
+故贵以身为天下，若可寄天下；爱以身为天下，若可托天下。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「宠为下」，王弼注谓受宠者身处下位——宠由人赐，赐者有予夺之权，受者便在其下。一说「下」指次要、次等，亦可通。「若可寄天下」之「若」，旧训为「乃」，作「才能」解，非「好像」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>宠辱若惊：宠为下，得之若惊，失之若惊——宠由人赐，受者便在其下。</td></tr>
+<tr class="even"><td>用</td><td>大患的落脚处是一个「身」；无身不是弃身，是不把「我」钉在这条边界上。</td></tr>
+<tr class="odd"><td>落</td><td>贵以身为天下，若可寄天下；爱以身为天下，若可托天下（「若」训「乃」，才能）。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：宠辱之所以能惊动人，是因为人先把自己交了出去。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>宠</strong></td><td>上所赐</td><td>宠为下：受者在其下</td></tr>
+<tr class="even"><td><strong>辱</strong></td><td>所加</td><td>得之若惊，失之若惊</td></tr>
+<tr class="odd"><td><strong>惊</strong></td><td>动</td><td>宠辱若惊</td></tr>
+<tr class="even"><td><strong>身</strong></td><td>这副身子、这条边界</td><td>大患落脚处</td></tr>
+<tr class="odd"><td><strong>寄</strong></td><td>托付</td><td>若可寄天下</td></tr>
+<tr class="even"><td><strong>托</strong></td><td>倚</td><td>若可托天下</td></tr>
+<tr class="odd"><td><strong>若</strong></td><td>训「乃」，才能</td><td>非「好像」</td></tr>
+</tbody></table></div>
+<h2 id="一底层总纲惊的不是宠辱是那个我">一、底层总纲：惊的不是宠辱，是那个「我」</h2>
+<p>宠，是外来的赞美、认可、名次、光环；辱，是外来的否定、贬低、落差。二者都是贴在人身上的标签，属执取之有，不是人本来的样子。</p>
+<p>标签本无力量。它之所以能惊动一个人，要靠人先把它接到自己身上：把「别人怎么看我」当作「我是什么」。</p>
+<p>于是得也惊，失也惊。得时怕保不住，失时怕站不起来——两头都悬在别人手里，中间没有一刻是静的。</p>
+<p>这就是「宠辱若惊」的全部机制。它说的不是情绪脆弱，是<strong>评判权已经交出去了</strong>。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+得也惊，失也惊；<br />
+惊的不是得失，是权已在人手。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="13" data-stem="ch13-bi-yu-kong">
+<svg viewBox="0 0 380 558" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="惊的是壁，不是空：身有两义，一层要养，一层要松" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="558" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 三 章 · 荣 辱</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">壁与空</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">宠辱是外影，随光而变；壁只要不据影，人就不跟着晃。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「身」在这一章出现四次，所指不同：血肉之身要养，执念之我要松。</text>
+<text x="190" y="128" font-size="4.9" fill="#6E6459" text-anchor="middle">混了这两层，就把「无身」读成厌世，把「贵身」读成自私。</text>
+<circle cx="190" cy="250" r="62" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="190" cy="250" r="41" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M118,234 q-6,8 0,16" fill="none" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.7"/>
+<path d="M114,242 q-6,8 0,16" fill="none" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.7"/>
+<path d="M262,234 q6,8 0,16" fill="none" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.7"/>
+<path d="M266,242 q6,8 0,16" fill="none" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="2 3" opacity="0.7"/>
+<text x="190" y="252" font-size="5.2" fill="#4A5C55" text-anchor="middle">空</text>
+<text x="190" y="266" font-size="4.5" fill="#6E6459" text-anchor="middle">不据壁的那一层</text>
+<text x="190" y="176" font-size="4.5" fill="#6E6459" text-anchor="middle">壁：血肉之身＋执念之我</text>
+<text x="34" y="220" font-size="4.5" fill="#6E6459">得之若惊</text>
+<text x="346" y="220" font-size="4.5" fill="#6E6459" text-anchor="end">失之若惊</text>
+<line x1="36" y1="250" x2="124" y2="250" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<line x1="344" y1="250" x2="256" y2="250" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="36" y="272" font-size="8.0" fill="#4A5C55">宠</text>
+<text x="344" y="272" font-size="8.0" fill="#A2503B" text-anchor="end">辱</text>
+<text x="190" y="330" font-size="4.8" fill="#A2503B" text-anchor="middle">壁晃，空不晃——被撞动的只是那层边界。</text>
+<line x1="190" y1="346" x2="190" y2="408" stroke="#DCCBB0" stroke-width="0.7"/>
+<text x="34" y="356" font-size="5.6" fill="#4A5C55">养壁</text>
+<text x="34" y="372" font-size="4.6" fill="#6E6459">实其腹，强其骨。</text>
+<text x="34" y="388" font-size="4.6" fill="#6E6459">壁要厚、要固，护得住。</text>
+<text x="214" y="356" font-size="5.6" fill="#A2503B">据壁</text>
+<text x="214" y="372" font-size="4.6" fill="#6E6459">「我必须被肯定」。</text>
+<text x="214" y="388" font-size="4.6" fill="#6E6459">壁一摇，人整个摇。</text>
+<text x="190" y="404" font-size="4.5" fill="#8A7C69" text-anchor="middle">养的是器，据的是我——差在这一处。</text>
+<rect x="20" y="422" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="438" font-size="6.0" fill="#2F2A24" text-anchor="middle">及吾无身，吾有何患。</text>
+<text x="190" y="454" font-size="5.0" fill="#4A5C55" text-anchor="middle">无身不是拆壁：壁仍在，只是不把「我」钉在上面。</text>
+<line x1="20" y1="486" x2="360" y2="486" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="500" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="516" font-size="8.4" fill="#2F2A24">壁不可碎，执壁为我才碎；身不可弃，执身为我方困。</text>
+<text x="20" y="532" font-size="8.4" fill="#2F2A24">养身如养器，护壁不据壁。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、底层总纲：惊的不是宠辱，是那个「我」」</i><b>壁与空</b>读图一句：壁不可碎，执壁为我才碎；身不可弃，执身为我方困。</figcaption>
+</figure>
+<h2 id="二背景宠与辱">二、背景：宠与辱</h2>
+<p>「宠」与「辱」，在春秋是两件极具体的事。</p>
+<p>宠，是君上的赐：赐爵、赐邑、赐命服、赐佩玉、赐田。一次赐，可以让一个士族一世立得住。宠的表现，是入朝有位、出行有车、宴享有席。</p>
+<p>辱，是君上的夺：夺邑、夺官、加罪、逐出。一次夺，也可以让一个家族立刻塌下来。春秋之世，卿大夫的荣辱，几乎全系于国君或执政的一言。</p>
+<p>所以「得之若惊，失之若惊」不是心理描写，是当时的生存状态：得了一次赐，怕保不住；失了一次宠，怕再也起不来。惊的是同一件事——我的位置不在我手里。</p>
+<p>老子把这件事往下问一层：惊的到底是宠辱，还是那个「我」？若没有这个非得靠位置站稳的「我」，宠辱又落在哪里？</p>
+<hr />
+<h2 id="三四个锚点身我无身">三、四个锚点：身、我、无身</h2>
+<p>本章的字眼只有一个：「身」。它在这章里出现四次，每次所指不同，混了就读不通。</p>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>所指</th>
+<th>在杯上</th>
+<th>与第三章对接</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>身（血肉之身）</td>
+<td>这个活着的载体，要吃要睡要养</td>
+<td>杯壁之实</td>
+<td>实其腹、强其骨</td>
+</tr>
+<tr class="even">
+<td>身（执念之我）</td>
+<td>一套自带好恶、得失、荣辱的自我边界</td>
+<td>杯壁之形，被误当全部</td>
+<td>攀缘之欲的容器</td>
+</tr>
+<tr class="odd">
+<td>无身</td>
+<td>不把「我」钉在上述那层边界上</td>
+<td>壁仍在，不据壁为全部</td>
+<td>虚其心、弱其志</td>
+</tr>
+<tr class="even">
+<td>贵身</td>
+<td>珍重这个载体，护持根基</td>
+<td>壁要厚、要固</td>
+<td>实腹强骨</td>
+</tr>
+</tbody>
+</table></div>
+<p>四行里，第二行与第三行是全章的枢机。身有两义：一层是必须养的，一层是必须松的。养的是血肉与根基，松的是那个「我必须被肯定」的执念。</p>
+<hr />
+<h2 id="四宠辱若惊宠为下">四、宠辱若惊：宠为下</h2>
+<p>「宠为下」三个字，是老子下的一个狠判断。</p>
+<p>世人以为得宠是上，失宠是下。老子说反了：受宠本身就处在下位。因为宠由人赐——赐的人有予夺之权，受的人便在其下。你一旦期待这份认可，价值评判的权柄就交了出去；交出去的那一刻，你已经低了半截。</p>
+<p>读书的例子最直白：把自我好坏绑在名次上。考到前面，心里一紧，怕下次保不住；名次下滑，又是一紧，开始怀疑自己。得是惊，失也是惊，心神永远悬在外境上。</p>
+<p>这不是说人不该受赞美。是说：<strong>赞美可以接，不必接成自己的根。</strong></p>
+<hr />
+<h2 id="五贵大患若身忧患落在哪儿">五、贵大患若身：忧患落在哪儿</h2>
+<p>这一句有两层读法，不能简单解成「祸患来自身体」。</p>
+<p><strong>第一层</strong>：世间一切重大的忧患，要像看重自身一样去正视它，不回避、不轻慢。</p>
+<p><strong>第二层，更深</strong>：所有忧患落脚的地方，就是这个「身」。不是血肉之躯在招祸，是那个「我」在承接祸。</p>
+<p>这里的身，不止于肉身。它是分别之我、执念之我：一套自带好恶、得失、荣辱感知的自我边界。在杯喻里，它就是杯壁——阴成形，是承载，是「有之以为利」。没有它，生命无从显化；但人极容易把这层壁当成全部的自己。</p>
+<p>一旦如此，壁上一有风吹草动，人就整个动摇。忧患不是从外面来的，是从「壁即是我」这个认定里长出来的。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="13" data-stem="ch13b-ding-zai-bi-shang">
+<svg viewBox="0 0 380 746" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="惊的不是宠辱，是那个钉在壁上的我" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="746" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 三 章 · 壁 与 钉</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一枚钉</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">宠辱皆外影，忧患由执我，根在此身藏。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">标签本无力量；它要惊动人，先得人自己把它接上身。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">「宠为下」：一求它，评判的权柄就交到别人手里了。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、钉在壁上：牌子挂在钉上，风一吹就两头摇</text>
+<rect x="26" y="164" width="328" height="184" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M140,190 Q116,252.0 140,314" fill="none" stroke="#2F2A24" stroke-width="2.0"/>
+<path d="M154,190 Q130,252.0 154,314" fill="none" stroke="#DCCBB0" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="164" y="206" font-size="4.6" fill="#8A7C69">壁＝身</text>
+<text x="164" y="216" font-size="3.6" fill="#8A7C69">血肉之身，也是执念之我</text>
+<circle cx="150" cy="242" r="2.3" fill="#2F2A24"/>
+<line x1="150" y1="242" x2="156" y2="248" stroke="#8A7C69" stroke-width="0.7"/>
+<rect x="154" y="248" width="34" height="40" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="171" y="275" font-size="9.2" fill="#A2503B" text-anchor="middle">我</text>
+<path d="M154,288 q-12,7 -15,-4" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 2"/>
+<path d="M188,288 q12,7 15,-4" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 2"/>
+<line x1="42" y1="226" x2="152" y2="258" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<line x1="42" y1="286" x2="152" y2="276" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<line x1="338" y1="226" x2="190" y2="258" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="338" y1="286" x2="190" y2="276" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="44" y="222" font-size="4.8" fill="#4A5C55">宠·得</text>
+<text x="44" y="300" font-size="4.8" fill="#4A5C55">宠·失</text>
+<text x="336" y="222" font-size="4.8" fill="#A2503B" text-anchor="end">辱·加</text>
+<text x="336" y="300" font-size="4.8" fill="#A2503B" text-anchor="end">辱·夺</text>
+<text x="190" y="342" font-size="4.8" fill="#A2503B" text-anchor="middle">得也惊，失也惊：同一根钉，两头都晃</text>
+<text x="24" y="364" font-size="5.2" fill="#4A5C55">二、揭下来：钉子拔了，壁还在，人不跟着晃</text>
+<rect x="26" y="376" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M140,394 Q116,447.0 140,500" fill="none" stroke="#2F2A24" stroke-width="2.0"/>
+<path d="M154,394 Q130,447.0 154,500" fill="none" stroke="#DCCBB0" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="176" y="394" font-size="4.5" fill="#8A7C69" text-anchor="middle">壁：还在</text>
+<line x1="148" y1="454" x2="154" y2="454" stroke="#A89577" stroke-width="0.7"/>
+<circle cx="154" cy="454" r="3.4" fill="none" stroke="#A89577" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="162" y="458" font-size="3.9" fill="#8A7C69">钉孔还在，钉子不在了</text>
+<ellipse cx="216" cy="500" rx="27" ry="3.4" fill="#E6D8C2" stroke="none"/>
+<rect x="196" y="482" width="40" height="14" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="216" y="493" font-size="6.0" fill="#A2503B" text-anchor="middle">我</text>
+<text x="244" y="494" font-size="4.6" fill="#6E6459">牌子搁下了，壁不动</text>
+<text x="190" y="526" font-size="4.8" fill="#4A5C55" text-anchor="middle">壁不可碎，执壁为我才碎；身不可弃，执身为我方困</text>
+<text x="24" y="560" font-size="5.1" fill="#2F2A24">宠辱是外影，随光而变；忧患由执我，因壁而立。</text>
+<text x="24" y="576" font-size="5.1" fill="#2F2A24">养这个身，不据这个身：壁要养厚，却不必把「我」钉在上面。</text>
+<text x="24" y="594" font-size="5.0" fill="#4A5C55">钉子一拔，风还在吹，壁不晃了——荣辱找不到落脚的地方。</text>
+<line x1="24" y1="612" x2="338" y2="612" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="620" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="636" font-size="6.0" fill="#2F2A24" text-anchor="middle">壁不可碎，执壁为我才碎；</text>
+<text x="190" y="648" font-size="6.0" fill="#4A5C55" text-anchor="middle">身不可弃，执身为我方困。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">宠为下，得之若惊，失之若惊。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">钉子一拔，风还在吹，壁不晃了。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、贵大患若身：忧患落在哪儿」</i><b>一枚钉</b>读图一句：宠为下，得之若惊，失之若惊。</figcaption>
+</figure>
+<h2 id="六及吾无身吾有何患">六、及吾无身，吾有何患</h2>
+<p>这一句最容易读成厌世：无身，仿佛要毁掉肉身、弃绝生命。</p>
+<p>不是。按杯喻说：壁不能打碎，打碎了连容器都没有。所谓无身，是不再执着于这层壁，不再把「我」等同于这个有形的容器。</p>
+<p>不是去掉容器，是不再把自己的全部价值，捆在荣辱、分数、他人评价上。</p>
+<p>考试那个例子到这里可以说透：这个「身」，就是那个「我要优秀、我不能输、我必须名列前茅」的执念自我。放下它，不是不学习、不爱身体，是放下这一条——我的价值，不由一张试卷、一个名次定义。</p>
+<p>执念一松，荣辱得失就找不到落脚的地方。忧患不是来自试卷，不是来自别人的眼光，是来自一个想要被肯定、又害怕被否定的「我」。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+壁不可碎，执壁为我才碎；<br />
+身不可弃，执身为我方困。</p>
+</blockquote>
+<hr />
+<h2 id="七与第三章的分工外标与执我">七、与第三章的分工：外标与执我</h2>
+<p>两章讲的是一件事的两头，次序不能乱。</p>
+<p>第三章向外：可欲是诱因。贤、珍宝、名次都是摆出来的标；不尚、不贵、不见，是把标撤掉。</p>
+<p>这一章向内：标撤了，接标的容器还在。那个「执我」，正是承接诱惑、生出慌乱的器皿。</p>
+<p>所以链条是三段：<strong>外有标 → 内有执我 → 中间生出攀缘之欲。</strong> 第三章断第一段，这一章断第二段。只断一段，另一段仍在，人换个标继续追。</p>
+<p>第三章说「虚其心」，虚的是心里那把尺；这一章说「无身」，松的是握着尺的那只手。</p>
+<hr />
+<h2 id="八贵以身为天下若可寄天下">八、贵以身为天下，若可寄天下</h2>
+<p>收尾两句，最容易被读成「先顾自己，自私者才配担当」。恰恰相反。</p>
+<p>它的逻辑是这样：一个人先懂得珍重这个生命，懂得护持自己的身心，不拿虚名、荣辱、他人的眼光来消耗、切割自己；他亲身尝过「不被外境裹挟」是什么滋味，也亲身尝过「被宠辱撕开」是什么滋味。有了这两样经验，他才认得出：天下众生，人人都有一个这样的身，人人都会被荣辱得失刺伤。</p>
+<p>所以先学会不以外物伤己，才不会拿名望、功绩、标尺去压榨别人。</p>
+<p>反过来看更清楚：一个人若肯为外在名次无底线消耗自己，那么他日手握更大的权、更大的能，也会为外在名望无底线消耗他人。这样的人，不可以托付。</p>
+<p>「寄」「托」二字用得极准：天下不是交给他去占有，是寄放、托付——像把一件东西寄存在一个不会拿它换钱的人手里。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="13" data-stem="ch13c-bao-yu-tuo">
+<svg viewBox="0 0 380 750" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="养这个身，不据这个身：抱紧了是执，托平了才是器" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="750" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 三 章 · 抱 与 托</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">抱与托</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">贵以身为天下，若可寄天下；爱以身为天下，若可托天下。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「若」旧训为「乃」，作「才能」解，不是「好像」。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">天下不是交给他去占有，是寄放、托付。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、抱：双臂环住往里收，杯子被挤得变形</text>
+<rect x="26" y="164" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M102,216 q26,32 52,0 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="128" cy="216" rx="26" ry="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="76" y1="254" x2="96" y2="232" stroke="#2F2A24" stroke-width="1.5"/>
+<rect x="90" y="220" width="12" height="16" rx="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="92" y1="222" x2="92" y2="227" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="96" y1="222" x2="96" y2="227" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="100" y1="222" x2="100" y2="227" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="180" y1="254" x2="160" y2="232" stroke="#2F2A24" stroke-width="1.5"/>
+<rect x="154" y="220" width="12" height="16" rx="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="156" y1="222" x2="156" y2="227" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="160" y1="222" x2="160" y2="227" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="164" y1="222" x2="164" y2="227" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="104" y1="228" x2="118" y2="228" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="152" y1="228" x2="138" y2="228" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="128" y="296" font-size="4.8" fill="#A2503B" text-anchor="middle">抱得越紧，杯壁越薄：越怕失，越易碎</text>
+<circle cx="287" cy="216" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="287" y1="222" x2="292" y2="252" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="292" y1="252" x2="285" y2="264" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="292" y1="252" x2="299" y2="264" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="292" y="296" font-size="4.8" fill="#A2503B" text-anchor="middle">低着头，只看见自己这一只</text>
+<text x="292" y="310" font-size="4.8" fill="#6E6459" text-anchor="middle">贵身成了执身：又落回攀缘</text>
+<text x="24" y="356" font-size="5.2" fill="#4A5C55">二、托：双手摊平往上承，杯子立在掌心，人抬头看前头</text>
+<rect x="26" y="368" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M98,412 q24,32 48,0 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="122" cy="412" rx="24" ry="5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="97" y="429" width="22" height="7" rx="3.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="97" y1="431.0" x2="91" y2="430.0" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="97" y1="433.4" x2="91" y2="432.4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="97" y1="435.8" x2="91" y2="434.8" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="112" y1="445" x2="112" y2="436" stroke="#2F2A24" stroke-width="1.4"/>
+<rect x="125" y="429" width="22" height="7" rx="3.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="147" y1="431.0" x2="153" y2="430.0" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="147" y1="433.4" x2="153" y2="432.4" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="147" y1="435.8" x2="153" y2="434.8" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="132" y1="445" x2="132" y2="436" stroke="#2F2A24" stroke-width="1.4"/>
+<text x="122" y="467" font-size="4.8" fill="#4A5C55" text-anchor="middle">器不自贵，才能受重</text>
+<circle cx="274" cy="402" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="274" y1="408" x2="268" y2="438" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="268" y1="438" x2="261" y2="450" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="268" y1="438" x2="275" y2="450" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="300" y1="390" x2="324" y2="390" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="326" y="393" font-size="4.6" fill="#4A5C55">天下</text>
+<text x="268" y="494" font-size="4.8" fill="#4A5C55" text-anchor="middle">抬起头来，眼里有别人那具身</text>
+<text x="268" y="508" font-size="4.8" fill="#6E6459" text-anchor="middle">先能自护自明，才不拿标尺去伤别人</text>
+<text x="24" y="564" font-size="5.0" fill="#2F2A24">向外追荣辱是执，向内抱紧「我要贵身」也是执：前者把壁加厚，后者把壁擦亮再抱住不放。</text>
+<text x="24" y="580" font-size="5.0" fill="#2F2A24">贵身是顺其自然的护持，不是刻意的抓取；无身是放下执念，不是厌弃生命。</text>
+<text x="24" y="598" font-size="4.8" fill="#4A5C55">能养此身而不据此身的人，天下才敢寄在他手里——他既不拿自己去换什么，也不会拿别人去换什么。</text>
+<line x1="24" y1="616" x2="338" y2="616" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="624" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="640" font-size="6.0" fill="#2F2A24" text-anchor="middle">养身如养器，护壁不据壁；</text>
+<text x="190" y="652" font-size="6.0" fill="#4A5C55" text-anchor="middle">惜命不惜执，空心不弃生。</text>
+<line x1="20" y1="678" x2="360" y2="678" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="692" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="708" font-size="8.4" fill="#2F2A24">故贵以身为天下，若可寄天下；爱以身为天下，若可托天下。</text>
+<text x="20" y="724" font-size="8.4" fill="#2F2A24">养身如养器，护壁不据壁。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、贵以身为天下，若可寄天下」</i><b>抱与托</b>读图一句：故贵以身为天下，若可寄天下；爱以身为天下，若可托天下。</figcaption>
+</figure>
+<h2 id="九贵身不是执身">九、贵身不是执身</h2>
+<p>这里有一个坑，几乎人人会踩。</p>
+<p>把「贵身、爱身」变成新的抓取：时时想着我要爱我、养我、护我、让我舒服，执着在「保养这个我」上——这又成了新的攀缘之欲。</p>
+<p>向外追荣辱是执，向内抱紧「我要贵身」也是执。前者把壁加厚，后者把壁擦得锃亮，然后抱着不放。</p>
+<p>贵身是顺其自然的护持，不是刻意的抓取；无身是放下执念，不是厌弃生命。两句合起来才完整：<strong>养这个身，不据这个身。</strong></p>
+<blockquote>
+<p><strong>心 法</strong><br />
+养身如养器，护壁不据壁；<br />
+惜命不惜执，空心不弃生。</p>
+</blockquote>
+<hr />
+<h2 id="十儒道校准-4">十、儒道校准</h2>
+<p><strong>一、儒家把荣辱收回自身。</strong> 「儒有可杀而不可辱」，荣辱不再由君上定，而由义定；合义则荣，违义则辱。这是极重要的一次内转，士人从此有了不靠君主的位置。</p>
+<p><strong>二、老子把荣辱再往下拆一层：义也是人立的。</strong> 只要还有一个「我所守之义」，就还有一个「我」在守；有我在守，就有被夺的可能。故曰「及吾无身，吾有何患」。</p>
+<p><strong>三、「贵以身为天下，若可寄天下」不是轻身，是把身放对位置。</strong> 不把身当成要被守住的东西，而当成可以承载天下的器。器不自贵，才能受重。</p>
+<p>一句收束：<strong>儒家把荣辱从君上收回到义上，老子把义也从「我」上收回来——收到最后，宠辱无处可落，人才真的不怕。</strong></p>
+<hr />
+<h2 id="十一避坑要点-4">十一、避坑要点</h2>
+<p><strong>境界上的三个坑</strong></p>
+<ol type="1">
+<li><strong>宠辱若惊＝不能接受赞美与批评。</strong> 不是不受，是不让自我价值依附其上。接得住，不接成根。</li>
+<li><strong>无身＝弃身、灭身、厌世。</strong> 壁不能碎；碎的不是执，是容器。无身松的是「我即此壁」的认定。</li>
+<li><strong>贵以身为天下＝利己优先。</strong> 恰恰相反：先能自护自明，才不至于拿标尺去伤别人；能自伤者，必能伤人。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="4" type="1">
+<li><strong>贵身＝执身。</strong> 护持变成抓取，就又落回攀缘。养是养，抱是抱，两回事。</li>
+<li><strong>无身＝不要身体、不顾健康。</strong> 实腹强骨照旧要做；这一章松的是执念，不是根基。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+宠辱能惊动人，是因为人先把自己交了出去。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无身不是弃身，是不把自己钉在这条边界上。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+贵身者方可托天下：先把自己的身当真，才敢接别人的事。</p>
+</blockquote>
+<h2 id="十二本章结语-4">十二、本章结语</h2>
+<p>一章读下来，只做了一件事：把「我」从壁上揭下来。</p>
+<p>宠辱是外影，随光而变；忧患由执我，因壁而立。壁要养，养得厚实；壁不可据，据了就随影动摇。</p>
+<p>所以老子把话说到底：能养此身而不据此身的人，天下才敢寄在他手里。因为他既不拿自己去换什么，也就不会拿别人去换什么。</p>
+<hr />
+<h2 id="本章金句-12">本章金句</h2>
+<blockquote>
+<p>宠辱皆外影，得失总惊惶。</p>
+<p>忧患由执我，根在此身藏。</p>
+<p>杯壁承一气，珍重莫轻伤；不缚荣辱相，中空纳天光。</p>
+<p>爱己知自重，方能恤四方；忘我离纷扰，天下可相托。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>宠辱能惊动人，因为人先把自己交了出去。</td></tr>
+<tr class="even"><td>行</td><td>今天不把评价自己的权力交出去。</td></tr>
+<tr class="odd"><td>归</td><td>无身，是不把自己钉在边界上。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-12">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第十三章｜深度完整版解读</p>
+<p>原文：</p>
+<p>宠辱若惊，贵大患若身。</p>
+<p>何谓宠辱若惊？宠为下，得之若惊，失之若惊，是谓宠辱若惊。</p>
+<p>何谓贵大患若身？吾所以有大患者，为吾有身；及吾无身，吾有何患？</p>
+<p>故贵以身为天下，若可寄天下；爱以身为天下，若可托天下。</p>
+<p>承接我们一贯的体系：阴成形、阳化气；杯子隐喻，杯壁为“有”、中空为“无”；自在之有、执取之有；本然之欲、攀缘之欲；中气冲气，和与合；延续之前学生考试的喻例，和第三章的义理一脉贯通。</p>
+<p>先破表层：世人习惯把荣辱当成最重要的事。</p>
+<p>宠，是外界给予的赞美、认可、名次、光环；辱，是外界给予的否定、贬低、落差。二者都属于外来的标签，是执取之有，不是我们本来的样子。</p>
+<p>老子直接点破：宠为下。</p>
+<p>很多人以为得到宠爱、夸奖、高名次是好事，在老子看来，从根源上，宠本身就是低下的。为什么？一旦你期待别人的认可，你的价值评判权，就交到了外人手上。</p>
+<p>就像学生读书，把自我好坏绑定在排名：考到靠前的名次，内心一惊，害怕下次保不住；名次下滑，又是一惊，陷入自我怀疑。得到是惊，失去也是惊，心神永远悬在外境之上，不得安宁，这就是宠辱若惊。</p>
+<p>荣辱本身没有力量，是我们主动把心神寄托在这些外在符号上，才被它牵动。</p>
+<p>接下来一句，是本章的枢纽：贵大患若身。</p>
+<p>这句话有两层读法，不能简单理解成“祸患来自身体”。</p>
+<p>第一层：世间一切重大忧患，我们要像看重自身一样去看见它；</p>
+<p>第二层更深：所有忧患落脚的载体，就是这个“身”。</p>
+<p>这里的身，不单单是血肉肉身。它是我们的分别之我、执念之我，是一套自带好恶、得失、荣辱感知的自我边界，对应杯子的杯壁——是阴成形的承载，是“有之以为利”，没有它，生命无法显化，但是我们很容易把这个“杯壁”当成全部的自己。</p>
+<p>吾所以有大患者，为吾有身；及吾无身，吾有何患？</p>
+<p>这一句最容易误解。</p>
+<p>无身，不是毁掉肉身、厌弃生命、自残弃世。</p>
+<p>用杯子的逻辑来讲：杯壁是身，不能打碎；所谓无身，是不再执着于杯壁这个边界，不再把“我”等同于这个有形的容器。</p>
+<p>不是去掉容器，而是不再把荣辱、分数、他人评价，全部捆绑在这个“我”之上。</p>
+<p>放到考试的例子：这个“身”，就是那个“我要优秀、我不能输、我必须名列前茅”的执念自我。</p>
+<p>不是不要学习、不要身体，而是放下这个执念：我的价值，不由一张试卷、一个名次定义。</p>
+<p>当不再紧紧抓着这个被外界评价的“我”，荣辱得失就找不到可以附着的落脚点，大患自然无从生根。</p>
+<p>忧患不是来自试卷，不是来自别人的眼光，是来自一个想要被肯定、害怕被否定的“我”。</p>
+<p>这里要区分两组概念，和第三章呼应：</p>
+<p>第三章讲，不要追逐外在的“可欲”，知无而向无，看见虚空的大用；</p>
+<p>本章讲，牵动你追逐可欲的根源，就是这个执着的“我身”。</p>
+<p>外在的贤、珍宝、名次是诱惑，而内在的“执我”，才是承接诱惑、生出慌乱的容器。</p>
+<p>杯壁（身）是必须的载体，但不能把心神全部凝固在杯壁上，中空的虚，才是冲气流通的地方。</p>
+<p>再看收尾两句，是本章的落脚点，也是贵身、爱身真正的内涵：</p>
+<p>故贵以身为天下，若可寄天下；爱以身为天下，若可托天下。</p>
+<p>很多人误读成：优先顾自己，自私才可以担当重任。完全相反。</p>
+<p>它的逻辑是这样的：</p>
+<p>一个人，先懂得珍重这个生命，懂得护持自己的身心，不拿虚名、荣辱、外界的评价来消耗、伤害自己；</p>
+<p>他体会过何为不被外境裹挟、何为不被宠辱撕裂，他才懂得：天下众生，同样有一个个这样的“身”，同样会被荣辱得失刺伤。</p>
+<p>只有先学会不以外物伤己，才不会用名望、功绩、标尺去压榨、伤害别人。</p>
+<p>这就是贵身、爱身。</p>
+<p>贵身，是珍重这个承载大道的容器，好好养护根基，对应实其腹、强其骨；</p>
+<p>不执身，是护住内心的虚空，不被荣辱填满，对应虚其心、弱其志。二者一体，不可拆分。</p>
+<p>回到学生的比喻：</p>
+<p>真正的贵身，是看重自己的身心状态，看重知识本身的消化、自我的反思成长，看重内在的安稳；</p>
+<p>而不是为了名次透支睡眠、否定自我、把全部情绪交给一张成绩单。</p>
+<p>当一个学习者，重心安放在自身成长，不被排名牵动，他的内在气机和顺，学习自然长久扎实。</p>
+<p>如果一个人为了外在的名次，可以无底线消耗自己，那么当他日后拥有更大的权力、更大的能力，他也会为了外在的名望，去消耗他人。这样的人，是不能托付重任的。</p>
+<p>本章同样藏着一个极易陷落的执念陷阱：</p>
+<p>不要把“贵身、爱身”变成新的抓取。</p>
+<p>如果心里时时想着：我要爱我、养护我、让我舒服、保全我，执着在“保养这个我”上面，这又变成了新的攀缘之欲。</p>
+<p>向外追逐荣辱是执，向内死死抓住“我要贵身”，同样是执。</p>
+<p>贵身，是顺其自然的护持，不是刻意的抓取；无身，是放下执念，不是厌弃生命。</p>
+<p>我们把十三章和第三章串联起来看完整的路径：</p>
+<p>第三章：看见外在可欲的陷阱，不尚贤、不见可欲，学习虚其心，看见无的大用；</p>
+<p>第十三章：向内溯源，找到所有纷乱的根源——执着的我身，明白宠辱都是依附在“我”之上的幻象；</p>
+<p>修行次序：先不追逐外相，再慢慢淡化对自我的执着；懂得珍重生命载体，又不被自我困住。</p>
+<p>有身而不执身，有容器而不困在容器之中，中空清虚，冲气自和。</p>
+<p>边界厘清</p>
+<ol type="1">
+<li><p>宠辱若惊：不是不能接受赞美和批评，是不让自我价值依附其上；</p></li>
+<li><p>有身：不是过错，身是承载大道的根基，是必须爱护的“杯壁”；</p></li>
+<li><p>无身：不是弃身、灭身，是破除“我相”的执念，不把荣辱捆绑在自我之上；</p></li>
+<li><p>贵以身为天下：不是利己优先，是先自护、自明，而后能体恤众生；</p></li>
+<li><p>贵身≠执身：爱惜肉身与本心，但是不执着这个“我”。</p></li>
+</ol>
+<p>收束金句</p>
+<p>宠辱皆外影，得失总惊惶；</p>
+<p>忧患由执我，根在此身藏。</p>
+<p>杯壁承一气，珍重莫轻伤；</p>
+<p>不缚荣辱相，中空纳天光。</p>
+<p>爱己知自重，方能恤四方；</p>
+<p>忘我离纷扰，天下可相托。根据这个补充第十三章内容，继续</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕他说：王弼《老子道德经注》。<br />
+〔三〕内证：参本书第三章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

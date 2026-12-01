@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十二章｜道生一，一生二</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch41.html" data-next="ch43.html"><h1 id="第四十二章道生一一生二">第四十二章｜道生一，一生二</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第八章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+道生一，一生二，二生三，三生万物。
+</p>
+<p align="center">
+万物负阴而抱阳，冲气以为和。
+</p>
+<hr />
+<h2 id="本章导读-41">本章导读</h2>
+<p>这一章只有两句，却是全书唯一一处把「生」的次序摆出来的地方：道、一、二、三、万物。</p>
+<p>第二章铺开了「二」——六组对偶如何相生；这一章说明「二」凭什么能生下去：两端之间必有一道被撑开的虚位，古人名之曰「三」。三不是第三样东西，是那个空。</p>
+<p>读这一章，要紧的不是记住五个数字，是记住那个空：它由两端撑开，靠不填满而存续，一旦填实，生发即止。第十一章讲车、器、室，讲的是同一件事落到器物上的样子。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>「二」凭什么能生下去：两端之间有被撑开的一道虚位，古人名之曰「三」。</p>
+<h2 id="本章原文-41">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+道生一，一生二，二生三，三生万物。万物负阴而抱阳，冲气以为和。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「冲气」，帛书作「中气」。一字之差，后世争了千余年：主「冲」者读作涌动激荡，主「中」者读作居中不偏。本书以为二字各见一面，非有是非——详见第五节。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>道生一，一生二，二生三，三生万物——三不是第三样东西，是两端之间那道被撑开的空。</td></tr>
+<tr class="even"><td>用</td><td>万物负阴而抱阳，冲气以为和（帛书作「中气」，两读各见一面，非有是非）。</td></tr>
+<tr class="odd"><td>落</td><td>那个空由两端撑开，靠不填满而存续；一旦填实，生发即止。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：「二」凭什么能生下去：因为中间留着一道虚位。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>一</strong></td><td>浑然未分</td><td>道生一，非数字一</td></tr>
+<tr class="even"><td><strong>二</strong></td><td>两端、对偶</td><td>一生二</td></tr>
+<tr class="odd"><td><strong>三</strong></td><td>两端撑开的虚位</td><td>二生三，非第三样东西</td></tr>
+<tr class="even"><td><strong>负</strong></td><td>背负</td><td>负阴</td></tr>
+<tr class="odd"><td><strong>抱</strong></td><td>环抱</td><td>抱阳</td></tr>
+<tr class="even"><td><strong>冲气</strong></td><td>帛书作「中气」，涌动与居中两读并存</td><td>以为和</td></tr>
+<tr class="odd"><td><strong>和</strong></td><td>相济而不相消</td><td>冲气以为和</td></tr>
+</tbody></table></div>
+<h2 id="一底层总图五个字一条生发链">一、底层总图：五个字，一条生发链</h2>
+<p>道，是第一章的「无名，天地之始」，是无极：无分际、无边界、无名字，一切潜能浑然而未显。如同一堆尚未上手的陶土，器壁与中空都还没有显出来。</p>
+<p><strong>道生一。</strong> 无极收敛，凝为太极：整全未分的一体，阴阳未判，有无不分。这是纯粹未标定的妙。</p>
+<p><strong>一生二。</strong> 太极一动，分出两仪：阴与阳，有与无。第二章列的六组——有无、难易、长短、高下、音声、前后，都是这一次分化的分身。</p>
+<p><strong>二生三。</strong> 两端相对而立，自然撑开中间那个位置。这个位置就是三。</p>
+<p><strong>三生万物。</strong> 阴的形质与阳的气化，依托中间这道虚位持续交互、震荡、耦合；配比不同、节律不同，遂显为万千物类。</p>
+<p>五字里最容易被读错的是「三」。它不是阴阳之外的第三样东西，也不在任何一处等着被发现——两端一立，它同时就有了；两端一并，它同时就没了。它是被「二」撑出来的那道空。</p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>阴</th>
+<th>阳</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>有；器壁、辐条、墙垣</td>
+<td>无；器之中空、室之内虚</td>
+</tr>
+<tr class="even">
+<td>形质、边界、徼</td>
+<td>气化、动能、妙</td>
+</tr>
+<tr class="odd">
+<td>「有之以为利」</td>
+<td>「无之以为用」</td>
+</tr>
+<tr class="even">
+<td>收敛、承载、可握</td>
+<td>流通、生发、不可抓</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表用的是中医那句老话作标尺：<strong>阴成形，阳化气</strong>。须先声明一句：易学惯例多以显为阳、以隐为阴，本书不取那一轴，取的是「形质／气化」这一轴，只作取景，不作本体判定。读者若觉别扭，把它当一副临时的量尺即可，量完可放下。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="42" data-stem="ch42-dao-sheng">
+<svg viewBox="0 0 380 594" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="道生一，一生二，二生三，三生万物" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="594" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 二 章 · 生 发</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">生发总图</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">三是被二撑出来的那道空，不是阴阳之外的第三样东西。</text>
+<rect x="20" y="104" width="40" height="34" fill="#E9DFCC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="40" y="127" font-size="14" fill="#2F2A24" text-anchor="middle">道</text>
+<text x="72" y="127" font-size="10" fill="#6E6459">无极 · 浑然未显</text>
+<line x1="66" y1="138" x2="66" y2="156" stroke="#6E6459" stroke-width="1.0" marker-end="url(#arr)"/>
+<rect x="20" y="160" width="40" height="34" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="40" y="183" font-size="14" fill="#2F2A24" text-anchor="middle">一</text>
+<text x="72" y="183" font-size="10" fill="#6E6459">太极 · 未判</text>
+<line x1="66" y1="194" x2="66" y2="212" stroke="#6E6459" stroke-width="1.0" marker-end="url(#arr)"/>
+<rect x="20" y="216" width="40" height="34" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="40" y="239" font-size="14" fill="#2F2A24" text-anchor="middle">二</text>
+<text x="72" y="239" font-size="10" fill="#6E6459">阴阳 · 有与无</text>
+<line x1="66" y1="250" x2="66" y2="268" stroke="#6E6459" stroke-width="1.0" marker-end="url(#arr)"/>
+<text x="20" y="282" font-size="10.5" fill="#2F2A24">二生三：两端一立，中间撑开一道位</text>
+<rect x="20" y="294" width="96" height="52" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="68" y="326" font-size="13" fill="#4A5C55" text-anchor="middle">阴</text>
+<rect x="264" y="294" width="96" height="52" fill="#FBF6EC" stroke="#E6D8C2"/>
+<text x="312" y="326" font-size="13" fill="#A2503B" text-anchor="middle">阳</text>
+<rect x="128" y="294" width="124" height="52" fill="#F2EADA" stroke="#C9B79A" stroke-dasharray="3 3"/>
+<text x="190" y="318" font-size="12" fill="#2F2A24" text-anchor="middle">三</text>
+<text x="190" y="336" font-size="9.5" fill="#8A7C69" text-anchor="middle">虚位 · 冲气</text>
+<line x1="190" y1="360" x2="190" y2="376" stroke="#6E6459" stroke-width="1.0" marker-end="url(#arr)"/>
+<rect x="20" y="378" width="340" height="58" fill="#FBF6EC" stroke="{LINE2}" stroke-width="1.0"/>
+<text x="30" y="400" font-size="11" fill="#2F2A24">三生万物：负阴而抱阳，冲气以为和。</text>
+<text x="30" y="420" font-size="9.5" fill="#6E6459">配比不同、节律不同，遂显为万千物类。</text>
+<text x="190" y="456" font-size="10" fill="#6E6459" text-anchor="middle">填实了那道空，生发即止——这是全书对「生」的唯一定义。</text>
+<line x1="20" y1="526" x2="360" y2="526" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="540" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="556" font-size="8.4" fill="#2F2A24">道生一，一生二，二生三，三生万物。</text>
+<text x="20" y="572" font-size="8.4" fill="#2F2A24">三是被二撑出来的那道空，不是阴阳之外的第三样东西。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、底层总图：五个字，一条生发链」</i><b>生发总图</b>读图一句：道生一，一生二，二生三，三生万物。</figcaption>
+</figure>
+<h2 id="二背景阴阳二气">二、背景：阴阳二气</h2>
+<p>「万物负阴而抱阳」，这句话有它的时代土壤。</p>
+<p>春秋谈阴阳，多指天地之气。《国语·周语上》记伯阳父论三川地震：「夫天地之气，不失其序；若过其序，民乱之也。阳伏而不能出，阴迫而不能蒸，于是有地震。」——阴阳是两种气，各有其位，各守其序；序一乱，灾就起。</p>
+<p>这是当时最通行的一套宇宙解释：气分阴阳，阴阳有常有变，变则有灾有祥。</p>
+<p>老子取的是这套语汇，但换了一个用法：他不讲阴阳失序会地震，他讲万物都负阴而抱阳——不是两种气在打架，是同一个物身上带着两面。接着一句「冲气以为和」：两面之间的那股流动，才成其为和。</p>
+<hr />
+<h2 id="三道生一无极凝为太极">三、道生一：无极凝为太极</h2>
+<p>「生」在这里不是母亲生子。道不是一尊神，一也不是道产下的物。生，是<strong>收敛</strong>：本来散满的可能性，收成一个尚未分判的整体。</p>
+<p>所以「一」不是数字里的第一个，是「未分」的另一个说法。未分，故无对；无对，故无争；无争，故无生死得失可谈。</p>
+<p>要紧的是：一已经在「有」里了。它虽未分判，却已是一个整体、一个可以被称为「这个」的东西。称得上「一」，就已有了一层最薄的边界。所以「道生一」这一步，是从不可说，走到勉强可说。</p>
+<hr />
+<h2 id="四一生二两仪即对偶">四、一生二：两仪即对偶</h2>
+<p>太极一动，一分为二。</p>
+<p>放到器物上看最清楚：陶土围成器壁，器壁就是阴——有形、有界、可握、可承载；器壁围出的中空，就是阳——无形、可容、可流、可生用。辐条与轮毂是阴，毂中之虚是阳；墙与门窗是阴，室内之虚是阳。</p>
+<p>第二章说，对偶本身不是冲突，只是自然分化出的边界；对立与纷争，是人执名、偏爱一端之后才长出来的。这一句在这里要再强调一遍：<strong>二不是问题，二是生发的条件。</strong> 没有二，就没有差；没有差，就没有流。</p>
+<hr />
+<h2 id="五二生三那道被撑开的虚位">五、二生三：那道被撑开的虚位</h2>
+<p>两端对峙，中间自然让出一道空。这道空，古人从三个角度看过它，各给了一个名字：</p>
+<div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:32.2%"><col style="width:37.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>观察角度</th>
+<th>本义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>盅</td>
+<td>形态</td>
+<td>《说文》「器虚也」，从皿中声——器皿中间那块空</td>
+</tr>
+<tr class="even">
+<td>中</td>
+<td>位置</td>
+<td>居两端之间，不偏阴、不偏阳的枢机位</td>
+</tr>
+<tr class="odd">
+<td>沖（冲）</td>
+<td>动态</td>
+<td>《说文》「涌摇也」，从水中声——虚中气机涌摇往来</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个实相，三个面：<strong>盅说它是空，中说它居中，沖说它在动。</strong></p>
+<p>这也解了那桩千年公案。帛书作「中气」，通行本作「冲气」：主「中」者看重那个不偏不倚的位置，主「冲」者看重那股往来不息的涌动。两面本是一体——不居中的空，涌不起来；不涌动的中，只是一块死地。所以本书两句都收：<strong>中言其位，冲言其动，盅言其体。</strong></p>
+<p>还有一层必须点明：三不在二之外，三由二撑开。器壁一围，中空即有；器壁一合，中空即灭。所以「三」不是被造出来的，是被让出来的。这一点，是理解全章的关键，也是理解「无为」的关键。</p>
+<hr />
+<h2 id="六三生万物阴成形阳化气">六、三生万物：阴成形，阳化气</h2>
+<p>有了那道虚位，阴的形质与阳的气化才能在其中交互。</p>
+<p>交互不是搅拌。是配比、是节律、是耦合：什么样的边界，配什么样的流动，出什么样的物。故万物不齐，不是谁高谁低，是配比不同。</p>
+<p>而每一个成形的物，都自带一副「阴＋阳」的内在结构——像一件陶器，同时有器壁的承载之利，与中空的运化之用。它有自己自在的边界、自在的名分、自在的演化节律：它是<strong>自在之有</strong>，不是谁的附属，也不是谁的作品。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="42" data-stem="ch42c-zheng-fan-he">
+<svg viewBox="0 0 380 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="分出去，又合回来；不是一条直线，是一条环" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="520" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 二 章 · 一 环</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">正 · 分 · 散 · 和</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">三不是第三样东西，是被二撑开的那道空。</text>
+<rect x="52" y="122" width="252" height="212" rx="26" fill="none" stroke="#E6D8C2" stroke-width="0.7"/>
+<rect x="56" y="130" width="96" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="104" y="147" font-size="8.0" fill="#2F2A24" text-anchor="middle">道</text>
+<text x="104" y="161" font-size="5.6" fill="#6E6459" text-anchor="middle">正 · 未分</text>
+<rect x="204" y="130" width="96" height="40" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="252" y="147" font-size="5.2" fill="#2F2A24" text-anchor="middle">一 · 二 · 三</text>
+<text x="252" y="161" font-size="5.6" fill="#6E6459" text-anchor="middle">分 · 撑开虚位</text>
+<rect x="204" y="286" width="96" height="40" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="252" y="303" font-size="8.0" fill="#2F2A24" text-anchor="middle">万物</text>
+<text x="252" y="317" font-size="5.6" fill="#6E6459" text-anchor="middle">散 · 配比不同</text>
+<rect x="56" y="286" width="96" height="40" fill="#F6E9E2" stroke="#D9B7A6" stroke-width="1.0"/>
+<text x="104" y="303" font-size="8.0" fill="#4A5C55" text-anchor="middle">和</text>
+<text x="104" y="317" font-size="5.6" fill="#6E6459" text-anchor="middle">动着不散</text>
+<line x1="156" y1="150" x2="196" y2="150" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M196,146 l7,4 l-7,4 z" fill="#2F2A24"/>
+<line x1="252" y1="176" x2="252" y2="280" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M248,280 l4,7 l4,-7 z" fill="#2F2A24"/>
+<line x1="198" y1="306" x2="160" y2="306" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M160,302 l-7,4 l7,4 z" fill="#2F2A24"/>
+<line x1="104" y1="280" x2="104" y2="180" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M100,180 l4,-7 l4,7 z" fill="#A2503B"/>
+<text x="116" y="222" font-size="5.2" fill="#A2503B">反</text>
+<text x="116" y="234" font-size="5.2" fill="#A2503B">者</text>
+<text x="116" y="246" font-size="5.2" fill="#A2503B">道</text>
+<text x="116" y="258" font-size="5.2" fill="#A2503B">之</text>
+<text x="116" y="270" font-size="5.2" fill="#A2503B">动</text>
+<text x="190" y="222" font-size="5.2" fill="#2F2A24" text-anchor="middle">虚位</text>
+<text x="190" y="238" font-size="5.6" fill="#6E6459" text-anchor="middle">盅·中·冲</text>
+<text x="190" y="256" font-size="5.2" fill="#A2503B" text-anchor="middle">三不是第三样东西</text>
+<rect x="20" y="352" width="340" height="48" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="368" font-size="5.2" fill="#2F2A24" text-anchor="middle">三生万物之后，还要「冲气以为和」：中间那道虚没被填实，环才接得上。</text>
+<text x="190" y="383" font-size="5.2" fill="#6E6459" text-anchor="middle">把虚填实叫「合」——外壳还在，环断了；容着虚叫「和」——路还通着。</text>
+<text x="190" y="396" font-size="5.2" fill="#4A5C55" text-anchor="middle">所以这条链不是直线往前，是分出去、又合回来。</text>
+<line x1="20" y1="414" x2="360" y2="414" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="428" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="444" font-size="8.4" fill="#2F2A24">三不是第三样东西，是被二撑开的那道空。</text>
+<text x="20" y="460" font-size="8.4" fill="#2F2A24">分出去，又合回来；不是一条直线，是一条环。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「六、三生万物：阴成形，阳化气」</i><b>正 · 分 · 散 · 和</b>读图一句：三不是第三样东西，是被二撑开的那道空。</figcaption>
+</figure>
+<h2 id="七万物负阴而抱阳冲气以为和">七、万物负阴而抱阳，冲气以为和</h2>
+<p>「负」是背在背上，「抱」是抱在怀里。一物之内，阴在背，阳在怀：形质在外撑着，气化在内转着。没有纯阴之物，也没有纯阳之物——纯阴则死，纯阳则散。</p>
+<p>器壁上看得最明白：壁是阴，负责托举承载；中空是阳，负责流通生用。二者一体共存，缺一不可。壁厚到把中空填实，器还在，用已亡。</p>
+<p><strong>「和」是什么。</strong> 阴守住成形的边界，阳保有流通的动能，二者互不吞并。靠的是中间那道虚位：正因它本身是虚、不固化、不占据，才容得下两端持续涌摇往来。这就是和——不是静止的均衡，是动着的不散。</p>
+<p><strong>「合」是什么。</strong> 用泥把器中空填满：外壳还在，形制还像，阳的流通场没了。抹去中间那道虚，消掉差异，强行归一，器就成了一个泥坨。有之利还在，无之用已绝。</p>
+<p>第二章说「音声相和」是全章的枢纽，到这里可以再说透一层：声音的形质与震动是阴，声音传播所依的那段空隙与动能是阳；各自守住本分、空隙通畅，才有乐章。把空隙消掉、把声音压成一种，寂灭即至。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+阴不可亡，阳不可闭；<br />
+亡则无托，闭则无生。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="42" data-stem="ch42b-he-yu-ge">
+<svg viewBox="0 0 380 566" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="和是动着的不散；合是抹去那道虚" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="566" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 二 章 · 和 合</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">和，不是合</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">壁厚到把中空填实，器还在，用已亡。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">万物负阴而抱阳，冲气以为和。</text>
+<text x="190" y="127" font-size="5.7" fill="#6E6459" text-anchor="middle">负是背在背上，抱是抱在怀里：一物之内，阴在背，阳在怀。</text>
+<text x="24" y="152" font-size="5.2" fill="#4A5C55">一 · 和：中间那道虚还空着</text>
+<circle cx="84" cy="214" r="46" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="84" cy="214" r="38" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="84" y="218" font-size="8.4" fill="#4A5C55" text-anchor="middle">阳</text>
+<path d="M70,228 a18,18 0 0 1 28,-24" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M96,200 l5,3 l-6,3" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M98,200 a18,18 0 0 1 -28,24" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<path d="M72,228 l-5,-3 l6,-3" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<text x="84" y="276" font-size="5.2" fill="#6E6459" text-anchor="middle">壁＝阴（背），腔＝阳（怀）</text>
+<text x="150" y="174" font-size="6.0" fill="#2F2A24">阴守住成形的边界，阳保有流通的动能，二者互不吞并。</text>
+<text x="150" y="192" font-size="6.0" fill="#2F2A24">靠的正是中间那道虚位：它不固化、不占据，</text>
+<text x="150" y="206" font-size="6.0" fill="#2F2A24">才容得下两端持续涌摇往来。</text>
+<text x="150" y="230" font-size="5.2" fill="#4A5C55">这就是和——</text>
+<text x="150" y="246" font-size="5.2" fill="#4A5C55">不是静止的均衡，是动着的不散。</text>
+<text x="24" y="302" font-size="5.2" fill="#A2503B">二 · 合：把虚位填实，强行归一</text>
+<circle cx="84" cy="364" r="46" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="84" cy="364" r="38" fill="#D9CBB2" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="54" y1="337" x2="114" y2="337" stroke="#A2503B" stroke-width="0.4" opacity="0.55"/>
+<line x1="54" y1="346" x2="114" y2="346" stroke="#A2503B" stroke-width="0.4" opacity="0.55"/>
+<line x1="54" y1="355" x2="114" y2="355" stroke="#A2503B" stroke-width="0.4" opacity="0.55"/>
+<line x1="54" y1="364" x2="114" y2="364" stroke="#A2503B" stroke-width="0.4" opacity="0.55"/>
+<line x1="54" y1="373" x2="114" y2="373" stroke="#A2503B" stroke-width="0.4" opacity="0.55"/>
+<line x1="54" y1="382" x2="114" y2="382" stroke="#A2503B" stroke-width="0.4" opacity="0.55"/>
+<line x1="54" y1="391" x2="114" y2="391" stroke="#A2503B" stroke-width="0.4" opacity="0.55"/>
+<text x="84" y="368" font-size="5.2" fill="#A2503B" text-anchor="middle">实</text>
+<text x="84" y="426" font-size="5.2" fill="#6E6459" text-anchor="middle">外壳还在，形制还像</text>
+<text x="150" y="324" font-size="6.0" fill="#2F2A24">用泥把中空填满：阳的流通场没了。</text>
+<text x="150" y="342" font-size="6.0" fill="#2F2A24">抹去那道虚、消掉差异、强行归一，器就成了泥坨。</text>
+<text x="150" y="356" font-size="6.0" fill="#6E6459">有之利还在，无之用已绝。</text>
+<text x="150" y="380" font-size="5.2" fill="#A2503B">合是消掉中间，</text>
+<text x="150" y="396" font-size="5.2" fill="#A2503B">和是容下中间。</text>
+<line x1="24" y1="430" x2="338" y2="430" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="440" width="340" height="46" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="458" font-size="5.2" fill="#2F2A24" text-anchor="middle">纯阴则死，纯阳则散；一物之内，形质在外撑着，气化在内转着。</text>
+<text x="190" y="472" font-size="5.2" fill="#6E6459" text-anchor="middle">抹去中间那道虚，器还在，用已亡。</text>
+<line x1="20" y1="500" x2="360" y2="500" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="514" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="530" font-size="8.4" fill="#2F2A24">纯阴则死，纯阳则散。</text>
+<text x="20" y="546" font-size="8.4" fill="#2F2A24">壁厚到把中空填实，器还在，用已亡。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、万物负阴而抱阳，冲气以为和」</i><b>和，不是合</b>读图一句：纯阴则死，纯阳则散。</figcaption>
+</figure>
+<h2 id="八放回全书主线">八、放回全书主线</h2>
+<ul>
+<li><strong>接第一章</strong>：道是无名之妙；一，是妙开始收敛；二，分出差与不差，遂有名相；三，是两者之间那道冲荡的玄门；万物，是一个个有名之徼。常无观妙，看的是阳的流通虚场；常有观徼，看的是阴的成形边界。同出而异名，谓之玄。</li>
+<li><strong>接第二章</strong>：第二章铺现象——对偶如何相生；本章揭枢纽——凭什么能一直相生，凭中间那道虚枢守得住。故「处无为之事」，本质就是守这道通道：不偏爱一端，不抹平差异，不落入「合」。而「生而不有」，正是可以助它显成自在之有（阴），却不去堵死它内在的冲虚流通（阳）。</li>
+<li><strong>接第十一章</strong>：有是阴，成形之界，提供依托之利；无是阳，中气冲气之场，提供运化之用。无壁之阴，阳无处安放；无中之阳，壁只是一块死泥。阴阳相依，不可偏废。</li>
+<li><strong>接认知</strong>：人天生偏阴——看重成果、框架、标准、名分，一层层加厚器壁，直到把中空填满。填满之后，相生的对偶转为对抗，最后只剩一个念头：把差异抹平，凑成一个「合」。这一路走下来，器还在，用已尽。</li>
+</ul>
+<hr />
+<h2 id="九儒道校准-7">九、儒道校准</h2>
+<p><strong>一、儒家的阴阳，多用于灾异与礼制。</strong> 阴阳失序则灾，阴阳得序则治；礼分男女、分内外、分尊卑，也常借阴阳立说。</p>
+<p><strong>二、老子把阴阳从「灾异解释」拉回「结构描述」。</strong> 不问阴阳乱不乱，问万物凭什么成其为万物：一物之中必有二面，二面之间有气流行，行则和。</p>
+<p><strong>三、「和」不是折中，是流动。</strong> 冲气以为和——不是各让一半，是有东西在两面之间来回，把两面连成一个活的整体。这一点，是老子对「阴阳」最独特的一次用法。</p>
+<p>一句收束：<strong>时人看阴阳，看的是天会不会降灾；老子看阴阳，看的是这一口气在不在流。</strong></p>
+<hr />
+<h2 id="十避坑要点-6">十、避坑要点</h2>
+<p><strong>境界上的三个坑</strong></p>
+<ol type="1">
+<li><strong>三是独立存在的第三种东西。</strong> 三不是物，是二撑开的居间虚枢；它没有自己的体，只有自己的位。</li>
+<li><strong>冲是冲撞、对抗。</strong> 沖本义是虚中涌摇，是阳的气化流通；争斗是人执名之后长出来的，不是冲气自带。</li>
+<li><strong>中气＝折中、两边各让一步。</strong> 折中是人为抹平差异，正落在「合」里；中气不抹差异，只守那道空。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="4" type="1">
+<li><strong>无就是什么都没有。</strong> 老子的无，是承载气化动能的阳场，依托有形之阴才显；不是孤立的空无。</li>
+<li><strong>只要虚、不要形。</strong> 阴主承载，阳主运化；没有器壁，虚场无处落脚。守住中气，不是不造器——是造器立阴之利，而不闭塞阳之流通。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+三不是第三样东西，是两端之间撑开的那道虚位。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+填实了，生发即止；留着空，才继续生。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+要记的不是五个数字，是中间那个空。</p>
+</blockquote>
+<h2 id="十一本章结语-6">十一、本章结语</h2>
+<p>这一章把话说到底了：<strong>生不是被造出来的，是被让出来的。</strong></p>
+<p>道让出一，一让出二，二让出三，三让出万物——每一次「生」，都是先让出一块空，才容得下一样东西长出来。所以老子讲生，从来不讲造；讲和，从来不讲同。</p>
+<p>守中气，不是把自己塞进两端之间做一个和事佬，是守住那块空，让阴照旧成形，阳照旧化气。器照做，界照立，只是不填满。</p>
+<hr />
+<h2 id="本章金句-41">本章金句</h2>
+<blockquote>
+<p>道凝而为一，分判为两疆。</p>
+<p>阴成其形利，阳运虚中堂。</p>
+<p>二相撑开处，三是流通场；中居能沖荡，阴阳自相和。</p>
+<p>莫把虚阳闭，莫将形质亡；器存通气在，生生永不荒。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>三是两端之间那道虚位。</td></tr>
+<tr class="even"><td>行</td><td>今天不把话说满，留一道缝。</td></tr>
+<tr class="odd"><td>归</td><td>留空，才继续生。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-41">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。</p>
+</blockquote>
+<p>帛书乙本：道生一，一生二，二生三，三生万物。万物负阴而抱阳，中气以为和。</p>
+<p>王弼通行本：道生一，一生二，二生三，三生万物。万物负阴而抱阳，冲气以为和。</p>
+<p>心法总锚</p>
+<p>本章是老子整套思想的生发总图。第十一章的车、陶器、房屋，是这套大道法则落到器物上的具象模型。</p>
+<p>第十一章点明：有之以为利，无之以为用。</p>
+<p>我们以中医“阴成形，阳化气”为标尺校准：有形的“有”属阴，是承载的形质；虚通的“无”属阳，是气化、动能、生发的场域。</p>
+<p>帛书写「中气」、通行本写「冲气」，再对照《说文》的「盅」，三者是同一个实相的三个观察角度：</p>
+<p>盅，是虚场本身；中，是居于阴阳两端之间不偏不倚的枢机位置；沖，是虚场之内气涌摇往来、震荡流通的动态。</p>
+<p>二，就是阴阳对偶；三，不是另外一个独立实体，是阴阳对峙自然撑开的居间虚通道。万物能够生生不息，核心不在于阴阳两端本身，而在于保全这个虚的通道，让阴阳共振相和，而不是强行抹平差异、归于单一的“合”。</p>
+<p>统一术语</p>
+<p>自在之有：势能收敛、划出边界、显化形质，有名，常有观徼；有之以为利，属阴，阴成形。</p>
+<p>执取之有：人心生出的执念，想要占有、填满、控制，把流通的虚场封死。</p>
+<p>无：无名、虚场、气化动能、妙；无之以为用，属阳，阳化气。</p>
+<p>和：阴的边界完整保全，阳的流通通道畅通，阴阳互相滋养、动态共振共生。</p>
+<p>合：抹除中间虚位，消去差异，强行同化归一，生机就此停滞。</p>
+<p>道生一</p>
+<p>道，就是第一章所说「无名，天地之始」，是无极。没有分际、没有边界、没有名相，是一切潜能浑然未显的本源。如同还没有被捏塑的陶土势能，器壁、中空都还没有显现。</p>
+<p>道生一：无极收敛，凝为太极，化为整全未分的一体潜能。阴阳未判，有无不分，没有相对的分别，是浑然纯粹的妙。</p>
+<p>一生二</p>
+<p>太极发动，分化出对偶两仪，也就是阴与阳、有与无。</p>
+<p>这就是第二章列举的有无、难易、长短、高下、音声、前后所有相对分际。</p>
+<p>放到器物模型理解：二，就是器壁、辐条、墙体，有形的边界，也就是有之以为利，为阴，阴成形；边界所围出来的中空虚场，是无、为阳，阳化气。</p>
+<p>对偶本身不是冲突，只是自然的分化边界；对立、纷争，是人执着名相、偏爱其中一端之后才产生的。</p>
+<p>二生三</p>
+<p>二，是阴阳两端：阴是有形质的边界，阳是虚通的气化场域。两端对峙，自然撑开中间的居间空位，这个空位就是三。</p>
+<p>对应第十一章「当其无」：陶土围成器壁，中空自然显现；轮毂做好框架，中间虚空才得以成型。</p>
+<p>结合字源理解：</p>
+<p>这个空位，从形态上叫盅，本义就是器虚；</p>
+<p>从位置上叫中，不偏阴、不偏阳，立于二者之间的枢机，也就是帛书的「中气」；</p>
+<p>从内部运化状态叫沖，虚中气息涌摇激荡、往来不息，也就是通行本的「冲气」。</p>
+<p>三，不是在阴阳之外新增的一物，是二相依相峙才撑出来的虚场通道。一旦把这个通道填满，三就消失，相生不息的生机也就断绝。</p>
+<p>三生万物</p>
+<p>阴的形质边界，依托居中这个虚枢通道，和阳的气化动能持续交互、震荡耦合；不同配比、不同节律的组合不断显化，生出万千物类。</p>
+<p>每一个万物，都自带「阴（有形之有）+阳（虚通之无）」的内在结构，就像一件陶器，同时具备器壁承载之利，与中空运化之用，都是独立的自在之有，自有边界、自有名分、自有演化节律。</p>
+<p>凡是显化成型的万物，天然背负阴、环抱阳，阴阳同在一物之中，不存在纯阴或者纯阳之物。</p>
+<p>对照器物：器壁为阴，是有、边界、徼；中空为阳，是无、虚场、妙。二者一体共存，缺一不可。</p>
+<p>器壁是收敛成形的质，负责托举承载；中空是气化流通的场，负责生发功用，完全契合中医核心：阴成形，阳化气。</p>
+<p>中气以为和：</p>
+<p>中气，就是居于阴阳之间的虚枢，不偏向任何一端；正因为它本身是虚，不固化、不占据，才能够容纳阴阳持续涌摇往来，也就是冲。</p>
+<p>阴守住成形的边界，阳保有流通的动能，二者互不吞并、互不消灭，依靠这个居间虚场交互共振、互相滋养，形成动态平衡，这就是老子所说的和。</p>
+<p>器物视角区分「和」与「合」：</p>
+<p>✅ 和：器壁（阴）维持边界，中空（阳）保持虚空流通，二者配合，可以盛物、承载功用。</p>
+<p>❌ 合：用泥土把陶器中空填满，有形外壳还在，但是阳的气化流通场消失，器物失去原本的功用。</p>
+<p>承接第二章「有无相生、音声相和」：音声的载体、震动的形质是阴；声音震荡传播的空隙、动能是阳。各自守住本分，空隙通畅，才有和谐的乐章；强行消去空间、固化成单一形态，生机寂灭。</p>
+<p>对接第一章：道是无名之妙；一，妙开始收敛；二，分化出徼（阴，有）、妙（阳，无），分别生出名相；三，就是阴阳之间居中冲荡的玄门；万物，即是一个个有名之徼。常无观妙，看见这个阳的流通虚场；常有观徼，看见阴的有形边界形迹。二者同出而异名，谓之玄。</p>
+<p>对接第二章：第二章铺陈对偶相生的现象，点出人执名取一端的弊病；本章揭示对偶相生的底层枢纽——必须守住中间的虚枢。圣人处无为之事，本质就是守护这个中气通道，不偏爱一端、不强行抹平差异、不落入「合」。生而不有，就是可以助缘万物显化自在之有（阴），但是不去侵占、堵死它内在的冲虚流通（阳），不用自我的名相强行改写它阴阳配比。</p>
+<p>对接第十一章：有是阴，成形边界，提供依托之利；无是阳，中气冲气的虚场，提供运化之用。没有器壁之阴，阳的虚场无处安放；没有中空之阳，器壁只是一块死寂的泥土。阴阳相依，不可偏废。</p>
+<p>人的本能，容易执着于「有」，执着阴：看重有形成果、框架、标准、名分，不断加固器壁，总想把中空的阳场填满。</p>
+<p>我们常常在阴阳二端里做取舍，追逐实有、抓取形质，忽略虚中的气化流通。一旦过度执阴，居中的虚枢就会闭塞，中气通道关闭，原本相生的对偶转为对抗，最后总想强行抹平差异，落入「合」。</p>
+<p>持守中气，不是人为折中、和稀泥，不是强行把阴阳调成均等静止；而是守住居间虚位，不站队、不抓取，让阴成形、阳化气，允许阴阳自然消长流转。</p>
+<p>无为，不是不去造器、不去建立边界；而是造器立阴之利，而不闭塞阳的流通。</p>
+<p>误区：三是独立存在的第三种物质</p>
+<p>纠正：三就是阴阳对峙撑开的居间虚枢，是冲气流通的通道，不是实体之物。</p>
+<p>误区：冲是冲撞、冲突对抗</p>
+<p>纠正：沖本义是虚中涌摇激荡，是阳的气化流通；争斗是人执名之后衍生出来的，不是冲气本身。</p>
+<p>误区：中气=折中、两边妥协</p>
+<p>纠正：折中是人为抹平差异，属于合；中气是保留阴的边界、保全阳的流通，只守护流通的空位。</p>
+<p>误区：无就是什么都没有</p>
+<p>纠正：老子的无，是承载气化动能的阳场，依托有形之阴而显现，不是孤立的空无。</p>
+<p>误区：只要虚、不要有形</p>
+<p>纠正：阴主承载，阳主运化；没有成形器壁，流通的虚场无从依托，有与无、阴与阳互相成就。</p>
+<p>收束金句</p>
+<p>道凝而为一，分判为两疆；</p>
+<p>阴成其形利，阳运虚中堂。</p>
+<p>二相撑开处，三是流通场；</p>
+<p>中居能沖荡，阴阳自相和。</p>
+<p>莫把虚阳闭，莫将形质亡；</p>
+<p>器存通气在，生生永不荒。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》（见第五节）。<br />
+〔三〕字书：许慎《说文解字》（见第五节）。<br />
+〔四〕内证：参本书第二章、第十一章、第一章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

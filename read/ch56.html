@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十六章｜知者不言</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch55.html" data-next="ch57.html"><h1 id="第五十六章知者不言">第五十六章｜知者不言</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第十三章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+知者不言，言者不知。
+</p>
+<p align="center">
+塞其兑，闭其门，挫其锐，解其纷，
+</p>
+<p align="center">
+和其光，同其尘，是谓玄同。
+</p>
+<p align="center">
+故不可得而亲，不可得而疏；
+</p>
+<p align="center">
+不可得而利，不可得而害；
+</p>
+<p align="center">
+不可得而贵，不可得而贱。
+</p>
+<p align="center">
+故为天下贵。
+</p>
+<hr />
+<h2 id="本章导读-55">本章导读</h2>
+<p>上一章摆了一个标本：一个还没长大的婴儿。</p>
+<p><strong>这一章讲一个长成了的人，长成之后是什么样。</strong></p>
+<p><strong>而这一章最要紧的四个字，本义全是具体的东西：</strong></p>
+<p><strong>「知」，《说文》「词也」——从口、从矢。一个字里有一张嘴，还有一支箭。</strong><br />
+<strong>「锐」，《说文》「芒也」——禾本科植物尖端那一根细刺。</strong><br />
+<strong>「纷」，《说文》「马尾韬也」——缠马尾的那个套子。</strong><br />
+<strong>「尘」，古作「塵」，「鹿行扬土也」——鹿跑过时扬起来的那层土。</strong></p>
+<p><strong>所以「挫其锐，解其纷」，不是磨掉脾气、化解纠纷：是磨掉那根尖，解开那个套。</strong></p>
+<p><strong>而「知者不言」这四个字，最妙的地方在于：老子用「知」这个字，说「知」的人不说话——而这个字本身，就带着一张嘴。</strong></p>
+<p>一句分辨：<strong>一个带嘴的字说不出口，一根草尖被磨平，一个套子被解开；这一章的三个动作，都落在很细的地方。</strong></p>
+<hr />
+<h2 id="本章章指-13">本章章指</h2>
+<p>真正体道的人，不会向外言说标榜；不断向外言说辨析的人，并未契入大道。收敛感官向外的通道，消解锋芒，解开纷乱的执念，涵敛光耀，混同尘俗，这就叫做玄同。达到玄同境界之后，不再会因为外缘而生亲近或疏远、得利或受害、尊贵或卑贱的分别取舍。正因为不落入一切二元价值的裹挟，所以为天下所贵。</p>
+<hr />
+<h2 id="本章原文-55">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+知者不言，言者不知。塞其兑，闭其门，挫其锐，解其纷，和其光，同其尘，是谓玄同。故不可得而亲，不可得而疏；不可得而利，不可得而害；不可得而贵，不可得而贱。故为天下贵。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：知者弗言，言者弗知。塞其㙂，闭其门，和其光，同其尘，坐其锐，解其纷，是谓玄同。故不可得而亲，亦不可得而疏；不可得而利，亦不可得而害；不可得而贵，亦不可得而贱。故为天下贵。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「弗言」「弗知」；「㙂」读为「兑」，与第五十二章同。「坐其锐」通行本作「挫其锐」，「坐」读为「挫」。帛书四句次序为「和光、同尘、挫锐、解纷」，通行本次序相反，义不相远。帛书六句皆有「亦」字，语势更缓。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>知者不言，言者不知：「知」从口从矢，这个字自带一张嘴。</td></tr>
+<tr class="even"><td>用</td><td>塞其兑、闭其门、挫其锐、解其纷、和其光、同其尘：同一只手的四道收。</td></tr>
+<tr class="odd"><td>落</td><td>故不可得而亲，不可得而疏；不可得而利，不可得而害；不可得而贵，不可得而贱。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：收到无可亲近、亦无可疏远，才是天下贵。</p>
+<h2 id="一位置五十五章给标本本章给成品">一、位置：五十五章给标本，本章给成品</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。</p>
+<p><strong>第五十五章那个婴儿，是「还没有分别」的样子。</strong></p>
+<p><strong>本章说的是「已经分别过、又把分别放下来」的样子。</strong></p>
+<p><strong>这两个样子看着像，来路完全不同：一个是还没长出来，一个是长出来之后解掉了。</strong></p>
+<p><strong>而老子在这里给这后一个样子起了个名字：玄同。</strong></p>
+<p>一句分辨：<strong>婴儿是没长分别，玄同是长过分别又解掉分别；看着一样，一个是空，一个是空过。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一句话全书两见">二、本章依托的社会背景：一句话，全书两见</h2>
+<p><strong>「挫其锐，解其纷，和其光，同其尘」这四句，全书出现两次。</strong></p>
+<p><strong>一次在第四章，讲道体：「道冲而用之或不盈……挫其锐，解其纷，和其光，同其尘。」</strong><br />
+<strong>一次在本章，讲人心。</strong></p>
+<p><strong>同一串话，两个用法：第四章说道本身没有锋芒，本章说人把锋芒磨掉。</strong></p>
+<p><strong>这是本书习惯的写法：一句话如果能用两处，就说明它在老子那里是一个成型的「式」——不是即兴的句子，是可以搬用的条目。</strong></p>
+<p><strong>而两处的差别也重要：第四章的四句，是形容「道是什么样」；本章的四句，是教「人怎么做到」。</strong></p>
+<p><strong>一个陈述，一个操作。</strong></p>
+<p><strong>二、「知」这个字的结构，值得看一眼。</strong></p>
+<p><strong>《说文》「知，词也」——从口、从矢。</strong></p>
+<p><strong>口是一张嘴，矢是一支箭。</strong></p>
+<p><strong>说一句话，像射一支箭：射出去了，中不中，不由射的人决定。</strong></p>
+<p><strong>而老子这一章第一句就说：知者不言。</strong></p>
+<p><strong>一个带着嘴和箭的字，被用来讲「不说话」——这不是文字游戏，这是他对「知」这个字的用法有意见。</strong></p>
+<p><strong>三、那个时代对「言」的警惕，不只老子一家。</strong></p>
+<p><strong>《易·系辞上》：「书不尽言，言不尽意。」</strong><br />
+<strong>《论语·学而》：「巧言令色，鲜矣仁。」</strong></p>
+<p><strong>同一条时代感受，三种写法。</strong></p>
+<p>一句分辨：<strong>同一串四句，第四章形容道，本章教人做；同一句话，一个陈述，一个操作。</strong></p>
+<hr />
+<h2 id="三核心词专释十一组一张表-2">三、核心词专释：十一组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>知</td>
+<td>「词也」，从口从矢</td>
+<td>体知，不是见闻</td>
+</tr>
+<tr class="even">
+<td>言</td>
+<td>词、辩</td>
+<td>符号与分别</td>
+</tr>
+<tr class="odd">
+<td>兑</td>
+<td>孔窍</td>
+<td>感官的出口</td>
+</tr>
+<tr class="even">
+<td>门</td>
+<td>两扇可开可闭</td>
+<td>心念的关口</td>
+</tr>
+<tr class="odd">
+<td>锐</td>
+<td>「芒也」，草尖</td>
+<td>那根尖</td>
+</tr>
+<tr class="even">
+<td>纷</td>
+<td>「马尾韬也」，套子</td>
+<td>那个缠</td>
+</tr>
+<tr class="odd">
+<td>光</td>
+<td>照物之用</td>
+<td>向外投的光</td>
+</tr>
+<tr class="even">
+<td>尘</td>
+<td>「鹿行扬土」</td>
+<td>尘俗这一层</td>
+</tr>
+<tr class="odd">
+<td>同</td>
+<td>「合会也」</td>
+<td>玄同的「同」不是合到一处</td>
+</tr>
+<tr class="even">
+<td>玄同</td>
+<td>玄，两股丝交织</td>
+<td>看不见接头的同</td>
+</tr>
+<tr class="odd">
+<td>贵</td>
+<td>「物不贱也」，价钱字</td>
+<td>天下自然重之</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「纷」和「同」两行。</strong></p>
+<p><strong>「纷」不是「乱」，是「套」：缠马尾的那个东西。所以「解其纷」不是把乱理清，是把缠放开。</strong></p>
+<p><strong>「同」，《说文》「合会也」——把东西合到一处；而玄同的「同」，恰恰不是合到一处。</strong></p>
+<p>一句分辨：<strong>「解纷」不是理顺，是松绑；「玄同」不是合到一处，是不再割。</strong></p>
+<hr />
+<h2 id="四知者不言言者不知这个知字自己带嘴">四、知者不言，言者不知：这个「知」字自己带嘴</h2>
+<p><strong>先说清「知」在这里指什么：不是见闻，不是学问，是第五十二章「见小曰明」、第五十五章「知和曰常」那种在身上跑通的知。</strong></p>
+<p><strong>这种知有一个特点：它没有边界。</strong></p>
+<p><strong>而「言」一定要有边界：一句话要说得清，就得把东西切开、命名、归类。</strong></p>
+<p><strong>所以不是「知道的人谦虚」，是「那种知放不进话里」。</strong></p>
+<p><strong>放不进的原因很具体：话是切的，那个知是不切的。</strong></p>
+<p><strong>第四十七章说「其出弥远，其知弥少」，讲的是同一个机制：你一开口辨析，就已经站在「子」那一层了。</strong></p>
+<p><strong>但这一句不是禁言。</strong></p>
+<p><strong>老子自己写了五千字；本章的规矩是「不以言为道」，不是「不许说话」。</strong></p>
+<p>一句分辨：<strong>话是切的，知是不切的；不是不肯说，是那个东西切不开。</strong></p>
+<hr />
+<h2 id="五塞其兑闭其门第五十二章的原话再搬一次">五、塞其兑，闭其门：第五十二章的原话，再搬一次</h2>
+<p><strong>这六个字，第五十二章一字不差地出现过。</strong></p>
+<p><strong>那里是「塞其兑，闭其门，终身不勤」。</strong></p>
+<p><strong>本章把它当起点，接上后面四句，成了一套完整的功夫。</strong></p>
+<p><strong>为什么同一句话要说两次？因为它是入口：</strong></p>
+<p><strong>第五章讲「兑」是口，是孔窍；「门」是两扇，可开可闭。</strong></p>
+<p><strong>孔窍是一个一个的，门是一整扇的。</strong></p>
+<p><strong>所以这套功夫分两层：先关那些一个一个的小口，再关那一整扇大门。</strong></p>
+<p><strong>塞是堵，闭是合——一个针对孔，一个针对门。</strong></p>
+<p>一句分辨：<strong>孔要一个个塞，门是一整扇闭；小口好堵，大门要合。</strong></p>
+<hr />
+<h2 id="六挫其锐磨掉的是草尖">六、挫其锐：磨掉的是草尖</h2>
+<p><strong>「锐」，《说文》「芒也」——芒是禾本科植物尖端那一根细刺。</strong></p>
+<p><strong>这个本义让「挫其锐」变得非常具体：</strong></p>
+<p><strong>不是「收敛脾气」，是把那根尖磨平。</strong></p>
+<p><strong>一根芒有什么用？它不伤人，它只是扎人。</strong></p>
+<p><strong>而人身上的「芒」，就是那点「我比你明白」的尖：不刺人，可一碰就扎。</strong></p>
+<p><strong>「挫」是磨，不是砍。</strong></p>
+<p><strong>砍是断，磨是平——断了的还会再长，磨平了才不扎。</strong></p>
+<p>一句分辨：<strong>锐是芒，不是刀；芒不伤人，只扎人；所以要磨，不要砍。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="56" data-stem="ch56a-yi-gen-mang">
+<svg viewBox="0 0 380 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="挫其锐：锐是芒，不是刀；芒不伤人，只扎人" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="600" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 六 章 · 芒</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根芒</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">挫其锐，解其纷。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「锐」，《说文》「芒也」——芒是禾本科植物尖端那一根细刺。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">它不伤人，它只是扎人；人身上的芒，就是那点「我比你明白」的尖。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、没磨过：尖还在，一碰就扎</text>
+<line x1="38" y1="266" x2="130" y2="266" stroke="#2F2A24" stroke-width="1"/>
+<path d="M50,266 C66,240 76,226 84,216" fill="none" stroke="#4A5C55" stroke-width="2.8"/>
+<line x1="84" y1="216" x2="112" y2="198" stroke="#A2503B" stroke-width="1.3"/>
+<circle cx="122" cy="194" r="5.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="126" y1="192" x2="162" y2="204" stroke="#2F2A24" stroke-width="1.6"/>
+<text x="128" y="184" font-size="4.8" fill="#A2503B">一碰就扎</text>
+<text x="44" y="278" font-size="4.5" fill="#6E6459">芒：草尖上那一根细刺</text>
+<text x="24" y="294" font-size="5.2" fill="#4A5C55">二、磨过：尖磨平了，才不扎</text>
+<line x1="38" y1="414" x2="130" y2="414" stroke="#2F2A24" stroke-width="1"/>
+<path d="M50,414 C66,388 76,374 84,364" fill="none" stroke="#4A5C55" stroke-width="2.8"/>
+<line x1="84" y1="364" x2="106" y2="350" stroke="#A2503B" stroke-width="1.3"/>
+<line x1="102" y1="347" x2="112" y2="350" stroke="#A2503B" stroke-width="2.2"/>
+<line x1="106" y1="350" x2="116" y2="343" stroke="#A2503B" stroke-width="0.4" stroke-dasharray="3 3"/>
+<circle cx="124" cy="340" r="5.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="130" y1="334" x2="168" y2="324" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="140" y="318" font-size="4.8" fill="#4A5C55">滑过去</text>
+<text x="40" y="426" font-size="4.5" fill="#6E6459">虚线：原来那根尖</text>
+<text x="24" y="454" font-size="5.2" fill="#2F2A24">「挫」是磨，不是砍——砍是断，磨是平；断了的还会再长，磨平了才不扎。</text>
+<text x="24" y="470" font-size="5.2" fill="#2F2A24">而人身上那根芒，多半长在「我比你明白」这句话上。</text>
+<text x="24" y="486" font-size="5.2" fill="#4A5C55">它不刺人，可一碰就扎；扎的不是对方，是那点不肯放的明白。</text>
+<line x1="24" y1="504" x2="338" y2="504" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="512" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="528" font-size="6.0" fill="#2F2A24" text-anchor="middle">锐是芒，不是刀；芒不伤人，只扎人；</text>
+<text x="190" y="540" font-size="6.0" fill="#4A5C55" text-anchor="middle">所以要磨，不要砍。</text>
+<line x1="20" y1="566" x2="360" y2="566" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="580" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="596" font-size="8.4" fill="#2F2A24">锐是芒，不是刀；芒不伤人，只扎人；所以要磨，不要砍。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「六、挫其锐：磨掉的是草尖」</i><b>一根芒</b>读图一句：锐是芒，不是刀；芒不伤人，只扎人；所以要磨，不要砍。</figcaption>
+</figure>
+<h2 id="七解其纷解开的是那个缠马尾的套">七、解其纷：解开的是那个缠马尾的套</h2>
+<p><strong>「纷」，《说文》「马尾韬也」——韬是套子，缠在马尾上，防止跑起来乱甩。</strong></p>
+<p><strong>所以「纷」的本义不是「乱」，是「用来对付乱的那个东西」。</strong></p>
+<p><strong>这一层很妙：</strong></p>
+<p><strong>人的心里有没有「纷」？有，而且往往不是乱本身，是那些「用来管住乱」的东西。</strong></p>
+<p><strong>一套规矩、一句座右铭、一个「我一向如此」——都是为了不让自己乱，才缠上去的。</strong></p>
+<p><strong>而缠久了，它就长在尾巴上了。</strong></p>
+<p><strong>所以「解其纷」不是把乱理顺，是把缠放开。</strong></p>
+<p><strong>放了，尾巴会甩一阵；甩过之后，它自己会顺。</strong></p>
+<p>一句分辨：<strong>纷是套，不是乱；乱能理，套只能解。</strong></p>
+<hr />
+<h2 id="八和其光同其尘光往里收人往下走">八、和其光，同其尘：光往里收，人往下走</h2>
+<p><strong>「和其光」：光是照东西的，明是那个照本身（第五十二章分过家）。</strong></p>
+<p><strong>和，是把光调柔：不是熄灭，是不刺眼。</strong></p>
+<p><strong>灯还是亮的，只是不拿它照人脸。</strong></p>
+<p><strong>「同其尘」：塵，「鹿行扬土也」——鹿跑过，扬起一层土。</strong></p>
+<p><strong>这一层土是最低的地方，谁都踩在脚下。</strong></p>
+<p><strong>所以「同其尘」不是「混在脏地方」，是「站到那一层去」：不站高处，不隔开。</strong></p>
+<p><strong>一个往里收（光），一个往下走（尘）。</strong></p>
+<p><strong>这两句合起来，就是这一章的方向：不往上，不往外。</strong></p>
+<p>一句分辨：<strong>光是往里收，尘是往下走；这一章的方向，一直不朝上。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="56" data-stem="ch56b-yi-ge-tao">
+<svg viewBox="0 0 380 676" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="解其纷：纷是马尾韬，是那个套子，不是那团乱" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="676" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 六 章 · 套</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一个套</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">解其纷，和其光，同其尘。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「纷」，《说文》「马尾韬也」——韬是套子，缠在马尾上，防它跑起来乱甩。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以纷的本义不是「乱」，是「用来对付乱的那个东西」。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、缠着：为了不乱，先缠上一个套</text>
+<path d="M143.5,176 C143.5,214 142.0,246 142.0,284" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M146.1,176 C146.1,214 145.2,246 145.2,284" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M148.7,176 C148.7,214 148.4,246 148.4,284" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M151.3,176 C151.3,214 151.6,246 151.6,284" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M153.9,176 C153.9,214 154.8,246 154.8,284" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M156.5,176 C156.5,214 158.0,246 158.0,284" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="120" y="221" width="60" height="18" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="120" y1="221" x2="118" y2="216" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="180" y1="221" x2="182" y2="216" stroke="#A2503B" stroke-width="0.8"/>
+<text x="206" y="224" font-size="4.8" fill="#A2503B">套：缠住了，尾巴不敢甩</text>
+<text x="206" y="236" font-size="4.5" fill="#6E6459">缠久了，它就长在尾巴上</text>
+<text x="150" y="300" font-size="4.6" fill="#6E6459" text-anchor="middle">一套规矩、一句座右铭、一个「我一向如此」</text>
+<text x="24" y="322" font-size="5.2" fill="#4A5C55">二、解开：放开那个缠，让它自己顺</text>
+<path d="M143.5,352 C143.5,390 90.0,422 90.0,460" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M146.1,352 C146.1,390 114.0,422 114.0,460" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M148.7,352 C148.7,390 138.0,422 138.0,460" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M151.3,352 C151.3,390 162.0,422 162.0,460" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M153.9,352 C153.9,390 186.0,422 186.0,460" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M156.5,352 C156.5,390 210.0,422 210.0,460" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M92,404 C96,394 106,392 112,400" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<path d="M208,404 C204,394 194,392 188,400" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<text x="94" y="362" font-size="4.8" fill="#4A5C55" text-anchor="end">套松脱了</text>
+<text x="206" y="424" font-size="4.8" fill="#4A5C55">尾巴会甩一阵</text>
+<text x="206" y="436" font-size="4.5" fill="#6E6459">甩过之后，它自己会顺</text>
+<text x="150" y="476" font-size="4.8" fill="#4A5C55" text-anchor="middle">解：不是理顺，是松绑</text>
+<text x="24" y="498" font-size="5.2" fill="#2F2A24">「纷」是套，不是乱；乱能理，套只能解。</text>
+<text x="24" y="514" font-size="5.2" fill="#2F2A24">人心里那些「为了不让自己乱」的规矩，缠久了，就是新的乱。</text>
+<text x="24" y="530" font-size="5.2" fill="#4A5C55">放了，尾巴会甩一阵；甩过之后，它自己会顺。</text>
+<line x1="24" y1="548" x2="338" y2="548" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="556" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="572" font-size="6.0" fill="#2F2A24" text-anchor="middle">纷是套，不是乱；</text>
+<text x="190" y="584" font-size="6.0" fill="#4A5C55" text-anchor="middle">乱能理，套只能解。</text>
+<line x1="20" y1="610" x2="360" y2="610" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="624" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="640" font-size="8.4" fill="#2F2A24">纷是套，不是乱；乱能理，套只能解。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、和其光，同其尘：光往里收，人往下走」</i><b>一个套</b>读图一句：纷是套，不是乱；乱能理，套只能解。</figcaption>
+</figure>
+<h2 id="九是谓玄同这个同不是合到一处">九、是谓玄同：这个「同」不是合到一处</h2>
+<p><strong>「同」，《说文》「合会也」——把东西合到一处。</strong></p>
+<p><strong>而「玄同」的「同」，恰恰不是合到一处。</strong></p>
+<p><strong>「玄」，本书立过：两股丝交织，看不见接头的那根绳。</strong></p>
+<p><strong>所以「玄同」不是「大家都一样」，是「接起来了，可看不出接在哪儿」。</strong></p>
+<p><strong>这个区别极要紧：</strong></p>
+<p><strong>「一样」是把差异抹平；「玄同」是差异还在，可它们之间有绳子连着。</strong></p>
+<p><strong>抹平的动作里有一个「我」在动手；连着的地方没有那只手。</strong></p>
+<p>一句分辨：<strong>「一样」是抹平，「玄同」是接上；抹平要一只手，接上不用手。</strong></p>
+<hr />
+<h2 id="十六组二元亲疏利害贵贱">十、六组二元：亲疏、利害、贵贱</h2>
+<p><strong>这三句六组，是世人最核心的六把尺：</strong></p>
+<p><strong>亲与疏，是关系上的远近；利与害，是得失上的进出；贵与贱，是价钱上的高低。</strong></p>
+<p><strong>三组全都建立在一个前提上：有一个「我」在中间。</strong></p>
+<p><strong>合我意则亲、则利、则贵；逆我意则疏、则害、则贱。</strong></p>
+<p><strong>而「不可得而」这四个字，说的是：拿不到。</strong></p>
+<p><strong>不是他没有亲疏，是那六把尺在他身上找不到落脚的地方。</strong></p>
+<p><strong>第五十四章讲「以身观身」，讲的是同一个姿态：如实照，不加己意。</strong></p>
+<p>一句分辨：<strong>六把尺都要一个「我」在中间才量得动；中间空了，尺就落不下来。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="56" data-stem="ch56c-liu-ba-chi">
+<svg viewBox="0 0 380 588" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不可得而亲……不可得而贱：六把尺都要一个「我」在中间才量得动" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="588" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 六 章 · 尺</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">六把尺</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是谓玄同……故为天下贵。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">亲疏、利害、贵贱，是世人最核心的六把尺；三组都建立在一个前提上：有一个「我」在中间。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「不可得而」四个字，说的是：拿不到——那六把尺，在他身上找不到落脚的地方。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">六把尺朝中间伸，中间那个位置空了</text>
+<circle cx="190" cy="296" r="30" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="190" y="300" font-size="5.2" fill="#A2503B" text-anchor="middle">空</text>
+<line x1="190.0" y1="262.0" x2="190.0" y2="218.0" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="190.0" y1="262.0" x2="190.0" y2="218.0" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<text x="190.0" y="205.0" font-size="5.2" fill="#2F2A24" text-anchor="middle">亲</text>
+<line x1="219.4" y1="279.0" x2="257.5" y2="257.0" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="219.4" y1="279.0" x2="257.5" y2="257.0" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<text x="271.4" y="252.0" font-size="5.2" fill="#2F2A24" text-anchor="middle">利</text>
+<line x1="219.4" y1="313.0" x2="257.5" y2="335.0" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="219.4" y1="313.0" x2="257.5" y2="335.0" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<text x="271.4" y="346.0" font-size="5.2" fill="#2F2A24" text-anchor="middle">贵</text>
+<line x1="190.0" y1="330.0" x2="190.0" y2="374.0" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="190.0" y1="330.0" x2="190.0" y2="374.0" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<text x="190.0" y="393.0" font-size="5.2" fill="#2F2A24" text-anchor="middle">害</text>
+<line x1="160.6" y1="313.0" x2="122.5" y2="335.0" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="160.6" y1="313.0" x2="122.5" y2="335.0" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<text x="108.6" y="346.0" font-size="5.2" fill="#2F2A24" text-anchor="middle">疏</text>
+<line x1="160.6" y1="279.0" x2="122.5" y2="257.0" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="160.6" y1="279.0" x2="122.5" y2="257.0" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="2 3"/>
+<text x="108.6" y="252.0" font-size="5.2" fill="#2F2A24" text-anchor="middle">贱</text>
+<text x="190" y="408" font-size="4.8" fill="#4A5C55" text-anchor="middle">尺都悬在外面：落不下来</text>
+<text x="24" y="424" font-size="5.0" fill="#2F2A24">合我意则亲、则利、则贵；逆我意则疏、则害、则贱——尺一动，都要那个「我」在中间。</text>
+<text x="24" y="440" font-size="5.2" fill="#2F2A24">不是他没有亲疏，是那六把尺在他身上找不到落脚的地方。</text>
+<text x="24" y="456" font-size="5.0" fill="#4A5C55">「玄同」也不是大家都一样：一样是抹平，玄同是接上而看不出接头。</text>
+<line x1="24" y1="474" x2="338" y2="474" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="482" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="498" font-size="6.0" fill="#2F2A24" text-anchor="middle">六把尺都要一个「我」在中间才量得动；</text>
+<text x="190" y="510" font-size="6.0" fill="#4A5C55" text-anchor="middle">中间空了，尺就落不下来。</text>
+<line x1="20" y1="536" x2="360" y2="536" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="550" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="566" font-size="8.4" fill="#2F2A24">六把尺都要一个「我」在中间才量得动；中间空了，尺就落不下来。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、六组二元：亲疏、利害、贵贱」</i><b>六把尺</b>读图一句：六把尺都要一个「我」在中间才量得动；中间空了，尺就落不下来。</figcaption>
+</figure>
+<h2 id="十一故为天下贵这个贵是价钱字">十一、故为天下贵：这个「贵」是价钱字</h2>
+<p><strong>「贵」，《说文》「物不贱也」——从贝。贝是钱。</strong></p>
+<p><strong>所以「贵」本义是「价钱高」，不是「地位高」。</strong></p>
+<p><strong>这个本义把末句救回来了：</strong></p>
+<p><strong>「为天下贵」不是「天下人尊他为贵」，是「在天下那里，他价高」。</strong></p>
+<p><strong>而价钱这个东西，是别人给的，不是自己标的。</strong></p>
+<p><strong>第五十三章的盗夸，是自己给自己标价：带利剑、服文采、财货有余——标得越高，越空。</strong></p>
+<p><strong>本章这个「贵」，是不标价而得价。</strong></p>
+<p>一句分辨：<strong>贵是价钱，价钱别人给；自己标的那叫夸。</strong></p>
+<hr />
+<h2 id="十二专题对位本章与第五十二五十五四十七二十八五十三五十一章的六条接线">十二、专题对位：本章与第五十二、五十五、四十七、二十八、五十三、五十一章的六条接线</h2>
+<p><strong>一、与第五十二章：同一句话，两个层次。</strong></p>
+<p><strong>「塞其兑，闭其门」是同一句；第五十二章用它守母，本章用它起手。</strong></p>
+<p><strong>守母是根，玄同是守母之后自然展开的那片心地。</strong></p>
+<p><strong>二、与第五十五章：先天与后天。</strong></p>
+<p><strong>赤子是还没长分别；玄同是长过分别又解掉。</strong></p>
+<p><strong>一个是空的，一个是空过的；空过的那一个，才稳。</strong></p>
+<p><strong>三、与第四十七章：玄同是「不出户」的心地条件。</strong></p>
+<p><strong>心里满是亲疏利害，出不出门都看不见天下。</strong></p>
+<p><strong>四、与第二十八章：一条路的两段。</strong></p>
+<p><strong>知雄守雌，是在两端里选一端；玄同，是不再选。</strong></p>
+<p><strong>可这条路的次序不能倒：没守过雌的人谈玄同，多半是没站住就松手。</strong></p>
+<p><strong>五、与第五十三章：两个方向的光。</strong></p>
+<p><strong>盗夸是把光打出去照别人；本章是把光收回来。</strong></p>
+<p><strong>六、与第五十一章：玄德在心念上的样子。</strong></p>
+<p><strong>玄德讲「生而不有，长而不宰」；玄同讲「不亲不疏，不利不害」。</strong></p>
+<p><strong>一个讲做事，一个讲起念；同一件事的两面。</strong></p>
+<p>一句分辨：<strong>第五十二章给门，第五十五章给先天，第四十七章给眼睛，第二十八章给路，第五十三章给反面，第五十一章给底；本章把六样收到一处。</strong></p>
+<hr />
+<h2 id="十三模型对位一根芒一个套一盏不照脸的灯">十三、模型对位：一根芒、一个套、一盏不照脸的灯</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、芒那一层：那根尖。</strong></p>
+<p><strong>尖在，人就一直在「我比你明白」的位置上。磨平了，那个位置就没了。</strong></p>
+<p><strong>二、套那一层：那个缠。</strong></p>
+<p><strong>缠是为了不乱，可缠久了就成了新的乱。解开，尾巴会甩一阵。</strong></p>
+<p><strong>三、灯那一层：那盏不照脸的灯。</strong></p>
+<p><strong>灯还亮着，只是不往人脸上打。打出去是照，收回来还是亮。</strong></p>
+<p>一句分辨：<strong>磨掉那根尖，解开那个套，把灯挪开一点；本章的功夫，就这三下。</strong></p>
+<hr />
+<h2 id="十四与第二十至五十五章的闭环">十四、与第二十至五十五章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>动作</th>
+<th>其字</th>
+<th>其所去</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>塞兑</td>
+<td>孔窍</td>
+<td>一个个小口</td>
+</tr>
+<tr class="even">
+<td>闭门</td>
+<td>两扇</td>
+<td>那一整扇</td>
+</tr>
+<tr class="odd">
+<td>挫锐</td>
+<td>芒</td>
+<td>那根尖</td>
+</tr>
+<tr class="even">
+<td>解纷</td>
+<td>马尾韬</td>
+<td>那个缠</td>
+</tr>
+<tr class="odd">
+<td>和光</td>
+<td>照</td>
+<td>刺出去</td>
+</tr>
+<tr class="even">
+<td>同尘</td>
+<td>鹿行扬土</td>
+<td>站高处</td>
+</tr>
+<tr class="odd">
+<td>玄同</td>
+<td>两股丝</td>
+<td>看得见的接头</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母，归明袭常。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔，立律兜怀。<br />
+第五十五章：含德之厚，标本赤子。</p>
+<p>本章：<strong>「知」从口从矢，「锐」是芒，「纷」是马尾韬，「尘」是鹿行扬土；一根尖、一个套、一盏不照脸的灯。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·言者</td>
+<td>一有体会就要讲，讲完更确信；一年下来话越来越多，明白越来越少</td>
+</tr>
+<tr class="even">
+<td>治流·有锐</td>
+<td>事事要显出高明，一句话里必有一处压倒对方；位子越高，人越远</td>
+</tr>
+<tr class="odd">
+<td>体道·玄同</td>
+<td>想说的那件事，等三天，多半就不必说了；说了也只说事，不说「我早说过」</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-7">十五、儒道校准</h2>
+<p><strong>一、儒家在这件事上也有一句话，几乎撞上。</strong></p>
+<p><strong>《易·系辞上》「书不尽言，言不尽意」——书装不下言，言装不下意。</strong></p>
+<p><strong>这一句与「知者不言」是同一个观察。</strong></p>
+<p><strong>二、分歧不在要不要说，在「说了之后做什么」。</strong></p>
+<p><strong>儒家知道言不尽意，所以立象：用卦象、用礼、用诗，绕过去。</strong><br />
+<strong>老子知道言不尽意，所以住口：不再绕，就地放下。</strong></p>
+<p><strong>一个另造一套符号，一个连符号也放下。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家「好辩」。</strong></p>
+<p><strong>《论语·学而》「巧言令色，鲜矣仁」——儒家对巧言的警惕，比老子只多不少。</strong></p>
+<p><strong>差别是：儒家要在世上做事，事必须说清；老子不必做事，所以可以不说。</strong></p>
+<p>一句收束：<strong>儒家绕道走，老子就地坐；一个有地方要去，一个哪儿也不去。</strong></p>
+<hr />
+<h2 id="十六避坑要点-7">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把「知者不言」读成「不许说话」。</strong> 老子自己写了五千字；<strong>规矩是「不以言为道」，不是禁言。</strong></li>
+<li><strong>把「知」读成见闻学问。</strong> 这里的「知」是<strong>在身上跑通的那种知</strong>，没有边界，所以切不进话里。</li>
+<li><strong>把「挫其锐」读成「收敛脾气」。</strong> 「锐」训「芒」，是<strong>草尖那根细刺</strong>；磨平它，不是砍断它。</li>
+<li><strong>把「解其纷」读成「理顺纠纷」。</strong> 「纷」训「马尾韬」，是<strong>套子</strong>；要解的是那个缠，不是那团乱。</li>
+<li><strong>把「和其光」读成「熄灭光芒」。</strong> 是<strong>灯还亮着，只是不往人脸上打</strong>。</li>
+<li><strong>把「同其尘」读成「变得庸俗」。</strong> 「尘」是鹿跑过扬起的那层土——<strong>站到最低那一层去，不是脏，是不站高处。</strong></li>
+<li><strong>把「玄同」读成「大家都一样」。</strong> 「同」训「合会」，而玄同<strong>不是合到一处，是接上而看不出接头。</strong></li>
+<li><strong>把「不可得而亲」读成「他没有亲疏」。</strong> 是<strong>那六把尺在他身上找不到落脚处</strong>。</li>
+<li><strong>把「为天下贵」读成「天下人尊他」。</strong> 「贵」是价钱字——<strong>价是别人给的，不是自己标的。</strong></li>
+<li><strong>把这一章读成「什么都不做」。</strong> 这一章有六个动作：塞、闭、挫、解、和、同——<strong>全是动作，只是都不朝外。</strong></li>
+</ol>
+<hr />
+<h2 id="十七本章结语-7">十七、本章结语</h2>
+<p>这一章是全书「收口」的第一道。</p>
+<p><strong>前面五十五章把该讲的讲完：道怎么动、人怎么退、事怎么少、身怎么养。</strong></p>
+<p><strong>本章讲最后一件：把心口上那些东西磨掉。</strong></p>
+<p><strong>磨的是那根芒，解的是那个套，收的是那盏灯。</strong></p>
+<p><strong>三样都做完，剩下的是一个「同」——不是大家都一样，是接上了，看不出接头。</strong></p>
+<p>一句收束：<strong>这一章不教人说什么，教人心口上那点东西怎么磨掉。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+知者不言：这张嘴自带一支箭，先收箭，再开口。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+挫其锐，解其纷：磨掉那根尖，解开那个套。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+和光同尘：光不必刺人，尘不必嫌。</p>
+</blockquote>
+<h2 id="本章金句-55">本章金句</h2>
+<blockquote>
+<p>一个带嘴的字说不出口，一根草尖被磨平，一个套子被解开；这一章的三个动作，都落在很细的地方。</p>
+</blockquote>
+<blockquote>
+<p>婴儿是没长分别，玄同是长过分别又解掉分别；看着一样，一个是空，一个是空过。</p>
+</blockquote>
+<blockquote>
+<p>同一串四句，第四章形容道，本章教人做；同一句话，一个陈述，一个操作。</p>
+</blockquote>
+<blockquote>
+<p>话是切的，知是不切的；不是不肯说，是那个东西切不开。</p>
+</blockquote>
+<blockquote>
+<p>孔要一个个塞，门是一整扇闭；小口好堵，大门要合。</p>
+</blockquote>
+<blockquote>
+<p>锐是芒，不是刀；芒不伤人，只扎人；所以要磨，不要砍。</p>
+</blockquote>
+<blockquote>
+<p>纷是套，不是乱；乱能理，套只能解。</p>
+</blockquote>
+<blockquote>
+<p>光是往里收，尘是往下走；这一章的方向，一直不朝上。</p>
+</blockquote>
+<blockquote>
+<p>「一样」是抹平，「玄同」是接上；抹平要一只手，接上不用手。</p>
+</blockquote>
+<blockquote>
+<p>六把尺都要一个「我」在中间才量得动；中间空了，尺就落不下来。</p>
+</blockquote>
+<blockquote>
+<p>贵是价钱，价钱别人给；自己标的那叫夸。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>收到无可亲近，也无可疏远。</td></tr>
+<tr class="even"><td>行</td><td>今天不表态一次。</td></tr>
+<tr class="odd"><td>归</td><td>玄同，才是天下贵。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-55">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>五十五章以赤子为喻，写含德之人内在精和、不造作增益的生命状态；</p>
+<p>第五十六章承接赤子之德，向内收摄、消融分别边界，抵达玄同。</p>
+<p>本章开篇即勘破语言认知的局限：真正契入大道的体知，无法依靠言语向外传递；凡是落在言语、概念、分别里的表达，都已经落在“子”的层面，不是母的本真。</p>
+<p>“塞兑闭门”直接呼应五十二章，再配上挫锐、解纷、和光、同尘，一套完整的调心功夫，最终消融亲疏、利害、贵贱所有二元对立，进入玄同。玄同，不是混同万物、抹杀差异，是不执取对立边界，不被二元牵动，是超越知雄守雌的对待之法，直入本源的境界。</p>
+<p>真正体道的人，不会向外言说标榜；不断向外言说辨析的人，并未契入大道。</p>
+<p>收敛感官向外的通道，消解锋芒，解开纷乱的执念，涵敛光耀，混同尘俗，这就叫做玄同。</p>
+<p>达到玄同境界之后，不再会因为外缘而生亲近或疏远、得利或受害、尊贵或卑贱的分别取舍。正因为不落入一切二元价值的裹挟，所以为天下所贵。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>知者不言，言者不知</p>
+<p>这里的“知”，不是书本见闻之知，是五十二章“见小曰明”、五十五章“知和曰常”那种向内印证、与道合一的体知，属于母层面的本明。</p>
+<p>“言”，是符号、分别、概念，属于子的范畴。言语只能描摹万象的边界、特征，无法承载虚寂无边界的道体。</p>
+<p>一旦把大道寄托在语言、理论、观点之争上，就已经向外追逐，落入“其出弥远，其知弥少”（四十七章）。</p>
+<p>不是禁止说话，是不执着言语为道，不以言辞彰显、夸耀自己的体证，和五十三章盗夸的向外炫耀形成对照。</p>
+<p>塞其兑，闭其门，挫其锐，解其纷，和其光，同其尘，是谓玄同</p>
+<p>塞其兑，闭其门：直接复用五十二章原文。兑是感官孔窍，门是心念向外攀缘的关口。不是闭目塞听隔绝世界，是不任由感官持续向外抓取、建立好恶分别。这是整套功夫的起点。</p>
+<p>挫其锐：磨去自我彰显、争胜、锐利的锋芒，也就是收敛“雄”的冲动，对治逞强、心使气（五十五章）。不刻意拔尖、不刻意展示高明。</p>
+<p>解其纷：解开心中层层交错的是非、得失、好恶的纷乱执念。纷乱，全部来自二元对立的分别。</p>
+<p>和其光：内在本明之光，不向外刺目炫耀，涵融收敛，柔和不张扬。不是熄灭光明，是光藏于内，不向外投射评判。</p>
+<p>同其尘：不把自己放在高处、超然于俗世之外，不刻意清高隔离万物，安住于万物之中，随顺尘俗而不被染着。</p>
+<p>玄同：玄，幽深、超越二元；同，不是万物一模一样，而是不再以自我的分别心去切割、划分万物。万物各有差异，而本心不立对立边界。</p>
+<p>知雄守雌，还处在雄、雌两端的对待里；玄同，是超越平级二元对待的境界。</p>
+<p>故不可得而亲，不可得而疏；不可得而利，不可得而害；不可得而贵，不可得而贱</p>
+<p>亲疏、利害、贵贱，是世人最核心的六组二元价值，全部建立在“我”的边界之上：合我意则亲、利、贵；逆我意则疏、害、贱。</p>
+<p>抵达玄同之后，本心不再设立这套取舍标尺。</p>
+<p>不是外物没有亲疏利害贵贱的表象，而是内心不再被这些外缘牵动、抓取、躲避。外物的来，不能令我攀缘亲近；外物的去，也不能令我厌弃疏远。</p>
+<p>对照五十四章“以身观身”：如实观照，不附加自我的好恶标尺，正是玄同的观照姿态。</p>
+<p>故为天下贵</p>
+<p>这个“贵”，不是世俗尊贵、地位崇高；天下贵之，是因为他不争夺、不索取、不标榜、不主宰，契合玄德“生而不有，长而不宰”。</p>
+<p>世人追逐贵，是向外攫取一个“贵”的标签，属于盗夸一类；玄同之人，不执贵贱，反而自然为天下所重。</p>
+<p><strong>核心专题联动对照</strong></p>
+<p>联动五十二章：塞兑闭门是同源心法。五十二章用来知子守母、用光归明；本章以此为起点，进一步消融二元分别，抵达玄同。守母是根基，玄同是守母之后自然展开的心地境界。</p>
+<p>联动五十五章赤子：赤子是先天本然的和；玄同是后天修持之后，主动消融分别、回归本和。赤子是天然样本，玄同是修证成熟的境界。</p>
+<p>联动四十七章不出户知天下：不出户，不靠外求见闻；玄同，是这份知见背后的心地状态。如果内心满是亲疏利害的纷扰，即便不出门，也无法知天下之实。</p>
+<p>联动知雄守雌：知雄守雌，是在二元之中主动选择守雌、守柔，是调心的方便路径；玄同，超越雄雌对立，不再需要刻意选择一端。</p>
+<p>联动五十三章盗夸：盗夸以文采、利剑、财货向外彰显自我；玄同挫锐、和光，收敛一切向外的夸耀，二者截然相反。</p>
+<p>联动五十一章玄德：玄德生而不有；玄同之心，正是玄德在心念层面的体现，不占有、不主宰、不分别。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>知者不言：体道之知，不落言语概念，不向外标榜</p>
+<p>言者不知：困在言语分别、向外论说，未能契入道体</p>
+<p>塞兑闭门：收敛感官与心念向外攀缘的通道，承接五十二章</p>
+<p>挫其锐：消解争胜彰显的锋芒，不逞雄逞强</p>
+<p>解其纷：消融是非得失的纷乱执念</p>
+<p>和其光：涵敛本明之光，不向外耀照评判</p>
+<p>同其尘：不故作清高，混迹尘俗而不染执</p>
+<p>玄同：超越一切二元分别，不立取舍边界，不是抹平万物差异</p>
+<p>亲疏、利害、贵贱：人心建立的二元价值标尺，玄同之心不受其裹挟</p>
+<p>为天下贵：不逐世贵，因合道而自然被天下尊重</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>真正体证大道的人，不会向外用言语标榜自己的体悟；不停向外辨析言说、立论争胜的，并没有抵达道的本真。</p>
+<p>修持的路径，依旧从收敛感官心念开始：闭塞向外攀缘的通道，磨去争胜的锋芒，解开是非得失的纷扰，涵敛内在本明，混同尘俗而不孤立自高，这便是玄同。</p>
+<p>玄同，不是把万物看成一模一样，而是自心不再建立亲疏、利害、贵贱的取舍边界。外物可以呈现种种差别，但是本心不随之攀附、躲避、评判。</p>
+<p>这也是以身观身的内核：如实映照，不加己意。赤子是先天不带分别的柔和，玄同是历经后天分别之后，主动消融对立、复归本和的成熟境界。</p>
+<p>前面一章警示我们不可刻意益生、心使气、追求壮盛；本章告诉我们，向内收摄、消融二元，不落入一切价值取舍，才是合道的归宿。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「知者弗言，言者弗知」「塞其㙂」「坐其锐」「和光、同尘、挫锐、解纷」；「㙂」读为「兑」，「坐」读为「挫」，四句次序与通行本相反，义不相远。帛书六句皆有「亦」字。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「知，词也」「锐，芒也」「纷，马尾韬也」「同，合会也」「贵，物不贱也」，见第三、四、六、七、九、十一节；《说文》「塵，鹿行扬土也」，见第六节；《易·系辞上》「书不尽言，言不尽意」，见第二节、第十五节；《论语·学而》「巧言令色，鲜矣仁」，见第二节、第十五节。<br />
+〔四〕内证：参本书第四章（挫其锐，解其纷，和其光，同其尘）、第二十八章（知雄守雌）、第四十七章（不出于户）、第五十一章（生而不有，长而不宰）、第五十二章（塞其兑，闭其门；和光与明分家）、第五十三章（盗夸）、第五十四章（以身观身）、第五十五章（含德之厚）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

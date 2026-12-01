@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十三章｜至柔驰骋</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch42.html" data-next="ch44.html"><h1 id="第四十三章至柔驰骋">第四十三章｜至柔驰骋</h1>
+<blockquote>
+<p><strong>动卷</strong>｜卷内第六章（本卷共十一章）</p>
+</blockquote>
+<p align="center">
+天下之至柔，驰骋于天下之至坚。
+</p>
+<p align="center">
+无有入于无间，吾是以知无为之有益。
+</p>
+<p align="center">
+不言之教，无为之益，天下希及之。
+</p>
+<hr />
+<h2 id="本章导读-42">本章导读</h2>
+<p>第四十二章最后落了一句狠话：<strong>强梁者不得其死。</strong></p>
+<p><strong>那是一个判词，还没有给证据。</strong></p>
+<p><strong>这一章就是证据。</strong></p>
+<p><strong>它拿了两样东西出来：一样是天下最柔的，一样是天下最硬的。然后说：最柔的那样，能在最硬的那样身上自由地跑。</strong></p>
+<p><strong>「驰骋」——不是撞，不是磨，不是等，是跑。</strong></p>
+<p><strong>更狠一句在后面：没有形体的东西，能钻进没有缝隙的东西里去。</strong></p>
+<p><strong>而这一整章的落点，不是「柔厉害」，是「我知道了无为为什么有益」。</strong></p>
+<p><strong>柔能胜坚，只是现象；「无为有益」，才是他看见的东西。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>有形坚硬的边界，存在缝隙与局限；无形虚柔的场域，没有阻隔，能够穿透一切致密无间的实体。无为不是空坐不动，正是善用这一份「无有」的穿透力量。</p>
+<h2 id="本章原文-42">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天下之至柔，驰骋天下之至坚。无有入无间，吾是以知无为之有益。不言之教，无为之益，天下希及之。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书乙本：天下之至柔，驰骋于天下之至坚。无有入于无间。吾是以知无为之有益也。不言之教，无为之益，天下希能及之矣。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「柔」，《说文》「木曲直也」——从木，本义是木能曲能直，不是软。「坚」，《说文》「刚也」，从土，是硬成一块。「间」，《说文》「隙也」，从门从月，门缝里见月。「希」，稀也。帛书多「于」「也」「矣」等虚字，义同。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天下之至柔，驰骋天下之至坚——柔是「木曲直」，不是软。</td></tr>
+<tr class="even"><td>用</td><td>无有入无间：间是门缝；不落形的东西，进得去没有缝的地方。</td></tr>
+<tr class="odd"><td>落</td><td>吾是以知无为之有益；不言之教，无为之益，天下希及之。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：柔胜坚只是现象，「无为有益」才是他看见的东西。</p>
+<h2 id="一位置四十二章给了判词本章给了证据">一、位置：四十二章给了判词，本章给了证据</h2>
+<p>第四十章：反者道之动，弱者道之用。<br />
+第四十一章：道为什么总被看错——十一个「如」，全是翻过来的背面。<br />
+第四十二章：万物负阴而抱阳，冲气以为和；<strong>强梁者不得其死。</strong></p>
+<p><strong>三章连起来是一条链：先说道往反处动，再说人看不出来，再说谁逆着它谁死。</strong></p>
+<p><strong>链到这里还缺一环：既然「弱为用」，那弱到底怎么用？</strong></p>
+<p><strong>第四十三章补的就是这一环，而且补得极具体：不是讲道理，是拿两样东西摆在桌上比。</strong></p>
+<p><strong>一样最柔，一样最坚；最柔的那样，在最坚的那样身上跑。</strong></p>
+<p>一句分辨：<strong>四十二章说「强梁不得其死」，是一个判词；本章说「至柔驰骋至坚」，是判词底下那行证据。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景车战年代的驰骋与一部兵书里的水">二、本章依托的社会背景：车战年代的「驰骋」，与一部兵书里的水</h2>
+<p><strong>一、「驰骋」这两个字，在那个时代不是文人词。</strong></p>
+<p><strong>春秋是车战的时代。一乘战车，四马并驾，甲士三人。战场上最要紧的本事，是「驰」——放马直跑；是「骋」——一路冲过去。</strong></p>
+<p><strong>《说文》「驰，大驱也」「骋，直驰也」。两个字叠在一起，就是「放开跑，不绕弯」。</strong></p>
+<p><strong>这个词在当时属于战场，属于最硬的地方。</strong></p>
+<p><strong>而老子拿它来形容「天下之至柔」，说至柔在至坚身上「驰骋」。</strong></p>
+<p><strong>这是一次故意的错位：把战场上最猛的一个动作，安在最软的那样东西身上。</strong></p>
+<p><strong>二、那个时代的兵书，也已经在看着水学本事。</strong></p>
+<p><strong>《孙子兵法·虚实》：「夫兵形象水，水之行避高而趋下。」</strong></p>
+<p><strong>水不跟高处顶，它绕开、它往下、它找缝。这不是软弱，这是当时已经被总结出来的一套战法。</strong></p>
+<p><strong>老子讲的是同一件事，只是推得更远：水还要找低处，至柔连低处都不必找。</strong></p>
+<p><strong>三、再往器物上看一眼，那个时代的「至坚」是什么。</strong></p>
+<p><strong>是青铜。鼎、戈、剑，铸出来就是为了硬、为了久、为了不坏。</strong></p>
+<p><strong>而所有青铜器上刻的铭文，求的都是「子子孙孙永宝用」——把「不坏」这件事焊在金属上。</strong></p>
+<p><strong>老子要说的是：这块金属，挡不住水，也挡不住时间。</strong></p>
+<p>一句分辨：<strong>一个把「硬」铸成礼器的年代，老子却指出：能穿过硬的，是那个连形状都没有的东西。</strong></p>
+<hr />
+<h2 id="三核心词专释十一组一张表">三、核心词专释：十一组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>至</td>
+<td>抵达尽头</td>
+<td>柔到了尽头，不是「比较柔」</td>
+</tr>
+<tr class="even">
+<td>柔</td>
+<td>「木曲直也」</td>
+<td>能曲能直，不是软</td>
+</tr>
+<tr class="odd">
+<td>坚</td>
+<td>「刚也」，从土</td>
+<td>硬成一块，不再变</td>
+</tr>
+<tr class="even">
+<td>驰骋</td>
+<td>「大驱」「直驰」</td>
+<td>放马直跑，不撞、不绕</td>
+</tr>
+<tr class="odd">
+<td>无有</td>
+<td>不占位置的存在</td>
+<td>不是「没有」，是「不落形」</td>
+</tr>
+<tr class="even">
+<td>间</td>
+<td>「隙也」，门缝</td>
+<td>缝隙</td>
+</tr>
+<tr class="odd">
+<td>无间</td>
+<td>连一道门缝都没有</td>
+<td>密合到极致的有</td>
+</tr>
+<tr class="even">
+<td>入</td>
+<td>进到里面</td>
+<td>不是撞进去，是本来就在里面</td>
+</tr>
+<tr class="odd">
+<td>无为</td>
+<td>无 · 为，为的是那个「无」</td>
+<td>不加固边界的那种作为</td>
+</tr>
+<tr class="even">
+<td>不言</td>
+<td>不画线</td>
+<td>不靠名相立对错</td>
+</tr>
+<tr class="odd">
+<td>希</td>
+<td>稀</td>
+<td>少有人到得了</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的两行是「柔」和「坚」。</strong></p>
+<p><strong>「柔」从木，「坚」从土。</strong></p>
+<p><strong>一个是木，能曲能直；一个是土，硬成一块。</strong></p>
+<p><strong>这一章全部的胜负，从这两个部首上就已经分出来了。</strong></p>
+<p>一句分辨：<strong>木能曲能直，所以它还在活；土硬成一块，所以它只能等着被穿。</strong></p>
+<hr />
+<h2 id="四柔从木不是软是能曲能直">四、「柔」从木：不是软，是「能曲能直」</h2>
+<p><strong>「柔」这个字，今天几乎等于「软」。可《说文》说它「木曲直也」——从木，本义是木头能弯能直。</strong></p>
+<p><strong>能弯能直，说明什么？说明它还是活的、还有余地、还没定型。</strong></p>
+<p><strong>所以「至柔」不是「软到不能再软」，是「变到不能再能变」。</strong></p>
+<p><strong>柔的尽头不是无力，是「没有被任何一种形状锁住」。</strong></p>
+<p><strong>反过来看「坚」。《说文》「刚也」，从土。土是实的、是硬的、是不动的。</strong></p>
+<p><strong>一个从木，一个从土；一个还能变，一个已经定了。</strong></p>
+<p><strong>本章说的「至柔驰骋于至坚」，说白了就是：还能变的那个，能穿过已经定了的那个。</strong></p>
+<p>一句分辨：<strong>柔不是没有力量，是力量还没有被固定成一个方向。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="43" data-stem="ch43a-rou-bu-shi-ruan">
+<svg viewBox="0 0 380 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柔从木，是能曲能直；坚从土，是硬成一块" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="500" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 三 章 · 柔 坚</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">柔不是软</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">一个还能变，一个已经定了。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">天下之至柔，驰骋于天下之至坚。</text>
+<text x="190" y="127" font-size="5.6" fill="#6E6459" text-anchor="middle">「柔」，《说文》「木曲直也」，从木；「坚」，《说文》「刚也」，从土。</text>
+<text x="24" y="158" font-size="5.2" fill="#4A5C55">一 · 柔：从木</text>
+<path d="M56,182 C86,170 96,214 126,200" fill="none" stroke="#4A5C55" stroke-width="1.6"/>
+<path d="M56,206 C90,196 104,238 126,224" fill="none" stroke="#4A5C55" stroke-width="0.7" stroke-dasharray="5 4"/>
+<path d="M56,224 C84,218 100,246 126,244" fill="none" stroke="#4A5C55" stroke-width="0.7" stroke-dasharray="2 4"/>
+<text x="132" y="198" font-size="8.4" fill="#4A5C55">木</text>
+<text x="56" y="244" font-size="5.6" fill="#6E6459">同一根枝，三种姿态：能曲能直，说明它还在活、还有余地。</text>
+<text x="150" y="174" font-size="5.2" fill="#2F2A24">「至柔」不是「软到不能再软」，</text>
+<text x="150" y="190" font-size="5.2" fill="#2F2A24">是「变到不能再能变」。</text>
+<text x="150" y="210" font-size="5.2" fill="#6E6459">柔的尽头不是无力，</text>
+<text x="150" y="226" font-size="5.2" fill="#6E6459">是没有被任何一种形状锁住。</text>
+<text x="24" y="276" font-size="5.2" fill="#A2503B">二 · 坚：从土</text>
+<rect x="56" y="288" width="70" height="60" fill="#E6D8C2" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="67" y1="288" x2="67" y2="348" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="78" y1="288" x2="78" y2="348" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="89" y1="288" x2="89" y2="348" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="100" y1="288" x2="100" y2="348" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="111" y1="288" x2="111" y2="348" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="56" y1="303" x2="126" y2="303" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="56" y1="318" x2="126" y2="318" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<line x1="56" y1="333" x2="126" y2="333" stroke="#2F2A24" stroke-width="0.4" opacity="0.45"/>
+<text x="150" y="292" font-size="5.2" fill="#2F2A24">土是实的、是硬的、是不动的：</text>
+<text x="150" y="308" font-size="5.2" fill="#2F2A24">一硬成一块，就不再变。</text>
+<text x="150" y="328" font-size="5.2" fill="#6E6459">它的强处是定型，弱处也是定型——</text>
+<text x="150" y="344" font-size="5.2" fill="#6E6459">一旦定了，只能以一种方式存在。</text>
+<text x="91" y="364" font-size="5.6" fill="#A2503B" text-anchor="middle">已经定了</text>
+<line x1="24" y1="378" x2="338" y2="378" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="388" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="404" font-size="5.2" fill="#2F2A24" text-anchor="middle">一个从木，一个从土；一个还能变，一个已经定了。</text>
+<text x="190" y="418" font-size="5.2" fill="#4A5C55" text-anchor="middle">还能变的那个，能穿过已经定的那个。</text>
+<line x1="20" y1="446" x2="360" y2="446" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="460" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="476" font-size="8.4" fill="#2F2A24">「柔」从木，是能曲能直；「坚」从土，硬成一块。一个还能变，一个已经定了。</text>
+<text x="20" y="492" font-size="8.4" fill="#2F2A24">柔不是没有力量，是力量还没有被固定成一个方向。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、「柔」从木：不是软，是「能曲能直」」</i><b>柔不是软</b>读图一句：「柔」从木，是能曲能直；「坚」从土，硬成一块。一个还能变，一个已经定了。</figcaption>
+</figure>
+<h2 id="五至柔与至坚一个能变一个成块">五、至柔与至坚：一个能变，一个成块</h2>
+<p><strong>「至坚」是什么？是边界封死的存在。</strong></p>
+<p><strong>边界一封，它就有了一个「里面」和一个「外面」。有了内外，就有了一道要守的线。</strong></p>
+<p><strong>守住这条线，它才成其为「坚」；可也正是这条线，把它自己围住了。</strong></p>
+<p><strong>「至柔」没有这条线。不是它守不住，是它不设。</strong></p>
+<p><strong>不设线，就没有内外；没有内外，就没有「进不去」这回事。</strong></p>
+<p><strong>这就是本章的机械原理，一点都不玄：</strong></p>
+<p><strong>一个有边界的东西，只能被从边界上打开；一个没有边界的东西，不需要被打开。</strong></p>
+<p>一句分辨：<strong>要进一间屋子得找门；水没有门这个概念，所以它从墙里也过得去——它只是走得慢。</strong></p>
+<hr />
+<h2 id="六驰骋放马直跑不是冲锋">六、驰骋：放马直跑，不是冲锋</h2>
+<p><strong>「驰骋」二字，最容易被读成「冲撞」。好像柔是一支软鞭子，抽在硬东西上。</strong></p>
+<p><strong>但「驰」是「大驱」，「骋」是「直驰」——是跑开、跑直，不是撞。</strong></p>
+<p><strong>跑，意味着三件事：</strong><br />
+<strong>一、不接触，也能过去；</strong><br />
+<strong>二、不受阻挡，因为不碰；</strong><br />
+<strong>三、可以一直跑，因为它不消耗在碰撞上。</strong></p>
+<p><strong>所以「至柔驰骋至坚」，说的不是一次胜负，是一种持续状态：</strong></p>
+<p><strong>水在石头里走，不是打赢了石头，是从来没跟石头打过。</strong></p>
+<p><strong>这也就解释了第四十二章那句「强梁者不得其死」为什么成立：</strong></p>
+<p><strong>硬碰硬，两方都在消耗；一方不碰，就只有一方在消耗。</strong></p>
+<p>一句分辨：<strong>撞是把自己的力交出去，跑是把自己的力留着。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="43" data-stem="ch43b-bu-zhuang-shi-pao">
+<svg viewBox="0 0 380 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="撞是把自己的力交出去，跑是把自己的力留着" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="600" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 三 章 · 驰 骋</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">不撞，是跑</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">至柔在至坚身上「驰骋」——不是撞，是跑。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">驰骋，大驱也；骋，直驰也——放马直跑，不绕弯。</text>
+<text x="190" y="127" font-size="5.7" fill="#6E6459" text-anchor="middle">老子把这个战场上的词，安在最软的那样东西身上。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一 · 撞：力交出去</text>
+<rect x="104" y="164" width="12" height="64" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="104" y1="172" x2="116" y2="172" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<line x1="104" y1="188" x2="116" y2="188" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<line x1="104" y1="204" x2="116" y2="204" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<line x1="104" y1="220" x2="116" y2="220" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<circle cx="76" cy="194" r="10" fill="#D9CBB2" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="56" y1="194" x2="64" y2="194" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="50" y1="190" x2="58" y2="190" stroke="#2F2A24" stroke-width="0.5" opacity="0.7"/>
+<line x1="50" y1="198" x2="58" y2="198" stroke="#2F2A24" stroke-width="0.5" opacity="0.7"/>
+<path d="M68,186 l-8,-6 M68,202 l-8,6" stroke="#A2503B" stroke-width="0.7" fill="none"/>
+<circle cx="92" cy="180" r="1.6" fill="#A2503B"/><circle cx="98" cy="208" r="1.4" fill="#A2503B"/><circle cx="86" cy="214" r="1.2" fill="#A2503B"/>
+<text x="64" y="238" font-size="5.2" fill="#6E6459" text-anchor="middle">硬碰硬：两边同时消耗</text>
+<text x="140" y="168" font-size="6.0" fill="#2F2A24">两方同时消耗，力气花在「证明自己硬」上。</text>
+<text x="140" y="184" font-size="6.0" fill="#2F2A24">赢了也是一身碎屑；输了更不用说。</text>
+<text x="140" y="206" font-size="5.2" fill="#A2503B">撞的那一下，力已经离手了。</text>
+<text x="24" y="258" font-size="5.2" fill="#4A5C55">二 · 跑：力还留着</text>
+<rect x="104" y="270" width="12" height="64" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="104" y1="278" x2="116" y2="278" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<line x1="104" y1="294" x2="116" y2="294" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<line x1="104" y1="310" x2="116" y2="310" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<line x1="104" y1="326" x2="116" y2="326" stroke="#2F2A24" stroke-width="0.4" opacity="0.5"/>
+<path d="M46,288 C64,282 82,294 100,288 L116,288 C126,284 128,291 132,288" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M46,302 C64,296 82,308 100,302 L116,302 C126,298 128,305 132,302" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M46,316 C64,310 82,322 100,316 L116,316 C126,312 128,319 132,316" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="64" y="344" font-size="5.2" fill="#6E6459" text-anchor="middle">不接触，所以不损耗</text>
+<text x="140" y="274" font-size="6.0" fill="#2F2A24">至柔不与硬碰，消耗只发生在硬的那一方。</text>
+<text x="140" y="290" font-size="6.0" fill="#2F2A24">它从硬的东西里穿过去，自己没碰掉一块。</text>
+<text x="140" y="312" font-size="5.2" fill="#4A5C55">跑的时候，力一直在自己手里。</text>
+<text x="24" y="364" font-size="5.2" fill="#2F2A24">三 · 无有：不占位，无处不入</text>
+<rect x="56" y="384" width="86" height="56" fill="#E6D8C2" stroke="#2F2A24" stroke-width="1"/>
+<rect x="62" y="390" width="74" height="44" fill="#D9CBB2" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="99" y="416" font-size="6.0" fill="#A2503B" text-anchor="middle">无间</text>
+<text x="99" y="430" font-size="4.8" fill="#6E6459" text-anchor="middle">连一道门缝都没有</text>
+<path d="M40,398 C60,392 80,402 100,397 L132,397" fill="none" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="6 4"/>
+<text x="150" y="380" font-size="6.0" fill="#2F2A24">有形之物要靠别人让出一道缝；无形之物不必。</text>
+<text x="150" y="396" font-size="6.0" fill="#2F2A24">它不占位置，所以没有哪一处是进不去的。</text>
+<text x="150" y="418" font-size="5.2" fill="#2F2A24">它不是凿开缝进去的，它是那扇门本身就有的。</text>
+<line x1="24" y1="454" x2="338" y2="454" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="464" width="340" height="46" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="480" font-size="5.2" fill="#2F2A24" text-anchor="middle">一不接触，二不占位，三还能变。</text>
+<text x="190" y="494" font-size="5.2" fill="#6E6459" text-anchor="middle">柔之所以胜，不是因为更强，是它不参加那场比赛。</text>
+<line x1="20" y1="522" x2="360" y2="522" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="536" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="552" font-size="8.4" fill="#2F2A24">撞是把自己的力交出去，跑是把自己的力留着。</text>
+<text x="20" y="568" font-size="8.4" fill="#2F2A24">它赢的方式，是让「强弱」这场比赛根本不成立。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、驰骋：放马直跑，不是冲锋」</i><b>不撞，是跑</b>读图一句：撞是把自己的力交出去，跑是把自己的力留着。</figcaption>
+</figure>
+<h2 id="七无有不是没有是不占位置">七、无有：不是「没有」，是「不占位置」</h2>
+<p><strong>「无有」这三个字，最容易读成「什么都没有」。</strong></p>
+<p><strong>如果是「什么都没有」，它就不该「入」什么——空的进不了实的。</strong></p>
+<p><strong>所以「无有」在这里不是「不存在」，是「不以有的方式存在」：有形而不占位置。</strong></p>
+<p><strong>第一章讲「无，名天地之始」。那个「无」不是空无，是还没有落成形的那个状态。</strong></p>
+<p><strong>本章的「无有」，就是那个状态在起作用时的样子。</strong></p>
+<p><strong>它没有形体，所以不跟任何形体争位置；不争位置，所以哪儿都能在。</strong></p>
+<p><strong>一句话：它的通行证，正是它没有形状。</strong></p>
+<p>一句分辨：<strong>占地方的东西要别人让开；不占地方的东西，从来不需要谁让。</strong></p>
+<hr />
+<h2 id="八无间说文隙也门缝里见月">八、无间：《说文》「隙也」，门缝里见月</h2>
+<p><strong>「间」这个字，从门从月。</strong></p>
+<p><strong>门关着，月光从门缝里透进来——那道缝，就是「间」。</strong></p>
+<p><strong>《说文》「间，隙也」。所以「无间」，是连一道门缝都没有。</strong></p>
+<p><strong>这是「有」的极致：密合、无缝、进不去。</strong></p>
+<p><strong>而老子说「无有入于无间」。</strong></p>
+<p><strong>这里要挡一手：这不是穿墙术。</strong></p>
+<p><strong>它说的是另一件事：任何一块「无间」的实体，内部都不是实的。</strong></p>
+<p><strong>一块青铜，看着密不透风，可它内部有温度、有应力、有分子在动——它一直在变，只是变得慢。</strong></p>
+<p><strong>凡是还在变的，里面就有「无」在起作用。</strong></p>
+<p><strong>所以「无有入于无间」不是从外面钻进去，是它本来就在里头。</strong></p>
+<p>一句分辨：<strong>它不是凿开门缝进去的，它是那扇门本身就有的东西。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="43" data-stem="ch43c-wu-jian">
+<svg viewBox="0 0 380 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="无有入无间：它不是凿开门缝进去的，它是那扇门本身就有的东西" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="612" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 三 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一 块 石 头</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">无有入无间。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">「间」从门从月：门关着，月光从缝里透进来——那道缝，就是「间」。无间，是连一道缝都没有。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459">这是「有」的极致：密合、无缝、外面进不去。</text>
+<text x="24" y="152" font-size="5.0" fill="#4A5C55">一、无间：一块密不透风的石</text>
+<rect x="26" y="164" width="328" height="136" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="276" x2="340" y2="276" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="122" y="198" width="120" height="78" fill="#D9CFBB" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="126" y1="204" x2="216" y2="209" stroke="#B8AC94" stroke-width="0.4"/>
+<line x1="126" y1="215" x2="216" y2="220" stroke="#B8AC94" stroke-width="0.4"/>
+<line x1="126" y1="226" x2="216" y2="231" stroke="#B8AC94" stroke-width="0.4"/>
+<line x1="126" y1="237" x2="216" y2="242" stroke="#B8AC94" stroke-width="0.4"/>
+<line x1="126" y1="248" x2="216" y2="253" stroke="#B8AC94" stroke-width="0.4"/>
+<line x1="126" y1="259" x2="216" y2="264" stroke="#B8AC94" stroke-width="0.4"/>
+<line x1="126" y1="270" x2="216" y2="275" stroke="#B8AC94" stroke-width="0.4"/>
+<path d="M104,216 q4,-4 8,0 q-4,4 -8,0" fill="#DCE9E3" stroke="#A9C3BC" stroke-width="0.5"/>
+<path d="M104,232 q4,-4 8,0 q-4,4 -8,0" fill="#DCE9E3" stroke="#A9C3BC" stroke-width="0.5"/>
+<path d="M104,248 q4,-4 8,0 q-4,4 -8,0" fill="#DCE9E3" stroke="#A9C3BC" stroke-width="0.5"/>
+<line x1="108" y1="234" x2="120" y2="234" stroke="#A9C3BC" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="86" y="230" font-size="4.0" fill="#7E9A92">进不去</text>
+<rect x="272" y="200" width="46" height="76" fill="#E4D9C0" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="295" y1="206" x2="295" y2="218" stroke="#B8AC94" stroke-width="0.5"/>
+<text x="295" y="240" font-size="4.5" fill="#6E6459" text-anchor="middle">门</text>
+<text x="295" y="254" font-size="3.7" fill="#6E6459" text-anchor="middle">关严</text>
+<text x="190" y="290" font-size="4.5" fill="#2F2A24" text-anchor="middle">外面有再多水，也只是停在表面上</text>
+<text x="24" y="318" font-size="5.0" fill="#4A5C55">二、无有：里面一直在动</text>
+<rect x="26" y="330" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="452" x2="340" y2="452" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="122" y="360" width="120" height="86" fill="#E9E0CB" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M130,368 q14,-4 28,0 t28,0 t28,0 t20,0" fill="none" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<path d="M130,384 q14,-4 28,0 t28,0 t28,0 t20,0" fill="none" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<path d="M130,400 q14,-4 28,0 t28,0 t28,0 t20,0" fill="none" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<path d="M130,416 q14,-4 28,0 t28,0 t28,0 t20,0" fill="none" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<path d="M130,432 q14,-4 28,0 t28,0 t28,0 t20,0" fill="none" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="150" y1="380" x2="168" y2="374" stroke="#A2503B" stroke-width="0.6" marker-end="url(#arrS)"/>
+<line x1="150" y1="404" x2="168" y2="398" stroke="#A2503B" stroke-width="0.6" marker-end="url(#arrS)"/>
+<line x1="150" y1="428" x2="168" y2="422" stroke="#A2503B" stroke-width="0.6" marker-end="url(#arrS)"/>
+<path d="M100,404 l14,-4 M100,408 l14,0" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<text x="84" y="402" font-size="4.0" fill="#A2503B" text-anchor="middle">变，只是慢</text>
+<text x="190" y="462" font-size="4.5" fill="#2F2A24" text-anchor="middle">凡是还在变的，里面就有「无」在起作用</text>
+<text x="290" y="392" font-size="5.0" fill="#A2503B">无</text>
+<text x="290" y="406" font-size="3.9" fill="#8A7C69">不占位置</text>
+<path d="M286,392 l-30,0" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="3 3"/>
+<line x1="24" y1="486" x2="356" y2="486" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="494" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="510" font-size="4.8" fill="#2F2A24" text-anchor="middle">不是从外面钻进去的——是那扇门本身就有的东西。</text>
+<text x="190" y="523" font-size="4.5" fill="#4A5C55" text-anchor="middle">占地方的东西要别人让开；不占地方的，从来不需要谁让。</text>
+<line x1="20" y1="540" x2="360" y2="540" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="554" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="570" font-size="8.4" fill="#2F2A24">不是从外面钻进去的——是那扇门本身就有的东西。</text>
+<text x="20" y="586" font-size="8.4" fill="#2F2A24">不占地方的，从来不需要谁让。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、无间：《说文》「隙也」，门缝里见月」</i><b>一块石头</b>读图一句：不是从外面钻进去的——是那扇门本身就有的东西。</figcaption>
+</figure>
+<h2 id="九吾是以知这一句是看见之后才懂">九、「吾是以知」：这一句是「看见之后才懂」</h2>
+<p><strong>注意这四个字：吾是以知。</strong></p>
+<p><strong>不是「我听说」，不是「书上写」，是「我因为这个，所以知道了」。</strong></p>
+<p><strong>知道了什么？知道了「无为之有益」。</strong></p>
+<p><strong>这句话的顺序极重要：先有现象，后有结论。</strong></p>
+<p><strong>他先看见至柔在至坚里跑，先看见无有进了无间，然后才推出「无为有益」。</strong></p>
+<p><strong>所以「无为」不是一条先验的戒律，是一条被现象逼出来的结论。</strong></p>
+<p><strong>这也是本章和第四十一章的分工：四十一章讲人为什么看不见，本章讲他看见的是什么。</strong></p>
+<p>一句分辨：<strong>先看见水穿过石头，才敢说「不硬来是有好处的」；反过来先立戒律再找例子，那是教条。</strong></p>
+<hr />
+<h2 id="十不言之教言是画线">十、不言之教：言是画线</h2>
+<p><strong>「不言之教」，常被读成「少说话」「以身作则」。这两层都对，但都浅。</strong></p>
+<p><strong>「言」在这个体系里是「名」，是画线：说「这是对的」，同时就划出了「那是不对的」。</strong></p>
+<p><strong>一句话出口，世界就被切成了两半。</strong></p>
+<p><strong>所以「不言之教」不是「省点话」，是「不画那条线」。</strong></p>
+<p><strong>不画线，人就不会被推到线的对面去；不被推过去，他才可能自己走回来。</strong></p>
+<p><strong>这也是第四十二章那个「二」的解法：万物负阴抱阳，一开口就生二；不言，是不主动去生那个二。</strong></p>
+<p>一句分辨：<strong>说「你应该这样」，就先造出了一个「你不这样」；教化的第一笔，往往是分裂的第一笔。</strong></p>
+<hr />
+<h2 id="十一天下希及之希字第三次出现">十一、天下希及之：「希」字第三次出现</h2>
+<p><strong>「希」，稀也。</strong></p>
+<p><strong>这个字在本书里已经出现过两次：第四十一章「大音希声」，本章「天下希及之」，加上第三十五章「希言自然」，是第三次。</strong></p>
+<p><strong>三次都是同一个意思：少。</strong></p>
+<p><strong>大音希声——少到听不见；</strong><br />
+<strong>希言自然——话少才合自然；</strong><br />
+<strong>天下希及之——少有人到得了。</strong></p>
+<p><strong>三个「希」连起来看，是一个很冷的观察：</strong></p>
+<p><strong>道这一边的东西，数量上永远是少的。</strong></p>
+<p><strong>不是因为它高深，是因为它逆着人的本能——人往外抓，它往里收；人加固边界，它撤边界。</strong></p>
+<p><strong>所以「希及之」不是遗憾，是陈述：这条路本来就没几个人走。</strong></p>
+<p>一句分辨：<strong>「希」不是「难」，是「少」；难可以攻克，少只能认。</strong></p>
+<hr />
+<h2 id="十二柔为什么能胜坚三条机制">十二、柔为什么能胜坚：三条机制</h2>
+<p><strong>把全章收成三条，可以拿去用：</strong></p>
+<p><strong>一、不接触，所以不损耗。</strong><br />
+<strong>硬碰硬，是两方同时消耗；至柔不与硬碰，消耗只发生在硬的那一方。</strong></p>
+<p><strong>二、不占位，所以无处不入。</strong><br />
+<strong>有形之物要靠缝隙进去，缝隙是别人给的；无形之物不需要缝隙，因为它不占位置。</strong></p>
+<p><strong>三、还能变，所以不会被定住。</strong><br />
+<strong>「坚」的强处是定型，弱处也是定型；一旦定了型，它只能以一种方式存在，而至柔可以有很多种。</strong></p>
+<p><strong>三条合一：柔之所以胜，不是因为它更强，是因为它不参加那场比较。</strong></p>
+<p>一句分辨：<strong>它赢的方式，是让「强弱」这场比赛根本不成立。</strong></p>
+<hr />
+<h2 id="十三与第二十至四十二章的闭环">十三、与第二十至四十二章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>至柔驰骋，无有入无间</td>
+<td>无为之有益</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>不立边界，不画线</td>
+<td>不言而教</td>
+</tr>
+<tr class="odd">
+<td>治道</td>
+<td>不以力取胜，不以言立规</td>
+<td>民自化</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>守虚柔，不与物争</td>
+<td>长久而不倾</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>尚坚、尚强、尚言</td>
+<td>强梁不得其死</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，曲全。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：果而勿强，物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止，朴虽小。<br />
+第三十三章：自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，淡乎无味。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，以朴镇躁。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一，贵以贱为本。<br />
+第四十章：反者道之动，弱者道之用。<br />
+第四十一章：识「反」为覆，免成故善成。<br />
+第四十二章：负阴抱阳，冲气为和。</p>
+<p>本章：<strong>柔从木，故能曲能直；坚从土，故硬成一块；能变者穿已定者，无为之所以有益。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 见生 → 见柔。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·尚坚</td>
+<td>相信硬、强、密、封；一切力气用在加固边界，边界越厚，越怕开口</td>
+</tr>
+<tr class="even">
+<td>治流·用术</td>
+<td>也知道要柔，但把柔当手段：先软后硬，绕着走只为最后撞一下</td>
+</tr>
+<tr class="odd">
+<td>体道·守柔</td>
+<td>柔不是策略，是形状本身：能曲能直，不设内外，故无处不入</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-2">十四、儒道校准</h2>
+<p><strong>一、儒家也讲「不言」。</strong></p>
+<p><strong>《论语·阳货》「予欲无言」；《孟子》讲「不言之教」时说的是「不教之教」——靠德行熏，不靠口舌迫。</strong></p>
+<p><strong>方向上有交集：都承认说教不如身教。</strong></p>
+<p><strong>二、分歧在「不言」之后要什么。</strong></p>
+<p><strong>儒家的不言，目的是让人「自得」之后仍然回到礼的秩序里；不言是手段，秩序是目的。</strong></p>
+<p><strong>老子则把这套秩序本身也看作线：有礼就有「非礼」，有标准就有「不合标准」。</strong></p>
+<p><strong>所以他的不言，不是省一层说教，是连那层要立起来的秩序也一起放下。</strong></p>
+<p><strong>三、这里要挡一手：不能说老子反教化。</strong></p>
+<p><strong>反的是「以言立规」，不是「教人」。他讲「不言之教」，教的份量一样重，只是不靠嘴。</strong></p>
+<p>一句收束：<strong>一个要人自己走到位子上，一个要人不占位子；前者省了嘴，后者连椅子都撤了。</strong></p>
+<hr />
+<h2 id="十五避坑要点-2">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「至柔」读成软弱、顺从、好欺负。</strong> 「柔」，《说文》「木曲直也」——<strong>能曲能直；柔的尽头不是无力，是没被形状锁住。</strong></li>
+<li><strong>把「至坚」读成褒义。</strong> 「坚」从土，硬成一块；<strong>它的强处是定型，弱处也是定型。</strong></li>
+<li><strong>把「驰骋」读成冲撞。</strong> 「驰，大驱也」「骋，直驰也」，是放马直跑；<strong>水在石头里走，不是打赢了石头，是从来没跟石头打过。</strong></li>
+<li><strong>把「无有」读成「什么都没有」。</strong> 空的进不了实的；<strong>「无有」是不占位置，不是不存在。</strong></li>
+<li><strong>把「无间」读成「没有时间」。</strong> 「间」，《说文》「隙也」，从门从月——<strong>门缝里见月；「无间」是连一道门缝都没有。</strong></li>
+<li><strong>把「无有入无间」读成穿墙术。</strong> 半句是「凡还在变的，里面就有无在起作用」；<strong>它不是凿开门缝进去的，它是那扇门本身就有的东西。</strong></li>
+<li><strong>把「吾是以知」当成一句套话。</strong> 顺序是先现象后结论——<strong>先看见水穿过石头，才敢说出这句话；反过来先立戒律再找例子，那是教条。</strong></li>
+<li><strong>把「不言之教」读成「少说话」。</strong> 言是画线；<strong>说「你应该这样」，就先造出了一个「你不这样」。</strong></li>
+<li><strong>把「天下希及之」读成难度。</strong> 「希」是稀，是少；<strong>少是因为逆本能，不是因为高深。</strong></li>
+<li><strong>把本章当成「以柔克刚」的处世技巧。</strong> 那是第二条路的人：把柔当手段，先软后硬；<strong>老子的柔是形状本身，不是先软后硬。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+驰骋不是撞，是在没有缝的地方跑。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无有入无间，能进去，是因为自己不带形状。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无为有益，不是不动，是不带自己的形状去动。</p>
+</blockquote>
+<h2 id="十六本章结语-2">十六、本章结语</h2>
+<p>这一章只有四句，却是全书最像实验记录的一段。</p>
+<p><strong>它摆了两样东西，观察一个现象，然后写下一个结论。</strong></p>
+<p><strong>摆的是：至柔与至坚。</strong><br />
+<strong>观察到的是：至柔在至坚身上跑；无有进了无间。</strong><br />
+<strong>结论是：无为之有益。</strong></p>
+<p><strong>中间没有一句劝人向善，也没有一句威胁。</strong></p>
+<p><strong>而最后四个字「天下希及之」，是这份记录唯一的情绪：</strong></p>
+<p><strong>他看见了一个再简单不过的机制——不碰就不会被碰坏，不占位就无处不入，还能变就不会被定死——</strong></p>
+<p><strong>然后发现，几乎没有人肯信。</strong></p>
+<p>一句收束：<strong>最软的那样东西赢的方式，是让「谁更强」这场比赛根本不开始。</strong></p>
+<hr />
+<h2 id="本章金句-42">本章金句</h2>
+<blockquote>
+<p>「柔」从木，是能曲能直；「坚」从土，硬成一块。一个还能变，一个已经定了。</p>
+<p>要进一间屋子得找门；水没有门这个概念，所以它从墙里也过得去——它只是走得慢。</p>
+<p>撞是把自己的力交出去，跑是把自己的力留着。</p>
+<p>占地方的东西要别人让开；不占地方的东西，从来不需要谁让。</p>
+<p>它不是凿开门缝进去的，它是那扇门本身就有的东西。</p>
+<p>说「你应该这样」，就先造出了一个「你不这样」。</p>
+<p>「希」不是「难」，是「少」；难可以攻克，少只能认。</p>
+<p>它赢的方式，是让「强弱」这场比赛根本不成立。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>无形，才穿得过无缝。</td></tr>
+<tr class="even"><td>行</td><td>今天把「我要说服他」的这个形状收起来。</td></tr>
+<tr class="odd"><td>归</td><td>无为有益，不是不动。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-42">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>原文（帛书乙本为底，对照王弼通行本）</strong></p>
+<p>天下之至柔，驰骋于天下之至坚。</p>
+<p>无有入于无间，吾是以知无为之有益。</p>
+<p>不言之教，无为之益，天下希及之。</p>
+<p>帛书：天下之至柔，驰骋于天下之至坚。无有入于无间。吾是以知无为之有益也。不言之教，无为之益，天下希能及之矣。</p>
+<p><strong>本章终极定位</strong></p>
+<p>四十二章讲阴阳冲和、损益反转、强梁不得其死，点明刚强固化是逆道；</p>
+<p>本章进一步落地：至柔、无有，正是弱者道之用的直观例证。</p>
+<p>如果42章是定下“强必损”的戒则，本章就是展示“柔何以胜坚、无何以入有”的运作实相。</p>
+<p>有形坚硬的边界，存在缝隙与局限；无形虚柔的场域，没有阻隔，能够穿透一切致密无间的实体。无为不是空坐不动，正是善用这一份“无有”的穿透力量。</p>
+<p><strong>逐句深度拆解，交联整套体系</strong></p>
+<p>天下之至柔，驰骋于天下之至坚</p>
+<p>至柔：不是软弱无力、萎靡顺从。</p>
+<p>对应我们体系里阳、虚场、无、冲气；没有固化边界，不建立坚硬对抗的杯壁。</p>
+<p>至坚：阴、实体、致密边界、固化成型之物，是世人追逐、依仗的“有”。</p>
+<p>驰骋，不是进攻征伐，是自由穿行、浸润、渗透、持续作用，不受坚硬外壳的阻挡。</p>
+<p>如水穿石：石头是至坚的实体边界，水是至柔；水不与石头硬碰，以无固定形态的虚柔，长年渗透，慢慢改变坚硬之物。</p>
+<p>对照42章强梁：坚硬固化之物，自带边界壁垒，边界封死就失去流转的空间；至柔没有固定形态，不立对抗的边界，所以可以周行驰骋。</p>
+<p>这正是「反者道之动」：世俗以为坚强才有力量，大道的大用，藏在至柔之中。</p>
+<p>无有入于无间</p>
+<p>这是本章核心一句，也是“弱者道之用”的高阶表达。</p>
+<p>无有：就是无，虚场，不落入有形边界；</p>
+<p>无间：致密、没有肉眼可见缝隙的至坚实体，边界密合，看似没有可以进入的空间。</p>
+<p>有形之物，只能从缝隙、缺口进入；有形有边界，就必然被另外的边界阻挡。</p>
+<p>唯独无有——不具备形体、不带着杯壁的边界，所以不存在“能不能钻缝隙”这个问题，可以渗入一切致密无间的存在内部。</p>
+<p>这里要和41章大器免成、大象无形联动：凡是有形，就有限；凡是无形，才无阻隔。</p>
+<p>辨析误区：不是玄学穿墙。是指虚场的势能、生机、运化的力量，不依赖有形通道而渗透万物。万物内部本来就依托虚阳生机才能存续，实体（阴）只是承载的壳。</p>
+<p>吾是以知无为之有益</p>
+<p>承接我们一贯的拆解：无为 = 无 · 为，以无作为目标，依托有而起作用，不是什么都不做。</p>
+<p>从“至柔驰骋至坚、无有入无间”这个现象，老子看见：</p>
+<p>执着有形、强硬、有为、加固边界，力量有限，还容易触发物极必反的反转损耗；</p>
+<p>顺守虚柔、不强行塑造边界、不硬执固化之相，这个“为无”的践行，才具备绵长深远的大用。</p>
+<p>有益，不是世俗的获利，是契合冲和之道，长久生生、不被反转倾覆。</p>
+<p>不言之教，无为之益，天下希及之</p>
+<p>不言之教：不靠语言、标签、说教、向外划定对错边界去教化人。</p>
+<p>语言、名相，都是“有”，是人心画出的杯壁；一旦用言语框定，就落入分别对立（也就是四十二章的“二”）。</p>
+<p>不言，是以身、以场域潜移默化，如同至柔浸润万物。</p>
+<p>天下希及之：世人习惯依赖坚硬的手段、有形的管控、言语的规训、刻意的作为。人人喜欢用“坚、有、言、强”，很少有人能领会、践行这份无为之益。</p>
+<p>对应四十一章下士闻道大笑：这套道理逆着世俗本能，极少有人可以承接。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>无固定形相、不筑对抗边界、随境运化的虚阳生机；不是无力，是不执刚性。是冲气的品性，弱者道之用的具象。</p>
+<p>高度固化、边界密闭、自我封限的有形实体（阴）；依靠壁垒维持自身形态，但是无法抵御至柔的持续渗透。</p>
+<p>自在周流、持续浸润、潜移默化，不含争斗对抗之意。柔的力量，在于绵长持续，而非一时冲击。</p>
+<p>没有形质、不落入任何边界相态的虚场；对应第一章“无，名天地之始”。</p>
+<p>致密闭合、不见空隙的有形存在，是“有”的极致状态。有形之物，哪怕密合无隙，内里依然依托虚阳生机。</p>
+<p>不言之教</p>
+<p>脱离名相分别、不用标签评判的感化；不建立对立边界的教化，和“言、名”相对。</p>
+<p>稀少、罕有能够抵达、践行。因为背离人向外抓取、加固边界的本能。</p>
+<p><strong>体系融合总解</strong></p>
+<p>大道运转以柔弱为用，和世人崇尚刚强的惯性相反。</p>
+<p>天下最柔、不固化形体的虚场生机，能够自在穿行于一切坚硬实体之中；</p>
+<p>有形的东西只能沿着缝隙通行，而“无有”这份虚，能够渗入看似密合无隙的有形之物内部。</p>
+<p>由这个现象，老子印证「无为」的真实益处：无为，是为无，不执着加固有形边界、不强行对抗塑形，顺虚柔冲和的法则而行。</p>
+<p>最高的教化，不是依靠言语分别、立是非标签，而是不言之教；无为带来的长久大用，世间很少有人能够领会践行。</p>
+<p>世人偏爱依仗坚硬、强力、有形作为，不知道边界越强，越容易走向封滞、触发反者道之动的损耗倾覆；守至柔、守无有，才是长久的生机路径。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40章：反者道之动，弱者道之用</p>
+<p>41章：世俗执有执坚，大道反向隐柔</p>
+<p>42章：万物负阴抱阳，强梁不得其死，损益相转</p>
+<p>43章：实证「弱之用」：至柔克至坚，无有入无间，无为有益</p>
+<p>强是表象，柔是生机；有是边界，无是穿透一切的大用。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本异文：多「于」「也」「矣」等虚字，「希及之」作「希能及之矣」，义同。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕他说：《说文解字》「柔，木曲直也」「坚，刚也」「间，隙也」「驰，大驱也」「骋，直驰也」，见第三、四、六、八节；《孙子兵法·虚实》「兵形象水」，见第二节；《论语·阳货》「予欲无言」，见第十四节。<br />
+〔四〕内证：参本书第一章（无，名天地之始）、第三十五章（希言自然）、第三十七章（守无为）、第四十章（弱者道之用）、第四十一章（大音希声）、第四十二章（负阴抱阳、强梁者不得其死）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

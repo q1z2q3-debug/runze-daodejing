@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十六章｜却走马以粪</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch45.html" data-next="ch47.html"><h1 id="第四十六章却走马以粪">第四十六章｜却走马以粪</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十二章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+天下有道，却走马以粪；
+</p>
+<p align="center">
+天下无道，戎马生于郊。
+</p>
+<p align="center">
+祸莫大于不知足，咎莫憯于欲得。
+</p>
+<p align="center">
+故知足之足，常足矣。
+</p>
+<hr />
+<h2 id="本章导读-45">本章导读</h2>
+<p>第四十五章讲的是一个人怎么摆自己的东西：成而留缺，盈而守冲。</p>
+<p><strong>这一章忽然把镜头拉远，拉到整个天下。</strong></p>
+<p><strong>而它用的证据，是四匹马。</strong></p>
+<p><strong>「天下有道，却走马以粪」——天下上道的时候，跑得最快的那些马，被拉回来送粪。</strong><br />
+<strong>「天下无道，戎马生于郊」——天下不上道的时候，战马在城郊生小马。</strong></p>
+<p><strong>一匹马往田里去，一匹马在战场上生崽。同一个国家，两种年景。</strong></p>
+<p><strong>而这一章里最要紧的一个字，是「却」。</strong></p>
+<p><strong>《说文》「卻，节欲也」——「却」的本义就是「把欲望节住」。</strong></p>
+<p><strong>所以「却走马」不只是「把马拉回来」，是「先把那股往外冲的劲收住」。</strong></p>
+<hr />
+<h2 id="本章章指-3">本章章指</h2>
+<p>天下的治乱，根源不在兵器、兵力，而在人心边界的扩张与收敛。</p>
+<h2 id="本章原文-45">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天下有道，却走马以粪；天下无道，戎马生于郊。祸莫大于不知足，咎莫憯于欲得。故知足之足，常足矣。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：天下有道，却走马以粪；天下无道，戎马生于郊。罪莫大于可欲，祸莫大于不知足，咎莫憯于欲得。故知足之足，常足矣。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「却」，《说文》「节欲也」。「粪」，《说文》「弃除也」，引申为粪田、施肥。「戎」，《说文》「兵也」。「郊」，《说文》「距国百里为郊」。「憯」，痛也。「咎」，灾也。帛书多「罪莫大于可欲」一句，通行本无，本书从通行本，异文存此。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天下有道，却走马以粪；天下无道，戎马生于郊——一匹马往田里去，一匹马在战场生崽。</td></tr>
+<tr class="even"><td>用</td><td>「却」，《说文》「节欲也」——先收住那股往外冲的劲，马才拉得回来。</td></tr>
+<tr class="odd"><td>落</td><td>罪莫大于可欲，祸莫大于不知足；故知足之足，常足。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：把最快的马送回田里。</p>
+<h2 id="一位置四十五章讲一个人本章讲一个天下">一、位置：四十五章讲一个人，本章讲一个天下</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：强梁者不得其死。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：甚爱大费，多藏厚亡；知足知止。<br />
+第四十五章：大成若缺，清静为天下正。</p>
+<p><strong>六章到这里，走完了从「道怎么动」到「人怎么摆」的路。</strong></p>
+<p><strong>而第四十六章做了一件事：把「知足」这个心法，放大到天下的尺度。</strong></p>
+<p><strong>第四十四章那句「知足不辱，知止不殆」，说的是一个人；</strong><br />
+<strong>本章那句「知足之足，常足矣」，说的是一个国家。</strong></p>
+<p><strong>同一件事，两个尺度。个人的不知足，是一个人的耗损；君主的不知足，是一个国家的兵戈。</strong></p>
+<p>一句分辨：<strong>一个人的贪，是把自己的身子搭进去；一个君的贪，是把别人的身子搭进去。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景打到要开会停战的那个年代">二、本章依托的社会背景：打到要开会停战的那个年代</h2>
+<p><strong>一、那个年代打了多久，有一个现成的证据：弭兵之会。</strong></p>
+<p><strong>《左传·襄公二十七年》，公元前 546 年，宋国大夫向戌奔走促成晋、楚、齐、秦等十四国会盟于宋，约定罢兵。</strong></p>
+<p><strong>这是春秋史上规模最大的一次和平会议。</strong></p>
+<p><strong>一个时代要打到坐下来签停战，说明此前已经打到了极限。</strong></p>
+<p><strong>老子生活的年代，就在这之后不远。他看到的不是「将要打仗」，是「打了几百年，刚停了一下，又开始了」。</strong></p>
+<p><strong>二、战争有多密，也有统计。</strong></p>
+<p><strong>据今人统计，春秋二百四十余年间，列国间的军事行动达四百余次。</strong></p>
+<p><strong>平均下来，一年多就有一次刀兵相见。</strong></p>
+<p><strong>这就是「戎马生于郊」的现实底子：马不够用，连怀崽的母马都要上阵，最后在城郊的野地里生。</strong></p>
+<p><strong>三、还有一条制度，能让「郊」这个字变重。</strong></p>
+<p><strong>《说文》「距国百里为郊」——国都往外一百里，叫郊。</strong></p>
+<p><strong>那一百里，原本是都城的缓冲带，是最近的、最不该见血的地方。</strong></p>
+<p><strong>「戎马生于郊」，说的是战火已经烧到都城门口那一圈了。</strong></p>
+<p>一句分辨：<strong>一个把战马赶到离国都一百里的时代，说「天下无道」，不算刻薄。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-1">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>却</td>
+<td>「节欲也」</td>
+<td>先节住欲，再把马拉回</td>
+</tr>
+<tr class="even">
+<td>走马</td>
+<td>善跑的马</td>
+<td>战时最要紧的军资</td>
+</tr>
+<tr class="odd">
+<td>粪</td>
+<td>「弃除也」</td>
+<td>扫除、运粪、归田</td>
+</tr>
+<tr class="even">
+<td>戎</td>
+<td>「兵也」</td>
+<td>兵事、战事</td>
+</tr>
+<tr class="odd">
+<td>郊</td>
+<td>「距国百里」</td>
+<td>都城最近的缓冲带</td>
+</tr>
+<tr class="even">
+<td>祸</td>
+<td>外来之害</td>
+<td>兵祸、倾覆</td>
+</tr>
+<tr class="odd">
+<td>咎</td>
+<td>「灾也」</td>
+<td>内里的过患</td>
+</tr>
+<tr class="even">
+<td>憯</td>
+<td>痛</td>
+<td>痛得深，不是浅浅一层</td>
+</tr>
+<tr class="odd">
+<td>足</td>
+<td>脚 → 够 → 常</td>
+<td>一句话里三层</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这张表最要紧的是头一个字：却。</strong></p>
+<p><strong>「卻」，《说文》「节欲也」——从卩从谷。「卩」是跪坐的人，「谷」是山谷。</strong></p>
+<p><strong>这个字的本义是「节住欲望」。</strong></p>
+<p><strong>所以本章开头那个动作的顺序是：先节欲，再拉马。</strong></p>
+<p><strong>不是马自己回来了，是人先把手收住。</strong></p>
+<p>一句分辨：<strong>「却」这个字自己写着答案：马是被拉回来的，欲是自己节住的。</strong></p>
+<hr />
+<h2 id="四却走马以粪两个往回收的字">四、却走马以粪：两个「往回收」的字</h2>
+<p><strong>「粪」，《说文》「弃除也」——本义是扫除、把脏东西清出去。</strong></p>
+<p><strong>后来引申为「粪田」：把扫出来的东西运到田里，成了肥料。</strong></p>
+<p><strong>所以「却走马以粪」这句里有两个往回收的字：</strong></p>
+<p><strong>「却」是把冲出去的拉回来；「粪」是把不要的扫回去。</strong></p>
+<p><strong>一个是收力，一个是收物。</strong></p>
+<p><strong>而它们合起来的画面，非常具体：一匹跑得最快的马，被牵到田边，拉着一车粪，慢慢走。</strong></p>
+<p><strong>那个时代最贵的一样军资，被降格成最贱的一样农具。</strong></p>
+<p><strong>这不是「休战」，是「降格」——</strong>把一件为杀而生的东西，改成一件为生而用的东西<strong>。</strong></p>
+<p><strong>老子没有说「不要马」，他说「让马去干别的」。</strong></p>
+<p><strong>这也正是全书一以贯之的做法：不是取消力量，是换掉用途。</strong></p>
+<p>一句分辨：<strong>他不是把刀收了，是把刀改成了犁。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="46" data-stem="ch46a-lu-shang-yin-zi">
+<svg viewBox="0 0 380 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一个国家的秩序，看马站在哪儿就知道" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="512" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 六 章 · 马</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">马站在哪儿</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天下有道，却走马以粪；天下无道，戎马生于郊。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.8" fill="#2F2A24" text-anchor="middle">「却」，《说文》「节欲也」——先节住欲，再把马拉回来。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「郊」，《说文》「距国百里为郊」——都城往外一百里，最不该见血的一圈。</text>
+<text x="24" y="154" font-size="5.9" fill="#4A5C55">一 · 有道：马在田里</text>
+<line x1="24" y1="228" x2="338" y2="228" stroke="#E6D8C2" stroke-width="0.7"/>
+<line x1="28" y1="220" x2="92" y2="220" stroke="#4A5C55" stroke-width="0.45" opacity="0.8"/>
+<line x1="28" y1="211" x2="92" y2="211" stroke="#4A5C55" stroke-width="0.45" opacity="0.8"/>
+<line x1="28" y1="202" x2="92" y2="202" stroke="#4A5C55" stroke-width="0.45" opacity="0.8"/>
+<line x1="28" y1="193" x2="92" y2="193" stroke="#4A5C55" stroke-width="0.45" opacity="0.8"/>
+<text x="60" y="240" font-size="4.6" fill="#6E6459" text-anchor="middle">田</text>
+<line x1="118" y1="230" x2="286" y2="230" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="118" y1="236" x2="286" y2="236" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<g transform="translate(168,228) scale(-0.66,0.66)" fill="#2F2A24" opacity="0.85">
+<ellipse cx="-4" cy="-34" rx="24" ry="12"/>
+<circle cx="-26" cy="-35" r="11"/>
+<circle cx="10" cy="-35" r="11"/>
+<path d="M8,-43 L21,-43 L34,-66 L20,-69 Z"/>
+<path d="M19,-69 L36,-65 L46,-62 L47,-56 L40,-54 L28,-61 Z"/>
+<path d="M22,-69 L25,-78 L30,-69 Z"/>
+<path d="M20,-69 l2,-5 l2,5 l2,-6 l2,6" stroke="#2F2A24" stroke-width="1.2" fill="none" opacity="0.9"/>
+<path d="M-32,-42 q-8,16 -6,26" stroke="#2F2A24" stroke-width="2.6" fill="none"/>
+<line x1="15" y1="-28" x2="16" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="14" y="-2" width="7" height="2.6"/>
+<line x1="6" y1="-28" x2="4" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="2" y="-2" width="7" height="2.6"/>
+<line x1="-22" y1="-28" x2="-25" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="-27" y="-2" width="7" height="2.6"/>
+<line x1="-14" y1="-28" x2="-12" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="-14" y="-2" width="7" height="2.6"/>
+</g>
+<line x1="186" y1="208" x2="214" y2="206" stroke="#2F2A24" stroke-width="0.5"/>
+<rect x="214" y="198" width="52" height="24" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M214,198 l-7,-2 M266,198 l7,-2" stroke="#2F2A24" stroke-width="0.4" fill="none"/>
+<circle cx="226" cy="225" r="7" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="226" cy="225" r="1.8" fill="#2F2A24" opacity="0.5"/>
+<circle cx="254" cy="225" r="7" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="254" cy="225" r="1.8" fill="#2F2A24" opacity="0.5"/>
+<text x="240" y="190" font-size="4.8" fill="#4A5C55" text-anchor="middle">却走马以粪</text>
+<text x="241" y="248" font-size="4.6" fill="#6E6459" text-anchor="middle">最贵的军资，拉最贱的肥</text>
+<text x="24" y="254" font-size="5.9" fill="#A2503B">二 · 无道：马在郊外生崽</text>
+<line x1="24" y1="330" x2="338" y2="330" stroke="#E6D8C2" stroke-width="0.7"/>
+<rect x="28" y="300" width="66" height="30" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="30" y="292" width="9" height="8" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="46" y="292" width="9" height="8" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="62" y="292" width="9" height="8" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="78" y="292" width="9" height="8" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="61" y="342" font-size="4.6" fill="#6E6459" text-anchor="middle">国</text>
+<path d="M104,330 L124,304 L144,330 Z" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="124" y1="304" x2="124" y2="297" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="124" y="342" font-size="4.6" fill="#6E6459" text-anchor="middle">百里之内</text>
+<g transform="translate(192,330) scale(0.76,0.76)" fill="#2F2A24" opacity="0.85">
+<ellipse cx="-4" cy="-34" rx="24" ry="12"/>
+<circle cx="-26" cy="-35" r="11"/>
+<circle cx="10" cy="-35" r="11"/>
+<path d="M8,-43 L21,-43 L34,-66 L20,-69 Z"/>
+<path d="M19,-69 L36,-65 L46,-62 L47,-56 L40,-54 L28,-61 Z"/>
+<path d="M22,-69 L25,-78 L30,-69 Z"/>
+<path d="M20,-69 l2,-5 l2,5 l2,-6 l2,6" stroke="#2F2A24" stroke-width="1.2" fill="none" opacity="0.9"/>
+<path d="M-32,-42 q-8,16 -6,26" stroke="#2F2A24" stroke-width="2.6" fill="none"/>
+<line x1="15" y1="-28" x2="16" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="14" y="-2" width="7" height="2.6"/>
+<line x1="6" y1="-28" x2="4" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="2" y="-2" width="7" height="2.6"/>
+<line x1="-22" y1="-28" x2="-25" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="-27" y="-2" width="7" height="2.6"/>
+<line x1="-14" y1="-28" x2="-12" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="-14" y="-2" width="7" height="2.6"/>
+</g>
+<g transform="translate(240,330) scale(0.44,0.44)" fill="#2F2A24" opacity="0.85">
+<ellipse cx="-4" cy="-34" rx="24" ry="12"/>
+<circle cx="-26" cy="-35" r="11"/>
+<circle cx="10" cy="-35" r="11"/>
+<path d="M8,-43 L21,-43 L34,-66 L20,-69 Z"/>
+<path d="M19,-69 L36,-65 L46,-62 L47,-56 L40,-54 L28,-61 Z"/>
+<path d="M22,-69 L25,-78 L30,-69 Z"/>
+<path d="M20,-69 l2,-5 l2,5 l2,-6 l2,6" stroke="#2F2A24" stroke-width="1.2" fill="none" opacity="0.9"/>
+<path d="M-32,-42 q-8,16 -6,26" stroke="#2F2A24" stroke-width="2.6" fill="none"/>
+<line x1="15" y1="-28" x2="16" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="14" y="-2" width="7" height="2.6"/>
+<line x1="6" y1="-28" x2="4" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="2" y="-2" width="7" height="2.6"/>
+<line x1="-22" y1="-28" x2="-25" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="-27" y="-2" width="7" height="2.6"/>
+<line x1="-14" y1="-28" x2="-12" y2="-1" stroke="#2F2A24" stroke-width="2.6"/>
+<rect x="-14" y="-2" width="7" height="2.6"/>
+</g>
+<text x="196" y="342" font-size="4.6" fill="#A2503B" text-anchor="middle">母马上阵</text>
+<text x="246" y="342" font-size="4.6" fill="#A2503B" text-anchor="middle">生在野地</text>
+<path d="M288,330 q4,-3.2 8,0" fill="none" stroke="#A2503B" stroke-width="0.5" opacity="0.85"/>
+<path d="M312,326 q4,-3.2 8,0" fill="none" stroke="#A2503B" stroke-width="0.5" opacity="0.85"/>
+<path d="M330,330 q4,-3.2 8,0" fill="none" stroke="#A2503B" stroke-width="0.5" opacity="0.85"/>
+<path d="M300,321 q4,-3.2 8,0" fill="none" stroke="#A2503B" stroke-width="0.5" opacity="0.85"/>
+<path d="M322,318 q4,-3.2 8,0" fill="none" stroke="#A2503B" stroke-width="0.5" opacity="0.85"/>
+<text x="310" y="296" font-size="4.6" fill="#6E6459" text-anchor="middle">蹄印又急又乱</text>
+<line x1="24" y1="360" x2="338" y2="360" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="368" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="384" font-size="5.8" fill="#2F2A24" text-anchor="middle">同一个国家，两种年景：一匹马往田里去，一匹马在战场生崽。</text>
+<text x="190" y="398" font-size="6.0" fill="#4A5C55" text-anchor="middle">不必看它说什么，看马站在哪儿。</text>
+<line x1="20" y1="426" x2="360" y2="426" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="440" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="456" font-size="8.4" fill="#2F2A24">一个国家的秩序好不好，看马站在哪儿就知道；不必看它说什么。</text>
+<text x="20" y="472" font-size="8.4" fill="#2F2A24">「却」这个字自己写着答案：马是被拉回来的，欲是自己节住的。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、却走马以粪：两个「往回收」的字」</i><b>路上的印子</b>读图一句：一个国家的秩序好不好，看马站在哪儿就知道；不必看它说什么。</figcaption>
+</figure>
+<h2 id="五戎马生于郊一个郊字就够">五、戎马生于郊：一个「郊」字就够</h2>
+<p><strong>「郊」，《说文》「距国百里为郊」。</strong></p>
+<p><strong>这是周代的一条制度：国都之外一百里，是郊；郊之外，是野。</strong></p>
+<p><strong>所以「郊」是「最近的那一圈」，是都城最后一道缓冲。</strong></p>
+<p><strong>「戎马生于郊」，字面是「战马在郊野生小马」，实际说的是三件事：</strong></p>
+<p><strong>一、马不够用。连母马都征了，说明连年用兵，畜力已经见底。</strong><br />
+<strong>二、战事已经常态化。生了小马，说明军队在那儿驻了很久，不是打一仗就走。</strong><br />
+<strong>三、战火推到了家门口。原本该最安静的那一圈，成了产马的地方。</strong></p>
+<p><strong>一个「郊」字，把「无道」写成了地理。</strong></p>
+<p><strong>而「有道」那一头，也是地理：马在田里。田在更远的地方，或者就在城下。</strong></p>
+<p><strong>两种年景，两幅地图。</strong></p>
+<p>一句分辨：<strong>一个国家的秩序好不好，看马站在哪儿就知道；不必看它说什么。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="46" data-stem="ch46b-dao-gai-li">
+<svg viewBox="0 0 380 536" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="他不是把刀收了，是把刀改成了犁" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="536" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 六 章 · 犁</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">刀改成犁</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天下有道，却走马以粪。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.9" fill="#2F2A24" text-anchor="middle">「却」是把冲出去的拉回来；「粪」是把不要的扫回去。</text>
+<text x="190" y="126" font-size="5.6" fill="#6E6459" text-anchor="middle">两个都是「收」：一个收力，一个收物。</text>
+<text x="24" y="154" font-size="5.2" fill="#2F2A24">刀</text>
+<path d="M44,186 Q64,192 96,192 L96,200 Q64,203 44,208 Z" fill="#DDD5C6" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="24" y="193" width="20" height="12" rx="2" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="44" y1="186" x2="44" y2="208" stroke="#2F2A24" stroke-width="1"/>
+<text x="70" y="222" font-size="5.2" fill="#6E6459" text-anchor="middle">为杀而生</text>
+<path d="M120,197 L162,197" fill="none" stroke="#4A5C55" stroke-width="0.6" marker-end="url(#arr2)"/>
+<text x="140" y="214" font-size="5.2" fill="#4A5C55" text-anchor="middle">改用途</text>
+<text x="140" y="226" font-size="4.2" fill="#6E6459" text-anchor="middle">不是取消力量</text>
+<text x="300" y="154" font-size="5.2" fill="#2F2A24">犁</text>
+<line x1="180" y1="232" x2="340" y2="232" stroke="#E6D8C2" stroke-width="0.7"/>
+<path d="M210,196 Q250,184 320,176" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="320" y1="176" x2="338" y2="174" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="228" y1="192" x2="242" y2="168" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="242" y1="168" x2="254" y2="172" stroke="#2F2A24" stroke-width="0.5"/>
+<path d="M212,200 L240,200 L246,214 L232,216 Z" fill="#DDD5C6" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M206,208 L232,216 L214,232 Z" fill="#2F2A24" opacity="0.72"/>
+<line x1="206" y1="208" x2="232" y2="216" stroke="#2F2A24" stroke-width="0.5"/>
+<path d="M196,232 q4,-5 8,-2 q4,3 8,-1" fill="none" stroke="#4A5C55" stroke-width="0.4" opacity="0.7"/>
+<path d="M244,232 q4,-5 8,-2 q4,3 8,-1" fill="none" stroke="#4A5C55" stroke-width="0.4" opacity="0.7"/>
+<path d="M262,232 q4,-5 8,-2 q4,3 8,-1" fill="none" stroke="#4A5C55" stroke-width="0.4" opacity="0.7"/>
+<text x="238" y="250" font-size="5.2" fill="#4A5C55" text-anchor="middle">为生而用：刀形还在，只是改成往前拉</text>
+<text x="24" y="262" font-size="5.6" fill="#A2503B">一 · 收物</text>
+<text x="88" y="262" font-size="5.6" fill="#2F2A24">粪，《说文》「弃除也」：把不要的扫出来，再送回田里。</text>
+<text x="24" y="302" font-size="5.6" fill="#A2503B">二 · 收力</text>
+<text x="88" y="302" font-size="5.6" fill="#2F2A24">却，《说文》「节欲也」：马不是自己回来的，是人先把手收住。</text>
+<text x="24" y="342" font-size="5.6" fill="#A2503B">三 · 换用途</text>
+<text x="88" y="342" font-size="5.6" fill="#2F2A24">没说不要马。那个时代最贵的军资，降成最贱的农具。</text>
+<text x="24" y="382" font-size="5.6" fill="#A2503B">四 · 边界</text>
+<text x="88" y="382" font-size="5.6" fill="#2F2A24">刀改犁，是把「推出去」改成「收回来」；边界不再往外长。</text>
+<line x1="24" y1="418" x2="338" y2="418" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="428" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="444" font-size="5.2" fill="#2F2A24" text-anchor="middle">不是把刀收了，是把刀改成了犁。</text>
+<text x="190" y="458" font-size="5.8" fill="#4A5C55" text-anchor="middle">一件为杀而生的东西，改成一件为生而用的东西。</text>
+<line x1="20" y1="486" x2="360" y2="486" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="500" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="516" font-size="8.4" fill="#2F2A24">他不是把刀收了，是把刀改成了犁。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、戎马生于郊：一个「郊」字就够」</i><b>刀改成犁</b>读图一句：他不是把刀收了，是把刀改成了犁。</figcaption>
+</figure>
+<h2 id="六祸莫大于不知足祸是外面的咎是里面的">六、祸莫大于不知足：祸是外面的，咎是里面的</h2>
+<p><strong>这两句要分开看，因为「祸」和「咎」不是一回事。</strong></p>
+<p><strong>「祸」，《说文》「害也」——是外面落下来的害：兵祸、饥荒、倾覆。</strong></p>
+<p><strong>「咎」，《说文》「灾也」——是里面的过患，是一个人自己招来的那份。</strong></p>
+<p><strong>所以两句是一对：</strong></p>
+<p><strong>祸莫大于不知足——外面最大的害，来自「还想要」。</strong><br />
+<strong>咎莫憯于欲得——里面最深的痛，来自「非拿到不可」。</strong></p>
+<p><strong>一个说结果，一个说根。</strong></p>
+<p><strong>而「憯」这个字是「痛」，不是「惨」。它说的是那种一直疼、疼到里头的痛，不是一次性的打击。</strong></p>
+<p><strong>「欲得」的痛，就是这种：拿到了不觉得够，拿不到一直想着。</strong></p>
+<p>一句分辨：<strong>祸是砸下来的，咎是长出来的；砸下来的会过去，长出来的不会。</strong></p>
+<hr />
+<h2 id="七知足之足常足矣一句话里三个足">七、知足之足，常足矣：一句话里三个「足」</h2>
+<p><strong>这句话是全章最妙的一处，因为「足」这个字在这里被用了三次，三个意思。</strong></p>
+<p><strong>第一个「足」：脚（第四十四章已辨）。</strong><br />
+<strong>第二个「足」：够。</strong><br />
+<strong>第三个「足」（常足）：一直站着、一直有。</strong></p>
+<p><strong>所以这句话的意思是：</strong></p>
+<p><strong>用「知道自己脚站在哪儿」的那个足，去换「够」的那个足，才能「一直站着」的那个足。</strong></p>
+<p><strong>换句话说：不是「觉得够了就真的够了」，是「脚站住了，才会够」。</strong></p>
+<p><strong>顺序不能倒。</strong></p>
+<p><strong>世俗的做法是倒着的：先拿，拿到够了，脚才敢站住。</strong></p>
+<p><strong>可「够」这个门槛一直在往上走——今天够了，明天不够。</strong></p>
+<p><strong>所以世俗的足，永远到不了。</strong></p>
+<p><strong>而先站住的人，那个「够」的门槛就不动了。</strong></p>
+<p>一句分辨：<strong>先站住，才够；先够，永远不够。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="46" data-stem="ch46c-san-ge-zu">
+<svg viewBox="0 0 380 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="先站住，才够；先够，永远不够" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="512" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 六 章 · 足</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一句话里三个「足」</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">故知足之足，常足矣。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.9" fill="#2F2A24" text-anchor="middle">第一个足是脚，第二个足是够，第三个足是一直站着。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">书上说：用「知道脚站在哪儿」的那个足，去换「够」的那个足。</text>
+<text x="24" y="152" font-size="5.9" fill="#2F2A24">一 · 第一个足：脚</text>
+<line x1="24" y1="220" x2="126" y2="220" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="72" cy="212" rx="7.4" ry="6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M66,206 Q63.5,198 67,193 L77,193 Q80.5,198 78,206 Z" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="72" cy="189" rx="10" ry="6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="62.5" cy="186" r="2.5" fill="none" stroke="#2F2A24" stroke-width="0.55"/>
+<circle cx="68" cy="180" r="2.2" fill="none" stroke="#2F2A24" stroke-width="0.55"/>
+<circle cx="73.5" cy="178" r="2.0" fill="none" stroke="#2F2A24" stroke-width="0.55"/>
+<circle cx="79" cy="180" r="1.9" fill="none" stroke="#2F2A24" stroke-width="0.55"/>
+<circle cx="82.5" cy="186" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.55"/>
+<text x="72" y="234" font-size="4.8" fill="#4A5C55" text-anchor="middle">站住：脚知道地在哪儿</text>
+<path d="M134,220 q6,-4 12,0 q6,4 12,0 q6,-4 12,0 q6,4 12,0" fill="none" stroke="#2F2A24" stroke-width="0.4" opacity="0.25"/>
+<ellipse cx="190" cy="190" rx="7.4" ry="6" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 3"/>
+<path d="M184,184 Q181.5,176 185,171 L195,171 Q198.5,176 196,184 Z" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 3"/>
+<ellipse cx="190" cy="167" rx="10" ry="6" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 3"/>
+<circle cx="180.5" cy="164" r="2.5" fill="none" stroke="#A2503B" stroke-width="0.55" stroke-dasharray="3 3"/>
+<circle cx="186" cy="158" r="2.2" fill="none" stroke="#A2503B" stroke-width="0.55" stroke-dasharray="3 3"/>
+<circle cx="191.5" cy="156" r="2.0" fill="none" stroke="#A2503B" stroke-width="0.55" stroke-dasharray="3 3"/>
+<circle cx="197" cy="158" r="1.9" fill="none" stroke="#A2503B" stroke-width="0.55" stroke-dasharray="3 3"/>
+<circle cx="200.5" cy="164" r="1.7" fill="none" stroke="#A2503B" stroke-width="0.55" stroke-dasharray="3 3"/>
+<path d="M183,212 v10 M197,212 v10" stroke="#A2503B" stroke-width="0.3" stroke-dasharray="2 2"/>
+<path d="M176,222 q14,6 28,0" fill="none" stroke="#A2503B" stroke-width="0.3" stroke-dasharray="2 2"/>
+<text x="190" y="234" font-size="4.8" fill="#A2503B" text-anchor="middle">还在往下探：底下没有地</text>
+<text x="24" y="254" font-size="5.9" fill="#2F2A24">二 · 第二个足：够（门槛）</text>
+<path d="M30,324 L96,316 L96,306 L162,298 L162,288 L228,280 L228,270 L294,262" fill="none" stroke="#A2503B" stroke-width="0.6"/>
+<text x="300" y="264" font-size="4.8" fill="#A2503B">够</text>
+<text x="300" y="276" font-size="4.5" fill="#A2503B">的门槛</text>
+<text x="36" y="340" font-size="5.2" fill="#A2503B">不知足的人：门槛一级一级往上，脚一直没落地。</text>
+<text x="24" y="366" font-size="5.2" fill="#4A5C55">三 · 第三个足：常——脚先落地，门槛就不动了。</text>
+<line x1="24" y1="380" x2="338" y2="380" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="388" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="404" font-size="5.2" fill="#2F2A24" text-anchor="middle">先站住，才够；先够，永远不够。</text>
+<text x="190" y="418" font-size="5.8" fill="#4A5C55" text-anchor="middle">顺序不能倒：靠外物撑起来的「够」，是借来的。</text>
+<line x1="20" y1="446" x2="360" y2="446" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="460" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="476" font-size="8.4" fill="#2F2A24">先站住，才够；先够，永远不够。</text>
+<text x="20" y="492" font-size="8.4" fill="#2F2A24">靠外物撑起来的「够」，是借来的；借来的东西，主人随时可以收回。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、知足之足，常足矣：一句话里三个「足」」</i><b>一句话里三个「足」</b>读图一句：先站住，才够；先够，永远不够。</figcaption>
+</figure>
+<h2 id="八为什么不知足是最大的祸一条算术">八、为什么「不知足」是最大的祸：一条算术</h2>
+<p><strong>把这一章算成一道账：</strong></p>
+<p><strong>不知足的人，边界一直在扩。边界每扩一次，要守的地方就多一处；守的地方多一处，要花的力气就多一份。</strong></p>
+<p><strong>而力气是有总数的。</strong></p>
+<p><strong>所以「不知足」不是「想要更多」，是「用有限的力，去守一个无限的边」。</strong></p>
+<p><strong>守不住的那一天，边界从最薄的地方破。</strong></p>
+<p><strong>这就是「祸」的机制：不是外面有人来打你，是你的边界太长，自己先裂。</strong></p>
+<p><strong>「戎马生于郊」也是同一条算术：国家把边界推到别人的家门口，自己的家门口就没有兵了。</strong></p>
+<p>一句分辨：<strong>边界推得越远，家门口越空；这是同一个动作的两头。</strong></p>
+<hr />
+<h2 id="九两个足的对照靠外物的与靠自己的">九、两个「足」的对照：靠外物的，与靠自己的</h2>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>世俗之足</th>
+<th>知足之足</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>靠什么</td>
+<td>不断添加</td>
+<td>本来就有</td>
+</tr>
+<tr class="even">
+<td>什么时候够</td>
+<td>一直往后推</td>
+<td>站住那一刻就够了</td>
+</tr>
+<tr class="odd">
+<td>失去时</td>
+<td>立刻陷入匮乏</td>
+<td>不受影响</td>
+</tr>
+<tr class="even">
+<td>能持续多久</td>
+<td>到下一次不够为止</td>
+<td>常</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这张表只有一行是关键的：第三行。</strong></p>
+<p><strong>靠外物的足，一旦外物消散，立刻变成匮乏——因为它的「够」是由外物支撑的。</strong></p>
+<p><strong>而「知足之足」，那个「够」是长在脚上的，不靠外物。</strong></p>
+<p><strong>所以外物来，它不缺；外物走，它也不缺。</strong></p>
+<p><strong>这就是「常」的意思：不是「长久地拥有」，是「不随外物起落」。</strong></p>
+<p><strong>这也接上第四十五章那句「大盈若冲，其用不穷」：</strong></p>
+<p><strong>真的充盈，不在堆叠，在守着一个不会被搬空的地方。</strong></p>
+<p>一句分辨：<strong>靠外物撑起来的「够」，是借来的；借来的东西，主人随时可以收回。</strong></p>
+<hr />
+<h2 id="十从一个人到一个天下同一道算术两个尺度">十、从一个人到一个天下：同一道算术，两个尺度</h2>
+<p><strong>第四十四章算的是一个人的账：甚爱大费，多藏厚亡。</strong></p>
+<p><strong>本章算的是一个国家的账：不知足，则戎马生于郊。</strong></p>
+<p><strong>两本账的算法是一样的，只是乘数不同：</strong></p>
+<p><strong>一个人多藏一件，是多守一件；一个君多拓一里，是多守一里。</strong></p>
+<p><strong>而守的力量，都来自那些本来该用来活命的东西：一个人的身子，一个国家的农夫与马。</strong></p>
+<p><strong>所以「有道」和「无道」的分别，说到底不是有没有野心，是野心由谁付账。</strong></p>
+<p>一句分辨：<strong>一个人的贪，账单寄给自己；一个君的贪，账单寄给全城。</strong></p>
+<hr />
+<h2 id="十一与第二十至四十五章的闭环">十一、与第二十至四十五章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>有道教民归田，无道教马生郊</td>
+<td>治乱自分</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>知足、节欲</td>
+<td>常足</td>
+</tr>
+<tr class="odd">
+<td>治道</td>
+<td>不拓边、不兴兵</td>
+<td>走马以粪</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>先站住，才够</td>
+<td>不随外物起落</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>欲得无度</td>
+<td>祸大、咎憯</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，少则得。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：果而勿强，物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，淡乎无味。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一，贵以贱为本。<br />
+第四十章：反者道之动。<br />
+第四十一章：大器免成。<br />
+第四十二章：强梁者不得其死。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足不辱，知止不殆。<br />
+第四十五章：大成若缺，清静为天下正。</p>
+<p>本章：<strong>却者节欲，粪者弃除；两个往回收的字，把最快的马送回田里；足有三层——脚、够、常。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·拓边</td>
+<td>边界一直往外推；推得越远，家口越空，自己还不知道</td>
+</tr>
+<tr class="even">
+<td>治流·弭兵</td>
+<td>打到撑不住才坐下来谈；停战是失血后的止血，不是知足</td>
+</tr>
+<tr class="odd">
+<td>体道·节欲</td>
+<td>先把手收住，再把马拉回；不扩边，所以守得住</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十二儒道校准-7">十二、儒道校准</h2>
+<p><strong>一、儒家也反对穷兵。</strong></p>
+<p><strong>《论语·子路》「善人为邦百年，亦可以胜残去杀矣」；《孟子》「春秋无义战」——一句话把那个时代的战争全判了。</strong></p>
+<p><strong>方向上比老子还激烈：老子说「无道」，孟子直接说「无义」。</strong></p>
+<p><strong>二、分歧在「靠什么止战」。</strong></p>
+<p><strong>儒家的路径是「复礼」：把秩序修回来，君臣各守其分，战争自然减少。它相信制度能止贪。</strong></p>
+<p><strong>老子的路径是「节欲」：不谈制度，谈那个「还想要」的念头；念头不止，什么制度都会被拿来当工具。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家只讲制度、不管人心。</strong></p>
+<p><strong>儒家讲「修身」讲得极细，也承认人心是根本；分歧在于，它认为修好的人应当去「正」天下，老子认为「正」这个动作本身就容易变成新的扩张。</strong></p>
+<p>一句收束：<strong>一个先修人再修制度，一个先撤念头再谈秩序；前者相信人能立规矩，后者怀疑立规矩的那只手。</strong></p>
+<hr />
+<h2 id="十三避坑要点-7">十三、避坑要点</h2>
+<ol type="1">
+<li><strong>把「却」读成「退却、打败了往后退」。</strong> 《说文》「节欲也」——<strong>马是被拉回来的，欲是自己节住的；先节欲，再拉马。</strong></li>
+<li><strong>把「粪」读成「施肥」这个动作就完了。</strong> 本义「弃除」——<strong>一个是收力，一个是收物，两个都是往回收的字。</strong></li>
+<li><strong>把「戎马生于郊」当成「打仗很激烈」的形容词。</strong> 「郊」距国百里——<strong>战火已经烧到都城门口那一圈，这是地理，不是修辞。</strong></li>
+<li><strong>把「祸」与「咎」当成一个词。</strong> 祸是外面落下来的害，咎是里面长出来的过患——<strong>砸下来的会过去，长出来的不会。</strong></li>
+<li><strong>把「知足之足」读成「觉得够了就够了」。</strong> 一句话三个「足」：脚、够、常——<strong>先站住，才够；先够，永远不够。</strong></li>
+<li><strong>把「常足」读成「一直拥有」。</strong> 「常」是不随外物起落，不是长久占有——<strong>借来的「够」，主人随时可以收回。</strong></li>
+<li><strong>把本章读成「反战文章」。</strong> 它反的不是战，是「不知足」这个根——<strong>边界推得越远，家口越空。</strong></li>
+<li><strong>把「知足」读成让人认命。</strong> 它管的是「够」的门槛，不管「做」的本事——<strong>站住的人照样做事，只是不再拿别人的地方当自己的边界。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+却，本义是节欲：先把往外冲的那股劲收住。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+一匹马送回田里，一匹马在郊外生崽，同一个国家两种年景。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+天下治乱的根，在人心边界的张与收，不在兵。</p>
+</blockquote>
+<h2 id="十四本章结语-6">十四、本章结语</h2>
+<p>这一章只用了两个画面，就把天下的治乱说完了。</p>
+<p><strong>一个是马在田里拉粪。</strong><br />
+<strong>一个是马在城郊生崽。</strong></p>
+<p><strong>中间没有讲一句道理，也没有骂一句君主。</strong></p>
+<p><strong>然后它给出了那条根：祸莫大于不知足，咎莫憯于欲得。</strong></p>
+<p><strong>最后一句把整章收在一句话里，那句话里有三个「足」，其实是三个动作：</strong></p>
+<p><strong>把脚放下，把门槛定住，然后一直站着。</strong></p>
+<p>一句收束：<strong>这一章不是劝人少要，是告诉人：你要的那个「够」，得由你自己先定，不能让它跟着东西跑。</strong></p>
+<hr />
+<h2 id="本章金句-45">本章金句</h2>
+<blockquote>
+<p>「却」这个字自己写着答案：马是被拉回来的，欲是自己节住的。</p>
+<p>他不是把刀收了，是把刀改成了犁。</p>
+<p>一个国家的秩序好不好，看马站在哪儿就知道；不必看它说什么。</p>
+<p>祸是砸下来的，咎是长出来的；砸下来的会过去，长出来的不会。</p>
+<p>先站住，才够；先够，永远不够。</p>
+<p>边界推得越远，家门口越空；这是同一个动作的两头。</p>
+<p>靠外物撑起来的「够」，是借来的；借来的东西，主人随时可以收回。</p>
+<p>一个人的贪，账单寄给自己；一个君的贪，账单寄给全城。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>却，本义是节欲。</td></tr>
+<tr class="even"><td>行</td><td>今天把最快的那个念头收住。</td></tr>
+<tr class="odd"><td>归</td><td>把马送回田里。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-45">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>四十五章向内，落在心性境界：守冲、清静、不执圆满之相；</p>
+<p>四十六章向外，落到天下秩序、时代治乱，把“知足”从个人心法放大到天下尺度。</p>
+<p>天下的治乱，根源不在兵器、兵力，而在人心边界的扩张与收敛。</p>
+<p>当上位者、世人懂得收束向外抓取的边界、安守虚位（知足），战马回归农耕，万物各安其生；</p>
+<p>当不知足、不断向外扩张占有之欲，持续加固“有”的边界，争夺不止，兵祸丛生。</p>
+<p>所有祸患的根源，就是没有止境的抓取；唯有这份“懂得止足的足”，才是恒常不变的充足。</p>
+<p>本章是前面44章「知足不辱，知止不殆」的宏观延伸，也是「反者道之动」在天下治乱层面的显化：向外增益索取，最终反向招祸。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>天下有道，却走马以粪</p>
+<p>却：退回、止息、收回。</p>
+<p>走马：善跑的战马，本是征战之用。</p>
+<p>粪：耕耘、施肥、农事耕作。</p>
+<p>有道，不是有一套完美的制度、礼法管控天下。</p>
+<p>是天下的主导者顺道而行，主动知止，不再向外扩张、争夺、拓取。</p>
+<p>征战属于向外不断筑造对立边界、追逐“有”的增益；</p>
+<p>边界收束、争夺停息，战马不再奔赴疆场，退回田野，参与滋养万物的农耕。</p>
+<p>阴阳冲和，不制造对立冲突，生机向内养护。</p>
+<p>这就是弱者道之用：不向外强取，留虚而养。</p>
+<p>天下无道，戎马生于郊</p>
+<p>无道，就是人心被“欲得”驱动，持续向外攀援、扩张边界，永远想要更多的土地、财物、名望。</p>
+<p>争夺不止，战事不息。</p>
+<p>母马都要在城郊战地产下马驹，战马源源不断被征用，生机被消耗在对立征伐之中。</p>
+<p>从我们的模型来看：不断追逐有形之“有”，挤压虚阳的生机空间。</p>
+<p>对立边界越划越多，二相之争持续放大，冲和被打破，祸乱随之而起。</p>
+<p>对照四十二章：强梁者不得其死。以强力向外夺取，是逆冲和之道。</p>
+<p>春秋时代背景：列国无休止兼并征伐，君主普遍不知足，不断兴兵拓土。老子亲眼看见这样的现实，以此为喻。</p>
+<p>祸莫大于不知足，咎莫憯于欲得</p>
+<p>憯（cǎn）：痛切、深重、惨痛。</p>
+<p>不知足：边界没有终点，永远想要堆叠更多的“有”，永远不肯留虚留白。</p>
+<p>欲得：执念于“拿到、占有、增益”，持续发起向外的抓取。</p>
+<p>祸，是外化的灾难、兵祸、损耗倾覆；</p>
+<p>咎，是内在的心之过患，是一切祸患的根由。</p>
+<p>所有灾祸的源头，不是外敌、不是外物，是内心没有边界的索取冲动。</p>
+<p>杯子已经装满，依然想要继续填入东西，最后必然倾覆。对应44章「甚爱必大费，多藏必厚亡」。</p>
+<p>这里要区分：欲不是情欲，是我们此前定义的认知取向——持续向着“有”去追逐、固化边界的心智趋向。</p>
+<p>故知足之足，常足矣</p>
+<p>两层“足”，含义完全不同：</p>
+<p>第一个足：是懂得知止，主动收束向外的抓取，接纳虚位，不填满有形。</p>
+<p>第二个足：满足、生机自足。</p>
+<p>常足：恒常的充盈，不是靠不断获取外物来维持。</p>
+<p>世俗的足，是靠不断添加“有”来达成，一旦外物消散、无法获取，立刻陷入匮乏焦虑，是短暂、有条件的足；</p>
+<p>知足之足，根基在虚阳本有的生机，不依附外在有形之物，不依赖向外扩张边界，所以恒常充足。</p>
+<p>对接45章「大盈若冲，其用不穷」：真正的充盈，不在堆叠有形，而在守冲守虚。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>有道：顺冲和之道，主动知止、不妄启争夺边界，天下归静。</p>
+<p>却走马：止息征伐，收回向外征战的力量，回归生养。</p>
+<p>无道：人心无度向外索取，不断制造对立边界，打破冲和。</p>
+<p>戎马生于郊：争夺无休止，生机耗散于对立战事。</p>
+<p>不知足：向外索取没有边界，持续填充有形，不肯留虚。</p>
+<p>憯：惨痛、深入内里的病根，不是浅表层的灾祸。</p>
+<p>欲得：心智取向持续攀附、抓取有形之有，不断增益边界。</p>
+<p>知足之足：以知止、守虚为根基的自足，不依赖外物。</p>
+<p>常足：恒常不竭的生机充盈，对应冲虚不穷。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>天下秩序的根本，同样遵循反者道之动：</p>
+<p>当世人、在上者顺道知止，收敛向外争夺、扩张的边界，不再执着占有更多有形之物，战马归田，万物安养，冲和不失，这便是天下有道；</p>
+<p>一旦人心不知止，被“欲得”驱动，永不停歇地向外索取、争夺，不断制造对立疆界，征伐不息，战马产于郊野，生机大量耗散，即是天下无道。</p>
+<p>一切祸患，根源莫过于不知足；一切心性的深重过患，莫过于一心抓取占有。</p>
+<p>向外追逐得来的满足，依附于有形，有得必有失，极易反转枯竭；</p>
+<p>唯有以知止、守虚为根基的自足，不向外无限筑边索取，才是恒常不竭的常足。</p>
+<p>本章打通了修身与天下：个人的知足，放大就是天下安宁；无尽的占有欲，放大就是世间兵戈纷争。清静、知止、守虚，既是心性的本位，也是天下太平的根基。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：大道之相逆俗，世人执有向外追逐</p>
+<p>42：负阴抱阳，冲气以为和，强梁必损</p>
+<p>43：至柔无有，无为有益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足；由身推及天下治乱</p>
+<p>45讲清静心性，46讲知足治乱。清静是内心不扰，知足是行动止求，二者一体，是无为治世的双根。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本多「罪莫大于可欲」一句，通行本无；本书从通行本，异文见「对 照」。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「卻，节欲也」「粪，弃除也」「戎，兵也」「郊，距国百里为郊」「祸，害也」「咎，灾也」，见第三、四、五、六节；《左传·襄公二十七年》向戌弭兵之会，见第二节；《论语·子路》「胜残去杀」、《孟子》「春秋无义战」，见第十二节。<br />
+〔四〕内证：参本书第三十章（物壮则老）、第三十二章（知止）、第三十七章（天下自正）、第四十二章（强梁者不得其死）、第四十四章（知足不辱）、第四十五章（大盈若冲）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

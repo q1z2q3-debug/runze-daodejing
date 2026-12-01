@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十四章｜善建者不拔</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch53.html" data-next="ch55.html"><h1 id="第五十四章善建者不拔">第五十四章｜善建者不拔</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十一章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+善建者不拔，善抱者不脱，子孙以祭祀不辍。
+</p>
+<p align="center">
+修之于身，其德乃真；修之于家，其德乃余；
+</p>
+<p align="center">
+修之于乡，其德乃长；修之于邦，其德乃丰；
+</p>
+<p align="center">
+修之于天下，其德乃普。
+</p>
+<p align="center">
+故以身观身，以家观家，以乡观乡，以邦观邦，以天下观天下。
+</p>
+<p align="center">
+吾何以知天下然哉？以此。
+</p>
+<hr />
+<h2 id="本章导读-53">本章导读</h2>
+<p>上一章看那个世道：台阶高、田荒、仓虚。</p>
+<p><strong>这一章给一个相反的答案：不往外建，往内立。</strong></p>
+<p><strong>而这一章最要紧的四个字，本义一个比一个具体：</strong></p>
+<p><strong>「建」，《说文》「立朝律也」——用一支笔，把一条线立起来。</strong><br />
+<strong>「拔」，《说文》「擢也」——往上抽走。</strong><br />
+<strong>「抱」，古字作「袌」，从衣——用衣襟兜住，不是用手臂箍住。</strong><br />
+<strong>「辍」，《说文》「车小缺复合者也」——车走起来缺了一小段，又接上。</strong></p>
+<p><strong>所以「善建者不拔」，是立一条抽不走的律；「子孙以祭祀不辍」，是一次也没缺过那一段。</strong></p>
+<p><strong>而这一章五个「观」，用的正是第一章那只鹳鸟的字：站定了看。</strong></p>
+<hr />
+<h2 id="本章章指-11">本章章指</h2>
+<p>真正善于建德立根的，根基不会拔除；善于抱持玄德的，不会滑脱散失。如此代代相承，祭祀不绝、生机不断。把这一道德修持落实在自身，德性是真实不虚的；推及一家，德泽富余；推及一乡，德风长久；推及邦国，德性丰盈；推及整个天下，德化普在万物之中。</p>
+<h2 id="本章原文-53">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+善建者不拔，善抱者不脱，子孙以祭祀不辍。修之于身，其德乃真；修之于家，其德乃余；修之于乡，其德乃长；修之于邦，其德乃丰；修之于天下，其德乃普。故以身观身，以家观家，以乡观乡，以邦观邦，以天下观天下。吾何以知天下然哉？以此。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：善建者不拔，善抱者不脱，子孙以祭祀不绝。修之身，其德乃真；修之家，其德有余；修之乡，其德乃长；修之国，其德乃夆；修之天下，其德乃博。以身观身，以家观家，以乡观乡，以邦观邦，以天下观天下。吾何以知天下之然哉？以此。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「祭祀不绝」，通行本作「不辍」；「辍」训「车小缺复合」，与「绝」义相足，本书两存。「其德乃夆」，「夆」读为「丰」。「其德乃博」，通行本作「普」；「普」训「日无色」，与「博」义近。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>善建者不拔，善抱者不脱——「建」是立朝律，「拔」是往上抽走，「抱」是用衣襟兜。</td></tr>
+<tr class="even"><td>用</td><td>子孙以祭祀不辍——「辍」是车走缺了一小段又接上；一次也没缺过那一段。</td></tr>
+<tr class="odd"><td>落</td><td>修之于身、于家、于乡、于国、于天下，其德乃真、余、长、丰、普；吾何以知天下然哉？以此。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不往外建，往内立。</p>
+<h2 id="一位置五十三章看浮的本章看根的">一、位置：五十三章看浮的，本章看根的</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。</p>
+<p><strong>十四章下来，讲的全是「退」与「少」。</strong></p>
+<p><strong>而本章第一次讲「建」——一个往上立起来的动作。</strong></p>
+<p><strong>这个次序值得停一下：老子讲了十四章的「减」，到本章才讲「建」。</strong></p>
+<p><strong>说明在他那里，建不是先做的事，是先减干净之后才做得对的事。</strong></p>
+<p>一句分辨：<strong>先减到手里空，才立得住；手里还攥着东西的时候立的，都是可拔的。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景五级编制和一座不能断火的宗庙">二、本章依托的社会背景：五级编制，和一座不能断火的宗庙</h2>
+<p><strong>一、「身、家、乡、邦、天下」，不是随手排的五级。</strong></p>
+<p><strong>它对着周代真实的编制。</strong></p>
+<p><strong>《周礼·地官·大司徒》：「五家为比，五比为闾，四闾为族，五族为党，五党为州，五州为乡。」</strong></p>
+<p><strong>乡以下是家，乡以上是邦（国），邦以上是天下（王畿之外）。</strong></p>
+<p><strong>所以老子这五级，是按着当时的行政梯子往上走的：</strong></p>
+<p><strong>身在家里，家在乡里，乡在邦里，邦在天下里。</strong></p>
+<p><strong>而他要说的事，恰好与这把梯子相反：德不是随着梯子往上长的，德是从最下面那一格开始长，长满了才溢到上一格。</strong></p>
+<p><strong>梯子是行政的，德是渗上去的。</strong></p>
+<p><strong>二、「子孙以祭祀不辍」——这一句落在宗庙制度上。</strong></p>
+<p><strong>《礼记·王制》：「天子七庙，诸侯五庙，大夫三庙，士一庙，庶人祭于寝。」</strong></p>
+<p><strong>祭祀是有等级的，也是有火不能断的。</strong></p>
+<p><strong>「不辍」在当时的实义很具体：香火不断，就说明这一家还在。</strong></p>
+<p><strong>所以这一句不是宗教话，是一句最实在的家族存活判断：火没断，就还在。</strong></p>
+<p><strong>三、「建」这个字，本义是「立朝律」。</strong></p>
+<p><strong>《说文》「建，立朝律也」——从廴、从聿。聿是笔。</strong></p>
+<p><strong>用一支笔，把一条线立起来，这就是「建」。</strong></p>
+<p><strong>所以「善建」不是盖房、不是筑城、不是立功业，是立一条律。</strong></p>
+<p>一句分辨：<strong>五级是当时的梯子，宗庙是当时的火，「建」是当时那支笔；老子三样都借了，三样都换了用法。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-9">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>建</td>
+<td>「立朝律也」，从聿</td>
+<td>立一条律</td>
+</tr>
+<tr class="even">
+<td>拔</td>
+<td>「擢也」</td>
+<td>往上抽走</td>
+</tr>
+<tr class="odd">
+<td>抱</td>
+<td>古作「袌」，从衣</td>
+<td>用衣襟兜住</td>
+</tr>
+<tr class="even">
+<td>脱</td>
+<td>滑出去</td>
+<td>从怀里漏掉</td>
+</tr>
+<tr class="odd">
+<td>辍</td>
+<td>车小缺复合</td>
+<td>缺了一段又接上</td>
+</tr>
+<tr class="even">
+<td>真</td>
+<td>落在身上</td>
+<td>不是标榜</td>
+</tr>
+<tr class="odd">
+<td>余</td>
+<td>饶、有余</td>
+<td>溢出去</td>
+</tr>
+<tr class="even">
+<td>观</td>
+<td>鹳鸟静立久察</td>
+<td>站定了看</td>
+</tr>
+<tr class="odd">
+<td>普</td>
+<td>「日无色」</td>
+<td>光匀了，无偏</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「抱」和「观」。</strong></p>
+<p><strong>「抱」古字从衣：不是手臂箍住，是衣裳兜住——兜住的东西会掉，所以才有「不脱」这件事。</strong></p>
+<p><strong>「观」就是第一章那只鹳：静立，久察。</strong></p>
+<p><strong>所以「以身观身」不是「评判」，是「站定了看」。</strong></p>
+<p>一句分辨：<strong>「抱」是衣襟兜着，「观」是站着看；一个怕漏，一个怕急。</strong></p>
+<hr />
+<h2 id="四善建者不拔建的是律不是楼">四、善建者不拔：建的是律，不是楼</h2>
+<p><strong>「建」，《说文》「立朝律也」。</strong></p>
+<p><strong>这个本义把整句的意思换了一个方向：</strong></p>
+<p><strong>不是「会盖房子的人，房子不被推倒」——那是废话，谁都会倒。</strong></p>
+<p><strong>是「会立律的人，那条律抽不走」。</strong></p>
+<p><strong>「拔」，《说文》「擢也」——往上抽。</strong></p>
+<p><strong>一座楼可以拔，一堵墙可以拆，一个人可以调走；一条立对了的律，抽不走。</strong></p>
+<p><strong>因为它不在某个位置上，它在人心里。</strong></p>
+<p><strong>这也是第五十三章的对照：台阶可以修得更高，也可以被推得更低；律立住了，就一直在那儿。</strong></p>
+<p>一句分辨：<strong>楼是立在地方的，律是立在人心里的；地方会被换，人心不容易。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="54" data-stem="ch54a-yi-tiao-xian">
+<svg viewBox="0 0 380 596" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="善建者不拔：楼是立在地方的，律是立在人心里的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="596" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 四 章 · 线</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条线</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">善建者不拔，善抱者不脱。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「建」，《说文》「立朝律也」——立一条律；「拔」，《说文》「擢也」——往上抽。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">不是「会盖房子的人，房子不被推倒」，是「会立律的人，那条律抽不走」。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、楼：立在一个地方，所以抽得走</text>
+<line x1="24" y1="272" x2="180" y2="272" stroke="#2F2A24" stroke-width="1"/>
+<rect x="84" y="212" width="48" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="84" y="232" width="48" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="84" y="252" width="48" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M76,212 L108,194 L140,212" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="108" y1="190" x2="108" y2="160" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="116" y="176" font-size="4.8" fill="#A2503B">拔：往上抽</text>
+<text x="108" y="286" font-size="4.6" fill="#6E6459" text-anchor="middle">它有位置，就有个地儿可以抓</text>
+<text x="24" y="306" font-size="5.2" fill="#4A5C55">二、律：立在人心里，没有端点可抓</text>
+<rect x="96" y="322" width="188" height="76" fill="#FBF6EC" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="190" y1="318" x2="190" y2="404" stroke="#2F2A24" stroke-width="1.6"/>
+<text x="190" y="316" font-size="4.5" fill="#6E6459" text-anchor="middle">上不见头</text>
+<text x="190" y="416" font-size="4.5" fill="#6E6459" text-anchor="middle">下不见底</text>
+<line x1="120" y1="380" x2="156" y2="380" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="112" y="366" font-size="4.6" fill="#A2503B" text-anchor="middle">同样去抽</text>
+<text x="112" y="376" font-size="4.5" fill="#6E6459" text-anchor="middle">抓了个空</text>
+<text x="24" y="436" font-size="5.2" fill="#2F2A24">一座楼可以拔，一堵墙可以拆，一个人可以调走；一条立对了的律，抽不走。</text>
+<text x="24" y="452" font-size="5.2" fill="#2F2A24">因为它不在某个位置上，它在人心里。</text>
+<text x="24" y="468" font-size="5.0" fill="#4A5C55">第五十三章的台阶，可以修得更高，也可以被推得更低；律立住了，就一直在那儿。</text>
+<line x1="24" y1="486" x2="338" y2="486" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="494" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="510" font-size="6.0" fill="#2F2A24" text-anchor="middle">楼是立在地方的，律是立在人心里的；</text>
+<text x="190" y="522" font-size="6.0" fill="#4A5C55" text-anchor="middle">地方会被换，人心不容易。</text>
+<line x1="20" y1="548" x2="360" y2="548" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="562" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="578" font-size="8.4" fill="#2F2A24">楼是立在地方的，律是立在人心里的；地方会被换，人心不容易。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、善建者不拔：建的是律，不是楼」</i><b>一条线</b>读图一句：楼是立在地方的，律是立在人心里的；地方会被换，人心不容易。</figcaption>
+</figure>
+<h2 id="五善抱者不脱抱是衣襟兜着">五、善抱者不脱：抱是衣襟兜着</h2>
+<p><strong>「抱」，古字作「袌」，《说文》「袌，褱也」——从衣。</strong></p>
+<p><strong>褱，就是怀：把东西放进衣襟里兜着。</strong></p>
+<p><strong>这个动作有一个特点：兜住的东西，是靠着衣裳的重量压着的，不是靠手臂箍着的。</strong></p>
+<p><strong>手臂会累，会松；衣襟一直在。</strong></p>
+<p><strong>所以「善抱者不脱」不是「抱得很紧」，是「放对了地方」：</strong></p>
+<p><strong>放进怀里，它就不掉；端在手上，它早晚要掉。</strong></p>
+<p><strong>而这里抱的是什么？不是外物，是那份生机、那条道脉。</strong></p>
+<p><strong>第五十二章讲「复守其母」，本章讲「善抱」：守是走回来，抱是兜在怀里。</strong></p>
+<p>一句分辨：<strong>手会松，怀不会；所以抱得住的东西，都是放进怀里的，不是端在手上的。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="54" data-stem="ch54b-yi-fu-yi-jin">
+<svg viewBox="0 0 380 556" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="善抱者不脱：手会松，怀不会" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="556" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 四 章 · 怀</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一副衣襟</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">善抱者不脱，子孙以祭祀不辍。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「抱」古字作「袌」，《说文》「褱也」——从衣：把东西放进衣襟里兜着。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">兜住的东西，是靠衣裳的重量压着，不是靠手臂箍着。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一、端在手上：手会累，会松</text>
+<rect x="36" y="176" width="84" height="13" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="126" cy="182" rx="10" ry="8" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M136,176 C142,168 136,166 132,172" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="126" cy="164" r="10" fill="#FBF6EC" stroke="#A2503B" stroke-width="1"/>
+<line x1="140" y1="158" x2="176" y2="158" stroke="#A2503B" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="150" y1="146" x2="150" y2="172" stroke="#A2503B" stroke-width="0.6" marker-end="url(#arrS)"/>
+<text x="196" y="150" font-size="4.6" fill="#A2503B">手臂一累就松</text>
+<text x="196" y="160" font-size="4.6" fill="#6E6459">端着的早晚要掉</text>
+<text x="78" y="198" font-size="4.6" fill="#6E6459" text-anchor="middle">端：靠的是力</text>
+<text x="24" y="246" font-size="5.2" fill="#4A5C55">二、放进怀里：衣裳压着，不用手</text>
+<path d="M74,262 C64,328 100,354 160,354 C220,354 256,328 246,262" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M74,262 C110,318 210,318 246,262" fill="none" stroke="#2F2A24" stroke-width="0.6" stroke-dasharray="5 4"/>
+<circle cx="160" cy="332" r="12" fill="#FBF6EC" stroke="#4A5C55" stroke-width="1.1"/>
+<text x="160" y="376" font-size="4.6" fill="#4A5C55" text-anchor="middle">怀：靠的是衣裳的重量</text>
+<line x1="266" y1="298" x2="296" y2="298" stroke="#4A5C55" stroke-width="0.4" stroke-dasharray="3 3"/>
+<text x="300" y="300" font-size="4.5" fill="#4A5C55">不用手</text>
+<text x="24" y="388" font-size="5.2" fill="#2F2A24">「脱」是从怀里滑出去——说的不是「不离」，是「放对了地方」。</text>
+<text x="24" y="404" font-size="5.2" fill="#2F2A24">这里抱的不是外物，是那份生机、那条道脉。</text>
+<text x="24" y="420" font-size="5.0" fill="#4A5C55">「辍」，《说文》「车小缺复合者也」——断了一段又接上；不辍，是一次也没断过。</text>
+<line x1="24" y1="438" x2="338" y2="438" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="446" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="462" font-size="6.0" fill="#2F2A24" text-anchor="middle">手会松，怀不会；所以抱得住的东西，</text>
+<text x="190" y="474" font-size="6.0" fill="#4A5C55" text-anchor="middle">都是放进怀里的，不是端在手上的。</text>
+<line x1="20" y1="500" x2="360" y2="500" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="514" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="530" font-size="8.4" fill="#2F2A24">手会松，怀不会；所以抱得住的东西，都是放进怀里的，不是端在手上的。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、善抱者不脱：抱是衣襟兜着」</i><b>一副衣襟</b>读图一句：手会松，怀不会；所以抱得住的东西，都是放进怀里的，不是端在手上的。</figcaption>
+</figure>
+<h2 id="六子孙以祭祀不辍辍是缺了一段又接上">六、子孙以祭祀不辍：辍是缺了一段又接上</h2>
+<p><strong>「辍」，《说文》「车小缺复合者也」——车走着走着，缺了一小段，后来又接上了。</strong></p>
+<p><strong>这个字极妙，因为它说的不是「停」，是「断过又接上」。</strong></p>
+<p><strong>所以「不辍」不是「一直不停」，是「一次也没有缺过那一段」。</strong></p>
+<p><strong>这个区别很实：停，是休息；辍，是断了。</strong></p>
+<p><strong>而火这件事最怕的正是「辍」：断一年，接上还是那家；断三代，就接不上了。</strong></p>
+<p><strong>帛书作「不绝」，通行本作「不辍」，两个字恰好互相解释：绝是断，辍是断了又接；不辍，就是连那一次断也没有。</strong></p>
+<p>一句分辨：<strong>「辍」是断了又接上；「不辍」不是不停，是一次也没断过。</strong></p>
+<hr />
+<h2 id="七修之于身其德乃真真不是真的">七、修之于身，其德乃真：真不是「真的」</h2>
+<p><strong>这一句的「真」，今天太容易被读成「真实、不假」。</strong></p>
+<p><strong>而在这一套次第里，它的意思是「落在身上」。</strong></p>
+<p><strong>修之于身：不是知道一个道理，是这个道理在你身上能跑起来。</strong></p>
+<p><strong>第五十二章讲「塞其兑，闭其门」，是功夫；本章讲「其德乃真」，是功夫的验收：</strong></p>
+<p><strong>你嘴上说的那一套，在你自己身上跑不跑得动？</strong></p>
+<p><strong>跑得动，叫真；跑不动，那一套还在纸上。</strong></p>
+<p>一句分辨：<strong>「真」不是不假，是跑得动；道理在纸上都真，在身上跑起来才叫真。</strong></p>
+<hr />
+<h2 id="八其德乃余乃长乃丰乃普四个字一条渗上去的路">八、其德乃余、乃长、乃丰、乃普：四个字，一条渗上去的路</h2>
+<p><strong>这四个字，是有层次的，不是四个好话：</strong></p>
+<p><strong>「余」，《说文》「饶也」——多出来。</strong><br />
+<strong>「长」，久。</strong><br />
+<strong>「丰」，盛。</strong><br />
+<strong>「普」，《说文》「日无色也」——太阳没有颜色的时候。</strong></p>
+<p><strong>「余」是量：多到能溢出去。</strong><br />
+<strong>「长」是时：能久。</strong><br />
+<strong>「丰」是厚：能盛。</strong><br />
+<strong>「普」是匀：光一样，没有哪一处特别亮。</strong></p>
+<p><strong>四个字连起来，是德往外走的一整条路：先多出来，再久一点，再厚一点，最后匀了。</strong></p>
+<p><strong>而「普」这个字最值得停一下：它不是说「到处都是」，是说「没有一处被特别照」。</strong></p>
+<p><strong>太阳有颜色的时候，是偏的；没有颜色的时候，才是匀的。</strong></p>
+<p>一句分辨：<strong>德往外走，先多，再久，再厚，最后匀；匀了才叫普，不是到处都有，是到处一样。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="54" data-stem="ch54c-yi-quan-lian-yi">
+<svg viewBox="0 0 380 604" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="修之于身，其德乃真……其德乃普：五级不是爬上去的，是渗上去的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="604" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 四 章 · 渗</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一圈涟漪</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">修之于身……修之于天下，其德乃普。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">五个字不是四句好话，是四个刻度：余是量（多到溢出来）／长是时／丰是厚／普是匀。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「普」，《说文》「日无色也」——太阳没有颜色的时候，才是匀的。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">一滴落下去，一圈一圈往外渗</text>
+<circle cx="190" cy="298" r="120" fill="none" stroke="#D8CBB2" stroke-width="0.6"/>
+<text x="190" y="172" font-size="4.8" fill="#D8CBB2" text-anchor="middle">普·天下</text>
+<circle cx="190" cy="298" r="96" fill="none" stroke="#B9A98C" stroke-width="0.7"/>
+<text x="190" y="196" font-size="4.8" fill="#B9A98C" text-anchor="middle">丰·邦</text>
+<circle cx="190" cy="298" r="72" fill="none" stroke="#4A5C55" stroke-width="0.85"/>
+<text x="190" y="220" font-size="4.8" fill="#4A5C55" text-anchor="middle">长·乡</text>
+<circle cx="190" cy="298" r="48" fill="none" stroke="#7A8C7C" stroke-width="0.9"/>
+<text x="190" y="244" font-size="4.8" fill="#7A8C7C" text-anchor="middle">余·家</text>
+<circle cx="190" cy="298" r="24" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<text x="190" y="268" font-size="4.8" fill="#A2503B" text-anchor="middle">真·身</text>
+<circle cx="190" cy="298" r="4" fill="#2F2A24"/>
+<text x="190" y="314" font-size="5.0" fill="#2F2A24" text-anchor="middle">身</text>
+<text x="24" y="434" font-size="5.2" fill="#2F2A24">「修之于天下」不是「把天下修好」：不是你去修它，是它被渗到。</text>
+<text x="24" y="450" font-size="5.2" fill="#2F2A24">你去改一个家，那个家就被你压住；你身上有余，那个家就自己松一点。</text>
+<text x="24" y="466" font-size="5.2" fill="#4A5C55">从身上长出来的，会渗过去；从外面压过去的，会被顶回来。</text>
+<line x1="24" y1="484" x2="338" y2="484" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="492" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="508" font-size="6.0" fill="#2F2A24" text-anchor="middle">德往外走，先多，再久，再厚，最后匀；</text>
+<text x="190" y="520" font-size="6.0" fill="#4A5C55" text-anchor="middle">匀了才叫普，不是到处都有，是到处一样。</text>
+<line x1="20" y1="546" x2="360" y2="546" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="560" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="576" font-size="8.4" fill="#2F2A24">德往外走，先多，再久，再厚，最后匀；匀了才叫普，不是到处都有，是到处一样。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、其德乃余、乃长、乃丰、乃普：四个字，一条渗上去的路」</i><b>一圈涟漪</b>读图一句：德往外走，先多，再久，再厚，最后匀；匀了才叫普，不是到处都有，是到处一样。</figcaption>
+</figure>
+<h2 id="九向外推扩不是向外征服">九、向外推扩，不是向外征服</h2>
+<p><strong>这一节要挡一手，因为「修之于天下」这四个字，最容易被读成「把天下修好」。</strong></p>
+<p><strong>顺序正好相反：不是你去修天下，是天下被渗到。</strong></p>
+<p><strong>这个区别，全在第五十一章那三个「不」上：生而不有，为而不恃，长而不宰。</strong></p>
+<p><strong>你去改一个家，那个家就被你压住；你身上有余，那个家就自己松一点。</strong></p>
+<p><strong>一个用力，一个不用力，效果差得很远。</strong></p>
+<p><strong>而世人最常见的错，正是把这个次序倒过来：先想改家、改乡、改天下，唯独不回到自己身上。</strong></p>
+<p><strong>这样做的结果，老子一句就说完了：可拔，可脱。</strong></p>
+<p>一句分辨：<strong>从身上长出来的，会渗过去；从外面压过去的，会被顶回来。</strong></p>
+<hr />
+<h2 id="十以身观身五个观是同一只鹳鸟">十、以身观身：五个「观」，是同一只鹳鸟</h2>
+<p><strong>这一句是全章的功夫，也是本书与第四十七章接榫的地方。</strong></p>
+<p><strong>「观」，第一章立过：鹳鸟（雚）静立久察之象。</strong></p>
+<p><strong>不是看一眼，是站定了，看很久。</strong></p>
+<p><strong>所以五个「观」不是五种评判，是五次同一个动作：站定了看。</strong></p>
+<p><strong>「以身观身」：拿那个已经在自己身上跑得动的东西，去看另一个身子。</strong></p>
+<p><strong>不是拿一套标准去量他，是拿一个「跑得动」的样子，去认他身上哪一处也在跑。</strong></p>
+<p><strong>这样看，看见的才是他本来的样子；拿标准量，看见的全是差多少。</strong></p>
+<p><strong>而「以家观家」「以乡观乡」，也是同一个动作，只是换了尺寸。</strong></p>
+<p><strong>第五十章讲「以天下观天下」，第五十二章讲「用其光，复归其明」：光放出去看，明还在原处。</strong></p>
+<p>一句分辨：<strong>「观」是站定了看；拿标准量，看见的是差多少，站定了看，看见的是他本来的样子。</strong></p>
+<hr />
+<h2 id="十一以此这三个字是全章的收束">十一、以此：这三个字是全章的收束</h2>
+<p><strong>「吾何以知天下然哉？以此。」</strong></p>
+<p><strong>老子全书很少自问自答，这是其中一次。</strong></p>
+<p><strong>他问：我凭什么知道天下是这样？</strong></p>
+<p><strong>答：以此——用这个。</strong></p>
+<p><strong>「此」是什么？不是一套理论，是上面那一整套：建、抱、修五级、五个观。</strong></p>
+<p><strong>这句话的分量在于：他不说「我看了很多」，他说「我用这个」。</strong></p>
+<p><strong>而这正是第四十七章那句话的落地：「不出户，知天下」不是神通，是「以此」。</strong></p>
+<p>一句分辨：<strong>「以此」两个字，把「不出户」从神通变成了方法。</strong></p>
+<hr />
+<h2 id="十二专题对位本章与第四十七五十二五十三五十一章的四条接线">十二、专题对位：本章与第四十七、五十二、五十三、五十一章的四条接线</h2>
+<p><strong>一、与第四十七章：原理与方法。</strong></p>
+<p><strong>第四十七章是原理：真知不在见闻的多少，在于本明有没有被框遮住。</strong><br />
+<strong>本章是方法：那个「本明」怎么用？拿去照，一站一站地照。</strong></p>
+<p><strong>所以「不出户知天下」是「知」，「以身观身」是「观」；一个说能，一个说怎么。</strong></p>
+<p><strong>二、与第五十二章：守母与建抱。</strong></p>
+<p><strong>守母是走回来，抱是兜在怀里，建是立一条律。</strong></p>
+<p><strong>三件是同一件事的三个动作：回来、兜住、立起来。</strong></p>
+<p><strong>而它的反面就是第五十二章那句「开其兑，济其事」：口一开，事一多，怀里就空了，律就立不住了。</strong></p>
+<p><strong>三、与第五十三章：拔与不拔。</strong></p>
+<p><strong>第五十三章的盗夸，是把东西摆在台阶上；本章的善建，是把东西立在怀里。</strong></p>
+<p><strong>摆在台阶上的，人一走就拔了；立在怀里的，人走了还在。</strong></p>
+<p><strong>四、与第五十一章：普与不宰。</strong></p>
+<p><strong>「其德乃普」最容易被读成「我的德布满天下」——那就成了宰。</strong></p>
+<p><strong>第五十一章的三个「不」正好在这里管住它：长而不宰，所以普；一宰，就不普了。</strong></p>
+<p>一句分辨：<strong>第四十七章给眼睛，第五十二章给怀，第五十三章给反面，第五十一章给刹车；本章四样一起用。</strong></p>
+<hr />
+<h2 id="十三模型对位一条律一副衣襟一只站着的鸟">十三、模型对位：一条律、一副衣襟、一只站着的鸟</h2>
+<p><strong>把本章放回坐标，它是三层。</strong></p>
+<p><strong>一、律那一层。</strong></p>
+<p><strong>「建」是立一条律：笔一落，线就直了。线不占地方，所以拔不走。</strong></p>
+<p><strong>二、衣襟那一层。</strong></p>
+<p><strong>「抱」是兜：东西放进怀里，靠衣裳压着；手会松，衣裳不会。</strong></p>
+<p><strong>三、鸟那一层。</strong></p>
+<p><strong>「观」是站着。鸟站着不动，才看得见草里那只虫；人一走动，看见的全是自己走过的路。</strong></p>
+<p>一句分辨：<strong>立一条不占地方的线，兜一件手不用力的东西，然后站住；本章的功夫，就这三样。</strong></p>
+<hr />
+<h2 id="十四与第二十至五十三章的闭环">十四、与第二十至五十三章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所修</th>
+<th>其所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>身</td>
+<td>落在身上</td>
+<td>真</td>
+</tr>
+<tr class="even">
+<td>家</td>
+<td>溢出去</td>
+<td>余</td>
+</tr>
+<tr class="odd">
+<td>乡</td>
+<td>久</td>
+<td>长</td>
+</tr>
+<tr class="even">
+<td>邦</td>
+<td>厚</td>
+<td>丰</td>
+</tr>
+<tr class="odd">
+<td>天下</td>
+<td>匀</td>
+<td>普</td>
+</tr>
+<tr class="even">
+<td>观</td>
+<td>站定了看</td>
+<td>知天下然</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋，无有入无间。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母，归明袭常。<br />
+第五十三章：大道甚夷，戒盗夸。</p>
+<p>本章：<strong>「建」是立朝律，「拔」是擢，「抱」是从衣的兜，「辍」是车缺一段又接上；五级渗上去，五个观站定了看。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·可拔</td>
+<td>一辈子盖三处房、换四个地方；每换一次，之前立的就没了</td>
+</tr>
+<tr class="even">
+<td>治流·可脱</td>
+<td>一年出一道新令，旧令作废；令越出越多，人越不认</td>
+</tr>
+<tr class="odd">
+<td>体道·建抱</td>
+<td>立一条律，三十年不改；把东西放进怀里，不用手端</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-6">十五、儒道校准</h2>
+<p><strong>一、儒家在这件事上，几乎与老子同路，只是步子更实。</strong></p>
+<p><strong>《论语·雍也》「己欲立而立人，己欲达而达人」——先立自己，再立别人。</strong></p>
+<p><strong>次序完全一样：从自己开始，往外渗。</strong></p>
+<p><strong>二、分歧不在次第，在「立什么」。</strong></p>
+<p><strong>儒家立的是礼：一条一条，能写下来，能教，能考。</strong><br />
+<strong>老子立的是律：一条，说不出条文，只能在自己身上跑。</strong></p>
+<p><strong>一个可教，一个只能证。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家的礼是「可拔的」。</strong></p>
+<p><strong>恰恰相反，礼最耐拔：它写在书上，传了三千年。</strong></p>
+<p><strong>老子要说的不是礼不牢，是：礼可以照着做，而做的时候心不一定在。</strong></p>
+<p><strong>一条能照着做的线，最容易变成一条做着做着就空了的线。</strong></p>
+<p>一句收束：<strong>礼是刻在竹简上的，律是刻在身上的；竹简能传三千年，身上那条，只能自己一寸寸刻。</strong></p>
+<hr />
+<h2 id="十六避坑要点-6">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把「善建」读成「会盖房、会立业」。</strong> 「建」训「立朝律」——<strong>立一条律；楼会被推，律不会。</strong></li>
+<li><strong>把「不拔」读成「不倒」。</strong> 「拔」训「擢」，是往上抽走；<strong>说的是抽不走，不是推不倒。</strong></li>
+<li><strong>把「善抱」读成「抱得紧」。</strong> 古字从衣，是<strong>用衣襟兜住，不是用手臂箍住</strong>；手会松，怀不会。</li>
+<li><strong>把「不脱」读成「不离开」。</strong> 脱是从怀里滑出去；<strong>说的是放对了地方。</strong></li>
+<li><strong>把「不辍」读成「不停」。</strong> 「辍」是车缺一段又接上——<strong>不是不停，是一次也没断过。</strong></li>
+<li><strong>把「其德乃真」的「真」读成「真实」。</strong> 这里是<strong>「落在身上、跑得动」</strong>。</li>
+<li><strong>把「余、长、丰、普」读成四个好话。</strong> 它们是四个刻度：<strong>量、时、厚、匀。</strong></li>
+<li><strong>把「普」读成「到处都是」。</strong> 「普」训「日无色」——<strong>没有一处被特别照，才叫普。</strong></li>
+<li><strong>把「修之于天下」读成「把天下修好」。</strong> 次序相反：<strong>不是你修它，是它被渗到。</strong></li>
+<li><strong>把「以身观身」读成「用我的标准评判他」。</strong> 「观」是鹳鸟静立久察——<strong>拿标准量，看见的是差多少；站定了看，看见的是他本来的样子。</strong></li>
+<li><strong>把「以此」读成一句套话。</strong> 这两个字是<strong>把「不出户」从神通变成方法</strong>的那一下。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+建是立一条抽不走的律，不是修一座能拆的台。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+抱是衣襟兜住，不是手臂箍住。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不往外建，往内立。</p>
+</blockquote>
+<h2 id="十七本章结语-6">十七、本章结语</h2>
+<p>这一章是全书的「根」章。</p>
+<p><strong>前面十四章都在减，本章第一次说：减完之后，可以立了。</strong></p>
+<p><strong>而立的东西有三样：一条律、一副衣襟、一个站着不动的姿势。</strong></p>
+<p><strong>三样都不占地方，所以都拔不走。</strong></p>
+<p><strong>而往外那五级，不是爬上去的，是渗上去的：先在自己身上跑得动，再溢到家里，再久一点，再厚一点，最后匀了。</strong></p>
+<p><strong>匀了，才叫普；一偏，就成了宰。</strong></p>
+<p>一句收束：<strong>这一章不教人立功业，教人立一条抽不走的线。</strong></p>
+<hr />
+<h2 id="本章金句-53">本章金句</h2>
+<blockquote>
+<p>先减到手里空，才立得住；手里还攥着东西的时候立的，都是可拔的。</p>
+</blockquote>
+<blockquote>
+<p>楼是立在地方的，律是立在人心里的；地方会被换，人心不容易。</p>
+</blockquote>
+<blockquote>
+<p>手会松，怀不会；所以抱得住的东西，都是放进怀里的，不是端在手上的。</p>
+</blockquote>
+<blockquote>
+<p>「辍」是断了又接上；「不辍」不是不停，是一次也没断过。</p>
+</blockquote>
+<blockquote>
+<p>「真」不是不假，是跑得动；道理在纸上都真，在身上跑起来才叫真。</p>
+</blockquote>
+<blockquote>
+<p>德往外走，先多，再久，再厚，最后匀；匀了才叫普，不是到处都有，是到处一样。</p>
+</blockquote>
+<blockquote>
+<p>从身上长出来的，会渗过去；从外面压过去的，会被顶回来。</p>
+</blockquote>
+<blockquote>
+<p>「观」是站定了看；拿标准量，看见的是差多少，站定了看，看见的是他本来的样子。</p>
+</blockquote>
+<blockquote>
+<p>「以此」两个字，把「不出户」从神通变成了方法。</p>
+</blockquote>
+<blockquote>
+<p>立一条不占地方的线，兜一件手不用力的东西，然后站住；本章的功夫，就这三样。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>建是立一条抽不走的律。</td></tr>
+<tr class="even"><td>行</td><td>今天往内立一件，不往外建一件。</td></tr>
+<tr class="odd"><td>归</td><td>不拔，不辍。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-53">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>第五十三章向外勘破世间浮华，看见“盗夸”向外掠夺、向外夸耀的偏失；</p>
+<p>第五十四章转回德的建立与传承，讲扎根固本的修持次第。</p>
+<p>“建”与“抱”，不是向外建造有形功业、抓取外物，而是在内建立道根、抱持玄德。由自身一层一层向外推扩：身→家→乡→邦→天下，由近及远、由内向外，却始终不脱离本源。</p>
+<p>本章的核心心法「以身观身」，正是第四十七章不出户知天下的落地实践；而四十七章“不行而知、不见而明”，是本章观照方式的理论源头，二者互为表里，又共同呼应五十二章知子守母的闭环。</p>
+<p>真正善于建德立根的，根基不会拔除；善于抱持玄德的，不会滑脱散失。如此代代相承，祭祀不绝、生机不断。</p>
+<p>把这一道德修持落实在自身，德性是真实不虚的；推及一家，德泽富余；推及一乡，德风长久；推及邦国，德性丰盈；推及整个天下，德化普在万物之中。</p>
+<p>所以，用合道的自身去观照别人的身心状态；用合道之家的样子，去观照别的家庭；以乡观乡、以邦观邦、以天下观天下。我凭什么能看清天下万物的本然状态？依靠的就是这套向内扎根、如实观照的法则，也就是“不出户而知天下”的践行之路。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>善建者不拔，善抱者不脱，子孙以祭祀不辍</p>
+<p>建：不是建造楼台、城池、功名基业（这些都属于有形之“有”，可毁可拔）。建，是在内建立道根，建立内在的德性根基，扎根于母、扎根于虚道本源。</p>
+<p>不拔：不会被外力拔除、动摇。有形的建筑、财富、名望，都有毁坏之时；根植于道的德性，没有有形边界，所以不可拔除。</p>
+<p>抱：抱持，对应五十二章“复守其母”，抱持玄德，不向外驰散、不脱离本源。不是抱住外物不放，是守住内在生机。</p>
+<p>不脱：不会从道体上滑脱、走失，不会轻易被外境带走，落入“好径、盗夸”的路径。</p>
+<p>子孙以祭祀不辍：祭祀，核心不是鬼神崇拜，是生机、道脉的接续传承。</p>
+<p>一个人能建德抱德，这种合道的生命状态，可以代代传递，生机不断。</p>
+<p>对比上一章盗夸：盗夸向外攫取占有，基业随时倾覆；善建善抱，向内扎根，长久不绝。</p>
+<p>修之于身，其德乃真；修之于家，其德乃余；修之于乡，其德乃长；修之于邦，其德乃丰；修之于天下，其德乃普</p>
+<p>这是一套由内向外、次第推扩的修持链条，次序不可颠倒：身为本，向外逐层延展。</p>
+<p>修之于身，其德乃真：第一根基，落在自己身心。德性不是口头学问、外在标榜，在自身生命里印证、落地，才是真德。对应五十二章知子守母、塞兑闭门的内修功夫，也是四十七章“不出户”的起点——真知，必先扎根于自身本明。</p>
+<p>修之于家，其德乃余：自身有德之后，德泽自然富余，充盈整个家庭。不是刻意去教化、管束家人，德性自足，有余润及身边人。</p>
+<p>修之于乡，其德乃长：德风在乡里延续、长久流传，形成风气。</p>
+<p>修之于邦，其德乃丰：推及邦国，德性充盈丰厚，滋养万民。</p>
+<p>修之于天下，其德乃普：遍及天下，普被万物，无有偏私。</p>
+<p>重点：向外推扩，不是向外征服、改造、主宰。是自身有德之后，自然涵容润泽，和五十一章“生而不有，为而不恃，长而不宰”的玄德保持一致。</p>
+<p>世人习惯反过来：想先改变家庭、改变社会，唯独不回归自身扎根，根基悬空，即是“可拔可脱”。</p>
+<p>故以身观身，以家观家，以乡观乡，以邦观邦，以天下观天下。吾何以知天下然哉？以此</p>
+<p>这是本章的观照心法，也是第四十七章“不出户，知天下”的落地实操，极易误读。</p>
+<p>不是拿“我的主观标准”去评判、改造别人；</p>
+<p>以身观身：以那个已经修合于道的本真之身，去如实观照每一个身。</p>
+<p>也就是：守住自己的道根，不带着自己的执念、好恶、索取去强加给对方，看见每一个生命、每一个群体自身本来的样子。</p>
+<p>以家观家：明白合道之家是什么状态，然后看见别的家庭自有节律，不强行改造。</p>
+<p>这和四十九章“圣人无常心，以百姓心为心”同理。</p>
+<p>老子说，我之所以能够洞察天下万物的状态、看清世道的虚实，依靠的就是这套由自身扎根、如实观照的路径，而不是向外奔波、搜集见闻、揣测算计。</p>
+<p>对应四十七章：不出户，不是封闭隔绝，而是不必向外驰逐去抓取物象；其出弥远，其知弥少——如果一心向外奔走，不断追逐外在的“子”，本明被杂念遮蔽，反而看不清万物本貌。</p>
+<p>对照五十二章「用其光，复归其明」：向外观照（用光、知天下），根基依然守在自身本明、守母，不会迷失在外相之中。</p>
+<p><strong>核心专题对照联动</strong></p>
+<p>和四十七章【不出户知天下】深度联动：</p>
+<p>“不出户知天下”是原理：真知源于内在本明，不在于向外远游博取见闻；</p>
+<p>“以身观身”是方法：以自身合道的本明作为镜子，映照万物，不行而知，不见而明。</p>
+<p>两者一体：扎根自身为本，映照万象为用；是知子守母这套闭环在观照万物上的具体运用。</p>
+<p>和五十二章联动：守母是建、抱的根本。不能守母、知子忘母，向外追逐，根基就会动摇、拔除、滑脱。善建善抱，本质就是长期稳定地守母归元。</p>
+<p>和五十三章联动：盗夸是向外追逐、占有炫耀，基业浮在表面，根基空虚；善建善抱，向内扎根，德生于内，不向外掠夺，故而不拔。</p>
+<p>和五十一章玄德联动：修德向外润泽，是自然的长养，而不是主宰控制，“长而不宰”就是“以X观X”的内核，尊重每一层对象自身的本然。</p>
+<p>和知雄守雌对照：知雄守雌是在对待之中守柔；善建善抱、以身观身，是在根源处扎根，让自己不会被雄、浮华、外缘牵动。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>善建：于内在建立德性道根，非建造有形功业</p>
+<p>不拔：根基深植于道，不可动摇拔除</p>
+<p>善抱：抱持玄德、安守道母，心神不向外滑脱</p>
+<p>不脱：不脱离本源，不被外缘习气带走</p>
+<p>祭祀不辍：道脉生机代代接续、绵延不断</p>
+<p>真：德性在自身印证，真实无伪，不是外在标榜</p>
+<p>余：德泽充盈，富余而可以润及家人</p>
+<p>长：德风延续长久</p>
+<p>丰：德性充盈丰厚，滋养邦国</p>
+<p>普：德化遍及天下万物，无偏私</p>
+<p>以身观身：以合道之本，如实观照，不执己意强加外物，不出户知天下的实践</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>真正懂得建德立根之人，他的道根不会被拔除；懂得抱持玄德安守本源的人，德性不会滑脱散失。生机道脉可以代代延续，祭祀不绝。</p>
+<p>这个修持有清晰的次第：先在自己身心之中落地印证，德性方为真实；再由自身向外，润泽家庭，德泽富余；推及乡邻，德风长久；推及邦国，德性丰盈；推及天下，德化普施万物。</p>
+<p>向外推扩，不是以强力去改造、主宰他人，而是以如实观照的方式：以合道本真之身，去观照每一个生命；以合道之家的尺度，去看见各个家庭的本然；推及乡、邦、天下皆是如此。</p>
+<p>这正是“不出户而知天下”的实践：不必奔走四方追逐外相，只要守住内在道根，本明自能映照万象；越是向外驰求追逐，本明越容易被遮蔽，所知反而浅薄。老子能够洞察天下的真相，依靠的就是这条向内扎根、由内及外、不扰物性的修持路径。</p>
+<p>上一章警示世人贪图捷径、向外掠夺炫耀的盗夸之弊；本章给出正向出路：不向外追逐浮华占有，回头向内扎根抱德。扎根于母，由自身生发德泽，自然润泽万物而不主宰，完全契合玄德。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明（为本章以身观身提供心法源头）</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「祭祀不绝」「修之国」「其德乃夆」「其德乃博」；「夆」读为「丰」，「博」与「普」义近，两存。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「建，立朝律也」「拔，擢也」「袌，褱也」「辍，车小缺复合者也」「普，日无色也」，见第三、四、五、六、八节；《周礼·地官·大司徒》五家为比、五州为乡之制，见第二节；《礼记·王制》「天子七庙，诸侯五庙」，见第二节；《论语·雍也》「己欲立而立人」，见第十五节。<br />
+〔四〕内证：参本书第一章（观，鹳鸟静立久察）、第四十七章（不出于户）、第五十一章（生而不有，长而不宰）、第五十二章（复守其母，用光归明）、第五十三章（盗夸）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>
