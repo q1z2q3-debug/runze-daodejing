@@ -133,7 +133,7 @@ tbody tr:nth-child(even){background:#F8F4E9}
   border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
 }
 .yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
-.yili figure{margin:0 0 30px;cursor:zoom-in}
+.yili figure{margin:0 0 30px}
 .yili figure svg{
   display:block;width:100%;height:auto;
   background:#F8F3E6;border:1px solid var(--line);
@@ -146,21 +146,22 @@ tbody tr:nth-child(even){background:#F8F4E9}
   position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
   background:#F5F2ED;display:flex;align-items:center;justify-content:center;
 }
-.yili figure.zoom svg{width:auto;height:92vh;max-width:96vw;border:none}
-.yili figure.zoom figcaption{display:none}
+
+
 @media(max-width:520px){
   .yili figcaption{font-size:12.5px}
 }
 
-.yili-fig{width:min(92vw,720px);margin:30px 0 36px calc(50% - min(46vw,360px));cursor:zoom-in}
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
 .yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
 .yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
 .yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
 .yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
-.yili-fig.zoom{position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;background:#F5F2ED;display:flex;align-items:center;justify-content:center}
-.yili-fig.zoom svg{width:auto;height:92vh;max-width:96vw;border:none}
-.yili-fig.zoom figcaption{display:none}
-[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] .yili-fig.zoom svg{filter:brightness(.46) contrast(1.06)}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
 [data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
 @media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
 </style>
@@ -60894,14 +60895,6 @@ tbody tr:nth-child(even){background:#F8F4E9}
   }
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
-</script>
-<script id="yiliZoom">
-document.querySelectorAll(".yili figure, .yili-fig").forEach(function (f) {
-  f.addEventListener("click", function () { f.classList.toggle("zoom"); });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") f.classList.remove("zoom");
-  });
-});
 </script>
 
 <script src="../reader.js" defer></script>
