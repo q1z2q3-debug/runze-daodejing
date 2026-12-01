@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868863,
- "chars_raw_total": 946837,
+ "chars_total": 868977,
+ "chars_raw_total": 946972,
  "chars_median": 10546,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 51,
-  "8": 30
+  "6": 48,
+  "8": 33
  },
  "xinfa_items_hist": {
-  "3": 52,
-  "4": 29
+  "3": 49,
+  "4": 32
  },
  "std_missing": {},
  "per_chapter": [
@@ -190,10 +190,10 @@
   {
    "n": 20,
    "title": "绝学无忧",
-   "chars": 9942,
-   "chars_raw": 10685,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9986,
+   "chars_raw": 10736,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 21,
@@ -206,18 +206,18 @@
   {
    "n": 22,
    "title": "曲则全",
-   "chars": 8391,
-   "chars_raw": 9129,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 8430,
+   "chars_raw": 9175,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 23,
    "title": "希言自然",
-   "chars": 8730,
-   "chars_raw": 9481,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 8761,
+   "chars_raw": 9519,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 24,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  20,
-  22,
-  23,
   26,
   27,
   28,
