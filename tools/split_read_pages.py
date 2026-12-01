@@ -50,7 +50,8 @@ BAR = """
   if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
   var i = +(localStorage.getItem('rd-fs') || 0);
   function apply() {
-    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    if (i === 0) { document.documentElement.style.removeProperty('font-size'); }
+    else { document.documentElement.style.fontSize = [0, 17, 19][i] + 'px'; }
     localStorage.setItem('rd-fs', i);
   }
   apply();
@@ -70,6 +71,24 @@ CSS = """
 [data-rzk-theme=night]{background:#1B1915}
 
 body{padding-bottom:0}
+main{max-width:34rem;margin:0 auto;padding:3rem 1.6rem 6.8rem}
+@media(min-width:900px){main{max-width:36rem;padding:3.4rem 2.6rem 7.2rem}}
+@media(max-width:380px){main{padding:2.6rem 1.35rem 6.4rem}}
+@media(min-width:900px){.rd-bar{position:static}}
+main>p,main>blockquote,main>ul,main>ol{max-width:32rem;margin-left:auto;margin-right:auto}
+p{font-size:1.02rem;line-height:1.98;margin:0 0 1.1rem;letter-spacing:.012em}
+main>p[align="center"]{font-size:.88rem;line-height:1.95;letter-spacing:.05em;margin:1.05rem 0 1.45rem;text-wrap:balance}
+h1{font-size:1.5rem;line-height:1.6;margin:1.2rem 0 1.25rem;letter-spacing:.16em}
+h2{font-size:1.08rem;line-height:1.75;margin:2.8rem 0 1.05rem;padding-bottom:.6rem;letter-spacing:.08em}
+h3{font-size:1.02rem;margin:2.2rem 0 .7rem;line-height:1.8}
+blockquote{margin:1.5rem auto;padding:.35rem 1.1rem .35rem 1.25rem;line-height:1.98;max-width:32rem}
+.yili-fig{width:min(94%,660px);margin:2.1rem auto 2.7rem}
+.yili-fig figcaption{margin:.85rem auto 0;line-height:1.95;font-size:.86rem;padding:0 .5rem;letter-spacing:.01em}
+.yili-fig svg{border-radius:2px}
+table{font-size:.88rem}
+table td,table th{padding:.42rem .5rem}
+table{display:table;width:100%}
+.foot{margin-top:3.4rem}
 """
 
 
@@ -110,7 +129,7 @@ def main():
 <title>润泽说 道可道之道德经 · {c['title']}</title>
 {styles}
 <style>{CSS}</style></head>
-<body data-prev="{prev}" data-next="{nxt}">{c['html']}
+<body data-prev="{prev}" data-next="{nxt}"><main>{c['html']}</main>
 {BAR}</body></html>"""
         if not dry:
             open(os.path.join(OUT, 'ch%02d.html' % n), 'w', encoding='utf-8').write(page)
