@@ -34,7 +34,7 @@ def main():
     add('1 章数 81', bool(m and m.group(1) == '81'), m.group(0) if m else '读不到')
     miss = re.search(r'标准节缺失章节数 (\d+) ?(\[.*?\])?', out)
     n_miss = int(miss.group(1)) if miss else 99
-    add('2 标准节齐全（仅许第1章旧式）', n_miss <= 1, f'缺 {n_miss} 章')
+    add('2 标准节齐全（零缺节）', n_miss == 0, f'缺 {n_miss} 章')
     other = re.search(r'引别章 (\d+)', out)
     add('3 金句不引别章', bool(other and other.group(1) == '0'), other.group(0) if other else '读不到')
     dup = re.search(r'同章正面重复 (\d+) 组', out)
