@@ -1,11 +1,11 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 866608,
- "chars_raw_total": 944399,
- "chars_median": 10524,
- "chars_min": 6452,
- "chars_max": 21750,
+ "chars_total": 867768,
+ "chars_raw_total": 945574,
+ "chars_median": 10546,
+ "chars_min": 6472,
+ "chars_max": 21818,
  "chars_min_ch": 9,
  "chars_max_ch": 1,
  "under_8000": [
@@ -14,7 +14,6 @@
   5,
   6,
   7,
-  8,
   9,
   12,
   13,
@@ -47,16 +46,16 @@
   {
    "n": 1,
    "title": "道可道，非常道",
-   "chars": 21750,
-   "chars_raw": 23202,
+   "chars": 21818,
+   "chars_raw": 23270,
    "xinfa_lines": 0,
    "xinfa_items": 0
   },
   {
    "n": 2,
    "title": "天下皆知美之为美",
-   "chars": 9671,
-   "chars_raw": 10549,
+   "chars": 9691,
+   "chars_raw": 10569,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -71,24 +70,24 @@
   {
    "n": 4,
    "title": "道冲，而用之或不盈",
-   "chars": 7516,
-   "chars_raw": 8133,
+   "chars": 7566,
+   "chars_raw": 8183,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
   {
    "n": 5,
    "title": "天地不仁，以万物为刍狗",
-   "chars": 7565,
-   "chars_raw": 8177,
+   "chars": 7588,
+   "chars_raw": 8200,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 6,
    "title": "谷神不死，是谓玄牝",
-   "chars": 7462,
-   "chars_raw": 8071,
+   "chars": 7482,
+   "chars_raw": 8091,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -103,16 +102,16 @@
   {
    "n": 8,
    "title": "上善若水",
-   "chars": 7997,
-   "chars_raw": 8755,
+   "chars": 8021,
+   "chars_raw": 8779,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 9,
    "title": "持而盈之，不如其已",
-   "chars": 6452,
-   "chars_raw": 7020,
+   "chars": 6472,
+   "chars_raw": 7040,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -127,8 +126,8 @@
   {
    "n": 11,
    "title": "有之以为利，无之以为用",
-   "chars": 11804,
-   "chars_raw": 12787,
+   "chars": 11847,
+   "chars_raw": 12833,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -159,8 +158,8 @@
   {
    "n": 15,
    "title": "古之善为道者",
-   "chars": 10352,
-   "chars_raw": 11438,
+   "chars": 10375,
+   "chars_raw": 11461,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -175,8 +174,8 @@
   {
    "n": 17,
    "title": "太上，下知有之",
-   "chars": 7115,
-   "chars_raw": 7759,
+   "chars": 7138,
+   "chars_raw": 7782,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -231,24 +230,24 @@
   {
    "n": 24,
    "title": "企者不立",
-   "chars": 8203,
-   "chars_raw": 8952,
+   "chars": 8296,
+   "chars_raw": 9048,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
   {
    "n": 25,
    "title": "有物混成",
-   "chars": 11849,
-   "chars_raw": 12732,
+   "chars": 11915,
+   "chars_raw": 12798,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
   {
    "n": 26,
    "title": "重为轻根",
-   "chars": 8211,
-   "chars_raw": 9004,
+   "chars": 8273,
+   "chars_raw": 9066,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -263,8 +262,8 @@
   {
    "n": 28,
    "title": "知其雄",
-   "chars": 9809,
-   "chars_raw": 10665,
+   "chars": 9884,
+   "chars_raw": 10740,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -279,40 +278,40 @@
   {
    "n": 30,
    "title": "物壮则老",
-   "chars": 10014,
-   "chars_raw": 10929,
+   "chars": 10039,
+   "chars_raw": 10954,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
   {
    "n": 31,
    "title": "兵者不祥之器",
-   "chars": 11223,
-   "chars_raw": 12143,
+   "chars": 11260,
+   "chars_raw": 12180,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 32,
    "title": "道恒无名",
-   "chars": 11294,
-   "chars_raw": 12254,
+   "chars": 11318,
+   "chars_raw": 12278,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 33,
    "title": "自知者明",
-   "chars": 9158,
-   "chars_raw": 10068,
+   "chars": 9226,
+   "chars_raw": 10139,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 34,
    "title": "大道汜兮",
-   "chars": 10524,
-   "chars_raw": 11573,
+   "chars": 10588,
+   "chars_raw": 11637,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
@@ -327,8 +326,8 @@
   {
    "n": 36,
    "title": "微明",
-   "chars": 11755,
-   "chars_raw": 12780,
+   "chars": 11786,
+   "chars_raw": 12811,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -359,40 +358,40 @@
   {
    "n": 40,
    "title": "反者道之动，弱者道之用",
-   "chars": 8260,
-   "chars_raw": 9076,
+   "chars": 8331,
+   "chars_raw": 9147,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
   {
    "n": 41,
    "title": "大器免成",
-   "chars": 11808,
-   "chars_raw": 13021,
+   "chars": 11836,
+   "chars_raw": 13052,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 42,
    "title": "道生一，一生二",
-   "chars": 7439,
-   "chars_raw": 8046,
+   "chars": 7466,
+   "chars_raw": 8073,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 43,
    "title": "至柔驰骋",
-   "chars": 9558,
-   "chars_raw": 10479,
+   "chars": 9591,
+   "chars_raw": 10512,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
   {
    "n": 44,
    "title": "知足知止",
-   "chars": 8940,
-   "chars_raw": 9861,
+   "chars": 8989,
+   "chars_raw": 9910,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -423,8 +422,8 @@
   {
    "n": 48,
    "title": "为学日益",
-   "chars": 9688,
-   "chars_raw": 10657,
+   "chars": 9755,
+   "chars_raw": 10724,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -599,8 +598,8 @@
   {
    "n": 70,
    "title": "怀玉",
-   "chars": 12282,
-   "chars_raw": 13493,
+   "chars": 12308,
+   "chars_raw": 13522,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
@@ -700,12 +699,10 @@
   "ch15-bu-wang-qian-zhan",
   "ch30c-hui-li-biao",
   "ch30e-yi-gan-cheng",
-  "ch34c-gong-ce",
   "ch37c-yi-zhan-deng",
   "ch38b-na-ben-zhang",
   "ch39c-yu-yu-shi",
   "ch42c-zheng-fan-he",
-  "ch43c-wu-jian",
   "ch45c-yin-er-bu-fa",
   "ch48a-yi-yu-sun",
   "ch49b-yi-tiao-qu",
@@ -730,7 +727,7 @@
   "ch68c-yi-gen-jin",
   "ch69a-yi-zhan-deng"
  ],
- "fig_gold_not_in_chapter_n": 34,
+ "fig_gold_not_in_chapter_n": 32,
  "fig_gold_other_chapter": [],
  "fig_gold_nowhere": [
   "ch12-jia-ma-de-quan",
@@ -738,12 +735,10 @@
   "ch15-bu-wang-qian-zhan",
   "ch30c-hui-li-biao",
   "ch30e-yi-gan-cheng",
-  "ch34c-gong-ce",
   "ch37c-yi-zhan-deng",
   "ch38b-na-ben-zhang",
   "ch39c-yu-yu-shi",
   "ch42c-zheng-fan-he",
-  "ch43c-wu-jian",
   "ch45c-yin-er-bu-fa",
   "ch48a-yi-yu-sun",
   "ch49b-yi-tiao-qu",
