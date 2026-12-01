@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 869558,
- "chars_raw_total": 947658,
+ "chars_total": 869667,
+ "chars_raw_total": 947788,
  "chars_median": 10546,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 33,
-  "8": 48
+  "6": 30,
+  "8": 51
  },
  "xinfa_items_hist": {
-  "3": 34,
-  "4": 47
+  "3": 31,
+  "4": 50
  },
  "std_missing": {},
  "per_chapter": [
@@ -390,26 +390,26 @@
   {
    "n": 45,
    "title": "大成若缺",
-   "chars": 9828,
-   "chars_raw": 10991,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9864,
+   "chars_raw": 11034,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 46,
    "title": "却走马以粪",
-   "chars": 8919,
-   "chars_raw": 9858,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 8960,
+   "chars_raw": 9906,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 47,
    "title": "不出于户",
-   "chars": 9813,
-   "chars_raw": 10784,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9845,
+   "chars_raw": 10823,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 48,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  45,
-  46,
-  47,
   48,
   49,
   50,
