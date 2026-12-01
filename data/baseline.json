@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870125,
- "chars_raw_total": 948330,
+ "chars_total": 870229,
+ "chars_raw_total": 948455,
  "chars_median": 10584,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 18,
-  "8": 63
+  "6": 15,
+  "8": 66
  },
  "xinfa_items_hist": {
-  "3": 19,
-  "4": 62
+  "3": 16,
+  "4": 65
  },
  "std_missing": {},
  "per_chapter": [
@@ -510,26 +510,26 @@
   {
    "n": 60,
    "title": "治大国",
-   "chars": 10626,
-   "chars_raw": 11681,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 10656,
+   "chars_raw": 11718,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 61,
    "title": "大国者下流",
-   "chars": 11322,
-   "chars_raw": 12424,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11360,
+   "chars_raw": 12469,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 62,
    "title": "万物之奥",
-   "chars": 11863,
-   "chars_raw": 13007,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11899,
+   "chars_raw": 13050,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 63,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  60,
-  61,
-  62,
   65,
   66,
   67,
