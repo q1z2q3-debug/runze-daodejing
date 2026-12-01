@@ -701,8 +701,6 @@
  ],
  "figs": 254,
  "fig_gold_not_in_chapter": [
-  "ch01d-yong-xian-pan-ju",
-  "ch01e-you-wu-shuang-guan",
   "ch12-jia-ma-de-quan",
   "ch13-bi-yu-kong",
   "ch15-bu-wang-qian-zhan",
@@ -738,11 +736,8 @@
   "ch68c-yi-gen-jin",
   "ch69a-yi-zhan-deng"
  ],
- "fig_gold_not_in_chapter_n": 36,
- "fig_gold_other_chapter": [
-  "ch01d-yong-xian-pan-ju",
-  "ch01e-you-wu-shuang-guan"
- ],
+ "fig_gold_not_in_chapter_n": 34,
+ "fig_gold_other_chapter": [],
  "fig_gold_nowhere": [
   "ch12-jia-ma-de-quan",
   "ch13-bi-yu-kong",
