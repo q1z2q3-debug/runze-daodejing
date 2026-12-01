@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十七章｜张弓</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch76.html" data-next="ch78.html"><h1 id="第七十七章张弓">第七十七章｜张弓</h1>
+<blockquote>
+<p><strong>动卷</strong>｜卷内第十一章（本卷共十一章）</p>
+</blockquote>
+<p align="center">
+天之道，其犹张弓与？
+</p>
+<p align="center">
+高者抑之，下者举之；有余者损之，不足者补之。
+</p>
+<p align="center">
+天之道，损有余而补不足。
+</p>
+<p align="center">
+人之道，则不然，损不足以奉有余。
+</p>
+<p align="center">
+孰能有余以奉天下？唯有道者。
+</p>
+<p align="center">
+是以圣人为而不恃，功成而不处，其不欲见贤。
+</p>
+<hr />
+<h2 id="本章导读-76">本章导读</h2>
+<p>上一章（第七十六章）讲「强」是弓拉满，拉满会断。</p>
+<p><strong>本章也说弓，但说的是另一个动作：</strong></p>
+<p><strong>「张」，《说文》「张，施弓弦也。从弓，长声。」</strong></p>
+<p><strong>「施弓弦」——把弦上到弓上。</strong></p>
+<p><strong>所以「张弓」不是「拉弓」，是</strong> 上弦<strong>。</strong></p>
+<p><strong>上弦这个动作，是一个校准动作：</strong></p>
+<p><strong>弦绷得太紧，射得远，伤弓；弦上得太松，射不出，误事。</strong></p>
+<p><strong>上弦的人，是在找那个「刚好」。</strong></p>
+<p><strong>所以第七十六章讲「拉满」，本章讲「调平」。</strong></p>
+<p><strong>拉满是使力，调平是找平。</strong></p>
+<p><strong>拉满会断，调平才久。</strong></p>
+<p><strong>两章合起来，是一张弓的两次用法。</strong></p>
+<p>再看两个字。</p>
+<p><strong>「抑」，《说文》「抑，按也。从手，卬声。」——一只手往下按。</strong></p>
+<p><strong>「举」，《说文》「举，对举也。从手，与声。」——两手相对，往上抬。</strong></p>
+<p><strong>「抑」是一只手，「举」是两只手。</strong></p>
+<p><strong>因为往下按，一只手就够；往上抬，要两个人。</strong></p>
+<p><strong>天道的工作，力气大半花在「举」上。</strong></p>
+<p><strong>「损有余」容易，「补不足」难。</strong></p>
+<p>还有两个字。</p>
+<p><strong>「损」，《说文》「损，减也。从手，员声。」——用手去掉。</strong></p>
+<p><strong>「补」，《说文》「补，完衣也。从衣，甫声。」——「补」的本义是</strong> 缝衣服<strong>。</strong></p>
+<p><strong>衣服破了个洞，拿一块布缝上去，叫「补」。</strong></p>
+<p><strong>所以「补不足」不是「给」，是「缝」。</strong></p>
+<p><strong>给，是添新的；缝，是把破的那处补成完整。</strong></p>
+<p><strong>这一层极要紧，因为它把本章从「再分配」里救出来了。</strong></p>
+<p><strong>天道不做再分配，天道做缝补。</strong></p>
+<p><strong>目的不是「让穷人有钱」，是「让那件衣服完整」。</strong></p>
+<p>一句分辨：张弓是上弦找平，不是拉满；补不足是缝衣，不是施舍。</p>
+<hr />
+<h2 id="本章章指-34">本章章指</h2>
+<p>天道的运行，大概就像拉开弓弦一样：位置太高，就把它压低；位置偏低，就把它抬升；对盈满有余的，就减损它；对匮乏不足的，就补给它。天道，是减损有余富余的一方，去补给匮乏不足的一方。人间世俗的法则却不是这样：剥夺本就不足的弱者，用来奉养已经富足有余的强者。谁能够把自身有余的资源、力量拿出来，供给天下匮乏的众生？只有体道之人可以做到。所以圣人有所作为而不仗恃己能，功业成就而不居功占有，他并不想要显现自己的贤能出众。</p>
+<hr />
+<h2 id="本章原文-76">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天之道，其犹张弓与？高者抑之，下者举之；有余者损之，不足者补之。天之道，损有余而补不足。人之道，则不然，损不足以奉有余。孰能有余以奉天下？唯有道者。是以圣人为而不恃，功成而不处，其不欲见贤。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「天之道，其猶張弓與？高者抑之，下者舉之；有餘者損之，不足者補之。故天之道，損有餘而補不足；人之道則不然，損不足以奉有餘。孰能有餘以奉天下？唯有道者。是以聖人為而不恃，功成而不處，其不欲見賢。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+本章诸本大体相同，无异文可出。帛书于「人之道」前多一「故」字，是承上推论的连接词。末句「其不欲見賢」，帛书同作「見」，读为「现」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天之道，其犹张弓与——张是上弦，不是拉弓；上弦是射前唯一不使力的动作，使的是眼。</td></tr>
+<tr class="even"><td>用</td><td>高者抑之，下者举之；有余者损之，不足者补之（补是完衣，缝合破洞）。</td></tr>
+<tr class="odd"><td>落</td><td>人之道则不然：损不足以奉有余；孰能有余以奉天下，唯有道者。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：拉满只有一个方向，调弦有两个；力气大半花在「举」上。</p>
+<h2 id="一位置上一章讲水本章讲弦">一、位置：上一章讲水，本章讲弦</h2>
+<p>第七十六章讲弓拉满，第七十八章讲水倒不掉。</p>
+<p><strong>本章站在中间，用的是「张弓」——上弦。</strong></p>
+<p><strong>这三章有一个共同的问法：什么东西能久？</strong></p>
+<p><strong>第七十六章答：能弯的。</strong><br />
+<strong>第七十八章答：倒不掉的。</strong><br />
+<strong>本章答：会调的。</strong></p>
+<p><strong>而「调」这个动作，有一个前提：</strong> 承认自己会偏<strong>。</strong></p>
+<p><strong>一张弓不需要调，是因为它从不偏吗？不是。</strong></p>
+<p><strong>是因为弓手每次射完都看它偏了没有。</strong></p>
+<p><strong>所以本章的第一句，是一个问句：</strong></p>
+<p><strong>「天之道，其犹张弓与？」</strong></p>
+<p><strong>——「与」是疑问语气词。</strong></p>
+<p><strong>老子全书很少问。这一句他问了。</strong></p>
+<p><strong>问句的意思是：我不敢断言，我只是看着它像。</strong></p>
+<p><strong>而这一问，问出了全章的温度：这不是一道律令，是一个观察。</strong></p>
+<p>一句分辨：上一章讲弯的能久，下一章讲倒不掉的能久，本章讲会调的才久。</p>
+<hr />
+<h2 id="二本章依托的社会背景陈氏的量器">二、本章依托的社会背景：陈氏的量器</h2>
+<p>「损不足以奉有余」——春秋有一份极精确的账。</p>
+<p><strong>《左传·昭公三年》，晏婴出使晋国，与叔向论齐国之政。</strong></p>
+<p><strong>他说齐国的现状：「民参其力，二入于公，而衣食其一。」</strong></p>
+<p><strong>——百姓三分力气，两分进国库，剩一分活命。</strong></p>
+<p><strong>接着说：「公聚朽蠹，而三老冻馁。」</strong></p>
+<p><strong>——国库里的粮食烂了、蛀了，而老人冻着、饿着。</strong></p>
+<p><strong>这就是「损不足以奉有余」的字面：</strong></p>
+<p><strong>从那一分里再刮，刮到那个烂掉两分的地方去。</strong></p>
+<p><strong>而晏婴接着说了另一件事：</strong></p>
+<p><strong>「陈氏厚施焉，民归之矣。」</strong></p>
+<p><strong>——陈氏厚厚地给出去，百姓归附他了。</strong></p>
+<p><strong>陈氏怎么给的？《左传》另一处记：陈氏「以家量贷，而以公量收之」——</strong></p>
+<p><strong>用自家的大斗借出，用公家的小斗收回。</strong></p>
+<p><strong>借出多，收回少。</strong></p>
+<p><strong>这一手，就是「损有余而补不足」——只不过他是拿自己的有余去补。</strong></p>
+<p><strong>晏婴看懂了，所以他跟叔向说了一句极冷的话：</strong></p>
+<p><strong>「此季世也，吾弗知齐其为陈氏矣。」</strong></p>
+<p><strong>——这是末世了，我不知道齐国会不会变成陈氏的。</strong></p>
+<p><strong>而本章有一句要在这里停一下：</strong></p>
+<p><strong>「孰能有余以奉天下？唯有道者。」</strong></p>
+<p><strong>老子说：只有道者能做到。</strong></p>
+<p><strong>而陈氏做到了——他不是道者。</strong></p>
+<p><strong>这是本章最锋利的一处对照：</strong></p>
+<p><strong>做天道的事，不等于有道。</strong></p>
+<p><strong>陈氏拿出有余，是为了收民；道者拿出有余，是因为看懂了。</strong></p>
+<p><strong>动作一样，动机不同；而动作一样这件事，已经够让一国易主。</strong></p>
+<p><strong>老子说「唯有道者」，说的不是「只有好人能」，是「只有看懂的人能长久」。</strong></p>
+<p><strong>陈氏的后代确实得了齐国——但那是另一条线，不是本章要讲的。</strong></p>
+<p>一句分辨：同一个动作，一个为收民，一个因为看懂——动作一样，成败不同。</p>
+<hr />
+<h2 id="三核心词专释七组一张表-4">三、核心词专释：七组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>张</td>
+<td>《说文》「施弓弦也」</td>
+<td>上弦</td>
+<td>校准，不是拉满</td>
+</tr>
+<tr class="even">
+<td>抑</td>
+<td>《说文》「按也」从手</td>
+<td>一手下按</td>
+<td>压高</td>
+</tr>
+<tr class="odd">
+<td>举</td>
+<td>《说文》「对举也」从手</td>
+<td>两手上抬</td>
+<td>扶低，费力</td>
+</tr>
+<tr class="even">
+<td>损</td>
+<td>《说文》「减也」从手</td>
+<td>用手去掉</td>
+<td>减，不是夺</td>
+</tr>
+<tr class="odd">
+<td>补</td>
+<td>《说文》「完衣也」从衣</td>
+<td>缝衣</td>
+<td>缝，不是给</td>
+</tr>
+<tr class="even">
+<td>奉</td>
+<td>《说文》「承也」从手从廾</td>
+<td>两手捧献</td>
+<td>献，不是给</td>
+</tr>
+<tr class="odd">
+<td>见</td>
+<td>读为「现」</td>
+<td>显露</td>
+<td>不让人看见有余</td>
+</tr>
+</tbody>
+</table></div>
+<p>七字里，「张」「补」「奉」「见」四个要单独展开。</p>
+<hr />
+<h2 id="四张上弦不是拉弓">四、张：上弦，不是拉弓</h2>
+<p>「天之道，其犹张弓与？」</p>
+<p><strong>「张」，《说文》「张，施弓弦也。从弓，长声。」</strong></p>
+<p><strong>段玉裁注：「施，设也。」</strong></p>
+<p><strong>所以「张弓」是「设弦」——把弦装到弓上。</strong></p>
+<p><strong>这是射箭之前的第一个动作，也是唯一一个「不使力」的动作。</strong></p>
+<p><strong>射箭使力，上弦不使力；上弦使的是「眼」。</strong></p>
+<p><strong>弦上得对不对，眼睛看得出来：太紧，弓臂弯得过了头；太松，弦垂着。</strong></p>
+<p><strong>而「张」这个字从「弓」从「长」——「长」是声符。</strong></p>
+<p><strong>「长」，《说文》「久远也」（第七十六章已辨过）。</strong></p>
+<p><strong>一个字从弓，一个声符是「长」——「张」这个字里，本来就有「久」的意思。</strong></p>
+<p><strong>这不是附会，是字缘。</strong></p>
+<p><strong>而本章最要紧的一层，是「张弓」与「拉弓」的分别：</strong></p>
+<p><strong>拉弓只有一个方向：往后。</strong><br />
+<strong>上弦有两个方向：高了往下，低了往上。</strong></p>
+<p><strong>拉弓是把力加满，上弦是把力调平。</strong></p>
+<p><strong>所以「其犹张弓与」这个比喻，重点不在「弓」，在「调」。</strong></p>
+<p><strong>天道不是一味施力，天道是不断校准。</strong></p>
+<p>一句分辨：拉弓只有一个方向，上弦有两个——高了往下，低了往上。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="77" data-stem="ch77a-yi-zhang-xian">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="校准是两个方向的：高则抑，低则举" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 七 章 · 张</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张弦</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天之道，其犹张弓与？</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">张，《说文》「施弓弦也」——不是拉弓，是上弦：把两端调齐。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">拉满者只一个方向；调弦者两个方向：高则下之，低则上之。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、一头高了：抑之</text>
+<rect x="26" y="162" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="60" y1="240" x2="320" y2="240" stroke="#B9A98F" stroke-width="0.7" stroke-dasharray="5 3"/>
+<text x="60" y="254" font-size="4.0" fill="#B9A98F">准头</text>
+<path d="M146,212 Q92,246 258,258" fill="none" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="146" y1="212" x2="258" y2="258" stroke="#B9A98F" stroke-width="0.9"/>
+<circle cx="146" cy="212" r="3" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<circle cx="258" cy="258" r="3" fill="none" stroke="#B9A98F" stroke-width="1"/>
+<text x="196" y="208" font-size="4.5" fill="#A2503B">左梢高了：弦是斜的</text>
+<path d="M104,188 Q122,198 140,188" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="114" y1="190" x2="114" y2="182" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="121" y1="190" x2="121" y2="182" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="128" y1="190" x2="128" y2="182" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="118" y1="206" x2="118" y2="196" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<polygon points="118,206 113,196 123,196" fill="#A2503B"/>
+<text x="190" y="196" font-size="4.5" fill="#A2503B" text-anchor="middle">抑：一手按下</text>
+<text x="190" y="278" font-size="4.5" fill="#6E6459" text-anchor="middle">抑者，《说文》曰「按也」——一手可矣</text>
+<text x="190" y="328" font-size="4.6" fill="#4A5C55" text-anchor="middle">高者抑之：高处只需一只手按住</text>
+<text x="24" y="352" font-size="4.8" fill="#4A5C55">二、一头低了：举之</text>
+<rect x="26" y="364" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="60" y1="448" x2="320" y2="448" stroke="#B9A98F" stroke-width="0.7" stroke-dasharray="5 3"/>
+<path d="M146,420 Q92,454 258,480" fill="none" stroke="#2F2A24" stroke-width="2.6"/>
+<line x1="146" y1="420" x2="258" y2="480" stroke="#B9A98F" stroke-width="0.9"/>
+<circle cx="146" cy="420" r="3" fill="none" stroke="#B9A98F" stroke-width="1"/>
+<circle cx="258" cy="480" r="3" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<text x="196" y="436" font-size="4.5" fill="#A2503B">右梢低了：弦还是斜的</text>
+<path d="M244,496 Q262,506 280,496" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M244,482 Q262,492 280,482" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="262" y1="474" x2="262" y2="462" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<polygon points="262,458 257,468 267,468" fill="#A2503B"/>
+<text x="176" y="510" font-size="4.5" fill="#A2503B" text-anchor="middle">举：须两手托</text>
+<text x="190" y="530" font-size="4.6" fill="#4A5C55" text-anchor="middle">举者，《说文》曰「对举也」——必须两只手</text>
+<text x="24" y="554" font-size="4.8" fill="#2F2A24">故天道之力，大半费于「举」：损有余易，补不足难。</text>
+<text x="24" y="570" font-size="4.8" fill="#2F2A24">抑只需一手按住，举则要两只手托起来——这就是「补」的代价。</text>
+<text x="24" y="588" font-size="5.0" fill="#4A5C55">不是加总，是配平。</text>
+<line x1="24" y1="606" x2="338" y2="606" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="614" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="629" font-size="5.2" fill="#2F2A24" text-anchor="middle">高者抑之，下者举之。</text>
+<text x="190" y="642" font-size="4.7" fill="#4A5C55" text-anchor="middle">损有余易，补不足难。</text>
+<line x1="20" y1="670" x2="360" y2="670" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="684" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">天之道，其犹张弓与？</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">张者，《说文》曰「施弓弦也」——非拉弓也，上弦也。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、张：上弦，不是拉弓」</i><b>一张弦</b>读图一句：天之道，其犹张弓与？。</figcaption>
+</figure>
+<h2 id="五补这个字本来是缝衣服">五、补：这个字本来是缝衣服</h2>
+<p>「不足者补之。」</p>
+<p><strong>「补」，《说文》「补，完衣也。从衣，甫声。」</strong></p>
+<p><strong>「完衣」——把衣服补成完整的一件。</strong></p>
+<p><strong>所以「补」的本义是</strong> 缝<strong>。</strong></p>
+<p><strong>不是「给一件新的」，是「把破的那处缝上」。</strong></p>
+<p><strong>这一层极重要，因为它决定了「补不足」是什么性质的动作：</strong></p>
+<p><strong>给，是转移：把这边的东西挪到那边。</strong></p>
+<p><strong>缝，是修复：把那一处的洞补上，让它重新成为一件完整的衣服。</strong></p>
+<p><strong>转移只改变「谁有多少」；修复改变「那件东西还能不能用」。</strong></p>
+<p><strong>所以「天之道，损有余而补不足」，不是「把富人的钱分给穷人」。</strong></p>
+<p><strong>是「把破的地方缝上，让它还能穿」。</strong></p>
+<p><strong>「不足」在这里不是「穷」，是「破了个洞」。</strong></p>
+<p><strong>而「有余」是什么？是同一件衣服上多出来的那块布。</strong></p>
+<p><strong>多出来的布，唯一的用处就是缝那个洞。</strong></p>
+<p><strong>一块布，两处：一处多着，一处破着；不缝，两处都没用。</strong></p>
+<p><strong>这就是天道的算术：不是「加总」，是「配平」。</strong></p>
+<p><strong>而配平这件事，不需要一个中央去算——因为布和洞本来就在一件衣服上。</strong></p>
+<p>一句分辨：补是缝衣不是给钱——不改变谁有多少，改变那件东西还能不能用。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="77" data-stem="ch77b-yi-jian-po-yi">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="补是完衣：缝，不是给" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 七 章 · 补</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一件破衣</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">有余者损之，不足者补之。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">补，《说文》「完衣也」——缝，不是给。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">给者移之，缝者复之：移者变其多寡，复者使其可衣。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、一布两处：一处有余，一处有阙</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="152" y="214" width="76" height="58" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="176" y1="214" x2="190" y2="232" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="204" y1="214" x2="190" y2="232" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="118" y="216" width="34" height="26" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="228" y="216" width="34" height="40" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M150,218 l-6,8 l6,6 l-4,8" fill="none" stroke="#A2503B" stroke-width="1.4"/>
+<text x="112" y="206" font-size="4.5" fill="#A2503B">阙：破了</text>
+<rect x="262" y="218" width="22" height="34" rx="2" fill="#DED2B8" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="292" y="246" font-size="4.2" fill="#A2503B">余：多出一块</text>
+<text x="190" y="310" font-size="4.5" fill="#4A5C55" text-anchor="middle">同一块布，两处挂着：不缝，则两处皆废</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">此天之算术也：非加总也，配平也</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、剪此补彼：一件衣，两处都好</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="152" y="418" width="76" height="58" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="176" y1="418" x2="190" y2="436" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="204" y1="418" x2="190" y2="436" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="118" y="420" width="34" height="26" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="228" y="420" width="34" height="26" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="144" y1="420" x2="140" y2="434" stroke="#A2503B" stroke-width="1"/>
+<line x1="149" y1="420" x2="145" y2="434" stroke="#A2503B" stroke-width="1"/>
+<line x1="154" y1="420" x2="150" y2="434" stroke="#A2503B" stroke-width="1"/>
+<line x1="159" y1="420" x2="155" y2="434" stroke="#A2503B" stroke-width="1"/>
+<line x1="164" y1="420" x2="160" y2="434" stroke="#A2503B" stroke-width="1"/>
+<text x="120" y="410" font-size="4.5" fill="#A2503B">缝上了</text>
+<path d="M262,436 Q222,406 176,414" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="176,414 186,410 186,420" fill="#A2503B"/>
+<text x="272" y="458" font-size="4.2" fill="#6E6459">袖口不再多出</text>
+<text x="190" y="514" font-size="4.5" fill="#4A5C55" text-anchor="middle">一布两处：一处有余，一处有阙；缝之，两处皆可用</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">补不是给它添，是让它重新穿得上</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">有余者，同衣之上多出之布也；一布而两处：一处有余，一处有阙。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">给者移之，移完还是两件破的；缝者复之，复完是一件可穿的。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">此天之算术也：非加总也，配平也。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">有余者损之，不足者补之。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">补者，完衣也：缝也，非给也。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">有余者损之，不足者补之。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">补者，《说文》曰「完衣也」——缝也，非给也。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「五、补：这个字本来是缝衣服」</i><b>一件破衣</b>读图一句：有余者损之，不足者补之。</figcaption>
+</figure>
+<h2 id="六奉两手捧上去">六、奉：两手捧上去</h2>
+<p>「损不足以奉有余。」</p>
+<p><strong>「奉」，《说文》「奉，承也。从手从廾，丰声。」</strong></p>
+<p><strong>「廾」是两只手。「承」是接住、托住。</strong></p>
+<p><strong>所以「奉」是</strong> 两手捧着往上献<strong>。</strong></p>
+<p><strong>这个字里有「敬」：两手捧着，是一个恭敬的姿态。</strong></p>
+<p><strong>所以「损不足以奉有余」的画面，不是「被抢走了」，是</strong> 从空碗里刮出一点，两手捧着，献给满碗<strong>。</strong></p>
+<p><strong>这个画面比「掠夺」更冷。</strong></p>
+<p><strong>掠夺里有恨；捧献里有敬。</strong></p>
+<p><strong>而最冷的一层是：捧献的人，是自愿的。</strong></p>
+<p><strong>因为「奉」这个动作，从来不是被强迫的——它是礼。</strong></p>
+<p><strong>所以「人之道」不是「强抢」，是「让被拿走的人，觉得这是应该的」。</strong></p>
+<p><strong>这一层，才是「人之道则不然」的真正分量。</strong></p>
+<p><strong>老子不是说「有人抢你」，是说「这套规矩，让被拿走的人自己捧着送上去」。</strong></p>
+<p>一句分辨：奉是两手捧献——最冷的不是被抢，是捧着送上去还觉得应该。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="77" data-stem="ch77c-liang-zhi-shou">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人之道：自空碗里刮其余，捧献于满碗" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 七 章 · 奉</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">两只捧起的手</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">人之道则不然，损不足以奉有余。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">奉，《说文》「承也」，从手从廾——两手捧而献之。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">其象非被夺也，乃自空碗中刮其余，捧而献于满碗。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、人之道：从空的那只刮</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="292" x2="330" y2="292" stroke="#2F2A24" stroke-width="1"/>
+<path d="M56,244 Q78,288 100,244" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="54" y1="244" x2="102" y2="244" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="78" y="306" font-size="4.5" fill="#6E6459" text-anchor="middle">不足</text>
+<path d="M262,226 Q288,278 314,226" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="258" y1="226" x2="318" y2="226" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M258,226 q30,-14 60,0" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<text x="288" y="306" font-size="4.5" fill="#A2503B" text-anchor="middle">有余</text>
+<path d="M98,214 Q118,228 138,214" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="108" y1="216" x2="107" y2="206" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="117" y1="216" x2="116" y2="206" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="126" y1="216" x2="125" y2="206" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M140,214 Q200,188 258,208" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="258,208 246,204 248,214" fill="#A2503B"/>
+<text x="190" y="186" font-size="4.5" fill="#A2503B" text-anchor="middle">捧而献之</text>
+<text x="190" y="328" font-size="4.6" fill="#4A5C55" text-anchor="middle">夺者含恨，献者含敬；而最冷者，献者自愿也</text>
+<text x="24" y="352" font-size="4.8" fill="#4A5C55">二、唯有道者：倒过来捧</text>
+<rect x="26" y="364" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="494" x2="330" y2="494" stroke="#2F2A24" stroke-width="1"/>
+<path d="M56,428 Q82,480 108,428" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="52" y1="428" x2="112" y2="428" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M52,428 q30,-14 60,0" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<text x="82" y="508" font-size="4.5" fill="#A2503B" text-anchor="middle">有余</text>
+<path d="M262,446 Q288,490 314,446" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="260" y1="446" x2="316" y2="446" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="288" y="508" font-size="4.5" fill="#6E6459" text-anchor="middle">不足</text>
+<path d="M120,412 Q200,390 260,426" fill="none" stroke="#4A5C55" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="260,426 248,422 250,432" fill="#4A5C55"/>
+<path d="M178,402 Q200,418 222,402" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="187" y1="404" x2="186" y2="394" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="195" y1="404" x2="194" y2="394" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="203" y1="404" x2="202" y2="394" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="196" y="390" font-size="4.5" fill="#4A5C55" text-anchor="middle">有余以奉天下</text>
+<text x="190" y="530" font-size="4.6" fill="#4A5C55" text-anchor="middle">孰能有余以奉天下？唯有道者</text>
+<text x="24" y="554" font-size="4.8" fill="#2F2A24">人之道非「有人夺我」，乃「令被夺者自捧而献，且以为当然」。</text>
+<text x="24" y="570" font-size="4.8" fill="#2F2A24">同一双手，两个方向：向上献，是人之道；向下倒，是道者。</text>
+<text x="24" y="588" font-size="5.0" fill="#4A5C55">不欲见贤者，不欲使人见其所有余也。</text>
+<line x1="24" y1="606" x2="338" y2="606" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="614" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="629" font-size="5.2" fill="#2F2A24" text-anchor="middle">人之道则不然，损不足以奉有余。</text>
+<text x="190" y="642" font-size="4.7" fill="#4A5C55" text-anchor="middle">奉者，承也：两手捧而献之。</text>
+<line x1="20" y1="670" x2="360" y2="670" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="684" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">人之道则不然，损不足以奉有余。</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">奉者，《说文》曰「承也」，从手从廾——两手捧而献之。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「六、奉：两手捧上去」</i><b>两只捧起的手</b>读图一句：人之道则不然，损不足以奉有余。</figcaption>
+</figure>
+<h2 id="七见贤不让人看见自己有余">七、见贤：不让人看见自己有余</h2>
+<p>「其不欲见贤。」</p>
+<p><strong>「见」在这里读「现」——显露、让人看见。</strong></p>
+<p><strong>而「贤」，《说文》「贤，多才也。从贝臾声」——「贤」从「贝」。</strong></p>
+<p><strong>「贝」是财。「贤」的字根里有「财」。</strong></p>
+<p><strong>所以「不欲见贤」四个字，若按字根读，是：</strong></p>
+<p><strong>不想让人看见自己「有多少」。</strong></p>
+<p><strong>这一层把「谦虚」翻译成了「物理」。</strong></p>
+<p><strong>因为本章刚刚说过：有余者，天道损之。</strong></p>
+<p><strong>所以「有余」这件事，是一个靶。</strong></p>
+<p><strong>你站在那儿，天道就瞄你。</strong></p>
+<p><strong>「不欲见贤」不是「我不炫耀」，是「我不站到那个位置上」。</strong></p>
+<p><strong>站上去，就要被损；不站上去，还能留着。</strong></p>
+<p><strong>这一层也解释了本章为什么把「为而不恃，功成而不处」放在最后：</strong></p>
+<p><strong>「恃」是「仗着」，是站上去；</strong><br />
+<strong>「处」是「停在那儿」（第七十六章辨过：处是止），也是站上去。</strong></p>
+<p><strong>三句其实是同一个动作的三个说法：</strong></p>
+<p><strong>不恃、不处、不见贤——都是「不站到那个高位置上」。</strong></p>
+<p><strong>而这正是「张弓」的第二次出现：</strong></p>
+<p><strong>「高者抑之」——天道抑的，就是那个站高了的人。</strong></p>
+<p><strong>而圣人自己先抑了——他不用等天来抑。</strong></p>
+<p><strong>这就是「有道者」与「能者」的分别：</strong></p>
+<p><strong>能者等到天来抑；道者自己先抑。</strong></p>
+<p>一句分辨：贤从贝，见贤是让人看见有余——不站上去，才不用被抑。</p>
+<hr />
+<h2 id="八人之道不是人性是人世的走法">八、人之道：不是人性，是人世的走法</h2>
+<p>「人之道，则不然。」</p>
+<p><strong>这一句常被读成「人性本恶」。</strong></p>
+<p><strong>而「道」这个字，在本章不是「本性」，是「走法」。</strong></p>
+<p><strong>《说文》「道，所行道也」——道是路。</strong></p>
+<p><strong>所以「人之道」是「人世间走的那条路」，不是「人心里那个东西」。</strong></p>
+<p><strong>老子在这里不做人性论，他做的是现象描述：</strong></p>
+<p><strong>「损不足以奉有余」——这是一个可以被观察到的做法，不是一个关于本性的判断。</strong></p>
+<p><strong>这一层分别很要紧，因为：</strong></p>
+<p><strong>若它是人性论，那结论是「人坏了」，出路是「改造人」；</strong><br />
+<strong>若它是现象描述，那结论是「这条路偏了」，出路是「换一条走法」。</strong></p>
+<p><strong>老子全书给的都是第二条：不改造人，只换走法。</strong></p>
+<p><strong>而「换走法」的样板，就是「张弓」：</strong></p>
+<p><strong>偏了，就往另一边调一点。</strong></p>
+<p><strong>不需要换一张弓，只需要调一调弦。</strong></p>
+<p>一句分辨：人之道是人世的走法，不是人性——所以出路是换路，不是换人。</p>
+<hr />
+<h2 id="九专题对位本章与第七八十一二十二三十四四十五十六十三六十六七十六七十八章的十一条接线">九、专题对位：本章与第七、八、十一、二十二、三十四、四十、五十、六十三、六十六、七十六、七十八章的十一条接线</h2>
+<p><strong>一、与第七章：天长地久。</strong></p>
+<p>天地不自生，故能长生——<strong>不自生，就是不给自己加。</strong></p>
+<p><strong>二、与第八章：上善若水。</strong></p>
+<p>水向低处走，是「补不足」的第一层。</p>
+<p><strong>三、与第十一章：无之以为用。</strong></p>
+<p>器中空才容；有余则满，满了就不能受。</p>
+<p><strong>四、与第二十二章：曲则全。</strong></p>
+<p>曲是「抑」；全是「补」的完成。</p>
+<p><strong>五、与第三十四章：弗为主。</strong></p>
+<p>不为主，是不去当那个「定标准的人」。</p>
+<p><strong>六、与第四十章：反者道之动。</strong></p>
+<p>「损有余而补不足」就是「反」在数量上的样子。</p>
+<p><strong>七、与第五十章：出生入死。</strong></p>
+<p>「生生之厚」是「有余」的一种。</p>
+<p><strong>八、与第六十三章：为无为。</strong></p>
+<p>「为而不恃」是这一章在事上的落地。</p>
+<p><strong>九、与第六十六章：善下之。</strong></p>
+<p>水善下，故能为百谷王——<strong>下，就是主动站到「不足」那一头。</strong></p>
+<p><strong>十、与第七十六章：柔脆。</strong></p>
+<p>那一章讲弓拉满；<strong>本章讲上弦。</strong></p>
+<p><strong>十一、与第七十八章：受垢。</strong></p>
+<p>水受垢而不垢，是「补不足」的物证。</p>
+<hr />
+<h2 id="十模型对位一张弦一件破衣两只捧起的手">十、模型对位：一张弦、一件破衣、两只捧起的手</h2>
+<p><strong>第一，一张弦。</strong> 张是施弓弦。<strong>校准，不是拉满。</strong></p>
+<p><strong>第二，一件破衣。</strong> 补是完衣。<strong>缝，不是给。</strong></p>
+<p><strong>第三，两只捧起的手。</strong> 奉是承。<strong>献，不是被夺。</strong></p>
+<p><strong>三样合起来，是一件事：</strong></p>
+<p><strong>弦偏了要调，衣服破了要缝，而捧着送上去的那只手，是这套规矩里最冷的一笔。</strong></p>
+<p>一句分辨：弦、破衣、捧着的手——调、缝、献，三个动作说出了天与人。</p>
+<hr />
+<h2 id="十一与第一至第七十六章的闭环">十一、与第一至第七十六章的闭环</h2>
+<p>一：观妙——妙在「刚好」那个点上。</p>
+<p>二：不尚贤——<strong>「贤」在本章被重新算账：不欲见贤。</strong></p>
+<p>三：不贵难得之货——不贵，是不标价。</p>
+<p>四：道冲——冲是空，空才补得进。</p>
+<p>五：天地不仁——天不偏爱，所以它只按盈亏调。</p>
+<p>六：谷神不死——谷是空处，空处能受补。</p>
+<p>七：天长地久——久，因为不给自己加。</p>
+<p>八：上善若水——水往低处走，是「补」的方向。</p>
+<p>九：持而盈之——盈是「有余」，天道必损。</p>
+<p>十：载营魄抱一——抱一，是不分成「多的」和「少的」。</p>
+<p>十一：虚位——虚位，就是给补留出地方。</p>
+<p>十二：五色令人目盲——看见「有余」的好，就看不见「损」的来临。</p>
+<p>十三：宠辱若惊——惊，是因为站在靶上。</p>
+<p>十四：夷希微——那道「刚好」的线，看不见。</p>
+<p>十五：深不可识——不可识，所以不敢说自己「有余」。</p>
+<p>十六：致虚守静——静下来，才看得见弦偏了。</p>
+<p>十七：太上不知有之——最好的在上者，人不知他补了多少。</p>
+<p>十八：大道废有仁义——<strong>开始表彰「济人」，说明天道已经不调了。</strong></p>
+<p>十九：绝圣弃智——弃的是「我会算账」的自信。</p>
+<p>二十：绝学无忧——不学怎么往上站。</p>
+<p>二十一：孔德之容——德的样子是「唯道是从」。</p>
+<p>二十二：曲则全——曲是抑。</p>
+<p>二十三：希言自然——少说，是不给自己立靶。</p>
+<p>二十四：企者不立——踮脚，是站到「高」上。</p>
+<p>二十五：有物混成——混成，是不分「你的」「我的」。</p>
+<p>二十六：重为轻根——重是根；「有余」是轻。</p>
+<p>二十七：善行无辙迹——补了不留痕，因为不当功。</p>
+<p>二十八：知其雄守其雌——知高而守低，就是「自抑」。</p>
+<p>二十九：天下神器——不可执；「有余」就是执。</p>
+<p>三十：物壮则老——壮是「有余」的另一个名字。</p>
+<p>三十一：兵者不祥——兵是「损不足以奉有余」的最硬的形式。</p>
+<p>三十二：知止——知止，是知道调到哪儿停。</p>
+<p>三十三：自知者明——明，是看见自己在偏。</p>
+<p>三十四：弗为主——不为主，是不去当那个秤。</p>
+<p>三十五：执大象——执那道刻线，不执自己的斗。</p>
+<p>三十六：微明——明在微处，偏也在微处。</p>
+<p>三十七：守无为——无为，是不再往上加。</p>
+<p>三十八：上德不德——不以为自己有德，就不必证明自己有余。</p>
+<p>三十九：昔之得一者——一，是弦的两头同源。</p>
+<p>四十：反者道之动——反，是高了就往低处调。</p>
+<p>四十一：大器免成——免成，是不必成那个「满」的形。</p>
+<p>四十二：冲气以为和——和，是两头相称。</p>
+<p>四十三：至柔驰骋——至柔能入无间，因为不硬。</p>
+<p>四十四：知足知止——知足，是不再囤。</p>
+<p>四十五：大成若缺——留着缺，就是留出补的位置。</p>
+<p>四十六：知足之足——足，是弦刚好够。</p>
+<p>四十七：不见而明——不见，才看得见自己那本账偏了。</p>
+<p>四十八：为道日损——<strong>「损」这个字在本章是天道的手；在第四十八章是人自己的手。</strong></p>
+<p>四十九：无常心——不以自己的「有余」为心。</p>
+<p>五十：善摄生——善摄生的人，不把命堆厚。</p>
+<p>五十一：玄德——生而不有，是连「生」都不攥紧。</p>
+<p>五十二：知子守母——守母，是守住那个「刚好」。</p>
+<p>五十三：盗夸——盗夸的人，把「损不足以奉有余」做到极处。</p>
+<p>五十四：善建不拔——建在平处，拔不动。</p>
+<p>五十五：含德之厚——厚德不是「有余」，是「够」。</p>
+<p>五十六：玄同——挫锐解纷，是把尖磨平。</p>
+<p>五十七：以正治国——正是那道线。</p>
+<p>五十八：闷闷——闷闷的政，是不设太多斗。</p>
+<p>五十九：啬——啬，是少取。</p>
+<p>六十：两不相伤——不损人，也不被人损。</p>
+<p>六十一：大者宜为下——下，是站到「不足」那一头。</p>
+<p>六十二：万物之奥——奥是最低那个角。</p>
+<p>六十三：图难于易——失衡起于一点点偏。</p>
+<p>六十四：辅而不塑——辅是托，不是改。</p>
+<p>六十五：不打光——不照人，就是不让人看见自己有余。</p>
+<p>六十六：善下之——下，是主动的那一半。</p>
+<p>六十七：三宝——儉，是不取有余。</p>
+<p>六十八：不武——戈在手，脚不动。</p>
+<p>六十九：为客——为客，是不抢主人那一份。</p>
+<p>七十：怀玉——被褐，是把玉藏起来，不让人看见。</p>
+<p>七十一：病病——知道自己会偏，是第一步。</p>
+<p>七十二：不厌——不厌其所生，是不刮那一分。</p>
+<p>七十三：天网——疏而不失；账在网里。</p>
+<p>七十四：司杀——代斫的手，是「有余」最硬的一次使用。</p>
+<p>七十五：食税——「二，吾犹不足」，是「奉有余」的自述。</p>
+<p>七十六：柔脆——那一章讲拉满，本章讲调平。</p>
+<hr />
+<h2 id="十二儒道校准-12">十二、儒道校准</h2>
+<p>这一章，儒家有一句几乎同义的话，而且是最有名的一句。</p>
+<p><strong>《论语·季氏》：</strong></p>
+<p><strong>「丘也闻有国有家者，不患寡而患不均，不患贫而患不安。盖均无贫，和无寡，安无倾。」</strong></p>
+<p><strong>——不怕少，怕不均；均了就没有穷。</strong></p>
+<p><strong>这与「损有余而补不足」是同一个方向。</strong></p>
+<p><strong>分野在</strong> 谁去均<strong>：</strong></p>
+<p><strong>孔子说「有国有家者」——执国柄的人应当去均。这是</strong> 政策<strong>。</strong><br />
+<strong>老子说「天之道」——天道自己会均。这是</strong> 机制<strong>。</strong></p>
+<p><strong>一个是「你去均」，一个是「你别拦着它均」。</strong></p>
+<p><strong>而更深一层的分别，在</strong> 目的<strong>：</strong></p>
+<p><strong>孔子说「均」是为了「安」——均无贫，和无寡，安无倾。均是为了不倒。</strong><br />
+<strong>老子的「均」不带目的，它只是「本来如此」。</strong></p>
+<p><strong>一个把它讲成治术，一个把它讲成物理。</strong></p>
+<p><strong>再看《孟子·滕文公上》引阳虎的话：</strong></p>
+<p><strong>「阳虎曰：『为富不仁矣，为仁不富矣。』」</strong></p>
+<p><strong>——想富就不仁，想仁就不富。</strong></p>
+<p><strong>阳虎说这两件事不能兼。</strong></p>
+<p><strong>而老子说「有余以奉天下」——兼了。</strong></p>
+<p><strong>在老子这里，「富」与「仁」不是两件事，是同一件事的两头：</strong></p>
+<p><strong>你的有余，就是别人的不足；你把有余拿出去，就是把不足补上。</strong></p>
+<p><strong>阳虎看到的是「二者不可兼得」，老子看到的是「二者本来一体」。</strong></p>
+<p><strong>这里要挡一手：</strong> 本章不是「劫富济贫」的主张。</p>
+<p><strong>「补」是「完衣」——缝那个洞，不是把钱从这家搬到那家。</strong></p>
+<p><strong>再挡一手：</strong> 「人之道」不是人性论。</p>
+<p><strong>它是一条路的走法，不是人心里那个东西。所以出路是换路，不是换人。</strong></p>
+<p><strong>最后一条要挡：</strong> 「其不欲见贤」不是「谦虚美德」。</p>
+<p><strong>「贤」从贝，见贤是「让人看见自己有余」。</strong></p>
+<p><strong>不站上去，才不用被抑。这是物理，不是修养。</strong></p>
+<p><strong>若把它读成谦虚，那本章的因果就断了；若读成物理，全章一气贯通。</strong></p>
+<p>一句分辨：孔子要人去均，老子说天自己会均；一个治术，一个物理。</p>
+<hr />
+<h2 id="十三避坑要点-12">十三、避坑要点</h2>
+<p><strong>一、把「张弓」读成「拉弓」。</strong></p>
+<p>「张」是「施弓弦」——上弦校准。<strong>拉满是使力，调平是找平。</strong></p>
+<p><strong>二、把「补」读成「施舍」。</strong></p>
+<p>补是「完衣」，是缝。<strong>不是给新的，是把破的那处补成完整。</strong></p>
+<p><strong>三、把「奉」读成「被夺」。</strong></p>
+<p>奉是「两手捧献」。<strong>最冷的不是被抢，是捧着送上去还觉得应该。</strong></p>
+<p><strong>四、把「损」读成「剥夺」。</strong></p>
+<p>损是「减」。<strong>天道做减法，不做抢夺。</strong></p>
+<p><strong>五、把本章读成「劫富济贫」。</strong></p>
+<p>天道不做再分配，天道做配平。<strong>布和洞本来就在一件衣服上。</strong></p>
+<p><strong>六、把「人之道」读成「人性本恶」。</strong></p>
+<p>道是路，不是性。<strong>结论是换路，不是换人。</strong></p>
+<p><strong>七、把「其不欲见贤」读成「谦虚」。</strong></p>
+<p>贤从贝，见贤是让人看见有余。<strong>不站上去，才不用被抑。</strong></p>
+<p><strong>八、忽略「其犹张弓与」是个问句。</strong></p>
+<p>老子全书很少问。<strong>这一问，问出了全章的性质：不是律令，是观察。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+张弓不是拉弓，是给弓上弦，找那个刚好。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+抑是一只手往下按，举是两手掌上去；力气大半花在举。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+见贤，不让人看见自己有余。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+天道不夺，是补。</p>
+</blockquote>
+<h2 id="本章结语-2">本章结语</h2>
+<p><strong>这一章，从一张弓开始。</strong></p>
+<p><strong>「张」，《说文》「施弓弦也」——不是拉弓，是上弦。</strong></p>
+<p><strong>上弦是射箭之前唯一一个不使力的动作；它使的是眼。</strong></p>
+<p><strong>弦太紧，伤弓；太松，射不出。上弦的人，在找那个「刚好」。</strong></p>
+<p><strong>上一章说，弓拉满了会断；本章说，弓要一直调。</strong></p>
+<p><strong>拉满只有一个方向，调弦有两个：高了往下，低了往上。</strong></p>
+<p><strong>而「抑」是一只手，「举」是两只手。</strong></p>
+<p><strong>因为往下按，一只手就够；往上抬，要两个人。</strong></p>
+<p><strong>天道的工作，力气大半花在「举」上——损有余容易，补不足难。</strong></p>
+<p><strong>「补」这个字，《说文》「完衣也」——补是缝衣服。</strong></p>
+<p><strong>衣服破了个洞，拿一块布缝上，叫补。</strong></p>
+<p><strong>所以「补不足」不是「给」，是「缝」。</strong></p>
+<p><strong>给，是转移；缝，是修复。</strong></p>
+<p><strong>转移只改变「谁有多少」，修复改变「那件东西还能不能用」。</strong></p>
+<p><strong>而「有余」是什么？是同一件衣服上多出来的那块布。</strong></p>
+<p><strong>一块布，两处：一处多着，一处破着；不缝，两处都没用。</strong></p>
+<p><strong>这就是天道的算术：不是加总，是配平。</strong></p>
+<p><strong>而配平不需一个中央去算——因为布和洞，本来就在一件衣服上。</strong></p>
+<p><strong>「奉」，《说文》「承也，从手从廾」——两手捧着往上献。</strong></p>
+<p><strong>所以「损不足以奉有余」的画面，不是被抢走了，是从空碗里刮出一点，两手捧着，献给满碗。</strong></p>
+<p><strong>掠夺里有恨；捧献里有敬。</strong></p>
+<p><strong>而最冷的一层是：捧献的人是自愿的。因为「奉」这个动作，从来不是被强迫的——它是礼。</strong></p>
+<p><strong>所以「人之道则不然」，不是「有人抢你」，是「这套规矩，让被拿走的人自己捧着送上去」。</strong></p>
+<p><strong>最后一句「其不欲见贤」，「见」是「现」，「贤」从贝。</strong></p>
+<p><strong>所以这四个字是：不想让人看见自己「有多少」。</strong></p>
+<p><strong>这是一句物理，不是一句谦虚。</strong></p>
+<p><strong>因为本章刚说过：有余者，天道损之。</strong></p>
+<p><strong>「有余」是一个靶。你站在那儿，天道就瞄你。</strong></p>
+<p><strong>「为而不恃」「功成而不处」「不欲见贤」，三句是同一个动作：不站到那个高位置上。</strong></p>
+<p><strong>而圣人自己先抑了——他不用等天来抑。</strong></p>
+<p><strong>这就是「有道者」与「能者」的分别：能者等到天来抑，道者自己先抑。</strong></p>
+<p><strong>社会背景用了陈氏。晏婴说「民参其力，二入于公，而衣食其一」——</strong></p>
+<p><strong>三分力气，两分进国库，剩一分活命。而从那一分里再刮，刮到国库那个烂掉两分的地方去。</strong></p>
+<p><strong>这就是「损不足以奉有余」的字面。</strong></p>
+<p><strong>而陈氏「以家量贷，而以公量收之」——大斗借出，小斗收回。</strong></p>
+<p><strong>晏婴看懂了：谁做天道的事，谁得天下。</strong></p>
+<p><strong>而老子说「唯有道者」。</strong></p>
+<p><strong>陈氏不是道者，但他做到了。</strong></p>
+<p><strong>这是本章最锋利的一处：做天道的事，不等于有道。</strong></p>
+<p><strong>动作一样，动机不同；而动作一样这件事，已经够让一国易主。</strong></p>
+<p><strong>老子说「唯有道者」，说的不是「只有好人能」，是「只有看懂的人能长久」。</strong></p>
+<hr />
+<h2 id="本章金句-76">本章金句</h2>
+<p align="center">
+天之道，其犹张弓与？
+</p>
+<p align="center">
+张者，《说文》曰「施弓弦也」——非拉弓也，上弦也。
+</p>
+<p align="center">
+上弦为射前唯一不使之手，其所使者，眼也。
+</p>
+<p align="center">
+拉满者一向，调弦者两向：高则下之，低则上之。
+</p>
+<p align="center">
+高者抑之，下者举之。
+</p>
+<p align="center">
+抑者，《说文》曰「按也」——一手可矣；
+</p>
+<p align="center">
+举者，《说文》曰「对举也」——须两手焉。
+</p>
+<p align="center">
+故天道之力，大半费于「举」：损有余易，补不足难。
+</p>
+<p align="center">
+有余者损之，不足者补之。
+</p>
+<p align="center">
+补者，《说文》曰「完衣也」——缝也，非给也。
+</p>
+<p align="center">
+给者移之，缝者复之：移者变其多寡，复者使其可衣。
+</p>
+<p align="center">
+有余者，同衣之上多出之布也；
+</p>
+<p align="center">
+一布而两处：一处有余，一处有阙；不缝，则两处皆废。
+</p>
+<p align="center">
+此天之算术也：非加总也，配平也。
+</p>
+<p align="center">
+天之道，损有余而补不足。人之道，则不然，损不足以奉有余。
+</p>
+<p align="center">
+奉者，《说文》曰「承也」，从手从廾——两手捧而献之。
+</p>
+<p align="center">
+故其象非被夺也，乃自空碗中刮其余，捧而献于满碗。
+</p>
+<p align="center">
+夺者含恨，献者含敬；而最冷者，献者自愿也。
+</p>
+<p align="center">
+人之道非「有人夺我」，乃「令被夺者自捧而献，且以为当然」。
+</p>
+<p align="center">
+孰能有余以奉天下？唯有道者。
+</p>
+<p align="center">
+是以圣人为而不恃，功成而不处，其不欲见贤。
+</p>
+<p align="center">
+见者，现也；贤者，《说文》曰「多才也」，从贝。
+</p>
+<p align="center">
+故「不欲见贤」者，不欲使人见其所有余也。
+</p>
+<p align="center">
+此非谦也，物理也：有余者，天之所损；站于其间，则天瞄之。
+</p>
+<p align="center">
+不恃、不处、不见贤，三句一事：不立于高。
+</p>
+<p align="center">
+能者待天抑之，道者先自抑之。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>张弓是上弦，找那个刚好。</td></tr>
+<tr class="even"><td>行</td><td>今天把一件事的弦，往松里调一格。</td></tr>
+<tr class="odd"><td>归</td><td>天道不是夺，是补。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-76">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>本章是老子的天道均衡论，是理解世间贫富、强弱、盛衰流转的总纲。</p>
+<p>天道本身如同拉开一张弓：弓弦过高就往下压，位置过低就向上抬；积蓄盈满有余的，便减损它；匮乏不足的，便补给它。天道天然趋向平衡。</p>
+<p>反观世俗人的行事法则，恰恰反过来：继续掠夺本就匮乏弱小者，去奉养那些本就富足强盛的人，差距越拉越大。</p>
+<p>结合前面水的体用视角来对照理解：水的循环，正是天之道的具象示范。水汽升腾为云（有余而上，天将抑之），凝结降落成雨（下者举、不足补）；江河纳流、归于大海，大海容纳百川而不盈溢，持续蒸腾返还上天，循环不息，不会让某一处永远蓄积盈余，也不会让一处长久枯竭。水外在相变流转，H₂O本体不变，默默完成天地之间损有余、补不足的运化，利万物而不争。</p>
+<p>世人习惯追逐“有余”，不断囤积、增益、强化自身（刚强之求）；有道之人效法天道，愿意把自身有余拿出来，补给天下不足。</p>
+<p>归入附录「X而不Y」范式：为而不恃，有所作为、成全万事，却不仗恃这份功劳、不占有成果。</p>
+<p>天道的运行，大概就像拉开弓弦一样：位置太高，就把它压低；位置偏低，就把它抬升；对盈满有余的，就减损它；对匮乏不足的，就补给它。</p>
+<p>天道，是减损有余富余的一方，去补给匮乏不足的一方。</p>
+<p>人间世俗的法则却不是这样：剥夺本就不足的弱者，用来奉养已经富足有余的强者。</p>
+<p>谁能够把自身有余的资源、力量拿出来，供给天下匮乏的众生？只有体道之人可以做到。</p>
+<p>所以圣人有所作为而不仗恃己能，功业成就而不居功占有，他并不想要显现自己的贤能出众。</p>
+<p>时代语境：春秋晚期，贵族、豪强不断兼并土地，赋税、徭役层层压在底层百姓身上。上层愈富，下层愈困，正是“损不足以奉有余”的现实写照。老子对照天道的均衡，点破人间失衡的病根，同时给出体道者的选择：效法天道的损益，有余则分享，功成而不居，如水一般承载布施、不彰显自身。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>天之道，其犹张弓与？高者抑之，下者举之；有余者损之，不足者补之</p>
+<p>张弓：拉弓待射，是一个动态校准的过程。弓手不断调整箭的高低，目的是中正合度。</p>
+<p>高者抑之，下者举之：凡是态势冲高、盈满在上，天道就会向下抑压；凡是低落、匮乏在下，天道就会向上扶举。</p>
+<p>有余者损之，不足者补之：盈余过盛，必然走向耗散；亏虚不足，自有生机来补足。</p>
+<p>对照水的循环：烈日蒸腾，水汽汇聚升空，是“有余而上”；云厚而降雨，向下滋润干涸大地，就是“抑高、补不足”。整个水循环，就是天道张弓的可视化象。天道没有好恶，只是自发维持整体平衡。</p>
+<p>天之道，损有余而补不足。人之道，则不然，损不足以奉有余</p>
+<p>这是本章核心分界。</p>
+<p>天道：削去过剩，接济匮乏，抹平差距，趋向均衡。如同雨水，均匀布施，不分贵贱。</p>
+<p>人之道：人性容易偏爱富集、占有、累加。强者凭借优势继续索取，弱者持续被掠夺，匮乏者愈发艰难。这就是世人追逐“刚强、有余”带来的失衡，也是“勇于敢”向外攫取的结果。</p>
+<p>对比七十八章的水：水不会只流向大山高地，而是向低处汇集，滋养贫瘠之地，正是天道的模样；而世人往往争夺高地、独占资源。</p>
+<p>孰能有余以奉天下？唯有道者</p>
+<p>普通人得到富余，第一念头是囤积、珍藏、增益自己。</p>
+<p>唯有体道之人，看懂天道损益的法则，愿意把自己多余的财力、心力、智慧拿出来，补给天下不足。</p>
+<p>如同江海，收纳百川之后，不停歇地蒸腾水汽，再布施回天地，不独占这一份充盈。水的H₂O本体不变，循环布施，不占有源源不断的流水，正是这个境界。</p>
+<p>是以圣人为而不恃，功成而不处，其不欲见贤</p>
+<p>为而不恃：圣人去做济助、调和、补不足的事，但不仗恃这份能力，不认为功劳属于自己。</p>
+<p>功成而不处：事情圆满完成，不居留在功劳、美名的位置上，不霸占成果。</p>
+<p>不欲见贤：不刻意显露、标榜自己贤能高明。</p>
+<p>这和水德完全同频：水滋养万物、调节天地盈亏，从来不会彰显自己的功劳。利万物而不争，功成而不居。</p>
+<p>这也是全书反复的核心取舍：有作为之用，无占有之心；外有布施之功，内守不变之本。</p>
+<p><strong>全书体系联动锚点</strong></p>
+<p>第一章：有无相生。有余是“有”的蓄积，损有余，即是化有归虚，维持动态平衡。</p>
+<p>第八章：上善若水。水循环就是天道损益之象，布施、处下、不居功。</p>
+<p>六十五章：与物反矣。天道是损盈补亏；人道反此，夺弱奉强。</p>
+<p>七十三章：勇于敢则杀。不断攫取、求有余，是向外逞强的勇于敢；为而不恃，是勇于不敢。</p>
+<p>七十六章：强大处下。盈满强大，是高危之态，天道必然抑而损之。</p>
+<p>七十八章：受国之垢。能承担、能布施、能舍己有余，才是承载天下的格局。</p>
+<p>八十一章：为而不争。为而不恃、功成不处，就是不争的核心实践。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章以张弓取喻，揭示天地间恒定的平衡机制：天道天然会减损盈满过剩的，补给匮乏不足的，维持整体生机均衡；而世俗的人道常常相反，掠夺弱小匮乏者，去供奉本就富足有余的一方，不断拉大差距。</p>
+<p>用水的视角观照，水循环就是天之道最好的范本：水汽升腾蓄积为云（有余），天道抑之而降下雨露，补给干涸贫瘠的大地。水在往复相变之中，H₂O本体恒定不变，源源不断调和天地盈亏，滋养万物，却不居功、不占有、不显耀贤能。</p>
+<p>看懂这个法则，体道之人便有了选择：积蓄有余，不用于自我膨胀，而是拿出来奉养天下、接济不足；有所作为，但不仗恃己能，功业成就便抽身而退，不追求彰显自己的贤明。</p>
+<p>“为而不恃，功成而不处”，既是天道损益的落地实践，也是对上善若水、利而不争最深的注解。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。本章诸本大体相同，「人之道」前帛书多一「故」字；末句「見賢」帛书同作「見」，读为「现」。<br />
+〔三〕字书：《说文解字》「张，施弓弦也」「抑，按也」「举，对举也」「损，减也」「补，完衣也」「奉，承也」「贤，多才也，从贝」，并段玉裁《说文解字注》「施，设也」，见第三至第七节。<br />
+〔四〕史证：《左传·昭公三年》晏婴「民参其力，二入于公，而衣食其一」「公聚朽蠹，而三老冻馁」「陈氏厚施焉，民归之矣」「此季世也，吾弗知齐其为陈氏矣」；陈氏「以家量贷，而以公量收之」。见第二节。<br />
+〔五〕儒道对读：《论语·季氏》「不患寡而患不均……盖均无贫，和无寡，安无倾」；《孟子·滕文公上》引阳虎「为富不仁矣，为仁不富矣」。见第十二节。<br />
+〔六〕今语辨：本章「人之道」为「人世通行之做法」，非人性论命题。正文已就此划界，见第八节。<br />
+〔七〕内证：参本书第七章（天长地久）、第八章（上善若水）、第二十二章（曲则全）、第四十章（反者道之动）、第四十八章（为道日损）、第六十六章（善下之）、第七十六章（柔脆）、第七十八章（受垢）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

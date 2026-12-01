@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五章｜天地不仁，以万物为刍狗</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch04.html" data-next="ch06.html"><h1 id="第五章天地不仁以万物为刍狗">第五章｜天地不仁，以万物为刍狗</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第一章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+天地不仁，以万物为刍狗；<br>圣人不仁，以百姓为刍狗。
+</p>
+<p align="center">
+天地之间，其犹橐龠乎？
+</p>
+<p align="center">
+虚而不屈，动而愈出。
+</p>
+<p align="center">
+多言数穷，不如守中。
+</p>
+<hr />
+<h2 id="本章导读-4">本章导读</h2>
+<p>第四章说那个空是虚而弗盈的。这一章接着说：<strong>那个空不是死的，它会开合。</strong></p>
+<p>全章三个词，串成一条链。「不仁」，说的不是冷酷，是自持——顺自性运行，不添私情、不刻意干预；「橐龠」，是风箱，两端闭合与拉开，生机全在中间那个往复游走的支点；「守中」，守的就是这个支点，它不是 0 与 1 之间的 0.5，不是天平求的静止持平，是活的。</p>
+<p>所以这一章真正的难点只有一个：<strong>中不是点，是枢。</strong> 读成点，就成了折中、和稀泥、两边各让一步；读成枢，才知道它一直在动。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>「不仁」是自持，不是冷酷；橐龠虚而不屈，守中守的是活枢，不是折中。</p>
+<h2 id="本章原文-4">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天地不仁，以万物为刍狗；圣人不仁，以百姓为刍狗。天地之间，其犹橐龠乎？虚而不屈，动而愈出。多言数穷，不如守中。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+帛书乙本：天地不仁，以万物为刍狗；圣人不仁，以百姓为刍狗。天地之间，其犹橐龠欤？虚而不屈，动而愈出。多言数穷，不若守于中。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「刍狗」，以草扎成之狗，祭祀时郑重陈设，事毕即复归原位。「橐龠」，橐为囊、龠为管，合指冶炼鼓风之器，即风箱。「屈」，旧训为竭、为尽，「不屈」谓不枯竭。「数」，旧注或训疾速，或训屡次，此处取「速穷」之义。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天地不仁，以万物为刍狗——「不仁」是自持，不添私情，不是冷酷；刍狗陈设时郑重，事毕复归原位。</td></tr>
+<tr class="even"><td>用</td><td>天地之间，其犹橐龠乎：虚而不屈，动而愈出——生机全在中间那个往复游走的支点。</td></tr>
+<tr class="odd"><td>落</td><td>多言数穷，不如守中。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：中不是 0 与 1 之间的 0.5，是那个一直在动的枢。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>刍狗</strong></td><td>草扎的狗，祭时郑重陈设，事毕归位</td><td>不仁之喻：用毕即还</td></tr>
+<tr class="even"><td><strong>仁</strong></td><td>亲、爱</td><td>不仁：不添私情</td></tr>
+<tr class="odd"><td><strong>橐龠</strong></td><td>囊与管，冶铸鼓风之器，即风箱</td><td>虚而不屈，动而愈出</td></tr>
+<tr class="even"><td><strong>虚</strong></td><td>中空</td><td>生机所在</td></tr>
+<tr class="odd"><td><strong>屈</strong></td><td>竭、尽</td><td>不屈：不枯竭</td></tr>
+<tr class="even"><td><strong>数</strong></td><td>旧注疾速或屡次，此取速穷</td><td>多言数穷</td></tr>
+<tr class="odd"><td><strong>中</strong></td><td>枢，非中点</td><td>守中：守那个支点</td></tr>
+</tbody></table></div>
+<h2 id="一底层总纲一个会开合的空">一、底层总纲：一个会开合的空</h2>
+<p>这一章把第四章的「冲虚」往下推了一层：那个空不是静物，是一台会呼吸的机。</p>
+<p>三个词各管一段：</p>
+<p><strong>不仁</strong>，管的是「谁在推动」。天地顺自己的节律走，不添人的私情、好恶、刻意干预。<br />
+<strong>橐龠</strong>，管的是「怎么推动」。两端一闭一开，生机不在两端，在中间那个游走的支点。<br />
+<strong>守中</strong>，管的是「人怎么办」。守住这个支点，不锁死在任一端，也不锁死在一个自以为稳妥的中间。</p>
+<p>三句连读，是一句完整的话：<strong>天地不偏心，只让机自己转；人要做的，是别把机卡住。</strong></p>
+<hr />
+<h2 id="二背景祭祀现场">二、背景：祭祀现场</h2>
+<p>这一章的物象，出自祭祀现场。</p>
+<p>刍狗，是草扎的狗，用来代真牲。祭时它有位置，被恭敬地供着；祭毕它就回到草堆，任人践踏，或被当柴烧。《庄子·天运》说得很直：「未陈也，盛以箧衍，巾以文绣，尸祝齐戒以将之；及其已陈也，行者践其首脊，苏者取而爨之。」</p>
+<p>春秋祭祀极盛：社祭、腊祭、禘祫、祷疾、祷雨、盟诅。祭有定时，祷无定时——一遇水旱疾疫，便向天地山川祈请。祷的人心里有一本账：我敬了你，你就该应我；我不敬，你就罚我。</p>
+<p>这套账，就是「仁」的雏形：天有意志，能好能恶，能赏能罚，像一个放大的家长。</p>
+<p>老子一句「天地不仁」，把这本账撕了。不是天地残忍，是天地根本没有这本账。刍狗在祭时被敬，祭毕被弃——不是天在赏罚它，是用完了，就该回草堆。</p>
+<p>橐籥也是日用之物：风箱，牛皮或木制，空腔鼓风，愈动愈出。它不认人，也不记账；它只按自己的结构做事。</p>
+<hr />
+<h2 id="三不仁不是冷酷是自持">三、不仁：不是冷酷，是自持</h2>
+<p>世俗说的「仁」，是带着分别心的有情：有喜爱就有厌弃，有怜惜就有偏爱；主动护住自己认可的一端，排斥、回避另一端，在 0 与 1 之间不停地取舍、加手。</p>
+<p>老子说天地「不仁」，内核是<strong>自持</strong>：顺自性运行，自然而然，不在上面叠一层人的情绪与期待。</p>
+<p>天地不会因为舍不得花开，就把春天永久留住；也不会因为厌恶凋零，就强行消掉枯败。万物像祭祀用的刍狗：祭祀时承其位次，事过之后，各复其位。生、长、消、亡，全按自性展开——天地不刻意施恩，也不刻意加害，不硬扳造化的方向。</p>
+<p>这份「不仁」，恰恰是不被私情牵绊的自在。它不冷漠，它只是不插手；它给万物留出空间，让万物自遂其性。</p>
+<p><strong>再挡一层：自持不等于任性。</strong> 「不仁」是顺自性而行、自然而然，不是想怎么做就怎么做。天地的自持，循的是大道本有之性，是无为而自化；主观随心的妄作，恰恰是「有为」，与「不仁」正相反。</p>
+<p><strong>这里必须挡住一个误读：「以万物为刍狗」不是把万物当草芥。</strong> 刍狗在祭祀时是被郑重摆放的，不是被轻贱的；它说的是「不据为己有、不永久留持」，不是「可以随意践踏」。一字之差，一个是尊重其自性，一个是蔑视其存在，方向正好相反。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="05" data-stem="ch05b-yi-zhi-chu-gou">
+<svg viewBox="0 0 380 702" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="刍狗祭时陈设、祭毕回草堆：天地没有那本账，用完就归位" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="702" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 章 · 刍 狗</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只刍狗</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天地不仁，以万物为刍狗。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">刍狗是束草扎成的狗：祭时郑重陈设，事毕回草堆，任人践踏或当柴烧。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">天地不记账：不因你敬它而应，也不因你不敬而罚——它只是让万物各复其位。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、陈：祭时它有位次，被郑重摆着</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="76" y1="268" x2="304" y2="268" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="100" y1="268" x2="94" y2="306" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="280" y1="268" x2="286" y2="306" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M160,268 L164,256 L216,256 L220,268 z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M156,256 L224,256 L230,261 L150,261 z" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.8"/>
+<g transform="translate(190,248) rotate(0)"><rect x="-27.0" y="-13" width="54" height="15" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/><rect x="25.0" y="-20" width="9" height="13" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/><rect x="33.0" y="-25" width="15" height="10" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/><path d="M35.0,-25 l-2,-6 l6,3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/><line x1="48.0" y1="-21" x2="53.0" y2="-21" stroke="#2F2A24" stroke-width="0.7"/><circle cx="42.0" cy="-22" r="1.1" fill="#2F2A24"/><line x1="-18.0" y1="2" x2="-18.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><line x1="-6.0" y1="2" x2="-6.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><line x1="6.0" y1="2" x2="6.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><line x1="18.0" y1="2" x2="18.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><path d="M-27.0,-10 q-8,-3 -10,-9" fill="none" stroke="#2F2A24" stroke-width="0.8"/><line x1="-23.0" y1="-11" x2="-21.4" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="-16.8" y1="-11" x2="-15.200000000000001" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="-10.6" y1="-11" x2="-9.0" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="-4.370270270270299" y1="-11" x2="-2.7702702702702985" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="1.8000000000000007" y1="-11" x2="3.400000000000001" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="8.0" y1="-11" x2="9.6" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="14.200000000000003" y1="-11" x2="15.800000000000002" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="20.4" y1="-11" x2="22.0" y2="-2" stroke="#B9A98F" stroke-width="0.5"/></g>
+<line x1="106" y1="268" x2="106" y2="228" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="106" cy="228" r="1.7" fill="#A2503B"/>
+<path d="M106,224 q6,-10 0,-19" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="274" y1="268" x2="274" y2="228" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="274" cy="228" r="1.7" fill="#A2503B"/>
+<path d="M274,224 q6,-10 0,-19" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<text x="190" y="190" font-size="4.6" fill="#4A5C55" text-anchor="middle">陈：有位次</text>
+<line x1="190" y1="194" x2="190" y2="234" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="190" y="294" font-size="4.5" fill="#6E6459" text-anchor="middle">被恭敬摆着的，还是那把草</text>
+<text x="190" y="306" font-size="4.5" fill="#4A5C55" text-anchor="middle">天地给的只是位次，没给主人</text>
+<text x="24" y="336" font-size="5.2" fill="#A2503B">二、复归：祭毕回草堆，还是那把草</text>
+<rect x="26" y="348" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="464" x2="330" y2="464" stroke="#2F2A24" stroke-width="1"/>
+<path d="M98,464 q24,-26 54,-24 q30,4 44,24 z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="104" y1="461" x2="100" y2="448" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="115" y1="461" x2="112" y2="453" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="126" y1="461" x2="124" y2="458" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="137" y1="461" x2="136" y2="448" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="148" y1="461" x2="148" y2="453" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="159" y1="461" x2="160" y2="458" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="170" y1="461" x2="172" y2="448" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="181" y1="461" x2="184" y2="453" stroke="#B9A98F" stroke-width="0.5"/>
+<g transform="translate(154,436) rotate(-16)"><rect x="-24.0" y="-13" width="48" height="15" rx="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/><rect x="22.0" y="-20" width="9" height="13" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/><rect x="30.0" y="-25" width="15" height="10" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/><path d="M32.0,-25 l-2,-6 l6,3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/><line x1="45.0" y1="-21" x2="50.0" y2="-21" stroke="#2F2A24" stroke-width="0.7"/><circle cx="39.0" cy="-22" r="1.1" fill="#2F2A24"/><line x1="-15.0" y1="2" x2="-15.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><line x1="-3.0" y1="2" x2="-3.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><line x1="9.0" y1="2" x2="9.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><line x1="21.0" y1="2" x2="21.0" y2="10" stroke="#2F2A24" stroke-width="0.9"/><path d="M-24.0,-10 q-8,-3 -10,-9" fill="none" stroke="#2F2A24" stroke-width="0.8"/><line x1="-20.0" y1="-11" x2="-18.4" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="-13.8" y1="-11" x2="-12.200000000000001" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="-7.6" y1="-11" x2="-6.0" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="-1.3702702702702986" y1="-11" x2="0.2000000000000015" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="4.800000000000001" y1="-11" x2="6.4" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="11.0" y1="-11" x2="12.6" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="17.200000000000003" y1="-11" x2="18.800000000000004" y2="-2" stroke="#B9A98F" stroke-width="0.5"/><line x1="23.4" y1="-11" x2="25.0" y2="-2" stroke="#B9A98F" stroke-width="0.5"/></g>
+<ellipse cx="168" cy="442" rx="4.2" ry="2.4" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<ellipse cx="180" cy="444" rx="4.2" ry="2.4" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<text x="208" y="424" font-size="4.5" fill="#A2503B">践其首脊</text>
+<line x1="262" y1="438" x2="282" y2="458" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="267" y1="439" x2="287" y2="459" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="272" y1="440" x2="292" y2="460" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="277" y1="441" x2="297" y2="461" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="282" y1="442" x2="302" y2="462" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="270" y1="448" x2="294" y2="453" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="270" y1="454" x2="292" y2="459" stroke="#A2503B" stroke-width="1.0"/>
+<text x="300" y="412" font-size="4.5" fill="#A2503B" text-anchor="end">取而爨之</text>
+<text x="190" y="488" font-size="4.5" fill="#4A5C55" text-anchor="middle">位次用完了，它就回草堆——不是被弃，是用完了</text>
+<text x="24" y="516" font-size="5.2" fill="#2F2A24">「不仁」不是狠心，是天地根本没有「我敬了你，你就该应我」那一本账。</text>
+<text x="24" y="532" font-size="5.2" fill="#2F2A24">祭祀有定时，祷无定时；人一祷就记账，天地却只按自己的节律转。</text>
+<text x="24" y="550" font-size="5.2" fill="#4A5C55">刍狗在祭时被敬、祭毕被践，不是天在赏罚它，是它该回草堆了。</text>
+<line x1="24" y1="568" x2="338" y2="568" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="576" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="592" font-size="6.0" fill="#2F2A24" text-anchor="middle">天地不仁，</text>
+<text x="190" y="604" font-size="6.0" fill="#4A5C55" text-anchor="middle">不是不慈，是不替你作主。</text>
+<line x1="20" y1="630" x2="360" y2="630" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="644" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="660" font-size="8.4" fill="#2F2A24">天地不仁，以万物为刍狗。</text>
+<text x="20" y="676" font-size="8.4" fill="#2F2A24">刍者，束草也；刍狗有位而无主——用毕回草堆，不是被弃，是位次用完了。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、不仁：不是冷酷，是自持」</i><b>一只刍狗</b>读图一句：天地不仁，以万物为刍狗。</figcaption>
+</figure>
+<h2 id="四圣人不仁不拿自己的标准塑人">四、圣人不仁：不拿自己的标准塑人</h2>
+<p>效法大道的圣人，对人也一样：不用自己的好恶与标准去塑造众生，不执着于造一个自己预想的「完美结果」，不倾斜私恩，不妄加管控，容许每个人依自己的因缘与本性生长、流转。</p>
+<p>这一句和第三章、第十三章是一条线上的。第三章撤的是摆在人眼前的那把尺；第十三章松的是心里那个「我必须被肯定」的我；这一章再退一步：连「我要把你塑成什么样」这个念头也放下。</p>
+<p>那不是不管，是不按自己的模子管。差别很大：前者是护着场，后者是拿着刀。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+不仁者，非无情；<br />
+是不以自己的情，替万物作主。</p>
+</blockquote>
+<hr />
+<h2 id="五天地之间其犹橐龠乎">五、天地之间，其犹橐龠乎</h2>
+<p>橐龠，是古时冶炼鼓风的风箱。这是全章的核心譬喻，正接第四章的「道冲」。</p>
+<p>风箱天然有两极：完全闭合（0），完全拉开（1）。它能源源不断鼓出气流，恰恰因为它既不死卡在闭合处，也不固定拉满——<strong>生机的根源，在两极之间那个可以往复游走的支点。</strong></p>
+<p>「虚而不屈」，说的是它内里是冲虚之境，看似空无一物，可承载生发的力量从不弯折、从不枯竭。这正是第四章那句「道冲，而用之有弗盈也」的另一种说法。</p>
+<p>「动而愈出」，说的是支点在两极之间持续开合，运化不停，生机便源源而来：越动，生生之用越不息。</p>
+<p>反过来就明白了：把支点锁死在一个固定点位，风箱的开合即停，鼓风的作用随之消失。器还在，机已死。</p>
+<p>借第四章那副脚手架再观一层：橐龠之内的虚，与外面无边的虚，本是一体——大而无外，小而无内。哪怕只是芥子般微小的一副身心，只要守住这个运化枢机，同样能开出生生不息的造化。</p>
+<hr />
+<h2 id="六多言数穷什么叫多言">六、多言数穷：什么叫「多言」</h2>
+<p>「数」，此处取疾速之义：很快、很快就到头。</p>
+<p>「多言」不单指话多。一切向外发起的定义、评判、谋划、控制、分别、造作，都算多言。是人不断拿自己的概念与标准去填那道冲虚，把万象钉死在 0 这一端或者 1 那一端，或者钉死在一个自以为稳妥的静态平衡点上。</p>
+<p>人很容易落进这个执念：总想掌控局势，想要一劳永逸的平衡，想靠人为干预把事物固定在自己认可的状态里。可态势时刻流转，两端的力量此消彼长；一旦把支点锁死、把造化安排好，很快就僵、就竭——这就是「数穷」。</p>
+<p>「穷」不是没钱，是路走到头了。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="05" data-stem="ch05c-yi-ba-suo">
+<svg viewBox="0 0 380 852" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="多言数穷：支点钉在三处，三处都不出风" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="852" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 章 · 三 钉</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一把钉</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">多言数穷，不如守中。</text>
+<rect x="20" y="102" width="340" height="36" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.0" fill="#2F2A24" text-anchor="middle">多言不只是话多：一切定义、评判、谋划、控制，都是把支点钉死。</text>
+<text x="190" y="130" font-size="5.0" fill="#6E6459" text-anchor="middle">钉在 0 的空寂、钉在 1 的驰求、钉在自以为稳妥的中间——三种钉法，一个结果。</text>
+<rect x="22" y="156" width="336" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="55" y="182" width="8" height="82" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.6"/>
+<rect x="62" y="186" width="206" height="74" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="268" y="208" width="26" height="22" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1"/>
+<line x1="294" y1="225" x2="306" y2="213" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="294" y1="213" x2="306" y2="225" stroke="#A2503B" stroke-width="1.1"/>
+<text x="312" y="224" font-size="8.2" fill="#A2503B">一线风也无</text>
+<rect x="64" y="190" width="14" height="66" fill="#CFC3AC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="71" y1="170" x2="71" y2="192" stroke="#A2503B" stroke-width="1.5"/>
+<line x1="55" y1="170" x2="87" y2="170" stroke="#A2503B" stroke-width="1.5"/>
+<text x="71" y="164" font-size="8" fill="#A2503B" text-anchor="middle">钉</text>
+<text x="190" y="290" font-size="8.4" fill="#6E6459" text-anchor="middle">钉在 0：腔里最空，风一动不动</text>
+<rect x="22" y="322" width="336" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="55" y="348" width="8" height="82" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.6"/>
+<rect x="62" y="352" width="206" height="74" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="268" y="374" width="26" height="22" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1"/>
+<line x1="294" y1="391" x2="306" y2="379" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="294" y1="379" x2="306" y2="391" stroke="#A2503B" stroke-width="1.1"/>
+<text x="312" y="390" font-size="8.2" fill="#A2503B">一线风也无</text>
+<rect x="252" y="356" width="14" height="66" fill="#CFC3AC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="259" y1="336" x2="259" y2="358" stroke="#A2503B" stroke-width="1.5"/>
+<line x1="243" y1="336" x2="275" y2="336" stroke="#A2503B" stroke-width="1.5"/>
+<text x="259" y="330" font-size="8" fill="#A2503B" text-anchor="middle">钉</text>
+<text x="190" y="456" font-size="8.4" fill="#6E6459" text-anchor="middle">钉在 1：拉得最满，也一动不动</text>
+<rect x="22" y="488" width="336" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="55" y="514" width="8" height="82" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.6"/>
+<rect x="62" y="518" width="206" height="74" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="268" y="540" width="26" height="22" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1"/>
+<line x1="294" y1="557" x2="306" y2="545" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="294" y1="545" x2="306" y2="557" stroke="#A2503B" stroke-width="1.1"/>
+<text x="312" y="556" font-size="8.2" fill="#A2503B">一线风也无</text>
+<rect x="158" y="522" width="14" height="66" fill="#CFC3AC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="165" y1="502" x2="165" y2="524" stroke="#A2503B" stroke-width="1.5"/>
+<line x1="149" y1="502" x2="181" y2="502" stroke="#A2503B" stroke-width="1.5"/>
+<text x="165" y="496" font-size="8" fill="#A2503B" text-anchor="middle">钉</text>
+<text x="190" y="622" font-size="8.4" fill="#6E6459" text-anchor="middle">钉在 0.5：天平看着最平，风箱最死</text>
+<text x="24" y="666" font-size="5.2" fill="#2F2A24">锁不是外物，是人自己那本账：要他一定这样、一定那样，把活的支点浇成死的刻度。</text>
+<text x="24" y="682" font-size="5.2" fill="#2F2A24">「数穷」不是没钱，是路走到头——枢一钉死，器再贵也只是个壳。</text>
+<text x="24" y="700" font-size="5.2" fill="#4A5C55">守中不是找一个好位置站住，是随时肯挪；能挪的，才叫中。</text>
+<line x1="24" y1="718" x2="338" y2="718" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="726" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="742" font-size="6.0" fill="#2F2A24" text-anchor="middle">执一则穷，守中则通</text>
+<text x="190" y="754" font-size="6.0" fill="#4A5C55" text-anchor="middle">枢不死，机才活。</text>
+<line x1="20" y1="780" x2="360" y2="780" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="794" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="810" font-size="8.4" fill="#2F2A24">多言数穷，不如守中。</text>
+<text x="20" y="826" font-size="8.4" fill="#2F2A24">穷者，路走到头也；钉在 0、钉在 1、钉在自以为稳的正中——枢不动，机就死。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「六、多言数穷：什么叫「多言」」</i><b>一把钉</b>读图一句：多言数穷，不如守中。</figcaption>
+</figure>
+<h2 id="七守中不是中点是活枢">七、守中：不是中点，是活枢</h2>
+<p>这是全章最要紧的一节。</p>
+<p>「中」不是 0 与 1 之间凝固的 0.5，不是天平追求的那种静止持平。天平的平衡，要靠两边的重量恰好相等；一旦哪边加一点，它就歪。那是<strong>死平衡</strong>。</p>
+<p>「中」是两极之间可以移动、可以往复的<strong>活支点</strong>：不滞在 0 的空寂里，也不逐在 1 的驰求里；不固守某一个固定刻度，始终留着开合的弹性，顺着自性运化，顺势调整。</p>
+<p>差别在哪里？天平的轴是固定的，目标是静止；风箱的转轴本身就在开合中持续游动，目标是不断。<strong>只要转轴不卡死在任意一端，生机就不绝。</strong></p>
+<p>所以守住中，不是把自己钉在中间不动，是护着那份还能动、还能应的余地。</p>
+<p>回看第四章那四句：挫其锐、解其纷、和其光、同其尘，一层层放下的正是抓取、分别、控制；拆掉自己立的边界，原本僵住的支点，才重新流起来。所谓守中，就是把那四句练到能随时做。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+中不是点，是枢；<br />
+执一则穷，守中则通。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="05" data-stem="ch05-tuo-yue">
+<svg viewBox="0 0 720 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="橐龠剖面：两端一闭一开，生机在中间那块能走的板" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="720" height="650" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 章 · 用 之</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">中不是点，是枢</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">读成点，就成了折中、和稀泥；读成枢，才知道它一直在动。</text>
+<rect x="106" y="196" width="16" height="196" fill="#DBCCB1" stroke="#BEA98A" stroke-width="0.8"/>
+<rect x="118" y="204" width="470" height="180" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.4"/>
+<rect x="588" y="274" width="52" height="36" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="640" y1="282" x2="660" y2="274" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="640" y1="291" x2="660" y2="283" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="640" y1="300" x2="660" y2="292" stroke="#4A5C55" stroke-width="0.8"/>
+<text x="664" y="296" font-size="8.4" fill="#4A5C55">出风</text>
+<line x1="354" y1="204" x2="354" y2="384" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="4 5" opacity="0.7"/>
+<rect x="424" y="216" width="26" height="156" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.65"/>
+<rect x="288" y="216" width="26" height="156" fill="#CFC3AC" stroke="#2F2A24" stroke-width="1"/>
+<line x1="290" y1="224" x2="312" y2="224" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="290" y1="364" x2="312" y2="364" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="301" y1="216" x2="301" y2="158" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="266" y1="158" x2="338" y2="158" stroke="#2F2A24" stroke-width="1.3"/>
+<text x="301" y="144" font-size="9.2" fill="#4A5C55" text-anchor="middle">枢：这块板能走</text>
+<line x1="258" y1="354" x2="156" y2="354" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arr)"/>
+<line x1="480" y1="354" x2="552" y2="354" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arr)"/>
+<text x="156" y="406" font-size="10" fill="#8A7C69" text-anchor="middle">0</text>
+<text x="552" y="406" font-size="10" fill="#8A7C69" text-anchor="middle">1</text>
+<text x="354" y="406" font-size="9" fill="#A2503B" text-anchor="middle">0.5</text>
+<text x="118" y="178" font-size="8.4" fill="#8A7C69">橐龠：一具风箱，两端一闭一开</text>
+<text x="360" y="178" font-size="8.4" fill="#A2503B">0.5 是天平的正中——钉在这里，天平平，风箱死</text>
+<text x="360.0" y="438" font-size="10.5" fill="#2F2A24" text-anchor="middle">两端闭合，腔里最空；拉开，气最满。生机不在 0，不在 1，也不在 0.5。</text>
+<text x="360.0" y="460" font-size="9.2" fill="#6E6459" text-anchor="middle">在那块一直在挪的板上：它停在哪一处，哪一处就活；钉在哪一处，哪一处就死。</text>
+<rect x="96" y="488" width="528" height="52" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="360.0" y="520" font-size="10.5" fill="#2F2A24" text-anchor="middle">多言数穷，不如守中。</text>
+<line x1="20" y1="582" x2="360" y2="582" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="596" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="612" font-size="8.4" fill="#2F2A24">虚而不屈，动而愈出。</text>
+<text x="20" y="628" font-size="8.4" fill="#2F2A24">读成点就成了折中；读成枢，才知道它一直在动。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「七、守中：不是中点，是活枢」</i><b>中不是点，是枢</b>读图一句：虚而不屈，动而愈出。</figcaption>
+</figure>
+<h2 id="八四章连读从消融边界到护持活枢">八、四章连读：从消融边界，到护持活枢</h2>
+<p>第三章：虚其心，先把外标撤掉，入门时护住心里那块空。<br />
+第十三章：破我执，看清忧患的根在执着「我」这一端，贵身而不执身。<br />
+第四十章：总法则——反者道之动，弱者道之用，有生于无。<br />
+第四章：体证道体为冲虚，无大无小，以四句功夫消融自我边界。<br />
+第五章：再深一层——这个虚不是死寂，它自带运化；天地的不仁是自持无私，橐龠之喻说尽生生造化；落到人身上，就是守住那个活的支点。</p>
+<p>一句话串起来：四章拆墙，五章护机。</p>
+<hr />
+<h2 id="九儒道校准-1">九、儒道校准</h2>
+<p><strong>一、孔子对鬼神的态度是「敬而远之」。</strong> 不否认，不亲近，把注意力收回人事。这是极清醒的分寸。</p>
+<p><strong>二、墨子相反，倡「明鬼」，信鬼神能赏善罚暴。</strong> 那是为了给乱世立一个看不见的监察者——没有王法的地方，还有天眼。</p>
+<p><strong>三、老子把这一整套都放下了。</strong> 他不争鬼神有无，只说天地无此心：不仁，不是冷酷，是不按人的好恶办事。「圣人不仁」同理——治国者不把自己的偏爱当成天意。</p>
+<p>一句收束：<strong>孔子把天留作敬畏，墨子把天留作监察，老子把天还原成结构——风箱不管谁拉，只按自己的腔体出风。</strong></p>
+<hr />
+<h2 id="十避坑要点-1">十、避坑要点</h2>
+<p><strong>境界上的四个坑</strong></p>
+<ol type="1">
+<li><strong>不仁＝冷漠、无情、麻木。</strong> 不仁是自持：顺自性运行，不添私情，不刻意干预。它不插手，但不轻贱。</li>
+<li><strong>以万物为刍狗＝把万物当草芥。</strong> 刍狗祭祀时被郑重陈设，事毕各复其位；重点在「不据为己有」，不在「可以践踏」。</li>
+<li><strong>守中＝折中、和稀泥、两边各让一步。</strong> 折中是把两个端点各削一块，凑一个折衷值；守中是护着一个还在动的枢，方向恰好相反。</li>
+<li><strong>守中＝钉死在 0.5。</strong> 0.5 是天平的静止点，风箱的轴要游动；钉死即穷。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="5" type="1">
+<li><strong>支点流动＝自己刻意来回摇摆。</strong> 那是主动折腾，又是一层造作，仍属「多言」。流动是放下抓取之后，自性带动它走。</li>
+<li><strong>不仁＝放任不管、不作为。</strong> 圣人不是不作为，是不按自己的模子作为；该护的场要护，只是不替万物作主。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+中不是点，是枢：会开合的那一处，两边才活。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不仁不是冷酷，是不添私情，顺它自性走。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+橐龠要虚才鼓得起：风箱空着，风才出得来。</p>
+</blockquote>
+<h2 id="十一本章结语-1">十一、本章结语</h2>
+<p>这一章只教一件事：<strong>别把机卡住。</strong></p>
+<p>天地不偏心，它只让机自己转；圣人不用自己的尺去量人，他只护着场；而人最常做的事，恰恰是伸手去锁那个支点——锁在 0，锁在 1，或者锁在一个自以为稳妥的中间。锁住的当下看着安稳，过一阵就僵了。</p>
+<p>守中不是找到一个好位置站住，是随时肯挪。能挪的，才叫中。</p>
+<hr />
+<h2 id="本章金句-4">本章金句</h2>
+<blockquote>
+<p>天地不私仁，万物各遂其性。</p>
+<p>橐龠两端开，机关在中转。</p>
+<p>虚故不可竭，动故愈能出。</p>
+<p>中非固定点，活枢随势行；执端则速穷，守中自生生。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>中不是点，是枢。</td></tr>
+<tr class="even"><td>行</td><td>今天不在两边找折中，先找那个会开合的地方。</td></tr>
+<tr class="odd"><td>归</td><td>守中，守的是活枢。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-4">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第五章｜帛书乙本 深度完整版解读</p>
+<p>承接第四章义理，融入两层核心洞见：</p>
+<ol type="1">
+<li><p>不仁：不是冷漠无情，是任性自持、自然而然，依自性运化，不附加人为私情、好恶与刻意干预；</p></li>
+<li><p>守中：不是0和1之间固定为0.5的静态平衡点，不是天平式的静止均衡；而是两极之间可游移、可往复的动态支点，不执两端，随运化流转。</p></li>
+</ol>
+<p>以经文为核心，无极而太极、大而无外小而无内、芥子纳须弥作为辅助观照框架，框架仅作观照，不替代经文本意。</p>
+<p>帛书乙本原文：</p>
+<p>天地不仁，以万物为刍狗；</p>
+<p>圣人不仁，以百姓为刍狗。</p>
+<p>天地之间，其犹橐龠欤？</p>
+<p>虚而不屈，动而愈出。</p>
+<p>多言数穷，不若守于中。</p>
+<p>通行本对照：</p>
+<p>天地不仁，以万物为刍狗；</p>
+<p>圣人不仁，以百姓为刍狗。</p>
+<p>天地之间，其犹橐龠乎？</p>
+<p>虚而不屈，动而愈出。</p>
+<p>多言数穷，不如守中。</p>
+<p>前置脉络承接</p>
+<p>第四章，我们体认道的本体是道沖：虚而弗盈，大而无外、小而无内，虚空本无割裂的边界，芥子之内可连通须弥全体；修行的下手功夫，是锉其兑、解其纷、和其光、同其尘，一层层消融自我主观建立起来的边界与对立。</p>
+<p>第五章，顺着这一层“沖虚”继续往深处开显：这个虚空不是死寂、静止的空，它自带生生不息的运化；同时厘清两个极易被世人误读的关键：</p>
+<p>其一，天地的“不仁”，是自性本然的自持，不带人的私情取舍；</p>
+<p>其二，本章落脚点“守中”，是运化的活枢，不是僵死不变的中点。</p>
+<p><strong>一、天地不仁，以万物为刍狗；圣人不仁，以百姓为刍狗</strong></p>
+<p>世俗认知里的“仁”，是建立在二元分别之上的有情：有喜爱、有厌弃，有怜惜、有偏爱，会主动护持自己认可的一端，排斥、规避另一端，不断在“0”与“1”的对立之中做出取舍、施加干预。</p>
+<p>而老子所说天地之“不仁”，内核是任性自持，自然而然。</p>
+<p>天地有它本自具足的自性节律，顺着本性自在运行，不会叠加一层人类的情绪、私心与主观期待。它不会因为悲悯花开，就永久留住春天；也不会因为厌恶凋零，便强行消弭枯败。万物如同祭祀所用的刍狗，祭祀之时承其位次，时过境迁，便复归本来；一切生、长、消、亡，全部顺着自身自性展开，天地不刻意施恩，不刻意加害，不强行扭转造化的走向。</p>
+<p>这份不仁，绝非麻木冷酷，恰恰是不被私情牵绊的自在自持——给万物留出空间，令万物自遂其性。</p>
+<p>效法大道的圣人，亦是如此。面对百姓，不用个人的好恶、标准去塑造众生，不执着去制造一个自己预想的“完美结果”，不倾斜私恩、不妄加管控，容许每个人依自己的因缘与本性生长、流转。</p>
+<p>辅助观照：只要我们升起偏爱、排斥的私心，就是主动站到二元对立的一端，筑起坚固的认知边界，背离了道沖无分别的本性。</p>
+<p><strong>二、天地之间，其犹橐龠欤？虚而不屈，动而愈出</strong></p>
+<p>橐龠，古时冶炼所用的风箱，是本章核心譬喻，和第四章“道沖”一脉贯通，专门用来解说虚空的动态造化之用。</p>
+<p>风箱天然具备两极：完全闭合（0）、完全拉开（1）。它能够源源不断生出气流、产生作用，既不是卡死在闭合不动，也不是固定拉满不变；生机的根源，来自两极之间那个可以往复游走、持续活动的支点。</p>
+<p>虚而不屈：风箱内里是沖虚之境，看似空无一物，但是承载生发的力量永远不会弯折、枯竭，对应第四章“道沖，而用之有弗盈也”；</p>
+<p>动而愈出：支点在两极之间持续往复开合，运化不停，生机才会源源不断向外涌现，越动，生生之用越不息。</p>
+<p>倘若人为把支点锁死在一个固定点位，风箱的开合便停滞，生发的作用也就消失了。</p>
+<p>辅助观照：橐龠之内的虚空、连通外部无边的虚空本是一体，大而无外、小而无内；哪怕是芥子一般微小的身心，只要守住这个动态的运化枢机，同样可以开启生生不息的造化，也就是芥子纳须弥。宇宙有序的cosmos、纷乱的chaos，都只是这个支点在两极之间开合流转，所显现出来的相，全部都包含在自性自然的运化之中。</p>
+<p><strong>三、多言数穷，不若守于中</strong></p>
+<p>数，意为疾速、迅快。</p>
+<p>这里的“多言”，不单单指言语繁多。一切向外不断发起的定义、评判、谋划、控制、分别、造作，都属于多言。是人不断用自己的概念、标准，去填充沖虚，强行把万象钉死在0或者1的一端，或是强行锁定一个自以为稳妥的静态平衡点。</p>
+<p>人很容易落入这样的执念：总想掌控局势，想要一劳永逸的平衡，想要依靠人为干预，把事物固定在自己认可的状态。但万象的态势时刻流转，两端的力量持续变化，一旦强行锁死支点、人为安排造化，很快就会走向僵化、耗竭，这便是“数穷”。</p>
+<p>守中的真实内涵：</p>
+<p>中，不是0与1之间凝固不动的0.5，不是天平追求的静止持平。中，是两极之间可移动、可往复的动态支点。</p>
+<p>不滞留在0的空寂停滞，也不追逐1的向外驰逐；不固守某一个固定平衡点，始终保留开合的弹性，顺着自性运化顺势调整支点，长久维持虚而能应的状态。</p>
+<p>天平的目标是静止持平；而橐龠的转轴，本身就伴随开合持续游动。只要转轴不卡死在任意一端，生机就不会断绝。</p>
+<p>回看第四章四句修持：锉其兑、解其纷、和其光、同其尘，本质就是一层层放下抓取、分别、控制的执念，拆除自我设立的边界，让原本僵化的支点重新恢复流动，回归守中的状态。</p>
+<p>全章脉络串联</p>
+<p>第三章：虚其心，入门护持内心虚空，不被外在欲望牵引；</p>
+<p>第十三章：破我执，看见忧患根源在于执着“我”这一端，贵身而不执身；</p>
+<p>第四十章：大道总纲，反者道之动，弱者道之用，有生于无；</p>
+<p>第四章：体证道本体为沖虚，无大小边界，以四句功夫消融自我边界；</p>
+<p>第五章：揭示大道运化本是任性自持、自然而然，无私情取舍；借橐龠喻天地生生造化；点明守中的真义——支点活在两极之间，动态游移，随自性而动，不执两端，亦不执着静态中点。</p>
+<p>义理边界，规避偏解</p>
+<ol type="1">
+<li><p>“不仁=任性自持、自然而然”，不等同于肆意妄为。天地的自持，是循大道本有之性，是无为而自化；不是主观随心的妄作。圣人效法自然，是不添私情造作，不是放任乱象、不作为。</p></li>
+<li><p>守中不是折中、妥协，不是两边各退让一步的和稀泥。它是运化的枢机，是流动的弹性，随势而调，没有固定刻度。</p></li>
+<li><p>支点的流动，不是我们刻意来回摇摆、主动折腾。它是放下抓取、控制、私情之后，自性运化自然带动支点游走；刻意操控摆动，本身又是一层造作，依然属于“多言”。</p></li>
+<li><p>橐龠之虚即是第四章的道沖；橐龠自性的开合运化，就是天地“不仁”的呈现；这个动态支点，就是“中”。道体、自性、作用，在此处合一。</p></li>
+</ol>
+<p>总括收束</p>
+<p>道本沖虚，自性自持，自然而然，不立私情之仁。</p>
+<p>天地如橐龠，具闭开两极，生生之机，在于中间往复游动的转轴。</p>
+<p>中，非固定不变的平衡点，不是0与1之间僵死的点位；</p>
+<p>乃是两极之间流转不息的活枢，不困于空，不逐于有。</p>
+<p>强作分别、妄施控制、强求静态平衡，则速归于困穷；</p>
+<p>守中，即是护持这份流动的弹性，随自性自然开合。</p>
+<p>上通无极沖虚之体，下应万千器象之变；</p>
+<p>性本安然，支点恒动，虚而愈出。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕内证：参本书第四章、第三章、第十三章、第四十章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

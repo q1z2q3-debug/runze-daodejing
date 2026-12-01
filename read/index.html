@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>润泽说 道可道之道德经 · 分章阅读</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>body{padding:24px 18px 60px}ol{padding-left:1.4em}li{margin:9px 0;font-size:15px}
+a{color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line)}h1{font-size:20px;font-weight:400;letter-spacing:1px}</style>
+</head><body><h1>分章阅读 · 八十一章</h1><ol><li><a href="ch01.html">第一章｜道可道，非常道</a></li><li><a href="ch02.html">第二章｜天下皆知美之为美</a></li><li><a href="ch03.html">第三章｜不尚贤，使民不争</a></li><li><a href="ch04.html">第四章｜道冲，而用之或不盈</a></li><li><a href="ch05.html">第五章｜天地不仁，以万物为刍狗</a></li><li><a href="ch06.html">第六章｜谷神不死，是谓玄牝</a></li><li><a href="ch07.html">第七章｜天长地久</a></li><li><a href="ch08.html">第八章｜上善若水</a></li><li><a href="ch09.html">第九章｜持而盈之，不如其已</a></li><li><a href="ch10.html">第十章｜载营魄抱一</a></li><li><a href="ch11.html">第十一章｜有之以为利，无之以为用</a></li><li><a href="ch12.html">第十二章｜五色令人目盲</a></li><li><a href="ch13.html">第十三章｜宠辱若惊，贵大患若身</a></li><li><a href="ch14.html">第十四章｜视之不见，名曰夷</a></li><li><a href="ch15.html">第十五章｜古之善为道者</a></li><li><a href="ch16.html">第十六章｜致虚极，守静笃</a></li><li><a href="ch17.html">第十七章｜太上，下知有之</a></li><li><a href="ch18.html">第十八章｜大道废，有仁义</a></li><li><a href="ch19.html">第十九章｜绝圣弃智</a></li><li><a href="ch20.html">第二十章｜绝学无忧</a></li><li><a href="ch21.html">第二十一章｜孔德之容</a></li><li><a href="ch22.html">第二十二章｜曲则全</a></li><li><a href="ch23.html">第二十三章｜希言自然</a></li><li><a href="ch24.html">第二十四章｜企者不立</a></li><li><a href="ch25.html">第二十五章｜有物混成</a></li><li><a href="ch26.html">第二十六章｜重为轻根</a></li><li><a href="ch27.html">第二十七章｜善行无辙迹</a></li><li><a href="ch28.html">第二十八章｜知其雄</a></li><li><a href="ch29.html">第二十九章｜天下神器</a></li><li><a href="ch30.html">第三十章｜物壮则老</a></li><li><a href="ch31.html">第三十一章｜兵者不祥之器</a></li><li><a href="ch32.html">第三十二章｜道恒无名</a></li><li><a href="ch33.html">第三十三章｜自知者明</a></li><li><a href="ch34.html">第三十四章｜大道汜兮</a></li><li><a href="ch35.html">第三十五章｜执大象</a></li><li><a href="ch36.html">第三十六章｜微明</a></li><li><a href="ch37.html">第三十七章｜道常无为</a></li><li><a href="ch38.html">第三十八章｜上德不德</a></li><li><a href="ch39.html">第三十九章｜昔之得一者</a></li><li><a href="ch40.html">第四十章｜反者道之动，弱者道之用</a></li><li><a href="ch41.html">第四十一章｜大器免成</a></li><li><a href="ch42.html">第四十二章｜道生一，一生二</a></li><li><a href="ch43.html">第四十三章｜至柔驰骋</a></li><li><a href="ch44.html">第四十四章｜知足知止</a></li><li><a href="ch45.html">第四十五章｜大成若缺</a></li><li><a href="ch46.html">第四十六章｜却走马以粪</a></li><li><a href="ch47.html">第四十七章｜不出于户</a></li><li><a href="ch48.html">第四十八章｜为学日益</a></li><li><a href="ch49.html">第四十九章｜圣人无常心</a></li><li><a href="ch50.html">第五十章｜出生入死</a></li><li><a href="ch51.html">第五十一章｜道生之，德畜之</a></li><li><a href="ch52.html">第五十二章｜知子守母</a></li><li><a href="ch53.html">第五十三章｜大道甚夷</a></li><li><a href="ch54.html">第五十四章｜善建者不拔</a></li><li><a href="ch55.html">第五十五章｜含德之厚</a></li><li><a href="ch56.html">第五十六章｜知者不言</a></li><li><a href="ch57.html">第五十七章｜以正治国</a></li><li><a href="ch58.html">第五十八章｜其政闷闷</a></li><li><a href="ch59.html">第五十九章｜治人事天</a></li><li><a href="ch60.html">第六十章｜治大国</a></li><li><a href="ch61.html">第六十一章｜大国者下流</a></li><li><a href="ch62.html">第六十二章｜万物之奥</a></li><li><a href="ch63.html">第六十三章｜为无为</a></li><li><a href="ch64.html">第六十四章｜慎终如始</a></li><li><a href="ch65.html">第六十五章｜将以愚之</a></li><li><a href="ch66.html">第六十六章｜善下之</a></li><li><a href="ch67.html">第六十七章｜三宝</a></li><li><a href="ch68.html">第六十八章｜不武</a></li><li><a href="ch69.html">第六十九章｜为客</a></li><li><a href="ch70.html">第七十章｜怀玉</a></li><li><a href="ch71.html">第七十一章｜病病</a></li><li><a href="ch72.html">第七十二章｜不厌</a></li><li><a href="ch73.html">第七十三章｜天网</a></li><li><a href="ch74.html">第七十四章｜司杀</a></li><li><a href="ch75.html">第七十五章｜食税</a></li><li><a href="ch76.html">第七十六章｜柔脆</a></li><li><a href="ch77.html">第七十七章｜张弓</a></li><li><a href="ch78.html">第七十八章｜受垢</a></li><li><a href="ch79.html">第七十九章｜契</a></li><li><a href="ch80.html">第八十章｜小国</a></li><li><a href="ch81.html">第八十一章｜不积</a></li></ol></body></html>

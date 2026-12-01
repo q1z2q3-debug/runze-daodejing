@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三章｜不尚贤，使民不争</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch02.html" data-next="ch04.html"><h1 id="第三章不尚贤使民不争">第三章｜不尚贤，使民不争</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第二章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+不尚贤，使民不争；不贵难得之货，使民不为盗；<br>不见可欲，使民心不乱。
+</p>
+<p align="center">
+是以圣人之治：虚其心，实其腹；弱其志，强其骨。
+</p>
+<p align="center">
+常使民无知无欲，使夫智者不敢为也。
+</p>
+<p align="center">
+为无为，则无不治。
+</p>
+<hr />
+<h2 id="本章导读-2">本章导读</h2>
+<p>第二章说病：一立标准，另一半就被判成敌人。这一章开药，只有一味——<strong>不主动造标</strong>。</p>
+<p>三个「不」，说的是同一个动作落在三种对象上：不把人的长处摆成徽章，不把稀罕的东西标成高价，不把勾人的东西摆在眼前。标尺不起，争、盗、乱便无处生根。</p>
+<p>后半章转到治身：实腹强骨，是厚其壁；虚心弱志，是守其空。壁厚而中空，器才成器。</p>
+<p>这一章最容易被读成「愚民」，也最容易被读成「禁欲」。两处都错在同一个地方：把「不造标」读成了「不许人」。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>一味药即「不主动造标」；三个「不」不是不许人：实腹强骨是厚壁，虚心弱志是守空。</p>
+<h2 id="本章原文-2">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+不尚贤，使民不争；不贵难得之货，使民不为盗；不见可欲，使民心不乱。<br />
+是以圣人之治：虚其心，实其腹；弱其志，强其骨。<br />
+常使民无知无欲，使夫智者不敢为也。<br />
+为无为，则无不治。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「见可欲」之「见」，读 xiàn，同「现」，是显露、标举之意，不作「看见」解——不是叫人别看，是不把东西摆到人眼前去勾人。「使夫」之「夫」，读 fú，发语词。「知」，旧注多解为分别之知，即分辨高下、比较优劣的那套机巧，可备一说。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="03" data-stem="ch03-shang-ji-guo-du">
+<svg viewBox="0 0 380 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「尚」是把自然的分寸，抬成表态" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="710" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 章 · 治 世</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">尚即过度</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">壁在，空才用得起；壁胀了，空就用不上。</text>
+<text x="20" y="116" font-size="9.5" fill="#A2503B">不尚贤</text>
+<line x1="112" y1="111" x2="132" y2="111" stroke="#DCCBB0" stroke-width="1" marker-end="url(#arr)"/>
+<text x="138" y="116" font-size="9.5" fill="#2F2A24">使民不争</text>
+<text x="206" y="116" font-size="8.4" fill="#6E6459">把长处摆成徽章</text>
+<text x="20" y="140" font-size="9.5" fill="#A2503B">不贵难得之货</text>
+<line x1="112" y1="135" x2="132" y2="135" stroke="#DCCBB0" stroke-width="1" marker-end="url(#arr)"/>
+<text x="138" y="140" font-size="9.5" fill="#2F2A24">使民不为盗</text>
+<text x="206" y="140" font-size="8.4" fill="#6E6459">把稀罕标成高价</text>
+<text x="20" y="164" font-size="9.5" fill="#A2503B">不见可欲</text>
+<line x1="112" y1="159" x2="132" y2="159" stroke="#DCCBB0" stroke-width="1" marker-end="url(#arr)"/>
+<text x="138" y="164" font-size="9.5" fill="#2F2A24">使民心不乱</text>
+<text x="206" y="164" font-size="8.4" fill="#6E6459">把勾人的摆到眼前</text>
+<text x="20" y="180" font-size="9" fill="#8A7C69">三个动作是同一件：不主动抬它，标尺就不起来。</text>
+<text x="20" y="204" font-size="9.5" fill="#8A7C69">经文四句，恰好分成壁与空</text>
+<rect x="36" y="234" width="13" height="74" fill="#2F2A24" opacity="0.62"/>
+<rect x="132" y="234" width="13" height="74" fill="#2F2A24" opacity="0.62"/>
+<line x1="49" y1="308" x2="132" y2="308" stroke="#2F2A24" stroke-width="1" opacity="0.5"/>
+<text x="90" y="275.0" font-size="12" fill="#8A7C69" text-anchor="middle">空</text>
+<text x="26" y="228" font-size="9" fill="#A2503B">壁</text>
+<text x="162" y="236" font-size="9.5" fill="#A2503B">实其腹 · 强其骨 → 壁</text>
+<text x="162" y="252" font-size="8.4" fill="#6E6459">厚其壁，是让它立得住</text>
+<text x="162" y="282" font-size="9.5" fill="#4A5C55">虚其心 · 弱其志 → 空</text>
+<text x="162" y="298" font-size="8.4" fill="#6E6459">守其空，是让空用得起</text>
+<text x="20" y="332" font-size="9.2" fill="#8A7C69">同一段壁的三种质地：变的是壁，空一直是空</text>
+<circle cx="72" cy="394" r="40.5" fill="none" stroke="#2F2A24" stroke-width="7" opacity="0.34"/>
+<text x="72" y="398" font-size="9.5" fill="#8A7C69" text-anchor="middle">空</text>
+<text x="72" y="454" font-size="10" fill="#A2503B" text-anchor="middle">薄壁</text>
+<text x="72" y="470" font-size="8.4" fill="#6E6459" text-anchor="middle">不及：立不住</text>
+<text x="72" y="484" font-size="8.2" fill="#6E6459" text-anchor="middle">空虽在，器不成</text>
+<circle cx="190" cy="394" r="35.5" fill="none" stroke="#2F2A24" stroke-width="17" opacity="0.66"/>
+<text x="190" y="398" font-size="9.5" fill="#8A7C69" text-anchor="middle">空</text>
+<text x="190" y="454" font-size="10" fill="#A2503B" text-anchor="middle">实其腹</text>
+<text x="190" y="470" font-size="8.4" fill="#6E6459" text-anchor="middle">分寸：壁致密而空存</text>
+<text x="190" y="484" font-size="8.2" fill="#6E6459" text-anchor="middle">利与用俱</text>
+<circle cx="308" cy="394" r="31.0" fill="none" stroke="#2F2A24" stroke-width="26" opacity="0.72"/>
+<circle cx="270" cy="386" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="270" cy="392" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="270" cy="398" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="380" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="386" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="392" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="398" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="404" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="410" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="276" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="380" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="386" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="392" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="398" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="404" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="410" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="282" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="380" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="404" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="410" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="288" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="294" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="294" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="294" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="294" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="294" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="294" cy="428" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="300" cy="356" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="300" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="300" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="300" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="300" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="300" cy="428" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="306" cy="356" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="306" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="306" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="306" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="306" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="306" cy="428" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="312" cy="356" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="312" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="312" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="312" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="312" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="312" cy="428" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="318" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="318" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="318" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="318" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="318" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="318" cy="428" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="324" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="324" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="324" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="324" cy="410" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="324" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="324" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="324" cy="428" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="362" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="380" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="386" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="392" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="398" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="404" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="410" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="330" cy="422" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="368" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="374" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="380" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="386" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="392" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="398" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="404" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="410" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="336" cy="416" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="342" cy="380" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="342" cy="386" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="342" cy="392" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="342" cy="398" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="342" cy="404" r="2.2" fill="#F8F3E6" opacity="0.85"/><circle cx="342" cy="410" r="2.2" fill="#F8F3E6" opacity="0.85"/>
+<text x="308" y="398" font-size="9" fill="#8A7C69" text-anchor="middle">空</text>
+<text x="308" y="454" font-size="10" fill="#A2503B" text-anchor="middle">海绵壁</text>
+<text x="308" y="470" font-size="8.4" fill="#6E6459" text-anchor="middle">过度：壁胀、变厚</text>
+<text x="308" y="484" font-size="8.0" fill="#6E6459" text-anchor="middle">腔被挤小，空吸进孔里</text>
+<rect x="20" y="500" width="340" height="60" fill="#F6EFE0" stroke="#C9B79A" stroke-width="1.0" stroke-dasharray="4 3"/>
+<text x="32" y="517" font-size="8.4" fill="#A2503B">「虚」不是实的反面：是有的那部分自己松成海绵</text>
+<text x="32" y="533" font-size="8.4" fill="#6E6459">虚其心：在空上做减法，留白，空还照用。</text>
+<text x="32" y="549" font-size="8.4" fill="#6E6459">反例·腹虚：在壁上被动的松，料变多孔、变胀，空反被吃掉。</text>
+<rect x="20" y="574" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="593" font-size="11.5" fill="#2F2A24" text-anchor="middle" letter-spacing="1">有之以为利，无之以为用。</text>
+<text x="190" y="608" font-size="8.4" fill="#6E6459" text-anchor="middle">过与不及，皆失其用。</text>
+<line x1="20" y1="642" x2="360" y2="642" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="656" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="672" font-size="8.4" fill="#2F2A24">不尚贤，使民不争。</text>
+<text x="20" y="688" font-size="8.4" fill="#2F2A24">壁在，空才用得起；壁胀了，空就用不上。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「本章原文」</i><b>尚即过度</b>读图一句：不尚贤，使民不争。</figcaption>
+</figure>
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>不尚贤、不贵难得之货、不见可欲——三个「不」是同一个动作落在三样对象上：不造标。</td></tr>
+<tr class="even"><td>用</td><td>虚其心，实其腹；弱其志，强其骨：壁厚而中空，器才成器。</td></tr>
+<tr class="odd"><td>落</td><td>常使民无知无欲，使夫智者不敢为也；为无为，则无不治。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：标尺不起，争、盗、乱便无处生根。</p>
+<h2 id="核心词">核心词｜10 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>尚</strong></td><td>尊崇、标举</td><td>不尚贤</td></tr>
+<tr class="even"><td><strong>贤</strong></td><td>才名</td><td>不把长处摆成徽章</td></tr>
+<tr class="odd"><td><strong>贵</strong></td><td>标高价</td><td>不贵难得之货</td></tr>
+<tr class="even"><td><strong>货</strong></td><td>财物</td><td>难得之货</td></tr>
+<tr class="odd"><td><strong>见</strong></td><td>读 xiàn，同现，显露</td><td>不见可欲：不摆到眼前</td></tr>
+<tr class="even"><td><strong>虚</strong></td><td>使中空</td><td>虚其心</td></tr>
+<tr class="odd"><td><strong>实</strong></td><td>使充实</td><td>实其腹</td></tr>
+<tr class="even"><td><strong>强</strong></td><td>使坚固</td><td>强其骨</td></tr>
+<tr class="odd"><td><strong>知</strong></td><td>分别比较之巧</td><td>无知：不用那套机巧</td></tr>
+<tr class="even"><td><strong>欲</strong></td><td>向外攀缘</td><td>无欲</td></tr>
+</tbody></table></div>
+<h2 id="一底层总纲三个不一个动作">一、底层总纲：三个「不」，一个动作</h2>
+<p>「尚」，是把某样东西抬到上面去；「贵」，是给它标一个高价；「见」，是把它摆到明处。三个字，三种抬举。</p>
+<p>老子连下三个「不」，不是三道禁令，是一个动作：<strong>不主动起标。</strong></p>
+<p>贤，本是人自具的禀赋；难得之货，本只是一件物件。二者本身没有高下贵贱——那是被人添上去的。一旦推崇它、标价它、展示它，就等于递给众人一把可以互相比量的尺。尺一立，攀比生；攀比生，争与盗随之；争与盗起，民心就乱了。</p>
+<p>所以老子不否贤，不否货，也不否欲。他否的是那把尺。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+不尚，不是不用贤；<br />
+是不把贤摆成一把尺。</p>
+</blockquote>
+<hr />
+<h2 id="二背景尚贤与争禄">二、背景：尚贤与争禄</h2>
+<p>「尚贤」在春秋末是显学。</p>
+<p>墨子倡「尚贤」，主张「官无常贵，民无终贱」，有能则举之，无能则下之。这在那时是极锋利的主张：它把世卿世禄的血缘特权撕开一道口子，让士人凭本事上进。</p>
+<p>孔子一脉也举贤才。《论语·子路》记仲弓问政，孔子答「举贤才」，举直错诸枉，能使枉者直。</p>
+<p>可「贤」一旦被立为选拔的标准，它就同时成了一个可争夺的位置。春秋末士人奔走列国，求仕、求禄、求一职之名；荐举之权落在卿大夫手里，被荐者要报知遇，荐人者要收名声。贤能之选，很快缠上了私恩与虚誉。</p>
+<p>「不尚贤，使民不争」不是反对能者上位，是看见：只要「贤」是一个被人评、被人争的名额，争就不可避免——争的不是事，是那个称号。</p>
+<hr />
+<h2 id="三四个锚点本章术语-1">三、四个锚点：本章术语</h2>
+<p>第二章已立「自在之有」「执取之有」，本章只加两个词，全章的分寸都在这两个词之间。</p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>术语</th>
+<th>所指</th>
+<th>落在哪一句</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>自在之有</td>
+<td>势能收敛、显成形质，中性的存在</td>
+<td>贤、难得之货，本来的样子</td>
+</tr>
+<tr class="even">
+<td>执取之有</td>
+<td>人心附加的权属与标价，把它收编进自我名相</td>
+<td>尚之、贵之、见之之后的样子</td>
+</tr>
+<tr class="odd">
+<td>本然之欲</td>
+<td>生命自带的需：食、息、安、学</td>
+<td>「实其腹」所守</td>
+</tr>
+<tr class="even">
+<td>攀缘之欲</td>
+<td>依附外标而生的求：名次、比较、压过别人</td>
+<td>「虚其心」所清</td>
+</tr>
+</tbody>
+</table></div>
+<p>要紧的是最后两行。老子只息攀缘，不除本然。这一点若读错，全章就成了禁欲；而老子从未讲过禁欲，他讲的是「实其腹」——先把肚子填饱。</p>
+<hr />
+<h2 id="四不尚贤使民不争">四、不尚贤，使民不争</h2>
+<p>「贤」本是好事。问题不在贤，在「尚」。</p>
+<p>尚贤，是把贤摆成一个台面：谁上得去，谁上不去；上去了的受尊，上不去的受轻。于是人人仰头看那个台面，比拼的不再是自己长进多少，而是自己站得比谁高。</p>
+<p>争，不是从人的劣根性里长出来的，是从这把尺里长出来的。</p>
+<p>「不贵难得之货」，同理。物本无价，价是人标的。一旦某样东西被标成「难得」，它就同时成了一个可以抢的目标——不是因为它好用，是因为它难得到。</p>
+<p>「不见可欲」，第三层：不把勾人的东西摆在明处。这一句最容易被读反，以为是叫人闭眼。其实主语不是民，是那个摆东西的人。</p>
+<p>三句合看，是一个动作的三种落点：抬举人、标价物、挑动欲。三处都不动，争、盗、乱就没有起处。</p>
+<p><strong>这里要挡一句常见的指控：这是愚民。</strong> 三句的宾语都是「标」，不是「人」。不尚贤，不是不用贤才；不贵货，不是不用财物；不见可欲，不是不许人有欲。被拿掉的只是那把尺，人还在，物还在，需也还在。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="03" data-stem="ch03b-yi-kuai-jia-pai">
+<svg viewBox="0 0 380 890" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三个「不」是一个动作：不主动起标。价牌一挂，力气都朝牌子去" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="890" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 章 · 价 牌</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一块价牌</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">不尚贤，使民不争；不贵难得之货，使民不为盗。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「尚」是把东西抬到上面去，「贵」是给它标个高价，「见」是把它摆到明处。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">三个字，三种抬举；三个「不」，是同一个动作：不主动起标。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、挂牌：三块牌挂出来，力气全朝牌子去</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="210" x2="330" y2="210" stroke="#2F2A24" stroke-width="1"/>
+<rect x="92" y="210" width="30" height="26" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="107.0" y1="236" x2="107.0" y2="248" stroke="#B9A98F" stroke-width="0.6"/>
+<rect x="95.0" y="248" width="24" height="13" fill="#EBD9CE" stroke="#A2503B" stroke-width="0.9"/>
+<text x="107.0" y="257" font-size="4.2" fill="#A2503B" text-anchor="middle">价</text>
+<rect x="168" y="210" width="36" height="20" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="186.0" y1="230" x2="186.0" y2="242" stroke="#B9A98F" stroke-width="0.6"/>
+<rect x="174.0" y="242" width="24" height="13" fill="#EBD9CE" stroke="#A2503B" stroke-width="0.9"/>
+<text x="186.0" y="251" font-size="4.2" fill="#A2503B" text-anchor="middle">价</text>
+<rect x="244" y="210" width="26" height="30" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="257.0" y1="240" x2="257.0" y2="252" stroke="#B9A98F" stroke-width="0.6"/>
+<rect x="245.0" y="252" width="24" height="13" fill="#EBD9CE" stroke="#A2503B" stroke-width="0.9"/>
+<text x="257.0" y="261" font-size="4.2" fill="#A2503B" text-anchor="middle">价</text>
+<circle cx="92" cy="334" r="3.2" fill="none" stroke="#B9A98F" stroke-width="0.7"/>
+<circle cx="186" cy="334" r="3.2" fill="none" stroke="#B9A98F" stroke-width="0.7"/>
+<circle cx="266" cy="334" r="3.2" fill="none" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="92" y1="332" x2="156" y2="230" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="186" y1="332" x2="186" y2="232" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="266" y1="332" x2="216" y2="230" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="304" y="254" font-size="8.4" fill="#A2503B" text-anchor="middle">争</text>
+<text x="190" y="364" font-size="4.5" fill="#4A5C55" text-anchor="middle">争的不是货，是牌子上的名次</text>
+<text x="190" y="400" font-size="4.5" fill="#8A7C69" text-anchor="middle">挂牌：三样货，三块价牌，三处力气都朝牌子去</text>
+<text x="24" y="428" font-size="5.2" fill="#A2503B">二、撤牌：牌子摘了，货还在，力气各回各处</text>
+<rect x="26" y="440" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="486" x2="330" y2="486" stroke="#2F2A24" stroke-width="1"/>
+<rect x="92" y="486" width="30" height="26" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="107.0" y1="512" x2="107.0" y2="520" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="95.0" y="520" width="24" height="13" fill="none" stroke="#E6D8C2" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="107.0" y="529" font-size="4.1" fill="#B9A98F" text-anchor="middle">空</text>
+<rect x="168" y="486" width="36" height="20" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="186.0" y1="506" x2="186.0" y2="514" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="174.0" y="514" width="24" height="13" fill="none" stroke="#E6D8C2" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="186.0" y="523" font-size="4.1" fill="#B9A98F" text-anchor="middle">空</text>
+<rect x="244" y="486" width="26" height="30" fill="#EFE6D4" stroke="#B9A98F" stroke-width="0.8"/>
+<line x1="257.0" y1="516" x2="257.0" y2="524" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="2 2"/>
+<rect x="245.0" y="524" width="24" height="13" fill="none" stroke="#E6D8C2" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="257.0" y="533" font-size="4.1" fill="#B9A98F" text-anchor="middle">空</text>
+<text x="322" y="480" font-size="4.2" fill="#4A5C55" text-anchor="end">牌子撤了</text>
+<circle cx="92" cy="614" r="3.2" fill="none" stroke="#B9A98F" stroke-width="0.7"/>
+<circle cx="186" cy="614" r="3.2" fill="none" stroke="#B9A98F" stroke-width="0.7"/>
+<circle cx="272" cy="614" r="3.2" fill="none" stroke="#B9A98F" stroke-width="0.7"/>
+<line x1="92" y1="610" x2="104" y2="516" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<line x1="186" y1="614" x2="184" y2="510" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<line x1="272" y1="610" x2="256" y2="516" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="190" y="640" font-size="4.5" fill="#4A5C55" text-anchor="middle">各取各自要的：本然之欲还在，攀缘之欲没了根</text>
+<text x="190" y="676" font-size="4.5" fill="#8A7C69" text-anchor="middle">撤牌：三块空位还在，只是不再挂东西</text>
+<text x="24" y="704" font-size="5.2" fill="#2F2A24">老子不否贤，不否货，也不否欲——他否的是那把尺。</text>
+<text x="24" y="720" font-size="5.2" fill="#2F2A24">尺一收，争、盗、乱三样一起没了根：不是压住了，是没处长出来。</text>
+<text x="24" y="738" font-size="5.2" fill="#4A5C55">所以三句话不是三道禁令，是一个动作：不主动起标。</text>
+<line x1="24" y1="756" x2="338" y2="756" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="764" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="780" font-size="6.0" fill="#2F2A24" text-anchor="middle">不尚，不是不用贤；</text>
+<text x="190" y="792" font-size="6.0" fill="#4A5C55" text-anchor="middle">是不把贤摆成一把尺。</text>
+<line x1="20" y1="818" x2="360" y2="818" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="832" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="848" font-size="8.4" fill="#2F2A24">不尚贤，使民不争；不贵难得之货，使民不为盗。</text>
+<text x="20" y="864" font-size="8.4" fill="#2F2A24">尚者，抬之使高也；贵者，标之使重也——三个「不」，是一个动作：不主动起标。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「四、不尚贤，使民不争」</i><b>一块价牌</b>读图一句：不尚贤，使民不争；不贵难得之货，使民不为盗。</figcaption>
+</figure>
+<h2 id="五虚其心实其腹弱其志强其骨">五、虚其心，实其腹；弱其志，强其骨</h2>
+<p>四件事，两两成对，正是杯喻的两半。</p>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>四事</th>
+<th>所治</th>
+<th>在杯上</th>
+<th>在阴阳</th>
+<th>经文对应</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>实其腹</td>
+<td>安本然之需，立生命根基</td>
+<td>杯壁之厚</td>
+<td>阴，成形</td>
+<td>有之以为利</td>
+</tr>
+<tr class="even">
+<td>强其骨</td>
+<td>立内在定力与边界</td>
+<td>杯壁之固</td>
+<td>阴，成形</td>
+<td>有之以为利</td>
+</tr>
+<tr class="odd">
+<td>虚其心</td>
+<td>清攀比、算计、外逐</td>
+<td>中空之虚</td>
+<td>阳，化气</td>
+<td>无之以为用</td>
+</tr>
+<tr class="even">
+<td>弱其志</td>
+<td>弱依附外评的妄志</td>
+<td>中空之通</td>
+<td>阳，化气</td>
+<td>无之以为用</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实其腹、强其骨</strong>，是安顿身。腹是受纳之处，骨是支撑之架：先把本然之需喂饱，把立身的边界立住。壁不厚，器不成形；根不牢，托不住任何东西。这是守住自在之有——不是守给别人看，是守着自己站得住。</p>
+<p><strong>虚其心、弱其志</strong>，是调治心。心虚，才容得下气机流转；「弱其志」弱的是那根依附外评而生的妄志，不是志向本身。志向是往哪儿走，妄志是必须比谁走得前——前者要留，后者要松。</p>
+<p>拿读书说：先把课本吃透、把底子夯实，这是实腹强骨；不把全部心思押在名次上，这是虚心弱志。名次是壁，不是用。盯着壁的人，反而沉不下心来复盘——心被那把尺占满了，没有空处留给消化。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+壁不厚，空无所托；<br />
+心不虚，气无所流。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="03" data-stem="ch03c-yi-ke-shu">
+<svg viewBox="0 0 380 854" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="虚其心是干里留空，实其腹是干壁加厚；一根往上争高的树，风一来就折" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="854" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 章 · 树</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一棵树</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">虚其心，实其腹；弱其志，强其骨。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">四句不是四个动作，是一棵树的上下两头：上头不争高，下头扎得住，中间壁厚而心空。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">「虚」不是把念头掏空，是把干心留成中空；空在，壁才用得起来。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、争高：枝往上抢，风一来断一根</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="304" x2="330" y2="304" stroke="#2F2A24" stroke-width="1"/>
+<line x1="196" y1="304" x2="196" y2="208" stroke="#2F2A24" stroke-width="1.7"/>
+<line x1="196" y1="280" x2="144" y2="246" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="196" y1="260" x2="240" y2="224" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="196" y1="242" x2="156" y2="212" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="196" y1="282" x2="240" y2="248" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="240" y1="248" x2="250" y2="242" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="3 2"/>
+<line x1="226" y1="260" x2="234" y2="250" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="238" y1="240" x2="246" y2="248" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="262" y1="301" x2="328" y2="290" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="300" y1="295" x2="312" y2="282" stroke="#A2503B" stroke-width="0.6"/>
+<text x="266" y="228" font-size="4.5" fill="#A2503B">折了</text>
+<path d="M48,200 q30,-8 58,0" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<path d="M48,209 q30,-8 58,0" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<path d="M48,218 q30,-8 58,0" fill="none" stroke="#B9A98F" stroke-width="0.6"/>
+<text x="52" y="190" font-size="4.5" fill="#8A7C69">风</text>
+<text x="190" y="360" font-size="4.5" fill="#4A5C55" text-anchor="middle">志者，往上去的那股劲：劲全使在争高上，根就浅了</text>
+<text x="190" y="376" font-size="4.5" fill="#8A7C69" text-anchor="middle">争高的树：枝细而尖，断口留在干上，断枝落在地上</text>
+<text x="24" y="404" font-size="5.2" fill="#A2503B">二、实腹虚心：干厚、心空、根深、枝低</text>
+<rect x="26" y="416" width="328" height="196" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="532" x2="330" y2="532" stroke="#2F2A24" stroke-width="1"/>
+<path d="M172,532 q-12.0,20 -24,40" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M180,532 q-6.0,20 -12,50" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M190,532 q0.0,20 0,54" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M200,532 q7.0,20 14,50" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M208,532 q14.0,20 28,40" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="168" y="444" width="46" height="88" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="179" y="452" width="24" height="80" fill="#F8F3E6" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="169" y1="456" x2="178" y2="456" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="204" y1="456" x2="213" y2="456" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="169" y1="467" x2="178" y2="467" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="204" y1="467" x2="213" y2="467" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="169" y1="478" x2="178" y2="478" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="204" y1="478" x2="213" y2="478" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="169" y1="489" x2="178" y2="489" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="204" y1="489" x2="213" y2="489" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="169" y1="500" x2="178" y2="500" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="204" y1="500" x2="213" y2="500" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="169" y1="511" x2="178" y2="511" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="204" y1="511" x2="213" y2="511" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="169" y1="522" x2="178" y2="522" stroke="#B9A98F" stroke-width="0.5"/>
+<line x1="204" y1="522" x2="213" y2="522" stroke="#B9A98F" stroke-width="0.5"/>
+<text x="191" y="492" font-size="4.6" fill="#4A5C55" text-anchor="middle">空</text>
+<line x1="214" y1="454" x2="260" y2="442" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="260" y1="442" x2="268" y2="436" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="168" y1="454" x2="122" y2="442" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="122" y1="442" x2="114" y2="436" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="214" y1="476" x2="248" y2="468" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="248" y1="468" x2="256" y2="462" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="168" y1="476" x2="134" y2="468" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="134" y1="468" x2="126" y2="462" stroke="#4A5C55" stroke-width="0.6"/>
+<text x="30" y="468" font-size="4.5" fill="#2F2A24">实其腹＝壁厚</text>
+<line x1="100" y1="470" x2="166" y2="470" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="30" y="572" font-size="4.5" fill="#2F2A24">强其骨＝根深</text>
+<line x1="100" y1="570" x2="144" y2="564" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="350" y="436" font-size="4.5" fill="#2F2A24" text-anchor="end">弱其志＝枝低</text>
+<line x1="348" y1="438" x2="266" y2="436" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="190" y="624" font-size="4.5" fill="#4A5C55" text-anchor="middle">壁厚；虚线处是干心，留着空</text>
+<text x="190" y="640" font-size="4.5" fill="#8A7C69" text-anchor="middle">实腹＝壁厚，虚心＝干心留空，强骨＝根深，弱志＝枝低</text>
+<text x="24" y="668" font-size="5.2" fill="#2F2A24">「实其腹」不是吃饱，是把壁留厚；「虚其心」不是清空念头，是把干心留成中空。</text>
+<text x="24" y="684" font-size="5.2" fill="#2F2A24">壁一厚，空就能用起来；若反把壁掏薄、把空填实，看着结实，一敲就碎。</text>
+<text x="24" y="702" font-size="5.2" fill="#4A5C55">这是第十一章「有之以为利，无之以为用」在治身上的落地。</text>
+<line x1="24" y1="720" x2="338" y2="720" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="728" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="744" font-size="6.0" fill="#2F2A24" text-anchor="middle">虚心不是空掉念头，</text>
+<text x="190" y="756" font-size="6.0" fill="#4A5C55" text-anchor="middle">是把壁留厚、把空留住。</text>
+<line x1="20" y1="782" x2="360" y2="782" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="796" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="812" font-size="8.4" fill="#2F2A24">虚其心，实其腹；弱其志，强其骨。</text>
+<text x="20" y="828" font-size="8.4" fill="#2F2A24">虚者，器中之空也；实者，壁之厚也——空在，壁才用得起来。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「五、虚其心，实其腹；弱其志，强其骨」</i><b>一棵树</b>读图一句：虚其心，实其腹；弱其志，强其骨。</figcaption>
+</figure>
+<h2 id="六常使民无知无欲">六、常使民无知无欲</h2>
+<p>这一句是全章的核心，也是全书最易被误读的一句。要分两层读。</p>
+<p><strong>第一层，文法上。</strong> 这里的「知」，指分别之知：分辨高下、比较优劣、计算得失的那套机巧；「欲」，指攀缘之欲：依附外标而生的求。息此二者，不是息掉一切知、一切欲——「实其腹」已经把本然之需留在原地了。</p>
+<p><strong>第二层，体悟上。</strong> 这一句最终指向「知无」：看见虚的那一面真正在起作用。器之用不在壁，在壁围出来的空；人之安不在标，在心里那块留白。</p>
+<p>读书的例子可以再说一遍：不再盯着「我排第几」，只查「我哪一处没吃透」，在安静的复盘里把知识嚼碎。恰恰是这个不向外比的状态，知识才真正内化；分数是它自己长出来的，不是追出来的。</p>
+<p>所以「无知无欲」不是愚钝，也不是躺平。它拿掉的是「以尺量人、以尺量己」的那套运作；学习的能力、判断的能力、长进的意愿，一样不少。</p>
+<hr />
+<h2 id="七无执连无也不抓">七、无执：连「无」也不抓</h2>
+<p>这里有一个坑，几乎人人会踩。</p>
+<p>把「向无」当成一个新的目标，执着地想要空、想要无欲——这个「想要」，本身就是攀缘之欲；这个「空」，本身就成了新的执取之有。</p>
+<p>向外抓财名是执，向内抓空无也是执。前者把壁加厚，后者把空做成一块可以抱住的石头。</p>
+<p>读书同理：强迫自己「完全不要分数、不要结果」，是另一种执；真正的状态是不被名次绑架，不是排斥成绩。前者仍在被那把尺牵着，只是换了个方向牵。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+知无，不执无；<br />
+向虚，不住虚。</p>
+</blockquote>
+<p>这一句是全章的收口，也是全书的收口之一：道的「无」不是一个可以拿到手的终点，是一路走着的方向。</p>
+<hr />
+<h2 id="八使夫智者不敢为也">八、使夫智者不敢为也</h2>
+<p>这一句常被读成压制才智。要看清「不敢为」的「为」指的是什么。</p>
+<p>指的是一件事：<strong>以智巧造标、鼓众争抢。</strong> 擅长编织价值、制造稀缺、挑动比较的人，靠的就是众人肯接他的标。众人不接，标就立不起来——他的技无所施。</p>
+<p>所以这是结果，不是手段。不是先把聪明人压下去，而是把标尺撤了，造标的人自然无从下手。</p>
+<p>「不敢」也不是不敢犯法，是无所用其巧。</p>
+<hr />
+<h2 id="九为无为则无不治">九、为无为，则无不治</h2>
+<p>到这里，「无为」可以有正面的说法了。它不是什么都不做，是三件具体的「不为」：</p>
+<p>一不造标——不抬举、不标价、不挑动；二不勾欲——不把勾人的东西摆到人眼前；三不塞通道——不拿名相把心里的空处填满。</p>
+<p>而「治」也不是统统管好。是各归其位：壁自厚，中自空，气自和，人各自长各自的那一寸。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+不从标尺上为，便是无为；<br />
+壁厚而中空，便是治。</p>
+</blockquote>
+<hr />
+<h2 id="十儒道校准-1">十、儒道校准</h2>
+<p><strong>一、儒家与墨家的尚贤，都是给出路。</strong> 打破血缘垄断，让人凭德能上进，这是那个时代最正当的努力之一，老子并未否认其功。</p>
+<p><strong>二、老子要拆的是赛道，不是选手。</strong> 不尚贤，不是不要贤能办事，是不把「贤」做成奖品挂在高处。奖品一挂，人人抬头看奖品，不看事情。</p>
+<p><strong>三、故曰「虚其心，实其腹，弱其志，强其骨」。</strong> 虚的是争名之心，实的是日用之本；弱的是向外竞逐之志，强的是自身立得住的骨。不是把人做弱，是把人从赛道上请下来。</p>
+<p>一句收束：<strong>尚贤是给一条向上的路，不尚贤是问一句：这条路为什么非得踩着别人才能上？</strong></p>
+<hr />
+<h2 id="十一避坑要点-1">十一、避坑要点</h2>
+<p><strong>境界上的三个坑</strong></p>
+<ol type="1">
+<li><strong>无为＝什么都不做。</strong> 无为是三个具体的「不为」，不是撤手。实腹强骨，样样都是实事。</li>
+<li><strong>无知无欲＝愚民、愚钝。</strong> 拿掉的是以尺量人的机巧，不是学习与判断的能力；本然之需还留在「实其腹」里。</li>
+<li><strong>虚心弱志＝让人没志气、变麻木。</strong> 弱的是依附外评的妄志；志向本身要留——虚是留白，不是空洞。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="4" type="1">
+<li><strong>实腹强骨＝纵容欲望、只求温饱。</strong> 守的是本然之需，不是放纵；放到读书上，是扎实求知，不是放弃学习。</li>
+<li><strong>知无向无＝执着求空。</strong> 把「无」抱成目标，就换了个方向被尺牵着。不逐名次，不等于排斥成绩；不执于空，才是真的冲和。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+标尺一起，争、盗、乱就有了根。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+实腹强骨是厚壁，虚心弱志是守空。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+三个「不」是撤标，不是不许人。</p>
+</blockquote>
+<h2 id="十二本章结语-1">十二、本章结语</h2>
+<p>一章读下来，其实只说了两件事：<strong>标尺不起，争无从起；壁厚而中空，人自能安。</strong></p>
+<p>前一句治世，后一句治身，其实是一句。世之所以乱，是人心里都揣着一把尺；人之所以累，是壁越加越厚，空越填越满。老子给的次序很朴素：先把自己站住，再把那把尺放下。</p>
+<p>放下了，不是什么都不追，是终于追自己该追的那一寸。</p>
+<hr />
+<h2 id="本章金句-2">本章金句</h2>
+<blockquote>
+<p>杯壁成其器，虚空发其功。</p>
+<p>世人逐有形，向外苦争从。</p>
+<p>腹骨固根本，如壁立其中；虚心留空处，冲气自流通。</p>
+<p>息彼攀缘念，知无向无宗；莫执求无相，和光入大同。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>标尺一起，争、盗、乱就有了根。</td></tr>
+<tr class="even"><td>行</td><td>今天不把谁的长处摆成徽章。</td></tr>
+<tr class="odd"><td>归</td><td>标尺不起，乱无处生。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-2">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三章｜完整版解读</p>
+<p>原文：</p>
+<p>不尚贤，使民不争；不贵难得之货，使民不为盗；不见（xiàn）可欲，使民心不乱。</p>
+<p>是以圣人之治，虚其心，实其腹；弱其志，强其骨。</p>
+<p>常使民无知无欲，使夫（fú）智者不敢为也。</p>
+<p>为无为，则无不治。</p>
+<p>延续我们一贯的认知体系：阴成形、阳化气；器物模型，杯壁为阴、中空为阳；自在之有、执取之有；本然之欲、攀缘之欲；中气冲气，和与合。</p>
+<p>世间一切事物，原本都是自在之有。贤，是人本自具足的禀赋；难得之货，只是一件物品。它们本身没有高下、贵贱的固有标签。一旦我们主动推崇、抬高、向外展示标榜，人为附加价值标尺，就转化成了执取之有。</p>
+<p>当外在树立起这些可供攀比的目标，就会勾生出攀缘之欲。人心向外追逐、比较、争抢，争、盗、民心纷乱，由此而起。</p>
+<p>老子不是否定贤才，也不是否定财物，只是不主动制造用来竞争、抢夺的诱惑。</p>
+<p>圣人的调治，对应人的身、心、灵三层，恰好契合杯子的隐喻：杯壁是有，中空是无；有提供承载的条件，无才能生出功用。二者缺一不可，但世人常常只看见杯壁，看不见虚空的价值。</p>
+<p>实其腹、强其骨，是安顿身，筑牢杯壁。</p>
+<p>身属阴，是阴成形的部分，也就是容器的杯壁，对应“有之以为利”。</p>
+<p>实其腹，是安顿生命本来的根基，满足温饱、本分的本然之欲，守住生命的基础；强其骨，是稳固内在的边界与定力，不容易被外界的诱惑牵动动摇。</p>
+<p>杯壁必须扎实，容器才能成型。根基稳住，才有承载大道的基础，这是守住自在之有。</p>
+<p>放到学习上理解，就像学生扎实掌握课本知识、夯实自身学识底子，这是学习的根基，如同杯壁，必不可少。</p>
+<p>虚其心、弱其志，是调治心，守护中空。</p>
+<p>心，就是杯子中间的虚空，是阳化气、中气流通的通道，对应“无之以为用”。</p>
+<p>虚其心，是清空攀比、算计、向外追逐的执念，不拿后天的名相、标签填满内心的虚空，给冲气留出流转的空间。虚，不是空白死寂，是保有留白。</p>
+<p>弱其志，不是消磨志向，而是弱化依附外物、外在评价而生的抓取妄志。</p>
+<p>就像学生考试：很多人读书，一心盯着名次、分数的高低，总想着要超过别人，把全部心思放在和他人比较上。名次就是那个外在的“可欲”，是有形的杯壁。一旦满心都在追逐排名，内心的虚空就被攀比的执念填满，反而容易焦虑、内耗，难以沉下心复盘、反思。</p>
+<p>多数人一生的盲点，就是目光牢牢盯住有形的杯壁，执着追逐外在的“有”，不断往内心的虚空填入执念。虚空被填满，冲气闭塞，内在的和就破碎了。</p>
+<p>常使民无知无欲，是启灵，让人看见无的大用。</p>
+<p>这一句，正是本章的核心：让人们醒悟，杯子真正发挥作用的，不是杯壁，而是中间的空间。</p>
+<p>从文法表层理解：无知、无欲，是息除攀缘分别之知、息除向外抓取之欲。不再启用用来分辨高下、制造竞争的巧智，不再生起追逐外物的攀缘之欲。生命原生的本然需求，落在“实其腹”的层面，不必去除。</p>
+<p>用考试的例子来说明：不再执着于和别人比较名次高低这个外在标尺，放下“一定要排在前面”的攀缘之欲；把重心放回自己身上，专注于审视自己哪些知识没有吃透、持续反思查漏。</p>
+<p>从体悟深处理解，这一层功夫，最终指向知无，向无上追求。</p>
+<p>跳出对有形之“有”的执着，看见虚空、虚静的价值，明白大道的本体是无，把重心回归到虚灵的一面。对应学习这件事：不再向外追逐名次这个结果，而是向内守住自省、留白的空间，在安静反思里消化知识。恰恰是这个向内沉淀、不向外攀比的状态，知识才能真正内化，最后自然而然拿到扎实的高分。</p>
+<p>这里藏着一个极易踩入的陷阱：</p>
+<p>如果把“向无追求”当成一个新的目标，执着地想要“空、想要无欲”，这个想要抵达无的心念，又会变成新的攀缘之欲、新的执取之有。向外追逐财物名望、追逐排名是执，向内紧抓“空、无欲”，同样是执。</p>
+<p>放到学习里也一样：如果刻意强迫自己“完全不要分数、不要结果”，变成另一种执念，反而无法安心学习。真正的状态，是不被名次绑架，而不是刻意排斥成绩。</p>
+<p>真正的灵层本态，是无执：知晓无的妙用，向着虚静靠拢，却不把“无”抓成一个可以得到的东西。</p>
+<p>当世人不再被可欲的幻象牵动，那些擅长编织价值、制造诱惑、鼓动大众内卷争夺的巧智之人，也不敢妄作造标。</p>
+<p>这便是无为。</p>
+<p>无为，不是什么事都不做。是不去主动制造种种攀比的标尺，不去刻意勾起追逐有形之有的欲望，不去堵塞内在冲气流通的通道。</p>
+<p>筑牢身的杯壁，护好心的虚空，安住灵的无执，内在负阴抱阳、冲气相和，万物各自归位、自然生长，就是“为无为，则无不治”。</p>
+<p>落到我们自身也是如此：</p>
+<p>我们常常不自觉盯着外在的“有”，追逐名望、财富、他人的评价，执着加厚自己的杯壁，一点点填满内心的虚空，内耗不断。</p>
+<p>老子给出的次序是：先扎根，安顿肉身本分，筑牢根基；再调心，放下向外比较的妄求；继而知无，看见虚空的大用，向着虚静前行，又不执着于空。</p>
+<p>就像求学：先扎实学好知识（实其腹、强其骨），放下和别人攀比名次的心（虚其心、弱其志），专注自我复盘与沉淀，在虚静的反思空间里消化成长，高分只是这个状态自然生出的结果，而非追逐的目标。</p>
+<p>杯壁不能没有，但功用不在杯壁；生命的根基不能丢，但生机的源头，在于虚空的冲和之气。</p>
+<p>边界提醒</p>
+<p>实腹强骨 ≠ 放纵攀缘的欲望，只守住生命本然的需求；放到学习上，就是扎实求知，不是放弃学习；</p>
+<p>虚其心 ≠ 麻木空洞，是保留冲气流转的留白；不是不学不考，而是放下攀比的焦虑；</p>
+<p>无知无欲 ≠ 愚钝躺平，是不困在有形的“有”之中，无为而无不为；不追逐名次，不代表放弃精进；</p>
+<p>知无向无 ≠ 执着求无，不住空相，才是真的冲和。</p>
+<p>收束金句</p>
+<p>杯壁成其器，虚空发其功；</p>
+<p>世人逐有形，向外苦争从。</p>
+<p>腹骨固根本，如壁立其中；</p>
+<p>虚心留空处，冲气自流通。</p>
+<p>息彼攀缘念，知无向无宗；</p>
+<p>莫执求无相，和光入大同。</p>
+<p>你根据这个，补充你的第三章内容版本，按照你的来</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕内证：参本书第二章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

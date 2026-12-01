@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三十三章｜自知者明</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch32.html" data-next="ch34.html"><h1 id="第三十三章自知者明">第三十三章｜自知者明</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第六章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+知人者智，自知者明。
+</p>
+<p align="center">
+胜人者有力，自胜者强。
+</p>
+<p align="center">
+知足者富，强行者有志。
+</p>
+<p align="center">
+不失其所者久，死而不亡者寿。
+</p>
+<hr />
+<h2 id="本章导读-32">本章导读</h2>
+<p>前面四章，一路从外往里收：<br />
+天下不可强为（第二十九章），兵不可恃（第三十、三十一章），名立起来要知止（第三十二章）。</p>
+<p>收到这里，外物已经收干净了。<strong>再往里一步，只剩一个人——你自己。</strong></p>
+<p>于是本章换了一套尺子，量的是修持本身：</p>
+<p><strong>知人／自知，胜人／自胜，知足／强行，不失其所／死而不亡。</strong></p>
+<p>八句话，四对。<strong>每一对的前一半，都是世人正在追的；后一半，才是老子要的。</strong></p>
+<p>而这四对的分别，说到底只有一条轴：<strong>向外求合，还是向内守和。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>四对尺子全换了朝向：知人→自知，胜人→自胜，外求→内守；死而不亡者寿。</p>
+<h2 id="本章原文-32">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+知人者智，自知者明。胜人者有力，自胜者强。知足者富，强行者有志。不失其所者久，死而不亡者寿。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：知人者智也，自知者明也。胜人者有力也，自胜者强也。知足者富也，强行者有志也。不失其所者久也，死而不亡者寿也。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书四「也」字句末俱存，是先秦判断句的常式，通行本省之。「智」，《说文》「识词也」——识别而能名之。「明」，《说文》「照也」，从月从囧，本义是光照。「力」，《说文》「筋也，象人筋之形」。「强」，古字作「彊」，《说文》「弓有力也」。「富」，《说文》「备也」——备者，该有的都有了。「足」，《说文》「人之足也」，引申为够。「强」读 qiǎng 者，勉力也；「强行」两读并存，说见第七节。「所」，借为处所、位。「亡」，《说文》「逃也」——不是死，是溜走。「寿」，《说文》「久也」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>知人者智，自知者明；胜人者有力，自胜者强。</td></tr>
+<tr class="even"><td>用</td><td>知足者富，强行者有志；不失其所者久。</td></tr>
+<tr class="odd"><td>落</td><td>死而不亡者寿。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：四对的前一半是世人正在追的，后一半才是老子要的；轴只有一条：向外求合，还是向内守和。</p>
+<h2 id="核心词">核心词｜8 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>智</strong></td><td>知人之能</td><td>知人者智</td></tr>
+<tr class="even"><td><strong>明</strong></td><td>自照</td><td>自知者明</td></tr>
+<tr class="odd"><td><strong>力</strong></td><td>胜人之力</td><td>胜人者有力</td></tr>
+<tr class="even"><td><strong>强</strong></td><td>自胜</td><td>自胜者强</td></tr>
+<tr class="odd"><td><strong>富</strong></td><td>知足</td><td>知足者富</td></tr>
+<tr class="even"><td><strong>志</strong></td><td>强行</td><td>强行者有志</td></tr>
+<tr class="odd"><td><strong>所</strong></td><td>所守之处</td><td>不失其所者久</td></tr>
+<tr class="even"><td><strong>寿</strong></td><td>久存</td><td>死而不亡者寿</td></tr>
+</tbody></table></div>
+<h2 id="一位置治理收完了只剩自己">一、位置：治理收完了，只剩自己</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>收的是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第二十九至三十二章</td>
+<td>天下、兵、名——身外的三样</td>
+</tr>
+<tr class="even">
+<td>本章</td>
+<td>那个想去动它们的人</td>
+</tr>
+</tbody>
+</table></div>
+<p>前四章立的戒律，全部是对外的：不可强为、不可恃兵、不可执名。</p>
+<p>本章不立新戒，它做的是另一件事：<strong>回头看看，是谁老想动。</strong></p>
+<p>因为戒律管得住手，管不住心。<strong>一个人把天下、兵、名都放下了，还可以在茶桌上胜过一个人，在谈话里压住一个人，在心里给所有人打分。</strong></p>
+<p><strong>外物易放，那个「我要赢」最难放。</strong></p>
+<p>一句分辨：<strong>前面收的是事，这一章收的是那个做事的人。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一个推崇知人胜人的时代">二、本章依托的社会背景：一个推崇「知人」「胜人」的时代</h2>
+<p>这一章的四对，每一对都在对着当时的显学说话。</p>
+<p><strong>一、「知人」是当时最高的本事之一。</strong></p>
+<p>《尚书·皋陶谟》有「知人则哲，能官人」——<strong>能看透人，才叫明智；能看透人，才配用人。</strong></p>
+<p>《论语·颜渊》记樊迟问知，孔子答两个字：「知人。」</p>
+<p><strong>在一个靠荐举、靠门客、靠察举上升的时代，「知人」不是修养，是饭碗。</strong> 谁的眼力准，谁就能组起一支人。</p>
+<p><strong>二、「胜人」是硬通货。</strong></p>
+<p>春秋尚功，战胜则记功、受爵、显名（见第三十章第二节）。<strong>力气、胆气、能压得住人，是可以换位子的。</strong></p>
+<p><strong>三、于是「智」与「力」被抬成了德。</strong></p>
+<p>一个人被称赞，多半赞这两样：<strong>眼光准、手段硬。</strong></p>
+<p>老子的做法，不是把这两样贬成废物，是<strong>换一把尺子量</strong>：</p>
+<p><strong>你们量的都是「对别人有多行」，我量的是「对自己有多行」。</strong></p>
+<hr />
+<h2 id="三四对八句一条轴的推演">三、四对八句：一条轴的推演</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>轴</th>
+<th>世人追的</th>
+<th>老子要的</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>看</td>
+<td>知人（智）</td>
+<td>自知（明）</td>
+</tr>
+<tr class="even">
+<td>力</td>
+<td>胜人（有力）</td>
+<td>自胜（强）</td>
+</tr>
+<tr class="odd">
+<td>够</td>
+<td>知足（富）</td>
+<td>强行（有志）</td>
+</tr>
+<tr class="even">
+<td>久</td>
+<td>不失其所（久）</td>
+<td>死而不亡（寿）</td>
+</tr>
+</tbody>
+</table></div>
+<p>这条轴不是随便排的：<strong>看 → 力 → 够 → 久</strong>。从眼睛出发（看谁），走到力气（比谁），走到够不够（要多少），最后落在时间（能多久）。每一格的后一半，方向都反过来——<strong>向外看改成向内照，向外比改成向内胜，向外要多改成向内守够，向外抓位改成守住位。</strong></p>
+<p><strong>四对的后一半，全都指向同一个方向：向内、向稳、向久。</strong></p>
+<p>而全章只有一句是「不」字开头的——「不失其所」。<strong>八句里唯一的否定，用来护住那个「位」。</strong> 这一个字的位置，很值得注意。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="33" data-stem="ch33b-si-ge-yi-zhou">
+<svg viewBox="0 0 380 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="看、力、够、久：每一格的后一半，方向都反过来了" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="512" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 三 章 · 其 二</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">四 格 一 轴</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知人者智，自知者明。胜人者有力，自胜者强。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">四对不是随便排的：看 → 力 → 够 → 久，从眼睛出发，最后落在时间。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459" text-anchor="middle">每一格的后一半，方向都反过来：向内、向稳、向久。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、一条轴：四格由外转内</text>
+<rect x="26" y="164" width="328" height="226" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="186" y="180" width="8" height="176" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="174" y1="220" x2="206" y2="220" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="174" y1="260" x2="206" y2="260" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="174" y1="300" x2="206" y2="300" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="190" y="202" font-size="5.2" fill="#2F2A24" text-anchor="middle">看</text>
+<line x1="152" y1="200" x2="122" y2="200" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="137" y="196" font-size="3.6" fill="#A2503B" text-anchor="middle">外</text>
+<text x="110" y="201" font-size="5.0" fill="#A2503B" text-anchor="end">知人 · 智</text>
+<text x="110" y="212" font-size="3.7" fill="#8A7C69" text-anchor="end">拿词去量人</text>
+<line x1="244" y1="200" x2="204" y2="200" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="224" y="196" font-size="3.6" fill="#4A5C55" text-anchor="middle">内</text>
+<text x="252" y="201" font-size="5.0" fill="#4A5C55">自知 · 明</text>
+<text x="252" y="212" font-size="3.7" fill="#8A7C69">灯照到自己</text>
+<text x="190" y="242" font-size="5.2" fill="#2F2A24" text-anchor="middle">力</text>
+<line x1="152" y1="240" x2="122" y2="240" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="137" y="236" font-size="3.6" fill="#A2503B" text-anchor="middle">外</text>
+<text x="110" y="241" font-size="5.0" fill="#A2503B" text-anchor="end">胜人 · 有力</text>
+<text x="110" y="252" font-size="3.7" fill="#8A7C69" text-anchor="end">筋：用一次少一分</text>
+<line x1="244" y1="240" x2="204" y2="240" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="224" y="236" font-size="3.6" fill="#4A5C55" text-anchor="middle">内</text>
+<text x="252" y="241" font-size="5.0" fill="#4A5C55">自胜 · 强</text>
+<text x="252" y="252" font-size="3.7" fill="#8A7C69">弓：能张能弛</text>
+<text x="190" y="282" font-size="5.2" fill="#2F2A24" text-anchor="middle">够</text>
+<line x1="152" y1="280" x2="122" y2="280" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="137" y="276" font-size="3.6" fill="#A2503B" text-anchor="middle">外</text>
+<text x="110" y="281" font-size="5.0" fill="#A2503B" text-anchor="end">要多</text>
+<text x="110" y="292" font-size="3.7" fill="#8A7C69" text-anchor="end">单子自己开的</text>
+<line x1="244" y1="280" x2="204" y2="280" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="224" y="276" font-size="3.6" fill="#4A5C55" text-anchor="middle">内</text>
+<text x="252" y="281" font-size="5.0" fill="#4A5C55">守够 · 富</text>
+<text x="252" y="292" font-size="3.7" fill="#8A7C69">该有的都有了</text>
+<text x="190" y="322" font-size="5.2" fill="#2F2A24" text-anchor="middle">久</text>
+<line x1="152" y1="320" x2="122" y2="320" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="137" y="316" font-size="3.6" fill="#A2503B" text-anchor="middle">外</text>
+<text x="110" y="321" font-size="5.0" fill="#A2503B" text-anchor="end">抓位</text>
+<text x="110" y="332" font-size="3.7" fill="#8A7C69" text-anchor="end">靠名、势、赢</text>
+<line x1="244" y1="320" x2="204" y2="320" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="224" y="316" font-size="3.6" fill="#4A5C55" text-anchor="middle">内</text>
+<text x="252" y="321" font-size="5.0" fill="#4A5C55">守位 · 久</text>
+<text x="252" y="332" font-size="3.7" fill="#8A7C69">站在自己的地上</text>
+<rect x="164" y="356" width="52" height="14" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="190" cy="354" rx="4" ry="1.6" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="226" y="353" width="16" height="16" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.8"/>
+<text x="234" y="365" font-size="5.6" fill="#A2503B" text-anchor="middle">不</text>
+<text x="248" y="360" font-size="3.6" fill="#A2503B">八句里唯一的「不」</text>
+<text x="248" y="371" font-size="3.6" fill="#8A7C69">用来护住这块基</text>
+<text x="152" y="364" font-size="3.8" fill="#2F2A24" text-anchor="middle">其所</text>
+<line x1="160" y1="362" x2="164" y2="361" stroke="#DCCBB0" stroke-width="0.5"/>
+<text x="190" y="384" font-size="3.9" fill="#6E6459" text-anchor="middle">「其所」不是官职，是你与道相连的那块地；八个句子里只有它带「不」。</text>
+<line x1="24" y1="402" x2="356" y2="402" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="410" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="426" font-size="5.0" fill="#2F2A24" text-anchor="middle">看得清一格一格，才守得住最后那一下：不越出去。</text>
+<text x="190" y="439" font-size="4.6" fill="#4A5C55" text-anchor="middle">向外抓位，改成守住位——那个「不」，就用在最末一格。</text>
+<line x1="20" y1="456" x2="360" y2="456" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="470" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="486" font-size="8.4" fill="#2F2A24">知止是给名划界，知足是给欲划界；两个界，一条线。</text>
+</svg>
+<figcaption><i>义理图 2／6 · 承「三、四对八句：一条轴的推演」</i><b>四格一轴</b>读图一句：知止是给名划界，知足是给欲划界；两个界，一条线。</figcaption>
+</figure>
+<h2 id="四智与明能说清与被照亮">四、智与明：能说清，与被照亮</h2>
+<p>先看这两个字的本相。</p>
+<p>「智」，《说文》「识词也」——<strong>识别，并且能把它说出来。</strong></p>
+<p>这个训极准：智带着一个「词」。<strong>它离开名就无法工作</strong>——你要认出这是好人坏人、能人庸人，先得有一批词在心里备着。</p>
+<p>所以智的本质是<strong>分辨</strong>，是第二十八章「式」、第三十二章「名」在人身上的落地：<strong>它靠标签运转。</strong></p>
+<p>再看「明」，《说文》「照也」，从月从囧——<strong>本义是光照。</strong></p>
+<p><strong>明不是想通的，是被照亮的。</strong></p>
+<p>一字之差，方向全反：智是我拿灯去照别人，明是<strong>灯照到了我自己</strong>。</p>
+<p>而「自知」之所以难，正在这里：<strong>照别人有好处，照自己没有。</strong></p>
+<p>照别人，你能换来判断、换来先手、换来一句「他看得真准」。<br />
+照自己，你只会看见一件不太体面的事：<strong>我想赢。</strong></p>
+<p>一句分辨：<strong>智是识词，明是照见；智越用越熟，明越照越静。</strong></p>
+<p><strong>附一层：全书有三个「明」。</strong></p>
+<p>第十六章「知常曰明」——向内照，照见恒常。<br />
+第二十七章「是谓袭明」——向上承，明是从道那里接来的。<br />
+本章「自知者明」——向自照，照的是自己那点执念。</p>
+<p><strong>一个向内，一个向上，一个向自。三个「明」合起来，才是全书那个「明」字的全幅。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="33" data-stem="ch33a-jia-yu-qi">
+<svg viewBox="0 0 380 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三样大的都收进匣里了，这一小枚还在手里" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="600" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 三 章</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">匣 与 棋</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知人者智，自知者明。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">前三章收的是天下、兵、名；这一章收的是那个想去动它们的人。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459" text-anchor="middle">戒律管得住手，管不住心：外物易放，那个「我要赢」最难放。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、三样大的：都收进匣里，盖子合上了</text>
+<rect x="26" y="164" width="328" height="130" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="44" y="202" width="84" height="58" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="39" y="194" width="94" height="9" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="77" y="187" width="18" height="7" rx="2" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="86" y="230" font-size="6.0" fill="#2F2A24" text-anchor="middle">天下</text>
+<text x="86" y="242" font-size="3.5" fill="#8A7C69" text-anchor="middle">印</text>
+<rect x="68" y="250" width="36" height="10" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="86" y="258" font-size="3.5" fill="#A2503B" text-anchor="middle">已放</text>
+<line x1="52" y1="260" x2="120" y2="260" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="138" y="202" width="84" height="58" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="133" y="194" width="94" height="9" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="171" y="187" width="18" height="7" rx="2" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="180" y="230" font-size="6.0" fill="#2F2A24" text-anchor="middle">兵</text>
+<text x="180" y="242" font-size="3.5" fill="#8A7C69" text-anchor="middle">剑</text>
+<rect x="162" y="250" width="36" height="10" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="180" y="258" font-size="3.5" fill="#A2503B" text-anchor="middle">已放</text>
+<line x1="146" y1="260" x2="214" y2="260" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="232" y="202" width="84" height="58" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="227" y="194" width="94" height="9" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="265" y="187" width="18" height="7" rx="2" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="274" y="230" font-size="6.0" fill="#2F2A24" text-anchor="middle">名</text>
+<text x="274" y="242" font-size="3.5" fill="#8A7C69" text-anchor="middle">牌</text>
+<rect x="256" y="250" width="36" height="10" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="274" y="258" font-size="3.5" fill="#A2503B" text-anchor="middle">已放</text>
+<line x1="240" y1="260" x2="308" y2="260" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="190" y="278" font-size="4.5" fill="#2F2A24" text-anchor="middle">天下、兵、名——三样大的，都收起来了。</text>
+<text x="24" y="312" font-size="5.1" fill="#A2503B">二、一小枚：收了半天，还在手里</text>
+<rect x="26" y="324" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="40" y1="456" x2="340" y2="456" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="140" y="408" width="190" height="7" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="154" y1="415" x2="154" y2="456" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="316" y1="415" x2="316" y2="456" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="158" y="376" width="150" height="31" fill="#F4EEDF" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="158" y1="382.2" x2="308" y2="382.2" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="158" y1="388.4" x2="308" y2="388.4" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="158" y1="394.6" x2="308" y2="394.6" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="158" y1="400.8" x2="308" y2="400.8" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="179.4" y1="376" x2="179.4" y2="407" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="200.8" y1="376" x2="200.8" y2="407" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="222.2" y1="376" x2="222.2" y2="407" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="243.6" y1="376" x2="243.6" y2="407" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="265.0" y1="376" x2="265.0" y2="407" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="286.4" y1="376" x2="286.4" y2="407" stroke="#E6D8C2" stroke-width="0.5"/>
+<circle cx="180" cy="390" r="3.4" fill="#4A4A46" stroke="none"/>
+<circle cx="232" cy="399" r="3.4" fill="#4A4A46" stroke="none"/>
+<circle cx="268" cy="384" r="3.4" fill="#4A4A46" stroke="none"/>
+<circle cx="296" cy="394" r="3.4" fill="#4A4A46" stroke="none"/>
+<ellipse cx="96" cy="452" rx="20" ry="3.6" fill="#EDE3CE" stroke="#DCCBB0" stroke-width="0.6"/>
+<circle cx="96" cy="420" r="6.2" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="96" y1="426" x2="98" y2="442" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="84" y="442" width="26" height="7" rx="3.2" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M98,430 Q116,420 128,412" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="90" y1="432" x2="86" y2="444" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="133" cy="409" r="4.6" fill="#4A4A46" stroke="none"/>
+<line x1="140" y1="412" x2="176" y2="390" stroke="#DCCBB0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="233" y="366" font-size="4.0" fill="#8A7C69" text-anchor="middle">悬着，不落</text>
+<text x="233" y="442" font-size="4.2" fill="#A2503B" text-anchor="middle">手里这一枚，写的是「我要赢」</text>
+<rect x="20" y="486" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="504" font-size="5.6" fill="#2F2A24" text-anchor="middle">外物易放，那个「我要赢」最难放。</text>
+<text x="190" y="518" font-size="4.6" fill="#4A5C55" text-anchor="middle">前面收的是事，这一章收的是那个做事的人。</text>
+<line x1="20" y1="544" x2="360" y2="544" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="558" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="574" font-size="8.4" fill="#2F2A24">外面守得住，是因为里面先不争了。</text>
+</svg>
+<figcaption><i>义理图 1／6 · 承「四、智与明：能说清，与被照亮」</i><b>匣与棋</b>读图一句：外面守得住，是因为里面先不争了。</figcaption>
+</figure>
+
+<figure class="yili-fig" data-ch="33" data-stem="ch33c-ci-pai-yu-deng">
+<svg viewBox="0 0 380 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="智是拿一叠词往别人身上挂，明是灯照见自己手里也有一叠" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="656" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 三 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">词 牌 与 灯</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知人者智，自知者明。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">「智」，《说文》「识词也」——识别，并且能把它说出来；它离开名就无法工作。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459" text-anchor="middle">「明」，《说文》「照也」——本义是光照。明不是想通的，是被照亮的。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、智：一叠词牌，往别人身上挂</text>
+<rect x="26" y="164" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="40" y1="290" x2="340" y2="290" stroke="#2F2A24" stroke-width="0.9"/>
+<polygon points="106,246 250,214 250,282" fill="#F6EFDC" stroke="#D9C9A8" stroke-width="0.6" opacity="0.8"/>
+<circle cx="68" cy="234" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="68" y1="240" x2="68" y2="264" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="68" y1="264" x2="60" y2="290" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="68" y1="264" x2="76" y2="290" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="68" y1="246" x2="92" y2="248" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="98" cy="246" rx="7" ry="2.6" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M98,244 q-3,-6 0,-9 q3,3 0,9" fill="#A2503B" stroke="none" opacity="0.9"/>
+<line x1="98" y1="248.6" x2="98" y2="252" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="68" y1="248" x2="58" y2="258" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="44" y="256" width="22" height="7" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="46" y="251" width="20" height="6" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.5"/>
+<rect x="48" y="247" width="18" height="5" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.5"/>
+<text x="32" y="274" font-size="3.6" fill="#A2503B">一叠词</text>
+<text x="68" y="304" font-size="4.0" fill="#8A7C69" text-anchor="middle">自己</text>
+<circle cx="246" cy="234" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="246" y1="240" x2="246" y2="264" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="246" y1="264" x2="238" y2="290" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="246" y1="264" x2="254" y2="290" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="232" y="244" width="26" height="11" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="245" y="252" font-size="3.8" fill="#A2503B" text-anchor="middle">善</text>
+<rect x="232" y="259" width="26" height="11" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="245" y="267" font-size="3.8" fill="#A2503B" text-anchor="middle">能</text>
+<rect x="232" y="274" width="26" height="11" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.6"/>
+<text x="245" y="282" font-size="3.8" fill="#A2503B" text-anchor="middle">庸</text>
+<text x="246" y="304" font-size="4.0" fill="#8A7C69" text-anchor="middle">人</text>
+<text x="190" y="330" font-size="4.5" fill="#2F2A24" text-anchor="middle">智先有词，才认得出——它离开名就没法工作。</text>
+<text x="24" y="354" font-size="5.1" fill="#A2503B">二、明：灯转过来，照见自己手里也有一叠</text>
+<rect x="26" y="366" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="40" y1="492" x2="340" y2="492" stroke="#2F2A24" stroke-width="0.9"/>
+<polygon points="212,434 146,466 232,490" fill="#F6EFDC" stroke="#D9C9A8" stroke-width="0.6" opacity="0.8"/>
+<circle cx="190" cy="436" r="5.6" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="190" y1="442" x2="190" y2="466" stroke="#4A5C55" stroke-width="1.2"/>
+<line x1="190" y1="466" x2="182" y2="492" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="190" y1="466" x2="198" y2="492" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="190" y1="446" x2="206" y2="438" stroke="#4A5C55" stroke-width="1.0"/>
+<ellipse cx="212" cy="434" rx="7" ry="2.6" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M212,432 q-3,-6 0,-9 q3,3 0,9" fill="#A2503B" stroke="none" opacity="0.9"/>
+<line x1="212" y1="436.6" x2="212" y2="440" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="190" y="506" font-size="4.0" fill="#8A7C69" text-anchor="middle">自己</text>
+<rect x="150" y="460" width="34" height="13" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.7"/>
+<text x="167" y="469" font-size="3.8" fill="#A2503B" text-anchor="middle">我要赢</text>
+<text x="54" y="462" font-size="3.6" fill="#8A7C69">手里那一叠里，最上面一张</text>
+<line x1="106" y1="466" x2="146" y2="464" stroke="#DCCBB0" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text x="240" y="422" font-size="4.0" fill="#8A7C69">照别人，</text>
+<text x="240" y="432" font-size="3.8" fill="#8A7C69">换来判断、先手、</text>
+<text x="240" y="442" font-size="3.8" fill="#8A7C69">一句「他看得真准」</text>
+<text x="240" y="456" font-size="4.0" fill="#A2503B">照自己，</text>
+<text x="240" y="466" font-size="3.8" fill="#A2503B">只照见一件</text>
+<text x="240" y="476" font-size="3.8" fill="#A2503B">不太体面的事</text>
+<text x="190" y="532" font-size="4.5" fill="#2F2A24" text-anchor="middle">同一盏灯，转过来；同一叠词，压在自己手上。</text>
+<line x1="24" y1="546" x2="356" y2="546" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="554" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="570" font-size="5.6" fill="#2F2A24" text-anchor="middle">智是识词，明是照见。</text>
+<text x="190" y="583" font-size="4.6" fill="#4A5C55" text-anchor="middle">一个拿词去量人，一个把灯照到自己手上。</text>
+<line x1="20" y1="600" x2="360" y2="600" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="614" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="630" font-size="8.4" fill="#2F2A24">智是识词，明是照见；智越用越熟，明越照越静。</text>
+</svg>
+<figcaption><i>义理图 3／6 · 承「四、智与明：能说清，与被照亮」</i><b>词牌与灯</b>读图一句：智是识词，明是照见；智越用越熟，明越照越静。</figcaption>
+</figure>
+<h2 id="五力与强筋与弓">五、「力」与「强」：筋与弓</h2>
+<p>「力」，《说文》「筋也，象人筋之形」——<strong>力是筋的事。</strong></p>
+<p>筋的力气有个特点：<strong>用一次，少一分。</strong> 二十岁能扛二百斤，四十岁扛不动。它是储备，是会被用完的东西。</p>
+<p>「强」，古字作「彊」，《说文》「弓有力也」（见第三十章）。</p>
+<p>弓的有力，与筋的有力完全不同：<strong>弓的本事在能张能弛。</strong> 张满了不放，弦会疲；放了再张，弓还是那张弓。</p>
+<p><strong>所以「胜人者有力」，说的是筋：一次性的、耗损的、越用越少的。</strong><br />
+<strong>「自胜者强」，说的是弓：可持续的、能收能放的、越练越熟的。</strong></p>
+<p>第三十章那句「拉满的弓，不能久张」，在这里回了一次声：</p>
+<p><strong>向外压人的力量，永远是拉满的状态——因为你一松，对方就回来了。</strong><br />
+<strong>而向内降服的力量，是可以松的：松了，它还在。</strong></p>
+<p>一句分辨：<strong>力是筋，越使越少；强是弓，能张能弛。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="33" data-stem="ch33d-jin-yu-gong">
+<svg viewBox="0 0 380 666" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="筋是用一次少一分，弓是松了还在" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="666" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 三 章 · 其 四</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">筋 与 弓</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">胜人者有力，自胜者强。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">「力」，《说文》「筋也，象人筋之形」——力是筋的事，用一次少一分。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459" text-anchor="middle">「强」，古字作「彊」，《说文》「弓有力也」——弓的本事在能张能弛。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、力是筋：一次一次地使，一次一次地少</text>
+<rect x="26" y="164" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<ellipse cx="52" cy="226" rx="4.4" ry="3.4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="106" cy="226" rx="4.4" ry="3.4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="55" y1="223.2" x2="103" y2="223.2" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="55" y1="226.0" x2="103" y2="226.0" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="55" y1="228.76666666666668" x2="103" y2="228.76666666666668" stroke="#A2503B" stroke-width="1.0"/>
+<text x="81" y="246" font-size="4.6" fill="#2F2A24" text-anchor="middle">满</text>
+<ellipse cx="152" cy="226" rx="4.4" ry="3.4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="206" cy="226" rx="4.4" ry="3.4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="155" y1="224.6" x2="203" y2="224.6" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="155" y1="227.4" x2="203" y2="227.4" stroke="#A2503B" stroke-width="1.0"/>
+<text x="181" y="246" font-size="4.6" fill="#2F2A24" text-anchor="middle">半</text>
+<ellipse cx="252" cy="226" rx="4.4" ry="3.4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="306" cy="226" rx="4.4" ry="3.4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="255" y1="226.0" x2="303" y2="226.0" stroke="#A2503B" stroke-width="1.0"/>
+<text x="281" y="246" font-size="4.6" fill="#2F2A24" text-anchor="middle">只剩一线</text>
+<line x1="110" y1="226" x2="146" y2="226" stroke="#DCCBB0" stroke-width="0.8" marker-end="url(#arr)"/>
+<line x1="210" y1="226" x2="246" y2="226" stroke="#DCCBB0" stroke-width="0.8" marker-end="url(#arr)"/>
+<text x="190" y="270" font-size="4.2" fill="#6E6459" text-anchor="middle">二十岁扛二百斤 → 四十岁扛不动</text>
+<text x="190" y="284" font-size="4.2" fill="#2F2A24" text-anchor="middle">它是储备，是会被用完的东西。</text>
+<text x="190" y="330" font-size="4.5" fill="#8A7C69" text-anchor="middle">胜人者用力，力的账本只会往下走。</text>
+<text x="24" y="354" font-size="5.1" fill="#A2503B">二、强是弓：弓臂一寸没动，只有弦来回</text>
+<rect x="26" y="366" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<path d="M196,386 Q164,436 196,486" fill="none" stroke="#2F2A24" stroke-width="2.8"/>
+<line x1="196" y1="386" x2="188" y2="381" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="196" y1="486" x2="188" y2="491" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M196,386 L246,436 L196,486" fill="none" stroke="#A2503B" stroke-width="1.8"/>
+<line x1="196" y1="386" x2="196" y2="486" stroke="#7E8F86" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="242" y1="440" x2="214" y2="440" stroke="#8A7C69" stroke-width="0.9" marker-end="url(#arr)"/>
+<line x1="214" y1="422" x2="242" y2="422" stroke="#8A7C69" stroke-width="0.9" marker-end="url(#arr)"/>
+<text x="176" y="402" font-size="4.0" fill="#2F2A24" text-anchor="end">弓臂：一寸没动</text>
+<text x="176" y="414" font-size="3.8" fill="#8A7C69" text-anchor="end">只有弦来回</text>
+<text x="254" y="432" font-size="3.8" fill="#A2503B">实线：张满</text>
+<text x="254" y="446" font-size="3.8" fill="#7E8F86">虚线：弦回弭</text>
+<text x="190" y="502" font-size="4.2" fill="#2F2A24" text-anchor="middle">张满了不放，弦会疲；放了再张，弓还是那张弓。</text>
+<text x="190" y="532" font-size="4.5" fill="#8A7C69" text-anchor="middle">向外压人的力量永远是拉满的；向内降服的力量，是可以松的。</text>
+<line x1="24" y1="556" x2="356" y2="556" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="564" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="580" font-size="5.6" fill="#2F2A24" text-anchor="middle">力是筋，越使越少；强是弓，能张能弛。</text>
+<text x="190" y="593" font-size="4.6" fill="#4A5C55" text-anchor="middle">松了它还在，那才是强。</text>
+<line x1="20" y1="610" x2="360" y2="610" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="624" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="640" font-size="8.4" fill="#2F2A24">力是筋，越使越少；强是弓，能张能弛。</text>
+</svg>
+<figcaption><i>义理图 4／6 · 承「五、「力」与「强」：筋与弓」</i><b>筋与弓</b>读图一句：力是筋，越使越少；强是弓，能张能弛。</figcaption>
+</figure>
+<h2 id="六知足者富富是备">六、知足者富：富是「备」</h2>
+<p>「富」，《说文》「备也」——<strong>该有的都有了，就叫富。</strong></p>
+<p>这个本义一出来，「知足者富」这句立刻从道德劝告变成了事实判断：</p>
+<p><strong>富不是「多」，是「齐」。</strong></p>
+<p>你觉得缺，不是东西少，是「该有的」这张单子太长。<strong>单子是自己开的。</strong></p>
+<p>再看「足」，《说文》「人之足也」——<strong>足，本来是脚。</strong></p>
+<p>引申为「够」，是因为<strong>脚站住了，就不再往前挪</strong>。</p>
+<p>所以「知足」这两个字，字面上是<strong>知道脚踩在哪儿，到这儿为止</strong>。</p>
+<p>这与第三十二章「知止」正是同一件事的两面：</p>
+<p><strong>知止，是对外：制度名分到哪儿为止。</strong><br />
+<strong>知足，是对内：欲望执念到哪儿为止。</strong></p>
+<p>一句分辨：<strong>知止是给名划界，知足是给欲划界；两个界，一条线。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="33" data-stem="ch33e-dan-zi">
+<svg viewBox="0 0 380 654" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="缺不是东西少，是那张「该有的」单子太长" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="654" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 三 章 · 其 五（补图）</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一 张 单 子</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知足者富，强行者有志。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">「富」，《说文》「备也」——该有的都有了，就叫富：富不是多，是齐。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459" text-anchor="middle">「足」，《说文》「人之足也」——脚站住了，就不再往前挪。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、缺：单子太长；备：该有的齐了</text>
+<rect x="26" y="164" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="190" y1="174" x2="190" y2="322" stroke="#E6D8C2" stroke-width="0.6"/>
+<text x="108" y="186" font-size="5.2" fill="#A2503B" text-anchor="middle">缺</text>
+<text x="108" y="198" font-size="3.8" fill="#8A7C69" text-anchor="middle">单子上的名目还在加</text>
+<circle cx="58" cy="240" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="58" y1="246" x2="58" y2="270" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="58" y1="270" x2="50" y2="296" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="58" y1="270" x2="66" y2="296" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="58" y1="248" x2="80" y2="240" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="82" y="218" width="34" height="78" fill="#FBF2E9" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="86" y1="224" x2="111" y2="224" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<line x1="86" y1="233" x2="111" y2="233" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<line x1="86" y1="242" x2="111" y2="242" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<line x1="86" y1="251" x2="111" y2="251" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<line x1="86" y1="260" x2="111" y2="260" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<line x1="86" y1="269" x2="111" y2="269" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<line x1="86" y1="278" x2="111" y2="278" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<line x1="86" y1="287" x2="111" y2="287" stroke="#A2503B" stroke-width="0.5" opacity="0.8"/>
+<rect x="126" y="242" width="44" height="54" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="126" y1="260" x2="170" y2="260" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="126" y1="278" x2="170" y2="278" stroke="#DCCBB0" stroke-width="0.7"/>
+<rect x="132" y="246" width="14" height="10" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="150" y="264" width="14" height="10" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="148" y="312" font-size="3.5" fill="#8A7C69" text-anchor="middle">第三格空着</text>
+<text x="108" y="320" font-size="4.0" fill="#2F2A24" text-anchor="middle">缺，不是因为东西少</text>
+<text x="272" y="186" font-size="5.2" fill="#4A5C55" text-anchor="middle">备</text>
+<text x="272" y="198" font-size="3.8" fill="#8A7C69" text-anchor="middle">单子短，柜子齐，脚站住</text>
+<rect x="212" y="242" width="44" height="54" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="212" y1="260" x2="256" y2="260" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="212" y1="278" x2="256" y2="278" stroke="#DCCBB0" stroke-width="0.7"/>
+<rect x="218" y="246" width="14" height="10" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="236" y="246" width="14" height="10" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="226" y="264" width="14" height="10" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="266" y="236" width="28" height="30" fill="#FBF2E9" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="270" y1="244" x2="290" y2="244" stroke="#4A5C55" stroke-width="0.5"/>
+<line x1="270" y1="252" x2="290" y2="252" stroke="#4A5C55" stroke-width="0.5"/>
+<line x1="270" y1="260" x2="290" y2="260" stroke="#4A5C55" stroke-width="0.5"/>
+<line x1="196" y1="306" x2="344" y2="306" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="236" cy="302" rx="9" ry="4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="256" cy="302" rx="9" ry="4" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="272" y="320" font-size="4.0" fill="#4A5C55" text-anchor="middle">该有的都有了，就叫富</text>
+<text x="24" y="354" font-size="5.1" fill="#A2503B">二、知足是减，强行是持：一放一持</text>
+<rect x="26" y="366" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="190" y1="376" x2="190" y2="488" stroke="#E6D8C2" stroke-width="0.6"/>
+<rect x="74" y="438" width="58" height="34" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="74" y1="438" x2="132" y2="438" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="80" y1="454" x2="126" y2="454" stroke="#B9A98F" stroke-width="0.7" stroke-dasharray="4 3"/>
+<line x1="80" y1="463" x2="126" y2="463" stroke="#B9A98F" stroke-width="0.7" stroke-dasharray="4 3"/>
+<g transform="rotate(-26 140 460)"><rect x="138" y="456" width="32" height="9" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.8"/></g>
+<text x="104" y="430" font-size="3.6" fill="#8A7C69" text-anchor="middle">匣空了，盖掀在旁</text>
+<rect x="142" y="482" width="34" height="7" fill="#FBF2E9" stroke="#A2503B" stroke-width="0.6"/>
+<text x="104" y="492" font-size="4.2" fill="#A2503B" text-anchor="middle">放：不再向外要</text>
+<path d="M222,450 L278,450 L272,476 L228,476 Z" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="226" y1="450" x2="274" y2="450" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="250" y1="450" x2="250" y2="426" stroke="#4A5C55" stroke-width="1.5654654654654654"/>
+<path d="M250,438 q-10,-4 -11,4 M250,432 q10,-5 11,3" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<path d="M244,410 q2,4 0,7" fill="none" stroke="#8FA9A0" stroke-width="0.9"/>
+<path d="M250,402 q2,4 0,7" fill="none" stroke="#8FA9A0" stroke-width="0.9"/>
+<path d="M256,410 q2,4 0,7" fill="none" stroke="#8FA9A0" stroke-width="0.9"/>
+<text x="250" y="492" font-size="4.2" fill="#4A5C55" text-anchor="middle">持：日日守这一株</text>
+<text x="190" y="514" font-size="4.2" fill="#2F2A24" text-anchor="middle">知足，是不再向外要；强行，是不肯向内停——一放一持，缺一句都不是本章。</text>
+<line x1="24" y1="528" x2="356" y2="528" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="536" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="552" font-size="5.0" fill="#2F2A24" text-anchor="middle">富不是「多」，是「齐」；减到只剩根本，还要日日守住它。</text>
+<text x="190" y="565" font-size="4.6" fill="#4A5C55" text-anchor="middle">知止是给名划界，知足是给欲划界；两个界，一条线。</text>
+<line x1="20" y1="582" x2="360" y2="582" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="596" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="612" font-size="8.4" fill="#2F2A24">富不是「多」，是「齐」——缺，往往是因为那张「该有的」单子太长。</text>
+<text x="20" y="628" font-size="8.4" fill="#2F2A24">知足是不再向外要，强行是不肯向内停。</text>
+</svg>
+<figcaption><i>义理图 5／6 · 承「六、知足者富：富是「备」」</i><b>一张单子</b>读图一句：富不是「多」，是「齐」——缺，往往是因为那张「该有的」单子太长。</figcaption>
+</figure>
+<h2 id="七强行者有志勉力向内">七、强行者有志：勉力向内</h2>
+<p>「强行」这两个字，历来两读：</p>
+<p><strong>一读 qiǎng</strong>，勉强、勉力——努力去行。<br />
+<strong>一读 qiáng</strong>，强健有力地行。</p>
+<p>本书两读并存，但义理落在同一处：<strong>它不是向外用力，是向内不松。</strong></p>
+<p>因为本章的语境已经把方向钉死了：前六句都在往内收，这一句不可能突然拐回外面去。</p>
+<p>而且它紧跟在「知足」之后，这个次序很要紧：</p>
+<p><strong>知足，是不再向外要；强行，是不肯向内停。</strong></p>
+<p><strong>一放一持，合成一句：放掉外面的，守住里面的。</strong></p>
+<p>「志」在这里也不是「大志」。<strong>它不是要征服天下的那个志，是「不失其根」的那个志。</strong></p>
+<p>一句分辨：<strong>知足是减，强行是持；减到只剩根本，还要日日守住它。</strong></p>
+<hr />
+<h2 id="八不失其所者久所是位">八、不失其所者久：所，是位</h2>
+<p>「所」，借为处所、位。</p>
+<p>「不失其所」——<strong>不离开自己的位置。</strong></p>
+<p>这个「位」不是官职，是第三十二章的那个「朴」：<strong>你与道相连的那块地。</strong></p>
+<p>为什么失了位就不久？</p>
+<p>因为<strong>离位的人，只能靠外面的东西站着</strong>：靠名、靠势、靠赢。<strong>这些都是别人给的，别人也能拿走。</strong></p>
+<p>第三十二章说「知止所以不殆」，那里讲的是名的越界；本章讲的是人的离位。<strong>同一个病：站到地基外面去了。</strong></p>
+<p>一句分辨：<strong>久，不是活得长，是站得稳；站得稳的人，才熬得过变。</strong></p>
+<hr />
+<h2 id="九死而不亡者寿亡是逃">九、死而不亡者寿：亡是「逃」</h2>
+<p>这一句最容易被读成神仙话，所以字要先放回原处。</p>
+<p>「亡」，《说文》「逃也」——<strong>亡是逃走，不是死。</strong></p>
+<p>先秦「亡」多用在这个义上：亡羊、亡命、亡去，都是「跑了、没了」。</p>
+<p>于是「死而不亡」四个字要这样读：</p>
+<p><strong>人死了，那个东西没有逃走。</strong></p>
+<p>那个东西是什么？就是上一句的「所」——<strong>他与道相连的那块地。</strong></p>
+<p>肉身会散，那块地不会散；<strong>散的是器，不散的是它立的那一处。</strong></p>
+<p>再看「寿」，《说文》「久也」——<strong>寿的本义就是「久」，不是年岁。</strong></p>
+<p>所以这一句不是许诺长生，是做了一次换尺：</p>
+<p><strong>世人量寿，数年岁；老子量寿，量那个东西还在不在。</strong></p>
+<p>一句分辨：<strong>死是身的散，亡是根的失；身可以散，根不能失。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="33" data-stem="ch33f-wei-yu-gen">
+<svg viewBox="0 0 380 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="身可以散，根不能失" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="640" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 三 章 · 其 六（补图）</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">位 与 根</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">不失其所者久，死而不亡者寿。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">「所」借为处所、位——不是官职，是你与道相连的那块地；「亡」，《说文》「逃也」。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459" text-anchor="middle">亡不是死，是溜走：人身散了，那块地没有逃。</text>
+<text x="24" y="152" font-size="4.9" fill="#4A5C55">一、不失其所：站在自己的地上，还是站在别人的箱子上</text>
+<rect x="26" y="164" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="190" y1="174" x2="190" y2="318" stroke="#E6D8C2" stroke-width="0.6"/>
+<line x1="40" y1="304" x2="178" y2="304" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="56" y="276" width="66" height="14" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="60" y1="290" x2="56" y2="304" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="76" y1="290" x2="72" y2="304" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="92" y1="290" x2="88" y2="304" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="108" y1="290" x2="104" y2="304" stroke="#DCCBB0" stroke-width="0.6"/>
+<circle cx="88" cy="220" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="88" y1="226" x2="88" y2="250" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="88" y1="250" x2="80" y2="276" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="88" y1="250" x2="96" y2="276" stroke="#2F2A24" stroke-width="1.1"/>
+<text x="88" y="320" font-size="3.7" fill="#4A5C55" text-anchor="middle">站在自己的地上</text>
+<text x="40" y="268" font-size="3.6" fill="#8A7C69">这块基，就是「其所」</text>
+<line x1="212" y1="304" x2="348" y2="304" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="232" y="268" width="52" height="36" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.7" stroke-dasharray="4 3"/>
+<text x="258" y="290" font-size="3.5" fill="#A2503B" text-anchor="middle">被抽走</text>
+<rect x="232" y="250" width="52" height="18" fill="#E7C9BE" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="258" y="263" font-size="4.2" fill="#A2503B" text-anchor="middle">名</text>
+<rect x="232" y="232" width="52" height="18" fill="#E7C9BE" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="258" y="245" font-size="4.2" fill="#A2503B" text-anchor="middle">势</text>
+<circle cx="258" cy="176" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="258" y1="182" x2="258" y2="206" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="258" y1="206" x2="250" y2="232" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="258" y1="206" x2="266" y2="232" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M296,276 q26,0 32,-4" fill="none" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="4 3"/>
+<line x1="326" y1="272" x2="340" y2="270" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="320" y="260" font-size="3.8" fill="#A2503B" text-anchor="middle">抽</text>
+<text x="258" y="220" font-size="3.8" fill="#A2503B" text-anchor="middle">靠别人给的东西站着</text>
+<text x="258" y="320" font-size="3.7" fill="#A2503B" text-anchor="middle">别人也能拿走</text>
+<text x="190" y="338" font-size="4.0" fill="#6E6459" text-anchor="middle">同一个高度：一边是自己的地，一边是别人的手。</text>
+<text x="24" y="360" font-size="5.1" fill="#A2503B">二、死而不亡：散的是器，不散的是它立的那一处</text>
+<rect x="26" y="372" width="328" height="158" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="44" y1="504" x2="336" y2="504" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="148" y="482" width="88" height="18" fill="#EDE3CE" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="178" cy="426" rx="13" ry="10" fill="#E8EEE4" stroke="#4A5C55" stroke-width="0.7" opacity="0.8"/>
+<ellipse cx="192" cy="417" rx="14" ry="10" fill="#E8EEE4" stroke="#4A5C55" stroke-width="0.7" opacity="0.8"/>
+<ellipse cx="204" cy="426" rx="12" ry="9" fill="#E8EEE4" stroke="#4A5C55" stroke-width="0.7" opacity="0.8"/>
+<line x1="192" y1="482" x2="192" y2="424" stroke="#2F2A24" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="192" y1="450" x2="172" y2="434" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="4 3"/>
+<line x1="192" y1="444" x2="212" y2="430" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="4 3"/>
+<path d="M192,482 q-6.0,10 -15,20" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M192,482 q0.0,10 0,20" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M192,482 q6.0,10 15,20" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="192" y="398" font-size="3.6" fill="#8A7C69" text-anchor="middle">身：虚线——会散</text>
+<text x="112" y="488" font-size="3.8" fill="#4A5C55" text-anchor="end">根：实线，还在石里</text>
+<line x1="244" y1="492" x2="300" y2="492" stroke="#A89681" stroke-width="4.5"/>
+<line x1="300" y1="492" x2="314" y2="485" stroke="#A89681" stroke-width="2.4"/>
+<line x1="262" y1="490" x2="254" y2="472" stroke="#A89681" stroke-width="1.4"/>
+<ellipse cx="306" cy="474" rx="13" ry="8" fill="#E8EEE4" stroke="#4A5C55" stroke-width="0.6" opacity="0.7"/>
+<ellipse cx="322" cy="480" rx="11" ry="7" fill="#E8EEE4" stroke="#4A5C55" stroke-width="0.6" opacity="0.7"/>
+<text x="286" y="512" font-size="3.6" fill="#8A7C69" text-anchor="middle">身：倒在一边</text>
+<text x="286" y="524" font-size="3.6" fill="#A2503B" text-anchor="middle">散的是器，那一处没逃</text>
+<text x="160" y="520" font-size="4.1" fill="#6E6459" text-anchor="middle">「寿」，《说文》「久也」——量的是还在不在，不是年岁。</text>
+<line x1="24" y1="530" x2="356" y2="530" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="538" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="554" font-size="5.6" fill="#2F2A24" text-anchor="middle">死是身的散，亡是根的失。</text>
+<text x="190" y="567" font-size="4.6" fill="#4A5C55" text-anchor="middle">身可以散，根不能失——久不在年岁，在站不站得稳。</text>
+<line x1="20" y1="584" x2="360" y2="584" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="598" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="614" font-size="8.4" fill="#2F2A24">死是身的散，亡是根的失；身可以散，根不能失。</text>
+</svg>
+<figcaption><i>义理图 6／6 · 承「九、死而不亡者寿：亡是「逃」」</i><b>位与根</b>读图一句：死是身的散，亡是根的失；身可以散，根不能失。</figcaption>
+</figure>
+<h2 id="十与第二十至三十二章的闭环">十、与第二十至三十二章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:32.2%"><col style="width:37.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>周行反，万物各守本位</td>
+<td>天然之和</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一、希言、守重守静、知雄守雌</td>
+<td>归朴</td>
+</tr>
+<tr class="odd">
+<td>守朴侯王</td>
+<td>守朴，制名而知止</td>
+<td>万物自宾</td>
+</tr>
+<tr class="even">
+<td>体道之人</td>
+<td>自知、自胜、知足、守本位</td>
+<td>明、强、富、寿</td>
+</tr>
+<tr class="odd">
+<td>失道之人</td>
+<td>知人、胜人、向外评判征服</td>
+<td>失其所，不能久</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：体察道之精信。<br />
+第二十二章：抱一，洼则盈。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：重为轻根，静为躁君。<br />
+第二十七章：无迹、无执、无弃。<br />
+第二十八章：知雄守雌，大制不割。<br />
+第二十九章：和不是合。<br />
+第三十章：兵是强合的极端形态，果而勿强。<br />
+第三十一章：胜而不美，以丧礼处之。<br />
+第三十二章：守朴，制名而知止。</p>
+<p>本章：<strong>把戒律从外面收回到自己身上——明、强、知足，从根上熄掉那股求合的劲。</strong></p>
+<p>十四章连读，线越收越紧：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>常人</td>
+<td>琢磨别人、胜过别人，以掌控局面为能</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>知人善任，修身而后向外行道、化成天下</td>
+</tr>
+<tr class="odd">
+<td>体道</td>
+<td>自知者</td>
+<td>先降服自己要同化他者的那点执念</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十一儒道校准-3">十一、儒道校准</h2>
+<p><strong>一、儒家也讲克己，而且讲得很早。</strong></p>
+<p>《论语·颜渊》「克己复礼为仁」——克的是私欲，复的是礼。</p>
+<p>但<strong>克己之后还有一步</strong>：修身、齐家、治国、平天下。<strong>克己是为了更好地向外发用。</strong></p>
+<p><strong>二、老子这里没有那一步。</strong></p>
+<p>不是他不关心天下，是他把天下的根，栽在一个人心里。<strong>心里那股「我要你变成我要的样子」，不熄，外面做多少都是强合。</strong></p>
+<p><strong>三、所以分野不在「该不该克己」，在「克完往哪儿走」。</strong></p>
+<p>儒家：克己，而后向外行道、化成天下——<strong>以自身的德去合人。</strong><br />
+老子：自胜，而后向内守位、不扰万物——<strong>以自身的不动去护和。</strong></p>
+<p><strong>这里要挡一手</strong>：不能把儒家说成「只知外求」。儒家同样讲「反求诸己」（《孟子·公孙丑上》），同样讲「自省」。<strong>两家的差别不在有无内省，在内省之后要不要「化成」。</strong></p>
+<p>一句收束：<strong>一个克己以合人，一个自胜以不扰。</strong></p>
+<hr />
+<h2 id="十二避坑要点-4">十二、避坑要点</h2>
+<ol type="1">
+<li><strong>把本章读成八句励志格言。</strong> 它是一套尺子，四对都有明确的对立面；抽出来单读，就只剩鸡汤。</li>
+<li><strong>把「自知」读成自我分析、性格测评。</strong> 照的是那个「我想赢」的念头，不是给自己贴标签——<strong>贴标签正是「智」。</strong></li>
+<li><strong>把「智」贬成一无是处。</strong> 老子不废智，他只是说智不能当明用。<strong>识人的本事要用，但用它照自己没用。</strong></li>
+<li><strong>把「自胜」读成自我压抑、硬扛。</strong> 强是弓，能张能弛；把弦一直绷着，那还是「力」。</li>
+<li><strong>把「知足」读成躺平、不上进。</strong> 知足是给欲望划界，紧接着就是「强行」——<strong>一放一持，缺一句都不是本章。</strong></li>
+<li><strong>把「强行」读成向外硬来、强为。</strong> 全章前六句都在往内收，这里不可能拐回外面。</li>
+<li><strong>把「死而不亡」读成灵魂不灭、长生久视。</strong> 「亡」是逃，说的是根没有失，不是身不会死。</li>
+<li><strong>把「不失其所」读成固守不变、拒绝成长。</strong> 守的是位，不是守旧；位是地基，地基之上可以盖东西。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+四对尺子全换了朝向：知人→自知，胜人→自胜。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不失其所者久，死而不亡者寿。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+轴只有一条：向外求合，还是向内守和。</p>
+</blockquote>
+<h2 id="十三本章结语-5">十三、本章结语</h2>
+<p>这一章只有八句，读起来像一排格言；可它其实是一条很紧的链。</p>
+<p><strong>知人，是拿词去量别人；自知，是让光照到自己。</strong><br />
+<strong>胜人，是筋的力气，用一次少一分；自胜，是弓的本事，能张也能弛。</strong><br />
+<strong>知足，是脚站住了，不再往前挪；强行，是站住之后，日日不松。</strong><br />
+<strong>不失其所，是根还在原来的地里；死而不亡，是人散了，那块地没有逃。</strong></p>
+<p>四对读到底，只剩一句话：</p>
+<p><strong>外面那些本事，都是「对别人有多行」；这一章量的是「对自己有多行」。</strong></p>
+<p>而这一步之所以是全书的心法根子，是因为前面所有戒律——不强为、不恃兵、不执名——<strong>都靠这一层撑着。心里那股求合的劲不熄，戒律就只能靠忍；熄了，戒律才不痛。</strong></p>
+<p>一句收束：<strong>外面守得住，是因为里面先不争了。</strong></p>
+<hr />
+<h2 id="本章金句-32">本章金句</h2>
+<blockquote>
+<p>智是识词，明是照见；智越用越熟，明越照越静。</p>
+<p>力是筋，越使越少；强是弓，能张能弛。</p>
+<p>富不是「多」，是「齐」——缺，往往是因为那张「该有的」单子太长。</p>
+<p>知止是给名划界，知足是给欲划界；两个界，一条线。</p>
+<p>知足是不再向外要，强行是不肯向内停。</p>
+<p>死是身的散，亡是根的失；身可以散，根不能失。</p>
+<p>外面守得住，是因为里面先不争了。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>四对尺子，全换了朝向。</td></tr>
+<tr class="even"><td>行</td><td>今天赢自己一次，不赢别人一次。</td></tr>
+<tr class="odd"><td>归</td><td>死而不亡者寿。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-32">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三十三章｜深度贯通定稿版（承接守朴、制名知止）</p>
+<p>帛书原文：知人者智也，自知者明也。胜人者有力也，自胜者强也。知足者富也，强行者有志也。不失其所者久也，死而不亡者寿也。</p>
+<p>王弼通行本：知人者智，自知者明。胜人者有力，自胜者强。知足者富，强行者有志。不失其所者久，死而不亡者寿。</p>
+<p>承接脉络：三十二章讲侯王守朴、制名知止，在外在治理上，不执名、不强行求合，护持万物之和。本章向内收摄，从对外治理转向内在修持的标尺。</p>
+<p>核心深层锚点：向外的一切追逐、评判、征服，本质都是想要把他者纳入自己的标准，是向外求“合”；而自知、自胜、知足，是收回向外扩张的执念，安住自身本位，守住内在的和。</p>
+<p>智与明、有力与强，是两层完全不同的方向：向外分别、掌控是智与力；向内照见、降服自身妄念，才是明与强。</p>
+<p><strong>一、本章定位</strong></p>
+<p>前面诸章，由外而内层层收束：</p>
+<p>先讲天下神器不可强为，区分和与合；再讲兵戈不可恃，不以武力强合；再讲治理制名要知止，不拿名去裁剪万物。</p>
+<p>到本章，落到行者自身的修养标尺。</p>
+<p>很多人解读只当成一句励志格言，而放在我们整套体系里，它的分界非常清晰：</p>
+<p>向外：知人、胜人，是向外建立标准、想要读懂、掌控、胜过对方，是求合的冲动；</p>
+<p>向内：自知、自胜，是反观自己，不把改造、征服的矛头对准外部，先安顿自己的内在，守住自身本然之和。</p>
+<p>外在的“和”，根源来自内在的“明”。一个人总想要去改变别人、胜过别人，内心是躁动的，必然向外生出强合的动作；唯有自知自胜，才能够守住边界，懂得知止，才能够在世间护持万物差异共存之和。</p>
+<p><strong>二、本章依托的社会背景</strong></p>
+<p>春秋时代，士大夫、人主普遍推崇向外的能力：知人善任、谋略过人、战胜对手、建功立业。这些都被视作高明、强大。</p>
+<p>老子重新定义这套价值：世人所说的智、力，都是向外施展的本事；而大道之德，重心在向内的观照。</p>
+<p>世人追求“胜过他人”，老子点出真正的强大，是战胜自己的妄念、执念、向外求合的冲动。</p>
+<p><strong>三、逐句深度贯通解读</strong></p>
+<p>知人者智也，自知者明也。</p>
+<p>能够分辨、看懂他人，这是智。</p>
+<p>智，依托名相、标签、分别，去识别、评判他人，属于向外的认知，是“有”层面的功用。可以用来识人处事，但它天然带着分别，容易衍生评判、改造、掌控之心，生出求合的倾向。</p>
+<p>能够返观自照、看清自己的执念、偏见、欲望，才叫作明。</p>
+<p>明，对应第一章的观妙，向内照见未被固化的本心，看见自己想要改造世界、同化他人的冲动从何而起。</p>
+<p>智是向外分辨；明是向内归位。</p>
+<p>胜人者有力也，自胜者强也。</p>
+<p>能够战胜别人，是拥有力量。</p>
+<p>这个力量，就是三十、三十一章所说的向外施加的力量，小到说服、压制他人，大到征伐压服邦国，本质都是以己之意志压倒对方，是强行求合。</p>
+<p>能够战胜自己的妄念、骄矜、向外征服的冲动，才是真正的强。</p>
+<p>这正是二十八章“知雄守雌”的心法：我具备力量的能力（知雄），但我可以降服想要动用力量去压服他者的冲动（守雌）。</p>
+<p>外在的力量，是雄；自胜的定力，是守雌的内核。</p>
+<p>知足者富也，强行者有志也。</p>
+<p>知足，不是躺平、什么都不要，是知道自己的边界，不向外无限索取、不无限扩张自己的标准。</p>
+<p>对应三十二章的“知止”。知止是对外制度名分的边界，知足是对内欲望执念的边界。不追逐更多、更大、更强，不想要把越来越多的东西纳入自己的秩序之中，这就是内在的富足。</p>
+<p>强行者有志：这里的强行，不是向外强行改造外物，是勉力持续向内修持，持续做自知、自胜、知足的功夫，不松懈。</p>
+<p>志，不是征服天下的大志，是守住本心、不失其根的志向。</p>
+<p>不失其所者久也，死而不亡者寿也。</p>
+<p>所，是自己的根基、本位，也就是朴，是自身与大道相连的本然位置。</p>
+<p>不离开自己的本位，不向外追逐、不向外攀附、不执着于同化他者，长久安住，是长久。</p>
+<p>死而不亡：肉身有生灭，但守住朴、合于大道的生机，不会随形体消散。不是肉身永生，是自性与大道之和相融，生生不息。</p>
+<p><strong>四、全书闭环（联动前文）</strong></p>
+<ol type="1">
+<li><p>道境：混成周行，万物各守本位，参差共生，天然之和，无强制归一</p></li>
+<li><p>孔德：惟道是从，抱一、不争、希言，守重守静；袭明包容，知雄同时守雌，大制不割；天下神器不可强为，区分和与合；不得已用兵止乱，果而勿强、胜而不美；守朴、制名知止；向内自知自胜，知足守本位，不向外求合</p></li>
+<li><p>体道之人：优先向内观照，明己、胜己、知足，守住自身本位；向外待人处事，自然懂得知止，尊重万物自性，护持万物之和</p></li>
+<li><p>失道之人：把功夫放在知人、胜人上面，一心向外评判、征服、同化，不断生出求合的冲动，欲望无限扩张，失其根本，不能长久</p></li>
+</ol>
+<p>人格对照：</p>
+<ul>
+<li><p>常人：习惯琢磨别人、想要说服胜过别人，以战胜他人、掌控局面为目标，向外追逐力量与认可</p></li>
+<li><p>儒者：讲究知人善任，修身之后向外行道，教化他人，成就人伦秩序之合</p></li>
+<li><p>老子视角：向外知人、胜人只是能力；真正的修持重心在自知、自胜。先降服自己想要同化他者的执念，才能够包容差异，护持万物之和。</p></li>
+</ul>
+<p>20章：看破世俗价值，守母归根</p>
+<p>21章：体察道之精信</p>
+<p>22章：抱一，洼则盈、曲则全</p>
+<p>23章：多言数穷，希言自然</p>
+<p>24章：破自见、自伐、自矜赘行</p>
+<p>25章：道法自然</p>
+<p>26章：重为轻根，静为躁君</p>
+<p>27章：袭明，无弃无割</p>
+<p>28章：知雄守雌并行，复归于朴</p>
+<p>29章：天下神器不可为，和、合之分</p>
+<p>30章：兵为强合之手段，果而勿强</p>
+<p>31章：兵为不祥之器，胜而不美，悲以处之</p>
+<p>32章：守朴，制名而知止</p>
+<p>本章：向内修持，明、强、知足，从根源熄灭向外求合的冲动</p>
+<p><strong>五、儒道立场校准</strong></p>
+<p>儒家也讲自省、克己，但是克己之后，还有向外的发用：修身、齐家、治国、平天下，以自身的德行教化、引领天下，导向善的人伦之合。</p>
+<p>老子的自知自胜，落脚点不在向外教化、改造他人。</p>
+<p>儒家：克己，是为了更好地向外行道、化成天下；</p>
+<p>老子：自知自胜，是收敛向外改造、同化的冲动，守住自己的本位，不去扰动万物本然之和。</p>
+<p><strong>六、总括</strong></p>
+<p>世人推崇知人、胜人，这是向外的智与力，容易顺着分别之心，生出掌控、征服、同化他者的冲动，走向人为之合。</p>
+<p>老子标出更深一层的修持：自知才是明，自胜才是强。</p>
+<p>知足，是内在的知止；持续向内修持，才是有志。守住自己的本位不迷失，方能长久；契合大道的生机，才是真正的寿。</p>
+<p>外在护持万物之和的根基，在于内在先降服那一份想要向外求合的心念。这是从根源上守住我们前面所有戒律的内在心法。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书句末四「也」字，为先秦判断句常式，通行本省之，义无增损。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本作「知人者智也，自知者明也」以下八句皆带「也」字，与通行本小异。<br />
+〔三〕他说：《说文解字》「智，识词也」「明，照也」「力，筋也」「彊，弓有力也」「富，备也」「足，人之足也」「亡，逃也」「寿，久也」，见第四、五、六、九节；《尚书·皋陶谟》「知人则哲，能官人」、《论语·颜渊》樊迟问知、孔子曰「知人」，见第二节；《论语·颜渊》「克己复礼为仁」、《孟子·公孙丑上》「反求诸己」，见第十一节。<br />
+〔四〕内证：参本书第十六章（知常曰明）、第二十七章（袭明）、第二十八章（知雄守雌）、第三十章（弓不能久张）、第三十二章（知止、朴、下基）。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

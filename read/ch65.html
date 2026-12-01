@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十五章｜将以愚之</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch64.html" data-next="ch66.html"><h1 id="第六十五章将以愚之">第六十五章｜将以愚之</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十八章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+古之善为道者，非以明民，将以愚之。
+</p>
+<p align="center">
+民之难治，以其智多。
+</p>
+<p align="center">
+故以智治国，国之贼；
+</p>
+<p align="center">
+不以智治国，国之福。
+</p>
+<p align="center">
+知此两者亦稽式。
+</p>
+<p align="center">
+常知稽式，是谓玄德。
+</p>
+<p align="center">
+玄德深矣，远矣，与物反矣，
+</p>
+<p align="center">
+然后乃至大顺。
+</p>
+<hr />
+<h2 id="本章导读-64">本章导读</h2>
+<p>这一章历来被读成四个字：愚民政策。</p>
+<p><strong>而这一章最要紧的一个字，恰恰是「明」。</strong></p>
+<p><strong>「明」，《说文》「照也」——从月、从囧。</strong></p>
+<p><strong>囧，是窗格。</strong></p>
+<p><strong>所以「明」的画面上，不是日月在天上自己发光，是月光从窗格里照进屋来。</strong></p>
+<p><strong>照，是打光；不是自己亮。</strong></p>
+<p><strong>「明民」就是打光：把光打到人身上，让人彼此看得清——看得清位置，就有了比较；有了比较，就有了争。</strong></p>
+<p><strong>这不是「启蒙」的意思，是「照亮」的意思；而老子问的正是：这一照亮，到底是给人路，还是给人靶子。</strong></p>
+<p>第二个字是「愚」。</p>
+<p><strong>《说文》「愚，戆也。从心从禺。禺，猴属，兽之愚者。」</strong></p>
+<p><strong>禺是猴。猴不蠢，猴是躁——一刻不停，见什么抓什么。</strong></p>
+<p><strong>「愚」这个字，画的是心跟着猴跑。</strong></p>
+<p><strong>而先秦人自称，最爱用这个字：「愚以为」「愚窃以为」。《战国策》《史记》里满篇都是。</strong></p>
+<p><strong>一个人说「愚以为」，不是在认自己笨，是在说「我这番话没有机巧」。</strong></p>
+<p><strong>这是本章最重要的一条证据：愚在先秦，是一个人的姿态，不是一个人的智力。</strong></p>
+<p>第三个字，是我要在这一章校正的一处：</p>
+<p><strong>「贼」，《说文》「败也」。</strong></p>
+<p><strong>《左传·文公十八年》给了一句最硬的界定：</strong></p>
+<p><strong>「毁则为贼。」</strong></p>
+<p><strong>毁掉才叫贼。不是抢，不是偷，是毁。</strong></p>
+<p>一句分辨：明是打光，不是自亮；愚是心不跟猴跑，不是脑子不转；贼是毁，不是抢。这三个字立住，愚民政策这个读法就自己散了。</p>
+<hr />
+<h2 id="本章章指-22">本章章指</h2>
+<p>古时善于以道治国的人，不是去开启民众的机巧分别之心，而是护持民众本有的淳朴。民众之所以难以治理，根源在于算计巧伪的机心太多。所以，依靠机巧智术治国，是邦国的祸害；不依靠机巧智术治国，才是邦国的福泽。明白这两条的分别，便是恒久的法式。恒常持守这个法式，就叫作玄德。玄德幽深辽远，和万物向外驰逐的方向相反；回归本朴，而后天下方能通达和顺。</p>
+<hr />
+<h2 id="本章原文-64">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+古之善为道者，非以明民，将以愚之。民之难治，以其智多。故以智治国，国之贼；不以智治国，国之福。知此两者亦稽式。常知稽式，是谓玄德。玄德深矣，远矣，与物反矣，然后乃至大顺。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：「古之為道者，非以明民也，將以愚之也。民之難治也，以其知也。故以知治國，國之賊也；不以知治國，國之德也。恆知此兩者，亦稽式也。恆知稽式，是謂玄德。玄德深矣，遠矣，與物反矣，乃至大順。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书两处作「知」，通行本作「智」。知是识，智是巧；帛书用「知」，更贴「分别」这层。「國之德也」通行作「國之福」，德与福一内一外：德是本身厚，福是受用顺。「恆知」通行作「常知」，常是恒，避汉文帝刘恒讳而改。「乃至大顺」通行加「然后」，句气更缓，义同。两存。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>古之善为道者，非以明民，将以愚之——明是窗格打进来的光，愚是心不跟猴跑。</td></tr>
+<tr class="even"><td>用</td><td>民之难治，以其智多；故以智治国，国之贼——贼是「毁则为贼」，不是抢。</td></tr>
+<tr class="odd"><td>落</td><td>知此两者亦稽式；常知稽式，是谓玄德。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：愚在先秦是一个人的姿态，不是一个人的智力：满篇「愚以为」可为证。</p>
+<h2 id="一位置六十四章讲不塑造本章讲不打光">一、位置：六十四章讲不塑造，本章讲不打光</h2>
+<p>第六十四章最后一句是「以辅万物之自然而不敢为」——托住，不塑造。</p>
+<p><strong>本章接着问一个更具体的问题：不打光，算不算一种塑造？</strong></p>
+<p><strong>因为「塑造」这件事，最厉害的一种不是捏，是照。</strong></p>
+<p><strong>一束光打上去，人就有了影子；有了影子，人就开始在意自己站在哪儿。</strong></p>
+<p><strong>所以本章不是从「治民」讲起，是从「照明」讲起。</strong></p>
+<p>这一章的分量，落在两个动作的区别上：</p>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>明民</th>
+<th>愚之</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>动作</td>
+<td>打光</td>
+<td>收心</td>
+</tr>
+<tr class="even">
+<td>结果</td>
+<td>彼此看得见，起比较</td>
+<td>各自守本分，不起争</td>
+</tr>
+<tr class="odd">
+<td>像什么</td>
+<td>满屋点灯</td>
+<td>把窗关小一点</td>
+</tr>
+<tr class="even">
+<td>危险</td>
+<td>照出来的都是影子</td>
+<td>关灯不等于看不见</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意最后一行：老子没有说「关灯」。他说的是「不以明民」——不是不给光，是不拿光去打人。</strong></p>
+<p>这个区别，正是全章的命门。</p>
+<p>一句分辨：塑造是捏形状，照明是定位置；捏形状的手看得见，定位置的手看不见。</p>
+<hr />
+<h2 id="二本章依托的社会背景一只鼎和两封反对的信">二、本章依托的社会背景：一只鼎，和两封反对的信</h2>
+<p>公元前 536 年，郑国执政子产做了一件大事：<strong>铸刑书</strong>——把刑法条文铸在铜鼎上，公开，让所有人都能看见。</p>
+<p><strong>这是中国历史上第一次公布成文法。</strong></p>
+<p><strong>晋国的大夫叔向，立刻派人送了一封长信去骂他。这封信收在《左传·昭公六年》，是全章最好的注脚：</strong></p>
+<p><strong>「民知有辟，则不忌于上，并有争心，以征于书，而徼幸以成之，弗可为矣。」</strong></p>
+<p><strong>辟，是法。意思是：百姓一旦知道底线写在哪里，就不怕上位者了；而且会起「争心」，拿着那部鼎上的字，一条一条跟你辩，还要侥幸钻空子。</strong></p>
+<p><strong>叔向说的不是「民会变坏」，是「民会学会用条文跟你打」。</strong></p>
+<p><strong>子产回信只有一句：「吾以救世也。」</strong>——我知道，但眼下这世道，不这样救不了。</p>
+<p>二十三年后，公元前 513 年，晋国自己也铸了刑鼎。<strong>这次反对的是孔子。</strong></p>
+<p><strong>《左传·昭公二十九年》记孔子的话：「民在鼎矣，何以尊贵？贵贱无序，何以为国？」</strong></p>
+<p><strong>「民在鼎矣」——百姓的心思都在那只鼎上了。</strong></p>
+<p><strong>孔子担心的不是民智，是秩序：贵贱的界线一旦写在鼎上，谁还认谁是贵的。</strong></p>
+<p><strong>请注意：老子与孔子，在这件事上站在同一边，理由却不完全一样。</strong></p>
+<p><strong>孔子怕的是「无序」，老子怕的是「有争」。</strong></p>
+<p>而这两封信里，藏着一个共同观察：<strong>条文越清楚，争就越细；争越细，人就越会把聪明用在「怎么绕」上。</strong></p>
+<p>这就是「民之难治，以其智多」的春秋现场。</p>
+<p><strong>这不是老子凭空造的判断，是他同时代人——包括反对他的和跟他一边的——都看见了的事。</strong></p>
+<p>一句分辨：鼎上刻的是字，字后面长出来的是争；条文越明白，绕条文的手越巧。</p>
+<hr />
+<h2 id="三核心词专释九组一张表-13">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>明</td>
+<td>《说文》「照也」，从月从囧</td>
+<td>月光从窗格照进来</td>
+<td>打光，不是自亮</td>
+</tr>
+<tr class="even">
+<td>愚</td>
+<td>《说文》「戆也」，从心从禺</td>
+<td>心跟着猴跑</td>
+<td>收心，不是关机</td>
+</tr>
+<tr class="odd">
+<td>智</td>
+<td>从知从曰</td>
+<td>矢口为知，言说为曰</td>
+<td>分别、算计、辩</td>
+</tr>
+<tr class="even">
+<td>贼</td>
+<td>《说文》「败也」；《左传》「毁则为贼」</td>
+<td>毁</td>
+<td>毁根基，不是抢东西</td>
+</tr>
+<tr class="odd">
+<td>稽</td>
+<td>《说文》「畱止也」</td>
+<td>停住、留住</td>
+<td>停下来核验</td>
+</tr>
+<tr class="even">
+<td>式</td>
+<td>《说文》「法也」，从工弋声</td>
+<td>木工弹的墨线</td>
+<td>标尺，不是教条</td>
+</tr>
+<tr class="odd">
+<td>玄</td>
+<td>甲骨文两股丝交缠</td>
+<td>幽深，看不见端头</td>
+<td>德藏得深</td>
+</tr>
+<tr class="even">
+<td>反</td>
+<td>从厂从又，手攀崖折返</td>
+<td>折回来</td>
+<td>往回走，不是对着干</td>
+</tr>
+<tr class="odd">
+<td>顺</td>
+<td>《说文》「理也」，从页从川</td>
+<td>纹理通了</td>
+<td>通，不是服</td>
+</tr>
+</tbody>
+</table></div>
+<p>九字里，四个要单独展开：<strong>明、愚、贼、顺</strong>。稽、式、玄、反各占一节。</p>
+<hr />
+<h2 id="四明月光从窗格里照进来">四、明：月光从窗格里照进来</h2>
+<p>「明」这个字，今人只当「亮」。</p>
+<p><strong>《说文》「明，照也。从月从囧。」</strong></p>
+<p><strong>囧（jiǒng），是窗格。</strong></p>
+<p><strong>段玉裁注得清楚：月光从窗户照进来，所以叫明。</strong></p>
+<p><strong>这个画面很具体：屋里有窗，窗外有月；月不进屋，月光进。</strong></p>
+<p><strong>所以「明」的本义不是「发光」，是「照到」——一束光，从一个口子，落到一个东西上。</strong></p>
+<p>这个字一落地，「明民」的意思就变了。</p>
+<p><strong>明民不是「让民明白」，是「拿光去照民」。</strong></p>
+<p><strong>照了会怎样？</strong></p>
+<p><strong>照到一个人身上，他就有了影子；有了影子，他就知道自己站在哪儿；知道站在哪儿，他就开始看别人站在哪儿。</strong></p>
+<p><strong>看得见位置，就起了比较；起了比较，就起了争。</strong></p>
+<p><strong>光是好东西，可光是用来照路的，一旦用来照人，就变成了坐标。</strong></p>
+<p>第五十二章有一句「知常曰明」——那里的明，是「自己明白了」，是内明。</p>
+<p><strong>本章的明，是「照别人」，是外照。</strong></p>
+<p><strong>同一个字，一内一外，方向正相反。这是老子用字极狠的一处：他不换字，他用同一个字，让你看见方向掉了个头。</strong></p>
+<p>一句分辨：明是照进来，不是发出去；照路可以，照人就成了坐标。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="65" data-stem="ch65a-yi-zhan-deng">
+<svg viewBox="0 0 380 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="明是月光从窗格照进屋：照，是打光，不是自己亮" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="690" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 五 章 · 明</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一盏灯</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">非以明民，将以愚之。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「明」，《说文》「照也」，从月、从囧——囧是窗格。</text>
+<text x="190" y="126" font-size="5.0" fill="#6E6459" text-anchor="middle">明民就是打光：把光打到人身上，人彼此就看得清长短了。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、灯挂在屋子正中：影子都落在脚下</text>
+<rect x="96" y="162" width="188" height="156" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="190" y1="162" x2="190" y2="184" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M180,194 L200,194 L196,184 L184,184 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<polygon points="182,204 198,204 272,304 108,304" fill="#EADFC2" opacity="0.5" stroke="none"/>
+<circle cx="190" cy="200" r="4.2" fill="#A2503B" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M132,300 L108,306 L108,311 L132,304 Z" fill="#CFC3A8" stroke="none"/>
+<circle cx="132" cy="266" r="5" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="127" y="272" width="10" height="16" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="129" y1="288" x2="128" y2="300" stroke="#2F2A24" stroke-width="1"/>
+<line x1="135" y1="288" x2="136" y2="300" stroke="#2F2A24" stroke-width="1"/>
+<path d="M190,300 L197,306 L197,311 L190,304 Z" fill="#CFC3A8" stroke="none"/>
+<circle cx="190" cy="266" r="5" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="185" y="272" width="10" height="16" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="187" y1="288" x2="186" y2="300" stroke="#2F2A24" stroke-width="1"/>
+<line x1="193" y1="288" x2="194" y2="300" stroke="#2F2A24" stroke-width="1"/>
+<path d="M250,300 L284,306 L284,311 L250,304 Z" fill="#CFC3A8" stroke="none"/>
+<circle cx="250" cy="266" r="5" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="245" y="272" width="10" height="16" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="247" y1="288" x2="246" y2="300" stroke="#2F2A24" stroke-width="1"/>
+<line x1="253" y1="288" x2="254" y2="300" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="334" font-size="4.6" fill="#A2503B" text-anchor="middle">灯在当中：影子有长有短，谁都在看谁的影子</text>
+<text x="24" y="350" font-size="4.8" fill="#4A5C55">二、灯挪到门边：光只照路</text>
+<rect x="96" y="360" width="188" height="118" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="104" y1="450" x2="104" y2="380" stroke="#2F2A24" stroke-width="2.4" opacity="0.6"/>
+<line x1="118" y1="400" x2="118" y2="380" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M110,380 L126,380 L124,370 L112,370 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="118" cy="384" r="3.4" fill="#4A5C55" stroke="#4A5C55" stroke-width="0.8"/>
+<rect x="110" y="444" width="164" height="26" fill="#F0E7D5" stroke="none"/>
+<line x1="110" y1="444" x2="274" y2="444" stroke="#DCCBB0" stroke-width="0.7"/>
+<line x1="110" y1="470" x2="274" y2="470" stroke="#DCCBB0" stroke-width="0.7"/>
+<ellipse cx="162" cy="457" rx="46" ry="13" fill="#EADFC2" opacity="0.9" stroke="none"/>
+<text x="250" y="460" font-size="4.5" fill="#6E6459" text-anchor="middle">路</text>
+<text x="152" y="434" font-size="4.5" fill="#4A5C55" text-anchor="middle">照亮的是路</text>
+<text x="190" y="494" font-size="4.6" fill="#4A5C55" text-anchor="middle">灯靠门：照亮路，不照亮人——不吹灯，是把灯挪开</text>
+<text x="24" y="514" font-size="4.8" fill="#2F2A24">明民，是打光：光一打，位置就看得清；看得清，就生比较。</text>
+<text x="24" y="530" font-size="4.9" fill="#2F2A24">这一照亮，给的是路还是靶子？老子问的是这一句。</text>
+<text x="24" y="548" font-size="5.0" fill="#4A5C55">他说的不是吹灯，是不把灯挂到人头顶上。</text>
+<line x1="24" y1="566" x2="338" y2="566" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="574" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="590" font-size="5.6" fill="#2F2A24" text-anchor="middle">明是打光，不是自己亮；</text>
+<text x="190" y="602" font-size="5.2" fill="#4A5C55" text-anchor="middle">灯照路，不照人。</text>
+<line x1="20" y1="628" x2="360" y2="628" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="642" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="658" font-size="8.4" fill="#2F2A24">明是打光，不是自己亮；灯照路，不照人。</text>
+<text x="20" y="674" font-size="8.4" fill="#2F2A24">明民是打光：光一打，位置就显出来；看得清，就生比较。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、明：月光从窗格里照进来」</i><b>一盏灯</b>读图一句：明是打光，不是自己亮；灯照路，不照人。</figcaption>
+</figure>
+<h2 id="五愚禺是母猴愚是自称">五、愚：禺是母猴，愚是自称</h2>
+<p>再说「愚」。</p>
+<p><strong>《说文》「愚，戆也。从心从禺。禺，猴属，兽之愚者。」</strong></p>
+<p><strong>禺，是猴一类。许慎说它是「兽之愚者」——但这个「愚」不是笨，是躁。</strong></p>
+<p><strong>猴的样子，谁都见过：一刻不停，见什么抓什么，抓了就丢，丢了再抓。</strong></p>
+<p><strong>「愚」这个字，画的就是这颗心：跟着猴跑。</strong></p>
+<p><strong>所以「愚」在老子这里，不是智力低，是心不静。</strong></p>
+<p><strong>而最硬的一条证据，不在字书，在人的嘴里：</strong></p>
+<p><strong>先秦人自称，最爱用「愚」。「愚以为」「愚窃以为」「愚不自量」——《战国策》里策士开口就是这三个字，《史记》里几乎每一篇谏言都有。</strong></p>
+<p><strong>一个人说「愚以为」，是在说「我这番话没耍机巧」，不是在说「我笨」。</strong></p>
+<p><strong>这是个姿态词：把自己放在「不算计」的位置上，才好说话。</strong></p>
+<p><strong>所以「将以愚之」，是让民心回到这个姿态——不算计、不争先、不拿聪明去换东西。</strong></p>
+<p><strong>这与第五十五章的赤子是一路：见闻俱在，不起争夺。</strong></p>
+<p><strong>注意「见闻俱在」这四个字：愚不是看不见，是看见了不动心。</strong></p>
+<p><strong>关灯和收心，是两件事；老子做的是后者。</strong></p>
+<p>一句分辨：禺是躁猴，愚是收心；愚不是看不见，是看见了不伸手。</p>
+<hr />
+<h2 id="六智多知是矢口智是加了个曰">六、智多：知是矢口，智是加了个「曰」</h2>
+<p>「智」这个字，比「知」多一个「曰」。</p>
+<p><strong>「知」，从矢从口：箭射中了，知道了。</strong></p>
+<p><strong>「智」，从知从曰：知道了，还要说出来。</strong></p>
+<p><strong>这一层加得极妙：知是「中」，智是「辩」。</strong></p>
+<p><strong>射中不需要说话；说出来的，就已经开始有立场了。</strong></p>
+<p><strong>春秋中后期，「智」字大量转指权谋、计策、外交机变。《左传》里那些「谋」「谮」「谲」「诈」，都是这个智的产物。</strong></p>
+<p><strong>所以「智多」不是「懂得多」，是「辩得多、算得多、绕得多」。</strong></p>
+<p><strong>一个共同体里，人人都在算别人怎么算自己，这个共同体的成本就高到无法治理。</strong></p>
+<p>第五十八章的「其政察察，其民缺缺」正是这个道理的另一面：<strong>上面查得越细，下面躲得越巧；躲得越巧，上面查得越细。</strong></p>
+<p><strong>这是一条自己咬自己尾巴的回路。</strong></p>
+<p>一句分辨：知是箭中了靶，智是中了还要说话；一开口，就有了立场。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="65" data-stem="ch65b-yi-zhi-hou">
+<svg viewBox="0 0 380 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="愚从心从禺：禺是猴，猴不蠢，是停不住" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="690" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 五 章 · 愚</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只猴</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">民之难治，以其智多。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「愚」，《说文》「戆也」，从心从禺——禺是猴，兽之愚者。</text>
+<text x="190" y="126" font-size="4.8" fill="#6E6459" text-anchor="middle">猴不蠢，猴是躁：一刻不停，见什么抓什么。愚，是心跟着猴跑。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、猴在肩上：心跟着猴跑</text>
+<line x1="176" y1="264" x2="173" y2="280" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="188" y1="264" x2="191" y2="280" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="170" y="234" width="24" height="30" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="182" cy="224" r="8" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="206" cy="218" rx="7.0200000000000005" ry="9.36" fill="#EFE6D4" stroke="#A2503B" stroke-width="1"/>
+<circle cx="206" cy="203.96" r="5.46" fill="#EFE6D4" stroke="#A2503B" stroke-width="1"/>
+<circle cx="200.852" cy="200.84" r="1.8719999999999999" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="211.148" cy="200.84" r="1.8719999999999999" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="204.752" cy="203.18" r="0.6240000000000001" fill="#A2503B"/>
+<circle cx="207.248" cy="203.18" r="0.6240000000000001" fill="#A2503B"/>
+<line x1="206" y1="206.3" x2="206" y2="208.64" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M199.76,221.12 C191.96,224.24 190.4,214.88 195.86,210.98" fill="none" stroke="#A2503B" stroke-width="1"/>
+<path d="M212.24,221.12 C220.04,225.02 223.94,218.78 220.04,212.54" fill="none" stroke="#A2503B" stroke-width="1"/>
+<path d="M170,236 C160,226 152,214 156,206" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="158" cy="200" r="6" fill="none" stroke="#A2503B" stroke-width="1"/>
+<text x="158" y="186" font-size="4.5" fill="#A2503B" text-anchor="middle">心</text>
+<text x="216" y="250" font-size="4.5" fill="#A2503B" text-anchor="middle">猴</text>
+<text x="190" y="304" font-size="4.6" fill="#A2503B" text-anchor="middle">心跟着猴跑：一刻不停，见什么抓什么</text>
+<text x="24" y="332" font-size="4.8" fill="#4A5C55">二、把猴放下来：它蹲在地上，心才落回身上</text>
+<line x1="176" y1="384" x2="173" y2="400" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="188" y1="384" x2="191" y2="400" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="170" y="354" width="24" height="30" rx="3" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="182" cy="344" r="8" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="182" cy="366" r="5.5" fill="none" stroke="#4A5C55" stroke-width="1.2"/>
+<text x="196" y="364" font-size="4.5" fill="#4A5C55">心落回身上</text>
+<ellipse cx="240" cy="384" rx="5.94" ry="7.92" fill="#EFE6D4" stroke="#A2503B" stroke-width="1"/>
+<circle cx="240" cy="372.12" r="4.62" fill="#EFE6D4" stroke="#A2503B" stroke-width="1"/>
+<circle cx="235.644" cy="369.48" r="1.584" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="244.356" cy="369.48" r="1.584" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="238.944" cy="371.46" r="0.528" fill="#A2503B"/>
+<circle cx="241.056" cy="371.46" r="0.528" fill="#A2503B"/>
+<line x1="240" y1="374.1" x2="240" y2="376.08" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M234.72,386.64 C228.12,389.28 226.8,381.36 231.42,378.06" fill="none" stroke="#A2503B" stroke-width="1"/>
+<path d="M245.28,386.64 C251.88,389.94 255.18,384.66 251.88,379.38" fill="none" stroke="#A2503B" stroke-width="1"/>
+<line x1="240" y1="398" x2="240" y2="400" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="240" y="416" font-size="4.5" fill="#A2503B" text-anchor="middle">猴放着，不打它</text>
+<text x="24" y="440" font-size="4.8" fill="#2F2A24">愚不是蠢：禺是猴，心跟着猴跑，才叫愚。</text>
+<text x="24" y="456" font-size="4.9" fill="#2F2A24">民之难治，以其智多——多的不是本事，是这份停不住。</text>
+<text x="24" y="474" font-size="5.0" fill="#4A5C55">收心，是把猴从肩上放下来；放下来它还在，只是不再拽着心跑。</text>
+<line x1="24" y1="492" x2="338" y2="492" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="500" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="516" font-size="5.2" fill="#2F2A24" text-anchor="middle">愚从心从禺：禺是猴，猴不蠢，是停不住；</text>
+<text x="190" y="528" font-size="5.2" fill="#4A5C55" text-anchor="middle">心跟着猴跑，才是那个愚字。</text>
+<line x1="20" y1="554" x2="360" y2="554" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="568" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="584" font-size="8.4" fill="#2F2A24">愚从心从禺：禺是猴，猴不蠢，是停不住；心跟着猴跑，才是那个愚字。</text>
+<text x="20" y="600" font-size="8.4" fill="#2F2A24">收心是把猴从肩上放下来：放下来它还在，只是不再拽着心跑。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、智多：知是矢口，智是加了个「曰」」</i><b>一只猴</b>读图一句：愚从心从禺：禺是猴，猴不蠢，是停不住；心跟着猴跑，才是那个愚字。</figcaption>
+</figure>
+<h2 id="七贼毁则为贼">七、贼：毁则为贼</h2>
+<p>「贼」这个字，今人多解作「盗贼」。</p>
+<p><strong>《说文》「贼，败也。」</strong></p>
+<p><strong>而《左传·文公十八年》给了最硬的界定：</strong></p>
+<p><strong>「毁则为贼。」</strong></p>
+<p><strong>毁掉，才叫贼。</strong></p>
+<p><strong>《左传》严格分「盗」与「贼」：窃取外物叫盗，从内部毁掉根本叫贼。</strong></p>
+<p><strong>所以「国之贼」不是「偷国家的人」，是「毁国家根基的人」。</strong></p>
+<p><strong>毁根基的手，往往是最聪明的那双手——因为它不砸，它蛀。</strong></p>
+<p><strong>以智治国，短期最见效：一纸条文下去，事情就办了；一个计策上去，对手就退了。</strong></p>
+<p><strong>但它同时在做另一件事：把「怎么绕」这门手艺，教给了所有人。</strong></p>
+<p><strong>这门手艺一旦传开，就收不回来。</strong></p>
+<p><strong>它不在外部——不是敌国打进来；它在内部：人心之间的信任被换成了计算。</strong></p>
+<p><strong>这就是「贼」这个字的分量：不是抢走什么，是把「能互相信」这件事毁掉了。</strong></p>
+<p>一句分辨：盗是拿走东西，贼是蛀空底子；最会蛀的，往往是最聪明的手。</p>
+<hr />
+<h2 id="八稽式稽是畱止停下来核对">八、稽式：稽是「畱止」，停下来核对</h2>
+<p>「稽」这个字，今天只剩「稽首」「稽查」两个词。</p>
+<p><strong>《说文》「稽，畱止也。」</strong></p>
+<p><strong>畱，就是留。止，就是停。</strong></p>
+<p><strong>「稽首」是把头留在地上，停很久，那是重礼。</strong></p>
+<p><strong>所以稽的本义不是「查」，是「停住不走」。</strong></p>
+<p><strong>「稽式」——停下来核对的标尺。</strong></p>
+<p><strong>为什么强调「停」？因为「知此两者」这件事，靠的不是聪明，是肯停。</strong></p>
+<p><strong>以智治国与不以智治国，两条路摆在那儿，谁都知道有这两条。</strong></p>
+<p><strong>但人在位子上，是停不住的：位子会推着他往前，成果会推着他加快。</strong></p>
+<p><strong>能在这两条之间停下来比对的人，才有「稽式」。</strong></p>
+<p><strong>「式」，《说文》「法也」，从工、弋声。</strong></p>
+<p><strong>工是矩尺；弋是系绳的箭。木工弹墨线，一头钉住，一头拉直，「啪」一声弹出一条黑线——那就是式。</strong></p>
+<p><strong>所以式是「弹出来的那条线」，不是墙上写的字。</strong></p>
+<p><strong>线的作用是：让歪的东西自己显出来。</strong></p>
+<p>一句分辨：稽是停住，式是弹线；停不住的人，看不见自己歪在哪儿。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="65" data-stem="ch65c-yi-dao-mo-xian">
+<svg viewBox="0 0 380 586" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="稽式是木工弹的那道线：它不评价木头，只让木头看见自己" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="586" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 五 章 · 稽</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一道墨线</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知此两者亦稽式。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「稽」，《说文》「留止也」，又有「考」义：稽式，是拿来校量的那个样式。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">木工弹墨线：线一响，歪的木头自己就显出来了。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、木上一道线，木头自己看见自己</text>
+<path d="M120,250 L160,244 L200,254 L240,244 L252,250 L252,282 L120,282 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="116" y1="282" x2="256" y2="282" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="128" y1="262" x2="244" y2="262" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="128" y1="269" x2="244" y2="269" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="128" y1="276" x2="244" y2="276" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="106" y1="228" x2="266" y2="228" stroke="#2F2A24" stroke-width="1.6"/>
+<rect x="98" y="222" width="14" height="12" fill="#F6EFE0" stroke="#2F2A24" stroke-width="1"/>
+<rect x="260" y="222" width="14" height="12" fill="#F6EFE0" stroke="#2F2A24" stroke-width="1"/>
+<line x1="160" y1="228" x2="160" y2="244" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="2 2"/>
+<line x1="240" y1="228" x2="240" y2="244" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="2 2"/>
+<text x="186" y="216" font-size="4.6" fill="#A2503B" text-anchor="middle">线是直的，木是歪的——差多少，一眼看见</text>
+<text x="186" y="300" font-size="4.6" fill="#6E6459" text-anchor="middle">线不评价这块木头，它只把差处显出来</text>
+<text x="24" y="322" font-size="4.8" fill="#2F2A24">稽式不是尺子上的刻度，是弹出来的那一道线：留在木上，木头自己就看见了。</text>
+<text x="24" y="338" font-size="4.9" fill="#2F2A24">知此两者亦稽式——「以智治国」与「不以智治国」，就是这一道线。</text>
+<text x="24" y="356" font-size="5.0" fill="#4A5C55">常知稽式，是谓玄德：常拿它量自己，不拿它去量别人。</text>
+<line x1="24" y1="374" x2="338" y2="374" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="382" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="398" font-size="5.2" fill="#2F2A24" text-anchor="middle">稽式是木工弹的那道线：它不评价，只显出来；</text>
+<text x="190" y="410" font-size="5.2" fill="#4A5C55" text-anchor="middle">常知稽式，是谓玄德。</text>
+<line x1="20" y1="436" x2="360" y2="436" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="450" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="466" font-size="8.4" fill="#2F2A24">稽式是木工弹的那道线：它不评价，只显出来；常知稽式，是谓玄德。</text>
+<text x="20" y="482" font-size="8.4" fill="#2F2A24">线一响，歪的木头自己就显出来了。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、稽式：稽是「畱止」，停下来核对」</i><b>一道墨线</b>读图一句：稽式是木工弹的那道线：它不评价，只显出来；常知稽式，是谓玄德。</figcaption>
+</figure>
+<h2 id="九玄德两股丝看不见端头">九、玄德：两股丝，看不见端头</h2>
+<p>「玄」在第一章立过：甲骨文是两股丝线交缠。</p>
+<p><strong>两股丝缠在一起，颜色深，看不到头尾。</strong></p>
+<p><strong>所以「玄」不是「黑」，是「深得看不见结构」。</strong></p>
+<p><strong>「常知稽式，是谓玄德」——把这条线一直守着，就是玄德。</strong></p>
+<p><strong>注意这个定义的方式：玄德不是一种品德，是一种「一直守着」的状态。</strong></p>
+<p><strong>它不显在政令里，不显在功业里，显在「没有多做什么」上。</strong></p>
+<p><strong>第五十一章的玄德是「生而不有，为而不恃，长而不宰」——做了三件，不拿三件。</strong></p>
+<p><strong>本章的玄德是「常知稽式」——不添一件。</strong></p>
+<p><strong>一个是「做了不拿」，一个是「压根不添」。同一件事的两头。</strong></p>
+<p>一句分辨：玄德不是多出来的德，是没多出来的那部分。</p>
+<hr />
+<h2 id="十与物反反是手攀山崖折回来">十、与物反：反是手攀山崖，折回来</h2>
+<p>「反」这个字，第四十章立过：反者道之动。</p>
+<p><strong>字形是从厂从又——厂是山崖，又是手。</strong></p>
+<p><strong>一只手攀着崖壁，往上走不通了，折回来。</strong></p>
+<p><strong>所以「反」从一开始就有两个方向的意思：往回走，和方向相反。</strong></p>
+<p><strong>「与物反矣」——物，是世俗的方向：向外、求明、求智、求彰显。</strong></p>
+<p><strong>玄德的方向是折返：向内、归朴、归静。</strong></p>
+<p><strong>这里要说清一件事：反不是「对着干」。</strong></p>
+<p><strong>对着干，还是在那条路上，只是掉了个头；掉头的人，走的还是同一条路。</strong></p>
+<p><strong>折返，是换了一条路——从崖上下来，不走崖了。</strong></p>
+<p><strong>所以老子不是「反智」，是「不在这条路上比聪明」。</strong></p>
+<p>一句分辨：反不是掉头对着干，是从崖上下来换条路。</p>
+<hr />
+<h2 id="十一大顺顺是纹理通了">十一、大顺：顺是纹理通了</h2>
+<p>「顺」这个字，今人多解作「服从」。</p>
+<p><strong>《说文》「顺，理也。从页从川。」</strong></p>
+<p><strong>页，是头；川，是贯穿的流水。</strong></p>
+<p><strong>头发顺着梳，一根一根，不打架——这就是顺。</strong></p>
+<p><strong>所以顺的本义不是「听谁的」，是「纹理通了」。</strong></p>
+<p><strong>「大顺」，不是「所有人都听话」，是「所有人的纹理都通了」。</strong></p>
+<p><strong>通到什么程度？各走各的，不撞。</strong></p>
+<p><strong>这正是第六十章的「两不相伤，德交归焉」——两条腿交叉，各让一条腿，各回各家。</strong></p>
+<p><strong>大顺不是整齐，是通。</strong></p>
+<p><strong>整齐要靠外力：一条线拉过去，高的削平，低的垫高。</strong><br />
+<strong>通不靠外力：各按各的纹理，交汇处不错位。</strong></p>
+<p>一句分辨：顺是纹理通了，不是队伍齐了；齐要靠削，通只要不错位。</p>
+<hr />
+<h2 id="十二专题对位本章与第三四十五十七五十八五十九六十四五十三章的七条接线">十二、专题对位：本章与第三、四十、五十七、五十八、五十九、六十四、五十三章的七条接线</h2>
+<p><strong>一、与第三章：无知无欲，就是本章的「愚之」。</strong></p>
+<p>第三章的「无知无欲」，不是让人没有知识，是不点燃「争」的那根引线。本章的「愚之」，是同一件事在治国层面的说法。</p>
+<p><strong>二、与第四十章：与物反，就是反者道之动。</strong></p>
+<p>第四十章讲「反」是道的动作；本章讲「与物反」是玄德的方向。一个是规律，一个是姿态。</p>
+<p><strong>三、与第五十七章：不以智治国，就是「无为好静」。</strong></p>
+<p>第五十七章说「我无为而民自化，我好静而民自正」——无为好静，落地就是不打光、不添条款。</p>
+<p><strong>四、与第五十八章：闷闷与察察，正是本章的分水岭。</strong></p>
+<p>「其政闷闷」是不尚机察；「其政察察」是把光打到每一处。闷闷生淳淳，察察生缺缺。</p>
+<p><strong>五、与第五十九章：啬，就是不去点燃。</strong></p>
+<p>每添一条机巧，就是一次支出；啬是少支，不是不支。</p>
+<p><strong>六、与第六十四章：不打光，是「辅」的另一半。</strong></p>
+<p>「辅」是给位置不塑形；「不以明民」是不打光不定坐标。一个管形状，一个管位置。</p>
+<p><strong>七、与第五十三章：以智术炫耀，是治理层面的盗夸。</strong></p>
+<p>盗夸是「把成果举起来」；以智治国是「把聪明举起来」。举的东西不同，手一样。</p>
+<hr />
+<h2 id="十三模型对位一盏灯一只猴一道墨线">十三、模型对位：一盏灯、一只猴、一道墨线</h2>
+<p><strong>第一，一盏灯。</strong> 灯本身不错，屋里黑着没法走路。但灯挂在屋子正中，人人的影子都落在脚下，谁都在看谁的影子长短。老子说的不是吹灯，是不把灯挪到人头顶。</p>
+<p><strong>第二，一只猴。</strong> 猴不蠢，猴是停不住。心跟着猴跑，就是「愚」这个字画的样子；收心，是把猴从肩上放下来。</p>
+<p><strong>第三，一道墨线。</strong> 木工弹线，线一响，歪的木头自己就显出来了。这条线不评价木头，只让木头看见自己。</p>
+<p><strong>三样东西对应三层：光（照）、心（动）、线（准）。</strong></p>
+<p><strong>第一层管「给不给坐标」，第二层管「动不动」，第三层管「准不准」。</strong></p>
+<p>一句分辨：灯照路不照人，猴放下不打死，线弹出不刻死。</p>
+<hr />
+<h2 id="十四与第四十至六十四章的闭环">十四、与第四十至六十四章的闭环</h2>
+<p>四十：反者道之动——本章「与物反矣」是它的姿态版。</p>
+<p>四十一：大器免成——不添，所以免成。</p>
+<p>四十二：冲气以为和——纹理通了，气才走得动。</p>
+<p>四十三：至柔驰骋——不打光，是最柔的一种治理。</p>
+<p>四十四：知足知止——知稽式，就是知道在哪儿停。</p>
+<p>四十五：大成若缺——不添条款，留着缺。</p>
+<p>四十六：知足之足——不比较，所以足。</p>
+<p>四十七：不见而明——本章的「明」是打光，那一章的「明」是不用看就明白。</p>
+<p>四十八：为道日损——不以智，就是损。</p>
+<p>四十九：圣人无常心——不打光，才容得下各人的心。</p>
+<p>五十：善摄生——不给自己加戏，也不给别人加戏。</p>
+<p>五十一：玄德——本章的玄德是它的守成版。</p>
+<p>五十二：知子守母——明民是抓子，愚之是守母。</p>
+<p>五十三：盗夸——举聪明的，和举成果的是同一只手。</p>
+<p>五十四：善建不拔——建得深，所以拔不动。</p>
+<p>五十五：含德之厚——赤子见闻俱在而不争。</p>
+<p>五十六：玄同——不打光，才不制造分别。</p>
+<p>五十七：以正治国——正是位置正，不是手段正。</p>
+<p>五十八：闷闷——本章的分水岭在这儿。</p>
+<p>五十九：啬——少支一次，多留一分。</p>
+<p>六十：两不相伤——纹理通了，就不相撞。</p>
+<p>六十一：大者宜为下——下，是不站到人头顶上打光。</p>
+<p>六十二：万物之奥——奥是那个不点灯的角。</p>
+<p>六十三：图难于易——在没裂时定形。</p>
+<p>六十四：辅而不塑——托住，不打光。</p>
+<hr />
+<h2 id="十五儒道校准-9">十五、儒道校准</h2>
+<p>这一章最容易拿来打儒家：<strong>「民可使由之，不可使知之」</strong>（《论语·泰伯》），历来被当作儒家的愚民论，和本章的「将以愚之」配成一对。</p>
+<p><strong>先说清楚：这句的句读，历来两存。</strong></p>
+<p><strong>一读作「民可使由之，不可使知之」；一读作「民可，使由之；不可，使知之」。</strong> 两种读法都有人主张，按后一种，意思正相反。<strong>本书不判，只记这一点：把一句话的句读当成定论去判一个学派，本身就不够「稽」。</strong></p>
+<p><strong>再说本章与儒家的真分野，不在「愚不愚」，在「用什么代替智」。</strong></p>
+<p><strong>孔子的替代品是「礼」。</strong> 昭公二十九年晋铸刑鼎，孔子反对，理由是「民在鼎矣，何以尊贵？贵贱无序，何以为国」——他要的是那个不写在鼎上、而长在人身上的秩序。</p>
+<p><strong>老子的替代品是「朴」。</strong> 他不给替代的条文，他给的是一种状态：心不往外跑。</p>
+<p><strong>一个用可学的东西替代争，一个用不可学的东西替代争。</strong></p>
+<p><strong>这里要挡一手：不能因此说儒家只是「换一套规矩来控制人」。</strong> 《论语·颜渊》「君子之德风，小人之德草，草上之风必偃」——孔子也知道真正起作用的不是条文，是风气。<strong>他与老子看见的是同一件事：条文管不住人心。</strong></p>
+<p><strong>但也必须说清区别：儒家的功夫在「教」，教到人人知礼；老子的功夫在「不教」，不教到人人守朴。</strong></p>
+<p><strong>教，必然要打光——不打光怎么教？</strong></p>
+<p><strong>所以两家在这里正式分手：一家认为人需要被照亮，一家认为照亮本身就是代价。</strong></p>
+<p><strong>再挡一手：</strong> 老子不是主张让人无知。<strong>「愚」是姿态，不是智力；他反对的是「以智相争」，不是「知」本身。</strong> 否则本书前面五十二章的「知常曰明」，就成了自相矛盾。</p>
+<hr />
+<h2 id="十六避坑要点-9">十六、避坑要点</h2>
+<p><strong>一、把「愚之」读成愚民政策。</strong></p>
+<p>这是本章第一大坑，且在当代读者里几乎成了默认答案。<strong>愚是「心不跟猴跑」，不是「脑子不转」。证据在先秦人自己的嘴里：「愚以为」。</strong></p>
+<p><strong>二、把「智」读成智慧。</strong></p>
+<p>本章的智，是「知」加「曰」：知道了还要说出来、辩起来、算起来。<strong>老子反对的不是知道，是拿知道去争。</strong></p>
+<p><strong>三、把「明民」读成启蒙。</strong></p>
+<p>明是「照」。<strong>启蒙是好东西，但启蒙一旦变成「把每个人的位置都照出来」，就变成了坐标系统，人人对着坐标算。</strong></p>
+<p><strong>四、把「国之贼」读成「偷国的人」。</strong></p>
+<p>《左传》「毁则为贼」。<strong>贼是蛀，不是抢；是让「能互相信」这件事失效。</strong></p>
+<p><strong>五、把「稽式」读成「教条」。</strong></p>
+<p>稽是「畱止」——停下来核对。<strong>教条是不用核对的，稽式是每次都要停下来核对的。</strong></p>
+<p><strong>六、把「与物反」读成「反智」或「反社会」。</strong></p>
+<p>反是折返，不是对着干。<strong>对着干还在同一条路上；折返是换条路。</strong></p>
+<p><strong>七、把「大顺」读成「整齐划一」。</strong></p>
+<p>顺是「理也」——纹理通了。<strong>齐要削，通只要不错位。</strong></p>
+<p><strong>八、以为本章与第五十二章「知常曰明」矛盾。</strong></p>
+<p>不矛盾。<strong>一个明在内，一个明在外；一个是自己明白，一个是拿光去照人。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+明是月光从窗格照进屋：照是打光，不是自己亮。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+明民是打光，看得清位置，就有了比较。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+愚在先秦是一个人的姿态，不是一个人的智力。</p>
+</blockquote>
+<h2 id="十七本章结语-9">十七、本章结语</h2>
+<p><strong>这一章只有一件事：分清「照」与「亮」。</strong></p>
+<p><strong>亮，是自己有光；照，是拿光去打别人。</strong></p>
+<p><strong>老子不是不让人亮，是不让人拿着灯去照别人——因为一照，人人都有了影子，人人都在意影子长短。</strong></p>
+<p><strong>而「愚」这个字被冤枉了两千多年。它画的是心跟着猴跑，说的是这颗心停不下来；先秦人拿它自称，说的是「我不算机巧」。</strong></p>
+<p><strong>至于「贼」，《左传》早就定死了：毁则为贼。</strong></p>
+<p><strong>以智治国最厉害的地方，不是它办不成事——它往往办得又快又漂亮；是它顺手把「怎么绕」这门手艺教给了所有人。</strong></p>
+<p><strong>手艺一传开，就收不回来。人心之间的信任，被换成了计算。</strong></p>
+<p><strong>这就是「毁」。</strong></p>
+<p><strong>所以老子最后给的，不是一条更好的治国术，是一个方向：与物反。</strong></p>
+<p><strong>世人向外，他往回；世人求明，他守朴；世人争一条线，他弹一条线让人自己看见歪。</strong></p>
+<p><strong>弹完就收起来。</strong></p>
+<hr />
+<h2 id="本章金句-64">本章金句</h2>
+<p align="center">
+古之善为道者，非以明民，将以愚之。
+</p>
+<p align="center">
+明者，照也；月自窗入，非自天出。
+</p>
+<p align="center">
+照路则明，照人则影；
+</p>
+<p align="center">
+影一落，人皆较其短长。
+</p>
+<p align="center">
+愚者，心不随猴；猴非蠢，躁而不止。
+</p>
+<p align="center">
+愚以为者，非自贬其智，自明其不巧。
+</p>
+<p align="center">
+民之难治，以其智多。
+</p>
+<p align="center">
+知者矢中，智者中而更言之；
+</p>
+<p align="center">
+一言，则有其立。
+</p>
+<p align="center">
+故以智治国，国之贼。
+</p>
+<p align="center">
+毁则为贼；蛀者最巧，毁者最静。
+</p>
+<p align="center">
+常知稽式，是谓玄德。
+</p>
+<p align="center">
+稽者，畱止；式者，墨线。
+</p>
+<p align="center">
+停而后弹，弹而后见其歪。
+</p>
+<p align="center">
+与物反矣，然后乃至大顺。
+</p>
+<p align="center">
+反者，舍崖而下，非掉头而对；
+</p>
+<p align="center">
+顺者，纹理自通，非队伍之齐。
+</p>
+<p align="center">
+不打其光，不添其线，
+</p>
+<p align="center">
+此谓玄德，此谓大顺。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>明是月光从窗格照进屋：照，不是自己亮。</td></tr>
+<tr class="even"><td>行</td><td>今天不打光到别人身上，让他被看清。</td></tr>
+<tr class="odd"><td>归</td><td>愚是姿态，不是智力。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-64">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>第六十四章落在“辅万物之自然而不敢为”，讲不妄以己意干预造化。本章转向治国的核心分水岭：用机巧智识治理，还是用玄德守护本朴。</p>
+<p>本章最容易被误读为愚民政策，这是理解本章的第一道关口。老子所说的“愚”，不是愚昧蠢笨、闭塞民众见闻；所说的“智”，也不是求真明理的智慧，而是向外分别、算计、巧饰、争竞的机心之智。</p>
+<p>世人习惯以智明民：教给人分辨得失、巧取资源、装饰言辞、互相博弈，不断增厚“执有”之心。智越多，人心的边界、算计越多，对立、巧伪随之滋生，治理成本持续上升，这就是“国之贼”。</p>
+<p>善为道者，是收敛这套机巧的向外开启，护持人心本然朴素的状态。朴素，不是无知，是不起攀缘算计的妄心，守住内在的虚静，和第三章“无知无欲”一脉同源。</p>
+<p>“稽式”，是可长久遵循的法式、范式。懂得“以智为贼、不智为福”这一对对照，并且恒常持守这个准则，便是玄德。玄德的特质，是和万物世俗的方向反向而行：世人向外逐智、逐明、逐有；玄德向内归朴、归静、归无。反向而行，最终抵达大顺——万物各安其性，自然和顺，无强为、无对抗。</p>
+<p>古时善于以道治国的人，不是去开启民众的机巧分别之心，而是护持民众本有的淳朴。</p>
+<p>民众之所以难以治理，根源在于算计巧伪的机心太多。</p>
+<p>所以，依靠机巧智术治国，是邦国的祸害；不依靠机巧智术治国，才是邦国的福泽。</p>
+<p>明白这两条（以智、不以智）的分别，便是恒久的法式。</p>
+<p>恒常持守这个法式，就叫作玄德。</p>
+<p>玄德幽深辽远，和万物向外驰逐的方向相反；回归本朴，而后天下方能通达和顺。</p>
+<p>时代背景：春秋晚期，士阶层兴起，游说、权谋、辩术兴盛。各国君主争相任用智谋之士，设计计策、外交诡诈、巧言争利。智术越发达，虚伪、欺诈、倾轧越多；礼法条文越细密，钻空子的手段也随之而生。老子亲眼看见这套“以智相争”的风气不断撕裂社会，于是提出这条根本的治理分界。这里的智，就是后世权谋之智，不是明道之智。</p>
+<p><strong>逐句终极深解（内嵌核心字造字溯源与春秋语义）</strong></p>
+<p>古之善为道者，非以明民，将以愚之</p>
+<p>明【造字溯源】：甲骨、金文「明」，从日、从月。日月并照，光照而显现，把暗处的物象照亮，令边界清晰显现。</p>
+<p>春秋语境：光明、显明；也指教化开示、教人分辨利害优劣。</p>
+<p>老子本章义涵：明民，不是启发真知，是主动向外照见、划分边界，持续培植人的分别心、利害心，引导人攀比、算计，不断建立起执取之“有”。这里要特别区分：五十二章“知常曰明”，是向内归根的照见；本章“明民”，是向外离散的分辨，二者完全相反。</p>
+<p>愚【造字溯源】：金文「愚」从心、从禺。禺本义为母猴，猴性好动逐物；合“心”，本义是心神向外追逐外物。后世才固化为蠢笨的贬义。</p>
+<p>春秋语境：一为世俗义，迟钝不明；二为道家取用古义，心不主动分别、不攀缘利害。</p>
+<p>老子本章义涵：将以愚之，绝非愚弄、蒙蔽百姓。而是收敛“明”这套向外分辨、博弈的机心，令人心不向外驰逐争夺，安守本朴。愚不等于没有感知，如同赤子，见闻俱在，而无争夺算计之念，呼应五十五章含德之厚。</p>
+<p>善为道者的教化，不向外点燃竞争算计之心，守护人本来的朴素本心。</p>
+<p>民之难治，以其智多</p>
+<p>智【造字溯源】：金文「智」，从知、从曰。知是矢+口，箭矢精准射中目标而知晓；曰为言说。本义：识别、判断，用言语区分界定事物。</p>
+<p>春秋语境：春秋中后期，“智”大量指代权谋、计策、外交机变、辩术，是博弈争胜的手段。</p>
+<p>老子本章义涵：本章之智，特指机巧、趋利避害的分别之智，不是体道的明慧。</p>
+<p>机心一多，人人懂得伪装、趋避、钻营，人人优先抓取私利。法令规范，都会被智术规避利用，执念边界丛生，民心难以安顿。对应五十八章“其政察察，其民缺缺”：治术精明细密，民众的巧伪应对也随之滋长。</p>
+<p>故以智治国，国之贼；不以智治国，国之福</p>
+<p>贼【造字溯源】：金文「賊」，从戈、从贝。贝代表财货，戈为兵器；持戈损毁贝，主动毁坏根本。先秦严格区分盗与贼：盗是窃取外物，贼是从内部侵蚀、败坏根基。</p>
+<p>春秋语境：《左传》多见，多指内生、伤本的祸患，而非外敌劫掠。</p>
+<p>老子本章义涵：国之贼。以智治国的祸患不在外部，而在内生：机巧之风慢慢侵蚀人心本朴，瓦解共同体的生机根基，属于内在的败坏。五十七章“我无为而民自化，我好静而民自正”，正是“不以智治国”的落地形态。</p>
+<p>补充：治理依然需要事理层面的明辨，只是底层根基，不能建立在互相提防、博弈的机巧之上。</p>
+<p>知此两者亦稽式。常知稽式，是谓玄德</p>
+<p>稽【造字溯源】：金文「稽」，从禾，从旨，从丂。本义停留、反复核验、对照审视，定格参照。</p>
+<p>春秋语境：稽古、稽度，反复考察、取法参照。</p>
+<p>式【造字溯源】：金文「式」，从工，弋声。工是规矩，弋是标杆。本义标杆、样板、法度模型。</p>
+<p>春秋语境：式，礼法、可仿效的准则。</p>
+<p>老子本章义涵：稽式，经反复核验、可以长久持守的根本范式。将“以智治国、不以智治国”两条路径对照核验，看清二者截然不同的走向，这个对照本身，就是恒久准则。</p>
+<p>玄【造字溯源】：甲骨文玄，两股丝线缠绕，幽深难见端头。</p>
+<p>春秋语境：幽隐、深远，超出目视、言语表层。</p>
+<p>老子本章义涵：玄德，德不显扬于政令智术之中，藏在万物运化深处，默然护持生机，承接五十一章“生而不有，为而不恃，长而不宰”的玄德定义。</p>
+<p>玄德深矣，远矣，与物反矣，然后乃至大顺</p>
+<p>反【造字溯源】：金文「反」，从厂、从又（手）。手攀山崖，由外折返，回到来路本源。</p>
+<p>春秋语境：两层含义，返回本源、方向相反。</p>
+<p>老子本章义涵：与物反矣。物，是世俗通行的方向：向外、求明、求智、求彰显。玄德的路径是折返，回归朴素本源，直接对应四十章「反者道之动」。不是对抗万物，只是不顺着世人向外驰逐的流势。</p>
+<p>顺【造字溯源】：金文「順」，从页、从川。页为人首，川为流水；如同流水顺着地势流通，不壅塞、不硬堵。</p>
+<p>春秋语境：顺性、顺理，不强行压制、改造。</p>
+<p>老子本章义涵：大顺。不是整齐划一、所有人趋同，是万民万物顺着自身本然之性流通，没有机巧权术、强令的阻滞，彼此不相伤害，呼应六十章“两不相伤，德交归焉”。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动第三章【无知无欲】：本章“愚之”就是护持无知无欲的本朴，不激发攀缘争夺的欲望。</p>
+<p>联动四十章【反者道之动】：“与物反矣”直接呼应反的本义——返归本根，和世俗向外的方向反转。</p>
+<p>联动五十七章【无为好静】：不以智治国，就是无为好静的治理落地，不靠巧术管控。</p>
+<p>联动五十八章【其政闷闷，其民淳淳】：闷闷，就是不尚机智、不苛察精明；淳淳，就是这里的朴愚。</p>
+<p>联动五十九章【啬】：收敛机巧向外的耗散，就是啬。不持续点燃人心的算计之欲，养护德本。</p>
+<p>联动六十四章【辅万物之自然而不敢为】：不依靠智术操控、诱导民众，只是护持本然，不敢妄为。</p>
+<p>联动53章【盗夸】：以智术炫耀、用智谋控驭，是治理层面的盗夸，向外彰显机巧。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>本章承接上一章“辅万物自然”，专门点出治理层面最关键的分叉点：治理究竟是依靠机巧智术，还是护持本朴。</p>
+<p>老子明确区分两种“智”：一种是算计博弈、巧饰趋利的机智；一种是体道、观照的明慧。他反对的是前者。善为道者，不去点燃民众的机心，不用利害、权谋引导大家互相竞争、伪装。民众难治的根源，恰恰就是这套机心不断滋生。</p>
+<p>以机智治国，短期见效，长久则民风伪诈，互相提防，不断耗损生机，是国之贼；守住清静朴厚，不尚权谋巧术，才是长久之福。看清这个分界，恒常持守，就是玄德。</p>
+<p>玄德幽深辽远，和世人向外追逐聪明、利益的方向相反，是往本源回归。当治理不再以机巧驱使人心，万民回归本朴，各顺其性，天下才能抵达大顺的境界。</p>
+<p>这一章，把修身的“啬、静、无执”放大到一国治理：修身收敛一己机心，治国收敛全民的机巧之争，底层是同一个玄德。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<p>62：万物之奥，道无弃人；拱璧驷马，不如坐进此道</p>
+<p>63：为无为，事无事，味无味；图难于易，为大于细，圣人终不为大</p>
+<p>64：为之于未有，治之于未乱；慎终如始，辅万物之自然而不敢为</p>
+<p>65：善为道者，非以明民，将以愚之；知稽式，与物反，乃大顺</p>
+<p>继续推进融合</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本，见第一节、第四节。<br />
+〔三〕字书：《说文解字》「明，照也，从月从囧」「愚，戆也，从心从禺」「贼，败也」「稽，畱止也」「式，法也」「顺，理也，从页从川」，见第四节至第十一节。<br />
+〔四〕史证：《左传·昭公六年》叔向诒子产书「民知有辟，则不忌于上，并有争心」，见第二节；《左传·昭公二十九年》晋铸刑鼎、孔子「民在鼎矣」，见第二节、第十五节；《左传·文公十八年》「毁则为贼」，见第七节。<br />
+〔五〕儒道对读：《论语·泰伯》「民可使由之」句读两存，见第十五节；《论语·颜渊》「君子之德风」，见第十五节。<br />
+〔六〕内证：参本书第三章（无知无欲）、第四十章（反者道之动）、第五十二章（知常曰明）、第五十八章（闷闷与察察）、第六十四章（辅而不塑）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第十一章｜有之以为利，无之以为用</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch10.html" data-next="ch12.html"><h1 id="第十一章有之以为利无之以为用">第十一章｜有之以为利，无之以为用</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第五章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+三十辐共一毂，当其无，有车之用。<br>埏埴以为器，当其无，有器之用。<br>凿户牖以为室，当其无，有室之用。<br>故有之以为利，无之以为用。
+</p>
+<hr />
+<h2 id="本章导读-10">本章导读</h2>
+<p>这一章，把「无」从符号落到形器上。</p>
+<p>车轮、陶器、屋子，三样东西各说一遍，说的其实是同一件事：有形的那一层，给出可以依托的「利」；被边界撑开的那片虚，才生出真正起作用的「用」。</p>
+<p>全章只有四句，历代注家多把它读成技巧；其实它是一份分寸表——该立多少界，该留多少空，界立在哪里才不把空堵死。读的时候，不妨把车、器、室换成自己手边的一件事：一份日程、一个家、一支团队。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>车、器、室三例一理：利在有形，用在无；本章是一份立界留空的分寸表。</p>
+<h2 id="本章原文-10">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+三十辐共一毂，当其无，有车之用。<br />
+埏埴以为器，当其无，有器之用。<br />
+凿户牖以为室，当其无，有室之用。<br />
+故有之以为利，无之以为用。</p>
+</blockquote>
+<p>本章只说一件事：同一件东西，有形的那部分给人「利」，无形的那片空给人「用」。车、器、室，三个例子，一个道理。</p>
+<p>附论一的杯喻，就是「埏埴以为器」这一句化出来的；读到这里，杯子要退回原位，让车、器、室三样一起站出来。</p>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>三十辐共一毂，当其无，有车之用——界撑开的那片虚，才是「用」。</td></tr>
+<tr class="even"><td>用</td><td>埏埴以为器、凿户牖以为室，三个例子一个理：利在有形那层，用在无的那片。</td></tr>
+<tr class="odd"><td>落</td><td>故有之以为利，无之以为用。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：这不是技巧，是一份分寸表：该立多少界，该留多少空，界立在哪里才不把空堵死。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>辐</strong></td><td>车轮辐条</td><td>三十辐</td></tr>
+<tr class="even"><td><strong>毂</strong></td><td>车轮中心穿轴的圆木</td><td>共一毂</td></tr>
+<tr class="odd"><td><strong>当</strong></td><td>正对、承当</td><td>当其无：正对着那片空</td></tr>
+<tr class="even"><td><strong>埏埴</strong></td><td>埏，揉土；埴，黏土</td><td>埏埴以为器</td></tr>
+<tr class="odd"><td><strong>户牖</strong></td><td>户为半门，牖为交窗</td><td>凿户牖以为室</td></tr>
+<tr class="even"><td><strong>利</strong></td><td>可依托</td><td>有之以为利</td></tr>
+<tr class="odd"><td><strong>用</strong></td><td>起作用</td><td>无之以为用</td></tr>
+</tbody></table></div>
+<h2 id="一心法总纲">一、心法总纲</h2>
+<p>有，是边界、构件、有形迹；它提供「可以依托、可以拿捏、可以搭建」的便利，谓之<strong>利</strong>。</p>
+<p>无，不是真空，是边界撑开的虚场、开放空间、功能生发位；一切真正起作用的生机、流动、容纳、转化，都在这个虚场里运行，谓之<strong>用</strong>。</p>
+<p>利是载体之便，用是功能之本。以有托无，以无驭有；本然之为，即是以无为目标而创有。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+有给你抓手，无给你生机；<br />
+有让功能落得住，无让生机长得出。</p>
+</blockquote>
+<hr />
+<h2 id="二背景车器室">二、背景：车、器、室</h2>
+<p>车、器、室，是春秋日用里的三件大物。</p>
+<p>车：战车之制，轮有三十辐，辐条集于毂，毂中空受轴。一乘之车，辐、毂、舆、辕、衡、轭，件件有数；车的好坏，决定一国兵力。</p>
+<p>器：埏埴以为器，揉黏土、拉坯、入窑。春秋陶器与青铜器并行，日用多为陶，礼用多为铜。</p>
+<p>室：宫室之制，有堂有室，户牖开其间。户是单扇，牖是窗；室的用处，全在门窗开出来的通透与进出处。</p>
+<p>三件的共同点，都是「空处起作用」：毂空才能转，器空才能盛，室空才能居。</p>
+<hr />
+<h2 id="三逐句解车器室三个容器原型">三、逐句解：车、器、室，三个容器原型</h2>
+<h3 id="三十辐共一毂当其无有车之用">① 三十辐共一毂，当其无，有车之用</h3>
+<p>辐，轮辐；毂，车轮中心那个可以穿轴的轮毂。一圈辐条汇集到毂上，全部是「有」：木料、骨架、硬边界、有形结构。</p>
+<p><strong>当其无</strong>：不是毂里面空着一团空气那么简单，是毂中心留出的那个虚位。正因为有这个虚位，轴才能穿进去、转起来；轮子才能滚动、传力、载物。</p>
+<ul>
+<li><strong>有（辐、毂）</strong>：给车轮一个定型、一个抓手、一套传动骨架；你要造轮子、修轮子、拿住轮子，都靠这套有形结构——这就是「利」；</li>
+<li><strong>无（毂中空）</strong>：转动这个核心功能发生的地方；没有这个空，毂就是实心木坨，辐条再漂亮也转不起来，车就失去它本来的「用」。</li>
+</ul>
+<p>不是先造一个空，再堆辐条；是用一圈有形骨架，把一个可以流转运动的虚场给「放出来」。骨架是为了撑开转动的可能，而不是单纯为一堆木头。</p>
+<h3 id="埏埴以为器当其无有器之用">② 埏埴以为器，当其无，有器之用</h3>
+<p>埏埴，揉黏土，捏坯、烧陶——附论一讲的那只杯子，就在这里。黏土、器壁、造型，全是「有」。</p>
+<p>器壁围成一圈边界，中间让出虚场。有这个虚场，才能盛水、盛饭、盛汤，流转、倾倒，容纳万物。</p>
+<ul>
+<li><strong>利</strong>：黏土烧成器壁，有形状、有把手、有承载力；你拿得住、摆得稳、传得开；</li>
+<li><strong>用</strong>：容纳、盛放、流转；这个功能不在陶土本身，而在边界之间开放的虚位。</li>
+</ul>
+<p>再扣那个容易踩的坑：不是「空就是一切」。一把散泥没有定型，虚场散掉，再能盛也落不住；纯有实心一坨，虚场堵死，生机功能直接归零。</p>
+<h3 id="凿户牖以为室当其无有室之用">③ 凿户牖以为室，当其无，有室之用</h3>
+<p>户是门，牖是窗；墙、梁、屋顶、地基，全部是「有」。房子不是一堆墙堆出来好看，是墙围成一片空间，开门窗打通流动通道，留出人可以进去居住、呼吸、活动、往来的虚场。</p>
+<ul>
+<li><strong>有（墙、梁、门窗框）</strong>：划出领地、遮风挡雨、给空间一个稳定框架；提供搭建、维护、依托之「利」；</li>
+<li><strong>无（室内虚空）</strong>：居住、停留、往来、生活发生的场；墙再厚再华丽，如果封死填满，那就只是一座土堆，不是房子。</li>
+</ul>
+<p>房子的目标不是墙，是墙围出来那一片可以让人活在里面的流动空间。和杯子、车轮同源：有形构件，都是为撑开一个功能虚场而生。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+辐聚而成毂，毂虚而轴可穿；<br />
+泥成而为壁，壁围而物可盛；<br />
+墙立而成室，室空而人可居。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="11" data-stem="ch11b-san-shi-fu-yi-gu">
+<svg viewBox="0 0 380 754" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="辐条再漂亮，毂是实心木坨，也转不起来" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="754" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 一 章 · 毂</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">三十辐共一毂</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">三十辐共一毂，当其无，有车之用。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">辐、毂，全是「有」：木料、骨架、硬边界；毂心那处虚位，才是「用」。</text>
+<text x="190" y="128" font-size="4.9" fill="#6E6459" text-anchor="middle">不是先造一个空，再堆辐条；是用一圈骨架，把一个能转的虚场放出来。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、毂是实心的：辐条再多，轴穿不进去</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="143.0" y1="244.0" x2="174.0" y2="244.0" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.8" y1="246.3" x2="173.1" y2="252.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.0" y1="248.5" x2="170.4" y2="261.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="140.9" y1="250.5" x2="166.0" y2="268.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="139.4" y1="252.2" x2="160.1" y2="275.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="137.5" y1="253.5" x2="153.0" y2="280.4" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="135.4" y1="254.5" x2="145.0" y2="283.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="133.1" y1="254.9" x2="136.4" y2="285.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="130.9" y1="254.9" x2="127.6" y2="285.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="128.6" y1="254.5" x2="119.0" y2="283.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="126.5" y1="253.5" x2="111.0" y2="280.4" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="124.6" y1="252.2" x2="103.9" y2="275.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="123.1" y1="250.5" x2="98.0" y2="268.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="122.0" y1="248.5" x2="93.6" y2="261.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="121.2" y1="246.3" x2="90.9" y2="252.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="121.0" y1="244.0" x2="90.0" y2="244.0" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="121.2" y1="241.7" x2="90.9" y2="235.3" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="122.0" y1="239.5" x2="93.6" y2="226.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="123.1" y1="237.5" x2="98.0" y2="219.3" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="124.6" y1="235.8" x2="103.9" y2="212.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="126.5" y1="234.5" x2="111.0" y2="207.6" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="128.6" y1="233.5" x2="119.0" y2="204.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="130.9" y1="233.1" x2="127.6" y2="202.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="133.1" y1="233.1" x2="136.4" y2="202.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="135.4" y1="233.5" x2="145.0" y2="204.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="137.5" y1="234.5" x2="153.0" y2="207.6" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="139.4" y1="235.8" x2="160.1" y2="212.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="140.9" y1="237.5" x2="166.0" y2="219.3" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.0" y1="239.5" x2="170.4" y2="226.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.8" y1="241.7" x2="173.1" y2="235.3" stroke="#2F2A24" stroke-width="0.5"/>
+<circle cx="132" cy="244" r="44" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<circle cx="132" cy="244" r="40" fill="none" stroke="#DCCBB0" stroke-width="0.5"/>
+<circle cx="132" cy="244" r="9" fill="#B9A98F" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="126" y1="240" x2="138" y2="238" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="126" y1="244" x2="138" y2="242" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="126" y1="248" x2="138" y2="246" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="34" y1="244" x2="116" y2="244" stroke="#A2503B" stroke-width="1.4"/>
+<line x1="116" y1="244" x2="126" y2="244" stroke="#A2503B" stroke-width="1.4" marker-end="url(#arrS)"/>
+<text x="40" y="237" font-size="4.2" fill="#A2503B">轴</text>
+<text x="200" y="208" font-size="4.5" fill="#6E6459">辐：三十根都在这儿</text>
+<line x1="196" y1="212" x2="176" y2="212" stroke="#E6D8C2" stroke-width="0.5" stroke-dasharray="3 2"/>
+<text x="132" y="300" font-size="4.5" fill="#A2503B" text-anchor="middle">毂心填实：木坨一块</text>
+<text x="36" y="316" font-size="4.5" fill="#6E6459">辐条是「利」：给骨架、给定型、给抓手</text>
+<text x="36" y="330" font-size="4.5" fill="#A2503B">毂心是「用」：填实了，转动的可能就没了</text>
+<text x="24" y="360" font-size="5.2" fill="#4A5C55">二、毂心留虚：轴一穿进去，轮就转了</text>
+<rect x="26" y="372" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="143.0" y1="448.0" x2="174.0" y2="448.0" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.8" y1="450.3" x2="173.1" y2="456.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.0" y1="452.5" x2="170.4" y2="465.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="140.9" y1="454.5" x2="166.0" y2="472.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="139.4" y1="456.2" x2="160.1" y2="479.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="137.5" y1="457.5" x2="153.0" y2="484.4" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="135.4" y1="458.5" x2="145.0" y2="487.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="133.1" y1="458.9" x2="136.4" y2="489.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="130.9" y1="458.9" x2="127.6" y2="489.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="128.6" y1="458.5" x2="119.0" y2="487.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="126.5" y1="457.5" x2="111.0" y2="484.4" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="124.6" y1="456.2" x2="103.9" y2="479.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="123.1" y1="454.5" x2="98.0" y2="472.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="122.0" y1="452.5" x2="93.6" y2="465.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="121.2" y1="450.3" x2="90.9" y2="456.7" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="121.0" y1="448.0" x2="90.0" y2="448.0" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="121.2" y1="445.7" x2="90.9" y2="439.3" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="122.0" y1="443.5" x2="93.6" y2="430.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="123.1" y1="441.5" x2="98.0" y2="423.3" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="124.6" y1="439.8" x2="103.9" y2="416.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="126.5" y1="438.5" x2="111.0" y2="411.6" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="128.6" y1="437.5" x2="119.0" y2="408.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="130.9" y1="437.1" x2="127.6" y2="406.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="133.1" y1="437.1" x2="136.4" y2="406.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="135.4" y1="437.5" x2="145.0" y2="408.1" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="137.5" y1="438.5" x2="153.0" y2="411.6" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="139.4" y1="439.8" x2="160.1" y2="416.8" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="140.9" y1="441.5" x2="166.0" y2="423.3" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.0" y1="443.5" x2="170.4" y2="430.9" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="142.8" y1="445.7" x2="173.1" y2="439.3" stroke="#2F2A24" stroke-width="0.5"/>
+<circle cx="132" cy="448" r="44" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<circle cx="132" cy="448" r="40" fill="none" stroke="#DCCBB0" stroke-width="0.5"/>
+<circle cx="132" cy="448" r="9" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="132" cy="448" r="3.4" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="40" y1="448" x2="226" y2="448" stroke="#2F2A24" stroke-width="1.4"/>
+<text x="46" y="440" font-size="4.2" fill="#4A5C55">轴穿过</text>
+<path d="M168,464 A 40 40 0 0 1 144,486" fill="none" stroke="#4A5C55" stroke-width="1.1" marker-end="url(#arr2)"/>
+<text x="178" y="480" font-size="4.8" fill="#4A5C55">转</text>
+<text x="132" y="500" font-size="4.5" fill="#4A5C55" text-anchor="middle">毂心空着，轴才进得去，轮才滚得动</text>
+<text x="190" y="528" font-size="4.5" fill="#6E6459" text-anchor="middle">同一圈骨架，只差中间那处空：有给利，无给用</text>
+<text x="24" y="568" font-size="5.2" fill="#2F2A24">「当其无」，不是毂里有一团空气，是毂中心留出的那个虚位——轴进得去，力传得开。</text>
+<text x="24" y="584" font-size="5.2" fill="#2F2A24">骨架不是为了堆木头，是为了撑开一个可以流转的虚场；骨架越定，虚场越清。</text>
+<text x="24" y="602" font-size="5.0" fill="#4A5C55">所以利不是目的，是条件：有立得住，无才用得起来。</text>
+<line x1="24" y1="620" x2="338" y2="620" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="628" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="644" font-size="6.0" fill="#2F2A24" text-anchor="middle">辐聚而成毂，毂虚而轴可穿；</text>
+<text x="190" y="656" font-size="6.0" fill="#4A5C55" text-anchor="middle">有给你抓手，无给你生机。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">三十辐共一毂，当其无，有车之用。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">有给你抓手，无给你生机。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、逐句解：车、器、室，三个容器原型」</i><b>三十辐共一毂</b>读图一句：三十辐共一毂，当其无，有车之用。</figcaption>
+</figure>
+
+<figure class="yili-fig" data-ch="11" data-stem="ch11c-zao-hu-you">
+<svg viewBox="0 0 380 754" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="墙再厚再华丽，封死填满，就只是一座土堆" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="754" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 一 章 · 室</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">凿户牖</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">凿户牖以为室，当其无，有室之用。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">户是门，牖是窗；墙、梁、屋顶、地基，全部是「有」。</text>
+<text x="190" y="128" font-size="4.9" fill="#6E6459" text-anchor="middle">房子的目标不是墙，是墙围出来那一片能让人活在里面的空间。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、封死：四面墙，一堵不漏</text>
+<rect x="26" y="164" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M92,248 L150,214 L208,248 z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="96" y="248" width="108" height="46" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="96" y1="294" x2="109" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="107" y1="294" x2="120" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="118" y1="294" x2="131" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="129" y1="294" x2="142" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="140" y1="294" x2="153" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="151" y1="294" x2="164" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="162" y1="294" x2="175" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="173" y1="294" x2="186" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="184" y1="294" x2="197" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="195" y1="294" x2="204" y2="248" stroke="#2F2A24" stroke-width="0.35" opacity="0.45"/>
+<line x1="88" y1="294" x2="212" y2="294" stroke="#2F2A24" stroke-width="1.4"/>
+<text x="150" y="276" font-size="4.6" fill="#A2503B" text-anchor="middle">无门无窗</text>
+<line x1="232" y1="272" x2="208" y2="272" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="236" y="276" font-size="4.5" fill="#A2503B">进不去</text>
+<text x="150" y="324" font-size="4.5" fill="#A2503B" text-anchor="middle">墙立着，屋子却没生出来：只剩一座土堆</text>
+<text x="24" y="360" font-size="5.2" fill="#4A5C55">二、开户牖：门窗是那两处「无」</text>
+<rect x="26" y="372" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M92,434 L150,400 L208,434 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="96" y="434" width="108" height="52" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="124" y="454" width="30" height="32" fill="#E4EAE0" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="139" y1="454" x2="139" y2="486" stroke="#DCCBB0" stroke-width="0.5"/>
+<rect x="168" y="448" width="28" height="20" fill="#E4EAE0" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="182" y1="448" x2="182" y2="468" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="168" y1="458" x2="196" y2="458" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="120" y="460" font-size="3.9" fill="#4A5C55" text-anchor="end">户</text>
+<text x="182" y="442" font-size="3.9" fill="#4A5C55" text-anchor="middle">牖</text>
+<line x1="198" y1="458" x2="216" y2="452" stroke="#4A5C55" stroke-width="0.5" stroke-dasharray="3 2" opacity="0.8"/>
+<line x1="198" y1="458" x2="216" y2="458" stroke="#4A5C55" stroke-width="0.5" stroke-dasharray="3 2" opacity="0.8"/>
+<line x1="198" y1="458" x2="216" y2="464" stroke="#4A5C55" stroke-width="0.5" stroke-dasharray="3 2" opacity="0.8"/>
+<circle cx="146" cy="452" r="2.8" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="146" y1="455" x2="146" y2="466" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="146" y1="459" x2="142" y2="465" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="146" y1="459" x2="150" y2="465" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="146" y1="466" x2="143" y2="474" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="146" y1="466" x2="149" y2="474" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="82" y1="474" x2="122" y2="474" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="80" y="467" font-size="4.2" fill="#4A5C55" text-anchor="end">人</text>
+<text x="150" y="524" font-size="4.5" fill="#4A5C55" text-anchor="middle">门窗不是墙的缺口，是「无」被开出来的地方</text>
+<text x="150" y="538" font-size="4.5" fill="#6E6459" text-anchor="middle">人在里面住、呼吸、往来——用，就发生在这片空里</text>
+<text x="24" y="568" font-size="5.2" fill="#2F2A24">墙、梁、门窗框是「有」：划出领地、遮风挡雨、给一个稳定框架——这是「利」。</text>
+<text x="24" y="584" font-size="5.2" fill="#2F2A24">室内那片虚空是「无」：居住、停留、往来、生活发生的地方——这才是「用」。</text>
+<text x="24" y="602" font-size="5.0" fill="#4A5C55">所以先立界，再开门；介不是墙，是墙围出来的那口空。</text>
+<line x1="24" y1="620" x2="338" y2="620" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="628" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="644" font-size="6.0" fill="#2F2A24" text-anchor="middle">墙立而成室，室空而人可居；</text>
+<text x="190" y="656" font-size="6.0" fill="#4A5C55" text-anchor="middle">封死填满，就只是一座土堆。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">凿户牖以为室，当其无，有室之用。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">封死填满，就只是一座土堆。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「三、逐句解：车、器、室，三个容器原型」</i><b>凿户牖</b>读图一句：凿户牖以为室，当其无，有室之用。</figcaption>
+</figure>
+<h2 id="四利与用一个给依托一个给生机">四、利与用：一个给依托，一个给生机</h2>
+<h3 id="什么叫利">什么叫「利」</h3>
+<p>利，便利、依托、支点、抓手、可构之迹。</p>
+<p>「有」本身不是没用，恰恰非常关键：</p>
+<ul>
+<li>没有辐毂，就没有可以转动的轮；</li>
+<li>没有陶壁，就没有可以盛物的器；</li>
+<li>没有墙垣门窗，就没有可以安居的室。</li>
+</ul>
+<p><strong>利＝有形边界带来的「可依托性」。</strong> 它是搭建、养护、操作、传承这套生机场必不可少的载体。本然之为里的「创有」，就是去建立这份利；妄为，就是把这份利当成终极目标，拼命加厚、装饰、占有、固化，把虚场一点点填死。</p>
+<p>一句话：利，是让「用」有地方落脚。</p>
+<h3 id="什么叫用">什么叫「用」</h3>
+<p>用，不是单一固定任务（不只是喝水、坐车、住房子），是虚场里面生发、流动、转化、涌现的整套生机。</p>
+<ul>
+<li><strong>器物层面</strong>：盛、转、居；</li>
+<li><strong>生命层面</strong>：呼吸、代谢、心念流转、身心相和；</li>
+<li><strong>社群文明层面</strong>：多元共振、自主生发、秩序演化、生生不息；</li>
+<li><strong>大道层面</strong>：一切可能性持续打开、不断涌现新秩序。</li>
+</ul>
+<p><strong>用＝虚场里本有的生机功能。</strong> 它不能直接雕刻、抓握、占有；只能靠边界撑开、靠留虚养护、靠不强行填满来守住。</p>
+<h3 id="不是二元割裂">不是二元割裂</h3>
+<p>不是：有＝坏，无＝好；也不是：有是手段、无是一个远在终点等着拿到的奖品。</p>
+<p>相生是一体：边界一立，虚场即显；虚场一显，功能即有。没有依托之利，用就飘成幻；没有生机之用，利就僵成死壳。</p>
+<h3 id="与为的谱系对照">与「为」的谱系对照</h3>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>路径</th>
+<th>内核</th>
+<th>车、器、室所见</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>本然之为（为无而创有）</td>
+<td>造辐毂、烧陶壁、筑墙垣，目的始终放在转动、容纳、安居的虚场</td>
+<td>框架结实，空腔通畅</td>
+<td>利在，用生</td>
+</tr>
+<tr class="even">
+<td>妄为（以有吞无）</td>
+<td>追求华丽轮毂、名贵陶釉、豪宅厚墙；占有、标签、排场成了全部目标</td>
+<td>硬壳越来越厚，虚场越来越小</td>
+<td>利厚，用弱，终至僵死</td>
+</tr>
+<tr class="odd">
+<td>假无（弃有求空）</td>
+<td>不造轮子、不烧坯、不筑墙，只想凭空抓一片虚空</td>
+<td>没有边界框架，虚场散掉</td>
+<td>所谓「用」无从落地</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>心 法</strong><br />
+利凭迹立，用自虚生；<br />
+以利托用，是谓本然；以利吞用，是谓妄为。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="11" data-stem="ch11-li-yong">
+<svg viewBox="0 0 380 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="车、器、室三容器：有给利，无给用" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="512" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 一 章 · 器 喻</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">利与用</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">三件东西，一个道理：有形给依托，虚空给功能。</text>
+<rect x="20" y="102" width="340" height="76" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<line x1="26" y1="140.0" x2="66" y2="140.0" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="46" cy="140.0" r="15" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="51.5" y1="140.0" x2="60.0" y2="140.0" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="51.4" y1="141.1" x2="59.7" y2="142.9" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="51.0" y1="142.2" x2="58.8" y2="145.7" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="50.4" y1="143.2" x2="57.3" y2="148.2" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="49.7" y1="144.1" x2="55.4" y2="150.4" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="48.8" y1="144.8" x2="53.0" y2="152.1" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="47.7" y1="145.2" x2="50.3" y2="153.3" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="46.6" y1="145.5" x2="47.5" y2="153.9" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="45.4" y1="145.5" x2="44.5" y2="153.9" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="44.3" y1="145.2" x2="41.7" y2="153.3" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="43.2" y1="144.8" x2="39.0" y2="152.1" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="42.3" y1="144.1" x2="36.6" y2="150.4" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="41.6" y1="143.2" x2="34.7" y2="148.2" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="41.0" y1="142.2" x2="33.2" y2="145.7" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="40.6" y1="141.1" x2="32.3" y2="142.9" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="40.5" y1="140.0" x2="32.0" y2="140.0" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="40.6" y1="138.9" x2="32.3" y2="137.1" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="41.0" y1="137.8" x2="33.2" y2="134.3" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="41.6" y1="136.8" x2="34.7" y2="131.8" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="42.3" y1="135.9" x2="36.6" y2="129.6" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="43.2" y1="135.2" x2="39.0" y2="127.9" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="44.3" y1="134.8" x2="41.7" y2="126.7" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="45.4" y1="134.5" x2="44.5" y2="126.1" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="46.6" y1="134.5" x2="47.5" y2="126.1" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="47.7" y1="134.8" x2="50.3" y2="126.7" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="48.8" y1="135.2" x2="53.0" y2="127.9" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="49.7" y1="135.9" x2="55.4" y2="129.6" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="50.4" y1="136.8" x2="57.3" y2="131.8" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="51.0" y1="137.8" x2="58.8" y2="134.3" stroke="#2F2A24" stroke-width="0.32"/>
+<line x1="51.4" y1="138.9" x2="59.7" y2="137.1" stroke="#2F2A24" stroke-width="0.32"/>
+<circle cx="46" cy="140.0" r="4.6" fill="#F8F3E6" stroke="#A2503B" stroke-width="0.8"/>
+<text x="46" y="170" font-size="4.6" fill="#8A7C69" text-anchor="middle">毂</text>
+<text x="72" y="120" font-size="5.0" fill="#2F2A24">三十辐共一毂，当其无，有车之用。</text>
+<text x="72" y="140" font-size="4.5" fill="#A2503B">有·利　</text>
+<text x="96" y="140" font-size="4.5" fill="#6E6459">辐、毂、舆：一圈骨架，立界给依托</text>
+<text x="72" y="157" font-size="4.5" fill="#4A5C55">无·用　</text>
+<text x="96" y="157" font-size="4.5" fill="#6E6459">毂中那处虚位：轴穿得进，轮转得动</text>
+<rect x="20" y="184" width="340" height="76" fill="#F6EFE0" stroke="#DCCBB0" stroke-width="1.0"/>
+<path d="M 29 212.0 Q 46 239.0 63 212.0 Z" fill="#E9F0E6" stroke="none"/>
+<path d="M 29 212.0 Q 46 239.0 63 212.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="28" y1="212.0" x2="64" y2="212.0" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M 32 212.5 Q 46 234.0 60 212.5" fill="none" stroke="#2F2A24" stroke-width="0.35" opacity="0.7"/>
+<text x="46" y="252" font-size="4.6" fill="#8A7C69" text-anchor="middle">器</text>
+<text x="72" y="202" font-size="5.0" fill="#2F2A24">埏埴以为器，当其无，有器之用。</text>
+<text x="72" y="222" font-size="4.5" fill="#A2503B">有·利　</text>
+<text x="96" y="222" font-size="4.5" fill="#6E6459">黏土、器壁：围成一圈，给承载力</text>
+<text x="72" y="239" font-size="4.5" fill="#4A5C55">无·用　</text>
+<text x="96" y="239" font-size="4.5" fill="#6E6459">器腹之腔：盛得住，倒得出</text>
+<rect x="20" y="266" width="340" height="76" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<path d="M 29 299.0 L 46 288.0 L 63 299.0 z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="30" y="299.0" width="32" height="18" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="35" y="307.0" width="7" height="10" fill="#E4EAE0" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="48" y="302.0" width="8" height="6" fill="#E4EAE0" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="52" y1="302.0" x2="52" y2="308.0" stroke="#2F2A24" stroke-width="0.35"/>
+<text x="46" y="334" font-size="4.6" fill="#8A7C69" text-anchor="middle">室</text>
+<text x="72" y="284" font-size="5.0" fill="#2F2A24">凿户牖以为室，当其无，有室之用。</text>
+<text x="72" y="304" font-size="4.5" fill="#A2503B">有·利　</text>
+<text x="96" y="304" font-size="4.5" fill="#6E6459">墙、梁、户牖之框：划界、遮雨、立框</text>
+<text x="72" y="321" font-size="4.5" fill="#4A5C55">无·用　</text>
+<text x="96" y="321" font-size="4.5" fill="#6E6459">室中之虚空：住得下，往来得开</text>
+<rect x="20" y="356" width="340" height="50" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="376" font-size="6.0" fill="#2F2A24" text-anchor="middle" letter-spacing="1">有之以为利，无之以为用</text>
+<text x="190" y="392" font-size="4.6" fill="#6E6459" text-anchor="middle">不是先有器壁再补一个空，是器壁把那个空撑出来。</text>
+<text x="190" y="418" font-size="4.6" fill="#6E6459" text-anchor="middle">该立多少界，该留多少空——这是一份分寸表，不是技巧。</text>
+<line x1="20" y1="440" x2="360" y2="440" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="454" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="470" font-size="8.4" fill="#2F2A24">有之以为利，无之以为用。</text>
+<text x="20" y="486" font-size="8.4" fill="#2F2A24">有形给依托，虚空给功能。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、利与用：一个给依托，一个给生机」</i><b>利与用</b>读图一句：有之以为利，无之以为用。</figcaption>
+</figure>
+<h2 id="五目的与载体不是线性先后">五、目的与载体：不是线性先后</h2>
+<p>全章最容易被读成一条流水线：先想好一个目标，再造一片空，最后套一层壳。这里要拆到底。</p>
+<h3 id="心法总答">心法总答</h3>
+<p><strong>本然之道的「为」，是以无（生机虚场、相和涌现的空间）为目的，以有（边界、杯壁、迹）为载体与通道。</strong></p>
+<p>但不能一句锁死成唯一公式：不是所有的「为」都这样。妄为恰恰反过来——以占有固化之「有」当目的，把「无」当成多余累赘，一路把空腔填死。</p>
+<p>拿杯子钉牢：</p>
+<ul>
+<li><strong>本然之为（为无而创有）</strong>：不是为了烧一圈硬陶壁而烧陶壁；造杯壁（创有），是因为要有一个边界框架撑开空腔；空腔就是那个能容、能流转、能生新的「无」。有不是终点，是「撑开无」的必要依托；没有杯壁，虚场散掉，目的落不住。</li>
+<li><strong>妄为之为（以有吞无）</strong>：造着造着，把杯壁本身、杯子形状、「我的杯子」这个占有标签当成目的；越做越厚、越塞越满；创有是为了抓有，最后空腔被堵，目的反转，生机断流。</li>
+</ul>
+<h3 id="拆开看目的载体时序">拆开看：目的、载体、时序</h3>
+<ul>
+<li><strong>无是目的</strong>：目的不是一块实物，是「持续可流动、可共振、可涌现」；也就是那个能装水、能呼吸、能留回旋的虚位。一切容器、秩序、音符、制度、肉身，最终价值都落在「用」上，而「用」出自无。</li>
+<li><strong>有是载体</strong>：要让这个目的不落空、不飘虚，必须立边界、构迹、搭框架。杯子不能只有空；乐曲不能只有看不见的共鸣而没有音符；生命不能只有虚场而没有细胞与代谢循环。</li>
+<li><strong>不是时间先后</strong>：不是先有目的「我要一片空」，再去捏杯壁。在捏出杯壁的那一瞬，边界撑开，虚场同步显；相生本就是一体发动。</li>
+</ul>
+<p>一句话：以无为本目的，以有为必要媒介；创有不是目的本身，是让目的能够落地显现。</p>
+<h3 id="目的不是一个终点">「目的」不是一个终点</h3>
+<p>一般理解「目的」，容易想成一个在远方等着被拿到手的东西。但道里这个作为目的的「无」，不是一个等着被完成、被占有、被抓到手的终点。</p>
+<ul>
+<li><strong>持续开放的方向</strong>：每一次创有，都朝着「留空间、留回旋、允许继续相生涌现」这个方向；</li>
+<li><strong>动态均衡的法度</strong>：杯子不能一次烧完就永久定型；要随时清淤、松堵、修补；每一轮「创有」，都是重新撑开一份流动虚场；</li>
+<li><strong>本然归宿</strong>：有自有它的「利」，但它不能自己单独成为归宿；一旦单独成归宿，就滑向妄为。</li>
+</ul>
+<p>所以不是「做完一批有，然后拿到一个无」；而是每一次创有，都在撑开一份本就在流动里的无。方向在无，依托在有；没有依托，方向落空；丢了方向，依托僵死。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+以无立方向，以有做依托；为了撑开生生虚场，才去造承载它的边界迹序。<br />
+以有立方向，以无做牺牲；为抓一块固化硬壳，把流动空腔填成死寂。</p>
+</blockquote>
+<hr />
+<h2 id="六放回全书主线">六、放回全书主线</h2>
+<h3 id="与第一章打通">与第一章打通</h3>
+<p>第一章：常「无」，欲以观其妙；常「有」，欲以观其徼。</p>
+<ul>
+<li><strong>常有观徼</strong>，就是看这一章的「有」：看辐毂、陶壁、墙垣，看边界、结构、形迹，看它怎么搭建依托之利；</li>
+<li><strong>常无观妙</strong>，就是看「无」：看虚场、流动、功能、涌现，看生机怎么在这片开放位里生出妙用；</li>
+<li><strong>同出而异名</strong>：车、器、室，每一个完整容器，都是有与无相生；不是两个独立东西拼在一起，是本源一体显出来的两相。</li>
+</ul>
+<h3 id="与无为为无打通">与「无为／为无」打通</h3>
+<p>「为无」不是什么都不造。</p>
+<p>要做一个能盛水的杯子，你得揉泥、制坯、烧制；要一辆能跑的车，你得伐木、制辐、做毂；要一间安居的房子，你得夯土、砌墙、凿门窗。这些全是实实在在的「为」，全是在创有、在取利。</p>
+<p>但这份为的法度是：<strong>造有，不为占有有；立边界，不为锁死边界；搭框架，不为填满框架。</strong></p>
+<p>这就是「无·为」：依托有形之利，养护虚场之用；一切构迹，都朝着开放生机的方向。</p>
+<h3 id="与和合相和涌现打通">与「和合、相和涌现」打通</h3>
+<p>一个好容器，不是把所有东西压成同一块材料、同一个形状（强行「合」）；而是用边界划定一个场域，让里面可以容纳多元流动、循环、共振、转化（自然「和」）。</p>
+<p>车轮要转，不能轴和毂焊死成一块；器皿要用，不能里面填实；房子要住，不能封死门窗不留呼吸通道。凡是生机涌现场，一定留虚、留回旋、留转化通道；凡是僵死固化，一定把虚填满、把通道堵死、把差异抹平。</p>
+<p>一句话：<strong>合，是把虚场填实；和，是守住虚场，让万物在里面共振相生。</strong></p>
+<hr />
+<h2 id="七放回经典四句互证">七、放回经典：四句互证</h2>
+<p>这套「目的—载体」不是孤证。换四句经文，从另一侧照过来，说的是同一件事。</p>
+<h3 id="有之以为利无之以为用">◆ 有之以为利，无之以为用</h3>
+<p>利，来自有（杯壁）；用，来自无（空腔生机）。造「利」，是为了承载那个真正起作用的——创有以成利，利为显无之用。</p>
+<h3 id="为道日损">◆ 为道日损</h3>
+<p>损，不是毁掉所有「有」，是把附着在有上面、堵死空腔的固化执念、强行模板、独占欲清掉；不是不要杯壁，是不让多余结块把目的盖住。整个修行的「为」，一路都在调整「有」，让它回到「服务无」的本然轨道。</p>
+<h3 id="道常无为而无不为">◆ 道常无为而无不为</h3>
+<p>道不断「创有」：生万物、显边界、层层涌现迹序；但它不把任何一层有当成归宿，不占有、不锁死；所有生发，都是为维持那个生生不息的虚场流动。正因目的不在固化之有，所以生机可以无限展开，是「无不为」。</p>
+<h3 id="处无为之事">◆ 处无为之事</h3>
+<p>圣人做事，一样要建秩序、立边界、养护社群（创有）；只是不把这套秩序当成要强行统一、独占、固化的东西。做事这个「为」，目的始终放在让众生有相和共生的空间上——也就是养护那个「无」。</p>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>经文</th>
+<th>说的是</th>
+<th>落在杯上</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>有之以为利，无之以为用</td>
+<td>利与用的分工</td>
+<td>壁给依托，空给功能</td>
+</tr>
+<tr class="even">
+<td>为道日损</td>
+<td>损的是堵，不是壁</td>
+<td>清淤，不砸杯</td>
+</tr>
+<tr class="odd">
+<td>道常无为而无不为</td>
+<td>不把有当归宿，故生机可无限</td>
+<td>壁常在，空常新</td>
+</tr>
+<tr class="even">
+<td>处无为之事</td>
+<td>秩序为护场而立</td>
+<td>建秩序，不吞差异</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>心 法</strong><br />
+四句一个意思：调整「有」，让它回到「服务无」的本然轨道。</p>
+</blockquote>
+<hr />
+<h2 id="八儒道校准">八、儒道校准</h2>
+<p><strong>一、儒家的重点在「器以藏礼」。</strong> 车有等，器有数，室有制；同一件物，规格即名分。看一个人乘什么车、用什么器、居什么室，就知他的位。</p>
+<p><strong>二、老子的重点在「无之以为用」。</strong> 他不看规格，看空处：辐条三十，真正让车走的，是毂中间那一处空；埏埴成器，真正能盛的，是器中间那一处空；凿户牖为室，真正能居的，是室中间那一处空。</p>
+<p><strong>三、「有之以为利，无之以为用」是两种功劳。</strong> 有，提供条件；无，提供用处。条件不好，用不起来；没有用处，条件白给。两者不是主次，是两半。</p>
+<p>一句收束：<strong>礼数数辐条，道问毂为什么空——辐条再多，毂不空，车一步也不走。</strong></p>
+<hr />
+<h2 id="九三个容易踩的陷阱">九、三个容易踩的陷阱</h2>
+<h3 id="陷阱一无空气">陷阱一：无＝空气</h3>
+<p>很多人读到这里，直接把「无」翻译成空气。空气只是物理比喻。</p>
+<p>道之「无」不是气体，不是物质，是一套动态功能场：可以流转、容纳、转化、生出新可能。把杯子抽成真空，它照样有那个「可以盛东西」的虚位；真空不是重点，可容纳、可运行的开放位才是重点。空气只是看得见的类比。</p>
+<h3 id="陷阱二否定有形建设">陷阱二：否定有形建设</h3>
+<p>「既然用在无，那就什么都不用造。」</p>
+<p>不是。没有辐毂就没有轮，没有陶壁就没有器，没有墙就没有室。「无」要靠「有」撑开；放弃搭建依托之利，生机之用无处落脚——这就是前面说的「假无」。</p>
+<h3 id="陷阱三功利化目标锁死">陷阱三：功利化目标锁死</h3>
+<p>「一切都是为了喝水、坐车、住房子。」</p>
+<p>器物有特定目标；但大道不是只有这几个任务。车、器、室只是三个方便教具。道层面的「无」，不是只为某一个固定功能，而是一个持续开放的基底：今天可以盛水，明天可以盛月光；今天用来赶路，明天可以载万物流转。功能不是写死的剧本，虚场永远保留新生发的余地。</p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+利在有形，用在无。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+立界是给空留个底，不是替空做决定。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+一份日程、一个家、一支团队，都要量一量：界立哪儿，才没把空堵死。</p>
+</blockquote>
+<h2 id="十本章结语">十、本章结语</h2>
+<p>三个容器，一句话：辐毂给轮子一个骨架，虚位让轮子转起来；陶壁给器物一个边沿，虚位让器物盛得住；墙垣给房子一个框架，虚位让人住得下。</p>
+<p>有形的那一层，从来不排斥；它只是不能独占。独占则虚死，虚死则用亡。</p>
+<p>所以本章不是叫人弃有求空，是叫人<strong>看清有的位置</strong>：有所能，有所不能；能立不能生，能给依托不能给生机。生机在那片被边界放出来的虚里；边界若肯让开，生机便自来。</p>
+<p>圣人创有，不是贪那一层硬壳之利；是借边界撑开虚场，让生生相和的妙用自然运行。</p>
+<blockquote>
+<p><strong>故：利凭迹立，用自虚生。</strong></p>
+</blockquote>
+<hr />
+<h2 id="本章金句-10">本章金句</h2>
+<blockquote>
+<p>辐毂是利，转动是用；陶壁是利，容纳是用；墙垣是利，安居是用。</p>
+<p>有给你抓手，无给你生机；有让功能落得住，无让生机长得出。</p>
+<p>有不是终点，是撑开无的必要依托；无不是空无，是边界放出来的功能场。</p>
+<p>造有，不为占有有；立边界，不为锁死边界；搭框架，不为填满框架。</p>
+<p>相生不是流水线：边界一立，虚场即显；虚场一显，功能即有。</p>
+<p>合，是把虚场填实；和，是守住虚场，让万物共振相生。</p>
+<p>利凭迹立，用自虚生。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>利在有形，用在无。</td></tr>
+<tr class="even"><td>行</td><td>给手边那件事，留一处空。</td></tr>
+<tr class="odd"><td>归</td><td>界立得住，空才用得着。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-10">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p><strong>第十一章</strong>　有之以为利，无之以为用</p>
+<p>原文（王弼本）：</p>
+<p>三十辐共一毂，当其无，有车之用。</p>
+<p>埏埴以为器，当其无，有器之用。</p>
+<p>凿户牖以为室，当其无，有室之用。</p>
+<p>故有之以为利，无之以为用。</p>
+<p>心法总纲：有，是边界、构件、有形迹；它提供“可以依托、可以拿捏、可以搭建”的便利，谓之「利」。无，不是真空，是边界撑开的虚场、开放空间、功能生发位；一切真正起作用的生机、流动、容纳、转化，都在这个虚场里运行，谓之「用」。利是载体之便，用是功能之本；以有托无，以无驭有，本然之为，即是以无为目标而创有。</p>
+<p><strong>一、逐句解：车、器、室三个容器原型</strong></p>
+<p>① 三十辐共一毂，当其无，有车之用</p>
+<p>辐，轮辐；毂，车轮中心那个可以穿轴的轮毂。一圈辐条汇集到毂上，全部是「有」：木料、骨架、硬边界、有形结构。</p>
+<p>当其无：不是毂里面空着一团空气那么简单，是毂中心留出的那个虚位。正因为有这个虚位，轴才能穿进去、转起来；轮子才能滚动、传力、载物。</p>
+<ul>
+<li><p>有（辐、毂）：给车轮一个定型、一个抓手、一套传动骨架；你要造轮子、修轮子、拿住轮子，都靠这套有形结构——这就是「利」；</p></li>
+<li><p>无（毂中空）：转动这个核心功能发生的地方；没有这个空，毂就是实心木坨，辐条再漂亮也转不起来，车就失去它本来的「用」。</p></li>
+</ul>
+<p>不是先造一个空，再堆辐条；是用一圈有形骨架，把一个可以流转运动的虚场给“放出来”。骨架是为了撑开这个转动的可能，而不是单纯为一堆木头。</p>
+<p>② 埏埴以为器，当其无，有器之用</p>
+<p>埏埴，揉黏土，捏坯、烧陶，就是我们刚才一直在谈的杯子、碗、钵一切器皿。黏土、器壁、造型，全是「有」。</p>
+<p>器壁围成一圈边界，中间让出虚场。有这个虚场，才能盛水、盛饭、盛汤、流转、倾倒、容纳万物。</p>
+<ul>
+<li><p>利：黏土烧成器壁，有形状、有把手、有承载力；你拿得住、摆得稳、传得开；</p></li>
+<li><p>用：容纳、盛放、流转；这个功能不在陶土本身，而在边界之间开放的虚位。</p></li>
+</ul>
+<p>再扣那个容易踩的坑：不是“空就是一切”。一把散泥没有定型，虚场散掉，再能盛也落不住；纯有实心一坨，虚场堵死，生机功能直接归零。</p>
+<p>③ 凿户牖以为室，当其无，有室之用</p>
+<p>户是门，牖是窗；墙、梁、屋顶、地基，全部是「有」。房子不是一堆墙堆出来好看，是墙围成一片空间，开门窗打通流动通道，留出人可以进去居住、呼吸、活动、往来的虚场。</p>
+<ul>
+<li><p>有（墙、梁、门窗框）：划出领地、遮风挡雨、给空间一个稳定框架；提供搭建、维护、依托之「利」；</p></li>
+<li><p>无（室内虚空）：居住、停留、往来、生活发生的场；墙再厚再华丽，如果封死填满，那就只是一座土堆，不是房子。</p></li>
+</ul>
+<p>房子的目标不是墙，是墙围出来那一片可以让人活在里面的流动空间；和杯子、车轮同源：有形构件都是为撑开一个功能虚场而生。</p>
+<p><strong>二、核心一句：有之以为利，无之以为用</strong></p>
+<p>什么叫「利」</p>
+<p>利，便利、依托、支点、抓手、可构之迹。</p>
+<p>「有」本身不是没用，恰恰非常关键：</p>
+<ul>
+<li><p>没有辐毂，就没有可以转动的轮；</p></li>
+<li><p>没有陶壁，就没有可以盛物的器；</p></li>
+<li><p>没有墙垣门窗，就没有可以安居的室。</p></li>
+</ul>
+<p>利 = 有形边界带来的“可依托性”。</p>
+<p>它是搭建、养护、操作、传承这套生机场必不可少的载体。本然之为里的「创有」，就是去建立这份利；妄为，就是把这份利当成终极目标，拼命加厚、装饰、占有、固化，把虚场一点点填死。</p>
+<p>一句话：利，是让“用”有地方落脚。</p>
+<p>什么叫「用」</p>
+<p>用，不是单一固定任务（不只是喝水、坐车、住房子），是虚场里面生发、流动、转化、涌现的整套生机。</p>
+<p>器物层面：盛、转、居；</p>
+<p>生命层面：呼吸、代谢、心念流转、身心相和；</p>
+<p>社群文明层面：多元共振、自主生发、秩序演化、生生不息；</p>
+<p>大道层面：一切可能性持续打开、不断涌现新秩序。</p>
+<p>用 = 虚场里本有的生机功能。</p>
+<p>它不能直接雕刻、抓握、占有；只能靠边界撑开、靠留虚养护、靠不强行填满来守住。</p>
+<p>不是二元割裂</p>
+<p>不是：有＝坏，无＝好；也不是：有是手段、无是一个远在终点等着拿到的奖品。</p>
+<p>相生是一体：边界一立，虚场即显；虚场一显，功能即有。没有依托之利，用就飘成幻；没有生机之用，利就僵成死壳。</p>
+<p>对照我们前面的「为」谱系：</p>
+<ul>
+<li><p>本然之为（为无而创有）：造车、烧器、筑屋，用心做好辐毂、陶壁、墙垣（创有、取利），但目的始终放在那个转动、容纳、安居的虚场与功能（用）；</p></li>
+<li><p>妄为（以有吞无）：一味追求华丽轮毂、名贵陶釉、豪宅厚墙；把占有、标签、排场当成全部目标，慢慢把虚场堵小、堵死；利越堆越厚，用越来越弱；</p></li>
+<li><p>假无（弃有求空）：不想造轮子、不想烧坯、不想筑墙，只想凭空抓一片虚空；没有边界框架，虚场散掉，所谓“用”根本无从落地。</p></li>
+</ul>
+<p><strong>三、把这套模型放回全书主线</strong></p>
+<p>和第一章打通</p>
+<p>第一章：常无，以观其妙；常有，以观其徼。</p>
+<ul>
+<li><p>常有观徼，就是看这一章的「有」：看辐毂、陶壁、墙垣，看边界、结构、形迹，看它怎么搭建依托之利；</p></li>
+<li><p>常无观妙，就是看「无」：看虚场、流动、功能、涌现，看生机怎么在这片开放位里面生出妙用；</p></li>
+<li><p>同出而异名：车、器、室，每一个完整容器，都是有与无相生；不是两个独立东西拼在一起，是本源一体显出来的两相。</p></li>
+</ul>
+<p>和「无为 / 为无」打通</p>
+<p>「为无」不是什么都不造。</p>
+<p>要做一个能盛水的杯子，你得揉泥、制坯、烧制；要一辆能跑的车，你得伐木、制辐、做毂；要一间安居的房子，你得夯土、砌墙、凿门窗。这些全是实实在在的「为」，全是在创有、在取利。</p>
+<p>但这份为的法度：造有，不为占有有；立边界，不为锁死边界；搭框架，不为填满框架。</p>
+<p>这就是「无 · 为」：依托有形之利，养护虚场之用；一切构迹，都朝着开放生机的方向。</p>
+<p>和「和合、相和涌现」打通</p>
+<p>一个好容器，不是把所有东西压成同一块材料、同一个形状（强行「合」）；而是用边界划定一个场域，让里面可以容纳多元流动、循环、共振、转化（自然「和」）。</p>
+<p>车轮要转，不能轴和毂焊死成一块；器皿要用，不能里面填实；房子要住，不能封死门窗不留呼吸通道。凡是生机涌现场，一定留虚、留回旋、留转化通道；凡是僵死固化，一定把虚填满、把通道堵死、把差异抹平。</p>
+<p>可以一句话串：合，就是把虚场填实；和，就是守住虚场让万物在里面共振相生。</p>
+<p><strong>四、容易踩的三个解读陷阱</strong></p>
+<p>陷阱一：无＝空气</p>
+<p>很多人读到这里，直接把「无」翻译成空气。空气只是物理比喻。</p>
+<p>道之「无」不是气体，不是物质；是一套动态功能场：可以流转、容纳、转化、生出新可能。把杯子抽成真空，它照样有那个“可以盛东西”的虚位；真空不是重点，可容纳、可运行的开放位才是重点。空气只是看得见的类比。</p>
+<p>陷阱二：否定有形建设</p>
+<p>“既然用在无，那就什么都不用造。”</p>
+<p>不是。没有辐毂就没有轮，没有陶壁就没有器，没有墙就没有室。「无」要靠「有」撑开；放弃搭建依托之利，生机之用无处落脚。这就是前面说的「假无」。</p>
+<p>陷阱三：功利化目标锁死</p>
+<p>“一切都是为了喝水、坐车、住房子。”</p>
+<p>器物有特定目标；但大道不是只有这几个任务。车、器、室只是三个方便教具。道层面的「无」，不是只为某一个固定功能，而是一个持续开放的基底；它今天可以盛水，明天可以盛月光；今天用来坐车赶路，明天可以载万物流转；功能不是写死的剧本，虚场永远保留新生发的余地。</p>
+<p><strong>五、收束金句</strong></p>
+<ul>
+<li><p>辐毂是利，转动是用；陶壁是利，容纳是用；墙垣是利，安居是用。</p></li>
+<li><p>有给你抓手，无给你生机；有让功能落得住，无让生机长得出。</p></li>
+<li><p>圣人创有，不是贪那一层硬壳之利；是借边界撑开虚场，让生生相和的妙用自然运行。</p></li>
+<li><p>故：利凭迹立，用自虚生；以有利托无用，是谓本然；以利吞用，是谓妄为。</p></li>
+</ul>
+<p>如果你想，读完这一章，我们可以顺势开启两条分支：一条继续沿着「容器虚场」模型讲第 42 章生发链（道生一，一生二）；另一条走修行实修线，讲「致虚极，守静笃」（第 16 章），看怎么把这套车、器、房子的虚场模型搬进身心里面。</p>
+<p>心法总答</p>
+<p>是的，但不能一句锁死成唯一公式：本然之道的为，是以无（生机虚场、相和涌现空间）为目的，以有（边界、杯壁、迹）为载体与通道；不是所有的“为”都这样，妄为恰恰反过来——以占有固化之有当目的，把无当成多余累赘，一路把空腔填死。</p>
+<p>拿杯子模型钉牢：</p>
+<ul>
+<li><p>本然之为（为无而创有）：不是为了烧一圈硬陶壁而烧陶壁；造杯壁（创有），是因为要有一个边界框架撑开空腔；空腔就是那个能容、能流转、能生新的「无」。有不是终点，是“撑开无”的必要依托；没有杯壁，虚场散掉，目的落不住。</p></li>
+<li><p>妄为之为（以有吞无）：造着造着，把杯壁本身、杯子形状、“我的杯子”这个占有标签当成目的；越做越厚、越塞越满；创有是为了抓有，最后空腔被堵，目的反转，生机断流。</p></li>
+</ul>
+<p><strong>一、拆解：目的、载体、时序不是线性先后</strong></p>
+<p>不是“先有一个叫「无」的目标摆在前面，然后动手造一堆有去够它”这种流水线。</p>
+<p>它是相生关系：</p>
+<ul>
+<li><p>无是目的：目的不是一块实物，是「持续可流动、可共振、可涌现」；也就是那个能装水、能呼吸、能留回旋的虚位；一切容器、秩序、音符、制度、肉身，最终价值落在“用”上，而「用」出自无；</p></li>
+<li><p>有是载体：要让这个目的不是空想、不是飘虚，必须立边界、构迹、搭框架；杯子不能只有空；乐曲不能只有看不见的共鸣而没有音符；生命不能只有虚场而没有细胞与代谢循环；</p></li>
+<li><p>不是时间先后：不是先有目的“我要一片空”，再去捏杯壁；在捏出杯壁的瞬间，边界撑开，虚场同步显；相生本就是一体发动。</p></li>
+</ul>
+<p>一句话：以无为本目的，以有为必要媒介；创有不是目的本身，是让目的能够落地显现。</p>
+<p><strong>二、两条道路对照</strong></p>
+<p><strong>【道之为】</strong></p>
+<p>内核：以无为目的而创有</p>
+<p>杯子喻：烧杯壁，为撑开空腔；杯壁要结实，但不填满空腔</p>
+<p>底层：以和驭合；立徼以观妙，构迹以养势能</p>
+<p><strong>【人之妄为】</strong></p>
+<p>内核：以有为目的而耗无</p>
+<p>杯子喻：拼命加厚、塞满、定型；空腔越来越小，最后变成实心坨</p>
+<p>底层：以合灭和；执徼忘妙，固化吃掉生生势能</p>
+<p><strong>【假无为】</strong></p>
+<p>内核：只想抓无而不创有</p>
+<p>杯子喻：幻想凭空有一个空腔，不肯做杯壁；最后空也留不住</p>
+<p>底层：虚而无托，散成一盘流沙，没有涌现容器</p>
+<p>重点防一个陷阱：“以无为目的”不等于“抛弃一切有”。目的是虚场生机，手段必须是构迹立边界；不肯创有，等于放弃承载目的的容器，那个“无”就会变成死空，不是道的生生之无。</p>
+<p><strong>三、放回经典句子验证</strong></p>
+<p>◆ 有之以为利，无之以为用</p>
+<p>利，来自有（杯壁）；用，来自无（空腔生机）。造“利”，是为了承载那个真正起作用的；也就是：创有以成利，利为显无之用。</p>
+<p>◆ 为道日损</p>
+<p>损，不是毁掉所有“有”，是把附着在有上面、堵死空腔的固化执念、强行模板、独占欲清掉；不是不要杯壁，是不让多余结块把目的盖住；整个修行的「为」，一路都在调整“有”，让它回到“服务无”的本然轨道。</p>
+<p>◆ 道常无为而无不为</p>
+<p>道不断“创有”：生万物、显边界、层层涌现迹序；但它不把任何一层有当成归宿，不占有、不锁死；所有生发，都是为维持那个生生不息的虚场流动；正因目的不在固化之有，所以生机可以无限展开，是「无不为」。</p>
+<p>◆ 处无为之事</p>
+<p>圣人做事，一样要建秩序、立边界、养护社群（创有）；只是不把这套秩序当成要强行统一、独占、固化的东西；做事这个「为」，目的始终放在让众生有相和共生的空间上——也就是养护那个“无”。</p>
+<p><strong>四、更深一层：目的不是一个“终点”</strong></p>
+<p>一般理解“目的”，容易理解成一个在远方等着被拿到手的东西；但道里这个作为目的的「无」，不是一个等着被完成、被占有、被抓到手的终点。</p>
+<p>它是：</p>
+<ul>
+<li><p>持续开放的方向：每一次创有，都朝着“留空间、留回旋、允许继续相生涌现”这个方向；</p></li>
+<li><p>动态均衡的法度：杯子不能一次烧完就永久定型；要随时清淤、松堵、修补；每一轮“创有”，都是重新撑开一份流动虚场；</p></li>
+<li><p>本然归宿：有自有它的“利”，但它不能自己单独成为归宿；一旦单独成归宿，就滑向妄为。</p></li>
+</ul>
+<p>可以这么说：</p>
+<p>不是“做完一批有，然后拿到一个无”；而是每一次创有，都在撑开一份本就在流动里的无；方向在无，依托在有；没有依托，方向落空；丢了方向，依托僵死。</p>
+<p><strong>五、收束金句</strong></p>
+<ul>
+<li><p>本然：以无立方向，以有做依托；为了撑开生生虚场，才去造承载它的边界迹序。</p></li>
+<li><p>妄为：以有立方向，以无做牺牲；为抓一块固化硬壳，把流动空腔填成死寂。</p></li>
+<li><p>假无：只想抓方向，不肯做依托；没有杯壁的空，只是散掉的风，不是生生不息的道。</p></li>
+</ul>
+<p>一句话凝炼：</p>
+<p>道之为，是以无为目的而创有；创有不是为占有，是为让生生相和的虚场有地方站得住、流得动、涌得出。</p>
+<p>下一步可选分支</p>
+<ol type="1">
+<li><p>沿着「容器虚场」模型讲第 42 章生发链（道生一，一生二）。</p></li>
+<li><p>走修行实修线，讲「致虚极，守静笃」（第 16 章），看怎么把这套车、器、房子的虚场模型搬进身心里面。</p></li>
+<li><p>顺着「目的—载体」链条讲「自然」：自然不是大自然，也不是单纯“顺其自然”，而是这套「以无为目的创有」自带的节律与法度。</p></li>
+</ol>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕内证：参本书第一章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

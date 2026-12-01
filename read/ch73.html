@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十三章｜天网</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch72.html" data-next="ch74.html"><h1 id="第七十三章天网">第七十三章｜天网</h1>
+<blockquote>
+<p><strong>动卷</strong>｜卷内第九章（本卷共十一章）</p>
+</blockquote>
+<p align="center">
+勇于敢则杀，勇于不敢则活。
+</p>
+<p align="center">
+此两者，或利或害。
+</p>
+<p align="center">
+天之所恶，孰知其故？
+</p>
+<p align="center">
+是以圣人犹难之。
+</p>
+<p align="center">
+天之道，不争而善胜，不言而善应，
+</p>
+<p align="center">
+不召而自来，繟然而善谋。
+</p>
+<p align="center">
+天网恢恢，疏而不失。
+</p>
+<hr />
+<h2 id="本章导读-72">本章导读</h2>
+<p>这一章要分辨两个字：<strong>「勇」和「敢」。</strong></p>
+<p><strong>一般人把它们当一个词用。而《说文》里它们是两样东西：</strong></p>
+<p><strong>「勇，气也。从力甬声。」</strong></p>
+<p><strong>「敢，进取也。」</strong></p>
+<p><strong>「勇」是一股气。</strong></p>
+<p><strong>「敢」是往前拿。</strong></p>
+<p><strong>所以「勇」没有方向，方向是「敢」给的。</strong></p>
+<p><strong>一股气冲出去，叫「勇于敢」；同一股气按住不放，叫「勇于不敢」。</strong></p>
+<p><strong>这两件事用的是同一股气——按住的力气，不比冲出去的少。</strong></p>
+<p><strong>这一点说清了，「不敢」就再也不是「懦弱」了。</strong></p>
+<p><strong>它不是没有气，是气还在，只是没有往前拿。</strong></p>
+<p>第二个字，是「繟」。</p>
+<p><strong>《说文》「繟，带缓也。从糸单声。」</strong></p>
+<p><strong>「带缓」，是带子系得松。</strong></p>
+<p><strong>所以「繟然而善谋」，是「像一根松系的带子，而什么都不掉」。</strong></p>
+<p><strong>带子紧，会勒出痕；松着，衣服照样在。</strong></p>
+<p><strong>天道的谋，就是这根松带子。</strong></p>
+<p><strong>第三个，是「疏」。</strong></p>
+<p><strong>《说文》「疏，通也。」</strong></p>
+<p><strong>不是「稀疏」，是「通」——网眼是通着的，气能过。</strong></p>
+<p><strong>而「不失」——什么都不漏。</strong></p>
+<p><strong>通与不漏，本来是对立的。天道两样都有。</strong></p>
+<p><strong>网的道理，四个字：过得了，漏不掉。</strong></p>
+<p>一句分辨：勇是一股气，敢是往前拿；氣不往前拿，才叫不敢。</p>
+<hr />
+<h2 id="本章章指-30">本章章指</h2>
+<p>逞刚强、贸然强进的勇，往往招来摧折死亡；有力量却克制、不敢妄为的勇，反而可以保全生机。这两种勇的抉择，一个得利、一个受害。天道有所厌弃，其中深层缘由，常人很难看透。就连圣人面对这种抉择，也会审慎为难，不敢轻断。天道的法则：不争夺却善于得胜，不发言语却自有回应，无需召唤而万物自来，宽缓安舒却自有周密的运化安排。天道之网广大无边，网眼虽然稀疏，却不会遗漏任何因果。</p>
+<hr />
+<h2 id="本章原文-72">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+勇于敢则杀，勇于不敢则活。此两者，或利或害。天之所恶，孰知其故？是以圣人犹难之。天之道，不争而善胜，不言而善应，不召而自来，繟然而善谋。天网恢恢，疏而不失。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「勇於敢則殺，勇於不敢則栝。此兩者，或利或害。天之所惡，孰知其故？是以聖人猶難之。天之道，不爭而善勝，不言而善應，不召而自來，單然而善謀。天網恢恢，疏而不失。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「栝」，帛书乙本作此，甲本作「活」，是「活」之借。「單」，通行作「繟」；一说读为「坦」。按《说文》「繟，带缓也」，与「坦然」义近而不同——「坦」是地平，「繟」是带松。「疏而不失」，诸本全同。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>勇是气，敢是往前拿——同一股气，按住不放，叫勇于不敢。</td></tr>
+<tr class="even"><td>用</td><td>天之道：不争而善胜，不言而善应，不召而自来，繟然而善谋（繟，带缓）。</td></tr>
+<tr class="odd"><td>落</td><td>天网恢恢，疏而不失——疏是通，不是稀。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：网眼大，不漏；按住的力气，不比冲出去的少。</p>
+<h2 id="一位置上一章讲堂本章讲往前">一、位置：上一章讲堂，本章讲往前</h2>
+<p>第七十二章讲「不压」——把手从别人背上拿开。</p>
+<p><strong>本章讲「不往前」——把手从自己身前收回。</strong></p>
+<p><strong>一掌向外，一掌向内，是同一个动作的两面：</strong></p>
+<p><strong>压人的人，一定是往前伸的人；往前伸的人，手上一定有重量。</strong></p>
+<p><strong>所以「无厌其所生」，与「勇于不敢」，是同一件事的治世版与修身版。</strong></p>
+<p><strong>而本章还接了一句更狠的话：「是以圣人犹难之。」</strong></p>
+<p><strong>连圣人都觉得难。</strong></p>
+<p><strong>这一点极重要：《老子》全书极少承认「难」——它反复说「易知易行」（第七十章）。</strong></p>
+<p><strong>而这里，老子停了一下，说：这件事，圣人也为难。</strong></p>
+<p><strong>那个「难」字，是这一章的重量所在。</strong></p>
+<p>一句分辨：上一章把手从人背上拿开，本章把手从自己身前收回。</p>
+<hr />
+<h2 id="二本章依托的社会背景同一个不敢一个活一个死">二、本章依托的社会背景：同一个「不敢」，一个活，一个死</h2>
+<p>「此两者，或利或害」——这不是空话。春秋有两场败仗，正好把这两条路走了个遍。</p>
+<p><strong>第一场，《左传·成公十六年》，鄢陵之战。</strong></p>
+<p><strong>晋楚相遇，晋军将战。楚军压近，列阵逼近晋营。</strong></p>
+<p><strong>晋将栾书说了一句：</strong></p>
+<p><strong>「楚师轻窕，固垒而待之，三日必退。退而击之，必获胜焉。」</strong></p>
+<p><strong>「轻窕」，是轻佻浮躁——站不住，坐不稳，急着要打。</strong></p>
+<p><strong>而栾书的办法是：把营垒加固，等着。</strong></p>
+<p><strong>「固垒」，是不出去。</strong></p>
+<p><strong>三天，楚军果然退了；晋军追上去打，大胜。</strong></p>
+<p><strong>这就是「勇于不敢」的战术版：我有力量出去，我不出去。</strong></p>
+<p><strong>「固垒」两个字，是「按住」的具体样子——不是没有兵，是兵不出垒。</strong></p>
+<p><strong>第二场，《左传·僖公二十二年》，泓之战。</strong></p>
+<p><strong>宋襄公与楚人战于泓水。宋军已列阵，楚军还在渡河。</strong></p>
+<p><strong>司马说：「彼众我寡，及其未既济也，请击之。」——趁他们没渡完，打。</strong></p>
+<p><strong>宋襄公说：「不可。」</strong></p>
+<p><strong>楚军渡完了，还没列阵。司马又说：「可击矣。」</strong></p>
+<p><strong>宋襄公又说：「未可。」</strong></p>
+<p><strong>等楚军列好阵，宋襄公才说：「可矣。」</strong></p>
+<p><strong>结果宋军大败，宋襄公伤了大腿，三天后死了。</strong></p>
+<p><strong>宋国人都怨他。宋襄公说了一段极有名的话：</strong></p>
+<p><strong>「君子不重伤，不禽二毛。古之为军也，不以阻隘也。寡人虽亡国之余，不鼓不成列。」</strong></p>
+<p><strong>——君子不二次伤人，不捉头发花白的人；古人打仗，不凭险隘取胜；我虽是亡国的后代，也不击鼓进攻没列好阵的敌人。</strong></p>
+<p><strong>而《左传》的评只有四个字：</strong></p>
+<p><strong>「君未知战。」</strong></p>
+<p><strong>——不是说你心不好，是说你不懂仗。</strong></p>
+<p><strong>同一个「不敢」，一个是「固垒」，一个是「不鼓不成列」。</strong></p>
+<p><strong>一个赢，一个死。</strong></p>
+<p><strong>这就是「此两者，或利或害」的现场：</strong></p>
+<p><strong>「不敢」本身不是德，是一个动作；动作用在哪，才决定死活。</strong></p>
+<p><strong>栾书的「不敢」，是「不在他急的时候陪他急」。</strong><br />
+<strong>宋襄公的「不敢」，是「在他最弱的时候不去打」。</strong></p>
+<p><strong>一个按的是自己的躁，一个按的是敌人的弱。</strong></p>
+<p><strong>按错了地方，气就白按了。</strong></p>
+<p>一句分辨：栾书按住了自己的躁，宋襄公按住了敌人的弱——都是不敢，一个活一个死。</p>
+<hr />
+<h2 id="三核心词专释七组一张表-1">三、核心词专释：七组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>勇</td>
+<td>《说文》「气也」从力</td>
+<td>一股气</td>
+<td>气本身没有方向</td>
+</tr>
+<tr class="even">
+<td>敢</td>
+<td>《说文》「进取也」</td>
+<td>往前拿</td>
+<td>气朝前</td>
+</tr>
+<tr class="odd">
+<td>不敢</td>
+<td>敢之否定</td>
+<td>同一股气按住</td>
+<td>按也要使劲</td>
+</tr>
+<tr class="even">
+<td>恶</td>
+<td>《说文》「过也」</td>
+<td>走过界</td>
+<td>天所恶的，是「过」</td>
+</tr>
+<tr class="odd">
+<td>繟</td>
+<td>《说文》「带缓也」从糸</td>
+<td>带子松</td>
+<td>松着而什么都不掉</td>
+</tr>
+<tr class="even">
+<td>疏</td>
+<td>《说文》「通也」</td>
+<td>通</td>
+<td>不是稀，是气能过</td>
+</tr>
+<tr class="odd">
+<td>失</td>
+<td>遗漏</td>
+<td>漏掉</td>
+<td>通着而不漏</td>
+</tr>
+</tbody>
+</table></div>
+<p>七字里，「敢」「恶」「繟」「疏」四个要单独展开。</p>
+<hr />
+<h2 id="四敢不是胆大是往前拿">四、敢：不是胆大，是往前拿</h2>
+<p>「勇于敢则杀，勇于不敢则活。」</p>
+<p><strong>「敢」，《说文》「进取也。」</strong></p>
+<p><strong>从「攴」——攴是手持杖击。</strong></p>
+<p><strong>「进取」这两个字，比「勇敢」准确得多：</strong></p>
+<p><strong>「进」，是往前；「取」，是拿。</strong></p>
+<p><strong>所以「敢」的画面不是「挺胸」，是「伸手往前拿东西」。</strong></p>
+<p><strong>而「勇」，《说文》「气也。从力甬声。」</strong></p>
+<p><strong>「甬」，是「钟」的本字——甬是钟柄。</strong></p>
+<p><strong>气从力：一股从里往外顶的力。</strong></p>
+<p><strong>所以「勇」是</strong> 一股气<strong>，「敢」是</strong> 这股气朝哪儿使劲<strong>。</strong></p>
+<p><strong>分开以后，本章的第一句就完全不是「勇敢的人会死」了：</strong></p>
+<p><strong>「勇于敢则杀」——把气用在「往前拿」上，会死。</strong><br />
+<strong>「勇于不敢则活」——把气用在「按住不动」上，会活。</strong></p>
+<p><strong>注意：两句话的主语都是「勇」。</strong></p>
+<p><strong>老子没有说「不敢的人活」，他说的是「勇于不敢的人活」。</strong></p>
+<p><strong>「勇于」两个字不能省。</strong></p>
+<p><strong>因为「不敢」也是要使劲的：</strong></p>
+<p><strong>看见好处在眼前，手要缩回来，这是使劲；</strong><br />
+<strong>看见对方弱，刀要按住，这是使劲；</strong><br />
+<strong>看见大家都在往前冲，脚要站住，这是使劲。</strong></p>
+<p><strong>一个真正懦弱的人，不需要「勇于不敢」——他本来就不敢，不费劲。</strong></p>
+<p><strong>而一个有力气往前拿的人，把那股力气用来按住自己——那才是「勇于不敢」。</strong></p>
+<p>一句分辨：敢是伸手往前拿；不敢不是手没劲，是手按住。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="73" data-stem="ch73a-yi-gu-qi">
+<svg viewBox="0 0 380 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="勇从力，是一股气；气没有方向，方向由敢给" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="712" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 三 章 · 勇</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一股气</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">勇于敢则杀，勇于不敢则活。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「勇」，《说文》「气也」，从力；「敢」，「进取也」——气是力气，敢是往前拿。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">同一股气：冲出去叫勇于敢，按住不放叫勇于不敢。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、气本身：没有方向，四下都吹</text>
+<rect x="26" y="162" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="150" cy="194" r="8" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M136,206 L164,206 L166,254 L134,254 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="143" y1="254" x2="139" y2="286" stroke="#2F2A24" stroke-width="1"/>
+<line x1="157" y1="254" x2="161" y2="286" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="150" cy="228" r="6" fill="#A2503B" fill-opacity="0.3" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M136.45536268481138,220.18 Q122.11398199814107,217.65 110.16283142591581,205.0" fill="none" stroke="#A2503B" stroke-width="0.9" opacity="0.75"/>
+<path d="M150.0,214.4 Q150.0,210.0 150.0,188.0" fill="none" stroke="#A2503B" stroke-width="0.9" opacity="0.75"/>
+<path d="M163.54463731518862,220.18 Q177.88601800185893,217.65 189.8371685740842,205.0" fill="none" stroke="#A2503B" stroke-width="0.9" opacity="0.75"/>
+<path d="M138.22205450853164,234.8 Q125.75128869403572,237.0 115.35898384862244,248.0" fill="none" stroke="#A2503B" stroke-width="0.9" opacity="0.75"/>
+<path d="M161.77794549146836,234.8 Q174.2487113059643,237.0 184.64101615137756,248.0" fill="none" stroke="#A2503B" stroke-width="0.9" opacity="0.75"/>
+<path d="M150.0,242.96 Q150.0,247.8 150.0,272.0" fill="none" stroke="#A2503B" stroke-width="0.9" opacity="0.75"/>
+<text x="190" y="324" font-size="4.6" fill="#4A5C55" text-anchor="middle">气在胸中，四面都吹：它有力气，没有去处</text>
+<text x="24" y="346" font-size="4.8" fill="#4A5C55">二、同一股气，两个去处：冲出去，或按住</text>
+<rect x="26" y="358" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="106" cy="390" r="8" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M92,402 L120,402 L122,450 L90,450 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="99" y1="450" x2="95" y2="482" stroke="#2F2A24" stroke-width="1"/>
+<line x1="113" y1="450" x2="117" y2="482" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="106" cy="424" r="5" fill="#A2503B" fill-opacity="0.3" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M112,418 Q166,390 238,384" fill="none" stroke="#A2503B" stroke-width="1.1"/>
+<polygon points="238,384 226,378 228,390" fill="#A2503B"/>
+<text x="184" y="372" font-size="4.5" fill="#A2503B">勇于敢：冲出去</text>
+<ellipse cx="160" cy="446" rx="15" ry="7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="148" y1="440" x2="138" y2="440" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="148" y1="444" x2="138" y2="444" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="148" y1="448" x2="138" y2="448" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="148" y1="452" x2="138" y2="452" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M112,434 Q128,440 137,444" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M137,448 Q126,458 118,454" fill="none" stroke="#4A5C55" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="120,454 130,450 128,458" fill="#4A5C55"/>
+<text x="110" y="474" font-size="4.5" fill="#4A5C55">勇于不敢：按住，气回旋</text>
+<text x="190" y="524" font-size="4.6" fill="#4A5C55" text-anchor="middle">按住不比冲出省力：同一股气，只是没有往前拿</text>
+<text x="24" y="540" font-size="4.8" fill="#2F2A24">所以「勇于不敢」四个字，勇字不可省：缩手的人不必费这个力。</text>
+<text x="24" y="556" font-size="4.8" fill="#2F2A24">敢是方向：冲出去是一个方向，按住也是一个方向——都用这股气。</text>
+<text x="24" y="574" font-size="5.0" fill="#4A5C55">气无方向，向由敢定；按亦须力，按错其处，气则白按。</text>
+<line x1="24" y1="590" x2="338" y2="590" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="598" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="613" font-size="5.2" fill="#2F2A24" text-anchor="middle">勇者，气也，从力甬声；敢者，进取也，从攴。</text>
+<text x="190" y="626" font-size="4.7" fill="#4A5C55" text-anchor="middle">气留着，方向自己给；不给方向的气，只是乱撞。</text>
+<line x1="20" y1="652" x2="360" y2="652" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="666" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="682" font-size="8.4" fill="#2F2A24">勇于敢则杀，勇于不敢则活。</text>
+<text x="20" y="698" font-size="8.4" fill="#2F2A24">气无方向，向由敢定；</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、敢：不是胆大，是往前拿」</i><b>一股气</b>读图一句：勇于敢则杀，勇于不敢则活。</figcaption>
+</figure>
+<h2 id="五天之所恶天厌恶的是过">五、天之所恶：天厌恶的是「过」</h2>
+<p>「天之所恶，孰知其故？」</p>
+<p><strong>「恶」，繁体「惡」，《说文》「过也。从心亞声。」</strong></p>
+<p><strong>许慎给的训是「过」——不是「厌恶」，是「过错」。</strong></p>
+<p><strong>段玉裁注得很清楚：「人有过曰恶，有过而人恶之亦曰恶。」</strong></p>
+<p><strong>——人有了「过」，叫作「恶」；因为有了「过」而别人讨厌他，也叫「恶」。</strong></p>
+<p><strong>所以「恶」的本义，是「过」；「厌恶」是从「过」长出来的。</strong></p>
+<p><strong>这一层放在本章，极准：</strong></p>
+<p><strong>「天之所恶」——天厌恶的那个东西，就是「过」。</strong></p>
+<p><strong>而「过」，是走过去、走过界。</strong></p>
+<p><strong>「勇于敢」，正是「过」：手伸出去了，伸过了那条线。</strong></p>
+<p><strong>所以这一句不是「天有情绪」，是「天有一条线，过了就出事」。</strong></p>
+<p><strong>「孰知其故」——那个「故」，没有人全知道。</strong></p>
+<p><strong>为什么这条线在这里而不在那里？为什么这个界是这一步？</strong></p>
+<p><strong>老子说：说不清。</strong></p>
+<p><strong>而说不清，不等于没有。</strong></p>
+<p><strong>「是以圣人犹难之」——正因为说不清，所以连圣人都不敢轻断。</strong></p>
+<p><strong>这四句连起来，是一条极清醒的态度：</strong></p>
+<p><strong>有一条线，你看不见全貌；但你过了，它就算数。</strong></p>
+<p>一句分辨：天所恶的是「过」；线在哪儿说不清，过了就算数。</p>
+<hr />
+<h2 id="六繟一根松系的带子">六、繟：一根松系的带子</h2>
+<p>「繟然而善谋」。</p>
+<p><strong>「繟」，《说文》「带缓也。从糸单声。」</strong></p>
+<p><strong>从「糸」——是丝，是带子。</strong></p>
+<p><strong>「带缓」，是带子系得松。</strong></p>
+<p><strong>这个训极具体，比「宽缓」「坦然」都好，因为它给了你一个画面：</strong></p>
+<p><strong>一条松系的带子，衣服照样在身上。</strong></p>
+<p><strong>系紧了，会勒出痕，会不舒服，会想解开；松着，你一天都不记得它。</strong></p>
+<p><strong>而「善谋」两个字，就落在这根带子上：</strong></p>
+<p><strong>天道的谋，不是把每一件事都算准、系死，是系得松，而什么都不掉。</strong></p>
+<p><strong>这个对照极狠：</strong></p>
+<p><strong>人的谋，是「系紧」——把每一环都扣上，把每一种可能都想到。</strong></p>
+<p><strong>越算越紧，越紧越勒，最后勒出痕的地方，就是崩的地方。</strong></p>
+<p><strong>天道的谋，是「系松」——不逐环去扣，只把那条带子绕对。</strong></p>
+<p><strong>绕对了，松着也不掉。</strong></p>
+<p><strong>「繟然而善谋」五个字，是《老子》全书对「计划」最精确的一句话：</strong></p>
+<p><strong>好的安排，是让人感觉不到安排。</strong></p>
+<p>一句分辨：人的谋系紧，越紧越勒；天道的谋系松，松着不掉。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="73" data-stem="ch73b-yi-gen-dai-zi">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="繟是带缓：松着，衣服照样在；系紧，勒出痕" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 三 章 · 繟</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根松带子</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">繟然而善谋。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「繟」，《说文》「带缓也」，从糸——带子系得松。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">松着不掉，紧着就勒；勒的那一处，就是崩的那一处。</text>
+<text x="24" y="150" font-size="4.8" fill="#4A5C55">一、松：带垂着，衣服还在身上</text>
+<rect x="26" y="162" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M124,188 L176,188 L180,258 L120,258 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M142,188 L150,202 L158,188" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M123,214 Q150,228 177,214" fill="none" stroke="#A2503B" stroke-width="1.4"/>
+<path d="M148,220 q4,10 -2,18" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<path d="M160,219 q5,8 1,16" fill="none" stroke="#A2503B" stroke-width="1.1" opacity="0.8"/>
+<text x="208" y="220" font-size="4.5" fill="#A2503B">带缓：</text>
+<text x="208" y="232" font-size="4.5" fill="#6E6459">垂着，不掉</text>
+<text x="190" y="324" font-size="4.6" fill="#4A5C55" text-anchor="middle">松不是散：衣还在身上，气还在腰里</text>
+<text x="24" y="346" font-size="4.8" fill="#A2503B">二、紧：带子勒进去，那一处先崩</text>
+<rect x="26" y="358" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M124,384 L176,384 L180,454 L120,454 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M142,384 L150,398 L158,384" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="123" y1="412" x2="177" y2="412" stroke="#A2503B" stroke-width="1.6"/>
+<line x1="123" y1="406" x2="123" y2="420" stroke="#A2503B" stroke-width="1"/>
+<line x1="177" y1="406" x2="177" y2="420" stroke="#A2503B" stroke-width="1"/>
+<path d="M123,402 q-6,10 0,20" fill="none" stroke="#B9A98F" stroke-width="0.8"/>
+<path d="M177,402 q6,10 0,20" fill="none" stroke="#B9A98F" stroke-width="0.8"/>
+<text x="208" y="408" font-size="4.5" fill="#A2503B">系紧：</text>
+<text x="208" y="420" font-size="4.5" fill="#6E6459">勒出痕</text>
+<text x="190" y="524" font-size="4.6" fill="#4A5C55" text-anchor="middle">紧处就是崩处：一处勒死，四下都跟着断</text>
+<text x="24" y="540" font-size="4.8" fill="#2F2A24">人之谋也系紧：把每一步都钉住，钉不住的那一步就是全盘。</text>
+<text x="24" y="556" font-size="4.8" fill="#2F2A24">天之谋也系松：松而不掉——掉不下来，是因为它不靠一处系着。</text>
+<text x="24" y="574" font-size="5.0" fill="#4A5C55">故善谋者，使人不觉其谋：带子松着，衣服自己就在。</text>
+<line x1="24" y1="590" x2="338" y2="590" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="598" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="613" font-size="5.2" fill="#2F2A24" text-anchor="middle">繟者，《说文》曰「带缓也」，从糸——带系之松也。</text>
+<text x="190" y="626" font-size="4.7" fill="#4A5C55" text-anchor="middle">松着，是让每一处都留一点回旋的余地。</text>
+<line x1="20" y1="652" x2="360" y2="652" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="666" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="682" font-size="8.4" fill="#2F2A24">繟者，《说文》曰「带缓也」，从糸——带系之松也。</text>
+<text x="20" y="698" font-size="8.4" fill="#2F2A24">人之谋也系紧，紧则勒，勒处即崩处；</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、繟：一根松系的带子」</i><b>一根松带子</b>读图一句：繟者，《说文》曰「带缓也」，从糸——带系之松也。</figcaption>
+</figure>
+<h2 id="七疏而不失过得了漏不掉">七、疏而不失：过得了，漏不掉</h2>
+<p>「天网恢恢，疏而不失。」</p>
+<p><strong>「恢」，《说文》「大也」——「恢恢」是广大。</strong></p>
+<p><strong>「疏」，《说文》「通也。从疋从㐬。」</strong></p>
+<p><strong>「通」，是气能过去、水能流过。不是「稀」，是「通」。</strong></p>
+<p><strong>所以「疏而不失」这四个字，写的是网的两种性能：</strong></p>
+<p><strong>「疏」——通得过。</strong><br />
+<strong>「不失」——漏不掉。</strong></p>
+<p><strong>这两样本来是矛盾的：通得过的，一定漏得掉；漏不掉的，一定通不过。</strong></p>
+<p><strong>而天道两样都有。</strong></p>
+<p><strong>这意味着那张网不是「筛子」，是</strong> 一张有方向的网<strong>：</strong></p>
+<p><strong>该过去的，过得去；该留下的，留得住。</strong></p>
+<p><strong>这个意象，比「善有善报」精确得多。</strong></p>
+<p><strong>「善有善报」是一个人算一个人的账；「疏而不失」是说：网眼大得很，但网是有方向的。</strong></p>
+<p><strong>而方向是什么？就是上一句的「过」——</strong></p>
+<p><strong>过的，落在网里；不过的，从网眼里过去。</strong></p>
+<p><strong>所以「天网恢恢」不是「天在记账」，是「天有一条线，网是按那条线结的」。</strong></p>
+<p>一句分辨：疏是通，不失是不漏；一张有方向的网，不是筛子。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="73" data-stem="ch73c-yi-zhang-wang">
+<svg viewBox="0 0 380 716" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="疏是通，不失是不漏：网眼大，但网有方向" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="716" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 三 章 · 网</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张通着的网</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天网恢恢，疏而不失。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「疏」，《说文》「通也」，不是稀：网眼大，所以穿得过去。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">而「不失」：该过的过去，不该过的落在网里——网有方向。</text>
+<text x="24" y="150" font-size="4.8" fill="#4A5C55">一、疏：网眼大，不拦一切</text>
+<rect x="26" y="162" width="328" height="148" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="76.0" y1="188" x2="76.0" y2="284" stroke="#B9A98F" stroke-width="0.9"/>
+<line x1="130.0" y1="188" x2="130.0" y2="284" stroke="#B9A98F" stroke-width="0.9"/>
+<line x1="184.0" y1="188" x2="184.0" y2="284" stroke="#B9A98F" stroke-width="0.9"/>
+<line x1="238.0" y1="188" x2="238.0" y2="284" stroke="#B9A98F" stroke-width="0.9"/>
+<line x1="292.0" y1="188" x2="292.0" y2="284" stroke="#B9A98F" stroke-width="0.9"/>
+<line x1="76" y1="188.0" x2="292" y2="188.0" stroke="#B9A98F" stroke-width="0.9"/>
+<line x1="76" y1="236.0" x2="292" y2="236.0" stroke="#B9A98F" stroke-width="0.9"/>
+<line x1="76" y1="284.0" x2="292" y2="284.0" stroke="#B9A98F" stroke-width="0.9"/>
+<ellipse cx="157.0" cy="236.0" rx="9" ry="5.5" fill="#4A5C55" fill-opacity="0.25" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="166.0" y1="236.0" x2="183.0" y2="222.0" stroke="#4A5C55" stroke-width="1"/>
+<polygon points="183.0,222.0 173.0,224.0 177.0,233.0" fill="#4A5C55"/>
+<text x="191.0" y="246.0" font-size="4.2" fill="#4A5C55">穿过去</text>
+<text x="190" y="326" font-size="4.6" fill="#4A5C55" text-anchor="middle">网眼大得能穿过：疏不是拦，是先让人有路</text>
+<text x="24" y="348" font-size="4.8" fill="#A2503B">二、不失：过的过去，过界的那一个落在网里</text>
+<rect x="26" y="360" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M70,386 L300,380 L286,468 L84,472 Z" fill="none" stroke="#B9A98F" stroke-width="1.1"/>
+<line x1="116.0" y1="384.8" x2="124.4" y2="471.2" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="162.0" y1="383.6" x2="164.8" y2="470.4" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="208.0" y1="382.4" x2="205.2" y2="469.6" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="254.0" y1="381.2" x2="245.60000000000002" y2="468.8" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="74.66666666666667" y1="414.6666666666667" x2="295.3333333333333" y2="409.3333333333333" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="79.33333333333333" y1="443.3333333333333" x2="290.6666666666667" y2="438.6666666666667" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="176" cy="434" rx="10" ry="6" fill="#A2503B" fill-opacity="0.3" stroke="#A2503B" stroke-width="1"/>
+<text x="176" y="456" font-size="4.2" fill="#A2503B" text-anchor="middle">过者：入网</text>
+<ellipse cx="248" cy="416" rx="8" ry="5" fill="#4A5C55" fill-opacity="0.25" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="232" y="404" font-size="4.0" fill="#4A5C55">不过者自网眼去</text>
+<text x="190" y="526" font-size="4.6" fill="#4A5C55" text-anchor="middle">同是一张网：该留的留下，该走的从眼子里走</text>
+<text x="24" y="542" font-size="4.8" fill="#2F2A24">「天网恢恢」：网是大的，不是密的；大才容得下走。</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">「疏而不失」：疏的那一半让它通，不失的那一半让它有方向。</text>
+<text x="24" y="576" font-size="5.0" fill="#4A5C55">通而不漏，两者兼有，才叫网；只剩一边的，是筛，或者墙。</text>
+<line x1="24" y1="592" x2="338" y2="592" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="600" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="615" font-size="5.2" fill="#2F2A24" text-anchor="middle">疏者，《说文》曰「通也」，非稀也；</text>
+<text x="190" y="628" font-size="4.7" fill="#4A5C55" text-anchor="middle">通者必漏，不漏者必不通，而天兼之。</text>
+<line x1="20" y1="654" x2="360" y2="654" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="668" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="684" font-size="8.4" fill="#2F2A24">天网恢恢，疏而不失。</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">疏者，《说文》曰「通也」，非稀也；</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、疏而不失：过得了，漏不掉」</i><b>一张通着的网</b>读图一句：天网恢恢，疏而不失。</figcaption>
+</figure>
+<h2 id="八此两者或利或害一句话的两种读法">八、此两者，或利或害：一句话的两种读法</h2>
+<p>「此两者，或利或害。」</p>
+<p><strong>这五个字，历来有两种读法。</strong></p>
+<p><strong>一读：这两条路，一条有利，一条有害。</strong><br />
+<strong>二读：这两条路，有时有利，有时有害。</strong></p>
+<p><strong>从全章看，第二种更合老子的意思。</strong></p>
+<p><strong>因为若只是「前者害、后者利」，那本章就成了一条规则：不要敢，要不敢。</strong></p>
+<p><strong>而老子刚说过「圣人犹难之」——若是规则清楚，圣人何必为难？</strong></p>
+<p><strong>所以「或利或害」，是「看情况」。</strong></p>
+<p><strong>栾书的「不敢」有利，宋襄公的「不敢」有害。</strong><br />
+<strong>同一个动作，两个结果。</strong></p>
+<p><strong>这就是「难」的来源：</strong></p>
+<p><strong>难不在「敢与不敢」的选择，难在</strong> 判断这一刻该按还是该放<strong>。</strong></p>
+<p><strong>而判断的尺子不在人手里——「孰知其故」。</strong></p>
+<p><strong>所以本章的气象，不是「教你不敢」，是「教你小心」。</strong></p>
+<p><strong>「小心」两个字，比「不敢」难得多。</strong></p>
+<p>一句分辨：不是「不敢就好」，是「这一刻该按还是该放」——所以连圣人都难。</p>
+<hr />
+<h2 id="九专题对位本章与第三十三十六四十六十五六十六六十七六十九七十七十一七十二八十一章的十一条接线">九、专题对位：本章与第三十、三十六、四十、六十五、六十六、六十七、六十九、七十、七十一、七十二、八十一章的十一条接线</h2>
+<p><strong>一、与第三十章：物壮则老。</strong></p>
+<p>壮就是「敢」到了极处。<strong>气全冲出去，就没有回的气了。</strong></p>
+<p><strong>二、与第三十六章：柔弱胜刚强。</strong></p>
+<p>「勇于不敢」，是柔弱的具体动作：<strong>有力而不出。</strong></p>
+<p><strong>三、与第四十章：弱者道之用。</strong></p>
+<p>「用」这个字要紧：<strong>弱不是状态，是用法。把力气用在「不出」上，才叫用。</strong></p>
+<p><strong>四、与第六十五章：与物反矣。</strong></p>
+<p>世人以「敢」为能，道者以「不敢」为能。<strong>反的不是勇气，是用法。</strong></p>
+<p><strong>五、与第六十六章：善下之。</strong></p>
+<p>下，就是把自己的位置往后放。<strong>「不敢」是下在动作上。</strong></p>
+<p><strong>六、与第六十七章：慈故能勇。</strong></p>
+<p>这一句极要紧：<strong>老子不是没有勇。他的勇是从慈出来的——慈让人敢护生，也让人不敢妄杀。</strong></p>
+<p><strong>七、与第六十九章：哀者胜矣。</strong></p>
+<p>哀兵就是「勇于不敢」的军队版：<strong>有力量，但心里不愿打。</strong></p>
+<p><strong>八、与第七十章：易知易行。</strong></p>
+<p>那一章说大道易行；本章说圣人犹难。<strong>易，是因为道理简单；难，是因为判断要现做。</strong></p>
+<p><strong>九、与第七十一章：知不知。</strong></p>
+<p>「孰知其故」，就是「知不知」在具体事上的应用：<strong>知道自己看不全那条线。</strong></p>
+<p><strong>十、与第七十二章：不自贵。</strong></p>
+<p>自贵的人，手上一定有重量；<strong>不压人的人，才按得住自己。</strong></p>
+<p><strong>十一、与第八十一章：为而不争。</strong></p>
+<p>「不争而善胜」，就是「为而不争」的天道版。</p>
+<hr />
+<h2 id="十模型对位一股气一根松带子一张通着的网">十、模型对位：一股气、一根松带子、一张通着的网</h2>
+<p><strong>第一，一股气。</strong> 勇从力，是气。气没有方向，方向由「敢」与「不敢」给。</p>
+<p><strong>第二，一根松带子。</strong> 繟，带缓。松着，衣服照样在；系紧，勒出痕。</p>
+<p><strong>第三，一张通着的网。</strong> 疏是通，不失是不漏。网眼大，但网有方向。</p>
+<p><strong>三样都在说同一件事：不是「不做」，是「不系死」。</strong></p>
+<p><strong>气要留着回旋，带要留着松，网要留着通。</strong></p>
+<p><strong>系死的东西，一崩就全崩；松着的东西，崩一处还有别处。</strong></p>
+<p>一句分辨：气留回旋，带留松，网留通——三样都是「不系死」。</p>
+<hr />
+<h2 id="十一与第一至七十二章的闭环">十一、与第一至七十二章的闭环</h2>
+<p>一：观妙——妙在未见处，不敢就是留那个未见。</p>
+<p>二：不尚贤——不争先，就是不「敢」。</p>
+<p>三：不贵难得之货——难得之货在前，手要缩。</p>
+<p>四：道冲——冲是空，空才通。</p>
+<p>五：天地不仁——天不偏爱，也不偏杀。</p>
+<p>六：谷神不死——谷是通处。</p>
+<p>七：天长地久——久，因为不系死。</p>
+<p>八：上善若水——水不争，而到最低处。</p>
+<p>九：持而盈之——满了就没有回旋。</p>
+<p>十：载营魄抱一——抱一，是不把气全放出去。</p>
+<p>十一：虚位——虚位就是回旋的余地。</p>
+<p>十二：五色令人目盲——看见就伸手，是「敢」。</p>
+<p>十三：宠辱若惊——怕辱的人，一定往前拿。</p>
+<p>十四：夷希微——看不见的那条线，就是「故」。</p>
+<p>十五：深不可识——不可识，所以不敢轻断。</p>
+<p>十六：致虚守静——静得住，气才按得住。</p>
+<p>十七：太上不知有之——最好的在上者，不伸手。</p>
+<p>十八：大道废有仁义——「敢」多了，才需要「义」来收。</p>
+<p>十九：绝圣弃智——弃的是「算得准」的自信。</p>
+<p>二十：绝学无忧——不学怎么抢先。</p>
+<p>二十一：孔德之容——德的样子，是「唯道是从」。</p>
+<p>二十二：曲则全——曲，就是不直冲。</p>
+<p>二十三：希言自然——少说，也是「不言而善应」的一半。</p>
+<p>二十四：企者不立——踮脚站不住，冲太前也站不住。</p>
+<p>二十五：有物混成——混成，是不划界；不划界，就不越界。</p>
+<p>二十六：重为轻根——重是根，轻是「敢」。</p>
+<p>二十七：善行无辙迹——不留痕，因为没硬闯。</p>
+<p>二十八：知其雄守其雌——知雄而守雌，就是「勇于不敢」。</p>
+<p>二十九：天下神器——不可执，执就是「敢」。</p>
+<p>三十：物壮则老——壮是「敢」的终点。</p>
+<p>三十一：兵者不祥——兵是最大的「敢」。</p>
+<p>三十二：知止——知止，就是手停。</p>
+<p>三十三：自知者明——明，是看见那条线。</p>
+<p>三十四：弗为主——不为主，就是不先伸手。</p>
+<p>三十五：执大象——执那道刻线，不执自己的气。</p>
+<p>三十六：微明——明在微处，那条线也在微处。</p>
+<p>三十七：守无为——无为，是不伸手。</p>
+<p>三十八：上德不德——不以为自己有德，就不必去「取」。</p>
+<p>三十九：昔之得一者——一，是那条唯一的线。</p>
+<p>四十：反者道之动——反，是把冲出去的气收回来。</p>
+<p>四十一：大器免成——不必成那个「敢」的器。</p>
+<p>四十二：冲气以为和——冲是空，和有回旋。</p>
+<p>四十三：至柔驰骋——至柔能入无间，因为不硬闯。</p>
+<p>四十四：知足知止——止，就是手停在半途。</p>
+<p>四十五：大成若缺——留着缺，就有回旋。</p>
+<p>四十六：知足之足——知足，是不再往前拿。</p>
+<p>四十七：不见而明——不见，就不伸手。</p>
+<p>四十八：为道日损——损，是把「敢」一次次减掉。</p>
+<p>四十九：无常心——不以自己的意为心，才按得住。</p>
+<p>五十：善摄生——善摄生的人，不往死地里走。</p>
+<p>五十一：玄德——生而不有，长而不宰，就是不伸手。</p>
+<p>五十二：知子守母——守母，是守那个空处。</p>
+<p>五十三：盗夸——盗夸的人，「敢」得最大。</p>
+<p>五十四：善建不拔——建得深，拔不动；系得松，反而不掉。</p>
+<p>五十五：含德之厚——赤子不「敢」，也不受伤。</p>
+<p>五十六：玄同——挫锐解纷，是不让气聚成尖。</p>
+<p>五十七：以正治国——正是线；奇是「敢」。「以奇用兵」也是一时之权。</p>
+<p>五十八：闷闷——闷闷的政，不勒人。</p>
+<p>五十九：啬——啬是收，收就是按住。</p>
+<p>六十：两不相伤——不伤，因为不伸手。</p>
+<p>六十一：大者宜为下——下，是把手放到低处。</p>
+<p>六十二：万物之奥——奥是最低那个角，也是网最松的地方。</p>
+<p>六十三：图难于易——难在图；易在于小处就按。</p>
+<p>六十四：辅而不塑——辅是托，不是推。</p>
+<p>六十五：不打光——不照人，就是不逼人。</p>
+<p>六十六：善下之——下，是「不敢」的空间版。</p>
+<p>六十七：三宝——「不敢为天下先」，本章的第一句就是它的兵法版。</p>
+<p>六十八：不武——戈在手，脚不动，就是「勇于不敢」。</p>
+<p>六十九：为客——不为客而为主，就是「敢」。</p>
+<p>七十：怀玉——被褐是「不敢」示人。</p>
+<p>七十一：病病——「孰知其故」，是知道自己看不全。</p>
+<p>七十二：不厌——不压人，才按得住自己。</p>
+<hr />
+<h2 id="十二儒道校准-9">十二、儒道校准</h2>
+<p>本章和孟子有一场正面相遇。</p>
+<p><strong>《孟子·公孙丑上》：</strong></p>
+<p><strong>「自反而不缩，虽褐宽博，吾不惴焉；自反而缩，虽千万人，吾往矣。」</strong></p>
+<p><strong>——回头问自己，若理不直，对方就算是个穿粗衣的穷汉，我也不去吓他；回头问自己，理直，对方就算有千万人，我也往前去。</strong></p>
+<p><strong>「缩」，是「直」。</strong></p>
+<p><strong>这八个字极要紧：孟子的勇，是有前置条件的——先「自反」，直了才往。</strong></p>
+<p><strong>所以「虽千万人吾往矣」不是血气，是过了关的血气。</strong></p>
+<p><strong>而老子的「勇于敢」，在他眼里就是没过关的「往」。</strong></p>
+<p><strong>两家真正的分歧在这里：</strong></p>
+<p><strong>孟子问「你直不直」——问的是</strong> 动机<strong>。</strong><br />
+<strong>老子问「这一刻该不该往前」——问的是</strong> 时机<strong>。</strong></p>
+<p><strong>一个查心，一个查势。</strong></p>
+<p><strong>而两家都不反对「勇」：</strong></p>
+<p><strong>《论语·为政》「见义不为，无勇也」——该做的事不做，是没有勇。</strong><br />
+<strong>《论语·泰伯》「勇而无礼则乱」——有勇而无礼，会乱。</strong></p>
+<p><strong>孔子给勇配了两条缰绳：一条是「义」（该不该做），一条是「礼」（做到什么程度）。</strong></p>
+<p><strong>而老子只给了一条：那条看不清的线。</strong></p>
+<p><strong>这里要挡一手：</strong> 老子不是没有勇。</p>
+<p><strong>第六十七章「慈故能勇」——慈，才让人有勇。</strong></p>
+<p><strong>一个母亲护孩子的时候，力气比谁都大。那不是「敢」，是「不得不」。</strong></p>
+<p><strong>所以老子的勇，根在慈；本章的「勇于不敢」，是这同一棵根的另一枝：</strong></p>
+<p><strong>慈让人敢护生，也让人不敢妄杀。</strong></p>
+<p><strong>一个「敢」，一个「不敢」，都是慈长出来的。</strong></p>
+<p><strong>再挡一手：</strong> 也不能把孟子读成「莽」。</p>
+<p><strong>「自反」这两个字，是孔子「三省」的路数——孟子比谁都清楚血气会骗人。</strong></p>
+<p><strong>他拦的是「不缩而往」，他要的是「缩而往」。</strong></p>
+<p><strong>最后一个对照，极有意思：</strong></p>
+<p><strong>宋襄公在泓水边上说的那段话，用的正是「礼」的语言——「不重伤，不禽二毛」「不鼓不成列」。</strong></p>
+<p><strong>而《左传》评他「未知战」。</strong></p>
+<p><strong>这说明一件事：礼管得住「该不该」，管不住「这一刻」。</strong></p>
+<p><strong>宋襄公的错，不在礼，在把礼当成不看时机的尺。</strong></p>
+<p><strong>老子不给你礼，只给你一句「圣人犹难之」——</strong></p>
+<p><strong>他也知道，尺子在这儿不好使。</strong></p>
+<p>一句分辨：孟子问心直不直，老子问势该不该；都难，难的地方不同。</p>
+<hr />
+<h2 id="十三避坑要点-9">十三、避坑要点</h2>
+<p><strong>一、把「敢」读成「勇敢」。</strong></p>
+<p>《说文》「敢，进取也」——是往前拿，不是胆大。</p>
+<p><strong>二、把「勇于不敢」读成「懦弱」。</strong></p>
+<p>老子说的是「勇于」，不是「不敢」。<strong>按住是要使劲的；一个本来就缩手的人，不需要勇。</strong></p>
+<p><strong>三、把「天之所恶」读成「天有情绪」。</strong></p>
+<p>恶的本义是「过」——天所恶的，是「过」的那个东西，不是「人」。</p>
+<p><strong>四、把「繟然」读成「坦然」。</strong></p>
+<p>繟，带缓：一根松系的带子。<strong>坦然是地平，繟是带松。</strong></p>
+<p><strong>五、把「疏」读成「稀疏」。</strong></p>
+<p>疏，通也。<strong>不是网眼稀，是气能过。</strong></p>
+<p><strong>六、把「天网恢恢」读成「善有善报」。</strong></p>
+<p>记账是一个人算一个人的账；<strong>「疏而不失」是说网有方向，不是网在记。</strong></p>
+<p><strong>七、把本章读成「教你不敢」。</strong></p>
+<p>「此两者，或利或害」——不是规则，是判断。<strong>栾书的「不敢」活，宋襄公的「不敢」死。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+勇是气，敢是方向；不敢，是气还在，只是没往前拿。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+繟，带子系得松，衣服才不掉。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+天网恢恢，网眼大所以不漏；不是密，是疏而不失。</p>
+</blockquote>
+<h2 id="十四本章结语-8">十四、本章结语</h2>
+<p><strong>这一章的全部力气，压在「勇」和「敢」分开的那一刀上。</strong></p>
+<p><strong>「勇」是一股气；「敢」是往前拿。</strong></p>
+<p><strong>气没有方向——冲出去是勇，按住也是勇。</strong></p>
+<p><strong>而《老子》说的不是「不敢的人活」，是「勇于不敢的人活」。</strong></p>
+<p><strong>「勇于」两个字不能省。</strong></p>
+<p><strong>按住是要使劲的：见好处在眼前，手要缩；见对方弱，刀要按；见众人往前，脚要站。</strong></p>
+<p><strong>一个本来就缩手的人，不费这个劲。</strong></p>
+<p><strong>所以「勇于不敢」不是懦弱，是</strong> 有力气而不用在往前上<strong>。</strong></p>
+<p><strong>春秋给了两个现场。</strong></p>
+<p><strong>栾书在鄢陵说「楚师轻窕，固垒而待之」——兵不出垒，三天楚军自退。</strong></p>
+<p><strong>宋襄公在泓水说「不鼓不成列」——等敌人列好阵再打，大败，伤股而死。</strong></p>
+<p><strong>同一个「不敢」，一个活，一个死。</strong></p>
+<p><strong>栾书按的是自己的躁，宋襄公按的是敌人的弱。</strong></p>
+<p><strong>按错了地方，气就白按了。</strong></p>
+<p><strong>这就是「此两者，或利或害」的意思：不是「不敢就好」，是「这一刻该按还是该放」。</strong></p>
+<p><strong>所以「圣人犹难之」。</strong></p>
+<p><strong>全书极少承认难——它反复说「易知易行」。而这里，老子停了一下：这件事，圣人也为难。</strong></p>
+<p><strong>难不在道理，难在判断要现做。</strong></p>
+<p><strong>后面四句讲天。</strong></p>
+<p><strong>「繟然而善谋」——繟，《说文》「带缓也」，一根松系的带子。</strong></p>
+<p><strong>人的谋是把每一环系死；越系越紧，勒出痕的地方，就是崩的地方。</strong></p>
+<p><strong>天道的谋是系松：不逐环去扣，只把带子绕对。绕对了，松着也不掉。</strong></p>
+<p><strong>「天网恢恢，疏而不失」——疏是通，不失是不漏。</strong></p>
+<p><strong>通得过的，一定漏得掉；漏不掉的，一定通不过。这两样本是矛盾的，而天道两样都有。</strong></p>
+<p><strong>所以那张网不是筛子，是一张有方向的网：</strong></p>
+<p><strong>过的，落在网里；不过的，从网眼里过去。</strong></p>
+<p><strong>而那条线在哪儿，「孰知其故」——说不清。</strong></p>
+<p><strong>说不清，不等于没有。</strong></p>
+<hr />
+<h2 id="本章金句-72">本章金句</h2>
+<p align="center">
+勇于敢则杀，勇于不敢则活。
+</p>
+<p align="center">
+勇者，气也，从力甬声；敢者，进取也，从攴。
+</p>
+<p align="center">
+气无方向，向由敢定；
+</p>
+<p align="center">
+冲而出之谓敢，按而不住之亦谓敢——
+</p>
+<p align="center">
+故「勇于不敢」四字，「勇于」不可省。
+</p>
+<p align="center">
+按亦须力；本自缩手者，不费此力。
+</p>
+<p align="center">
+此两者，或利或害。
+</p>
+<p align="center">
+鄢陵之役，栾书曰「楚师轻窕，固垒而待之」，三日而楚退；
+</p>
+<p align="center">
+泓水之战，宋襄公曰「不鼓不成列」，阵成而宋败。
+</p>
+<p align="center">
+同一不敢，一活一死；
+</p>
+<p align="center">
+栾书按己之躁，襄公按敌之弱——按错其处，气则白按。
+</p>
+<p align="center">
+天之所恶，孰知其故？
+</p>
+<p align="center">
+恶者，《说文》曰「过也」；人有过曰恶，人恶之亦曰恶。
+</p>
+<p align="center">
+天所恶者，非人，乃「过」；
+</p>
+<p align="center">
+过者，走过去、走过界也。
+</p>
+<p align="center">
+是以圣人犹难之。
+</p>
+<p align="center">
+全书多言易知易行，独此一处言难；
+</p>
+<p align="center">
+难不在理，难在当场判断。
+</p>
+<p align="center">
+天之道，不争而善胜，不言而善应，不召而自来，繟然而善谋。
+</p>
+<p align="center">
+繟者，《说文》曰「带缓也」，从糸——带系之松也。
+</p>
+<p align="center">
+人之谋也系紧，紧则勒，勒处即崩处；
+</p>
+<p align="center">
+天之谋也系松，松而不掉。
+</p>
+<p align="center">
+故善谋者，使人不觉其谋。
+</p>
+<p align="center">
+天网恢恢，疏而不失。
+</p>
+<p align="center">
+疏者，《说文》曰「通也」，非稀也；
+</p>
+<p align="center">
+通者必漏，不漏者必不通，而天兼之。
+</p>
+<p align="center">
+故其网非筛，乃有向之网：
+</p>
+<p align="center">
+过者入之，不过者自网眼而去。
+</p>
+<p align="center">
+线在何处，「孰知其故」——说不清；
+</p>
+<p align="center">
+说不清，不等于没有。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>勇是气，敢是方向。</td></tr>
+<tr class="even"><td>行</td><td>今天按住一次，不往前拿。</td></tr>
+<tr class="odd"><td>归</td><td>网眼大，所以不漏。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-72">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>前面几章，依次勘破认知之病、戒除威压自贵；本章直面人性里的“勇”。世人普遍认为，勇敢、果决、敢作敢为是优点，老子却再次反转视角，以天道的标尺重新判定：</p>
+<p>有一种勇，是恃己之强、强行突进、不顾一切的“敢”，属于执有、向外扩张，容易走向摧折；</p>
+<p>有一种勇，是明明有能力相争、进攻，却选择守退、克制、不妄动，这是“勇于不敢”，是知边界、顺天时，契合虚静之妙。</p>
+<p>天道本身，不靠争竞取胜、不靠言辞许诺、不靠召唤胁迫，自然运化、自有安排。天道如同一张大网，看似疏松有空隙，却不会有任何漏失。</p>
+<p>本章是“则天”思想的重要展开：人不要以自己的胆识、意气去强行决断吉凶，要体察天道好恶，知进退、知止。</p>
+<p>上承六十七章三宝之“不敢为天下先”；下启七十四、七十五章对刑杀、民生的省察，最终归于八十一章为而不争。</p>
+<p>一句话终极总纲：</p>
+<p>逞刚强、贸然强进的勇，往往招来摧折死亡；</p>
+<p>有力量却克制、不敢妄为的勇，反而可以保全生机。</p>
+<p>这两种勇的抉择，一个得利、一个受害。</p>
+<p>天道有所厌弃，其中深层缘由，常人很难看透。</p>
+<p>就连圣人面对这种抉择，也会审慎为难，不敢轻断。</p>
+<p>天道的法则：不争夺却善于得胜，不发言语却自有回应，无需召唤而万物自来，宽缓安舒却自有周密的运化安排。</p>
+<p>天道之网广大无边，网眼虽然稀疏，却不会遗漏任何因果。</p>
+<p>时代语境：春秋战乱频仍，列国君主、将领崇尚勇武、主动兴兵，以敢战、敢攻为荣。人人推崇“勇于敢”，争相扩张、征伐。老子看到，这种意气之勇，常常带来覆灭。天道不偏好逞强突进，人要懂得“不敢”的分寸，这不是懦弱，是顺天的审慎。对应六十九章“哀兵”之义，同样是不逞强、不轻启对抗。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>勇于敢则杀，勇于不敢则活</p>
+<p>勇：力之所决，内心决断之力。勇本身无善恶，要看它落脚在哪里。</p>
+<p>敢：强行突进、冲破边界、恃强而为，执着于“我要达成、我要战胜”，属于向外执有之有为。</p>
+<p>不敢：不是胆怯无力，是知天则、知边界，虽有能力行动，却不贸然发动，守住虚空余地，不逆时而动。</p>
+<p>杀、活：不单指生死，泛指生机摧折，或是生机保全。</p>
+<p>对照六十九章轻敌之戒：轻敌就是勇于敢，强行开战，便落入凶险；哀兵收敛，是勇于不敢。</p>
+<p>此两者，或利或害</p>
+<p>两者，就是“勇于敢”、“勇于不敢”两条路径。</p>
+<p>抉择不同，利害随之分化。世人习惯把敢当成利，不敢当成害；天道的尺度刚好相反，再次印证六十五章“与物反矣”。</p>
+<p>天之所恶，孰知其故</p>
+<p>天道有它本然的好恶，它厌弃逞强妄进的“勇于敢”。</p>
+<p>这份取舍不是人情好恶，是大道运化自带的节律。常人只用世俗得失去推算，很难洞悉背后的深层缘由。</p>
+<p>这一句提醒：不要用人的智巧去揣度天道的安排，对应七十一章“知不知”，承认人的认知有边界。</p>
+<p>是以圣人犹难之</p>
+<p>难之：以这件事为难，审慎不轻率，不轻易判定吉凶、不轻易发起行动。</p>
+<p>纵然是体道的圣人，在动与不动、敢与不敢的关口，依旧审慎，不会恃己知、逞己勇。承接七十一章，圣人常警惕“不知知”之病，不妄下决断。</p>
+<p>天之道，不争而善胜，不言而善应，不召而自来，繟然而善谋</p>
+<p>繟（chǎn）然：宽缓、舒和、不紧绷，从容舒展，没有刻意筹谋的紧张感。</p>
+<p>天道没有争竞之心，却自有胜败的定分；没有言辞许诺，因果感应自然不差；不用召唤万物，时序、物候、因缘自会如期而至。</p>
+<p>天道之“谋”，不是人那种算计谋划，是自然整体的秩序。对应“辅万物之自然”，不是刻意安排控制，秩序本自运行。</p>
+<p>天网恢恢，疏而不失</p>
+<p>恢恢：广大、辽阔，无边无际。</p>
+<p>疏：网眼疏松、有空隙，对应“无”的虚场，不是密实的控制。天道不细密监控、不强加束缚；</p>
+<p>不失：因果、运化的节律不会漏掉，分毫不差。</p>
+<p>这是则天的核心意象：天道以虚空为网，包容万物，看似宽松，自有恒定的法则。世人总想用密法、严刑、强力去管控（执有），反而不如天道疏而不漏。</p>
+<p><strong>全书81章体系联动锚点</strong></p>
+<p>第一章：有无相生。勇于敢，向外执有；勇于不敢，守虚顺无。</p>
+<p>十一章：无之以为用。天道之网的“疏”，正是虚空容纳之用。</p>
+<p>六十五章：与物反矣。世人尚敢、尚强；道者贵知止、贵不敢。</p>
+<p>六十七章：不敢为天下先，正是“勇于不敢”的源头。</p>
+<p>六十九章：祸莫大于轻敌，轻敌即是勇于敢；哀兵守敛，同于勇于不敢。</p>
+<p>七十二章：不自贵、不压迫，不逞己强，和本章精神一贯。</p>
+<p>七十一章：孰知其故，呼应知不知，不妄以人智测天道。</p>
+<p>八十一章：为而不争，是天道不争善胜落在人身上的实践。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章承接前面自知、不施压的修养，落到行动抉择的最高准则：勇的价值，不在敢冲敢为，而在是否契合天则。</p>
+<p>世人崇拜的勇，常常是冲破边界、一意孤行的“勇于敢”，这是逆道的逞强，容易折损生机；</p>
+<p>大道所贵的勇，是有力量却能克制，审时守止的“勇于不敢”。</p>
+<p>天道本身从容宽缓，不争、不言、不召，却自有完整的秩序，如同一张广大疏松的天网。它不用密不透风的控制，依靠虚场容纳万物，因果节律不会遗漏。</p>
+<p>行道者效法天道，在动静取舍之间，不逞意气、不妄冒突进，懂得“不敢”的守止，这便是顺天而行。</p>
+<p>继续融合解读</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。帛书「活」作「栝」（乙本），「繟」作「單」，一说读「坦」。<br />
+〔三〕字书：《说文解字》「勇，气也，从力甬声」「敢，进取也」「恶，过也，从心亞声」「繟，带缓也，从糸单声」「疏，通也」「恢，大也」，段玉裁注「人有过曰恶，有过而人恶之亦曰恶」，见第四至第七节。<br />
+〔四〕史证：《左传·成公十六年》鄢陵之战栾书「楚师轻窕，固垒而待之」；《左传·僖公二十二年》泓之战宋襄公「不鼓不成列」及《左传》评「君未知战」。见第二节。<br />
+〔五〕儒道对读：《孟子·公孙丑上》「自反而缩，虽千万人，吾往矣」、《论语·为政》「见义不为，无勇也」、《论语·泰伯》「勇而无礼则乱」。见第十二节。<br />
+〔六〕内证：参本书第三十章（物壮则老）、第三十六章（柔弱胜刚强）、第六十五章（与物反矣）、第六十七章（慈故能勇）、第六十九章（哀者胜矣）、第七十章（易知易行）、第七十一章（知不知）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

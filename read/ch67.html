@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十七章｜三宝</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch66.html" data-next="ch68.html"><h1 id="第六十七章三宝">第六十七章｜三宝</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十三章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+天下皆谓我道大，似不肖。
+</p>
+<p align="center">
+夫唯大，故似不肖。
+</p>
+<p align="center">
+若肖，久矣其细也夫！
+</p>
+<p align="center">
+我有三宝，持而保之：
+</p>
+<p align="center">
+一曰慈，二曰俭，三曰不敢为天下先。
+</p>
+<p align="center">
+慈，故能勇；俭，故能广；
+</p>
+<p align="center">
+不敢为天下先，故能成器长。
+</p>
+<p align="center">
+今舍慈且勇，舍俭且广，舍后且先，死矣！
+</p>
+<p align="center">
+夫慈，以战则胜，以守则固。
+</p>
+<p align="center">
+天将救之，以慈卫之。
+</p>
+<hr />
+<h2 id="本章导读-66">本章导读</h2>
+<p>这一章有三宝，历来被讲成三种美德：慈爱、节俭、谦让。</p>
+<p><strong>但三宝的第三个字——「长」——被读错了一千多年。</strong></p>
+<p><strong>「不敢为天下先，故能成器长」。</strong></p>
+<p><strong>今人大都解作「所以能成为万物的首长」——又回到「当头领」上去了。</strong></p>
+<p><strong>而《说文》给「长」的训是：</strong></p>
+<p><strong>「长，久远也。」</strong></p>
+<p><strong>不是「头目」，是「久」。</strong></p>
+<p><strong>所以这一句是：不争先，所以能把东西做成、并且做得久。</strong></p>
+<p><strong>「长」量的是时间，不是位次。</strong></p>
+<p><strong>这一层一立，三宝整排就不是「三种美德」了，是三条「怎么活得久」的约束：</strong></p>
+<div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:32.2%"><col style="width:37.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>宝</th>
+<th>世俗的解法</th>
+<th>本章的解法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>慈</td>
+<td>心软、善良</td>
+<td>心里长草，护生</td>
+</tr>
+<tr class="even">
+<td>俭</td>
+<td>省钱、抠</td>
+<td>把散出的收成一束绳</td>
+</tr>
+<tr class="odd">
+<td>不敢为先</td>
+<td>不争、退让</td>
+<td>不抢位次，所以做得久</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三条都不是道德，是「续命」。</strong></p>
+<p>第二个字，是「肖」。</p>
+<p><strong>「天下皆谓我道大，似不肖。」</strong></p>
+<p><strong>《说文》「肖，骨肉相似也。从肉小声。不似其先，故曰不肖也。」</strong></p>
+<p><strong>「不肖」的原义，不是「不像什么好东西」，是「不像他爹」。</strong></p>
+<p><strong>这是先秦最常用的一句骂人话——「不肖子」。</strong></p>
+<p><strong>天下人说「你的道大，但看着不像」——这是贬，不是褒。</strong></p>
+<p><strong>老子接过来：对，正因为大，所以不像。</strong></p>
+<p>一句分辨：长是久不是头；不肖是不像爹，不是不像样。</p>
+<hr />
+<h2 id="本章章指-24">本章章指</h2>
+<p>天下人都说我的道广大，好像没有任何具体物象可以和它相像。正因为它广大无边，所以才不像任何具体事物；倘若它像某样东西，早就变成细碎有限的存在了。我有三件法宝，执守并且保全它：第一叫慈，第二叫俭，第三叫不敢居于天下人的前面。心怀慈护，所以能够生出大勇；持守俭约收敛，所以格局能够广博；不敢争先居前，所以能够成为万物器用之长。如今舍弃慈而追求勇武，舍弃俭而追求阔大，舍弃退后而一心争先，必定走向危亡！慈这个本心，用来征伐则能得胜，用来守御则坚固。上天将要救助护持谁，便会以慈来护卫他。</p>
+<hr />
+<h2 id="本章原文-66">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天下皆谓我道大，似不肖。夫唯大，故似不肖。若肖，久矣其细也夫！我有三宝，持而保之：一曰慈，二曰俭，三曰不敢为天下先。慈，故能勇；俭，故能广；不敢为天下先，故能成器长。今舍慈且勇，舍俭且广，舍后且先，死矣！夫慈，以战则胜，以守则固。天将救之，以慈卫之。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「天下皆謂我大，似不肖。夫唯大，故似不肖。若肖，久矣其細也夫！我有三寶，市而保之：一曰慈，二曰儉，三曰不敢為天下先。慈，故能勇；儉，故能廣；不敢為天下先，故能為成器長。今舍慈且勇，舍儉且廣，舍後且先，死矣！夫慈，以單則勝，以守則固。天將建之，如以慈垣之。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书无「道」字，「我道大」作「我大」。帛书「成器長」多一「為」字。「單」读为「戰」。「天將建之，如以慈垣之」——建是立，垣是墙；通行本作「救之」「衛之」。垣与卫，一个垒墙围，一个绕行守，是同一动作的两种写法。通行本「持而保之」，帛书作「市而保之」，市字当是「持」之讹。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天下皆谓我道大，似不肖——「不肖」原义是不像他爹，是贬，不是褒。</td></tr>
+<tr class="even"><td>用</td><td>若肖，久矣其细也夫；我有三宝，持而保之：一曰慈，二曰俭，三曰不敢为天下先。</td></tr>
+<tr class="odd"><td>落</td><td>慈故能勇，俭故能广，不敢为先故能成器长；舍其慈且勇、舍其俭且广、舍其后且先，则死矣。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：三宝不是道德，是续命：慈是心里长草护生，俭是收绳，长是久不是头。</p>
+<h2 id="一位置上一章讲站哪儿本章讲拿什么站着">一、位置：上一章讲站哪儿，本章讲拿什么站着</h2>
+<p>第六十六章讲位置——下之、后之，人觉得轻。</p>
+<p><strong>本章向内问一句：那个肯站低处的人，手里拿的是什么？</strong></p>
+<p><strong>答：三样。</strong></p>
+<p><strong>而这三样，都不是本事，是约束。</strong></p>
+<p><strong>这就是本章的分量所在：老子没有给体道的人三件武器，给的是三条绳子。</strong></p>
+<p><strong>慈是一条（心里长草），俭是一条（收绳成束），不敢为先是一条（把自己拴在后面）。</strong></p>
+<p><strong>上一章讲「不争」是位置的选择；本章讲「为什么能不争」——因为手里有这三样，不靠争也能成。</strong></p>
+<p>一句分辨：上一章讲站哪儿，本章讲手里攥着什么；攥的是绳，不是刀。</p>
+<hr />
+<h2 id="二本章依托的社会背景一座台与一顿早饭">二、本章依托的社会背景：一座台与一顿早饭</h2>
+<p>「勇」与「广」，在春秋不是抽象词，是两件极具体的事。</p>
+<p><strong>先说「广」。</strong></p>
+<p><strong>《左传·昭公十三年》记楚灵王：会诸侯于申，大城陈、蔡、不羹，「赋皆千乘」——他要把这几座城修到能出千辆兵车。</strong></p>
+<p><strong>同年又建章华之台，高台广厦，求诸侯来贺。</strong></p>
+<p><strong>结果是「楚子之为令尹也，杀大司马薳掩而取其室」——一路夺权、一路扩张，到这一年冬天，众叛亲离，灵王自缢于乾溪。</strong></p>
+<p><strong>《左传》给的评语极狠：「是不终也。」</strong></p>
+<p><strong>广到极处，没有一处是自己的。</strong></p>
+<p><strong>再说「勇」。</strong></p>
+<p><strong>《左传·成公二年》鞌之战，齐顷公轻敌：</strong></p>
+<p><strong>「余姑翦灭此而朝食！」</strong></p>
+<p><strong>——等我先把这帮人灭了，再吃早饭。</strong></p>
+<p><strong>他不等马披甲就冲出去，结果齐军大败，自己绕着华不注山跑了三圈。</strong></p>
+<p><strong>这是「勇」而没有「慈」的样子：把对方的命和自己的命，都不当命。</strong></p>
+<p><strong>最后说「不敢为先」。</strong></p>
+<p><strong>《左传·僖公二十八年》城濮之战，晋文公对楚军「退三舍」——一舍三十里，退九十里。</strong></p>
+<p><strong>军中不服，他说：当年我流亡到楚，楚成王待我以礼，我许诺过「若以君之灵，得反晋国，晋楚治兵，遇于中原，其辟君三舍」。</strong></p>
+<p><strong>退了九十里，然后一战而霸。</strong></p>
+<p><strong>这是春秋最有名的一次「退」——而退的人成了霸主。</strong></p>
+<p><strong>三件事放在一处，老子这一章的骨架就看得见了：</strong></p>
+<p><strong>楚灵王求广，亡；齐顷公求勇，败；晋文公肯退，霸。</strong></p>
+<p>一句分辨：广到极处没有一处是自己的，勇到极处连自己的命也不算，只有退过的人站住了。</p>
+<hr />
+<h2 id="三核心词专释十一组一张表-3">三、核心词专释：十一组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>肖</td>
+<td>《说文》「骨肉相似也」</td>
+<td>像爹</td>
+<td>「不肖」是骂人话，老子反手接过</td>
+</tr>
+<tr class="even">
+<td>细</td>
+<td>从糸，丝之微</td>
+<td>丝缕之小</td>
+<td>有边界就成小</td>
+</tr>
+<tr class="odd">
+<td>宝</td>
+<td>从宀、玉、贝</td>
+<td>屋里藏着玉贝</td>
+<td>藏着，不拿出来炫</td>
+</tr>
+<tr class="even">
+<td>慈</td>
+<td>《说文》「爱也」从心兹</td>
+<td>心里的「兹」，草木多益</td>
+<td>心里长草</td>
+</tr>
+<tr class="odd">
+<td>俭</td>
+<td>《说文》「约也」</td>
+<td>绳缠束</td>
+<td>把散出的收成一束</td>
+</tr>
+<tr class="even">
+<td>先</td>
+<td>从人从止</td>
+<td>脚走在人前</td>
+<td>抢位次</td>
+</tr>
+<tr class="odd">
+<td>勇</td>
+<td>从力甬声</td>
+<td>力发</td>
+<td>护生的果决，不是斗狠</td>
+</tr>
+<tr class="even">
+<td>广</td>
+<td>从广黄声</td>
+<td>屋宇开阔</td>
+<td>空间，不是地盘</td>
+</tr>
+<tr class="odd">
+<td>器</td>
+<td>四口围一犬</td>
+<td>有形有用之物</td>
+<td>「有」这一面</td>
+</tr>
+<tr class="even">
+<td>长</td>
+<td>《说文》「久远也」</td>
+<td>久</td>
+<td>不是首领</td>
+</tr>
+<tr class="odd">
+<td>卫</td>
+<td>从行从帀，帀是周匝</td>
+<td>绕一圈守</td>
+<td>帛书作「垣」，垒墙一圈</td>
+</tr>
+</tbody>
+</table></div>
+<p>十一字中，「长」与「肖」是两个关窍，「慈」「俭」是两条实法。</p>
+<hr />
+<h2 id="四肖不肖是不像爹">四、肖：不肖，是不像爹</h2>
+<p>「肖」，金文从肉从小。</p>
+<p><strong>《说文》讲得很直：「骨肉相似也。从肉小声。不似其先，故曰不肖也。」</strong></p>
+<p><strong>「不似其先」——不像他的先人。</strong></p>
+<p><strong>所以「不肖」的原义，跟「好坏」无关，只跟「像不像」有关。</strong></p>
+<p><strong>先秦骂子弟不成器，用的就是这个词：不肖子——不像他爹的儿子。</strong></p>
+<p><strong>《战国策》《孟子》里，「不肖」几乎全是这个用法。</strong></p>
+<p><strong>而本章第一句是「天下皆谓我道大，似不肖」。</strong></p>
+<p><strong>天下人的意思是：你的道大是大，可是看着不像个东西。</strong></p>
+<p><strong>这不是夸，是挑剔——大而无当，不成个形。</strong></p>
+<p><strong>老子的回答很有意思：他不辩解「其实像什么」，他接过来——</strong></p>
+<p><strong>「夫唯大，故似不肖。」</strong></p>
+<p><strong>正因为大，所以不像。</strong></p>
+<p><strong>「若肖，久矣其细也夫！」</strong></p>
+<p><strong>若它真像了某样东西，早就细了。</strong></p>
+<p><strong>「细」从糸，是丝缕之微。</strong></p>
+<p><strong>这里有一层极硬的逻辑： 「像」这个动作，必须先有一个「样板」。</strong></p>
+<p><strong>你说A像B，B就是样板；B有边界，A就被框进B的边界里。</strong></p>
+<p><strong>所以凡「像」，都是往小里归。 </strong></p>
+<p><strong>道若能被拿来跟某物相比，就说明它已经跟某物一样大了。</strong></p>
+<p><strong>这就是第一章「道可道，非恒道」的另一种说法：能对标的，都不是那个东西。</strong></p>
+<p>一句分辨：不肖是不像爹，不是不像样；一「像」，就归了人家的尺寸。</p>
+<hr />
+<h2 id="五宝屋里藏着的玉与贝">五、宝：屋里藏着的玉与贝</h2>
+<p>「宝」，甲骨文从宀、玉、贝。</p>
+<p><strong>屋里有玉，有贝。</strong></p>
+<p><strong>注意这个「屋」——三宝的第一层意思就很清楚了：宝是藏在里面的。</strong></p>
+<p><strong>不是挂在胸前的，是收在屋里的。</strong></p>
+<p><strong>这个字形本身就在反对「炫」。</strong></p>
+<p><strong>而「持而保之」四个字，说的也是同一件事：</strong></p>
+<p><strong>持，是拿在手上；保，是守在家里。</strong></p>
+<p><strong>两者合起来，是「一直拿着，不拿出去换」。</strong></p>
+<p><strong>所以三宝不是「三种本领」，是「三样不撒手的东西」。</strong></p>
+<p><strong>这一点很要紧：本领是用来使的，宝是用来保的。</strong></p>
+<p><strong>本领越用越少，宝越保越厚。</strong></p>
+<p>一句分辨：宝在屋里，不在胸前；本领是使出去的，宝是攥住的。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="67" data-stem="ch67a-yi-cong-cao">
+<svg viewBox="0 0 380 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="慈从心兹，兹是草木多益：心里长草，草不问落在哪儿" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="684" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 七 章 · 慈</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一丛草</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">一曰慈，二曰俭，三曰不敢为天下先。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「慈」，《说文》「爱也」，从心、兹声；兹是「草木多益」——草越长越多。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">爱有对象，慈没有：它是那片草，草长出来，不管落在哪儿。</text>
+<text x="24" y="148" font-size="4.8" fill="#4A5C55">一、心里长草：不圈、不指，四面都长</text>
+<rect x="26" y="160" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="190" cy="226" r="30" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="229" font-size="9.5" fill="#2F2A24" text-anchor="middle">心</text>
+<path d="M182,222 Q178.4,205.5 176,192" fill="none" stroke="#4A5C55" stroke-width="1.3"/>
+<path d="M179.9,207.0 q-9.4,-5 -18,-9" fill="none" stroke="#4A5C55" stroke-width="0.8" opacity="0.8"/>
+<path d="M190,218 Q190.0,196.0 190,178" fill="none" stroke="#4A5C55" stroke-width="1.3"/>
+<path d="M190.0,198.0 q-4.0,-5 -6,-9" fill="none" stroke="#4A5C55" stroke-width="0.8" opacity="0.8"/>
+<path d="M197,221 Q200.6,205.6 203,193" fill="none" stroke="#4A5C55" stroke-width="1.3"/>
+<path d="M199.1,207.0 q1.4000000000000004,-5 6,-9" fill="none" stroke="#4A5C55" stroke-width="0.8" opacity="0.8"/>
+<path d="M160,220 Q147,212 141,204" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M160,220 Q153,212 147,204" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M164,240 Q151,232 145,224" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M164,240 Q157,232 151,224" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M220,220 Q227,212 233,204" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M220,220 Q233,212 239,204" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M216,240 Q223,232 229,224" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M216,240 Q229,232 235,224" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M182,256 Q179,264 179,274" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M182,256 Q185,264 185,274" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M200,256 Q197,264 197,274" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<path d="M200,256 Q203,264 203,274" fill="none" stroke="#4A5C55" stroke-width="1.0" opacity="0.75"/>
+<text x="190" y="308" font-size="4.6" fill="#4A5C55" text-anchor="middle">草往外长，四面都有：不圈定一个对象</text>
+<text x="24" y="328" font-size="4.8" fill="#A2503B">二、圈住一棵：那是爱，不是慈</text>
+<rect x="26" y="340" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="444" x2="340" y2="444" stroke="#2F2A24" stroke-width="1"/>
+<path d="M94,444 Q97,414 92,404" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.45"/>
+<path d="M100,444 Q103,414 98,392" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.45"/>
+<path d="M106,444 Q109,414 104,404" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.45"/>
+<path d="M184,444 Q187,414 182,404" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.85"/>
+<path d="M190,444 Q193,414 188,392" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.85"/>
+<path d="M196,444 Q199,414 194,404" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.85"/>
+<path d="M274,444 Q277,414 272,404" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.45"/>
+<path d="M280,444 Q283,414 278,392" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.45"/>
+<path d="M286,444 Q289,414 284,404" fill="none" stroke="#4A5C55" stroke-width="1.1" opacity="0.45"/>
+<circle cx="190" cy="420" r="34" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="190" y="380" font-size="4.5" fill="#A2503B" text-anchor="middle">圈住这一棵</text>
+<text x="100" y="460" font-size="4.2" fill="#A89577" text-anchor="middle">其余在外</text>
+<text x="280" y="460" font-size="4.2" fill="#A89577" text-anchor="middle">其余在外</text>
+<text x="190" y="488" font-size="4.6" fill="#6E6459" text-anchor="middle">爱护一棵，护不住就拼命；慈护一片，护的时候极稳</text>
+<text x="24" y="506" font-size="4.8" fill="#2F2A24">慈不是「心里有个喜欢的人」，是「心里有一片自己在长的东西」。</text>
+<text x="24" y="522" font-size="4.8" fill="#2F2A24">草不会因为护一棵，就把别的拔掉。</text>
+<text x="24" y="540" font-size="5.0" fill="#4A5C55">慈故能勇：护的是一片生机，不用拼命，反而极稳。</text>
+<line x1="24" y1="556" x2="338" y2="556" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="564" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="579" font-size="5.2" fill="#2F2A24" text-anchor="middle">慈从心兹，兹者草木多益；</text>
+<text x="190" y="592" font-size="4.9" fill="#4A5C55" text-anchor="middle">心中自有草长，不问其落于何处。</text>
+<line x1="20" y1="618" x2="360" y2="618" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="632" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="648" font-size="8.4" fill="#2F2A24">慈从心兹，兹者草木多益；心中自有草长，不问其落于何处。</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">爱护一棵，慈护一片：护的时候不拼命，反而极稳。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、宝：屋里藏着的玉与贝」</i><b>一丛草</b>读图一句：慈从心兹，兹者草木多益；心中自有草长，不问其落于何处。</figcaption>
+</figure>
+<h2 id="六慈心里长草">六、慈：心里长草</h2>
+<p>「慈」，《说文》「爱也。从心兹声」。</p>
+<p><strong>「兹」，是「草木多益」——草越长越多。</strong></p>
+<p><strong>所以「慈」这个字，画的是「心里的草」。</strong></p>
+<p><strong>不是「心里有个喜欢的人」，是「心里有一片自己在长的东西」。</strong></p>
+<p><strong>这个画面把「慈」和「爱」分开了：</strong></p>
+<p><strong>爱有对象——爱一个人、爱一件物；</strong><br />
+<strong>慈没有对象——它是那片草，草长出来，不管落在哪儿。</strong></p>
+<p><strong>所以慈是一种状态，不是一个动作。</strong></p>
+<p><strong>这一点，决定了「慈故能勇」怎么解：</strong></p>
+<p><strong>一个人若只在「爱」的状态里，他护的是那一个人，护不住就要拼命，那是拼命，不是勇。</strong><br />
+<strong>一个人若在「慈」的状态里，他护的是一片生机，护的时候不用拼命，反而极稳。</strong></p>
+<p><strong>《说文》给「慈」的另一个旁证在「兹」——草木多益。草不会因为护一棵而拔掉别的。</strong></p>
+<p>一句分辨：爱有对象，慈没有；草长出来，不问落在哪儿。</p>
+<hr />
+<h2 id="七俭把散出的收成一束绳">七、俭：把散出的收成一束绳</h2>
+<p>「俭」这个字，今人一听就是「省钱」。</p>
+<p><strong>《说文》「俭，约也。」</strong></p>
+<p><strong>「约」，是绳缠束。</strong></p>
+<p><strong>把散着的东西，用一根绳收拢起来——这就是「俭」。</strong></p>
+<p><strong>这个义一立，「俭故能广」就不矛盾了：</strong></p>
+<p><strong>收得越紧，铺得越开。</strong></p>
+<p><strong>因为「广」不是「多」，是「有余地」。</strong></p>
+<p><strong>一个把力气散在十处的人，十处都不深；一个把力气收成一束的人，那一束能推到很远。</strong></p>
+<p><strong>「俭」的反面不是「奢侈」，是「散」。</strong></p>
+<p><strong>第五章说「多言数穷」，第四十四章说「多藏厚亡」——两处都不是骂奢侈，都是说「散」。</strong></p>
+<p><strong>语言散出去，收不回；财货散出去，守不住；心神散出去，聚不拢。</strong></p>
+<p><strong>所以「俭」是第一等的节流，而它的储蓄对象不只是钱，是精气神。</strong></p>
+<p><strong>《说文》这一训，把「俭」从「抠」提到了「握」：</strong></p>
+<p><strong>俭是握，不是省。省是怕失，握是知道什么值得攥住。</strong></p>
+<p>一句分辨：俭是约，是收绳；不是怕花钱，是怕散。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="67" data-stem="ch67b-yi-shu-sheng">
+<svg viewBox="0 0 380 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="俭是约，约是绳缠束：收十处为一束，一束可推千里" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="684" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 七 章 · 俭</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一束绳</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">俭，故能广。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「俭」，《说文》「约也」——约是绳缠束：把散着的收拢成一束。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">俭的反面不是奢侈，是散：语言散出去收不回，心神散出去聚不拢。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、散在十处：十处都不深</text>
+<rect x="26" y="160" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M68,252 L150,194" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="150" cy="194" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L171,208" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="171" cy="208" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L192,194" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="192" cy="194" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L213,208" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="213" cy="208" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L234,194" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="234" cy="194" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L255,208" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="255" cy="208" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L276,194" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="276" cy="194" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L297,208" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="297" cy="208" r="2" fill="#B9A98F" stroke="none"/>
+<path d="M68,252 L318,194" fill="none" stroke="#B9A98F" stroke-width="0.9" stroke-dasharray="3 3"/>
+<circle cx="318" cy="194" r="2" fill="#B9A98F" stroke="none"/>
+<circle cx="68" cy="252" r="4.2" fill="#A2503B" stroke="none"/>
+<text x="68" y="270" font-size="4.2" fill="#A2503B" text-anchor="middle">一处力气</text>
+<text x="190" y="308" font-size="4.6" fill="#A2503B" text-anchor="middle">散在十处：每一处都只落一点</text>
+<text x="24" y="328" font-size="4.8" fill="#4A5C55">二、收成一束：一股能推很远</text>
+<rect x="26" y="340" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="66" y1="389.96" x2="200" y2="392.84" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="392.76800000000003" x2="200" y2="395.072" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="395.57599999999996" x2="200" y2="397.304" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="398.384" x2="200" y2="399.536" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="401.192" x2="200" y2="401.768" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="404.0" x2="200" y2="404.0" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="406.808" x2="200" y2="406.232" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="409.616" x2="200" y2="408.464" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="412.42400000000004" x2="200" y2="410.696" stroke="#C9B79A" stroke-width="1"/>
+<line x1="66" y1="415.23199999999997" x2="200" y2="412.928" stroke="#C9B79A" stroke-width="1"/>
+<rect x="96" y="382" width="7" height="38" rx="2" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<rect x="128" y="382" width="7" height="38" rx="2" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<rect x="160" y="382" width="7" height="38" rx="2" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<text x="90" y="436" font-size="4.5" fill="#A2503B">绳缠束：约</text>
+<line x1="210" y1="404" x2="320" y2="404" stroke="#4A5C55" stroke-width="1.2" marker-end="url(#arr2)"/>
+<text x="316" y="392" font-size="4.5" fill="#4A5C55" text-anchor="end">推千里</text>
+<text x="190" y="488" font-size="4.6" fill="#4A5C55" text-anchor="middle">收得越紧，铺得越开：广不是多，是有余地</text>
+<text x="24" y="506" font-size="4.8" fill="#2F2A24">收得紧，不是省着不花，是知道什么值得攥住。</text>
+<text x="24" y="522" font-size="4.8" fill="#2F2A24">多言数穷，多藏厚亡——都不是骂奢侈，是说散。</text>
+<text x="24" y="540" font-size="5.0" fill="#4A5C55">俭是第一等的节流：它存的不是钱，是精气神。</text>
+<line x1="24" y1="556" x2="338" y2="556" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="564" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="579" font-size="5.2" fill="#2F2A24" text-anchor="middle">俭者约也，约者绳缠束；</text>
+<text x="190" y="592" font-size="4.9" fill="#4A5C55" text-anchor="middle">收十处为一束，一束可推千里。</text>
+<line x1="20" y1="618" x2="360" y2="618" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="632" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="648" font-size="8.4" fill="#2F2A24">俭者约也，约者绳缠束；收十处为一束，一束可推千里。</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">俭不是怕花钱，是怕散：散在十处，十处都不深。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、俭：把散出的收成一束绳」</i><b>一束绳</b>读图一句：俭者约也，约者绳缠束；收十处为一束，一束可推千里。</figcaption>
+</figure>
+<h2 id="八不敢为天下先不抢位次不是不领头">八、不敢为天下先：不抢位次，不是不领头</h2>
+<p>「先」，金文从人从止——脚走在人前。</p>
+<p><strong>所以「先」的本义是「位置」，不是「功劳」。</strong></p>
+<p><strong>「不敢为天下先」——不敢占那个「走在前面」的位置。</strong></p>
+<p><strong>这里最容易读成「不敢领头」。</strong></p>
+<p><strong>但第六十六章刚讲过：圣人「处前而民不害」。他是在前面的。</strong></p>
+<p><strong>所以「不敢为先」不是「不到前面去」，是「不抢那个前面的位置」。</strong></p>
+<p><strong>前面该去，位置不该占。</strong></p>
+<p><strong>这个区别在春秋有个极清楚的例子：晋文公退三舍。</strong></p>
+<p><strong>他不是不敢打，是先把「谁先动手」这件事让出去。</strong></p>
+<p><strong>让出去之后，理在他这边，诸侯站他这边，仗还是他赢。</strong></p>
+<p><strong>所以「不敢为先」让的不是胜负，是「谁先」的名分。</strong></p>
+<p><strong>名分让出去，力气才用得实。</strong></p>
+<p>一句分辨：前面该站，位置不该抢；让出去的是名分，不是胜负。</p>
+<hr />
+<h2 id="九长不是首领是久">九、长：不是首领，是久</h2>
+<p>现在到本章最要紧的一处。</p>
+<p><strong>「不敢为天下先，故能成器长。」</strong></p>
+<p><strong>通行注家多解「器长」为「万物之长」「器用之长」，也就是「首领」。</strong></p>
+<p><strong>但《说文》：</strong></p>
+<p><strong>「长，久远也。从兀从匕。」</strong></p>
+<p><strong>长的本义是「久」——时间长。</strong></p>
+<p><strong>所以「成器长」三字，最朴的读法是：</strong></p>
+<p><strong>能成器，并且能久。</strong></p>
+<p><strong>「器」是「有」这一面——有形、有用、能拿在手上的东西。</strong></p>
+<p><strong>「成器」，是把事情做成了；「长」，是做成之后还立得住。</strong></p>
+<p><strong>这么一读，这一句就与整章其它两句排齐了：</strong></p>
+<p><strong>慈，故能勇——护生的人才敢下手；</strong><br />
+<strong>俭，故能广——收得住的人才铺得开；</strong><br />
+<strong>不为先，故能成器长——不抢位次的人，做出来的东西才留得久。</strong></p>
+<p><strong>三句都不是「得到什么」，是「保得住什么」。</strong></p>
+<p><strong>这样就说得通了：为什么「不为先」等于「久」？</strong></p>
+<p><strong>因为抢位次的人，位次会换；不抢的人，位置不靠人给。</strong></p>
+<p><strong>靠人给的东西，人一翻脸就没了；不靠人给的，翻不了。</strong></p>
+<p><strong>第六十六章讲「天下乐推而不厌」——推是别人推的，可他不靠这个推。</strong></p>
+<p><strong>这一章补上：正因为不靠，所以久。</strong></p>
+<p>一句分辨：长是久不是头；靠人给的位置会换，不靠的才留得住。</p>
+<hr />
+<h2 id="十舍慈且勇且是取不是又">十、舍慈且勇：且是「取」，不是「又」</h2>
+<p>「今舍慈且勇，舍俭且广，舍后且先，死矣！」</p>
+<p><strong>「且」这个字，注家多解作「而」「又」，读成「既舍慈又求勇」。</strong></p>
+<p><strong>但更紧的读法是：且，取也。</strong></p>
+<p><strong>「舍慈且勇」——丢掉慈，去取勇。</strong></p>
+<p><strong>一字之差，句子的意思差得很远：</strong></p>
+<p><strong>若是「又」，只是两件事并存，尚可兼有；</strong><br />
+<strong>若是「取」，则是拿慈去换勇——一手交出去，一手接过来。</strong></p>
+<p><strong>这就是本末倒置的动作：不是多了个勇，是拿根换了梢。</strong></p>
+<p><strong>「死矣」两个字，《说文》「死，澌也，人所离也。」</strong></p>
+<p><strong>澌，是水尽。</strong></p>
+<p><strong>所以「死」的本义不是「断气」，是「流干了」。</strong></p>
+<p><strong>「舍慈且勇」的死，不是被打死，是耗干——</strong></p>
+<p><strong>勇还在，可是没有源头了。勇是耗材，慈是水源。</strong></p>
+<p>一句分辨：且是拿慈去换勇；死不是断气，是流干。</p>
+<hr />
+<h2 id="十一卫帛书作垣垒一圈墙">十一、卫：帛书作「垣」，垒一圈墙</h2>
+<p>「天将救之，以慈卫之」。</p>
+<p><strong>「卫」，《说文》「宿卫也」，从行、从帀。</strong></p>
+<p><strong>「帀」（zā），是「周也」——绕一圈。</strong></p>
+<p><strong>所以「卫」的字形是：绕着走一圈，守着。</strong></p>
+<p><strong>而帛书这一句作：「天將建之，如以慈垣之。」</strong></p>
+<p><strong>「垣」，是墙。</strong></p>
+<p><strong>一个是绕行守护，一个是垒墙围住。</strong></p>
+<p><strong>两个写法，说的是同一件事：不是挡在外面，是围一圈。</strong></p>
+<p><strong>这个区别极精：</strong></p>
+<p><strong>「挡」是一面盾，挡一个方向；</strong><br />
+<strong>「围」是一圈，四面八方都在里面。</strong></p>
+<p><strong>慈不是盾牌，是围墙。</strong></p>
+<p><strong>所以「天将救之」不是天从外面伸手拉他一把，是天让他自己被慈围住——</strong></p>
+<p><strong>围住的里面，伤不着。</strong></p>
+<p><strong>这一句也解释了「以战则胜，以守则固」为什么能成立：</strong></p>
+<p><strong>战是把围着的这圈往前推，守是把这圈收紧。</strong></p>
+<p><strong>两者都不是「打」，是「围」。</strong></p>
+<p>一句分辨：慈是围墙不是盾牌；盾挡一面，墙围一圈。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="67" data-stem="ch67c-yi-quan-qiang">
+<svg viewBox="0 0 380 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="慈不是盾，是墙：盾挡一面，墙围一圈" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="684" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 七 章 · 卫</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一圈墙</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天将救之，以慈卫之。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「卫」，《说文》「宿卫也」，从行、从帀——帀是「周也」，绕一圈。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">帛书作「如以慈垣之」：垣是墙。挡是一面盾，围是一圈墙。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、一面盾：只挡得住一面</text>
+<rect x="26" y="160" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="200" cy="208" r="6.2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="193" y="216" width="14" height="34" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="196" y1="250" x2="195" y2="276" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="204" y1="250" x2="205" y2="276" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M170,194 L184,194 L184,260 L177,272 L170,260 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="58" y1="198" x2="166" y2="198" stroke="#B9A98F" stroke-width="1.0" marker-end="url(#arr)"/>
+<line x1="58" y1="214" x2="166" y2="214" stroke="#B9A98F" stroke-width="1.0" marker-end="url(#arr)"/>
+<line x1="58" y1="230" x2="166" y2="230" stroke="#B9A98F" stroke-width="1.0" marker-end="url(#arr)"/>
+<line x1="330" y1="204" x2="216" y2="208" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="330" y1="252" x2="212" y2="248" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="64" y="190" font-size="4.2" fill="#A89577">挡得住</text>
+<text x="300" y="274" font-size="4.2" fill="#A2503B" text-anchor="middle">挡不住</text>
+<text x="190" y="308" font-size="4.6" fill="#A2503B" text-anchor="middle">一面盾只有一面：其余三面都空着</text>
+<text x="24" y="328" font-size="4.8" fill="#4A5C55">二、一圈墙：四面八方都在里面</text>
+<rect x="26" y="340" width="328" height="132" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="190" cy="392" r="6.2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="183" y="400" width="14" height="30" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="186" y1="430" x2="185" y2="452" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="194" y1="430" x2="195" y2="452" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="190" cy="406" r="58" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<circle cx="190" cy="406" r="62" fill="none" stroke="#4A5C55" stroke-width="0.5" opacity="0.5"/>
+<line x1="249.39696961967" y1="465.39696961967" x2="235.25483399593904" y2="451.25483399593907" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="130.60303038033" y1="465.39696961967" x2="144.74516600406096" y2="451.25483399593907" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="130.60303038032998" y1="346.60303038033" x2="144.74516600406093" y2="360.74516600406093" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="249.39696961966996" y1="346.60303038033" x2="235.25483399593904" y2="360.74516600406093" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="190" y="488" font-size="4.6" fill="#4A5C55" text-anchor="middle">围住的里面，伤不着：以战则胜，以守则固</text>
+<text x="24" y="506" font-size="4.8" fill="#2F2A24">天将救之，不是天伸一只手来拉他，是天让他自己被慈围住。</text>
+<text x="24" y="522" font-size="4.8" fill="#2F2A24">战是把这圈往前推，守是把这圈收紧——都不是打，是围。</text>
+<text x="24" y="540" font-size="5.0" fill="#4A5C55">挡是防着一个方向，围是四面都在里面。</text>
+<line x1="24" y1="556" x2="338" y2="556" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="564" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="579" font-size="5.2" fill="#2F2A24" text-anchor="middle">慈是围墙，不是盾牌；</text>
+<text x="190" y="592" font-size="4.9" fill="#4A5C55" text-anchor="middle">盾挡一面，墙围一圈。</text>
+<line x1="20" y1="618" x2="360" y2="618" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="632" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="648" font-size="8.4" fill="#2F2A24">衛从行从帀，帀者周也；慈是围墙不是盾牌，盾挡一面，墙围一圈。</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">天将救之，以慈卫之：不是外面拉一把，是自己被围住，伤不着。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十一、卫：帛书作「垣」，垒一圈墙」</i><b>一圈墙</b>读图一句：衛从行从帀，帀者周也；慈是围墙不是盾牌，盾挡一面，墙围一圈。</figcaption>
+</figure>
+<h2 id="十二专题对位本章与第四十八二十二五十九六十五六十六章的六条接线">十二、专题对位：本章与第四十、八、二十二、五十九、六十五、六十六章的六条接线</h2>
+<p><strong>一、与第四十章：三宝都是「反」。</strong></p>
+<p>世俗尚勇、尚广、尚先；三宝取慈、取俭、取后。这就是「反者道之动」在德目上的排布。</p>
+<p><strong>二、与第八章：慈如水。</strong></p>
+<p>水善利万物而不争——利万物是慈，不争是不为先。一句水德，藏了二宝。</p>
+<p><strong>三、与第二十二章：「夫唯不争，故天下莫能与之争」。</strong></p>
+<p>那一章讲不争的结果，本章讲不争的本钱：手里有三宝，不靠争也能成。</p>
+<p><strong>四、与第五十九章：俭就是啬。</strong></p>
+<p>啬是「爱濇」，俭是「约」，都是收。两章一个讲收的功夫，一个讲收的三样。</p>
+<p><strong>五、与第六十五章：「与物反矣」。</strong></p>
+<p>世人取勇、取广、取先，本章取慈、取俭、取后——「反」在这三样上最具体。</p>
+<p><strong>六、与第六十六章：三宝是「不争」的账本。</strong></p>
+<p>那一章讲不争的样子，本章讲不争的底子；不争不是赌气，是有本钱。</p>
+<hr />
+<h2 id="十三模型对位一丛草一束绳一圈墙">十三、模型对位：一丛草、一束绳、一圈墙</h2>
+<p><strong>第一，一丛草。</strong> 慈是心里的「兹」——草木多益。草不问落在哪儿，只管长。</p>
+<p><strong>第二，一束绳。</strong> 俭是「约」——把散在十处的东西收成一股。收得紧，推得远。</p>
+<p><strong>第三，一圈墙。</strong> 卫从「帀」是绕一圈，帛书作「垣」是垒墙。慈不是挡，是围。</p>
+<p><strong>三样都有同一个方向：由散到聚。</strong></p>
+<p><strong>草是聚在一处长的；绳是聚成一股的；墙是围成一个圈的。</strong></p>
+<p><strong>而三宝的反面——勇、广、先——都是「散」：</strong></p>
+<p><strong>勇散在十处斗，广散在十处占，先散在十处抢。</strong></p>
+<p><strong>本章真正在说的不是「善」，是「聚」。</strong></p>
+<p>一句分辨：草聚着长，绳聚成一股，墙围成一圈；三宝都是聚，勇广先都是散。</p>
+<hr />
+<h2 id="十四与第四十至六十六章的闭环">十四、与第四十至六十六章的闭环</h2>
+<p>四十：反者道之动——三宝是反的三个具体。</p>
+<p>四十一：大器免成——成器长，成而不必求大。</p>
+<p>四十二：冲气以为和——慈是和的那一面。</p>
+<p>四十三：至柔驰骋——慈最柔，也最到得了。</p>
+<p>四十四：知足知止——俭就是止。</p>
+<p>四十五：大成若缺——成了还能久，因为留着缺。</p>
+<p>四十六：知足之足——俭的人不缺。</p>
+<p>四十七：不见而明——慈不用看清对象才发。</p>
+<p>四十八：为道日损——俭是损。</p>
+<p>四十九：无常心——慈不以自己的心为心。</p>
+<p>五十：善摄生——俭是摄生。</p>
+<p>五十一：玄德——生而不有，是慈的那一面。</p>
+<p>五十二：知子守母——守母是收，抓子是散。</p>
+<p>五十三：盗夸——炫宝的人，宝已经不在屋里了。</p>
+<p>五十四：善建不拔——不拔因为建得低。</p>
+<p>五十五：含德之厚——赤子之厚，就是慈的原始样子。</p>
+<p>五十六：玄同——不为先，不制造对立。</p>
+<p>五十七：以正治国——正，是位置不抢。</p>
+<p>五十八：闷闷——闷闷的政，是俭。</p>
+<p>五十九：啬——俭的另一种叫法。</p>
+<p>六十：两不相伤——慈就是不伤。</p>
+<p>六十一：大者宜为下——不为先的邦交版。</p>
+<p>六十二：万物之奥——奥是不抢的那个位置。</p>
+<p>六十三：图难于易——慈在微处生。</p>
+<p>六十四：辅而不塑——辅就是慈。</p>
+<p>六十五：不打光——不打光，是慈的不照人。</p>
+<p>六十六：善下之——不为先是善下的内里。</p>
+<hr />
+<h2 id="十五儒道校准-10">十五、儒道校准</h2>
+<p>「俭」这个字，儒家也用，而且用得极重。</p>
+<p><strong>《论语·学而》：</strong> 「夫子温、良、恭、俭、让以得之。」</p>
+<p><strong>子贡说孔子之所以能问到别国的政事，靠的就是这五个字——俭在其中。</strong></p>
+<p><strong>《论语·述而》：</strong> 「奢则不孙，俭则固。与其不孙也，宁固。」</p>
+<p><strong>孔子宁可「固」（寒俭），不要「孙」（骄纵）。</strong></p>
+<p><strong>「勇」儒家也讲，而且讲得比老子更严：</strong></p>
+<p><strong>《论语·为政》：</strong> 「见义不为，无勇也。」</p>
+<p><strong>《论语·泰伯》：</strong> 「勇而无礼则乱。」</p>
+<p><strong>儒家不是不讲勇，是给勇装了刹车。</strong></p>
+<p><strong>这两家的分野，落在「根」上：</strong></p>
+<p><strong>儒家的勇，根在「义」——该不该。</strong><br />
+<strong>老子的勇，根在「慈」——生不生。</strong></p>
+<p><strong>义是判断，慈是状态。</strong></p>
+<p><strong>有义无慈，判断对了，下手也狠——「翦灭此而朝食」，不见得违背当时的「义」（对方是敌国），但整支部队都不把人命当命。</strong><br />
+<strong>有慈无义，护得宽，也可能护错了对象。</strong></p>
+<p><strong>这里要挡一手：</strong> 不能说儒家只重外在礼法，不懂内在。<strong>《论语·里仁》「君子去仁，恶乎成名」——儒家把「仁」摆在命根子上，且讲「仁者爱人」。</strong></p>
+<p><strong>更要挡一手：</strong> 也不能说老子这一章「比儒家更慈悲」。<strong>老子紧接着就说「以战则胜」——他不废战。</strong></p>
+<p><strong>他只是把战的合法性收到一个极窄的口子里：不得已。</strong></p>
+<p><strong>还有一层：</strong> 《礼记·表记》「俭近仁」——儒家自己就说过俭近乎仁。<strong>两家在这上一处极近：都知道「少取」是德的起点。</strong> 分歧在「少取」之后往哪儿走：儒家往外推成礼（该取多少），老子往内收成约（能不取就不取）。</p>
+<hr />
+<h2 id="十六避坑要点-10">十六、避坑要点</h2>
+<p><strong>一、把「俭」读成「省钱」。</strong></p>
+<p>《说文》「俭，约也」——是收绳。<strong>俭的反面是散，不是奢。</strong></p>
+<p><strong>二、把「慈」读成「心软」。</strong></p>
+<p>慈是「心里长草」——一种状态，不是一个动作。<strong>心软的人护不住，长草的人护得宽。</strong></p>
+<p><strong>三、把「成器长」读成「当首领」。</strong></p>
+<p>《说文》「长，久远也」。<strong>长是久，不是头。</strong></p>
+<p><strong>四、把「似不肖」读成「谦虚」。</strong></p>
+<p>《说文》「不似其先，故曰不肖」——这是骂人话。<strong>老子是接过来反击，不是自谦。</strong></p>
+<p><strong>五、把「且」读成「又」。</strong></p>
+<p>且，取也。<strong>「舍慈且勇」是拿根换梢，不是两样并存。</strong></p>
+<p><strong>六、把「以战则胜」读成兵法。</strong></p>
+<p>这里的战是不得已之战。<strong>若把这一章读成军事学，三宝立刻变成三术。</strong></p>
+<p><strong>七、把三宝读成三种美德。</strong></p>
+<p>三宝是三条约束——<strong>慈是「不许不护生」，俭是「不许散」，不为先是「不许抢位次」。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+三宝不是道德，是续命。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+慈是心里长草护生，俭是把绳收回来。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+长是久，不是头。</p>
+</blockquote>
+<h2 id="十七本章结语-10">十七、本章结语</h2>
+<p><strong>这一章开头就在挨骂。</strong></p>
+<p><strong>「天下皆谓我道大，似不肖」——天下人说：你的道大，可看着不像个东西。</strong></p>
+<p><strong>「不肖」在先秦是骂儿子的：不像他爹。</strong></p>
+<p><strong>老子不辩，接过来：对，正因为大，所以不像。</strong></p>
+<p><strong>一「像」，就要先有样板；有样板，就被框进那个尺寸。</strong></p>
+<p><strong>然后他给了三样东西，说这是宝。</strong></p>
+<p><strong>而三宝一样一样摊开，都不是本事：</strong></p>
+<p><strong>慈是心里那片草，长出来不问落在哪儿；</strong><br />
+<strong>俭是把散在十处的东西收成一股绳；</strong><br />
+<strong>不为先是把「谁先」的名分让出去。</strong></p>
+<p><strong>三样都往「聚」上走。而它们反面的三样——勇、广、先——都往「散」上走。</strong></p>
+<p><strong>楚灵王求广，广到极处没有一处是自己的；齐顷公求勇，勇到极处连自己的命也不算；晋文公肯退，退完成了霸主。</strong></p>
+<p><strong>最后一句最不像话：「不敢为天下先，故能成器长。」</strong></p>
+<p><strong>注家解了一千多年「器长」是「万物之长」——又绕回当首领上去了。</strong></p>
+<p><strong>而《说文》说「长，久远也」。</strong></p>
+<p><strong>长是久。</strong></p>
+<p><strong>不抢位次的人，做出来的东西留得住；抢的人，位次会换，东西也跟着换。</strong></p>
+<p><strong>这就是全章的分量：它不讲怎么赢，讲怎么还在。</strong></p>
+<hr />
+<h2 id="本章金句-66">本章金句</h2>
+<p align="center">
+天下皆谓我道大，似不肖。
+</p>
+<p align="center">
+肖者，骨肉相似；不肖者，不似其先。
+</p>
+<p align="center">
+世人以「不像」为讥，
+</p>
+<p align="center">
+老氏受之，以为大。
+</p>
+<p align="center">
+一肖必有样板，有样板则有界；
+</p>
+<p align="center">
+有界者细，细者非道。
+</p>
+<p align="center">
+我有三宝，持而保之。
+</p>
+<p align="center">
+宝在宀下，玉贝不悬于胸；
+</p>
+<p align="center">
+持者不撒手，保者不兑换。
+</p>
+<p align="center">
+一曰慈。慈从心兹，兹者草木多益；
+</p>
+<p align="center">
+心中自有草长，不问其落于何处。
+</p>
+<p align="center">
+二曰俭。俭者约也，约者绳缠束；
+</p>
+<p align="center">
+收十处为一束，一束可推千里。
+</p>
+<p align="center">
+三曰不敢为天下先。
+</p>
+<p align="center">
+先者，脚在人前，是位非功；
+</p>
+<p align="center">
+前者可往，位不可抢。
+</p>
+<p align="center">
+慈故能勇，俭故能广，不为先故能成器长。
+</p>
+<p align="center">
+长者，久远也，非首也；
+</p>
+<p align="center">
+靠人给者必换，不靠人给者不换。
+</p>
+<p align="center">
+舍慈且勇，且者取也；
+</p>
+<p align="center">
+以根换梢，死矣——死者，澌也，水尽也。
+</p>
+<p align="center">
+天将救之，以慈卫之。
+</p>
+<p align="center">
+卫从帀，绕一圈；帛书作垣，垒一圈墙。
+</p>
+<p align="center">
+慈非盾也，盾挡一面，墙围四周。
+</p>
+<p align="center">
+三宝皆聚，勇广先皆散；
+</p>
+<p align="center">
+聚者能久，散者立尽。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>三宝不是道德，是续命。</td></tr>
+<tr class="even"><td>行</td><td>今天把绳收一寸。</td></tr>
+<tr class="odd"><td>归</td><td>慈、俭、不敢为先；长是久。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-66">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>上一章66章讲领导者外在行持：谦下、退后、不争。本章向内，给出体道之人终身持守的根本内核——三宝。</p>
+<p>世人习惯以有形物象去衡量“道”，总希望道像某一类具体事物，有固定样貌，可对标、可模仿。但道是无边的整体，没有定型，所以“似不肖”；一旦它可以和某物相像、对标，就落入有限、细碎的有形之中，不再是大道。</p>
+<p>由大道之“大”，落到人的实践，便是三宝：慈、俭、不敢为天下先。这三者不是外在的礼教德行，是从道体流出的内在生命底色，和65章“与物反”一脉相通：世俗尚勇武、尚阔大、争先居前；老子以慈生勇、以俭拓广、以后为先。</p>
+<p>三宝之中，慈为根基。慈不是世俗的偏爱、私情，是对一切生机的护持。由这份护持，才生出真正的勇；由俭（收敛不耗），格局才能够广博；不敢为天下先，就是66章“身后之”的内核，方能成为万物之长、众人之长。</p>
+<p>若颠倒本末，丢掉根基，只追逐表层的勇、广、争先，便是走向危亡。慈是上天护持生机的方式，依慈而行，战时能守胜，守御则坚固。</p>
+<p>天下人都说我的道广大，好像没有任何具体物象可以和它相像。</p>
+<p>正因为它广大无边，所以才不像任何具体事物；倘若它像某样东西，早就变成细碎有限的存在了。</p>
+<p>我有三件法宝，执守并且保全它：</p>
+<p>第一叫慈，第二叫俭，第三叫不敢居于天下人的前面。</p>
+<p>心怀慈护，所以能够生出大勇；持守俭约收敛，所以格局能够广博；不敢争先居前，所以能够成为万物器用之长。</p>
+<p>如今舍弃慈而追求勇武，舍弃俭而追求阔大，舍弃退后而一心争先，必定走向危亡！</p>
+<p>慈这个本心，用来征伐则能得胜，用来守御则坚固。上天将要救助护持谁，便会以慈来护卫他。</p>
+<p>时代背景：春秋战乱频仍，诸侯崇尚武勇、拓土广地、争先称霸。各国君主、武士竞相推崇勇力、扩张、争先。当时的“勇”多是好斗、征伐争胜；“广”多指开拓疆土、增益财货。老子看见世人追逐表象，丢掉护生收敛之本，于是提出反向的价值体系：勇根植于慈，广根植于俭，长根植于谦下退后，再次体现“与物反矣”的玄德。</p>
+<p><strong>逐句终极深解（内嵌核心字造字溯源与春秋语义）</strong></p>
+<p>天下皆谓我道大，似不肖。夫唯大，故似不肖。若肖，久矣其细也夫！</p>
+<p>肖【造字溯源】：金文「肖」，从小、从肉。本义骨肉相似、相像、类同，描摹一物和另一物外形相近。</p>
+<p>春秋语境：肖，相似、相仿；“不肖”本义不像、不类同。先秦也用不肖指子弟不似先祖，但本章取“不相像”本义。</p>
+<p>老子本章义涵：道没有固定形相，不能等同于任何一个有形器物、物象，所以“不肖”。如果道可以和某物相像，就被边界框定，落入“有”的局限，成为细碎之物（细），不再是包容一切的大道。</p>
+<p>对照第一章“道可道，非常道”：凡可以比照归类、定形命名的，都不是恒常大道。</p>
+<p>细【造字溯源】：甲骨文「细」，从丝，细丝微小。本义微小、细碎、局限。</p>
+<p>春秋语境：细，细小、狭隘、格局狭小。和“大”相对。</p>
+<p>老子本章义涵：一旦有形象可以对标，就被限定，由大转为细。</p>
+<p>我有三宝，持而保之：一曰慈，二曰俭，三曰不敢为天下先</p>
+<p>宝【造字溯源】：甲骨文「宝」，从宀、玉、贝。屋内藏玉贝，珍贵可守之物。</p>
+<p>春秋语境：宝，贵重、需要守护珍藏的事物，不向外炫耀。</p>
+<p>老子本章义涵：三宝，不是珍宝器物，是内在心性的根本准则，需要持守保全，不可向外挥霍丢失。</p>
+<p>慈【造字溯源】：金文「慈」，从心、兹。兹本义草木滋长、生生不绝；心护生生，即为慈。</p>
+<p>春秋语境：慈，本指父母护持子女的生养之心，护佑生机，不是偏爱私情。</p>
+<p>老子本章义涵：慈，是对一切生命本然生机的体恤、护持，不戕生、不害物。这是三宝的根基，区别于后世儒家偏人伦的仁爱，范围更广，遍及万物。</p>
+<p>俭【造字溯源】：金文「俭」，从人、佥声。本义收敛、约束、不肆意耗散。</p>
+<p>春秋语境：俭，节制、不铺张；不限于财物节俭，也包含心神、精力、欲望的收敛。</p>
+<p>老子本章义涵：俭，就是五十九章“啬”的同义延伸。收敛向外的耗散，不肆意扩张索取，养护内在德本。俭不是匮乏，是主动守住虚位，故而能广。</p>
+<p>先【造字溯源】：金文「先」，从人从止，迈步走在人前。</p>
+<p>春秋语境：为天下先，在利益、功名、权位上抢在众人之前，是诸侯、游士普遍的追求。</p>
+<p>老子本章义涵：不敢为天下先，承接66章“欲先民，必以身后之”。不在名利争夺的赛道上争先，主动居后、谦下。不是不作为、不引领，是不以一己之私抢占先机。</p>
+<p>慈，故能勇；俭，故能广；不敢为天下先，故能成器长</p>
+<p>勇【造字溯源】：金文「勇」，从力、甬声。力量奋发，果决无惧。</p>
+<p>春秋语境：世俗之勇多为斗狠、征伐、争胜；贵族武士以勇为荣。</p>
+<p>老子本章义涵：由慈而生的勇，是为护持生机而起的果决，不是好斗逞凶。没有慈作为根基，勇就变成凶暴。</p>
+<p>广【造字溯源】：金文「廣」，从广、黄声。屋宇开阔，空间广大。</p>
+<p>春秋语境：广多指拓地、扩财、扩张势力。</p>
+<p>老子本章义涵：俭而能广。心神不向外无谓耗散，内在的容纳空间才能广博。向外追逐扩张，反而被欲望束缚，格局狭隘。</p>
+<p>器【造字溯源】：金文「器」，众口围绕，有形有功用的器物，对应“有”。</p>
+<p>春秋语境：器，器物、才器、可用之才。</p>
+<p>老子本章义涵：器长，一切有形器用、众人的统领。能够容纳、护持所有有形之用，而不与器争，方能为长。呼应66章百谷王，不争而能汇聚统领。</p>
+<p>今舍慈且勇，舍俭且广，舍后且先，死矣！</p>
+<p>舍【造字溯源】：金文「舍」，本为屋舍；引申舍弃、抛开。</p>
+<p>春秋语境：舍弃根本，追逐末节。</p>
+<p>老子本章义涵：本末倒置，丢掉护生、收敛、退后的根基，单独抓取勇、广、争先这些表层效用，生机枯竭，走向死途。</p>
+<p>对应四十章物壮则老，过度向外索取争先，背离生生之道。</p>
+<p>夫慈，以战则胜，以守则固。天将救之，以慈卫之</p>
+<p>战【造字溯源】：金文「戰」，从单、戈，持戈相斗。春秋战事频繁，多为争地夺城。</p>
+<p>老子本章义涵：这里的战，是不得已的护生之战，不是主动征伐掠夺；守，守护邦国生民。因慈而战，目的是保全生机，所以胜；因慈而守，不愿伤生，民心稳固，所以固。</p>
+<p>卫【造字溯源】：甲骨文「卫」，四方巡守护卫，环绕守护。</p>
+<p>老子本章义涵：天道本身是生生不息的，天道护持生机，以慈作为护卫的底层法则。顺慈，则与天道同频，得到护持。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动四十章【反者道之动，弱者道之用】：慈、俭、不敢先，都是世俗价值的反向选择，守弱护生。</p>
+<p>联动五十九章【啬】：俭就是啬，收敛耗散，积养德本。</p>
+<p>联动六十六章【欲先民，必以身后之】：不敢为天下先，是身后之的内在本心。</p>
+<p>联动六十五章【与物反矣】：世人尚勇、尚扩张、争先；三宝取反向，护生收敛居后。</p>
+<p>联动八章【上善若水】：慈如水之利万物，不争而护生。</p>
+<p>联动22章【夫唯不争，故天下莫能与之争】：不敢为天下先，属于不争的核心实践。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>本章承接66章谦下不争的外王范式，向内锚定体道者的本心根基：三宝。</p>
+<p>大道没有固定形相，不能被任何具体事物对标、归类，一旦落入有形的相像之中，大道就萎缩成细碎有限之物。从这个无边的大道之中，生发出人可以持守的三条根本原则：慈、俭、不敢为天下先。</p>
+<p>慈是护持一切生机，是总根。由此生发的勇，不是好斗逞强，而是不得已之下护生的果决；俭是收敛心神欲望，不向外肆意耗散，内在容纳格局方能广博；不敢为天下先，不在名利权位上争先抢夺，甘于退后，故而可以成为万物、众人之长。</p>
+<p>春秋时代诸侯舍本逐末：脱离护生的本心去追逐勇武，放下收敛而去扩张，舍弃退后而争先，这是走向生机消亡的道路。慈契合天道生生，不得已而战则胜，守御生民则坚固；天道护佑生机，就是以慈卫护。</p>
+<p>65章明治理取舍，66章明领导者姿态，本章明领导者内在心性三宝，三层逐层向内收束，构成一套完整的由道向外落地的修持体系。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<p>62：万物之奥，道无弃人；拱璧驷马，不如坐进此道</p>
+<p>63：为无为，事无事，味无味；图难于易，为大于细，圣人终不为大</p>
+<p>64：为之于未有，治之于未乱；慎终如始，辅万物之自然而不敢为</p>
+<p>65：善为道者，非以明民，将以愚之；知稽式，与物反，乃大顺</p>
+<p>66：江海为百谷王，善下；圣人下之、后之，以其不争，故莫能与之争</p>
+<p>67：我有三宝，慈、俭、不敢为天下先；慈以战胜，以守则固</p>
+<p>融合解读</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。<br />
+〔三〕字书：《说文解字》「肖，骨肉相似也。不似其先，故曰不肖也」「俭，约也」「慈，爱也」「长，久远也」「死，澌也，人所离也」「卫，宿卫也」「细，微也」，见第四至第十一节。<br />
+〔四〕史证：《左传·昭公十三年》楚灵王城陈蔡不羹、建章华台而「不终」；《左传·成公二年》鞌之战齐顷公「余姑翦灭此而朝食」；《左传·僖公二十八年》城濮之战晋文公「退三舍」。见第二节。<br />
+〔五〕儒道对读：《论语·学而》「温良恭俭让」、《论语·述而》「奢则不孙，俭则固」、《论语·为政》「见义不为，无勇也」、《论语·泰伯》「勇而无礼则乱」、《礼记·表记》「俭近仁」。见第十五节。<br />
+〔六〕内证：参本书第八章（上善若水）、第二十二章（夫唯不争）、第四十章（反者道之动）、第五十九章（啬）、第六十五章（与物反）、第六十六章（善下之）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十五章｜含德之厚</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch54.html" data-next="ch56.html"><h1 id="第五十五章含德之厚">第五十五章｜含德之厚</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第十三章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+含德之厚，比于赤子。
+</p>
+<p align="center">
+毒虫不螫，猛兽不据，攫鸟不搏。
+</p>
+<p align="center">
+骨弱筋柔而握固。
+</p>
+<p align="center">
+未知牝牡之合而朘作，精之至也。
+</p>
+<p align="center">
+终日号而不嗄，和之至也。
+</p>
+<p align="center">
+知和曰常，知常曰明。
+</p>
+<p align="center">
+益生曰祥。心使气曰强。
+</p>
+<p align="center">
+物壮则老，谓之不道，不道早已。
+</p>
+<hr />
+<h2 id="本章导读-54">本章导读</h2>
+<p>上一章讲「建」与「抱」，是主动立、主动兜。</p>
+<p><strong>这一章把镜头对准一个还不认识「建」和「抱」这两个字的人：刚生的婴儿。</strong></p>
+<p><strong>而这一章最要紧的三个字，本义全在动作里：</strong></p>
+<p><strong>「含」，《说文》「嗛也」——衔在口里。不是藏进心里，是含在嘴里，不咽也不吐。</strong><br />
+<strong>「握」，《说文》「搤持也」——掐住。婴儿那只拳，拇指是扣在里面的。</strong><br />
+<strong>「祥」，《说文》「福也」，可它在先秦两用：吉叫祥，凶也叫祥。</strong></p>
+<p><strong>所以「益生曰祥」不是「好」，是「有一个兆」。</strong></p>
+<p><strong>而「心使气」的「使」，《说文》「伶也」——派一个人去做事。</strong></p>
+<p>一句分辨：<strong>婴儿把拳往里收、把乳含在嘴里；大人把气往外使、把身往外养。这一章的分水岭，就在这两组动作上。</strong></p>
+<hr />
+<h2 id="本章章指-12">本章章指</h2>
+<p>德性涵养深厚的人，生命状态可以类比初生的婴儿。毒虫不会刺伤他，猛兽不会抓捕他，猛禽不会搏击他。他筋骨柔弱，拳头却攥得牢固；不懂男女交合之事，而生理生机自然勃发，这是精气充盈到极致的表现；整日啼哭，嗓子却不会嘶哑，是内在冲和之气圆满的缘故。懂得这份冲和，就是把握恒常的大道；把握恒常，才是真正的明。刻意厚养、增益生机，是灾祥之兆；以妄心驱使元气、逞强用劲，便是强。万物一旦走向壮盛，便会走向衰老，这就不合于道；不合于道，会早早衰歇。</p>
+<h2 id="本章原文-54">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+含德之厚，比于赤子。毒虫不螫，猛兽不据，攫鸟不搏。骨弱筋柔而握固。未知牝牡之合而朘作，精之至也。终日号而不嗄，和之至也。知和曰常，知常曰明。益生曰祥。心使气曰强。物壮则老，谓之不道，不道早已。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：含德之厚者，比于赤子。蜂虿虺蛇弗螫，攫鸟猛兽弗搏。骨弱筋柔而握固。未知牝牡之会而朘怒，精之至也。终日号而不嗄，和之至也。和曰常，知常曰明。益生曰祥。心使气曰强。物壮则老，谓之不道，不道早已。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「蜂虿虺蛇弗螫」，通行本概括为「毒虫不螫」；帛书作「未知牝牡之会而朘怒」，「会」与「合」、「怒」与「作」义相足；帛书作「和曰常」，通行本作「知和曰常」，一字之差，义不相远。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>含德之厚，比于赤子——含是衔在口里，不咽也不吐。</td></tr>
+<tr class="even"><td>用</td><td>骨弱筋柔而握固：握是搤持，婴儿那只拳，拇指扣在里面。</td></tr>
+<tr class="odd"><td>落</td><td>知和曰常，知常曰明；益生曰祥（祥两用：吉也叫祥，凶也叫祥），心使气曰强。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：婴儿不知道什么叫「守」，却守着最紧的那一处。</p>
+<h2 id="一位置五十四章立住了本章看立住之后长什么样">一、位置：五十四章立住了，本章看立住之后长什么样</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。</p>
+<p><strong>上一章讲「建」讲「抱」，都是动作：立一条律，兜一件东西。</strong></p>
+<p><strong>这一章不讲了，直接给一个样子看：含德厚到那个地步的人，是什么样子。</strong></p>
+<p><strong>老子选的标本很奇怪：不是圣人，不是隐士，是一个刚生的婴儿。</strong></p>
+<p>一句分辨：<strong>上一章教你怎么立，这一章给你看立好了的那个样子；而那个样子，是一个还不会站的人。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景若保赤子和一整条养形之路">二、本章依托的社会背景：「若保赤子」，和一整条养形之路</h2>
+<p><strong>一、「赤子」这两个字，先秦有出处，而且出在政治上。</strong></p>
+<p><strong>《尚书·康诰》：「若保赤子，惟民其康乂。」</strong></p>
+<p><strong>周公对康叔说：保护百姓，要像护着一个刚生的婴儿。</strong></p>
+<p><strong>这句话在当时是治民的标准；老子把它拿来，做了修身的标本。</strong></p>
+<p><strong>同一句话，一个往外用（治民），一个往内用（养己）。</strong></p>
+<p><strong>二、更要紧的是反面：春秋已经有一条「养形」的路，而且很热闹。</strong></p>
+<p><strong>《庄子·刻意》写得很清楚：</strong></p>
+<p><strong>「吹呴呼吸，吐故纳新，熊经鸟申，为寿而已矣。」</strong></p>
+<p><strong>吹气、吐纳、学熊挂在树上、学鸟伸脖子——为了活得久一点。</strong></p>
+<p><strong>而庄子紧接着就断了一句：这些都是「道引之士，养形之人」。</strong></p>
+<p><strong>老子这一章说的「益生」「心使气」，写的就是这条路上的动作：往身上加，往气上用劲。</strong></p>
+<p><strong>三、「祥」的两用，也是当时的常语。</strong></p>
+<p><strong>《左传·僖公十六年》：宋国落下五块石头、六只鹢鸟倒着飞，宋襄公问周内史叔兴：「是何祥也？吉凶焉在？」</strong></p>
+<p><strong>问的是「这是什么兆？」——吉凶还没分。</strong></p>
+<p><strong>所以「祥」在先秦是「兆」，不是「福」。</strong></p>
+<p>一句分辨：<strong>「赤子」是《尚书》里的政治比喻，「吹呴呼吸」是《庄子》里的养形实录，「祥」是《左传》里的问兆之词；三个出处，正好是本章的三面。</strong></p>
+<hr />
+<h2 id="三核心词专释十一组一张表-1">三、核心词专释：十一组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>含</td>
+<td>「嗛也」，衔在口里</td>
+<td>含着不咽也不吐</td>
+</tr>
+<tr class="even">
+<td>赤子</td>
+<td>初生婴儿</td>
+<td>未起分别的标本</td>
+</tr>
+<tr class="odd">
+<td>螫</td>
+<td>虫行毒</td>
+<td>刺</td>
+</tr>
+<tr class="even">
+<td>据</td>
+<td>杖持</td>
+<td>抓</td>
+</tr>
+<tr class="odd">
+<td>搏</td>
+<td>攫</td>
+<td>扑</td>
+</tr>
+<tr class="even">
+<td>握</td>
+<td>「搤持也」</td>
+<td>拇指扣在内的拳</td>
+</tr>
+<tr class="odd">
+<td>精</td>
+<td>精气</td>
+<td>自足而不耗</td>
+</tr>
+<tr class="even">
+<td>嗄</td>
+<td>声败</td>
+<td>嗓子坏</td>
+</tr>
+<tr class="odd">
+<td>和</td>
+<td>冲气之调</td>
+<td>动态的匀</td>
+</tr>
+<tr class="even">
+<td>祥</td>
+<td>兆（吉凶两用）</td>
+<td>一个信号</td>
+</tr>
+<tr class="odd">
+<td>使</td>
+<td>「伶也」，派去做事</td>
+<td>把气当差役</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「含」「握」「祥」「使」四个。</strong></p>
+<p><strong>「含」是嘴里的动作，「握」是手里的动作——婴儿这两处，都是往里收的。</strong></p>
+<p><strong>「祥」是兆，「使」是派差——大人那两处，都是往外用的。</strong></p>
+<p>一句分辨：<strong>婴儿往内收两处，大人往外用两处；本章讲的就是这两组动作的差别。</strong></p>
+<hr />
+<h2 id="四含德之厚含是衔在口里">四、含德之厚：含是衔在口里</h2>
+<p><strong>「含」，《说文》「嗛也」——嗛就是衔：东西在嘴里，不咽下去，也不吐出来。</strong></p>
+<p><strong>这个本义把「含德」这两个字救回来了。</strong></p>
+<p><strong>今天读「含德」，容易读成「心里藏着一份德」——那是藏，藏在深处，看不见。</strong></p>
+<p><strong>而「含」比藏浅，也比藏难：它就在嘴边上，看得见，可它一直在那儿。</strong></p>
+<p><strong>含着的人，是婴儿含着乳：含着，就安稳；一松开，就哭。</strong></p>
+<p><strong>所以「含德之厚」不是「德很深」，是「德一直含在嘴里，没咽下去，也没吐掉」。</strong></p>
+<p><strong>第五十三章的盗夸，是吐出来给人看；本章的含德，是含住不吐。</strong></p>
+<p>一句分辨：<strong>藏是往里放，含是含在嘴边；藏起来的东西会忘，含在嘴里的忘不掉。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="55" data-stem="ch55a-yi-zhang-zui">
+<svg viewBox="0 0 380 652" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="含德之厚：含是衔在口里，不咽也不吐" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="652" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 五 章 · 含</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张嘴</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">含德之厚，比于赤子。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「含」，《说文》「嗛也」——嗛就是衔：东西在嘴里，不咽下去，也不吐出来。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">不是「心里藏着一份德」：藏是往里放，含是含在嘴边。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、含着：在嘴边上，没咽下去，也没吐掉</text>
+<ellipse cx="150" cy="222" rx="34" ry="12" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="150" cy="254" rx="34" ry="12" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="150" cy="238" r="14" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="150" y1="272" x2="150" y2="298" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="138" y1="286" x2="162" y2="286" stroke="#A2503B" stroke-width="1.1"/>
+<text x="150" y="314" font-size="4.6" fill="#A2503B" text-anchor="middle">咽：咽下去就没了</text>
+<line x1="196" y1="238" x2="246" y2="238" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<line x1="236" y1="228" x2="236" y2="248" stroke="#A2503B" stroke-width="1.1"/>
+<text x="248" y="232" font-size="4.6" fill="#A2503B">吐：吐出来</text>
+<text x="248" y="244" font-size="4.5" fill="#6E6459">就散了</text>
+<text x="60" y="204" font-size="5.0" fill="#4A5C55">含：不咽不吐</text>
+<text x="24" y="330" font-size="5.2" fill="#A2503B">二、吐出来：那是第五十三章的「夸」</text>
+<ellipse cx="96" cy="376" rx="30" ry="10" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="96" cy="436" rx="30" ry="10" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="130" y1="406" x2="186" y2="406" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<circle cx="204" cy="406" r="12" fill="#EFE6D4" stroke="#A2503B" stroke-width="1"/>
+<text x="236" y="400" font-size="4.8" fill="#A2503B">摆出来</text>
+<text x="236" y="412" font-size="4.5" fill="#6E6459">给人看</text>
+<text x="96" y="458" font-size="4.6" fill="#6E6459" text-anchor="middle">张口给人看：吐一次，就少一点</text>
+<text x="24" y="478" font-size="5.2" fill="#2F2A24">第四十四章说「多藏必厚亡」；本章说「含」——藏是往里放，含是含在嘴边。</text>
+<text x="24" y="494" font-size="5.2" fill="#2F2A24">藏起来的东西会忘，含在嘴里的忘不掉：它离得很近，一直在。</text>
+<text x="24" y="510" font-size="5.2" fill="#4A5C55">含着的人，安稳；一松开，就哭。</text>
+<line x1="24" y1="528" x2="338" y2="528" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="536" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="552" font-size="6.0" fill="#2F2A24" text-anchor="middle">藏是往里放，含是含在嘴边；</text>
+<text x="190" y="564" font-size="6.0" fill="#4A5C55" text-anchor="middle">藏起来的东西会忘，含在嘴里的忘不掉。</text>
+<line x1="20" y1="590" x2="360" y2="590" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="604" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="620" font-size="8.4" fill="#2F2A24">藏是往里放，含是含在嘴边；藏起来的东西会忘，含在嘴里的忘不掉。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、含德之厚：含是衔在口里」</i><b>一张嘴</b>读图一句：藏是往里放，含是含在嘴边；藏起来的东西会忘，含在嘴里的忘不掉。</figcaption>
+</figure>
+<h2 id="五比于赤子老子为什么挑一个还不会站的人">五、比于赤子：老子为什么挑一个还不会站的人</h2>
+<p><strong>「比」，是比较，也是打比方。</strong></p>
+<p><strong>老子这里用了一个很谨慎的字：比于，不是「就是」。</strong></p>
+<p><strong>他不是说「要退回婴儿」，是说「可以拿它来比一比」。</strong></p>
+<p><strong>为什么是婴儿？因为婴儿身上有三样东西，是后天极难再有的：</strong></p>
+<p><strong>一、还没有「我」这条边界：他不知道自己和一个杯子是两样东西。</strong><br />
+<strong>二、还没有「要」这个动作：他哭，是因为不舒服，不是因为想要某件东西。</strong><br />
+<strong>三、气是满的：他不用养，也没耗。</strong></p>
+<p><strong>这三样，正好对着本书那个模型：无边界、无执取、虚场满。</strong></p>
+<p>一句分辨：<strong>老子不是要你退回去，是要你借一个还没长出边界的身子，看一眼「没有边界」是什么样。</strong></p>
+<hr />
+<h2 id="六毒虫不螫猛兽不据攫鸟不搏这一句不是神通">六、毒虫不螫，猛兽不据，攫鸟不搏：这一句不是神通</h2>
+<p><strong>这一句历来最容易被读成神话：德厚的人，虫子不咬，野兽不抓，猛禽不扑。</strong></p>
+<p><strong>本书不取这一读，理由在文脉上：</strong></p>
+<p><strong>上一句刚说「比于赤子」，这一句讲的三样，都是赤子身上真会发生的事——</strong></p>
+<p><strong>不是虫子怕他，是虫子不去咬一个不动的东西；不是野兽敬他，是野兽不去抓一个不在跑的东西。</strong></p>
+<p><strong>婴儿身上没有「逃」这个动作，也没有「抢」这个动作。</strong></p>
+<p><strong>而兽与虫的扑咬，多半是被「跑」和「抢」引出来的。</strong></p>
+<p><strong>所以这一句讲的不是护体，是「不触发」。</strong></p>
+<p><strong>第五十章讲「无死地」，这里讲的是同一件事的另一面：不是没有伤害，是没有一个地方值得它下手。</strong></p>
+<p>一句分辨：<strong>不是虫子不咬，是不值得咬；伤害要有一个动的靶子，婴儿身上没有那个靶子。</strong></p>
+<hr />
+<h2 id="七骨弱筋柔而握固那只拳是往里收的">七、骨弱筋柔而握固：那只拳是往里收的</h2>
+<p><strong>「握」，《说文》「搤持也」——搤，掐住。</strong></p>
+<p><strong>而婴儿那只拳有个特点：拇指是扣在四指里面的。</strong></p>
+<p><strong>不是抓外面的东西，是把自己握住。</strong></p>
+<p><strong>这一点很要紧：成年人攥拳，是为了打，或者为了抓；婴儿攥拳，什么都不为，就是收着。</strong></p>
+<p><strong>「骨弱筋柔」是外面软，「握固」是里面紧。</strong></p>
+<p><strong>外面软、里面紧，这正好是本书反复说的那个结构：边界柔，生机实。</strong></p>
+<p><strong>而第五十二章讲「塞其兑，闭其门」，讲的就是这个「收」；只不过一个是功夫，一个是天生。</strong></p>
+<p>一句分辨：<strong>成年人攥拳是为了抓；婴儿攥拳是为了收；抓是往外，收是往里，一只是同一只手。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="55" data-stem="ch55b-yi-zhi-quan">
+<svg viewBox="0 0 380 630" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="骨弱筋柔而握固：婴儿攥拳是为了收，成人攥拳是为了抓" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="630" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 五 章 · 拳</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只拳</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">骨弱筋柔而握固。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「握」，《说文》「搤持也」——搤，掐住；婴儿那只拳，拇指是扣在四指里面的。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">骨弱筋柔是外面软，握固是里面紧：边界柔，生机实。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、婴儿的拳：拇指扣在里面，把自己握住</text>
+<ellipse cx="126" cy="242" rx="42" ry="34" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M102,212 C98,230 98,248 104,262" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M116,212 C112,230 112,248 118,262" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M130,212 C126,230 126,248 132,262" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M144,212 C140,230 140,248 146,262" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M88,238 C102,256 124,262 144,258 C154,256 156,246 150,238" fill="none" stroke="#A2503B" stroke-width="1.3"/>
+<line x1="214" y1="248" x2="178" y2="248" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arrL)"/>
+<text x="216" y="264" font-size="4.8" fill="#4A5C55">收：往里</text>
+<text x="126" y="292" font-size="4.5" fill="#6E6459" text-anchor="middle">不抓外面的东西，就是收着</text>
+<text x="268" y="218" font-size="4.8" fill="#4A5C55">外面软</text>
+<text x="268" y="230" font-size="4.5" fill="#6E6459">（骨弱筋柔）</text>
+<text x="268" y="256" font-size="4.8" fill="#4A5C55">里面紧</text>
+<text x="268" y="268" font-size="4.5" fill="#6E6459">（握固）</text>
+<text x="24" y="324" font-size="5.2" fill="#A2503B">二、成人的拳：同一只手，方向朝外</text>
+<ellipse cx="126" cy="408" rx="42" ry="34" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M102,378 C98,396 98,414 104,428" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M116,378 C112,396 112,414 118,428" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M130,378 C126,396 126,414 132,428" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M144,378 C140,396 140,414 146,428" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M88,404 C102,422 124,428 144,424 C154,422 156,412 150,404" fill="none" stroke="#A2503B" stroke-width="1.3"/>
+<line x1="172" y1="414" x2="210" y2="414" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<rect x="216" y="398" width="42" height="34" fill="#FBF6EC" stroke="#A2503B" stroke-width="0.8"/>
+<text x="237" y="416" font-size="4.8" fill="#A2503B" text-anchor="middle">物</text>
+<text x="126" y="458" font-size="4.5" fill="#A2503B" text-anchor="middle">抓：往外；一放下就没了</text>
+<text x="237" y="452" font-size="4.5" fill="#6E6459" text-anchor="middle">攥拳是为了抓</text>
+<text x="24" y="480" font-size="5.2" fill="#2F2A24">同一只手，两个方向：一只往里收，一只往外抓。</text>
+<text x="24" y="496" font-size="5.0" fill="#2F2A24">第五十二章讲「塞其兑，闭其门」，讲的就是这个「收」；只不过一个是功夫，一个是天生。</text>
+<text x="24" y="512" font-size="5.2" fill="#4A5C55">收的那只，不用力就一直在；抓的那只，一放下就没了。</text>
+<line x1="24" y1="530" x2="338" y2="530" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="538" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="554" font-size="6.0" fill="#2F2A24" text-anchor="middle">成年人攥拳是为了抓，婴儿攥拳是为了收；</text>
+<text x="190" y="566" font-size="6.0" fill="#4A5C55" text-anchor="middle">抓是往外，收是往里，一只是同一只手。</text>
+<line x1="20" y1="592" x2="360" y2="592" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="606" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="622" font-size="8.4" fill="#2F2A24">成年人攥拳是为了抓，婴儿攥拳是为了收；抓是往外，收是往里，一只是同一只手。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、骨弱筋柔而握固：那只拳是往里收的」</i><b>一只拳</b>读图一句：成年人攥拳是为了抓，婴儿攥拳是为了收；抓是往外，收是往里，一只是同一只手。</figcaption>
+</figure>
+<h2 id="八未知牝牡之合而朘作精之至也生机不必由念头发动">八、未知牝牡之合而朘作，精之至也：生机不必由念头发动</h2>
+<p><strong>「朘作」，帛书作「朘怒」。</strong></p>
+<p><strong>这一句说得极直白：婴儿不懂那件事，可那处生机照样起来。</strong></p>
+<p><strong>老子用它说明一个很大的道理：生机的发动，本来不必经过念头。</strong></p>
+<p><strong>成年人的生机，多半是念头先起，身子后应；婴儿是身子先起，念头还没长出来。</strong></p>
+<p><strong>「精之至」：精气到了满处，它自己会动。</strong></p>
+<p><strong>反过来就是第五十二章那句「开其兑，济其事」：口一直开着，事一直接着，精气一直在往外走，满不起来。</strong></p>
+<p>一句分辨：<strong>满的东西自己会动，不满的东西要人推；一推，就带上了念头。</strong></p>
+<hr />
+<h2 id="九终日号而不嗄和之至也哭一天嗓子不坏">九、终日号而不嗄，和之至也：哭一天，嗓子不坏</h2>
+<p><strong>「嗄」，声败。</strong></p>
+<p><strong>婴儿哭一整天，嗓子不沙。</strong></p>
+<p><strong>这一句的机理，全在「不憋」两个字上：婴儿哭，是气出尽了就吸气，吸满了再哭；他不存气，也不压气。</strong></p>
+<p><strong>成年人哭，多半是憋着的：一边哭一边忍，气出不尽，也吸不满。</strong></p>
+<p><strong>所以「和」在这里不是「平和」这个状态，是「进出的量对得上」。</strong></p>
+<p><strong>这就是第四十二章那个「冲气以为和」在一个人身上的样子：不是静止的天平，是两头一直在换。</strong></p>
+<p><strong>本书一直强调：和不是卡在中点不动，是中点一直在被穿过。</strong></p>
+<p>一句分辨：<strong>婴儿哭一天嗓子不坏，不是嗓子好，是他从不憋气；一憋，就有了「存」，有了「存」，就有了「伤」。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="55" data-stem="ch55c-yi-gen-guan">
+<svg viewBox="0 0 380 616" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="终日号而不嗄：婴儿哭一天嗓子不坏，不是嗓子好，是他从不憋气" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="616" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 五 章 · 气</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根管</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">终日号而不嗄，和之至也。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「嗄」，声败。婴儿哭是气出尽了就吸，吸满了再哭；他不存气，也不压气。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「和」不是平和这个状态，是进出的量对得上——中点一直在被穿过。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、不憋：两头通着，出尽了就进</text>
+<rect x="48" y="182" width="284" height="40" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="48" y1="202" x2="332" y2="202" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="4 4"/>
+<line x1="56" y1="192" x2="316" y2="192" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<line x1="316" y1="212" x2="56" y2="212" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="190" y="168" font-size="4.6" fill="#4A5C55" text-anchor="middle">进：吸到满</text>
+<text x="190" y="230" font-size="4.6" fill="#A2503B" text-anchor="middle">出：哭到尽</text>
+<text x="190" y="256" font-size="4.8" fill="#4A5C55" text-anchor="middle">中间没有闸：两头一直在换</text>
+<text x="24" y="284" font-size="5.2" fill="#A2503B">二、憋着：中间装一道闸，管就鼓起来</text>
+<rect x="48" y="320" width="284" height="40" fill="#FBEEE8" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M48,320 C110,290 270,290 332,320" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M48,320 C110,292 270,292 332,320" fill="none" stroke="#A2503B" stroke-width="0.4" opacity="0.6"/>
+<rect x="178" y="318" width="12" height="44" fill="#EFE6D4" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="66" y1="340" x2="168" y2="340" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="160" y1="330" x2="160" y2="350" stroke="#A2503B" stroke-width="1.2"/>
+<text x="74" y="330" font-size="4.6" fill="#A2503B">进不去</text>
+<text x="248" y="346" font-size="4.6" fill="#A2503B">出不来</text>
+<text x="190" y="394" font-size="4.8" fill="#A2503B" text-anchor="middle">「存」起来了：有了存，就有了伤</text>
+<text x="24" y="422" font-size="5.2" fill="#2F2A24">婴儿哭一整天，嗓子不沙，不是嗓子好，是他从不憋气。</text>
+<text x="24" y="438" font-size="5.2" fill="#2F2A24">成年人哭，多半是憋着的：一边哭一边忍，气出不尽，也吸不满。</text>
+<text x="24" y="454" font-size="5.0" fill="#4A5C55">「心使气」就是往这管子里装闸，派气去做事；一装，它就不按自己的节奏走了。</text>
+<line x1="24" y1="472" x2="338" y2="472" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="480" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="496" font-size="6.0" fill="#2F2A24" text-anchor="middle">婴儿哭一天嗓子不坏，不是嗓子好，是他从不憋气；</text>
+<text x="190" y="508" font-size="6.0" fill="#4A5C55" text-anchor="middle">一憋，就有了「存」，就有了「伤」。</text>
+<line x1="20" y1="534" x2="360" y2="534" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="548" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="564" font-size="8.4" fill="#2F2A24">婴儿哭一天嗓子不坏，不是嗓子好，是他从不憋气；一憋，就有了「存」，有了「伤」。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「九、终日号而不嗄，和之至也：哭一天，嗓子不坏」</i><b>一根管</b>读图一句：婴儿哭一天嗓子不坏，不是嗓子好，是他从不憋气；一憋，就有了「存」，有了「伤」。</figcaption>
+</figure>
+<h2 id="十知和曰常知常曰明三个字一条链">十、知和曰常，知常曰明：三个字一条链</h2>
+<p><strong>这一句是三个动作串起来的：体和 → 知常 → 生明。</strong></p>
+<p><strong>「常」，就是第五十二章的「袭常」：天天穿上，穿到长在身上。</strong></p>
+<p><strong>「明」，就是第五十二章的「见小曰明」：那个照本身。</strong></p>
+<p><strong>所以链条是从身上起的：身上先有一份「和」，才知道什么叫「常」；知道了「常」，那个「明」才亮。</strong></p>
+<p><strong>反过来的路走不通：想先求明，明求不来；明是和的副产品。</strong></p>
+<p><strong>这也是第四十七章「不出户」的底：内在不和，眼睛再净也带着偏。</strong></p>
+<p>一句分辨：<strong>明不是求来的，是「和」满了之后自己亮的；所以先调身上的气，别先去擦眼睛。</strong></p>
+<hr />
+<h2 id="十一益生曰祥这个祥是兆不是福">十一、益生曰祥：这个「祥」是兆，不是福</h2>
+<p><strong>这是本章最重要的一道分水岭，也是最容易被读反的一句。</strong></p>
+<p><strong>「祥」，《说文》「福也」——今天读「祥」就是好。</strong></p>
+<p><strong>而在先秦，它两用：吉事叫祥，凶事的兆也叫祥，叫「妖祥」。</strong></p>
+<p><strong>《左传》里问「是何祥也？吉凶焉在」，问的正是那个还没分吉凶的兆。</strong></p>
+<p><strong>所以「益生曰祥」不是「补身体是好事」，是「补身体，是一个兆」——</strong></p>
+<p><strong>什么兆？后面半句接了：心使气曰强；再后面接了：物壮则老。</strong></p>
+<p><strong>三句连读，这个兆说的是：你开始往上加了。</strong></p>
+<p><strong>「益生」这两个字，说的很具体：往生命上再添一点。</strong></p>
+<p><strong>第五十章叫它「生生之厚」，本章叫它「益生」，是同一样东西的两个名字：一个说厚，一个说添。</strong></p>
+<p>一句分辨：<strong>「祥」是兆，不是福；这一句不是在夸你，是在提醒你——你身上起了一个兆。</strong></p>
+<hr />
+<h2 id="十二心使气曰强使是派差">十二、心使气曰强：使是派差</h2>
+<p><strong>「使」，《说文》「伶也」——派一个人去做事。</strong></p>
+<p><strong>所以「心使气」，不是「心影响气」，是「心把气当差役使唤」。</strong></p>
+<p><strong>这个动作的毛病，全在「差役」这两个字上：</strong></p>
+<p><strong>气本来是自行的，你一派它，它就有了任务；有了任务，它就不再按自己的节奏走。</strong></p>
+<p><strong>导引、吐纳、作意、憋着、顶着——都是派差。</strong></p>
+<p><strong>「强」在这里也不是好字：不是「有力」，是「绷着」。</strong></p>
+<p><strong>第五十五章这一句，和第三十章「物壮则老」、第三十六章「柔弱胜刚强」，是同一条线上的三处。</strong></p>
+<p>一句分辨：<strong>气是自走的，你一派它，它就变成替你在走；替人走的路，走不长。</strong></p>
+<hr />
+<h2 id="十三物壮则老谓之不道不道早已这个壮是往外用尽">十三、物壮则老，谓之不道，不道早已：这个「壮」是往外用尽</h2>
+<p><strong>「壮」在第三十章出现过一次：「物壮则老，是谓不道，不道早已。」</strong></p>
+<p><strong>同一句话，全书两见。本书的处理是：第三十章讲兵，本章讲身，一句话两个用法。</strong></p>
+<p><strong>「壮」不是「强壮」，是「往外用尽」：</strong></p>
+<p><strong>一棵树壮，是枝都伸到最外；一个人壮，是力都使到最外。</strong></p>
+<p><strong>伸到最外，就没有余地了；没有余地，就只能往回走。</strong></p>
+<p><strong>而「早已」的「已」，是「止」：不是「很早就死了」，是「早早就停了」。</strong></p>
+<p><strong>所以这一句不是诅咒，是一句物理：用尽的地方，先停。</strong></p>
+<p>一句分辨：<strong>壮不是好，是「用完了」；一棵树把枝伸到最外，就没有枝可伸了。</strong></p>
+<hr />
+<h2 id="十四专题对位本章与第五十二四十七五十四五十三二十八章的五条接线">十四、专题对位：本章与第五十二、四十七、五十四、五十三、二十八章的五条接线</h2>
+<p><strong>一、与第五十二章：赤子是天然的守母。</strong></p>
+<p><strong>赤子没有「子」这一层的分别追逐，所以他不用守，本来就在母那里。</strong></p>
+<p><strong>而「益生」「使气」这两个念头一起，就是「开其兑，济其事」——一开，就离了。</strong></p>
+<p><strong>二、与第四十七章：明是和的副产品。</strong></p>
+<p><strong>那边说「不出户知天下」，本章给出它的身体条件：内在要和。</strong></p>
+<p><strong>不和而求明，是「其出弥远，其知弥少」的另一种样子。</strong></p>
+<p><strong>三、与第五十四章：一个立，一个长。</strong></p>
+<p><strong>善建善抱是功夫，含德赤子是功夫长熟之后的样子。</strong></p>
+<p><strong>建与抱的目标，就是回到这份冲和——不是建出一个新东西，是回到原来那个。</strong></p>
+<p><strong>四、与第五十三章：盗夸有两个方向。</strong></p>
+<p><strong>向外，是抢别人的东西来夸；向内，是往自己身上加东西来夸。</strong></p>
+<p><strong>「益生」就是后一种：对自己这副身子，也在做盗夸的事。</strong></p>
+<p><strong>五、与第二十八章：赤子居雌。</strong></p>
+<p><strong>赤子不争、不显、不求壮，天然在雌那一侧；「益生」「使气」是主动求雄、求壮。</strong></p>
+<p><strong>而第二十八章的功夫，是让一个已经长熟了的人，重新学会待在雌那一侧。</strong></p>
+<p>一句分辨：<strong>第五十二章给你来处，第四十七章给你眼睛，第五十四章给你手，第五十三章给你反面，第二十八章给你那条回雌的路；本章五样一起落在一个人身上。</strong></p>
+<hr />
+<h2 id="十五模型对位一只含着的嘴一只收着的拳一口不憋的气">十五、模型对位：一只含着的嘴、一只收着的拳、一口不憋的气</h2>
+<p><strong>把本章放回坐标，它是三处身体上的动作。</strong></p>
+<p><strong>一、嘴那一处。</strong></p>
+<p><strong>「含」是衔着：不咽，不吐。咽下去就没了，吐出来就散了。</strong></p>
+<p><strong>二、手那一处。</strong></p>
+<p><strong>「握」是扣着：拇指在里，四指在外；不是抓外面的东西，是把自己握住。</strong></p>
+<p><strong>三、气那一处。</strong></p>
+<p><strong>「号而不嗄」是不憋：出尽了就进，进满了就出；两头一直在换。</strong></p>
+<p><strong>三处全是「往里收」，没有一处是「往外加」。</strong></p>
+<p><strong>而「益生」是往嘴里塞，「使气」是往气上派差——两处都是往外加。</strong></p>
+<p>一句分辨：<strong>婴儿三处都往里收，大人两处往外加；这一章不用讲道理，把这两组动作摆在一起就够了。</strong></p>
+<hr />
+<h2 id="十六与第二十至五十四章的闭环">十六、与第二十至五十四章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:32.2%"><col style="width:37.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>段</th>
+<th>其所示</th>
+<th>其所戒</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>含德</td>
+<td>衔在嘴里，不咽不吐</td>
+<td>吐出来给人看</td>
+</tr>
+<tr class="even">
+<td>赤子</td>
+<td>未长边界</td>
+<td>已长边界而执之</td>
+</tr>
+<tr class="odd">
+<td>握固</td>
+<td>往里收</td>
+<td>往外抓</td>
+</tr>
+<tr class="even">
+<td>精之至</td>
+<td>满而自动</td>
+<td>空而人推</td>
+</tr>
+<tr class="odd">
+<td>和之至</td>
+<td>进出对得上</td>
+<td>憋着</td>
+</tr>
+<tr class="even">
+<td>益生</td>
+<td>—</td>
+<td>往身上加</td>
+</tr>
+<tr class="odd">
+<td>使气</td>
+<td>—</td>
+<td>把气派差</td>
+</tr>
+<tr class="even">
+<td>物壮则老</td>
+<td>—</td>
+<td>用尽</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母，归明袭常。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔，立律兜怀。</p>
+<p>本章：<strong>「含」是衔在口里，「握」是拇指扣在内，「祥」是兆不是福，「使」是派差；三处往里收，两处往外加。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·益生</td>
+<td>一日三餐之外还有补品，一年到头在给身子加码；越加越怕，越怕越加</td>
+</tr>
+<tr class="even">
+<td>治流·使气</td>
+<td>把气当差役：早课导引、晚课吐纳，一日不练便心虚</td>
+</tr>
+<tr class="odd">
+<td>体道·含德</td>
+<td>食不求多，气不求长；含住，不咽也不吐，一天就过去了</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十七儒道校准">十七、儒道校准</h2>
+<p><strong>一、儒家在这个题目上有一句极近的话，却从另一个门进来。</strong></p>
+<p><strong>《孟子·公孙丑上》「气，则动志也」；《孟子·告子上》「其为气也，至大至刚」。</strong></p>
+<p><strong>孟子也讲气，也承认气能动人；但他要的是「养」：直养无害，配义与道。</strong></p>
+<p><strong>一个养气以配义，一个含德以不使气。</strong></p>
+<p><strong>二、分歧不在要不要养，在「谁在使」。</strong></p>
+<p><strong>孟子的气，要人拿义去领；老子的气，最好没人领。</strong></p>
+<p><strong>一个怕气不乱，一个怕气被管；这是两种完全不同的担心。</strong></p>
+<p><strong>三、这里要挡一手：不能说孟子在「使气」。</strong></p>
+<p><strong>孟子那句「志至焉，气次焉」，恰恰是反对硬憋的：他不主张拿意志去压气，他主张拿志去领。</strong></p>
+<p><strong>领和使，只差一笔，可是差得远：领的人在前面走，使的人在后面抽鞭子。</strong></p>
+<p>一句收束：<strong>儒家给气一个方向，老子给气一条自己的路；一个怕它走错，一个怕它不走自己的。</strong></p>
+<hr />
+<h2 id="十八避坑要点">十八、避坑要点</h2>
+<ol type="1">
+<li><strong>把「含德」读成「心里藏着德」。</strong> 「含」训「嗛」，是<strong>衔在口里——含在嘴边，不咽不吐。</strong></li>
+<li><strong>把「比于赤子」读成「退回婴儿」。</strong> 「比于」是打比方，不是要你退；<strong>借一个还没长出边界的身子看边界。</strong></li>
+<li><strong>把「毒虫不螫」读成神通。</strong> 不是虫子咬不动他，是<strong>他身上没有一个值得下手的靶子</strong>。</li>
+<li><strong>把「握固」读成「抓得紧」。</strong> 是<strong>拇指扣在内、把自己握住</strong>；不是抓外面的东西。</li>
+<li><strong>把「精之至」读成「性能力强」。</strong> 老子说的是<strong>生机不必经念头发动</strong>，讲的是「满」，不是「能」。</li>
+<li><strong>把「和」读成「平和」。</strong> 和是<strong>进出对得上、中点一直被穿过</strong>，不是卡住不动。</li>
+<li><strong>把「知常曰明」读成「懂了常就聪明」。</strong> 是<strong>身上先有一份和，明是它的副产品</strong>；先擦眼睛的顺序反了。</li>
+<li><strong>把「祥」读成「吉祥」。</strong> 先秦「祥」两用，<strong>吉凶都叫祥</strong>；这里是「兆」，不是「福」。</li>
+<li><strong>把「益生」读成「养生有益」。</strong> 「益生」是<strong>往生命上再添</strong>；它是兆，不是福。</li>
+<li><strong>把「心使气」读成「心影响气」。</strong> 「使」训「伶」，是<strong>派差</strong>；气一被派，就不再按自己的节奏走。</li>
+<li><strong>把「物壮则老」读成「年纪大了自然老」。</strong> 「壮」是<strong>往外用尽</strong>；用尽的地方先停，与年岁无关。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+含是衔在口里，不咽也不吐。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+婴儿把拳往里收，大人把气往外使。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+「益生曰祥」的祥是兆：加厚不是吉，是开始有动静。</p>
+</blockquote>
+<h2 id="十九本章结语">十九、本章结语</h2>
+<p>这一章是全书的「标本」章。</p>
+<p><strong>前面五十四章讲的全是功夫，本章不讲功夫，摆一个样子出来。</strong></p>
+<p><strong>样子是三处：一只含着的嘴，一只收着的拳，一口不憋的气。</strong></p>
+<p><strong>三处都不往里添，也不往外使。</strong></p>
+<p><strong>而全章的分水岭，就落在「祥」和「使」这两个字上：</strong></p>
+<p><strong>「祥」是兆，「使」是派差——一个提醒你起了念头，一个指出你动了手。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么养，教人看一个还没开始养的人是什么样。</strong></p>
+<hr />
+<h2 id="本章金句-54">本章金句</h2>
+<blockquote>
+<p>婴儿把拳往里收、把乳含在嘴里；大人把气往外使、把身往外养。这一章的分水岭，就在这两组动作上。</p>
+</blockquote>
+<blockquote>
+<p>上一章教你怎么立，这一章给你看立好了的那个样子；而那个样子，是一个还不会站的人。</p>
+</blockquote>
+<blockquote>
+<p>藏是往里放，含是含在嘴边；藏起来的东西会忘，含在嘴里的忘不掉。</p>
+</blockquote>
+<blockquote>
+<p>成年人攥拳是为了抓；婴儿攥拳是为了收；抓是往外，收是往里，一只是同一只手。</p>
+</blockquote>
+<blockquote>
+<p>满的东西自己会动，不满的东西要人推；一推，就带上了念头。</p>
+</blockquote>
+<blockquote>
+<p>婴儿哭一天嗓子不坏，不是嗓子好，是他从不憋气；一憋，就有了「存」，有了「存」，就有了「伤」。</p>
+</blockquote>
+<blockquote>
+<p>明不是求来的，是「和」满了之后自己亮的；所以先调身上的气，别先去擦眼睛。</p>
+</blockquote>
+<blockquote>
+<p>「祥」是兆，不是福；这一句不是在夸你，是在提醒你——你身上起了一个兆。</p>
+</blockquote>
+<blockquote>
+<p>气是自走的，你一派它，它就变成替你在走；替人走的路，走不长。</p>
+</blockquote>
+<blockquote>
+<p>壮不是好，是「用完了」；一棵树把枝伸到最外，就没有枝可伸了。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>含是衔在口里，不咽也不吐。</td></tr>
+<tr class="even"><td>行</td><td>今天把拳往里收一次。</td></tr>
+<tr class="odd"><td>归</td><td>不知守，却守着最紧的那一处。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-54">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>五十四章讲善建善抱，是主动扎根、修德推扩的次第；</p>
+<p>五十五章转向德厚之后自然呈现的生命本态，以赤子为喻，描绘合道之人内在精气、冲和饱满的样貌。</p>
+<p>赤子不是刻意修炼出来的姿态，是先天未被后天分别、欲望、向外追逐所扰动的状态，是“守母”的天然范本。</p>
+<p>同时立下关键边界：和，是生机本然的调和；刻意增益、用妄心驱使元气，便是壮、便是强，落入物壮则老的衰亡轨道，背离大道。</p>
+<p>德性涵养深厚的人，生命状态可以类比初生的婴儿。毒虫不会刺伤他，猛兽不会抓捕他，猛禽不会搏击他。他筋骨柔弱，拳头却攥得牢固；不懂男女交合之事，而生理生机自然勃发，这是精气充盈到极致的表现；整日啼哭，嗓子却不会嘶哑，是内在冲和之气圆满的缘故。</p>
+<p>懂得这份冲和，就是把握恒常的大道；把握恒常，才是真正的明。刻意厚养、增益生机，是灾祥之兆；以妄心驱使元气、逞强用劲，便是强。万物一旦走向壮盛，便会走向衰老，这就不合于道；不合于道，会早早衰歇。</p>
+<p>时代背景：春秋时期，养生、贵生的思潮兴起，很多人开始刻意服食、导引、厚养身体，追求延长寿命。老子在此勘破：后天人为的“益生”，不是合道之和，是人为增益，反而加速衰败，和五十章“生生之厚”互为注解。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>含德之厚，比于赤子</p>
+<p>含德：含，藏而不发、不向外彰显。不是向外炫耀德能、向外布施标榜，而是德蕴于内，含藏不露。对照五十三章的“盗夸”：盗夸是向外夸耀占有；含德，是内敛藏蓄，不向外张扬。</p>
+<p>赤子，初生婴儿。赤子还没有建立起一套后天的分别认知，没有形成“我”的边界执念，没有追逐“子”、向外取径的欲望，天然接近于守母的状态。</p>
+<p>不是要我们退回婴儿心智，而是效法赤子：保有精气冲和，不起妄执，不主动向外攀缘争夺。</p>
+<p>毒虫不螫，猛兽不据，攫鸟不搏</p>
+<p>这一句历来多有神话化解读。放在全书体系，核心不在神奇的避险神通。</p>
+<p>赤子没有敌对立心、没有掠夺、炫耀、争夺的向外攻击性。万物的伤害，大多起于彼此边界的对抗、争夺。没有对抗之执，不主动挑起对立，自然少招祸咎。</p>
+<p>对应知雄守雌：不主动取雄、不争、不彰显，不激发外物的对抗。</p>
+<p>不是外物被降服，是自身不生对立，不触发冲突的因缘。</p>
+<p>骨弱筋柔而握固。未知牝牡之合而朘作，精之至也</p>
+<p>骨弱筋柔：形体柔弱，对应弱者道之用。</p>
+<p>握固：拳头紧紧攥住，不是用力较劲，是精气内收、不外泄的本然状态。</p>
+<p>朘作：男婴生机自然兴起。他没有情欲念头、没有向外追逐的欲望，生机是内在精气自足的自然发动，不是心念驱动。</p>
+<p>精之至：先天精气充盈饱满，没有被后天欲望、向外追逐不断耗散。</p>
+<p>对照五十二章：开其兑、济其事，就是不断耗散精气；塞兑闭门，守护精气，就是走向精之至。</p>
+<p>终日号而不嗄，和之至也</p>
+<p>整日啼哭，嗓子却不会沙哑破损。</p>
+<p>哭是情绪的自然抒发，发而不留，不郁结、不滞塞。气机有出有入，动态平衡，就是冲气以为和。</p>
+<p>这里的“和”，不是静止的天平平衡，是之前我们说过的：0与1之间动态流动的枢机，不是卡死在中点不动。</p>
+<p>和，是冲气的本态，是道在生命之中的显现。</p>
+<p>知和曰常，知常曰明</p>
+<p>知和：体察、安住这份内在冲和流动的状态，不是强行制造一个平静不动的假象。</p>
+<p>常：大道恒常不变的法则，也就是五十二章的袭常。</p>
+<p>知常曰明：这个明，就是五十二章“见小曰明”的本明。</p>
+<p>链路：先体和 → 乃知常 → 而生本明。</p>
+<p>四十七章不出户而知天下、五十四章以身观身的观照之明，根基就是内在这份冲和。内在不和，心念躁动，向外观照必然带上好恶执念。</p>
+<p>益生曰祥。心使气曰强</p>
+<p>这是本章最重要的分水岭，勘破后世养生的误区。</p>
+<p>益生：刻意去增益生命，额外进补、刻意养形、人为加厚生命的有形部分，追求更强、更壮、更长久的色身。祥，在此处为妖祥、不祥之兆。</p>
+<p>对应五十章：“生生之厚”，刻意厚养身形，反而害生。</p>
+<p>心使气：用后天分别、欲望、逞强的妄心，去驱使体内元气，刻意导引、作意操控气机。</p>
+<p>强：不是道之强，是人为造作的刚强，是雄相。知雄守雌，正是要对治这一层。</p>
+<p>赤子的精、和，是自然本有；益生、使气，是后天人为造作，是从“无”的本和，落入对“有”的刻意经营。</p>
+<p>物壮则老，谓之不道，不道早已</p>
+<p>万物发展到极致壮盛，就必然转入衰老凋零。壮，是生机向外充分显露、耗散的顶点。</p>
+<p>大道的生机，是含藏、柔弱、持续流动；一旦走向壮盛、向外展露无余，就是背离冲和，背离道。</p>
+<p>不道早已：不合于道，生机提前耗尽，早早衰歇。</p>
+<p>和前面“精之至、和之至”对照：含藏柔弱，生机绵长；壮而显露，速朽速亡。</p>
+<p><strong>核心专题联动对照</strong></p>
+<p>联动五十二章知子守母：赤子就是天然守母的范本，没有后天种种“子”层面的分别追逐；一旦升起益生、使气之心，就是开兑逐子，离母而去。</p>
+<p>联动四十七章不出户知天下：内在冲和为本，本明才生；心使气、益生，心念躁动，本明遮蔽，即便见闻再多，也是其出弥远，其知弥少。</p>
+<p>联动五十四章善建善抱：善建善抱是主动修持，本章含德赤子，是修德深厚之后自然呈现的生命状态；建、抱的目标，就是回归这份冲和。</p>
+<p>联动五十三章盗夸：盗夸是向外夸耀占有；益生、心使气，是向内对自己身形精气的“盗夸”，执着自身这个有形之有，刻意增益彰显，同属背道。</p>
+<p>联动知雄守雌：赤子居雌、居柔；益生使气，是主动求雄、求壮。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>含德：德藏于内，不向外彰显夸耀</p>
+<p>赤子：初生婴儿，后天分别之念未起，近于道的本然状态</p>
+<p>握固：精气内敛，自然收摄，非用力把持</p>
+<p>精之至：先天精气充盈饱满，无妄念耗散</p>
+<p>和之至：气机冲和流通，动态平衡，冲气以为和</p>
+<p>知和曰常：体认冲和，即是契入恒常大道</p>
+<p>知常曰明：契入恒常，生起本明，即见小曰明</p>
+<p>益生：人为刻意增益身形生机，造作养身</p>
+<p>心使气：妄心作意，操控、驱使元气</p>
+<p>物壮则老：生机充分外显壮盛之后，必然转入衰朽</p>
+<p>不道早已：背离大道，生机提前衰竭</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>德性深厚之人，生命本态如同赤子。没有对抗争夺之心，不主动发起对立，故而不招外物的伤害。筋骨柔弱，精气却内摄牢固；生机的发动出于精气自足，而非情欲心念驱动；情绪自然抒发而气机流通无碍，是内在冲和达到极致。</p>
+<p>这份冲和，就是大道之常；体认恒常，才生出本明。</p>
+<p>这里划出一道关键界限：赤子的柔和精气，是本来自足；如果我们起心动念，刻意去滋补增益色身、用妄心操控元气，便是求“壮”、求“强”。</p>
+<p>一切有形之物，壮盛之后必然走向衰老。刻意追求壮盛，已经背离冲和大道；背离大道，生机便会提前耗尽。</p>
+<p>前面几章，讲守母归元、扎根建德、如实观照；本章直接展示合道生命的内在标本：贵柔、贵藏、贵冲和，戒人为增益、戒妄心使气。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明（为本章以身观身提供心法源头）</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>，你再整合。。，。&gt; <strong>注 释</strong><br />
+&gt; 〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「蜂虿虺蛇弗螫」「未知牝牡之会而朘怒」「和曰常」；「会」与「合」、「怒」与「作」义相足，两存。<br />
+&gt; 〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+&gt; 〔三〕他说：《说文解字》「含，嗛也」「握，搤持也」「祥，福也」「使，伶也」，见第三、四、七、十一、十二节；《尚书·康诰》「若保赤子」，见第二节；《庄子·刻意》「吹呴呼吸，吐故纳新，熊经鸟申」，见第二节；《左传·僖公十六年》「是何祥也？吉凶焉在」，见第二节、第十一节；《孟子·公孙丑上》「气，则动志也」、《告子上》「至大至刚」，见第十七节。<br />
+&gt; 〔四〕内证：参本书第二十八章（知雄守雌）、第四十二章（冲气为和）、第四十七章（不出于户）、第五十章（无死地）、第五十二章（塞其兑，见小曰明，袭常）、第五十三章（盗夸）。</p>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

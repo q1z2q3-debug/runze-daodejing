@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十八章｜知其雄</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch27.html" data-next="ch29.html"><h1 id="第二十八章知其雄">第二十八章｜知其雄</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第四章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+知其雄，守其雌，为天下溪。
+</p>
+<p align="center">
+为天下溪，常德不离，复归于婴儿。
+</p>
+<p align="center">
+知其白，守其黑，为天下式。
+</p>
+<p align="center">
+为天下式，常德不忒，复归于无极。
+</p>
+<p align="center">
+知其荣，守其辱，为天下谷。
+</p>
+<p align="center">
+为天下谷，常德乃足，复归于朴。
+</p>
+<p align="center">
+朴散则为器，圣人用之，则为官长。
+</p>
+<p align="center">
+故大制不割。
+</p>
+<hr />
+<h2 id="本章导读-27">本章导读</h2>
+<p>上一章全是对外的：怎么待人，怎么待物，怎么不用锁不用绳。这一章忽然向内转——<strong>一个人要有怎样的心性，才配得上那样一种治法？</strong></p>
+<p>答案是一组很拗口的句子：知其雄，守其雌；知其白，守其黑；知其荣，守其辱。</p>
+<p>拗口之处在「知」与「守」并置。<strong>知雄而守雌，这不是「知道强，所以装弱」吗？</strong></p>
+<p>一字之差，判若两书。<strong>装弱是权谋，守雌是心法。</strong> 权谋有先后：先知道、再退让；心法无先后：看见了，同时不往那儿去。</p>
+<p>全章末尾落到四个字上：<strong>大制不割。</strong> 前面三组讲的是心，最后一句讲的是刀——<strong>最高明的裁制，是刀不动。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>知与守同时，不是先知道再装弱；朴散则为器，而大制不割。</p>
+<h2 id="本章原文-27">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+知其雄，守其雌，为天下溪。为天下溪，常德不离，复归于婴儿。知其白，守其黑，为天下式。为天下式，常德不忒，复归于无极。知其荣，守其辱，为天下谷。为天下谷，常德乃足，复归于朴。朴散则为器，圣人用之，则为官长。故大制不割。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：知其雄，守其雌，为天下溪。为天下溪，恒德不离，复归于婴儿。知其白，守其黑，为天下式。为天下式，恒德不忒，复归于无极。知其荣，守其辱，为天下谷。为天下谷，恒德乃足，复归于朴。朴散则为器，圣人用之，则为官长。故大制不割。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「恒德」，通行本作「常德」，避汉文帝刘恒讳改字，义同。「溪」，古作「谿」，《说文》「山渎无所通者」，从谷，山谷间水道。「谷」，《说文》「泉出通川为谷」。「式」，《说文》「法也」。「忒」，《说文》「更也」，本义变更，引申为差失——不忒即不随境而改。「极」，《说文》「栋也」，屋之脊檩，引申为顶点、边界，故「无极」谓无此顶点。「朴」，《说文》「木素也」，未斫之原木。「制」，《说文》「裁也」，本义裁剪；「割」从刀。制、割二字皆带刀，而老子言「不割」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>知其雄，守其雌，为天下溪；知其白，守其黑；知其荣，守其辱。</td></tr>
+<tr class="even"><td>用</td><td>知与守同时：看见了，同时不往那儿去——守雌是心法，装弱是权谋。</td></tr>
+<tr class="odd"><td>落</td><td>朴散则为器，圣人用之则为官长，故大制不割。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：最高明的裁制，是刀不动。</p>
+<h2 id="核心词">核心词｜9 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>雄</strong></td><td>张扬之一侧</td><td>知其雄</td></tr>
+<tr class="even"><td><strong>雌</strong></td><td>静纳之一侧</td><td>守其雌</td></tr>
+<tr class="odd"><td><strong>溪</strong></td><td>两山间水沟</td><td>为天下溪</td></tr>
+<tr class="even"><td><strong>白</strong></td><td>显明</td><td>知其白</td></tr>
+<tr class="odd"><td><strong>黑</strong></td><td>幽隐</td><td>守其黑</td></tr>
+<tr class="even"><td><strong>荣</strong></td><td>尊显</td><td>知其荣</td></tr>
+<tr class="odd"><td><strong>辱</strong></td><td>屈下</td><td>守其辱</td></tr>
+<tr class="even"><td><strong>朴</strong></td><td>未斫之原木</td><td>朴散则为器</td></tr>
+<tr class="odd"><td><strong>割</strong></td><td>切开</td><td>大制不割</td></tr>
+</tbody></table></div>
+<h2 id="一位置二十七章向外本章向内">一、位置：二十七章向外，本章向内</h2>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>所治</th>
+<th>朝向</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第二十七章</td>
+<td>无迹、无执、无弃</td>
+<td>对外</td>
+</tr>
+<tr class="even">
+<td>本章</td>
+<td>知雄守雌、归朴</td>
+<td>向内</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十七章讲的是「怎么对待人与物」，本章讲的是「怎么安顿自己」。</p>
+<p>这两章的关系，是一件事的两头：<strong>没有第二十七章的「无弃」，本章的「守雌」会变成退让的技巧；没有本章的「归朴」，第二十七章的「无弃」撑不住，撑三天就撑不住了。</strong></p>
+<p>世人常态是反过来的：知雄便居雄，知白便显白，知荣便争荣。一有机会就往外走。这正是第二十四章的自见自伐，也是第二十六章轻躁的源头。</p>
+<p>老子给的是反向持守：<strong>洞悉雄强，而安守柔下；明晓光明，而安守幽晦；看清荣耀，而安守卑辱。</strong></p>
+<hr />
+<p><strong>本章的时代底色：尚雄之世与溪谷之位</strong></p>
+<p><strong>一、三样硬通货。</strong> 春秋尚功：战胜则记功、受爵、显名。雄强、光显、尊荣，是可以换东西的。于是人人往高处走，往亮处站。</p>
+<p><strong>二、高低本来是会换的。</strong>《诗经·小雅·十月之交》「高岸为谷，深谷为陵」——那时人已经知道，高与低不是固定身份，是地势的流转。<strong>今天的高岸，会成为明天的深谷。</strong></p>
+<p><strong>三、溪谷是先秦常用的地喻。</strong> 水往低处走，是常识；人往高处走，也是常识。老子偏偏在两者之间插一句：<strong>位置选在低处，水自己会来。</strong></p>
+<p>所以「守雌」「守黑」「守辱」不是认输，是选址。<strong>这三处都是水会来的地方。</strong></p>
+<hr />
+<h2 id="二四个字先定住溪谷式极">二、四个字先定住：溪、谷、式、极</h2>
+<p><strong>「溪」</strong>，古作「谿」，《说文》「山渎无所通者」，从谷——它是山谷里的水道。</p>
+<p><strong>「谷」</strong>，《说文》「泉出通川为谷」——泉从这儿出来，通到川里去。</p>
+<p>两个字形近而义有分工：<strong>溪是众水所归，谷是泉水所出。</strong> 一个受，一个出。</p>
+<p>这一分对读本章有用：<strong>第一段用溪，讲「纳」；第三段用谷，讲「虚而能出」。</strong></p>
+<p><strong>「式」</strong>，《说文》「法也」——法式、范式。</p>
+<p><strong>「忒」</strong>，《说文》「更也」。本义是变更，引申为差失。所以「不忒」不只是「不出错」，是<strong>不随境而改</strong>。</p>
+<p><strong>「极」</strong>，《说文》「栋也」——屋脊上那根最高的檩。</p>
+<p>这个本义很妙：<strong>极是屋顶最高的那一处，所以引申为顶点、边界。</strong> 「无极」就是<strong>没有那根栋</strong>——不是空间无限大，是没有一个「到头了」的地方。</p>
+<hr />
+<h2 id="三知与守一体不是两步">三、知与守：一体，不是两步</h2>
+<p>这一节是全章的关键，也最容易被读歪。</p>
+<p>「知其雄，守其雌」有几种常见读法，都要挡掉：</p>
+<p><strong>一、读成权谋。</strong> 先摸清对方的强处，再装作柔弱，等时机反手。这是兵家、是纵横家，不是老子。<strong>权谋的「守」是暂存，目的在取。</strong><br />
+<strong>二、读成时间上的两步。</strong> 先看见雄，再退下来守雌。这样读，「守」就成了一个动作，一个姿态。<br />
+<strong>三、读成不知道。</strong> 既然守雌，索性不去知雄——那是无知，不是守。</p>
+<p>老子说的是第四种：<strong>知与守同时。</strong></p>
+<p>「知」是照见，是第十六章那个「知常曰明」——心里清清楚亮，雄强是什么、它的力量在哪儿、它的诱惑在哪儿，一样不含糊。<br />
+「守」是安住，不是退让——<strong>看见了，但不往那儿去。</strong></p>
+<p>为什么能同时？因为<strong>「知」不必通向「取」。</strong></p>
+<p>世人也不是不知，他们知得更细：知雄强能压人，知光明能显己，知荣耀能得利。<strong>他们的知是为了取，所以知到哪儿，人就扑到哪儿。</strong></p>
+<p>体道者的知不为取。<strong>所以他的守不是「让」，是「不必取」。</strong></p>
+<p>一句分辨：<strong>权谋是知而让，心法是知而不必。</strong></p>
+<hr />
+<h2 id="四知其雄守其雌为天下溪">四、知其雄，守其雌，为天下溪</h2>
+<p>「雄」，刚健、主动、争先。「雌」，柔顺、居下、能容。</p>
+<p>「为天下溪」——溪低，众流自来；它不索取，却能容纳一切。</p>
+<p>这一句里有本事的转换：<strong>你守住那个低处，低处就成了你的位置；你在低处，高处的水自己会下来。</strong></p>
+<p>这与第二十二章「洼则盈」是一句话的两种说法。洼不是吃亏，洼是<strong>唯一能积水的地形</strong>。</p>
+<p>「常德不离」——那点本有的德不散。</p>
+<p>「复归于婴儿」——回到婴儿那样，无分别、无争心。</p>
+<p>婴儿在这里不是「幼稚」，是<strong>没有经过后天熏染的那个状态</strong>。第二十章说「如婴儿之未孩」，用的是同一个意象。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="28" data-stem="ch28-zhi-xiong">
+<svg viewBox="0 0 380 594" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="看得见两头，脚才站得稳一头" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="594" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 八 章 · 知 与 守</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">知其雄</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知与守同时：看见了，但不往那儿去。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「知」是照见（第十六章「知常曰明」）；「守」是安住，不是退让。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459">「知其雄，守其雌」不是先看后让——是看见了，同时不往那儿去。</text>
+<text x="24" y="152" font-size="5.1" fill="#A2503B">一、目光到两头，脚只在这一头</text>
+<rect x="26" y="164" width="328" height="222" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="70" y1="350" x2="330" y2="226" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="292" y1="230" x2="330" y2="230" stroke="#E6D8C2" stroke-width="1.0"/>
+<polygon points="296,230 304,218 314,218 322,230" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="228" y="228" width="54" height="16" fill="#F3EAD8" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="255" y="239" font-size="4.5" fill="#2F2A24" text-anchor="middle">雄·白·荣</text>
+<rect x="40" y="360" width="54" height="16" fill="#F3EAD8" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="67" y="371" font-size="4.5" fill="#2F2A24" text-anchor="middle">雌·黑·辱</text>
+<circle cx="150" cy="271.8461538461538" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="150" y1="277.8461538461538" x2="150" y2="301.8461538461538" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="150" y1="301.8461538461538" x2="144" y2="311.8461538461538" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="150" y1="301.8461538461538" x2="156" y2="311.8461538461538" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="150" y1="285.8461538461538" x2="143" y2="297.8461538461538" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="150" y1="285.8461538461538" x2="157" y2="297.8461538461538" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="150" y1="267.8461538461538" x2="255" y2="238" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.75"/>
+<line x1="150" y1="267.8461538461538" x2="67" y2="362" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="3 3" opacity="0.75"/>
+<rect x="146" y="310.8461538461538" width="8" height="3.2" fill="#A2503B" stroke="none" opacity="0.55"/>
+<text x="162" y="322.8461538461538" font-size="3.9" fill="#A2503B">脚在这儿</text>
+<text x="150" y="259.8461538461538" font-size="3.9" fill="#A2503B" text-anchor="middle">眼到两头</text>
+<text x="24" y="408" font-size="4.8" fill="#2F2A24">权谋的守是暂存，目的在取；心法的守是安住，目的不在取。</text>
+<text x="24" y="424" font-size="4.8" fill="#2F2A24">知不必通向取——所以守不是让，是不必取。</text>
+<text x="24" y="442" font-size="4.8" fill="#4A5C55">一显，就成了特例；特例不能当范式。</text>
+<line x1="24" y1="460" x2="338" y2="460" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="468" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="484" font-size="6.0" fill="#2F2A24" text-anchor="middle">知而不必，是心法；知而让，是权谋。</text>
+<text x="190" y="496" font-size="5.0" fill="#4A5C55" text-anchor="middle">守不是没本事上去，是有本事，但不往那儿去。</text>
+<line x1="20" y1="522" x2="360" y2="522" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="536" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="552" font-size="8.4" fill="#2F2A24">装弱是权谋，守雌是心法；权谋是知而让，心法是知而不必。</text>
+<text x="20" y="568" font-size="8.4" fill="#2F2A24">一显，就成了特例；特例不能当范式。</text>
+</svg>
+<figcaption><i>义理图 1／4 · 承「四、知其雄，守其雌，为天下溪」</i><b>知其雄</b>读图一句：装弱是权谋，守雌是心法；权谋是知而让，心法是知而不必。</figcaption>
+</figure>
+<h2 id="五知其白守其黑为天下式">五、知其白，守其黑，为天下式</h2>
+<p>「白」是光明、显耀、是非分明；「黑」是晦藏、不显露、不急于分辨。</p>
+<p>「为天下式」——成为天下人效法的范式。</p>
+<p>这一句要停一下：<strong>为什么守黑反而能成为「式」？</strong></p>
+<p>因为<strong>「式」要能普遍，就不能特异。</strong></p>
+<p>一件东西要人人可效，它必须不挑人、不挑时、不挑地。<strong>一显，就成了特例：只有那个人、那个场合、那个时机能做。</strong> 特例不能当范式。</p>
+<p>黑不是阴，不是城府，<strong>黑是不把光打在脸上。</strong></p>
+<p>「常德不忒」——「忒」本义是变更：<strong>德不随境而改。</strong> 在明处不改，在暗处也不改。</p>
+<p>「复归于无极」——回到那个没有「栋」的地方。没有顶点，所以没有「到头」，也没有「最低」。</p>
+<p>这一句接第二十章：俗人昭昭，我独昏昏；俗人察察，我独闷闷。也接第二十七章的「袭明」——<strong>光在里头，不往外剖判。</strong></p>
+<hr />
+<h2 id="六知其荣守其辱为天下谷">六、知其荣，守其辱，为天下谷</h2>
+<p>「荣」是尊荣、追捧；「辱」是卑下、冷落、人所厌弃的位置。</p>
+<p>「为天下谷」——谷虚空，所以能受；《说文》说「泉出通川为谷」，它还带一层：<strong>谷不只是空，它是水出来的地方。</strong></p>
+<p><strong>空而能出，才是谷。</strong> 空而无出，那只是个坑。</p>
+<p>「常德乃足」——德到这里才「足」。</p>
+<p>注意这三个词的分量：第一段说「不离」（不散），第二段说「不忒」（不改），第三段说「乃足」（够用）。<strong>从守住，到守稳，到守出余量。</strong></p>
+<p>「复归于朴」——回到未经雕斫的原木。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="28" data-stem="ch28c-xi-yu-gu">
+<svg viewBox="0 0 380 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="溪是众水所归，谷是泉水所出；一个受，一个出" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="690" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 八 章 · 溪 与 谷</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">溪与谷</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知其雄，守其雌，为天下溪；知其荣，守其辱，为天下谷。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「溪」是山谷间的水道，「谷」是泉出通川之处；溪受，谷出。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459">守雌守辱不是认输，是选址：这两处都是水会来的地方。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、溪：众水所归，受</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M52,194 L156,270 M328,194 L224,270" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M156,270 L224,270 L219,256 L161,256 Z" fill="#E9F0E6" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="112" y1="206" x2="158" y2="252" stroke="#6E8A6E" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="190" y1="198" x2="190" y2="252" stroke="#6E8A6E" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="268" y1="206" x2="222" y2="252" stroke="#6E8A6E" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="190" y="302" font-size="4.1" fill="#4A5C55" text-anchor="middle">低处不索取，高处的水自己下来</text>
+<text x="190" y="184" font-size="5.2" fill="#8A7C69" text-anchor="middle">溪</text>
+<text x="24" y="338" font-size="5.1" fill="#A2503B">二、谷：泉水所出，虚而能出</text>
+<rect x="26" y="350" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M52,380 L150,446 M328,380 L232,446" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="150" y1="446" x2="232" y2="446" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="180" cy="438" rx="24" ry="8" fill="#E9F0E6" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="180" cy="438" rx="11" ry="4" fill="none" stroke="#6E8A6E" stroke-width="0.7"/>
+<line x1="180" y1="430" x2="180" y2="396" stroke="#6E8A6E" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="158" y1="432" x2="158" y2="406" stroke="#6E8A6E" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="202" y1="432" x2="202" y2="406" stroke="#6E8A6E" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="226" y1="458" x2="322" y2="458" stroke="#6E8A6E" stroke-width="0.9" marker-end="url(#arrS)"/>
+<path d="M244,462 q10,5 20,0 M276,462 q10,5 20,0" fill="none" stroke="#E6D8C2" stroke-width="0.6"/>
+<text x="300" y="472" font-size="3.9" fill="#8A7C69" text-anchor="middle">谷口</text>
+<text x="190" y="370" font-size="5.2" fill="#8A7C69" text-anchor="middle">谷</text>
+<text x="190" y="490" font-size="4.1" fill="#A2503B" text-anchor="middle">空而能出，才是谷；空而无出，那只是个坑</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">「知其雄，守其雌，为天下溪」：守住那个低处，低处就成了你的位置。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">「知其荣，守其辱，为天下谷」：空而能出，德到这里才「足」。</text>
+<text x="24" y="554" font-size="4.8" fill="#4A5C55">不离、不忒、乃足：从守住，到守稳，到守出余量。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="5.2" fill="#2F2A24" text-anchor="middle">溪受而不取，谷虚而能出。</text>
+<text x="190" y="608" font-size="5.0" fill="#4A5C55" text-anchor="middle">守的是位置，不是人格。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">溪是众水所归，谷是泉水所出；一个受，一个出。</text>
+</svg>
+<figcaption><i>义理图 3／4 · 承「六、知其荣，守其辱，为天下谷」</i><b>溪与谷</b>读图一句：溪是众水所归，谷是泉水所出；一个受，一个出。</figcaption>
+</figure>
+<h2 id="七三次复归各撤掉什么">七、三次「复归」，各撤掉什么</h2>
+<p>三个落处，不是三个境界的排名，是<strong>三样后天之物，一样一样撤掉</strong>。</p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>复归</th>
+<th>撤掉什么</th>
+<th>剩下什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>婴儿</td>
+<td>后天熏染（礼法、是非、荣辱的评价）</td>
+<td>未染之心</td>
+</tr>
+<tr class="even">
+<td>无极</td>
+<td>边界与顶点（一定要有个「最」）</td>
+<td>无对之境</td>
+</tr>
+<tr class="odd">
+<td>朴</td>
+<td>人为加工（雕、削、分、名）</td>
+<td>未斫之材</td>
+</tr>
+</tbody>
+</table></div>
+<p>三层由外而内：<strong>先洗掉别人给的，再卸掉自己设的，最后连「加工」这件事都不做。</strong></p>
+<p>一句分辨：<strong>婴儿撤的是染，无极撤的是界，朴撤的是刀。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="28" data-stem="ch28d-san-ci-fu-gui">
+<svg viewBox="0 0 380 582" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三次复归，是三次减法" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="582" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 八 章 · 三 次 复 归</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">婴儿·无极·朴</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">由外而内三层：洗掉别人给的，卸掉自己设的，不做加工。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">三处落点不是三个境界的排名，是三样后天之物，一样一样撤掉。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459">一处撤一样；撤完，剩下的是本来的那点东西。</text>
+<text x="24" y="152" font-size="5.1" fill="#A2503B">一、有它的时候／撤掉之后</text>
+<rect x="26" y="164" width="328" height="226" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="38" y="182" font-size="4.5" fill="#A2503B">复归婴儿</text>
+<text x="38" y="194" font-size="4.2" fill="#8A7C69">撤「染」</text>
+<rect x="96" y="176" width="52" height="38" fill="#FBF3E4" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="112" cy="189" rx="11" ry="8" fill="#D8B79A" stroke="none" opacity="0.8"/>
+<ellipse cx="130" cy="202" rx="9" ry="6" fill="#D8B79A" stroke="none" opacity="0.6"/>
+<text x="122" y="224" font-size="3.8" fill="#8A7C69" text-anchor="middle">染过的布</text>
+<line x1="158" y1="194" x2="192" y2="194" stroke="#C9B79A" stroke-width="0.9" marker-end="url(#arr)"/>
+<text x="175" y="188" font-size="3.9" fill="#A2503B" text-anchor="middle">撤</text>
+<rect x="200" y="176" width="52" height="38" fill="#FBF3E4" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="226" y="224" font-size="3.8" fill="#4A5C55" text-anchor="middle">素布</text>
+<text x="38" y="254" font-size="4.5" fill="#A2503B">复归无极</text>
+<text x="38" y="266" font-size="4.2" fill="#8A7C69">撤「界」</text>
+<path d="M96,282 L122,256 L148,282" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="122" y1="256" x2="122" y2="242" stroke="#2F2A24" stroke-width="1.6"/>
+<text x="122" y="239" font-size="3.8" fill="#A2503B" text-anchor="middle">栋</text>
+<text x="122" y="296" font-size="3.8" fill="#8A7C69" text-anchor="middle">有顶点的屋</text>
+<line x1="158" y1="266" x2="192" y2="266" stroke="#C9B79A" stroke-width="0.9" marker-end="url(#arr)"/>
+<text x="175" y="260" font-size="3.9" fill="#A2503B" text-anchor="middle">撤</text>
+<path d="M200,282 L226,256 L252,282" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<text x="226" y="296" font-size="3.8" fill="#4A5C55" text-anchor="middle">无顶点的屋</text>
+<text x="38" y="326" font-size="4.5" fill="#A2503B">复归朴</text>
+<text x="38" y="338" font-size="4.2" fill="#8A7C69">撤「刀」</text>
+<rect x="96" y="332" width="46" height="18" rx="8" fill="#D9C7A6" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="142" cy="341" rx="5" ry="9" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="104" y1="335" x2="110" y2="345" stroke="#A2503B" stroke-width="0.8" opacity="0.7"/>
+<line x1="114" y1="335" x2="120" y2="345" stroke="#A2503B" stroke-width="0.8" opacity="0.7"/>
+<line x1="124" y1="335" x2="130" y2="345" stroke="#A2503B" stroke-width="0.8" opacity="0.7"/>
+<text x="122" y="368" font-size="3.8" fill="#8A7C69" text-anchor="middle">挨过刀的木</text>
+<line x1="158" y1="338" x2="192" y2="338" stroke="#C9B79A" stroke-width="0.9" marker-end="url(#arr)"/>
+<text x="175" y="332" font-size="3.9" fill="#A2503B" text-anchor="middle">撤</text>
+<rect x="200" y="332" width="46" height="18" rx="8" fill="#D9C7A6" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="246" cy="341" rx="5" ry="9" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="226" y="368" font-size="3.8" fill="#4A5C55" text-anchor="middle">整段素木</text>
+<text x="190" y="380" font-size="4.1" fill="#8A7C69" text-anchor="middle">染在布上，界在脊上，刀在木上——三样都在外面，不在人身上</text>
+<text x="24" y="412" font-size="4.8" fill="#2F2A24">染是别人给的：礼法、是非、荣辱的评价，一层一层刷上来。</text>
+<text x="24" y="428" font-size="4.8" fill="#2F2A24">界是自己设的：一定要有一个「最」，有一个「到头了」的地方。</text>
+<text x="24" y="446" font-size="4.8" fill="#4A5C55">刀是人加的：雕、削、分、名——把一整块分成一件件。</text>
+<line x1="24" y1="464" x2="338" y2="464" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="472" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="488" font-size="6.0" fill="#2F2A24" text-anchor="middle">先洗掉别人给的，再卸掉自己设的，最后连加工也不做。</text>
+<text x="190" y="500" font-size="5.0" fill="#4A5C55" text-anchor="middle">由外而内，是三样东西，不是三个境界。</text>
+<line x1="20" y1="526" x2="360" y2="526" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="540" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="556" font-size="8.4" fill="#2F2A24">婴儿撤的是染，无极撤的是界，朴撤的是刀。</text>
+</svg>
+<figcaption><i>义理图 4／4 · 承「七、三次「复归」，各撤掉什么」</i><b>婴儿·无极·朴</b>读图一句：婴儿撤的是染，无极撤的是界，朴撤的是刀。</figcaption>
+</figure>
+<h2 id="八朴散则为器">八、朴散则为器</h2>
+<p>「朴散则为器」——完整的原木，一旦被剖开、削琢，就成了一个个有特定用途的器物。</p>
+<p>这句常被读成一声叹息：散了，堕落了，回不去了。</p>
+<p><strong>老子没有叹息。</strong> 他紧接着说的是「圣人用之，则为官长」——<strong>散了就用。</strong></p>
+<p>这里的分寸极要紧：<strong>老子不主张把器砸了退回朴。</strong> 砸器也是一种造作，而且是更用力的造作——<strong>要用刀去毁掉刀的结果。</strong></p>
+<p>散是必然。万物从一体分化出来，各有形状、各有边界、各有限度，这是「器」的世界，人就在其中活。</p>
+<p>老子的态度是：<strong>认下这个散，然后在散里用。</strong></p>
+<p>「用之」，是因材而用——顺着它已经长成的样子用它，不是把它改回原木再用。<strong>圣人做官长，不是因为他能造器，是因为他认得每一件器本来是什么。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="28" data-stem="ch28b-dao-luo">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="朴散则为器：散是必然，认下这个散，在散里用" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 八 章 · 一 段 原 木</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一段原木</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">朴散则为器，圣人用之，则为官长。故大制不割。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「朴」是未斫的原木；「器」是剖开、削琢之后各有其用的东西。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459">「制」是裁，「割」从刀——两个带刀的字，老子偏说不割。</text>
+<text x="24" y="152" font-size="5.1" fill="#A2503B">一、刀落：一段原木，剖成四件器</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="272" x2="336" y2="272" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="44" y="242" width="76" height="26" rx="11" fill="#D9C7A6" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="120" cy="255" rx="7" ry="13" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M60,248 q16,4 30,0 M58,256 q18,4 34,0" fill="none" stroke="#E6D8C2" stroke-width="0.6"/>
+<text x="82" y="284" font-size="4.1" fill="#8A7C69" text-anchor="middle">朴：未斫之材</text>
+<rect x="152" y="190" width="12" height="14" rx="2" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="155" y="204" width="6" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M151,220 L165,220 L158,236 Z" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="176" y1="216" x2="196" y2="216" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<rect x="206" y="208" width="30" height="30" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M206,208 L216,200 L246,200 L236,208 Z" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M236,208 L246,200 L246,230 L236,238 Z" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="272" y="216" width="48" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M272,216 L280,209 L328,209 L320,216 Z" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="280" y1="209" x2="280" y2="229" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="206" y="252" width="26" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="219" cy="252" rx="13" ry="4.4" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="288" cy="264" rx="18" ry="9" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="304" cy="256" r="5.2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M309,255 l7,2 l-7,2 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M282,258 q8,-7 16,-1" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="288" y="282" font-size="4.1" fill="#8A7C69" text-anchor="middle">四件各有用</text>
+<text x="190" y="186" font-size="4.5" fill="#A2503B" text-anchor="middle">刀一落，木就分成了一件一件</text>
+<text x="24" y="338" font-size="5.1" fill="#4A5C55">二、刀不落：木还在，器也还在</text>
+<rect x="26" y="350" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="458" x2="336" y2="458" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="44" y="428" width="76" height="26" rx="11" fill="#D9C7A6" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="120" cy="441" rx="7" ry="13" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="82" y1="372" x2="82" y2="390" stroke="#9C9182" stroke-width="1.0" stroke-dasharray="4 3"/>
+<rect x="76" y="390" width="12" height="14" rx="2" fill="#EFE6D4" stroke="#9C9182" stroke-width="0.8"/>
+<rect x="79" y="404" width="6" height="14" fill="#F1EADA" stroke="#9C9182" stroke-width="0.8"/>
+<path d="M75,418 L89,418 L82,432 Z" fill="#F1EADA" stroke="#9C9182" stroke-width="0.9"/>
+<text x="118" y="406" font-size="4.1" fill="#8A7C69">刀悬在木上，不落</text>
+<rect x="176" y="398" width="26" height="26" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="212" y="408" width="42" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="176" y="435" width="22" height="17" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="236" cy="443" rx="15" ry="8" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="250" cy="436" r="4.6" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M255,435 l6,2 l-6,2 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="208" y="476" font-size="4.1" fill="#8A7C69" text-anchor="middle">器在人手里，成色不变</text>
+<text x="190" y="492" font-size="4.1" fill="#4A5C55" text-anchor="middle">不砸器回朴——砸也是造作，还要用刀去毁刀的结果。</text>
+<text x="190" y="372" font-size="4.5" fill="#4A5C55" text-anchor="middle">刀收了，木没有被剖尽，器也没有被推翻</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">「朴散则为器」：散是必然，万物各有形状、各有边界、各有限度。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">「圣人用之」：不是他能造器，是他认得每一件器本来是什么。</text>
+<text x="24" y="554" font-size="4.8" fill="#4A5C55">「大制不割」：分是看清，割是定性——看清可以，定性不行。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="5.8" fill="#2F2A24" text-anchor="middle">散不是堕落，是各得其用。</text>
+<text x="190" y="608" font-size="5.0" fill="#4A5C55" text-anchor="middle">刀还在手里，只是不必落。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">散是必然，老子的态度不是砸器回朴，是认下这个散，在散里用。</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">制字带刀，割字带刀，而大制不割。</text>
+</svg>
+<figcaption><i>义理图 2／4 · 承「八、朴散则为器」</i><b>一段原木</b>读图一句：散是必然，老子的态度不是砸器回朴，是认下这个散，在散里用。</figcaption>
+</figure>
+<h2 id="九大制不割">九、大制不割</h2>
+<p>末句四个字，是本章的收口，也是全书最锋利的一处用字。</p>
+<p>先看两个字：</p>
+<p><strong>「制」，《说文》「裁也」</strong>——本义就是裁剪，字形里有刀。<br />
+<strong>「割」</strong>，从刀。</p>
+<p><strong>两个带刀的字放在一起，老子说：不割。</strong></p>
+<p>这不是文字游戏，是判断：<strong>最高明的裁制，恰恰是把刀放下。</strong></p>
+<p>世间的制度总是靠切：分等、分类、分亲疏、分贵贱——第三十八章那台机器。切得越细，秩序越紧，也越容易出缝。</p>
+<p>「大制」不这样。它保全整体，不把万物切开、贴上标签、各归一类。</p>
+<p>这一句直接接住第二十七章的「无弃人、无弃物」：<strong>无弃，是因为没切；没切，所以没有一块是被丢掉的。</strong></p>
+<p>也要挡一手：<strong>「不割」不是「不分」。</strong> 日常仍要分辨轻重缓急、好人坏人、该做不该做；「不割」说的是<strong>在处置人、处置物的时候，不用切割的方式给人定终局。</strong> 分是看清，割是定性。<strong>看清可以，定性不行。</strong></p>
+<hr />
+<h2 id="十与第二十至二十七三十八章的闭环">十、与第二十至二十七、三十八章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>周行反</td>
+<td>不割</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>知雄守雌</td>
+<td>归朴</td>
+</tr>
+<tr class="odd">
+<td>守朴王</td>
+<td>内守外用</td>
+<td>无弃</td>
+</tr>
+<tr class="even">
+<td>逐妄王</td>
+<td>知雄即居</td>
+<td>割裂</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：体察道之精信。<br />
+第二十二章：抱一，洼则盈、曲则全。<br />
+第二十三章：多言数穷，希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：王法地，道法自然。<br />
+第二十六章：重为轻根，静为躁君。<br />
+第二十七章：无迹、无执、无弃。<br />
+本章：<strong>把这一切收进一个「守」字，再落成一个「不割」。</strong></p>
+<p>九章连读，是一条从外到内、再从内到外的路：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心。</strong> 到本章，那双手终于有了根。</p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>众人</td>
+<td>知雄即居雄，知荣即争荣，执一端而向外</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>在尊卑善恶的框架里守分、克己、趋光</td>
+</tr>
+<tr class="odd">
+<td>体道</td>
+<td>守雌者</td>
+<td>照见两端而不住一端，归朴而不割</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十一儒道校准-2">十一、儒道校准</h2>
+<p><strong>一、儒家也讲守分、谦卑、知耻。</strong> 但儒家的谦卑是礼的要求：在明确的尊卑善恶框架里克制自身，目标是趋近光明、成就善德。<strong>区分黑白荣辱，是儒家的前提，不是它的毛病。</strong></p>
+<p><strong>二、老子的守雌守黑守辱，不是权谋隐忍。</strong> 不是先蛰伏、等日后夺取雄白荣；它是同步并在的境界：<strong>智慧上照见两端，心性上不偏向一端。</strong></p>
+<p><strong>三、差别落在「二分」上。</strong> 儒家在二分的世界里择善而修，这是它的力量所在——<strong>没有黑白，礼无从立。</strong> 老子越过二分，保全整体，所以他说「大制不割」。</p>
+<p>一句收束：<strong>一个在光里修，一个连光都不占。</strong></p>
+<hr />
+<h2 id="十二避坑要点-3">十二、避坑要点</h2>
+<ol type="1">
+<li><strong>把「守」读成权谋隐忍、韬光养晦。</strong> 那是知而让，目的是取；心法是知而不必。</li>
+<li><strong>把「知」「守」读成先后两步。</strong> 二者同时：看见了，同时不往那儿去。</li>
+<li><strong>把「守雌」读成自我贬低、自轻自贱。</strong> 守的是位置，不是人格；是不争那个位子，不是认自己不行。</li>
+<li><strong>把「黑」读成阴谋、城府、心机。</strong> 黑是不把光打在脸上，不是把心藏起来使坏。</li>
+<li><strong>把「朴散则为器」读成退化论、一声叹息。</strong> 散是必然，老子的态度是认下它、在散里用，不是砸器回朴。</li>
+<li><strong>把「大制不割」读成不要制度、不分是非。</strong> 分是看清，割是定性；看清可以，定性不行。</li>
+<li><strong>把「溪谷」读成消极被动、任人踩。</strong> 溪谷是位置，不是姿态；低处才有水来。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+知与守同时：不是先知道再装弱。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+装弱是权谋，守雌是心法。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+大制不割：最高明的裁制，是刀不动。</p>
+</blockquote>
+<h2 id="十三本章结语-4">十三、本章结语</h2>
+<p>这一章最难的，是它同时要求两件相反的事：<strong>看得极清楚，又不争。</strong></p>
+<p>世人多半只能做到一头。看不清的人，守是糊涂的守；看得清的人，往往就扑上去了。</p>
+<p>能同时做到的人，身上有一种很安静的重量：<strong>他知道强的好处，也知道强的代价；他知道光能照多远，也知道光会招来什么。</strong> 知道之后，他不往那儿站。</p>
+<p>而全章最后那把刀，才是真章：<strong>制字带刀，割字带刀，而「大制不割」。</strong></p>
+<p>一个能裁的人，把刀收起来——<strong>这才是这一章要的那份力量。</strong></p>
+<p>一句收束：<strong>知雄而守雌，是为天下溪；制字带刀，而大制不割。</strong></p>
+<hr />
+<h2 id="本章金句-27">本章金句</h2>
+<blockquote>
+<p>装弱是权谋，守雌是心法；权谋是知而让，心法是知而不必。</p>
+<p>溪是众水所归，谷是泉水所出；一个受，一个出。</p>
+<p>一显，就成了特例；特例不能当范式。</p>
+<p>婴儿撤的是染，无极撤的是界，朴撤的是刀。</p>
+<p>散是必然，老子的态度不是砸器回朴，是认下这个散，在散里用。</p>
+<p>制字带刀，割字带刀，而大制不割。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>知与守，是同一刻的事。</td></tr>
+<tr class="even"><td>行</td><td>今天看见那个强处，不往那儿去。</td></tr>
+<tr class="odd"><td>归</td><td>大制不割，刀不动。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-27">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十八章｜深度贯通定稿版（已校准：知与守并列共存）</p>
+<p>帛书原文：知其雄，守其雌，为天下溪。为天下溪，恒德不离，复归于婴儿。知其白，守其黑，为天下式。为天下式，恒德不忒，复归于无极。知其荣，守其辱，为天下谷。为天下谷，恒德乃足，复归于朴。朴散则为器，圣人用之，则为官长。故大制不割。</p>
+<p>王弼通行本：知其雄，守其雌，为天下溪。为天下溪，常德不离，复归于婴儿。知其白，守其黑，为天下式。为天下式，常德不忒，复归于无极。知其荣，守其辱，为天下谷。为天下谷，常德乃足，复归于朴。朴散则为器，圣人用之，则为官长，故大制不割。</p>
+<p>版本说明：以帛书为本，通行本文义一致，仅“恒/常”用字差异。承接前文脉络：25章确立王法地、道法自然；26章戒轻躁、持重静固本；27章讲无迹自化、袭明包容，不执人为取舍。本章承接27章“无弃、不割裂”的要妙，向内落到德性持守的根本心法：明明知晓强处、光明、荣耀，却主动安守柔下、幽晦、卑辱。需要重点辨明：“知其X，守其Y”不是先后操作的步骤，而是一体并在的双面向；体道者通透知晓雄、白、荣，同时安住雌、黑、辱，不是先得到、再退让的权谋。是体道之王内在德性的持守纲领，和整套体系一脉相承。承接序列：20章归母、21章观道、22章抱一、23章希言、24章破赘行、25章四大、26章重静、27章袭明要妙。</p>
+<p><strong>一、本章定位</strong></p>
+<p>二十七章讲对外的治道：不依靠锁钥绳约，不人为取舍弃取，以无迹之化成全万物。</p>
+<p>本章转向对内的德性根基：一个体道之人、作为三才枢纽的王，要靠什么样的心法，才能承载这套无为之治？</p>
+<p>27章是外用：如何对待人与物；</p>
+<p>本章是内守：如何安顿自己的心性。</p>
+<p>世人常态，是知雄便要居雄、知白便要显白、知荣便要取荣；一有机会，便向外彰显、争先、炫耀，这正是二十四章自见、自伐、自矜的赘行，也是二十六章所说的轻躁之源。</p>
+<p>老子给出反向持守：洞悉雄强，而安守雌柔；明晓光明，而安守幽晦；看清荣耀，而安守卑辱。</p>
+<p>“知”是智照通透，“守”是心性安住，二者并列同在，没有时间先后。不是等到见识完雄白荣之后，才退下来守雌黑辱；而是在全然看见、全然明白的同时，不攀附、不执取、不向外驰逐。如溪谷一般容纳万物，蓄养恒德，层层回返：婴儿→无极→朴，最终抵达万物未被人为分割之前的本然状态。</p>
+<p>收尾一句“大制不割”，收束全章，也呼应27章不割裂万物、不强行裁断的核心，把内修之朴，和外治之道扣合在一起。</p>
+<p><strong>二、本章依托的社会背景（原文引述+史料支撑）</strong></p>
+<ol type="1">
+<li>春秋时代的价值取向：尚雄、尚显、尚荣</li>
+</ol>
+<p>诸侯争霸、士大夫争名，人人追逐雄强、光鲜、尊荣，以胜人为能，以显赫为贵。强者争相展露力量，居于上位，不肯处下受辱。这种争先显露，必然产生争斗、造作，难以长久，契合二十三章飘风骤雨不可久的判断。很多人把“知雄守雌”理解成隐忍待机的权谋，正是落入这个时代争竞思维的惯性。</p>
+<ol start="2" type="1">
+<li>溪、谷的上古象征体系</li>
+</ol>
+<p>溪、谷，低洼之处，众水汇流，不争而上水自归，是先秦道家典型意象，对应二十五章地之厚德承载，也承接二十六章“重”的特质。</p>
+<ol start="3" type="1">
+<li>“朴”的古义</li>
+</ol>
+<p>朴，未经雕琢的原木。原木本是完整一体，匠人裁切之后，才分做成各式各样的器物（器）。朴代表道未分化、未被人为切割命名的本真状态，和第一章无名之始相互呼应。</p>
+<ol start="4" type="1">
+<li>婴儿意象</li>
+</ol>
+<p>先秦普遍以婴儿比喻先天本真：无分别心、无争心、无自我彰显的念头，没有后天礼法、是非、荣辱的熏染，是德性不离的状态。</p>
+<p><strong>三、逐句深度贯通解读（串联全部前文，校准知守并列）</strong></p>
+<p>知其雄，守其雌，为天下溪。为天下溪，恒德不离，复归于婴儿。</p>
+<p>雄：刚健、主动、强势、争先的一面；雌：柔顺、居下、涵容、不争的一面。</p>
+<p>此句并非时序上“先知晓雄强，再退而守雌”的权谋步骤，二者是并列共存的一体两面：体道者全然洞悉雄强的力量、功用与诱惑，心中通透无蔽，却不执雄、不争先逞强，主动安守雌柔涵容之位，如同天下的溪涧。溪涧低洼，百川自来，不主动索取，却能容纳一切。能够长久如溪涵容，先天本有的德性就不会离散，慢慢回归婴儿一般纯粹无分别的本然。</p>
+<p>对照22章“曲则全，洼则盈”；对照24章，不去主动彰显雄强，便是远离自伐自矜。</p>
+<p>知其白，守其黑，为天下式。为天下式，恒德不忒，复归于无极。</p>
+<p>白：光明、显耀、是非分明、智巧昭昭；黑：幽默、晦藏、不显露、不刻意分辨。</p>
+<p>同样是并列双观：内心清清楚楚明白何为光明，却不执着把光明摆在人前炫耀，安守幽晦静默，成为天下人效法的范式。忒，差错、偏失。恒常的德性没有偏差，回返到没有边界、没有二分对立的无极之境。</p>
+<p>对照20章，俗人昭昭察察，道人昏昏闷闷；对照27章袭明：光明藏在内里，不向外剖判是非、彰显智巧。</p>
+<p>知其荣，守其辱，为天下谷。为天下谷，恒德乃足，复归于朴。</p>
+<p>荣：尊荣、显贵、众人追捧；辱：卑下、冷落、人所厌弃的位置。</p>
+<p>并列同观：深知尊荣是什么，看透荣耀背后的躁动与陷阱，却不追逐、不贪恋尊荣，甘愿安守卑辱的位置，如同空旷的山谷。山谷虚空，方能容纳万物，德性自然充盈饱满，回归未经雕琢、浑然一体的朴。</p>
+<p>溪是流动容纳，谷是空阔含藏；婴儿是心性无染，无极是超越二元，朴是万物本源的整体。三层层层递进。</p>
+<p>朴散则为器，圣人用之，则为官长。故大制不割。</p>
+<p>浑然完整的朴，一旦被拆分、雕琢，就成为一个个有特定功用的器物。器物各有边界、各有局限、各分高下。</p>
+<p>圣人明白这个道理：万物从一体之朴分化出来，各有其用。圣人治理，不是强行裁切、改造万物，而是顺着万物分化之后各自的禀赋去任用，担任统领，顺势安顿。</p>
+<p>大制，最高明的治理。不割：不割裂、不裁碎、不强行分割万物的本然整体。</p>
+<p>这一句直接承接27章“无弃人、无弃物”：最高的治理，不把万物切开、分类、淘汰，保全其本来完整。</p>
+<p>世间普通的制度，总是切割、区分、取舍；大制效法大道，保全整体，不妄施分割。</p>
+<p><strong>四、全书闭环（联动20–27章）</strong></p>
+<p>文明滑落层级：</p>
+<ol type="1">
+<li><p>道：混成独立，周行而反，法自然，无意志、无造作，浑然不割</p></li>
+<li><p>孔德：惟道是从，抱一、不争、希言，守重守静，行而无迹，袭明包容；知雄同时守雌、知白同时守黑、知荣同时守辱，复归于朴</p></li>
+<li><p>理想之王：作为人间三才枢纽，内守溪谷之德，藏明守柔，不逐荣显；外用大制不割，无迹化育，无弃人物</p></li>
+<li><p>逐妄之王（礼之滑落）：知雄即居雄、知白即显白、知荣即争荣，执取一端，向外彰显，割裂取舍，以身轻天下，失本失君</p></li>
+</ol>
+<p>人格对应：</p>
+<ul>
+<li><p>俗世众人：执雄、执白、执荣，追逐显耀，不断分别切割，困在二元对立之中，心向外驰，轻躁耗散</p></li>
+<li><p>儒者：明辨黑白荣辱，以礼定尊卑，劝人守分向善，以教化引导人走向光明尊荣，区分黑白、荣辱是前提</p></li>
+<li><p>体道之人（含理想之王）：洞见雄白荣，与此同时自守雌黑辱，蓄德归朴，治理以不割为本，保全万物整体</p></li>
+</ul>
+<p>20章：看破世俗价值，守母归根</p>
+<p>21章：体察道之精信</p>
+<p>22章：抱一，洼则盈、曲则全</p>
+<p>23章：多言数穷，希言自然</p>
+<p>24章：摒弃自见自伐等赘行</p>
+<p>25章：王法地，地法天，天法道，道法自然</p>
+<p>26章：重为轻根，静为躁君，戒轻躁</p>
+<p>27章：无迹之为，袭明包容，善不善互为资师</p>
+<p>本章：向内建立守柔藏晦的心法，知与守并行不分先后，复归于朴，外治以大制不割，承接前面全部的无为治道。</p>
+<p><strong>五、儒道立场校准</strong></p>
+<p>儒家同样讲守分、谦卑、知耻，但底层逻辑不一样：</p>
+<p>儒家的谦卑守辱，是礼的要求，是在明确尊卑善恶的框架下克制自身，目标是趋近光明、成就善德，区分黑白、荣辱是前提。</p>
+<p>老子的守雌、守黑、守辱，不是权谋隐忍，不是先蛰伏、等待日后夺取雄白荣；它是同步并在的境界：智慧上全然照见二元两端，心性上不攀附、不偏向一端，主动放下向外彰显的执念，回归浑然一体的朴。儒家是在二分的世界里择善而修；老子是超越二分，保全整体，大制不割。</p>
+<p><strong>六、总括</strong></p>
+<p>世人看见雄强、光明、尊荣，便一心奔赴、执着一端，于是生出争斗、造作、轻躁，不断割裂万物、取舍万物。</p>
+<p>体道者，是在全然洞悉雄、白、荣的同时，安住雌柔、幽晦、卑下，如溪如谷，容纳涵藏。知和守一体同在，不是先后安排的计策。由是德性不离、不亏、充盈，依次回返婴儿纯粹、无极无对、原木本朴的本源。</p>
+<p>朴一旦被雕琢拆分，便成为各有局限的器。圣人善用万物之器，而不妄加切割。最高明的治理，保全万物本然一体，不加割裂，这便是承接袭明、落实道法自然的内在根基。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本作「恒德」，通行本作「常德」，系避汉文帝刘恒讳而改，义同，见第二节前小注。三组「知／守」句序，帛书与通行本一致。<br />
+〔三〕他说：《说文解字》「谿，山渎无所通者」「谷，泉出通川为谷」「式，法也」「忒，更也」「极，栋也」「朴，木素也」「制，裁也」，见第二、九节。<br />
+〔四〕内证：参本书第十六章、第二十章、第二十二章、第二十四章、第二十五章、第二十六章、第二十七章、第三十八章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

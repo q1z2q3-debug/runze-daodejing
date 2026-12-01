@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十二章｜曲则全</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch21.html" data-next="ch23.html"><h1 id="第二十二章曲则全">第二十二章｜曲则全</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第二章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+曲则全，枉则直，洼则盈，
+</p>
+<p align="center">
+敝则新，少则得，多则惑。
+</p>
+<p align="center">
+是以圣人抱一为天下式。
+</p>
+<p align="center">
+不自见，故明；不自是，故彰；
+</p>
+<p align="center">
+不自伐，故有功；不自矜，故长。
+</p>
+<p align="center">
+夫唯不争，故天下莫能与之争。
+</p>
+<p align="center">
+古之所谓「曲则全」者，岂虚言哉！
+</p>
+<p align="center">
+诚全而归之。
+</p>
+<hr />
+<h2 id="本章导读-21">本章导读</h2>
+<p>前三章是一条向内的路：三十八章看见坡，二十章选择不跟着滑，二十一章认清那个「母」是什么。这一章再往外一步——<strong>这样的人，在人人相争的世道里怎么站。</strong></p>
+<p>六句开篇全是「相反相成」：曲则全，枉则直，洼则盈，敝则新，少则得，多则惑。读快了像是处世口诀，读慢了会看见底下有一句更硬的话：<strong>这六句不是六条策略，是同一条规律的六个截面。</strong></p>
+<p>全章最容易被读坏的地方在末尾四个字：「诚全而归之」。它常被读成「委曲求全，最后得利」。真意恰好相反——<strong>归不是得，归是回家。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>曲全、枉直、洼盈、敝新、少得多惑，六句是同一条规律的六个截面；抱一、四不，故不争而莫能与之争。</p>
+<h2 id="本章原文-21">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+曲则全，枉则直，洼则盈，敝则新，少则得，多则惑。是以圣人抱一为天下式。不自见，故明；不自是，故彰；不自伐，故有功；不自矜，故长。夫唯不争，故天下莫能与之争。古之所谓「曲则全」者，岂虚言哉！诚全而归之。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「曲」，《说文》「象器曲受物之形」，本义是器物弯而能受，非委屈迎合。「枉」，《说文》「衺曲也」，木不直之谓；枉则直，屈而后伸。「洼」，《说文》「深池也」，低凹聚水处。「敝」，破旧，与「新」相对。「式」，《说文》「法也」，法式、准则。「抱一」，见第十章「载营魄抱一」，彼言身，此言法。「古之所谓」四字，是老子自标引述，明此句为先秦旧谚，非其自创。帛书甲、乙本此章字句大体一致，语序略有参差，义不相违。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>曲则全，枉则直，洼则盈，敝则新，少则得，多则惑——六句不是六条策略，是同一条规律的六个截面。</td></tr>
+<tr class="even"><td>用</td><td>圣人抱一为天下式：不自见故明，不自是故彰，不自伐故有功，不自矜故长。</td></tr>
+<tr class="odd"><td>落</td><td>夫唯不争，故天下莫能与之争；诚全而归之。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：归不是得，归是回家。</p>
+<h2 id="核心词">核心词｜8 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>曲</strong></td><td>弯</td><td>曲则全</td></tr>
+<tr class="even"><td><strong>全</strong></td><td>保全</td><td>非委曲求全</td></tr>
+<tr class="odd"><td><strong>枉</strong></td><td>屈</td><td>枉则直</td></tr>
+<tr class="even"><td><strong>洼</strong></td><td>低洼</td><td>洼则盈</td></tr>
+<tr class="odd"><td><strong>敝</strong></td><td>破旧</td><td>敝则新</td></tr>
+<tr class="even"><td><strong>抱一</strong></td><td>守其一处</td><td>为天下式</td></tr>
+<tr class="odd"><td><strong>惑</strong></td><td>迷乱</td><td>多则惑</td></tr>
+<tr class="even"><td><strong>归</strong></td><td>回家</td><td>诚全而归之，非得利</td></tr>
+</tbody></table></div>
+<h2 id="一六句一条从形到量再到心的路">一、六句：一条从形到量再到心的路</h2>
+<p>先看六个字的本相。这一组字极准，几乎一字一象。</p>
+<p><strong>「曲」</strong>，《说文》「象器曲受物之形」——本义是器物弯出一个能受物的弧度。所以「曲」不是委屈自己迎合别人，是<strong>能受</strong>。直的木板接不住东西，曲的木槽才盛得住水。</p>
+<p><strong>「枉」</strong>，《说文》「衺曲也」，说的是木不直。与「曲」不同：曲是就形说，讲能受；枉是就木说，讲不直。不直不是坏了，不直才有伸直的可能——「枉则直」就是屈而后伸。</p>
+<p><strong>「洼」</strong>，《说文》「深池也」，低凹聚水处。水不往高处流，这是物理，不是道德。</p>
+<p><strong>「敝」</strong>，破旧，与「新」相对。旧到不能再旧，才轮到它更新。</p>
+<p><strong>「少」「多」</strong>，这两个字放在最后，是这条路的转折点——前四句都在讲<strong>形</strong>（曲直、盈虚、新旧），后两句忽然转到<strong>量</strong>（少多）。</p>
+<p>这个次序不是随手排的。<strong>形的屈伸，讲的是姿态；量的多少，讲的是心里的账。</strong> 姿态能屈，账目肯少，一路下来，人才空得出来。</p>
+<p>而「多则惑」的「多」，对应的是上一章那个「有馀」：很多礼乐学识、很多是非标准、很多自我标榜。<strong>手里尺子越多，越不知道哪把量得准。</strong></p>
+<hr />
+<p><strong>本章的时代底色：一句古谚与一种士风</strong></p>
+<p>先看一件常被忽略的事：末句「古之所谓『曲则全』者」——<strong>老子自己标了出处。</strong></p>
+<p>这六句不是他的发明，是一句老话，他只是把它摊开、讲透、给出理由。全书这样自标引述的地方极少，此处是一次。</p>
+<p>那么当时为什么需要这句老话？因为春秋士风恰好相反：<strong>尚显、尚争、尚直。</strong> 谁能被看见，谁就有位；话说得硬，立场站得直，姿态摆得高，便是「有骨气」。</p>
+<p>礼制异化之后，德行又成了可展演的资本（详见第二十四章）。在这种风气里，「曲」被当成软弱，「洼」被当成没出息。</p>
+<p>老子偏说曲能全、枉能直、洼能盈、敝能新。<strong>这不是劝人示弱，是说形状与容量之间的关系：直木板接不住水，曲木槽才盛得住。</strong> 他把「曲」从姿态的词，改成了容器的词。</p>
+<p>至于「一」：春秋人讲「一」，多指政令统一、心志专一，是政治与德性的词。老子把这个字收回到心里——<strong>抱一，不是统一别人，是不让自己裂开。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="22" data-stem="ch22-qu-mu-cao">
+<svg viewBox="0 0 380 722" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="曲不是委屈迎合，是弯出一个能受的弧度" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="722" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 二 章 · 曲 则 全</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只曲木槽</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">曲，象器曲受物之形。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">「曲」的本义是器物弯而能受：不是委屈自己去迎合别人。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">直木板接不住东西，曲木槽才盛得住水。</text>
+<rect x="26" y="150" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="64" y="214" width="200" height="13" fill="#E7DCC4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="64" y1="214" x2="264" y2="214" stroke="#2F2A24" stroke-width="2.0"/>
+<line x1="126" y1="166" x2="126" y2="212" stroke="#AFCBC0" stroke-width="2.4"/>
+<ellipse cx="126" cy="213" rx="4" ry="1.8" fill="#CFE0D6" stroke="none"/>
+<line x1="152" y1="166" x2="152" y2="212" stroke="#AFCBC0" stroke-width="2.4"/>
+<ellipse cx="152" cy="213" rx="4" ry="1.8" fill="#CFE0D6" stroke="none"/>
+<line x1="178" y1="166" x2="178" y2="212" stroke="#AFCBC0" stroke-width="2.4"/>
+<ellipse cx="178" cy="213" rx="4" ry="1.8" fill="#CFE0D6" stroke="none"/>
+<path d="M66,220 q-14,6 -22,18" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 2"/>
+<path d="M262,220 q14,6 22,18" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 2"/>
+<ellipse cx="42" cy="244" rx="2.2" ry="2.8" fill="#CFE0D6" stroke="none"/>
+<ellipse cx="48" cy="254" rx="2.2" ry="2.8" fill="#CFE0D6" stroke="none"/>
+<ellipse cx="284" cy="244" rx="2.2" ry="2.8" fill="#CFE0D6" stroke="none"/>
+<ellipse cx="290" cy="254" rx="2.2" ry="2.8" fill="#CFE0D6" stroke="none"/>
+<text x="190" y="274" font-size="4.2" fill="#A2503B" text-anchor="middle">水落上去，两头走光：形不受，就什么都留不住。</text>
+<text x="24" y="315" font-size="5.0" fill="#A2503B">一、直板：接不住，水从两头走了</text>
+<rect x="26" y="328" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="64" y="368" width="252" height="72" fill="#E7DCC4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M120,368 Q190,464 260,368" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.3"/>
+<polygon points="143.8,395.1 148.0,398.7 152.2,402.0 156.4,404.9 160.6,407.5 164.8,409.8 169.0,411.7 173.2,413.2 177.4,414.4 181.6,415.3 185.8,415.8 190.0,416.0 194.2,415.8 198.4,415.3 202.6,414.4 206.8,413.2 211.0,411.7 215.2,409.8 219.4,407.5 223.6,404.9 227.8,402.0 232.0,398.7 236.2,395.1" fill="#E9F0E6" stroke="none"/>
+<line x1="143.8" y1="394" x2="236.2" y2="394" stroke="#8FAA9A" stroke-width="1.0"/>
+<line x1="78" y1="380" x2="84" y2="380" stroke="#C9B79A" stroke-width="0.6"/>
+<line x1="90" y1="380" x2="96" y2="380" stroke="#C9B79A" stroke-width="0.6"/>
+<line x1="286" y1="380" x2="292" y2="380" stroke="#C9B79A" stroke-width="0.6"/>
+<line x1="298" y1="380" x2="304" y2="380" stroke="#C9B79A" stroke-width="0.6"/>
+<line x1="176" y1="334" x2="176" y2="390" stroke="#AFCBC0" stroke-width="2.4"/>
+<line x1="190" y1="334" x2="190" y2="390" stroke="#AFCBC0" stroke-width="2.4"/>
+<text x="206" y="350" font-size="3.9" fill="#6E6459">还是那道水</text>
+<text x="190" y="458" font-size="4.2" fill="#4A5C55" text-anchor="middle">水停在槽里，不再走：弯出来的那道槽，就是能受的地方。</text>
+<text x="190" y="476" font-size="3.9" fill="#8A7C69" text-anchor="middle">「洼则盈」也是同一件事：低处才聚得住——水不往高处流，这是物理。</text>
+<text x="24" y="521" font-size="5.0" fill="#4A5C55">二、曲槽：能受，水就留在里头</text>
+<text x="24" y="538" font-size="4.9" fill="#2F2A24">六句不是六条策略，是同一条规律的六个截面：想要的「全」，不在争里，在形里。</text>
+<text x="24" y="554" font-size="4.9" fill="#2F2A24">当作策略，就会「先装低、后收利」；当作规律，只管把形做对，全自己到。</text>
+<text x="24" y="572" font-size="4.9" fill="#4A5C55">老子把「曲」从姿态的词，改成了容器的词。</text>
+<line x1="24" y1="588" x2="338" y2="588" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="596" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="612" font-size="5.2" fill="#2F2A24" text-anchor="middle">曲不是委屈，是器形能受。</text>
+<text x="190" y="624" font-size="4.5" fill="#4A5C55" text-anchor="middle">六句是规律，不是策略：差别只在，你是拿曲换全，还是在曲里等全。</text>
+<line x1="20" y1="650" x2="360" y2="650" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="664" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">曲不是委屈，是器形能受。</text>
+<text x="20" y="696" font-size="8.4" fill="#2F2A24">六句是规律，不是策略：差别只在，你是拿曲换全，还是在曲里等全。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、六句：一条从形到量再到心的路」</i><b>一只曲木槽</b>读图一句：曲不是委屈，是器形能受。</figcaption>
+</figure>
+<h2 id="二这六句是规律不是策略">二、这六句是规律，不是策略</h2>
+<p>必须先把性质说清：这六句是大道运化的自然理则，不是权谋术。</p>
+<p>区别在哪？</p>
+<p>若当作策略，那么「曲」是为了「全」，「洼」是为了「盈」——<strong>先装低，后收利</strong>。这样读，六句就成了一部处世厚黑学，而且必然读出一个精明的算计者。</p>
+<p>若当作规律，那么它说的是：<strong>事物本来的走法就是这样。</strong> 弯的能受，所以能全；低的能聚，所以能盈。你想要「全」，不必去争全，去把「曲」做到；你想要「盈」，不必去抢盈，去把「洼」做到底。</p>
+<p>两句的差别落在动机上：一个是拿「曲」换「全」，一个是在「曲」里，「全」自己到了。<strong>前者盯着结果，后者只管位置。</strong></p>
+<hr />
+<h2 id="三圣人抱一为天下式">三、圣人抱一为天下式</h2>
+<p>六句讲完，笔锋一转，落到人身上：圣人怎么做。</p>
+<p>「一」，是道落实下来的统一运化之理，是万物未分化、无对立之前的本态。<br />
+「式」，《说文》「法也」——法式、准则。</p>
+<p>圣人不抓取五花八门的善恶条目、礼乐规范作为准则，守住这个唯一的本源，作为天下效法的范式。儒家以仁义礼乐为天下式；圣人以抱一为天下式。这是两条路线的分界。</p>
+<p>「抱一」这个词在本书出现过一次，第十章「载营魄抱一」——那一处讲的是身：魂与魄不分成两截。这一处讲的是法：<strong>不把自己分成好几套标准。</strong></p>
+<p>两处合看，一在内，一在外，说的是同一件事：<strong>不裂。</strong> 身不裂，则神全；法不裂，则不摇摆。</p>
+<p>再补一句：老子说「抱」，不说「守」。守是防它跑掉，抱是它就贴在你身上——<strong>一不是你要看住的东西，是你本来就揣着的东西。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="22" data-stem="ch22b-bao-yi-yu-wu-pai">
+<svg viewBox="0 0 380 804" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抱一：不是统一别人，是不让自己裂开" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="804" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 二 章 · 抱 一</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">抱一与五牌</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以圣人抱一为天下式。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">「抱」不是「守」：守是防它跑掉，抱是它就贴在你身上。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">儒者以仁义礼乐为天下式，圣人以抱一为天下式。</text>
+<rect x="26" y="150" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="150" cy="192" r="7" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="150" y1="199" x2="150" y2="258" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="150" y1="258" x2="138" y2="288" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="150" y1="258" x2="162" y2="288" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M141,206 Q130,226 141,240" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M159,206 Q170,226 159,240" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="143" y="208" width="14" height="34" fill="#F2EADA" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="150" y="230" font-size="5.2" fill="#A2503B" text-anchor="middle">一</text>
+<circle cx="141" cy="240" r="2.6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="159" cy="240" r="2.6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="184" y="216" font-size="3.9" fill="#4A5C55">一根木简，贴胸揣着</text>
+<text x="184" y="230" font-size="3.9" fill="#6E6459">身上不挂别的</text>
+<text x="184" y="244" font-size="3.9" fill="#6E6459">不必看住它</text>
+<line x1="182" y1="222" x2="162" y2="224" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="190" y="308" font-size="4.0" fill="#6E6459" text-anchor="middle">揣着的东西本来就贴着：一不是要看住的东西，是本来就有的。</text>
+<text x="24" y="339" font-size="5.0" fill="#4A5C55">一、抱一：一根简贴胸，身上不挂别的</text>
+<rect x="26" y="352" width="328" height="238" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="180" cy="422" r="7" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M180,429 L176,442 L184,454 L176,466 L183,478 L179,488" fill="none" stroke="#2F2A24" stroke-width="1.2" stroke-dasharray="3 2"/>
+<line x1="178" y1="448" x2="164" y2="462" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="182" y1="450" x2="196" y2="464" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="179" y1="488" x2="166" y2="506" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="179" y1="488" x2="192" y2="506" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="58" y="450" width="34" height="22" fill="#F2EADA" stroke="#A2503B" stroke-width="0.9"/>
+<text x="75" y="466" font-size="4.6" fill="#A2503B" text-anchor="middle">仁</text>
+<line x1="92" y1="461" x2="164" y2="462" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="58" y="496" width="34" height="22" fill="#F2EADA" stroke="#A2503B" stroke-width="0.9"/>
+<text x="75" y="512" font-size="4.6" fill="#A2503B" text-anchor="middle">义</text>
+<line x1="92" y1="507" x2="166" y2="506" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="288" y="450" width="34" height="22" fill="#F2EADA" stroke="#A2503B" stroke-width="0.9"/>
+<text x="305" y="466" font-size="4.6" fill="#A2503B" text-anchor="middle">礼</text>
+<line x1="288" y1="461" x2="196" y2="464" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="288" y="496" width="34" height="22" fill="#F2EADA" stroke="#A2503B" stroke-width="0.9"/>
+<text x="305" y="512" font-size="4.6" fill="#A2503B" text-anchor="middle">智</text>
+<line x1="288" y1="507" x2="192" y2="506" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="163" y="364" width="34" height="22" fill="#F2EADA" stroke="#A2503B" stroke-width="0.9"/>
+<text x="180" y="380" font-size="4.6" fill="#A2503B" text-anchor="middle">信</text>
+<line x1="180" y1="386" x2="180" y2="415" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="72" y="378" font-size="3.6" fill="#8A7C69">名分压着头</text>
+<text x="190" y="542" font-size="4.1" fill="#A2503B" text-anchor="middle">五套标准一齐拽：不是我不够好，是我把自己分成了几套</text>
+<text x="190" y="568" font-size="4.0" fill="#6E6459" text-anchor="middle">「自见、自是、自伐、自矜」——每一个都是把「我」举起来</text>
+<text x="24" y="603" font-size="5.0" fill="#A2503B">二、五牌：五套标准各拽一边，人就裂成几截</text>
+<text x="24" y="620" font-size="4.9" fill="#2F2A24">第十章「载营魄抱一」讲身：魂与魄不分成两截；此处讲法：不把自己分成好几套标准。</text>
+<text x="24" y="636" font-size="4.9" fill="#2F2A24">一在内，一在外，说的是同一件事：不裂。身不裂，则神全；法不裂，则不摇摆。</text>
+<text x="24" y="654" font-size="4.9" fill="#4A5C55">儒者教你把举起来的手放低，老子问你为什么非要举。</text>
+<line x1="24" y1="670" x2="338" y2="670" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="678" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="694" font-size="5.2" fill="#2F2A24" text-anchor="middle">是以圣人抱一为天下式。</text>
+<text x="190" y="706" font-size="4.7" fill="#4A5C55" text-anchor="middle">式只有一条：不是把自己分成好几套标准。</text>
+<line x1="20" y1="732" x2="360" y2="732" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="746" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="762" font-size="8.4" fill="#2F2A24">是以圣人抱一为天下式。</text>
+<text x="20" y="778" font-size="8.4" fill="#2F2A24">式只有一条：不是把自己分成好几套标准。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、圣人抱一为天下式」</i><b>抱一与五牌</b>读图一句：是以圣人抱一为天下式。</figcaption>
+</figure>
+<h2 id="四不自见故明不自是故彰不自伐故有功不自矜故长">四、不自见，故明；不自是，故彰；不自伐，故有功；不自矜，故长</h2>
+<p>四句一组，一句一个病，一句一个药。</p>
+<ul>
+<li><strong>不自见，故明</strong>：不刻意显露自己，才真能照见；一味要显高明，目光先被自己挡住了。</li>
+<li><strong>不自是，故彰</strong>：不执着认定自己才对，道理本身才显出来；一固执，是非之争就盖住了真相。</li>
+<li><strong>不自伐，故有功</strong>：不夸耀功劳，功业才真实成立；一夸，功就成了博名的资本。</li>
+<li><strong>不自矜，故长</strong>：不恃才傲物，德行才能长久。</li>
+</ul>
+<p>这里有一处必须点明：<strong>这四句，第二十四章有一面镜子。</strong></p>
+<p>第二十四章说「自见者不明，自是者不彰，自伐者无功，自矜者不长」——同样的四个词，反过来再说一遍。</p>
+<p>老子很少这样。同一件事，正说一遍、反说一遍，说明他认为这件事值得两头堵：<strong>顺着说给你听，怕你听成姿态；倒过来说给你听，怕你听成修养。</strong> 两头都不落在「我要谦虚」上，落在这四个动作本身：<strong>见、是、伐、矜，每一个都是把「我」举起来。</strong></p>
+<p>春秋之世，「昭昭」正是这四个动作的合成：把自己的善、自己的正确、自己的功劳，摆到明处给人看。老子不劝人把这些收小一点，他劝人<strong>先看清这是个举的动作</strong>。</p>
+<hr />
+<h2 id="五夫唯不争故天下莫能与之争">五、夫唯不争，故天下莫能与之争</h2>
+<p>「不争」这三个字，最容易被读成软弱退让。要分三层看。</p>
+<p><strong>第一层，不争同一件物。</strong> 名分、功劳、位子，这些是可分的，争才有意义。</p>
+<p><strong>第二层，不争同一把尺。</strong> 世俗之争，多半不是争物，是争谁那把尺算数——谁定的善恶对，谁评的君子准。这一层，圣人不进场。</p>
+<p><strong>第三层，不在争的场地里。</strong> 前两层还是「争什么」的问题，第三层是「在不在场」的问题。人不在场上，谁也没法跟他争。</p>
+<p>所以「天下莫能与之争」不是说没人争得过他，是<strong>没有可争的对家</strong>——他不在那个赛道上。</p>
+<p>一句分辨：不争不是让，是换了个地方站。</p>
+<hr />
+<h2 id="六诚全而归之">六、诚全而归之</h2>
+<p>末句是全章的收口，也最容易被读歪。</p>
+<p>「古之所谓『曲则全』者，岂虚言哉」——老子在这里明标「古之所谓」，承认这句是先秦旧谚，不是他自创。这在全书里是少见的一处引用标记：<strong>他不掠古人之美，把一句老话接过来，装进自己的道论里。</strong></p>
+<p>「诚全而归之」——真正地全，而且归到它那里去。</p>
+<p>「归」这个字，本书在第十六章解过：「各复归其根」。归是回家，不是到达一个新地方。归和至不同：<strong>至是走到，归是回去。</strong></p>
+<p>所以「全而归之」不是「委曲之后终于得到了」，是<strong>完整地回到了本处</strong>。得到的是外面的东西，归回的是自己的位置。</p>
+<p>这一句的分量在这里：全，不是把失去的都拿回来，是<strong>不再被割裂</strong>——不被纷争割裂，不被自我割裂，不被名相割裂。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="22" data-stem="ch22c-pao-dao-yu-jia">
+<svg viewBox="0 0 380 774" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不争不是让，是换了个地方站；归不是得，是回家" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="774" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 二 章 · 不 争</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">跑道与家</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">夫唯不争，故天下莫能与之争……诚全而归之。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">不争同一件物，不争同一把尺，不进那个场。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">人不在场上，谁也没法跟他争。</text>
+<rect x="26" y="150" width="328" height="192" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="52" y1="272" x2="328" y2="272" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="52" y1="306" x2="328" y2="306" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="70" y1="280" x2="78" y2="280" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="70" y1="298" x2="78" y2="298" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="114" y1="280" x2="122" y2="280" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="114" y1="298" x2="122" y2="298" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="158" y1="280" x2="166" y2="280" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="158" y1="298" x2="166" y2="298" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="202" y1="280" x2="210" y2="280" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="202" y1="298" x2="210" y2="298" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="246" y1="280" x2="254" y2="280" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="246" y1="298" x2="254" y2="298" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="290" y1="280" x2="298" y2="280" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="290" y1="298" x2="298" y2="298" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M183,286 L197,286 L201,306 L179,306 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="190" cy="283" r="2.4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="190" y1="283" x2="186" y2="279" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="190" y1="283" x2="194" y2="279" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="110" cy="254" r="4.0" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M110,258 L115,286" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="115" y1="286" x2="106" y2="308" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="115" y1="286" x2="116" y2="308" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M113,268 L170,282" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="270" cy="254" r="4.0" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M270,258 L265,286" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="265" y1="286" x2="266" y2="308" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="265" y1="286" x2="276" y2="308" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M267,268 L210,282" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M160,234 L344,234 L344,248 L160,248 Z" fill="#E4D8BF" stroke="none"/>
+<line x1="160" y1="234" x2="344" y2="234" stroke="#8A7C69" stroke-width="1.0"/>
+<line x1="160" y1="234" x2="160" y2="248" stroke="#8A7C69" stroke-width="0.8"/>
+<line x1="188" y1="244" x2="194" y2="238" stroke="#C9B79A" stroke-width="0.6"/>
+<line x1="232" y1="244" x2="238" y2="238" stroke="#C9B79A" stroke-width="0.6"/>
+<line x1="276" y1="244" x2="282" y2="238" stroke="#C9B79A" stroke-width="0.6"/>
+<line x1="320" y1="244" x2="326" y2="238" stroke="#C9B79A" stroke-width="0.6"/>
+<circle cx="304" cy="222" r="4.0" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M304,226 L302,232" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="302" y1="232" x2="297" y2="234" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="302" y1="232" x2="307" y2="234" stroke="#4A5C55" stroke-width="1.0"/>
+<text x="292" y="210" font-size="3.9" fill="#4A5C55" text-anchor="middle">他不在跑道上</text>
+<text x="190" y="326" font-size="3.9" fill="#6E6459" text-anchor="middle">一条跑道，一只袋：两个在争，那个站在埂上。</text>
+<text x="24" y="355" font-size="5.0" fill="#A2503B">一、跑道：争物、争尺，还是不在场</text>
+<rect x="26" y="368" width="328" height="192" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="52" y1="440" x2="248" y2="440" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="52" y1="474" x2="248" y2="474" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M171,450 L185,450 L189,470 L167,470 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="178" cy="447" r="2.4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="178" y1="447" x2="174" y2="443" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="178" y1="447" x2="182" y2="443" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="100" y="496" font-size="3.9" fill="#8A7C69" text-anchor="middle">跑道空着，袋还在原处</text>
+<path d="M278,420 L312,396 L346,420" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="286" y="420" width="52" height="46" fill="#F2EADA" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="300" y="430" width="20" height="36" fill="#F6E9C9" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M320,430 L334,434 L334,468 L322,464" fill="#EFE6D4" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="300" y1="466" x2="322" y2="466" stroke="#A2503B" stroke-width="1.4"/>
+<text x="312" y="390" font-size="5.2" fill="#A2503B" text-anchor="middle">家</text>
+<text x="330" y="482" font-size="3.6" fill="#6E6459" text-anchor="middle">门开着</text>
+<path d="M246,492 L298,468" fill="none" stroke="#DCCBB0" stroke-width="2.2"/>
+<circle cx="270" cy="476" r="3.6" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M270,480 L272,490" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="272" y1="490" x2="268" y2="500" stroke="#4A5C55" stroke-width="1.0"/>
+<line x1="272" y1="490" x2="276" y2="500" stroke="#4A5C55" stroke-width="1.0"/>
+<text x="72" y="520" font-size="3.9" fill="#6E6459">争到最后的人，得的多，回不去；不争的人，回得去。</text>
+<text x="72" y="538" font-size="3.9" fill="#4A5C55">「归」不是「至」：至是走到，归是回去。</text>
+<text x="24" y="573" font-size="5.0" fill="#4A5C55">二、回家：全而归之，是回到本处</text>
+<text x="24" y="590" font-size="4.9" fill="#2F2A24">不争的三层：不争同一件物，不争同一把尺，不在争的场地里。</text>
+<text x="24" y="606" font-size="4.9" fill="#2F2A24">「天下莫能与之争」不是没人争得过他，是没有可争的对家——他不在那条赛道上。</text>
+<text x="24" y="624" font-size="4.9" fill="#4A5C55">「诚全而归之」不是委曲之后终于得到，是完整地回到了本处。</text>
+<line x1="24" y1="640" x2="338" y2="640" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="648" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="664" font-size="5.2" fill="#2F2A24" text-anchor="middle">不争不是让，是换了个地方站。</text>
+<text x="190" y="676" font-size="4.7" fill="#4A5C55" text-anchor="middle">争到最后的人得的多，回不去；不争的人回得去。</text>
+<line x1="20" y1="702" x2="360" y2="702" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="716" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="732" font-size="8.4" fill="#2F2A24">不争不是让，是换了个地方站。</text>
+<text x="20" y="748" font-size="8.4" fill="#2F2A24">争到最后的人得的多，回不去；不争的人回得去。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「六、诚全而归之」</i><b>跑道与家</b>读图一句：不争不是让，是换了个地方站。</figcaption>
+</figure>
+<h2 id="七与第三十八二十二十一章的闭环">七、与第三十八、二十、二十一章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所行</th>
+<th>人格对应</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>抱一，无分别、无争</td>
+<td>惟道是从</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>行曲、枉、洼、敝、少</td>
+<td>不自见、不自是</td>
+</tr>
+<tr class="odd">
+<td>仁义</td>
+<td>立是非，劝谦逊</td>
+<td>以礼自抑</td>
+</tr>
+<tr class="even">
+<td>礼</td>
+<td>竞显、伐功、昭昭察察</td>
+<td>自见、自伐、自矜</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章讲选择：不随世俗的次生价值走。<br />
+第二十一章讲依据：那个母体真实、有精、有信。<br />
+本章讲<strong>法则</strong>：这样的人落地怎么站——守曲、守洼、抱一、不争。</p>
+<p>三章连起来，是一条完整的落地路径：<strong>看见坡 → 选择不滑 → 认清母体 → 找到站法。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>众人</td>
+<td>尚显尚争，直着来，争一个「我没让步」</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>以礼让节制争心，在名分里求一个「恰当」</td>
+</tr>
+<tr class="odd">
+<td>体道</td>
+<td>抱一者</td>
+<td>不争同一件物、同一把尺、同一块场地</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="八儒道校准-1">八、儒道校准</h2>
+<p><strong>一、孔子同样反对自伐矜夸。</strong> 《论语·公冶长》记颜渊语「愿无伐善，无施劳」——不夸自己的长处，不夸自己的劳苦。这是在 人伦教化层面，用礼约束自我炫耀，维护社群秩序，属于治流。</p>
+<p><strong>二、老子的落脚点更深。</strong> 炫耀与争夺的根源，是人心把自我、把后天的德行标准当成了主体。儒家约束这个行为；老子直接拆掉这个向外自证的动机。</p>
+<p><strong>三、最容易混淆的地方</strong>：两家看起来都讲谦下不争。差别在依托——儒家谦下，依托仁义礼；老子不争，依托抱一。</p>
+<p>一句收束：<strong>一个教你把举起来的手放低，一个问你为什么非要举。</strong></p>
+<hr />
+<h2 id="九避坑要点">九、避坑要点</h2>
+<ol type="1">
+<li><strong>读成处世厚黑：先装低，后收利。</strong> 六句是规律，不是策略；差别只在动机。</li>
+<li><strong>把「曲」读成委屈自己、讨好别人。</strong> 曲是器形能受，是容量，不是低姿态。</li>
+<li><strong>把「不争」读成软弱、回避冲突。</strong> 不争是不进场，不是不敢下场。</li>
+<li><strong>把「抱一」读成守住一个念头。</strong> 一不是念头，是不裂：身不裂，法不裂。</li>
+<li><strong>把「诚全而归之」读成终于得利。</strong> 归是回家，不是到达。</li>
+<li><strong>把四句「不自」做成新的自我要求。</strong> 一边念「我要不夸自己」，一边已经在夸——那还是昭昭。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+六句不是六条策略，是同一条规律的六个截面。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+归不是得，是回家。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+夫唯不争，故莫能与之争。</p>
+</blockquote>
+<h2 id="十本章结语-1">十、本章结语</h2>
+<p>这一章的好处，在于它把「低」写得极有底气。</p>
+<p>世俗看「曲、枉、洼、敝、少」这五个字，都是吃亏。老子一个一个接过来，说它们才是能通的那条路。<strong>他不是劝人吃亏，是告诉人：这五个字不是亏，是形状。</strong></p>
+<p>而全章真正的落点，不在「莫能与之争」这一句漂亮话上，在最后那个「归」字。</p>
+<p>争到最后的人，得的多，回不去；<strong>不争的人，回得去。</strong></p>
+<p>一句收束：<strong>曲者能受，洼者能聚，少者能得——全不是争来的，是归来的。</strong></p>
+<hr />
+<h2 id="本章金句-21">本章金句</h2>
+<blockquote>
+<p>曲不是委屈，是器形能受。</p>
+<p>六句是规律，不是策略：差别只在，你是拿曲换全，还是在曲里等全。</p>
+<p>不争不是让，是换了个地方站。</p>
+<p>一个教你把举起来的手放低，一个问你为什么非要举。</p>
+<p>争到最后的人得的多，回不去；不争的人回得去。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>六句不是六条策略，是同一条规律的六个截面。</td></tr>
+<tr class="even"><td>行</td><td>今天先弯一次，别先争直。</td></tr>
+<tr class="odd"><td>归</td><td>归不是得，是回家。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-21">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十二章｜深度定稿完整版（史料锚定·体系贯通版）</p>
+<p>王弼通行原文：</p>
+<p>曲则全，枉则直，洼则盈，敝则新，少则得，多则惑。</p>
+<p>是以圣人抱一为天下式。</p>
+<p>不自见，故明；不自是，故彰；不自伐，故有功；不自矜，故长。</p>
+<p>夫唯不争，故天下莫能与之争。</p>
+<p>古之所谓“曲则全”者，岂虚言哉！诚全而归之。</p>
+<p>版本说明：帛书本字句大体一致，语序略有微调。承接前文：38章秩序滑落金字塔、20章两种心性抉择、21章对道与孔德的体证描摹，沿用史料引用、儒道对照的统一框架。</p>
+<p><strong>一、本章定位</strong></p>
+<p>21章讲孔德的本源依据：大德唯道是从，道是恍惚有精、有信的万物母本；</p>
+<p>本章落地到孔德的实践法则，是体道者处世的行为范式。</p>
+<p>38章已经说明：礼的时代，人习惯于向外彰显、自我证明、竞逐是非、争求名誉；20章写俗人昭昭察察、熙熙追逐；21章确立道是一切的根源。</p>
+<p>本章回答：一个“惟道是从”、贵食母的人，在礼崩乐坏、人人相争的春秋社会里，该如何立身行事？</p>
+<p>老子提出一套反向的逻辑：不顺着世俗向外彰显、争夺、自证的路径走，以“抱一”为核心，守曲、守洼、守敝，放下自我的彰显，契合大道的运化。</p>
+<p>儒家的修身，是主动修善、明是非、立君子之形象，以德行感化世人；老子这里的圣人之修，是收敛自我、不主动立标，以一为范式，自然成全。</p>
+<p><strong>二、本章依托的社会背景（原文引述+史料支撑）</strong></p>
+<ol type="1">
+<li>春秋士风：尚显、尚争、自矜伐功</li>
+</ol>
+<p>春秋晚期，王纲解纽，诸侯争霸、卿大夫争权，游士奔走游说，风气以立功、立言、自显为贵。</p>
+<p>《左传》大量记载卿大夫夸耀功绩、争赏、争名分；游士以辩才、谋略求功名，习惯于“自见、自是、自伐、自矜”。</p>
+<p>《论语》中孔子也感慨当时好名、好胜之风，所以劝诫“无伐善，无施劳”，可见“自伐矜功”是时代普遍的弊病。</p>
+<p>儒家的方案：以礼约束，教人克制、谦逊，在人伦框架之内收敛争心；老子的思路更底层：不是在竞争体系里学会克制，而是跳出这套“向外证明自我”的游戏，依从大道本然的规律。</p>
+<ol start="2" type="1">
+<li>礼制异化之后，德行变成自我标榜的工具</li>
+</ol>
+<p>结合前面的背景：礼原本主忠信，春秋晚期礼变成外在仪容、身份表演。很多人修习礼乐、标榜仁义，目的是向外展示自己的善、自己的高明，也就是20章所说的“昭昭”。</p>
+<p>“自见”，刻意显露自己；“自是”，认定自己正确；“自伐”，夸耀功劳；“自矜”，恃才傲物。这些，恰恰是“昭昭察察”发展到极致的表现。</p>
+<p>老子本章的全部戒条，直接对治这一类教化衍生出来的伪饰：人借着修德、学礼，来凸显自我。</p>
+<ol start="3" type="1">
+<li>“一”的思想史内涵：从天道统一，对抗多元纷争</li>
+</ol>
+<p>诸子百家各立宗旨，是非标准繁多，也就是20章“荒兮其未央哉”。人人各持一套道理，各以自己的学说为最高。</p>
+<p>老子提出“抱一”。“一”，就是道落实下来的统一运化之理，是万物没有分化、没有对立分别之前的本态。</p>
+<p>各家都持有“多”——多重标准、多种善恶、多种救世方案；圣人抱一，以本源的统一之理，作为天下的范式，不加入多元争辩。</p>
+<ol start="4" type="1">
+<li>当时流行的古谚：“曲则全”</li>
+</ol>
+<p>老子开篇引用古传俗语，“曲则全”并非老子自创，是上古流传的智慧。老子把这句老话，纳入自己的道论体系。</p>
+<p>可见在纷争的时代，已经有人体会到：一味刚直、争先，往往容易倾覆；委曲谦下，反而能够保全。但老子把它从单纯的避祸保身，上升到体道的根本原则。</p>
+<p><strong>三、逐句深度解读（锚定时代背景，厘清历代误读）</strong></p>
+<p>曲则全，枉则直，洼则盈，敝则新，少则得，多则惑</p>
+<p>这六句，是大道运化的自然理则，不是权谋术，不是教人刻意委屈、装柔弱换取好处。</p>
+<ul>
+<li><p>曲则全：能够委曲、不执持自我的直，方能保全；</p></li>
+<li><p>枉则直：懂得屈缩，才能够顺理伸展；</p></li>
+<li><p>洼则盈：低洼之处，水自然汇聚充盈；</p></li>
+<li><p>敝则新：不刻意求光鲜，守持旧朴，生机自会更新；</p></li>
+<li><p>少则得：抓持得少，反而能够有所收获；</p></li>
+<li><p>多则惑：追逐太多标准、太多名声、太多功业，内心必然迷乱。</p></li>
+</ul>
+<p>对照时代：世人想要“全、直、盈、新、多得”，方法是争先、彰显、积累、博取。老子指出路径相反：大道的规律，是收敛、居下、守朴、持少。</p>
+<p>这里的“多”，对应20章众人“皆有馀”：拥有很多礼乐学识、很多是非标准、很多自我标榜，最后反而迷惑。</p>
+<p>是以圣人抱一为天下式</p>
+<p>“一”，就是道的统一之体，未分化、无对立的本源。</p>
+<p>式，范式、准则。</p>
+<p>圣人不抓取五花八门的善恶条目、礼乐规范作为行事准则，守住这个唯一的本源，作为天下效法的范式。</p>
+<p>儒家以仁义礼乐为天下式；圣人以抱一为天下式。这是两条路线的分界。</p>
+<p>不自见，故明；不自是，故彰；不自伐，故有功；不自矜，故长</p>
+<ul>
+<li><p>不自见，故明：不刻意显露自己，才能够真正照见事物；刻意要展现自己高明，目光就会被自我遮蔽。</p></li>
+<li><p>不自是，故彰：不执着认定自己才是对的，道理本身才能够彰显；一旦固执己见，是非之争就会掩盖真相。</p></li>
+<li><p>不自伐，故有功：不去夸耀自己的功劳，功业才能够真实成立；一旦自我夸耀，功劳就变成博取名声的资本。</p></li>
+<li><p>不自矜，故长：不恃才傲物、高傲自居，德行才能够长久延续。</p></li>
+</ul>
+<p>这四句，直接对治春秋时代“昭昭”的弊病：世人总想把自己的善、自己的正确、自己的功劳展示出来。</p>
+<p>不是说人不能有明、有功、有德；而是不把这些东西当成自我的筹码向外展示。一旦用来自我彰显，就落入次生代偿的浮华层。</p>
+<p>夫唯不争，故天下莫能与之争</p>
+<p>这里的不争，不是软弱退让、回避所有冲突。</p>
+<p>世俗的争，是在一套价值框架里面争夺：争夺名分、争夺是非胜负、争夺功劳、争夺君子之名。</p>
+<p>圣人跳出这套竞争框架，不参与这个游戏。既然他不在这个赛道里索取，自然没有人可以和他争夺他所追求的东西。</p>
+<p>儒家的不争，是在礼乐秩序之内，守礼谦让；老子的不争，是不认同这套竞争评价体系本身。</p>
+<p>古之所谓“曲则全”者，岂虚言哉！诚全而归之。</p>
+<p>老子收束：古人说的委曲保全，不是空话。</p>
+<p>真正的保全，不是靠计谋、隐忍来换取利益，而是当人依从这个理则，自然回归大道，得到本源层面的成全。</p>
+<p>成全，不是世俗意义上的得利、取胜，是生命不被纷争、自我、名相割裂，归于完整。</p>
+<p><strong>四、全书闭环（和38、20、21章严格联动）</strong></p>
+<p>文明滑落层级：</p>
+<ol type="1">
+<li><p>道：恍惚，抱一，无分别，无争</p></li>
+<li><p>孔德：惟道是从，行曲、洼、敝、少，不自见、不争</p></li>
+<li><p>仁义：建立是非，劝人谦逊，在秩序内约束争心</p></li>
+<li><p>礼：竞显、自矜、伐功、昭昭察察，争相表演德行</p></li>
+</ol>
+<p>人格对应：</p>
+<ul>
+<li><p>俗世众人：自见、自是、自伐、自矜，争相彰显，多则惑（熙熙、昭昭）</p></li>
+<li><p>儒者：以礼自抑，在人伦框架下克制争心，救流弊</p></li>
+<li><p>抱一圣人：守曲守洼，抱一不争，契合孔德，惟道是从</p></li>
+</ul>
+<p>20章：选择不跟随世俗价值；</p>
+<p>21章：认知道作为本源；</p>
+<p>本章：给出体道者落地的处世法则。</p>
+<p><strong>五、儒道立场校准（结合时代史实）</strong></p>
+<ol type="1">
+<li><p>孔子同样反对自伐、矜夸，《论语》“无伐善，无施劳”，是在人伦教化层面，用礼来约束自我炫耀，维护社群秩序，属于治流。</p></li>
+<li><p>老子的落脚点更深：炫耀、争夺的根源，是人心把自我、把后天的德行标准当成主体。儒家是约束这个行为；老子是直接拆掉这个向外自证的动机。</p></li>
+<li><p>二者容易混淆的地方：看起来都讲谦下不争。差别在于依托：</p></li>
+</ol>
+<p>儒家谦下，依托仁义礼；老子不争，依托抱一、依从大道。</p>
+<p><strong>六、总括</strong></p>
+<p>在春秋卿士游士竞相伐功显名、德行沦为标榜工具的时代，世人皆以彰显、争先、多取为追求；老子揭示大道反向的运化之理，提出圣人抱一为范式，放下自见、自是、自伐、自矜，不参与世俗的功名是非之争，守曲守朴，自然得到本源层面的成全。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本，本章字句大体一致，语序略有参差，义不相违。<br />
+〔三〕他说：《说文解字》「曲」「枉」「洼」「式」诸条，见第一、三节；《论语·公冶长》颜渊「无伐善，无施劳」，见第八节。<br />
+〔四〕内证：参本书第十章、第十六章、第二十章、第二十一章、第二十四章、第三十八章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

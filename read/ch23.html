@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十三章｜希言自然</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch22.html" data-next="ch24.html"><h1 id="第二十三章希言自然">第二十三章｜希言自然</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第六章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+希言自然。
+</p>
+<p align="center">
+故飘风不终朝，骤雨不终日。
+</p>
+<p align="center">
+孰为此者？天地。
+</p>
+<p align="center">
+天地尚不能久，而况于人乎？
+</p>
+<p align="center">
+故从事于道者，同于道；
+</p>
+<p align="center">
+德者，同于德；失者，同于失。
+</p>
+<p align="center">
+同于道者，道亦乐得之；
+</p>
+<p align="center">
+同于德者，德亦乐得之；
+</p>
+<p align="center">
+同于失者，失亦乐得之。
+</p>
+<p align="center">
+信不足焉，有不信焉。
+</p>
+<hr />
+<h2 id="本章导读-22">本章导读</h2>
+<p>上一章讲怎么站：守曲、守洼、抱一、不争。这一章问一句更底的话——<strong>你凭什么能这么站？</strong></p>
+<p>答案是两个字：自然。</p>
+<p>全章只有一句正面主张，就是开头那句「希言自然」。后面全是证：天地用风雨证，人用「同」证，末尾用「信」收。</p>
+<p>这一章的骨头在于一个反常识的判断：<strong>说得越多，越不长。</strong> 老子不是说「少说点好」，他说的是<strong>多言本身就是一种用力</strong>，而用力过猛的东西，撑不久。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>多言即用力，用力者不久；唯希言合自然，同于道者，道亦乐得之。</p>
+<h2 id="本章原文-22">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+希言自然。故飘风不终朝，骤雨不终日。孰为此者？天地。天地尚不能久，而况于人乎？故从事于道者，同于道；德者，同于德；失者，同于失。同于道者，道亦乐得之；同于德者，德亦乐得之；同于失者，失亦乐得之。信不足焉，有不信焉。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「希」，稀也，少也；希言即少言、不滥施号令。「自然」，自，自身；然，如是——不借外力而自如此，非今语「自然界」。「终朝」，一个早晨；「终日」，一整日，皆极言其短。「从事」，从，追随；事，践行。「同」，合也、齐也，此处指同频，非「与人一样」。「乐得」，自然相取，不劳而得；拟人之辞，非谓道有喜怒。又，「信不足焉，有不信焉」二句，通行本第十七章与本章两见，帛书本仅一见，或系复出；本书两存，各按本章文气读之。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>希言自然：少言不是修养，是不施力。</td></tr>
+<tr class="even"><td>用</td><td>飘风不终朝，骤雨不终日——用力过猛的东西，撑不久。</td></tr>
+<tr class="odd"><td>落</td><td>从事于道者同于道；信不足焉，有不信焉。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：说得越多，越不长；同频者自取，不必吆喝。</p>
+<h2 id="核心词">核心词｜8 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>希</strong></td><td>稀、少</td><td>希言：不滥施号令</td></tr>
+<tr class="even"><td><strong>自然</strong></td><td>自，自身；然，如是</td><td>不借外力而自如此</td></tr>
+<tr class="odd"><td><strong>终朝</strong></td><td>一个早晨</td><td>飘风不终朝</td></tr>
+<tr class="even"><td><strong>终日</strong></td><td>一整日</td><td>骤雨不终日</td></tr>
+<tr class="odd"><td><strong>从事</strong></td><td>从，追随；事，践行</td><td>从事于道者</td></tr>
+<tr class="even"><td><strong>同</strong></td><td>合、齐；此处同频</td><td>同于道者，道亦乐得之</td></tr>
+<tr class="odd"><td><strong>乐得</strong></td><td>自然相取，不劳而得</td><td>非谓道有喜怒</td></tr>
+<tr class="even"><td><strong>信</strong></td><td>可信度</td><td>信不足焉，有不信焉</td></tr>
+</tbody></table></div>
+<h2 id="一希言自然全书三处自然是一条线">一、希言自然：全书三处「自然」，是一条线</h2>
+<p>「希言自然」四个字，是全章的总纲，也最容易被草草读过。</p>
+<p>「希」，稀也，少也。「希言」，少言、不滥施号令，不是闭口不言。</p>
+<p>「自然」这两个字，全书出现三次，而且三次是一条线：</p>
+<ul>
+<li>第十七章，「百姓皆谓：我自然」——百姓觉得，这事本来就是我们自己这样的；</li>
+<li>本章，「希言自然」——话说得少，事就自己这样了；</li>
+<li>第二十五章，「道法自然」——连道也自这样。</li>
+</ul>
+<p>三处合看，「自然」的意思就钉住了：<strong>自，自身；然，如是。</strong> 自己如此，不借外力。</p>
+<p>所以它既不是「自然界」，也不是「放任不管」。放任是「不管」，自然是不需要管——<strong>这两件事的差别，全在有没有人在使劲。</strong></p>
+<p>一句分辨：自然不是没有秩序，是秩序自己长出来的。</p>
+<hr />
+<p><strong>本章的时代底色：一个言说过剩的年代</strong></p>
+<p>「希言自然」四个字不是凭空来的，它对着一个言说过剩的世道。</p>
+<p><strong>一、游士以言干禄。</strong> 王纲解纽之后，士人靠言辞取位：孔子周游列国，诸子游说诸侯，一套话说得好，可以换一个相位。</p>
+<p><strong>二、儒家重言教，也警惕言。</strong> 《论语·学而》「言忠信，行笃敬」，是正面立言的标准；同一部书又说「巧言令色，鲜矣仁」——<strong>一边要用言，一边怕言变假</strong>，可见当时言已经过剩到什么程度。</p>
+<p><strong>三、政令繁苛。</strong> 《左传》屡记各国制刑、颁令、征发。以文书治民，条文越密，人心越散。</p>
+<p><strong>四、天人感应的分流。</strong> 上古认为人与天地鬼神可以相感，春秋时分为两支：一支落在祭祀、灾异、占卜；一支被儒家转为德性感召——君子修德，以德化人。</p>
+<p>老子把这条感应线整个换掉：<strong>不靠祭祀，不靠宣讲，靠你自己站到哪一层。</strong> 这就是本章的「同」。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="23" data-stem="ch23-sha-shang-zi-cheng-de-gou">
+<svg viewBox="0 0 380 774" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="自然不是没有秩序，是秩序自己长出来的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="774" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 三 章 · 希 言 自 然</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">沙上自成的沟</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">希言自然。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">希，稀也，少也：希言是少言、不滥施号令，不是闭口不言。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">自然：自，自身；然，如是——不借外力而自如此，不是今语的「自然界」。</text>
+<rect x="26" y="150" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M56,220 Q90,214 120,220 Q170,212 214,220 Q270,214 324,220 L324,300 L56,300 Z" fill="#E9DFC7" stroke="#C9B79A" stroke-width="0.8"/>
+<circle cx="86" cy="280" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="132" cy="280" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="176" cy="280" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="222" cy="280" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="268" cy="280" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="300" cy="280" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="104" cy="246" r="0.9" fill="#C9B79A" opacity="0.8"/>
+<circle cx="156" cy="246" r="0.9" fill="#C9B79A" opacity="0.8"/>
+<circle cx="246" cy="246" r="0.9" fill="#C9B79A" opacity="0.8"/>
+<circle cx="292" cy="246" r="0.9" fill="#C9B79A" opacity="0.8"/>
+<line x1="186" y1="168" x2="186" y2="210" stroke="#AFCBC0" stroke-width="1.4"/>
+<line x1="194" y1="168" x2="194" y2="210" stroke="#AFCBC0" stroke-width="1.4"/>
+<line x1="182" y1="212" x2="176" y2="206" stroke="#AFCBC0" stroke-width="0.8"/>
+<line x1="198" y1="212" x2="204" y2="206" stroke="#AFCBC0" stroke-width="0.8"/>
+<path d="M188,214 Q182,234 168,250 Q158,262 150,274" fill="none" stroke="#AFCBC0" stroke-width="1.2"/>
+<path d="M192,214 Q200,236 214,250 Q228,262 236,272" fill="none" stroke="#AFCBC0" stroke-width="1.2"/>
+<path d="M184,216 Q172,240 156,254" fill="none" stroke="#AFCBC0" stroke-width="1.0"/>
+<path d="M196,216 Q210,242 224,256" fill="none" stroke="#AFCBC0" stroke-width="1.0"/>
+<ellipse cx="146" cy="278" rx="9" ry="2.6" fill="#CFE0D6" stroke="none"/>
+<ellipse cx="240" cy="276" rx="9" ry="2.6" fill="#CFE0D6" stroke="none"/>
+<ellipse cx="154" cy="256" rx="9" ry="2.6" fill="#CFE0D6" stroke="none"/>
+<ellipse cx="228" cy="258" rx="9" ry="2.6" fill="#CFE0D6" stroke="none"/>
+<text x="190" y="316" font-size="4.2" fill="#A2503B" text-anchor="middle">没人管，水也没有路：一落下来就四处走，走一路散一路。</text>
+<text x="24" y="339" font-size="5.0" fill="#A2503B">一、一段新沙：水落上去，四处乱淌</text>
+<rect x="26" y="352" width="328" height="208" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M56,418 Q90,412 120,418 Q170,410 214,418 Q270,412 324,418 L324,520 L56,520 Z" fill="#E9DFC7" stroke="#C9B79A" stroke-width="0.8"/>
+<circle cx="84" cy="502" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="124" cy="502" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="156" cy="502" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="232" cy="502" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="268" cy="502" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<circle cx="302" cy="502" r="1.0" fill="#C9B79A" opacity="0.9"/>
+<path d="M180,414 C176,442 184,464 179,492 L201,492 C196,464 204,442 200,414 Z" fill="#D9CCAE" stroke="#B5A583" stroke-width="0.9"/>
+<path d="M184,420 C181,444 187,464 183,486 L197,486 C193,464 199,444 196,420 Z" fill="#CFE0D6" opacity="0.92" stroke="none"/>
+<line x1="186" y1="364" x2="186" y2="412" stroke="#AFCBC0" stroke-width="1.4"/>
+<line x1="194" y1="364" x2="194" y2="412" stroke="#AFCBC0" stroke-width="1.4"/>
+<path d="M190,424 Q186,452 190,470 Q192,482 189,488" fill="none" stroke="#F4FAF5" stroke-width="1.6"/>
+<ellipse cx="189" cy="490" rx="7" ry="2.2" fill="#CFE0D6" stroke="none"/>
+<text x="250" y="502" font-size="3.9" fill="#8A7C69">沟是水自己让出来的</text>
+<line x1="240" y1="498" x2="206" y2="480" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="190" y="542" font-size="4.2" fill="#4A5C55" text-anchor="middle">同一片沙，淌过几遍，沟就自己出来了：水顺着沟走，不再散。</text>
+<text x="24" y="573" font-size="5.0" fill="#4A5C55">二、同一片沙：沟不是挖的，是水自己淌出来的</text>
+<text x="24" y="590" font-size="4.9" fill="#2F2A24">「自然」不是「不管」，是「不需要管」：两件事的差别，全在有没有人在使劲。</text>
+<text x="24" y="606" font-size="4.9" fill="#2F2A24">希言也不是闭口：话说得少、说得准，说完就收，事就自己这样了。</text>
+<text x="24" y="624" font-size="4.9" fill="#4A5C55">放任是「不管」，自然是不必管——秩序自己长出来，用不着谁在旁边吆喝。</text>
+<line x1="24" y1="640" x2="338" y2="640" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="648" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="664" font-size="5.2" fill="#2F2A24" text-anchor="middle">自然不是没有秩序，是秩序自己长出来的。</text>
+<text x="190" y="676" font-size="4.5" fill="#4A5C55" text-anchor="middle">希言者不争久，而自久。</text>
+<line x1="20" y1="702" x2="360" y2="702" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="716" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="732" font-size="8.4" fill="#2F2A24">自然不是「不管」，是「不需要管」——差别全在有没有人在使劲。</text>
+<text x="20" y="748" font-size="8.4" fill="#2F2A24">信不足，不是话说得不够多，是话后面没有人。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、希言自然：全书三处「自然」，是一条线」</i><b>沙上自成的沟</b>读图一句：自然不是「不管」，是「不需要管」——差别全在有没有人在使劲。</figcaption>
+</figure>
+<h2 id="二言的时代从言教到造势">二、言的时代：从言教到造势</h2>
+<p>要看懂「希言」针对什么，得看那个时代在说什么。</p>
+<p>平王东迁之后，王教衰微，私学兴起，游说之风盛行。孔子周游列国，言仁义、正名；各家游士奔走诸侯，以辞令、辩说、献策推行主张、博取权位。</p>
+<p>儒家重视言教，这是实情。《论语·卫灵公》「言忠信，行笃敬」，认为恰当的言语可以引导人向善、重建秩序。但同一部《论语》也警惕另一面：《学而》「巧言令色，鲜矣仁」——话说得漂亮、脸色做得好看的人，仁就少了。<strong>同一部书里，一边重言，一边防言，可见当时的言已经泛滥到什么地步。</strong></p>
+<p>另一头是政令。春秋之世，诸侯卿大夫频繁颁新规、兴役、变法，想用条文层层约束，快速达成治世。《左传》所记多国频制刑、频颁令、频征发，正是这种路数。</p>
+<p>两头加起来，就是老子要说的「多言」：<strong>靠言辞说服人，靠号令管住人，靠宣讲塑造人。</strong></p>
+<p>而老子的判断很硬：这一整套，都是在使劲。</p>
+<hr />
+<h2 id="三飘风不终朝骤雨不终日">三、飘风不终朝，骤雨不终日</h2>
+<p>「终朝」，一个早晨；「终日」，一整日。都是极短的时段。</p>
+<p>老子特意选这么短的时段作比，是有意的：<strong>他要说的不是「不能长久」，是「连一个早晨都撑不住」。</strong></p>
+<p>「飘风」，疾风；「骤雨」，暴雨。都是天地发力、猛烈激荡的状态，不是天地常态的和风细雨。</p>
+<p>「孰为此者？天地。」——这一问一答极妙。老子先把责任推给天地：<strong>这么大的力气，是天地出的，不是我说的。</strong> 然后一句「天地尚不能久，而况于人乎」，把话收回到人身上。</p>
+<p>这一句的锋利在于：它不是否定教化，是否定<strong>强行、造势、用力过猛的有为之教</strong>。</p>
+<p>世人想靠持续宣讲、不断立规、反复评判，把所有人固定在一套标准里——这就是飘风骤雨式的有为，注定难以持续。</p>
+<p>一句分辨：<strong>风不是坏东西，刮一早晨就停的风才是好风；雨也不是坏东西，下一整日的雨反倒成了灾。</strong> 老子论的不是风雨，是「久」这个字。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="23" data-stem="ch23b-yi-lu-xiang">
+<svg viewBox="0 0 380 838" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="猛烧的那一把，烧得最快，烟最浓，也最短" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="838" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 三 章 · 飘 风 骤 雨</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一炉香</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">飘风不终朝，骤雨不终日。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">终朝，一个早晨；终日，一整日——皆极言其短，不是「不能长久」。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">「孰为此者？天地」：这么大的力气，是天地出的，不是我说的。</text>
+<rect x="26" y="150" width="328" height="208" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="190" cy="262" rx="54" ry="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M136,262 C142,302 238,302 244,262" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="163" y="294" width="7" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="187" y="294" width="7" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="209" y="294" width="7" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="172" y1="264" x2="168" y2="212" stroke="#A89577" stroke-width="1.2"/>
+<circle cx="168" cy="208" r="1.9" fill="#A2503B" stroke="none"/>
+<line x1="184" y1="262" x2="182" y2="200" stroke="#A89577" stroke-width="1.2"/>
+<circle cx="182" cy="196" r="1.9" fill="#A2503B" stroke="none"/>
+<line x1="196" y1="262" x2="198" y2="204" stroke="#A89577" stroke-width="1.2"/>
+<circle cx="198" cy="200" r="1.9" fill="#A2503B" stroke="none"/>
+<line x1="206" y1="264" x2="210" y2="214" stroke="#A89577" stroke-width="1.2"/>
+<circle cx="210" cy="210" r="1.9" fill="#A2503B" stroke="none"/>
+<path d="M168,204 Q160,192 166,180" fill="none" stroke="#B9AB96" stroke-width="2.2" opacity="0.8"/>
+<path d="M182,192 Q190,180 184,168" fill="none" stroke="#B9AB96" stroke-width="2.2" opacity="0.8"/>
+<path d="M198,196 Q192,184 198,172" fill="none" stroke="#B9AB96" stroke-width="2.0" opacity="0.75"/>
+<path d="M210,206 Q218,194 212,182" fill="none" stroke="#B9AB96" stroke-width="2.0" opacity="0.75"/>
+<path d="M176,258 q10,-4 20,0" fill="none" stroke="#D9CCAE" stroke-width="1.6"/>
+<path d="M188,260 q8,-3 16,1" fill="none" stroke="#D9CCAE" stroke-width="1.4"/>
+<text x="190" y="338" font-size="4.2" fill="#A2503B" text-anchor="middle">一把香同点：火一蹿，烧得最快，烟最浓，也最短。</text>
+<text x="24" y="371" font-size="5.0" fill="#A2503B">一、一把香：猛烧，一瞬成灰</text>
+<rect x="26" y="384" width="328" height="224" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="190" cy="496" rx="54" ry="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M136,496 C142,536 238,536 244,496" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="163" y="528" width="7" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="187" y="528" width="7" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="209" y="528" width="7" height="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="190" y1="498" x2="190" y2="424" stroke="#A89577" stroke-width="1.3"/>
+<path d="M190,434 L191,446 L189,454" fill="none" stroke="#E8E1D2" stroke-width="1.8"/>
+<circle cx="190" cy="422" r="1.9" fill="#A2503B" stroke="none"/>
+<path d="M190,418 Q196,410 190,402 T190,392" fill="none" stroke="#A9B8AF" stroke-width="1.0"/>
+<text x="206" y="406" font-size="4.0" fill="#4A5C55">一缕到底，一直没断</text>
+<text x="206" y="424" font-size="3.9" fill="#8A7C69">灰积了一段，还没落</text>
+<text x="190" y="582" font-size="4.2" fill="#4A5C55" text-anchor="middle">同一只炉，只留一支：火头很小，烟细而直，一支到底。</text>
+<text x="24" y="621" font-size="5.0" fill="#4A5C55">二、一支香：细烧，一缕到底</text>
+<text x="24" y="638" font-size="4.9" fill="#2F2A24">老子选「终朝」「终日」这两个极短的时段，要说的不是「不能长久」，是「连一个早晨都撑不住」。</text>
+<text x="24" y="654" font-size="4.9" fill="#2F2A24">天地都做不出一场长雨，人也做不出一段长言：多言即用力，用力必不久。</text>
+<text x="24" y="672" font-size="4.9" fill="#4A5C55">这一句最后收回到人：不是否定教化，是否定强行、造势、用力过猛的有为之教。</text>
+<text x="24" y="688" font-size="4.9" fill="#A2503B">希言不是不说话，是不拿话去替代那件要长久的事。</text>
+<line x1="24" y1="704" x2="338" y2="704" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="712" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="728" font-size="5.2" fill="#2F2A24" text-anchor="middle">风刮一早晨就停才是好风；老子论的不是风雨，是「久」这个字。</text>
+<text x="190" y="740" font-size="4.5" fill="#4A5C55" text-anchor="middle">多言者求久，而先尽。</text>
+<line x1="20" y1="766" x2="360" y2="766" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="780" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="796" font-size="8.4" fill="#2F2A24">风刮一早晨就停才是好风；老子论的不是风雨，是「久」这个字。</text>
+<text x="20" y="812" font-size="8.4" fill="#2F2A24">多言者求久，而先尽。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、飘风不终朝，骤雨不终日」</i><b>一炉香</b>读图一句：风刮一早晨就停才是好风；老子论的不是风雨，是「久」这个字。</figcaption>
+</figure>
+<h2 id="四从事于道者同于道">四、从事于道者，同于道</h2>
+<p>「从事」，从是追随，事是践行。</p>
+<p>这三句，恰好对应文明滑落的三层：</p>
+<ul>
+<li><strong>从事于道</strong>：以本源为归，心行与道同频，同于道；</li>
+<li><strong>从事于德</strong>：以孔德、自然禀赋为归；放到时代语境里，也包含后天教化而成的德行，同于德；</li>
+<li><strong>从事于失</strong>：追逐浮华、名相、功名，自见自是，脱离本源，同于失。</li>
+</ul>
+<p>「失」这个字，本书在第三十八章见过：「失道而后德」。那一处的「失」是动词，是滑落；这一处是名词，是滑落之后那个位置。</p>
+<p><strong>同一个字，两个身份。</strong> 这提醒一件事：失不是一个被惩罚的坏结果，是一个<strong>可以住进去的地方</strong>——而且住进去的人不少。</p>
+<p>关键在此：<strong>不是道会挑人、奖人，是存在自带同频的法则。</strong> 你往哪个方向安放自己，你就融进哪个层次。</p>
+<p>承接上一章的「抱一」：抱一，就是主动让自己同于道。<strong>抱一是动作，同于是结果。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="23" data-stem="ch23c-yi-cuo-yan">
+<svg viewBox="0 0 380 840" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="你把自己放进什么里，就被什么收下" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="840" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 三 章 · 同 于 道</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一撮盐</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">同于道者，道亦乐得之；同于失者，失亦乐得之。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">从事：从是追随，事是践行；同：合也、齐也，此处指同频，不是「与人一样」。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">乐得：自然相取、不劳而得；拟人之辞，不是说道有喜怒、在挑人。</text>
+<rect x="26" y="150" width="328" height="190" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M130,224 C132,282 248,282 250,224" fill="#EAF1EC" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="190" cy="224" rx="60" ry="10" fill="#F2F6F1" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="190" cy="232" rx="54" ry="8" fill="none" stroke="#8FAA9A" stroke-width="1.0"/>
+<ellipse cx="176" cy="250" rx="14" ry="5" fill="none" stroke="#B4CCC4" stroke-width="0.7" opacity="0.8"/>
+<ellipse cx="200" cy="256" rx="20" ry="6" fill="none" stroke="#B4CCC4" stroke-width="0.7" opacity="0.8"/>
+<ellipse cx="188" cy="266" rx="26" ry="7" fill="none" stroke="#B4CCC4" stroke-width="0.7" opacity="0.8"/>
+<path d="M190,172 L190,216" fill="none" stroke="#C9B79A" stroke-width="0.9" stroke-dasharray="3 2"/>
+<circle cx="187" cy="176" r="1.1" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="192" cy="180" r="1.1" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="189" cy="184" r="1.1" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="194" cy="188" r="1.1" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="185" cy="190" r="1.1" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="191" cy="194" r="1.1" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<text x="190" y="308" font-size="4.2" fill="#4A5C55" text-anchor="middle">盐落进水里：水把它化了，收在自己里头。</text>
+<text x="190" y="326" font-size="3.9" fill="#8A7C69" text-anchor="middle">不是水喜欢盐，是它们本就一处。</text>
+<text x="24" y="353" font-size="5.0" fill="#4A5C55">一、盐落水里：化开，收下了</text>
+<rect x="26" y="366" width="328" height="226" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M146,466 L176,448 L210,444 L244,458 L250,490 L228,516 L170,514 L142,490 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M176,448 L184,470 L216,474 L244,458 L210,444" fill="none" stroke="#C9B79A" stroke-width="0.7"/>
+<circle cx="186" cy="452" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="191" cy="450" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="197" cy="450" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="203" cy="451" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="208" cy="452" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="189" cy="448" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="200" cy="447" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<circle cx="211" cy="448" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.5"/>
+<path d="M118,440 Q188,430 252,436" fill="none" stroke="#A9B8AF" stroke-width="1.0"/>
+<path d="M122,430 Q194,420 258,426" fill="none" stroke="#A9B8AF" stroke-width="0.9"/>
+<path d="M262,434 L276,432" fill="none" stroke="#A9B8AF" stroke-width="0.8"/>
+<path d="M266,424 L280,422" fill="none" stroke="#A9B8AF" stroke-width="0.8"/>
+<circle cx="262" cy="424" r="1.2" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.45" opacity="0.9"/>
+<circle cx="278" cy="418" r="1.1" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.45" opacity="0.9"/>
+<circle cx="296" cy="422" r="1.0" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.45" opacity="0.9"/>
+<circle cx="314" cy="412" r="0.9" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.45" opacity="0.9"/>
+<circle cx="328" cy="416" r="0.8" fill="#FFFFFF" stroke="#C9B79A" stroke-width="0.45" opacity="0.9"/>
+<text x="190" y="542" font-size="4.2" fill="#A2503B" text-anchor="middle">同一撮盐落在石上：石收不住，风一过就散。</text>
+<text x="190" y="560" font-size="3.9" fill="#8A7C69" text-anchor="middle">不是石罚盐，是石头本来就不是那个地方。</text>
+<text x="190" y="580" font-size="3.9" fill="#A2503B" text-anchor="middle">没进到那一处，就谈不上信；话后面没有人，说多久都是空的。</text>
+<text x="24" y="605" font-size="5.0" fill="#A2503B">二、盐落石上：收不住，风一过就散</text>
+<text x="24" y="622" font-size="4.9" fill="#2F2A24">同于道：以本源为归；同于德：以孔德为归；同于失：住进滑落之后那个位置。</text>
+<text x="24" y="638" font-size="4.9" fill="#2F2A24">「失」在这里是名词，不是动词：同一个字，两个身份。</text>
+<text x="24" y="654" font-size="4.9" fill="#2F2A24">「同」不是与人一样，是同频：你往哪个方向安放自己，就融进哪一层。</text>
+<text x="24" y="670" font-size="4.9" fill="#2F2A24">抱一是动作，同于是结果——不是道在挑人，是同类相取，不必求谁批准。</text>
+<text x="24" y="686" font-size="4.9" fill="#4A5C55">「同于失者，失亦乐得之」是全章最冷一句：没有惩罚，只是收得越来越稳。</text>
+<line x1="24" y1="706" x2="338" y2="706" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="714" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="730" font-size="5.2" fill="#2F2A24" text-anchor="middle">报，要有一个给的人；合，不需要。</text>
+<text x="190" y="742" font-size="4.5" fill="#4A5C55" text-anchor="middle">你把自己放进什么里，就被什么收下。</text>
+<line x1="20" y1="768" x2="360" y2="768" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="782" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="798" font-size="8.4" fill="#2F2A24">报，要有一个给的人；合，不需要。</text>
+<text x="20" y="814" font-size="8.4" fill="#2F2A24">你把自己放进什么里，就被什么收下。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「四、从事于道者，同于道」</i><b>一撮盐</b>读图一句：报，要有一个给的人；合，不需要。</figcaption>
+</figure>
+<h2 id="五乐得不是道偏心">五、「乐得」：不是道偏心</h2>
+<p>「同于道者，道亦乐得之」——这一句若照字面读，就成了道有喜怒、有偏爱，像在挑人。</p>
+<p>「乐得」，是自然相取、不劳而得。拟人之辞，不是说道高兴。</p>
+<p>意思很朴素：<strong>你与它同频，它就自然含住你，不需要谁批准。</strong> 水往低处走，不是低处讨水喜欢，是它们本就一处。</p>
+<p>这与儒家「积善获福」有表层相似，底层不同：儒家是有德则有上天、世人的回馈，落在一个「报」字上；老子是同频自归，落在一个「合」字上。</p>
+<p><strong>报，要有一个给的人；合，不需要。</strong></p>
+<p>而「同于失者，失亦乐得之」这一句，是全章最冷的一句。它说的是：<strong>你往迷失里去，迷失也会好好收着你。</strong> 没有惩罚，没有警告，只是收得越来越稳。</p>
+<hr />
+<h2 id="六信不足焉有不信焉">六、信不足焉，有不信焉</h2>
+<p>这一句是收口，也是最实在的一句。</p>
+<p>「信不足焉，有不信焉」——内在的诚敬与真实不足，只靠言辞、政令、宣讲去维系，外面就一定生出不信任。</p>
+<p>诸侯盟誓，辞句郑重而本心无诚，屡盟屡叛——这就是「信不足」。教化者宣讲仁义，自身却好名自伐——这也是「信不足」。</p>
+<p>这里有一处文本实情要交代：<strong>这九个字，在通行本第十七章和本章各出现一次</strong>，帛书本只一见。或系复出，或系错简，学界有争论。本书两存，各按本章文气读：第十七章那一处是四级台阶的总解释，本章这一处是全章的收口。</p>
+<p>两处的意思也接得上：第十七章说「上先不可信，民才不信」；本章说「内里不足，外面才生疑」。<strong>一个说在上位者，一个说在任何人。</strong></p>
+<p>呼应第二十一章「其精甚真，其中有信」：一切长久的根基，是本源层面的真信，不是口头的承诺与说教。</p>
+<p>一句分辨：<strong>信不足，不是话说得不够多，是话后面没有人。</strong></p>
+<hr />
+<h2 id="七与第三十八二十二十一二十二章的闭环">七、与第三十八、二十、二十一、二十二章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所行</th>
+<th>同于</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>希言、自然，不造势</td>
+<td>同于道</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一不争，顺势而行</td>
+<td>同于德</td>
+</tr>
+<tr class="odd">
+<td>仁义</td>
+<td>立言教化，宣讲善恶</td>
+<td>有为，近于德</td>
+</tr>
+<tr class="even">
+<td>礼</td>
+<td>繁辞、强规、造势</td>
+<td>同于失</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：看透次生价值，选择贵食母。<br />
+第二十一章：体认大道恍惚有精有信。<br />
+第二十二章：确立抱一不争的行为范式。<br />
+本章：点明这一切的根基是自然与希言，并给出同频相感的法则。</p>
+<p>四章连读，脉络是这样的：<strong>看清坡 → 选不滑 → 认出母 → 找到站法 → 明白为什么站得住。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>众人</td>
+<td>多言、争辩、造势，以为说得多就站得稳</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>以言兴教，以仁义之言引导世人</td>
+</tr>
+<tr class="odd">
+<td>体道</td>
+<td>希言者</td>
+<td>少说、说准、说完就收，靠同频不靠说服</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="八儒道校准-2">八、儒道校准</h2>
+<p><strong>一、儒家深知言教的必要。</strong> 乱世人心离散，若无言语教化、礼义宣讲，人伦更容易崩塌。孔子慎言而不废言，求言而有信，以言载仁，属于治流。</p>
+<p><strong>二、老子不是否定言语与教化，是划定边界。</strong> 言教是权宜之用，不能当成本体，不能强力造势、无休止宣讲。一旦把言说教化当成根本，就变成飘风骤雨。</p>
+<p><strong>三、分歧的核心</strong>：儒家相信，恰当的言说教化可以持续改造人心；老子认为，真正长久的安顿来自希言自然、与道同频，而非靠外在言辞持续塑造。</p>
+<p>一句收束：<strong>一个相信话能改人，一个相信人只能自己到那个频率上。</strong></p>
+<hr />
+<h2 id="九避坑要点-1">九、避坑要点</h2>
+<ol type="1">
+<li><strong>读成老子主张不说话。</strong> 希言是少言、不滥言，不是闭口；他自己还写了五千言。</li>
+<li><strong>把「自然」读成自然界、读成放任。</strong> 自然是「自其然」——不需要管，不是不管。</li>
+<li><strong>把飘风骤雨读成「一切作为都不能长久」。</strong> 它针对的是用力过猛、刻意造势，不是否定一切行动。</li>
+<li><strong>把「同于失」读成遭报应。</strong> 没有报应，只是被收得越来越稳。</li>
+<li><strong>把「乐得」读成道偏心眼。</strong> 是自然相取，不是赏赐。</li>
+<li><strong>把「信不足」读成「宣传不到位」。</strong> 话说得再多，后面没有人，还是不信。</li>
+</ol>
+<hr />
+<h2 id="十本章结语-2">十、本章结语</h2>
+<p>这一章通篇在讲「短」。</p>
+<p>风雨短，造势短，多言短。老子用三个「短」，反衬出一个「长」——那个不靠力气的、自己如此的、说得很少的东西。</p>
+<p>而全章最狠的一句，是中间那句「失亦乐得之」。</p>
+<p>它把所有的侥幸都堵死了：<strong>你以为迷失只是走错了路，还可以随时回来；老子说，迷失也会好好把你收着，收得比你想的更牢。</strong></p>
+<p>一句收束：<strong>希言者不争久，而自久；多言者求久，而先尽。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+说得越多越不长：把话减一半，看它还站不站得住。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+飘风不终朝：用力过猛的事，先让它过一夜。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+同频者自取，不必吆喝；喊来的，多半不同频。</p>
+</blockquote>
+<h2 id="本章金句-22">本章金句</h2>
+<blockquote>
+<p>自然不是「不管」，是「不需要管」——差别全在有没有人在使劲。</p>
+<p>风刮一早晨就停才是好风；老子论的不是风雨，是「久」这个字。</p>
+<p>抱一是动作，同于是结果。</p>
+<p>报，要有一个给的人；合，不需要。</p>
+<p>信不足，不是话说得不够多，是话后面没有人。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>说得越多，越不长。</td></tr>
+<tr class="even"><td>行</td><td>今天少说一句解释。</td></tr>
+<tr class="odd"><td>归</td><td>同频的人自会取走，不必吆喝。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-22">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十三章｜深度定稿完整版（史料锚定·体系贯通版）</p>
+<p>王弼通行原文：</p>
+<p>希言自然。</p>
+<p>故飘风不终朝，骤雨不终日。孰为此者？天地。天地尚不能久，而况于人乎？</p>
+<p>故从事于道者，同于道；德者，同于德；失者，同于失。</p>
+<p>同于道者，道亦乐得之；同于德者，德亦乐得之；同于失者，失亦乐得之。</p>
+<p>信不足焉，有不信焉。</p>
+<p>版本说明：帛书本“信不足焉，有不信焉”位置有差异，部分版本置于第十七章末尾，义理互通。承接前文：38章秩序滑落金字塔、20章两种心性抉择、21章孔德体道、22章抱一不争的处世范式，延续史料引用、儒道对照、体系闭环的统一框架。</p>
+<p><strong>一、本章定位</strong></p>
+<p>二十二章讲抱一不争、守曲居洼的行为准则，是体道者外在的立身方式；</p>
+<p>本章向内追问：这套准则背后的底层逻辑——自然。</p>
+<p>“希言自然”为本章总纲，承接二十章“绝学无忧”：世人依靠言说、教化、政令、是非言辞去改造、管控、说服他人，这是“多言”；而大道本然，是希言、静默、不强行宣说。</p>
+<p>本章用天地风雨的譬喻，戳破一个时代幻想：依靠人为言说、强力教化、刻意造势，想要长久维系一套价值秩序，是不可能的。外在的造势、宣讲、人为建构的规范，都如飘风骤雨，难以持久。</p>
+<p>同时提出“同”的感应原理：人的心行取向，自会归向与之匹配的存在层次。这把前面“贵食母、惟道是从、抱一”全部串联起来：不是向外求取道与德，而是自身调顺，与之同频。</p>
+<p>儒家以言立教、以文传德，希望通过持续的言说教化，匡正人心；老子在此区分：人为教化之言，不等于自然本然。</p>
+<p><strong>二、本章依托的社会背景（原文引述+史料支撑）</strong></p>
+<ol type="1">
+<li>春秋晚期：言说教化泛滥，游士以言造势</li>
+</ol>
+<p>平王东迁之后，王教衰微，私学兴起，诸子游说之风盛行。孔子周游列国，言说仁义、正名之道；各家游士奔走诸侯，以辞令、辩说、献策来推行主张、获取权位。</p>
+<p>《论语》中多有关于“言”的讨论，儒家重视言教：“言忠信，行笃敬”，认为恰当的言语、教化宣讲，可以引导人向善、重建秩序。</p>
+<p>但与此同时，言说也开始异化：巧言、饰辞、虚论泛滥，为了说服君主、博取声名，刻意制造声势、渲染道理，很多德行宣讲变成表演。《论语》亦警惕“巧言令色，鲜矣仁”，侧面印证当时风气。</p>
+<p>老子所说的“希言”，直指这股时代潮流：过度依靠语言、宣讲、人为说教去塑造人，本身就是背离自然。</p>
+<ol start="2" type="1">
+<li>政令繁苛，强力干预，难以长久</li>
+</ol>
+<p>春秋诸侯、卿大夫，常常频繁颁布新规、兴役、变法，想用政令强力约束民众，整顿秩序。</p>
+<p>《左传》记载多国频繁制刑、颁令、征发，统治者寄希望于层层政令、条文管控，快速达成治世。老子以天地风雨为喻：哪怕天地发起的狂风暴雨，都不能持续一早上、一整天，人所发动的政令、造势、人为教化，又怎么可能永续不衰？</p>
+<p>一切强行催动、刻意造势之物，都有耗竭之时。这对应38章：礼是人为强制的一层，强制之物，必然不能长久稳定。</p>
+<ol start="3" type="1">
+<li>“同”的感应思想：上古天人感应观念的分流</li>
+</ol>
+<p>上古普遍存在天人相感的认知，认为人与天地、鬼神可以相互感应。春秋时，这一思想分化：一部分落实在祭祀、祈福、灾异占卜；一部分被儒家转化为德性感召——君子修德，以德言感化大众。</p>
+<p>老子重构这套感应逻辑：感召不是靠祭祀、也不是靠向外宣讲德行，而是同频相归。你心行所依从的层次是什么，你就安住在哪个层次。</p>
+<p>这承接二十章两条道路：选择追随道，便同于道；执着于后天德行规范，便同于德；迷失、逐欲、执着浮华，便同于失。不是道有偏爱，是自择归宿。</p>
+<ol start="4" type="1">
+<li>“信”的时代语境：人伦之信的崩塌</li>
+</ol>
+<p>前文二十一章，道中之“信”是本源真实节律；春秋语境里的信，是盟约、承诺、人伦信义。</p>
+<p>春秋盟誓极多，诸侯屡盟屡叛，盟约言辞写得郑重，内心并无诚敬，也就是“信不足”。</p>
+<p>外在的誓言、教化言辞说得再漂亮，内在诚敬不足，别人自然不会信服。这一句，既是对诸侯盟约虚伪的观察，也是对教化者的警示：言辞再多，根基无实，终究无效。</p>
+<p><strong>三、逐句深度解读（锚定时代背景，厘清历代误读）</strong></p>
+<p>希言自然</p>
+<p>希，稀少、静默，少施言说、不妄施教化号令。</p>
+<p>不是教人闭口不言、废弃言语，而是不把言说、宣讲、说教当作改造世界、安顿人心的根本手段。</p>
+<p>大道默默运化，不发长篇大论来宣告规则、评判善恶，这就是自然。</p>
+<p>儒家以言载道，以教化之言传递仁义；老子点出：最高的道，本是希言。过多的教化、评判、辩说，本身就是脱离自然的有为。</p>
+<p>呼应二十章“绝学无忧”：那些层层叠加的是非辩说、礼乐讲授，正是“多言”。</p>
+<p>故飘风不终朝，骤雨不终日。孰为此者？天地。天地尚不能久，而况于人乎？</p>
+<p>飘风、骤雨，是天地发力、猛烈激荡的状态，不是天地常态的和风细雨。</p>
+<p>天地这种强力激荡的现象，尚且无法持久；人靠主观意志、言辞造势、政令逼迫、刻意教化，强行推动的秩序，又怎么能长久？</p>
+<p>这里的关键：不是否定教化，是否定“强行、造势、用力过猛的有为教化”。</p>
+<p>世人想靠持续宣讲、不断立规矩、反复评判，把所有人固定在一套标准里，这就是飘风骤雨式的有为，注定难以持续。</p>
+<p>故从事于道者，同于道；德者，同于德；失者，同于失。</p>
+<p>从事，是立身、用心、依从、践行。</p>
+<p>这里三层，刚好对应文明滑落的三层：</p>
+<ul>
+<li><p>从事于道：以本源为归，心行与道同频，同于道；</p></li>
+<li><p>从事于德：以孔德、自然禀赋为归；延伸到时代语境，也包含后天教化而成的德行，同于德；</p></li>
+<li><p>从事于失：追逐浮华、名相、功名利禄、自见自是，脱离本源，同于失。</p></li>
+</ul>
+<p>不是道会挑选人、奖赏人，而是存在自带同频的法则：你往哪个方向安放自己，你就融入哪个层次。</p>
+<p>承接二十二章抱一：抱一，就是主动让自己同于道。</p>
+<p>同于道者，道亦乐得之；同于德者，德亦乐得之；同于失者，失亦乐得之。</p>
+<p>“乐得”不是道有喜悦、有偏爱，拟人化的表达，是自洽相应、自然相摄。</p>
+<p>心行和大道同频，自然安住在大道的运化之中；以德行自守，便安住在德的状态；追逐迷失的浮华，便持续困在迷失之中。</p>
+<p>祸福、取舍，不是外在的奖惩，是自身选择之后自然的归向。</p>
+<p>这和儒家“积善获福”有表层相似，但底层不同：儒家是有德则有上天、世人的回馈；老子是同频自归，是内在层面的匹配。</p>
+<p>信不足焉，有不信焉</p>
+<p>这一句是本章收束的落点，回应飘风骤雨、多言教化的弊病。</p>
+<p>当人内在的诚敬、真实不足，只依靠言辞、政令、宣讲去维系，那么外在就一定会生出不信任。</p>
+<p>诸侯盟誓，言辞华美而本心无信；教化者宣讲仁义，自身却好名自伐，都是“信不足”。</p>
+<p>言再多、规矩再密，内在没有本源的真实，教化终究无根。呼应二十一章“其精甚真，其中有信”：一切长久的根基，是本源层面的真信，不是口头的承诺与说教。</p>
+<p><strong>四、全书闭环（和38、20、21、22章严格联动）</strong></p>
+<p>文明滑落层级：</p>
+<ol type="1">
+<li><p>道：希言、自然，无强为、无多言教化，同于道</p></li>
+<li><p>孔德：惟道是从，抱一不争，顺势而行，同于德</p></li>
+<li><p>仁义：立言教化，宣讲善恶，以言导人，属于有为</p></li>
+<li><p>礼：繁辞、强规、刻意造势，飘风骤雨式的有为，信不足</p></li>
+</ol>
+<p>人格对应：</p>
+<ul>
+<li><p>俗世众人：多言争辩、自见自是，追逐外在标准，同于失</p></li>
+<li><p>儒者：以言兴教，以仁义之言引导世人，在有为层面修补秩序</p></li>
+<li><p>从事道者：希言、守自然，不强行造势，同于道</p></li>
+</ul>
+<p>20章：看透次生价值，选择贵食母；</p>
+<p>21章：体认大道恍惚有精有信；</p>
+<p>22章：确立抱一不争的行为范式；</p>
+<p>本章：点明这一切的根基是自然、希言，并且揭示同频相感的底层规律，点破有为教化的局限。</p>
+<p><strong>五、儒道立场校准（结合时代史实）</strong></p>
+<ol type="1">
+<li><p>儒家深知言教的必要：乱世人心离散，若无言语教化、礼义宣讲，人伦更容易崩塌。孔子慎言，但不废言，追求言而有信，以言语承载仁道，属于治流。</p></li>
+<li><p>老子不是否定言语与教化，而是划定边界：言教是权宜之用，不能当成本体，不能强力造势、无休止宣讲。一旦把言说教化当成根本，就变成飘风骤雨，不可持久。</p></li>
+<li><p>二者的核心分歧：儒家相信，恰当的言说教化，可以持续改造人心；老子认为，真正长久的安顿，来自希言自然、与道同频，而非依靠外在言辞持续塑造。</p></li>
+</ol>
+<p><strong>六、总括</strong></p>
+<p>在春秋辩说盛行、游士以言求进、诸侯频颁政令、教化宣讲泛滥的时代，世人寄望于言辞、政令、说教来长久维系秩序；老子以飘风骤雨为喻，点明一切强行造势的有为都难以持久，提出“希言自然”。人的心行自有同频相归的法则，择道则同于道，逐失则同于失；所有外在言说、教化能否成立，根基在于内在真实，信不足，则难以取信于人。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本——「信不足焉，有不信焉」二句仅一见，与通行本十七、二十三章两见者不同；本书两存，见第六节。<br />
+〔三〕他说：《论语·卫灵公》「言忠信，行笃敬」、《论语·学而》「巧言令色，鲜矣仁」，见第二节；《左传》所记频制刑、频颁令，见第二节。<br />
+〔四〕内证：参本书第十七章、第二十章、第二十一章、第二十二章、第二十五章、第三十八章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

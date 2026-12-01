@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十六章｜善下之</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch65.html" data-next="ch67.html"><h1 id="第六十六章善下之">第六十六章｜善下之</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十二章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+江海所以能为百谷王者，
+</p>
+<p align="center">
+以其善下之，故能为百谷王。
+</p>
+<p align="center">
+是以圣人欲上民，必以言下之；
+</p>
+<p align="center">
+欲先民，必以身后之。
+</p>
+<p align="center">
+是以圣人处上而民不重，
+</p>
+<p align="center">
+处前而民不害。
+</p>
+<p align="center">
+是以天下乐推而不厌。
+</p>
+<p align="center">
+以其不争，故天下莫能与之争。
+</p>
+<hr />
+<h2 id="本章导读-65">本章导读</h2>
+<p>这一章讲「不争」，落到最后一句最像口号：</p>
+<p><strong>「以其不争，故天下莫能与之争。」</strong></p>
+<p><strong>但这句里有一个字被读错了两千年，错得很安静——「厌」。</strong></p>
+<p><strong>「厌」，繁体作「厭」，《说文》「笮也」——笮，是压。</strong></p>
+<p><strong>「厭」的字形，是从厂、从猒。</strong></p>
+<p><strong>厂，是山崖；猒，是「饱也」——吃饱。</strong></p>
+<p><strong>一只吃饱了的兽，被压在崖底下。</strong></p>
+<p><strong>又饱，又压。</strong></p>
+<p><strong>这就是「厭」。</strong></p>
+<p><strong>所以「天下乐推而不厌」——不是「天下人乐意推举他，不讨厌他」，是「天下人乐意推举他，不觉得被压得慌」。</strong></p>
+<p><strong>「厌」不是情绪，是体感。</strong></p>
+<p>而这个「压」，和上一句是同一件事：</p>
+<p><strong>「处上而民不重」——重是压。</strong><br />
+<strong>「处前而民不害」——害是损。</strong><br />
+<strong>「乐推而不厌」——厌是压。</strong></p>
+<p><strong>三句说的是同一个体感：这个人站得再高、走得再前，底下的人只觉得轻，不觉得沉。</strong></p>
+<p><strong>「轻」是这一章真正的关键词，不是「不争」。</strong></p>
+<p>第二个字，是「王」。</p>
+<p><strong>《说文》「王，天下所归往也。」</strong></p>
+<p><strong>不是「管」，是「往」——众人往他那儿去。</strong></p>
+<p><strong>而《说文》解「海」，许慎自己就写了四个字：「以纳百川者」。</strong></p>
+<p><strong>纳百川。归往。两个定义，说的是同一件事：底下低，水才来。</strong></p>
+<p>一句分辨：厌是压，不是嫌弃；王是往，不是管；这一章量的是底下人觉得轻不轻。</p>
+<hr />
+<h2 id="本章章指-23">本章章指</h2>
+<p>江海之所以能够成为所有河谷溪流归往的归宿，是因为它善于处在低下的位置，所以成为百川所归。因此，圣人想要居于民众之上领导他们，言语必先对民众谦下；想要走在民众前面引领他们，自身利益必放在民众之后。所以圣人居于上位，民众不觉得有重压负担；走在前面，民众不会感受到侵害。天下之人都乐于推举拥戴他而不厌弃。正因为他不参与世俗的争夺，天下便没有人能够和他相争。</p>
+<hr />
+<h2 id="本章原文-65">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+江海所以能为百谷王者，以其善下之，故能为百谷王。是以圣人欲上民，必以言下之；欲先民，必以身后之。是以圣人处上而民不重，处前而民不害。是以天下乐推而不厌。以其不争，故天下莫能与之争。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：「江海所以能為百谷王者，以其善下之也，故能為百谷王。是以聖人欲上民也，必以其言下之；欲先民也，必以其身後之。是以聖人居上而民弗重也，居前而民弗害也。是以天下樂推而不厭也。以其無爭，故天下莫能與之爭。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「居上」「居前」，通行作「处上」「处前」；居是待在那个位置，处是处置那个位置，一静一动。「弗重」「弗害」劲直，「不重」「不害」舒缓。「無爭」通行作「不爭」：无是本来没有，不是不肯。帛书多「也」字，是楚简帛书常式，句气更缓。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>江海所以能为百谷王者，以其善下之。</td></tr>
+<tr class="even"><td>用</td><td>欲上民，必以言下之；欲先民，必以身后之。</td></tr>
+<tr class="odd"><td>落</td><td>处上而民不重，处前而民不害，天下乐推而不厌；以其不争，故天下莫能与之争。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：这一章量的是底下人觉得轻不轻，不是有没有争。</p>
+<h2 id="一位置上一章讲不打光本章讲站哪儿">一、位置：上一章讲不打光，本章讲站哪儿</h2>
+<p>第六十五章讲的是「不以明民」——不拿光去打人。</p>
+<p><strong>本章接着讲一个更具体的事：不打光，那你站哪儿？</strong></p>
+<p><strong>因为站在高处的人，不打光也在打光：他一站上去，底下就有了影子。</strong></p>
+<p><strong>所以本章给的答案不是「撤下来」，是「站上去，但让人不觉得沉」。</strong></p>
+<p><strong>这是一个极精细的分寸，全章就围这一个分寸转：</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>位置</th>
+<th>危险</th>
+<th>本章的解法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>处上</td>
+<td>民重（压）</td>
+<td>以言下之</td>
+</tr>
+<tr class="even">
+<td>处前</td>
+<td>民害（损）</td>
+<td>以身后之</td>
+</tr>
+<tr class="odd">
+<td>被推</td>
+<td>民厌（压得慌）</td>
+<td>不争</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三行是同一件事：怎么让「在上面」这件事，不变成「压在头上」。</strong></p>
+<p>一句分辨：不是不上，是上了让人不觉得沉；不是不前，是前了让人不觉得被抢。</p>
+<hr />
+<h2 id="二本章依托的社会背景盟坛上争谁先歃血">二、本章依托的社会背景：盟坛上争谁先歃血</h2>
+<p>公元前 546 年，宋国大夫向戌奔走多年，终于把晋、楚、齐、秦等十四国的代表召到宋国，开了一次「弭兵之会」——停战大会。</p>
+<p><strong>这是春秋史上最著名的一次和平会议。打了近百年，谁都打不动了，才坐下来。</strong></p>
+<p><strong>而《左传·襄公二十七年》记下了会上最难看的一幕：</strong></p>
+<p><strong>「晋楚争先。晋人曰：晋固为诸侯盟主，未有先晋者也。楚人曰：子言晋楚匹也，若晋先，是楚弱也。」</strong></p>
+<p><strong>盟誓要歃血——把牲血涂在嘴上。谁先歃，谁就是盟主。</strong></p>
+<p><strong>于是两个大国在盟坛上争：晋说「我历来是盟主，从来没有谁排在我前面」；楚说「你说晋楚相当，若晋先歃，就是我楚弱了」。</strong></p>
+<p><strong>最后是叔向出了个主意：让楚国先歃，晋国仍做盟主——名分给晋，面子给楚。</strong></p>
+<p><strong>这就是「争」在现场的样子：连开和平会议，第一件事都是争谁站在前面。</strong></p>
+<p><strong>老子看见的不是「人爱争」，是「人争的东西极窄」——</strong> 争的永远是同一样：位次。** 谁上谁下，谁先谁后。</p>
+<p><strong>而这套位次之争，有一个死结：位次是有限的。</strong></p>
+<p><strong>第一只有一个。所有人争第一，就必然有一个「争不到」的结构，永远有人不满。</strong></p>
+<p><strong>老子给的解法，不是把位次分得更公平，是换一个位置——不在这条线上。</strong></p>
+<p><strong>「以其不争，故天下莫能与之争」——不在同一条线上，就没有对手。</strong></p>
+<p>一句分辨：盟坛上争的是「谁先」，老子让的是「先」这件事本身。</p>
+<hr />
+<h2 id="三核心词专释九组一张表-14">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>谷</td>
+<td>《说文》「泉出通川为谷」</td>
+<td>泉水通到川的那一段</td>
+<td>水的走法，不是山的形状</td>
+</tr>
+<tr class="even">
+<td>王</td>
+<td>《说文》「天下所归往也」</td>
+<td>众人往他那儿去</td>
+<td>往，不是管</td>
+</tr>
+<tr class="odd">
+<td>下</td>
+<td>甲骨文基准线下的短画</td>
+<td>位置在低处</td>
+<td>主动选的位置</td>
+</tr>
+<tr class="even">
+<td>言</td>
+<td>从舌从口</td>
+<td>舌出而发声</td>
+<td>政令、表态</td>
+</tr>
+<tr class="odd">
+<td>先</td>
+<td>金文从人从止</td>
+<td>脚走在人前</td>
+<td>引领、争先</td>
+</tr>
+<tr class="even">
+<td>重</td>
+<td>从人从东，东是囊橐</td>
+<td>人背着口袋</td>
+<td>压</td>
+</tr>
+<tr class="odd">
+<td>害</td>
+<td>《说文》「伤也」</td>
+<td>损</td>
+<td>抢走本该他的</td>
+</tr>
+<tr class="even">
+<td>厌</td>
+<td>《说文》「笮也」，从厂从猒</td>
+<td>饱兽被压崖下</td>
+<td>压得慌，不是嫌弃</td>
+</tr>
+<tr class="odd">
+<td>争</td>
+<td>《说文》「引也」，两手争一物</td>
+<td>拉扯</td>
+<td>在同一条线上拽</td>
+</tr>
+</tbody>
+</table></div>
+<p>九字里，三个要单独展开：<strong>谷、王、厌</strong>。其余六字落在下文各节。</p>
+<hr />
+<h2 id="四谷泉出通川为谷">四、谷：泉出通川为谷</h2>
+<p>「谷」这个字，今人一见就想到「山谷」——两山夹一沟，一个容器。</p>
+<p><strong>《说文》给的定义不是容器，是一条路：</strong></p>
+<p><strong>「泉出通川为谷。」</strong></p>
+<p><strong>泉水从地底出来，流出去，通到川里——这一段，叫谷。</strong></p>
+<p><strong>所以谷的本质不是「凹下去的地方」，是「水从这里走」。</strong></p>
+<p><strong>这个定义一落地，「百谷」就不是「一百条山谷」，是「一百条水路」。</strong></p>
+<p><strong>而水路的规矩只有一条：水往低处走。</strong></p>
+<p><strong>谷不「吸引」水。谷只是低，水自己来。</strong></p>
+<p><strong>老子用「百谷」而不是「百川」，是在说这件事：他指的不是水，是水的走法。</strong></p>
+<p><strong>而「王」这个位置，是这条走法的终点——不是堵住水的地方，是水都到的地方。</strong></p>
+<p>一句分辨：谷不是山的凹，是水的路；不是谷招水，是水自己往低处走。</p>
+<hr />
+<h2 id="五王天下所归往也">五、王：天下所归往也</h2>
+<p>「王」这个字，甲骨文的形体，学界主要有两说：一说像斧钺（林沄《说王》），一说像人端拱而立（董作宾）。</p>
+<p><strong>本书不判字形，只用它的训——因为《说文》给的训，恰好是本章要的那一层：</strong></p>
+<p><strong>「王，天下所归往也。」</strong></p>
+<p><strong>注意最后那个字：往。</strong></p>
+<p><strong>不是「管」，不是「治」，不是「统」，是「往」——众人往他那儿去。</strong></p>
+<p><strong>《白虎通》说得更直白：「王者，往也，天下所归往。」</strong></p>
+<p><strong>这个训一立，整章的语法就顺了：</strong></p>
+<p><strong>江海能「为百谷王」，不是因为江海管着百川，是因为百川往江海里去。</strong></p>
+<p><strong>「以其善下之，故能为百谷王」——善下是因，为百谷王是果；中间没有「命令」这一环。</strong></p>
+<p><strong>而《说文》解「海」，许慎自己就写了四个字：「海，天池也。以纳百川者。」</strong></p>
+<p><strong>纳百川。这是许慎给「海」下的定义，不是比喻，是字义。</strong></p>
+<p><strong>一个「纳」，一个「往」——水的方向，就是这两个字。</strong></p>
+<p>一句分辨：王是往，不是管；水不是被叫来的，是自己走来的。</p>
+<hr />
+<h2 id="六善下之下是选的位置不是掉的位置">六、善下之：下是选的位置，不是掉的位置</h2>
+<p>「下」这个字，甲骨文是一横作基准，短画在基准之下。</p>
+<p><strong>所以「下」是一个相对的位置：相对于那条线，在下面。</strong></p>
+<p><strong>关键在「善」字。</strong></p>
+<p><strong>「善下之」——善，是「能」，也是「会」。</strong></p>
+<p><strong>能下，说明本来可以在上；会下，说明这个下是挑的。</strong></p>
+<p><strong>这就把「下」和「卑」分开了：</strong></p>
+<p><strong>卑是被压下去的，下是自己走下来的。</strong></p>
+<p><strong>卑的人心里有怨，下的人心里没有。</strong></p>
+<p><strong>而「下」在这里不是姿态，是位置：水不是在「表现谦虚」，水是「真的在低处」。</strong></p>
+<p><strong>这一点极重要——因为凡是「姿态」，都可以装；凡是「位置」，装不了。</strong></p>
+<p><strong>一个人站在高处而嘴里说谦下，那是姿态；一个人把实际的位次让出来，那是位置。</strong></p>
+<p><strong>本章从头到尾说的都是位置：下之、后之、处上、处前。</strong></p>
+<p>一句分辨：卑是被人按下去的，下是自己走下来的；姿态能装，位置装不了。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="66" data-stem="ch66a-yi-tiao-shui-lu">
+<svg viewBox="0 0 380 656" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="谷是水的路，不是山的凹：低处的好处不在低，在水都往这儿走" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="656" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 六 章 · 谷</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条水路</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">以其善下之，故能为百谷王。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「谷」，《说文》「泉出通川为谷」——泉水出地，流出去通到川，这一段叫谷。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">谷不吸引水：谷只是低，水自己往低处走。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、剖开看：泉出来，沿低处走，通到川</text>
+<rect x="26" y="160" width="328" height="126" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M26,184 L92,184 L154,220 L236,254 L354,254 L354,286 L26,286 Z" fill="#F2EADA" stroke="none"/>
+<path d="M26,184 L92,184 L154,220 L236,254 L354,254" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="58" cy="186" r="3.4" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="52" y1="174" x2="52" y2="167" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="57" y1="174" x2="57" y2="167" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="62" y1="174" x2="62" y2="167" stroke="#4A5C55" stroke-width="0.8"/>
+<text x="76" y="176" font-size="4.5" fill="#4A5C55">泉</text>
+<path d="M62,183 Q78,180 92,181 L150,217 L232,250 L318,250" fill="none" stroke="#4A5C55" stroke-width="1.6"/>
+<line x1="302" y1="250" x2="324" y2="250" stroke="#4A5C55" stroke-width="1.2" marker-end="url(#arr2)"/>
+<path d="M236,254 L354,254 L354,264 L236,264 Z" fill="#4A5C55" opacity="0.18" stroke="none"/>
+<text x="330" y="248" font-size="5.2" fill="#4A5C55" text-anchor="middle">川</text>
+<text x="126" y="194" font-size="4.5" fill="#A2503B">谷：水走的那一段</text>
+<line x1="168" y1="198" x2="150" y2="216" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="2 2"/>
+<text x="190" y="278" font-size="5.2" fill="#6E6459" text-anchor="middle">谷不是两山夹出的凹：是水往下走的那一段路</text>
+<text x="24" y="304" font-size="4.8" fill="#4A5C55">二、俯看：百条水路，各自往一处走</text>
+<rect x="26" y="316" width="328" height="126" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M58,326 Q62,346 58,364 Q54,378 130.6,390" fill="none" stroke="#4A5C55" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M108,326 Q112,346 108,364 Q104,378 153.1,390" fill="none" stroke="#4A5C55" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M162,326 Q166,346 162,364 Q158,378 177.4,390" fill="none" stroke="#4A5C55" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M222,326 Q226,346 222,364 Q218,378 204.4,390" fill="none" stroke="#4A5C55" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M282,326 Q286,346 282,364 Q278,378 231.4,390" fill="none" stroke="#4A5C55" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M326,326 Q330,346 326,364 Q322,378 251.2,390" fill="none" stroke="#4A5C55" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M44,396 L336,396 L306,434 L74,434 Z" fill="#4A5C55" opacity="0.16" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="190" y="420" font-size="5.2" fill="#4A5C55" text-anchor="middle" letter-spacing="3">江 海</text>
+<text x="190" y="356" font-size="4.8" fill="#6E6459" text-anchor="middle" letter-spacing="2">百 谷</text>
+<line x1="190" y1="374" x2="190" y2="390" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="190" y="368" font-size="4.5" fill="#A2503B" text-anchor="middle">王：天下所归往</text>
+<text x="190" y="456" font-size="5.2" fill="#6E6459" text-anchor="middle">海不以大名，以纳百川：低处的好处，在所有的水都往这儿走</text>
+<text x="24" y="474" font-size="4.9" fill="#2F2A24">「王」，《说文》「天下所归往也」：往，不是管。</text>
+<text x="24" y="490" font-size="4.9" fill="#2F2A24">江海能王百谷，不是因为管着百川，是因为百川往它那儿去。</text>
+<text x="24" y="508" font-size="5.0" fill="#4A5C55">水不是被叫来的，是自己走来的。</text>
+<line x1="24" y1="526" x2="338" y2="526" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="534" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="549" font-size="5.2" fill="#2F2A24" text-anchor="middle">谷不是山的凹，是水的路；</text>
+<text x="190" y="562" font-size="5.0" fill="#4A5C55" text-anchor="middle">不是谷招水，是水自己往低处走。</text>
+<line x1="20" y1="588" x2="360" y2="588" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="602" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="618" font-size="8.4" fill="#2F2A24">谷不是山的凹，是水的路；不是谷招水，是水自己往低处走。</text>
+<text x="20" y="634" font-size="8.4" fill="#2F2A24">王是天下所归往：往者自至，非呼而来；海以纳百川名，不以大名。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「六、善下之：下是选的位置，不是掉的位置」</i><b>一条水路</b>读图一句：谷不是山的凹，是水的路；不是谷招水，是水自己往低处走。</figcaption>
+</figure>
+<h2 id="七以言下之以身后之言是政令身是利益">七、以言下之，以身后之：言是政令，身是利益</h2>
+<p>「欲上民，必以言下之」——这两句最容易读成「说好听的话」。</p>
+<p><strong>但「言」在先秦不是闲谈。</strong></p>
+<p><strong>甲骨文「言」，从舌从口：舌出而发声。</strong></p>
+<p><strong>而在政事上，「言」就是政令、誓、命、盟辞——凡出口就算数的，都是言。</strong></p>
+<p><strong>所以「以言下之」，不是「说话客气」，是「你发出去的每一道令、每一个承诺，姿态都在下面」。</strong></p>
+<p><strong>具体是什么样？</strong></p>
+<p><strong>令里不写「我要你们如何」，写「我们如此」；盟辞里不写「你须如何」，写「我若不如此，受罚」。</strong></p>
+<p><strong>《左传》里的盟辞，格式极固定：先写共同遵守的事，再写违约的惩罚——而惩罚多半落在「自己」头上。</strong></p>
+<p><strong>这就是「以言下之」的实物：把自己写进罚则里。</strong></p>
+<p>「欲先民，必以身后之」——身后之，是把自身的利益放在众人之后。</p>
+<p><strong>注意这个「身」字：不是「身体」，是「自身」——自己的那份。</strong></p>
+<p><strong>「后之」，是把「我的那份」排到后面去。</strong></p>
+<p><strong>「先」与「后」在这里是排队，不是道德。</strong></p>
+<p><strong>排队的规矩，就是本章全部的分寸：令在人前，利在人后。</strong></p>
+<p>一句分辨：言下不是嘴软，是把自己写进罚则；身后不是清高，是把自己的份排到后面。</p>
+<hr />
+<h2 id="八民不重民不害重是背口袋害是损">八、民不重，民不害：重是背口袋，害是损</h2>
+<p>「重」，《说文》「厚也」，金文从人从东。</p>
+<p><strong>「东」，是两头扎起来的口袋。</strong></p>
+<p><strong>一个人背着口袋——这就是「重」。</strong></p>
+<p><strong>这个画面很准：重不是东西多，是「压在身上」。</strong></p>
+<p><strong>「民不重」——民众不觉得背上多了一个口袋。</strong></p>
+<p><strong>上位者最容易变成那个口袋：赋税、劳役、仪仗、避讳、供应——每一件都是加在背上的重量。</strong></p>
+<p><strong>「害」，《说文》「伤也」。</strong></p>
+<p><strong>「民不害」——不走在前面的那个人，抢走本该属于后面的东西。</strong></p>
+<p><strong>「带头」这两个字最危险：带头做事，也带头分利。</strong></p>
+<p><strong>很多引领者，一手举旗，一手在旗下取物。</strong></p>
+<p><strong>老子这两句，各管一头：</strong></p>
+<p><strong>处上不重——管的是「压」。</strong><br />
+<strong>处前不害——管的是「抢」。</strong></p>
+<p><strong>一个共同体里，人最怕的也就这两样：被压住，被抢走。</strong></p>
+<p>一句分辨：重是背上多一个口袋，害是前面少一份该得的；上位者最该怕的就这两件。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="66" data-stem="ch66b-yi-zhi-kou-dai">
+<svg viewBox="0 0 380 724" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="重不是东西多，是压在身上：上位者最容易变成那只口袋" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="724" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 六 章 · 重</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只口袋</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">处上而民不重。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「重」，《说文》「厚也」，金文从人从东——东是两头扎起的囊橐。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">一个人背着口袋，这就是重：不是东西多，是压在身上。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、背着：每加一件，背上沉一分</text>
+<rect x="26" y="160" width="328" height="160" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="308" x2="346" y2="308" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="176" cy="200" r="6.4" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M170,207 L184,205 L196,264 L176,268 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="182" y1="268" x2="186" y2="308" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="192" y1="266" x2="200" y2="308" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M164,216 Q148,218 150,236 Q152,254 166,254 Q180,254 182,236 Q184,218 168,216 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="166" cy="213" r="4.6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="166" cy="257" r="4.6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="158" y1="196" x2="158" y2="210" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="163" y1="196" x2="163" y2="210" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="168" y1="196" x2="168" y2="210" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="120" y="298" font-size="4.5" fill="#A2503B" text-anchor="middle">东：两头扎起的囊橐</text>
+<rect x="250" y="244" width="58" height="12" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="279" y="252.4" font-size="4.0" fill="#2F2A24" text-anchor="middle">赋税</text>
+<rect x="250" y="230" width="58" height="12" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="279" y="238.4" font-size="4.0" fill="#2F2A24" text-anchor="middle">劳役</text>
+<rect x="250" y="216" width="58" height="12" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="279" y="224.4" font-size="4.0" fill="#2F2A24" text-anchor="middle">仪仗</text>
+<text x="279" y="200" font-size="4.2" fill="#A2503B" text-anchor="middle">每加一件</text>
+<text x="279" y="210" font-size="4.2" fill="#A2503B" text-anchor="middle">背上沉一分</text>
+<line x1="246" y1="232" x2="186" y2="220" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="3 3" marker-end="url(#arrS)"/>
+<text x="190" y="334" font-size="4.6" fill="#A2503B" text-anchor="middle">背上的东西越多，底下越觉得沉</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、放下：背着空，底下就不觉得沉</text>
+<rect x="26" y="366" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="494" x2="346" y2="494" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="176" cy="396" r="6.4" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="169" y="404" width="14" height="58" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="172" y1="462" x2="170" y2="494" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="180" y1="462" x2="182" y2="494" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M236,458 Q226,460 228,474 Q230,488 242,488 Q254,488 256,474 Q258,460 248,458 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1" stroke-dasharray="2 2"/>
+<circle cx="242" cy="455" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.8" stroke-dasharray="2 2"/>
+<circle cx="242" cy="491" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.8" stroke-dasharray="2 2"/>
+<text x="306" y="478" font-size="4.5" fill="#4A5C55" text-anchor="middle">口袋放在地上</text>
+<circle cx="176" cy="432" r="13" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.7"/>
+<text x="176" y="434" font-size="4.2" fill="#4A5C55" text-anchor="middle">背空</text>
+<text x="190" y="520" font-size="4.6" fill="#4A5C55" text-anchor="middle">民不重：背上不多一个口袋</text>
+<text x="24" y="540" font-size="4.8" fill="#2F2A24">重不是东西多，是压在身上：赋税、劳役、仪仗、供应，每加一件沉一分。</text>
+<text x="24" y="556" font-size="4.8" fill="#2F2A24">害是抢走本该属于他的：一手举旗，一手在旗下取物。</text>
+<text x="24" y="574" font-size="5.0" fill="#4A5C55">处上不重，管的是压；处前不害，管的是抢。</text>
+<line x1="24" y1="590" x2="338" y2="590" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="598" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="613" font-size="5.2" fill="#2F2A24" text-anchor="middle">重者，人背一囊；害者，旗下取物。</text>
+<text x="190" y="626" font-size="4.8" fill="#4A5C55" text-anchor="middle">上位者最该怕的，就这两件。</text>
+<line x1="20" y1="652" x2="360" y2="652" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="666" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="682" font-size="8.4" fill="#2F2A24">重者，人背一囊；害者，旗下取物。</text>
+<text x="20" y="698" font-size="8.4" fill="#2F2A24">处上而民不重：不是不上，是上了让人不觉得沉。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、民不重，民不害：重是背口袋，害是损」</i><b>一只口袋</b>读图一句：重者，人背一囊；害者，旗下取物。</figcaption>
+</figure>
+<h2 id="九厌饱兽压在崖下">九、厌：饱兽压在崖下</h2>
+<p>现在回到开头那个字。</p>
+<p><strong>「厌」，繁体「厭」，《说文》「笮也」——笮（zé），是压。</strong></p>
+<p><strong>字形从厂、从猒。</strong></p>
+<p><strong>厂，是山崖；猒（yàn），是「饱也」。</strong></p>
+<p><strong>一只吃饱了的兽，被压在山崖底下。</strong></p>
+<p><strong>这个字里有两种「不好受」：</strong></p>
+<p><strong>一是饱——吃太多了，撑。</strong><br />
+<strong>二是压——上面有东西，沉。</strong></p>
+<p><strong>两个字合起来，就是「厭」的体感：又撑又压，动弹不得。</strong></p>
+<p><strong>所以「天下乐推而不厌」，说的不是「不讨厌他」，是「不觉得他压得慌」。</strong></p>
+<p><strong>这个区别，把整章从「道德评价」拉回了「体感」：</strong></p>
+<p><strong>一个上位者好不好，不看他做了什么好事，看底下人觉得轻不觉得轻。</strong></p>
+<p><strong>「乐推」的「推」，《说文》「排也」——用手往外送。</strong></p>
+<p><strong>乐意把他往外送、往上送——不是被他挤着往上走，是自己愿意把他送上去。</strong></p>
+<p><strong>一个「推」，一个「厌」：送上去，不觉得沉。</strong></p>
+<p><strong>这才是「不争」在体感上的证据。</strong></p>
+<p>一句分辨：厌是又撑又压，不是嫌弃；乐推是愿意把他送上去，不是被他挤上去。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="66" data-stem="ch66c-yi-kou-qi">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="厌是又撑又压，不是嫌弃：一只吃饱的兽，被压在崖底下" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 六 章 · 厌</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一口气</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天下乐推而不厌。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「厌」，《说文》「笮也」，笮是压；从厂从猒——厂是山崖，猒是「饱也」。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">一只吃饱的兽，被压在崖底下：又撑，又压。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、压在崖下：先觉闷，后觉满</text>
+<rect x="26" y="160" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M58,172 L312,172 L312,204 L96,204 L58,232 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<text x="76" y="192" font-size="4.6" fill="#2F2A24">厂 · 崖</text>
+<line x1="112" y1="180" x2="132" y2="194" stroke="#2F2A24" stroke-width="0.6" opacity="0.5"/>
+<line x1="146" y1="180" x2="166" y2="194" stroke="#2F2A24" stroke-width="0.6" opacity="0.5"/>
+<line x1="180" y1="180" x2="200" y2="194" stroke="#2F2A24" stroke-width="0.6" opacity="0.5"/>
+<ellipse cx="182" cy="244" rx="34" ry="20" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M158,252 Q182,240 206,252 Q182,260 158,252 Z" fill="#DED2B8" stroke="none"/>
+<circle cx="222" cy="226" r="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M218,217 Q222,211 226,217" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="228" cy="223" r="1.4" fill="#2F2A24" stroke="none"/>
+<path d="M228,232 L236,230" stroke="#2F2A24" stroke-width="0.7" fill="none"/>
+<line x1="162" y1="262" x2="162" y2="282" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="176" y1="262" x2="176" y2="282" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="190" y1="262" x2="190" y2="282" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="204" y1="262" x2="204" y2="282" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="164" y1="206" x2="164" y2="222" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="184" y1="206" x2="184" y2="222" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<line x1="204" y1="206" x2="204" y2="222" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="176" y="239" font-size="4.5" fill="#A2503B" text-anchor="middle">饱</text>
+<text x="104" y="218" font-size="4.5" fill="#A2503B" text-anchor="middle">压</text>
+<text x="190" y="300" font-size="4.6" fill="#A2503B" text-anchor="middle">又撑又压，动弹不得：连话都不想说</text>
+<text x="24" y="334" font-size="4.8" fill="#4A5C55">二、出到崖外：那口气还喘得动</text>
+<rect x="26" y="346" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="470" x2="346" y2="470" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="156" cy="422" rx="30" ry="19" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="194" cy="402" r="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="200" cy="399" r="1.4" fill="#2F2A24" stroke="none"/>
+<line x1="140" y1="439" x2="140" y2="470" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="152" y1="439" x2="152" y2="470" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="166" y1="439" x2="166" y2="470" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="178" y1="439" x2="178" y2="470" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M204,406 Q224,398 240,390 Q258,382 276,384" fill="none" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M206,410 Q226,408 246,402 Q264,396 282,398" fill="none" stroke="#4A5C55" stroke-width="0.8" opacity="0.7"/>
+<text x="290" y="382" font-size="4.5" fill="#4A5C55" text-anchor="middle">一口气</text>
+<circle cx="286" cy="396" r="1.3" fill="#4A5C55" stroke="none" opacity="0.7"/>
+<circle cx="293" cy="399" r="1.3" fill="#4A5C55" stroke="none" opacity="0.7"/>
+<circle cx="300" cy="402" r="1.3" fill="#4A5C55" stroke="none" opacity="0.7"/>
+<text x="56" y="390" font-size="4.5" fill="#4A5C55">乐推：不是被挤上去</text>
+<text x="56" y="400" font-size="4.5" fill="#4A5C55">是自己愿意送他上去</text>
+<text x="190" y="496" font-size="4.6" fill="#4A5C55" text-anchor="middle">不厌：不觉得他压得慌，气还喘得动</text>
+<text x="24" y="516" font-size="4.8" fill="#2F2A24">厌不是情绪，是体感：一个上位者好不好，看底下人觉得轻不觉得轻。</text>
+<text x="24" y="532" font-size="4.8" fill="#2F2A24">乐推的推，《说文》「排也」——用手往外送：不是被挤上去，是自己愿意送上去。</text>
+<text x="24" y="550" font-size="5.0" fill="#4A5C55">不争不是打赢所有人，是对手不存在：他不拽那件东西。</text>
+<line x1="24" y1="566" x2="338" y2="566" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="574" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="589" font-size="5.2" fill="#2F2A24" text-anchor="middle">厭从厂从猒，饱兽压崖；</text>
+<text x="190" y="602" font-size="4.9" fill="#4A5C55" text-anchor="middle">非嫌其人也，乃觉其沉。</text>
+<line x1="20" y1="628" x2="360" y2="628" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="642" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="658" font-size="8.4" fill="#2F2A24">厭从厂从猒，饱兽压崖；非嫌其人也，乃觉其沉。</text>
+<text x="20" y="674" font-size="8.4" fill="#2F2A24">天下乐推而不厌：送上去，不觉得沉。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「九、厌：饱兽压在崖下」</i><b>一口气</b>读图一句：厭从厂从猒，饱兽压崖；非嫌其人也，乃觉其沉。</figcaption>
+</figure>
+<h2 id="十不争两手争一物争的是同一条线">十、不争：两手争一物，争的是同一条线</h2>
+<p>「争」，甲骨文是两只手拉扯同一件东西。</p>
+<p><strong>《说文》「争，引也」——引，是拉。</strong></p>
+<p><strong>所以争的核心不是「想要」，是「拽同一件东西」。</strong></p>
+<p><strong>两个人拽一件东西，才有争；拽两件不同的东西，不叫争。</strong></p>
+<p><strong>这就解释了「天下莫能与之争」为什么成立：</strong></p>
+<p><strong>不是因为他的力气大过所有人，是因为他不拽那件东西。</strong></p>
+<p><strong>别人拽位次，他不拽；别人拽名望，他不拽；别人拽「谁说了算」，他不拽。</strong></p>
+<p><strong>他拽的是「低」——而低这个位置，没有人抢。</strong></p>
+<p><strong>「莫能与之争」不是「谁也打不过他」，是「对手不存在」。</strong></p>
+<p><strong>这和后世的「以退为进」完全不同：</strong></p>
+<p><strong>以退为进，退是手段，进是目的——他还在那条线上，只是换了个姿势往前挤。</strong></p>
+<p><strong>本章的不争，是退到另一条线上——那条线上没有比赛。</strong></p>
+<p><strong>老子在这里给的，不是策略，是位置的选择。</strong></p>
+<p>一句分辨：争是两只手拽同一件东西；他不拽那件，所以没有对手。</p>
+<hr />
+<h2 id="十一专题对位本章与第四十六十一八五十九六十四六十五二十二章的七条接线">十一、专题对位：本章与第四十、六十一、八、五十九、六十四、六十五、二十二章的七条接线</h2>
+<p><strong>一、与第四十章：善下、身后，是「弱者道之用」的为政版。</strong></p>
+<p>第四十章说「弱者道之用」——弱不是无力，是用低处。本章把它落到位置上。</p>
+<p><strong>二、与第六十一章：同一个水喻，两处用法。</strong></p>
+<p>第六十一章讲大国对小国「下流」，是邦交；本章讲江海对百谷，是所有的上下关系。邦交是特例，本章是通例。</p>
+<p><strong>三、与第八章：水善利万物而不争。</strong></p>
+<p>第八章讲水的德，本章讲水的位置。德是「利而不害」，位置是「低而不争」；一个说它怎么对人，一个说它站在哪儿。</p>
+<p><strong>四、与第五十九章：不争，就是啬。</strong></p>
+<p>争是支出：一次争，耗一次德。不争，是最大的一笔节流。</p>
+<p><strong>五、与第六十四章：「身后之」就是「不敢为」。</strong></p>
+<p>「辅万物之自然而不敢为」是不塑造；「以身后之」是不占先。一个不塑形，一个不抢位。</p>
+<p><strong>六、与第六十五章：「与物反矣」在这一章的具体样子。</strong></p>
+<p>世人喜上、喜先；本章居下、居后。这就是「与物反」的落点，不是抽象的反向。</p>
+<p><strong>七、与第二十二章：「夫唯不争，故天下莫能与之争」。</strong></p>
+<p>同一句话，第二十二章在修身（不自我表现），本章在治国（不占位次）。同一句，两个层级。</p>
+<hr />
+<h2 id="十二模型对位一条水路一只口袋一口气">十二、模型对位：一条水路、一只口袋、一口气</h2>
+<p><strong>第一，一条水路。</strong> 谷不是凹，是水走的道；海不是大，是水都到的地方。低处的好处，不在「低」，在「所有的水都往这儿走」。</p>
+<p><strong>第二，一只口袋。</strong> 东是两头扎起的囊橐，背在身上就是重。上位者最容易变成那只口袋——每加一件，背上沉一分。</p>
+<p><strong>第三，一口气。</strong> 厌是又撑又压。一个人被压住的时候，先觉得闷，后觉得满，最后连话都不想说。这就是「厌」。</p>
+<p><strong>三样东西对应三层：位置（水路）、负担（口袋）、体感（那口气）。</strong></p>
+<p><strong>第一层管站哪儿，第二层管加多少，第三层管底下人还喘不喘得动。</strong></p>
+<p>一句分辨：水路讲低处的用，口袋讲上位的险，那口气讲成不成。</p>
+<hr />
+<h2 id="十三与第四十至六十五章的闭环">十三、与第四十至六十五章的闭环</h2>
+<p>四十：反者道之动——本章的「下」「后」是它的两个方向。</p>
+<p>四十一：大器免成——不争位次，所以不必成。</p>
+<p>四十二：冲气以为和——低处才有交汇的空。</p>
+<p>四十三：至柔驰骋——水是最柔的，也是最到得了的。</p>
+<p>四十四：知足知止——不争，就是知道在哪儿停。</p>
+<p>四十五：大成若缺——处上而民不重，是留着那份缺。</p>
+<p>四十六：知足之足——不拽，所以不缺。</p>
+<p>四十七：不见而明——低处看得见，因为不在中心。</p>
+<p>四十八：为道日损——身后之，是损。</p>
+<p>四十九：圣人无常心——以百姓的心为心，才肯把自己排到后面。</p>
+<p>五十：善摄生——不给自己加口袋。</p>
+<p>五十一：玄德——生而不有，长而不宰，就是「不重不害」。</p>
+<p>五十二：知子守母——守母是守低位，抓子是争位次。</p>
+<p>五十三：盗夸——举着成果的人，必然是压着人的。</p>
+<p>五十四：善建不拔——建在低处，拔不动。</p>
+<p>五十五：含德之厚——赤子不争，因为没有可争的东西。</p>
+<p>五十六：玄同——不争，是不制造对立。</p>
+<p>五十七：以正治国——正，是位置正。</p>
+<p>五十八：闷闷——闷闷的政，民不重。</p>
+<p>五十九：啬——少一次争，多一分德。</p>
+<p>六十：两不相伤——不重不害，就是两不相伤。</p>
+<p>六十一：大者宜为下——本章的通例，那一章的特例。</p>
+<p>六十二：万物之奥——奥是那个最低的角。</p>
+<p>六十三：图难于易——争起于微，不争也起于微。</p>
+<p>六十四：辅而不塑——托住，不占位。</p>
+<p>六十五：不打光——不打光，人才不觉得被照。</p>
+<hr />
+<h2 id="十四儒道校准-10">十四、儒道校准</h2>
+<p>「先人后己」这件事，儒家讲得比老子更早，也更响。</p>
+<p><strong>《论语·雍也》：</strong> 「夫仁者，己欲立而立人，己欲达而达人。」</p>
+<p><strong>《孟子·尽心下》：</strong> 「民为贵，社稷次之，君为轻。」</p>
+<p><strong>这两句，一句讲「立人」，一句讲「民贵」。</strong></p>
+<p><strong>看起来和本章完全同路，其实落点不同：</strong></p>
+<p><strong>儒家的「后己」，是在价值上把别人排在自己前面——我认为你比我重要。</strong><br />
+<strong>老子的「后己」，是在位置上把自己排到后面——我站在你后面。</strong></p>
+<p><strong>一个改心里的排序，一个改脚下的位置。</strong></p>
+<p><strong>这个区别，在具体场景里看得最清：</strong></p>
+<p><strong>儒家说「民为贵」，君还是君，只是君要知道民比社稷重、比自己重。</strong><br />
+<strong>老子说「以身后之」，君还是君，但他发令的时候把自己写进罚则里，分利的时候把自己排到队尾。</strong></p>
+<p><strong>孟子把「民」抬到价值最高处，这在先秦是极重的话，比老子说得还狠。</strong><br />
+<strong>老子把「己」放到位置最低处，这在先秦也是极重的话，比孟子说得还实。</strong></p>
+<p><strong>这里要挡一手：</strong> 不能因此说儒家「只会说好话」。<strong>《孟子》全书里那些具体的政论——薄税、轻徭、不违农时——每一条都是在减那只「口袋」的重量。</strong> 孟子比老子更爱谈数目，因为儒家要落到制度上。</p>
+<p><strong>再挡一手：</strong> 也不能说老子这套是「以退为进」的权谋。<strong>「欲上民，必以言下之」这个句式，确实像手段；但老子后面紧跟的两句把手段堵死了：民不重、民不害。</strong></p>
+<p><strong>若真是手段，底下人会觉得沉——因为手段的目的是「上去」。</strong><br />
+<strong>老子要求的是：上去了，底下人还不觉得沉。</strong></p>
+<p><strong>这两件事的差别，全在体感上，不在说法上。</strong></p>
+<p><strong>还有一层要挡：</strong> 《论语·泰伯》「君子笃于亲，则民兴于仁」——儒家也讲「上面的人怎么做，下面就怎么跟」。<strong>两家都看见了同一个机制：上位的姿态决定下面的风气。</strong> 分歧在：儒家要让上位者「做榜样」（向上示范），老子要让上位者「站低处」（向下让位）。</p>
+<hr />
+<h2 id="十五避坑要点-10">十五、避坑要点</h2>
+<p><strong>一、把「不争」读成「不做事」。</strong></p>
+<p>不争是不拽那件东西，不是不干活。<strong>「处上」「处前」都在做事——老子从没让他下来。</strong></p>
+<p><strong>二、把「善下」读成「装谦卑」。</strong></p>
+<p>姿态可以装，位置装不了。<strong>下是选的位置；装出来的，底下人立刻就觉出沉。</strong></p>
+<p><strong>三、把「不厌」读成「不讨厌」。</strong></p>
+<p>厭是「笮也」——压。<strong>「不厌」是不觉得被压得慌，是体感，不是情绪。</strong></p>
+<p><strong>四、把「莫能与之争」读成「无敌」。</strong></p>
+<p>不是打赢所有人，是对手不存在。<strong>换了赛道，就没有比赛。</strong></p>
+<p><strong>五、把「以言下之」读成「说话客气」。</strong></p>
+<p>言是政令、盟辞、表态。<strong>具体做法：把自己写进罚则里。</strong></p>
+<p><strong>六、把「王」读成「统治」。</strong></p>
+<p>《说文》「天下所归往也」。<strong>往，不是管；水不是被叫来的。</strong></p>
+<p><strong>七、把这一章读成「领导力技巧」。</strong></p>
+<p>技巧的目的是「上去」；本章的要求是「上去了底下人不觉得沉」。<strong>前者测结果，后者测体感。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+厌是又饱又压：天下乐推而不厌。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+善下之，所以百川归。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+量的是底下人觉得轻不轻，不是有没有争。</p>
+</blockquote>
+<h2 id="十六本章结语-10">十六、本章结语</h2>
+<p><strong>这一章只问一件事：你在上面，底下人觉得沉不沉。</strong></p>
+<p><strong>江海不懂「谦下」这个词，它只是低。低，就所有的水都来。</strong></p>
+<p><strong>而「王」这个字，许慎给的训是「天下所归往也」——往，不是管。</strong></p>
+<p><strong>上位者最容易变成一只口袋：每添一件仪仗、每加一道赋、每立一个规矩，背上就沉一分。百姓不说，只是不说。</strong></p>
+<p><strong>「厌」这个字，画的就是那个说不出的时候：又饱又压，动弹不得。</strong></p>
+<p><strong>所以老子给的三条，都不难，只是都不好听：</strong></p>
+<p><strong>发令的时候，把自己写进罚则；分利的时候，把自己排到队尾；被推上去的时候，不拽那件东西。</strong></p>
+<p><strong>最后一条最难，因为位次是有限的，第一只有一个。</strong></p>
+<p><strong>所有人争第一，就必然有一个「争不到」的位置，永远空着，永远有人恨。</strong></p>
+<p><strong>老子不解决这个分配问题——他换了一条线。</strong></p>
+<p><strong>那条线上没有第一个。</strong></p>
+<hr />
+<h2 id="本章金句-65">本章金句</h2>
+<p align="center">
+江海所以能为百谷王者，以其善下之。
+</p>
+<p align="center">
+谷者，泉出通川，是水之走法；
+</p>
+<p align="center">
+非山之凹，乃路之低。
+</p>
+<p align="center">
+王，天下所归往也。
+</p>
+<p align="center">
+往者自至，非呼而来；
+</p>
+<p align="center">
+海以纳百川名，不以大名。
+</p>
+<p align="center">
+欲上民，必以言下之；欲先民，必以身后之。
+</p>
+<p align="center">
+言下者，自入罚则；
+</p>
+<p align="center">
+身后者，自排队尾。
+</p>
+<p align="center">
+处上而民不重，处前而民不害。
+</p>
+<p align="center">
+重者，人背一囊；
+</p>
+<p align="center">
+害者，旗下取物。
+</p>
+<p align="center">
+天下乐推而不厌。
+</p>
+<p align="center">
+厭从厂从猒，饱兽压崖；
+</p>
+<p align="center">
+非嫌其人也，乃觉其沉。
+</p>
+<p align="center">
+以其不争，故天下莫能与之争。
+</p>
+<p align="center">
+争者，两手引一物；
+</p>
+<p align="center">
+不引此物，则无敌可对。
+</p>
+<p align="center">
+不拽位次，不拽名望，
+</p>
+<p align="center">
+只守其低，故天下自平。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>厌是又饱又压。</td></tr>
+<tr class="even"><td>行</td><td>今天让自己站在比他低的那一格。</td></tr>
+<tr class="odd"><td>归</td><td>乐推而不厌。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-65">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>上一章65章讲治理的根本抉择：舍机巧之智，归朴素玄德、与物反。本章承接治理的外王实践，讲谦下、后置、不争的行权之道。</p>
+<p>本章以江海为喻，建立一套非常清晰的秩序逻辑：万物都趋向高处、争先、居上；唯独江海甘愿处在低处，百川之水自然汇聚于此。这是“弱者道之用”的具象示范，也是61章“大国下流”的延伸。</p>
+<p>世人想要居于上位、引领众人，习惯彰显自我、争先夺利；圣人若要领导百姓，言语姿态必先谦下，利益取舍必先退后。</p>
+<p>这种谦下不是刻意装出来的谦卑姿态，不是权谋收买人心，是内在“无执”的外化。正因不把持上位的权势、不抢占身前的利益，百姓居于其下，不会感到压迫沉重；跟随其后，不会被其妨害。天下人乐于推举拥戴，不会厌弃。</p>
+<p>收尾一句“以其不争，故天下莫能与之争”，是全书不争思想的总括。不争，不是放弃所有作为，是不参与世俗那一套争夺资源、名望、位置的博弈；当跳出这套竞争框架，便没有人能和他在同一个维度相争。</p>
+<p>江海之所以能够成为所有河谷溪流归往的归宿，是因为它善于处在低下的位置，所以成为百川所归。</p>
+<p>因此，圣人想要居于民众之上领导他们，言语必先对民众谦下；想要走在民众前面引领他们，自身利益必放在民众之后。</p>
+<p>所以圣人居于上位，民众不觉得有重压负担；走在前面，民众不会感受到侵害。</p>
+<p>天下之人都乐于推举拥戴他而不厌弃。</p>
+<p>正因为他不参与世俗的争夺，天下便没有人能够和他相争。</p>
+<p>时代背景：春秋时代，诸侯争霸、卿大夫争权，人人竞相向上，争国土、争爵位、争话语权。上位者多居高自傲，役使百姓，加重赋税劳役，民众不堪重负，反叛、内乱频发。老子观察到：所有纷争祸患，根源都在“争先、居上”的执念。于是用水流归下的自然之理，给出为政者的立身标尺。这和春秋盛行的“尚贤争先、建功扬名”的主流价值反向而行，属于“与物反矣”的玄德实践。</p>
+<p><strong>逐句终极深解（内嵌核心字造字溯源与春秋语义）</strong></p>
+<p>江海所以能为百谷王者，以其善下之，故能为百谷王</p>
+<p>谷【造字溯源】：甲骨文「谷」，像两山之间的水道，有水流出。本义两山夹峙的溪谷、河谷，水流汇聚通行之处。</p>
+<p>春秋语境：谷，溪谷；也喻虚空、低下之所，对应41章“上德若谷”。</p>
+<p>老子本章义涵：百谷，所有溪谷河川。谷本身是流水的通道，所有溪流顺着地势，往低处流。</p>
+<p>王【造字溯源】：甲骨文「王」，斧钺之形，象征统领、主掌、归往。不是后世单纯的君王，本义是万物归向、汇聚的宗主。</p>
+<p>春秋语境：王，天下所归往。《左传》“王者，往也”，核心语义不是强制统治，是众人主动归附。</p>
+<p>老子本章义涵：百谷王，百川水流主动奔赴、汇聚的终点。江海没有发号施令，只凭地势低下，成为归往之处。</p>
+<p>下【造字溯源】：甲骨文「下」，一横为基准，短画在基准之下，表方位低下、位置居后。</p>
+<p>春秋语境：下，低处；谦下、居下，降低自身姿态。</p>
+<p>老子本章义涵：善下之，主动安处在低处，不向上攀高。这不是被迫跌落，是主动选择的位置，是弱者道之用。</p>
+<p>对照61章“大国者下流”，同喻：大国如同江河的下游，谦下包容，天下归之。</p>
+<p>是以圣人欲上民，必以言下之；欲先民，必以身后之</p>
+<p>上【造字溯源】：甲骨文「上」，基准横线之上加短画，表上方、高位；引申居上位、统领。</p>
+<p>春秋语境：上民，居于民众之上治理、统领民众。</p>
+<p>老子本章义涵：上民，身居上位，承担治理引领的职责。但这个“上”的根基，是言下。</p>
+<p>言【造字溯源】：甲骨文「言」，从舌从口，舌头出口而发声。本义言语、言说、表态、政令言辞。</p>
+<p>春秋语境：言，不单是闲谈，包含政令、许诺、教化、表态。</p>
+<p>老子本章义涵：以言下之，他发布言辞、政令的时候，姿态、措辞、立场谦下，不高高在上发号施令，不把自我意志凌驾于民。</p>
+<p>先【造字溯源】：金文「先」，从人从止（脚），人抬脚走在前，领先、在前。</p>
+<p>春秋语境：先民，走在百姓前面，率先、引领。当时诸侯、贵族争先立功、争先取利。</p>
+<p>老子本章义涵：欲先民，想要引领众人；身后之，把自身的利益、得失、奖赏放在百姓的后面。优先成全众人，后置一己之私。</p>
+<p>这里要区分：不是不居上、不引领；是居上而不以势压人，在前而不以利争先。</p>
+<p>是以圣人处上而民不重，处前而民不害</p>
+<p>重【造字溯源】：金文「重」，从人从东，本义厚重、沉重；引申负担、重压。</p>
+<p>春秋语境：重，负担、压迫。民重，民众承受过重的赋税、劳役、威压。</p>
+<p>老子本章义涵：民不重，民众不会因为他居于上位，而感受到沉重的压迫、负担。上位者没有不断索取、彰显权威，民众的生存不被挤压。</p>
+<p><strong>害【造字溯源】：</strong>金文「害」，从宀、从口，本意为妨害、伤害，侵损。</p>
+<p>春秋语境：害，祸害、侵害。</p>
+<p>老子本章义涵：民不害，圣人走在前面，不会抢夺资源、抢占好处，不会妨害民众的生存与发展。很多引领者，借“带头”之名攫取利益，这就是“害”。</p>
+<p>是以天下乐推而不厌</p>
+<p>推【造字溯源】：金文「推」，从手、隹声。以手推举、举荐、拥护。</p>
+<p>春秋语境：推，推举、推戴，主动拥戴上位者，不是武力胁迫臣服。</p>
+<p>老子本章义涵：乐推，发自内心推举拥戴。厌，厌弃、厌烦。没有压迫与争夺，天下人持续拥戴而不厌弃。</p>
+<p>以其不争，故天下莫能与之争</p>
+<p>争【造字溯源】：甲骨文「争」，两只手拉扯一物，互相抢夺。本义争夺、角力、竞取。</p>
+<p>春秋语境：争，争土地、爵位、财利、名声，是当时列国与卿大夫的常态。</p>
+<p>老子本章义涵：不争，不参与这种两手相夺式的竞逐。他的目标不是在既有的名利位次里赢过别人，而是守下、守后、守无执。</p>
+<p>别人争夺的赛道，他不入；赛道不同，自然没有人可以同他相争。这不是战胜对手，是跳出竞争本身。</p>
+<p>呼应八章上善若水，水善利万物而不争。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动四十章【弱者道之用】：善下、身后，正是弱者道之用的为政落地。</p>
+<p>联动六十一章【大国下流】：江海百谷王，和大国居下流，是同一个水喻体系。</p>
+<p>联动八章【上善若水，水善利万物而不争】：本章是水之不争，向外延伸到治理、领袖的实践。</p>
+<p>联动五十九章【啬】：不争，收敛向外争夺的耗散，养护德本，即是啬。</p>
+<p>联动64章【辅万物之自然而不敢为】：圣人下之、后之，不强行驱使、不抢占，辅助百姓自然生长。</p>
+<p>联动65章【与物反矣】：世人喜上、喜先；圣人居下、居后，和世俗追逐的方向反向。</p>
+<p>联动22章【夫唯不争，故天下莫能与之争】：直接承接22章的结论，由修身拓展到治国。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>本章承接65章玄德“与物反”的内核，用江海的自然意象，给出领导者的行为范式。</p>
+<p>世间众人的本能，都是向往高位、争先获利；圣人明白汇聚与引领的秘密不在于高高在上，而在于善下、退后。想要居于上位治理民众，言辞立场必须谦下；想要走在前引领众人，必先把个人利益放在后面。</p>
+<p>这样的上位者，不会给民众带来沉重的压迫，不会侵害民众的生存。天下人发自内心推举他，不会厌弃。</p>
+<p>核心的枢纽是不争。不争不是不作为，不是放弃引领，是不进入世俗争夺名利权位的博弈。所有人都在向上争抢的时候，他安于低下、退后的位置，跳出竞争的赛道，所以天下没有人能够和他相争。</p>
+<p>65章讲内在根基：去智归朴；本章讲外在行持：谦下不争。内有玄德朴素，外能谦下退后，是一套完整的外王修身体系。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<p>62：万物之奥，道无弃人；拱璧驷马，不如坐进此道</p>
+<p>63：为无为，事无事，味无味；图难于易，为大于细，圣人终不为大</p>
+<p>64：为之于未有，治之于未乱；慎终如始，辅万物之自然而不敢为</p>
+<p>65：善为道者，非以明民，将以愚之；知稽式，与物反，乃大顺</p>
+<p>66：江海为百谷王，善下；圣人下之、后之，以其不争，故莫能与之争</p>
+<p>继续推进融合</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本，见第一节。<br />
+〔三〕字书：《说文解字》「谷，泉出通川为谷」「王，天下所归往也」「海，天池也，以纳百川者」「厌，笮也」「争，引也」「重，厚也」「害，伤也」「推，排也」，见第四至第十节。《白虎通》「王者，往也」，见第五节。<br />
+〔四〕史证：《左传·襄公二十七年》弭兵之会「晋楚争先」，见第二节。<br />
+〔五〕儒道对读：《论语·雍也》「己欲立而立人」、《孟子·尽心下》「民为贵」、《论语·泰伯》「君子笃于亲」，见第十四节。<br />
+〔六〕内证：参本书第八章（上善若水）、第二十二章（夫唯不争）、第四十章（弱者道之用）、第五十九章（啬）、第六十一章（大国下流）、第六十五章（与物反）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

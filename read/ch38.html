@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三十八章｜上德不德</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch37.html" data-next="ch39.html"><h1 id="第三十八章上德不德">第三十八章｜上德不德</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十一章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+上德不德，是以有德；下德不失德，是以无德。
+</p>
+<p align="center">
+上德无为而无以为；下德无为而有以为。
+</p>
+<p align="center">
+上仁为之而无以为；上义为之而有以为。
+</p>
+<p align="center">
+上礼为之而莫之应，则攘臂而扔之。
+</p>
+<p align="center">
+故失道而后德，失德而后仁，失仁而后义，失义而后礼。
+</p>
+<p align="center">
+夫礼者，忠信之薄，而乱之首。
+</p>
+<p align="center">
+前识者，道之华，而愚之始。
+</p>
+<p align="center">
+是以大丈夫处其厚，不居其薄；处其实，不居其华。
+</p>
+<p align="center">
+故去彼取此。
+</p>
+<hr />
+<h2 id="本章导读-37">本章导读</h2>
+<p>这一章是全书秩序论的总纲，也是老子对同时代最正面的一次回应。</p>
+<p>第十八章讲「大道废，有仁义」，说的是现象：本然秩序一散，补救之物就登场。这一章往前推一步，把这条下滑路画成一道五级台阶——道、德、仁、义、礼——并且给出每一级的判语。</p>
+<p>判语只用四个字：「无以为」「有以为」。有没有那个「为」的用意，是这一整章的分水岭。</p>
+<p>要紧的是，这一章容易被读成老子骂孔子。读成骂，就丢掉了它最有分量的部分：<strong>老子承认仁、义、礼在失道之后确有功用，他只是指出它们的位置在补救层，不在本源层。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>全书秩序论总纲：道、德、仁、义、礼五级，判语只在「无以为／有以为」四字。</p>
+<h2 id="本章原文-37">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+上德不德，是以有德；下德不失德，是以无德。上德无为而无以为；下德无为而有以为。上仁为之而无以为；上义为之而有以为。上礼为之而莫之应，则攘臂而扔之。故失道而后德，失德而后仁，失仁而后义，失义而后礼。夫礼者，忠信之薄，而乱之首。前识者，道之华，而愚之始。是以大丈夫处其厚，不居其薄；处其实，不居其华。故去彼取此。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「上德」，合道之德，本性自然流露；「不德」，不自知、不标榜。「下德」，刻意守持德行，把「有德」当作要守住的目标。「无以为」「有以为」，有无那层用意、作意。「攘臂而扔之」，捋袖伸臂强引之使从；扔，牵引、强使顺从。「前识」，预揣人心、预判利害的权谋智巧，非第十六章「知常曰明」。「华」，外在文饰、排场、名号；「实」，内在本真素朴；「厚」，道与上德；「薄」，仁义礼这类次生代偿。「去彼取此」，舍薄华，取厚实。又，「下德」句诸本或作「无为而有以为」，帛书作「为之而有以为」，一字之差，义皆可通：作「无为」者谓其不妄为而心存守德，作「为之」者谓其已落造作；本书从通行本。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>上德不德，是以有德；下德不失德，是以无德——分水岭只在「有以为／无以为」。</td></tr>
+<tr class="even"><td>用</td><td>五级台阶：失道而后德，失德而后仁，失仁而后义，失义而后礼；礼者，忠信之薄而乱之首。</td></tr>
+<tr class="odd"><td>落</td><td>前识者，道之华而愚之始；大丈夫处其厚不居其薄，处其实不居其华。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：仁义礼在失道之后确有功用，位置在补救层，不在本体层。</p>
+<h2 id="核心词">核心词｜9 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>上德</strong></td><td>合道之德</td><td>自然流露</td></tr>
+<tr class="even"><td><strong>不德</strong></td><td>不自知、不标榜</td><td>是以有德</td></tr>
+<tr class="odd"><td><strong>无以为</strong></td><td>无那层用意</td><td>上德、上仁</td></tr>
+<tr class="even"><td><strong>有以为</strong></td><td>有那层用意</td><td>下德、上义</td></tr>
+<tr class="odd"><td><strong>攘臂</strong></td><td>捋袖伸臂</td><td>强引之使从</td></tr>
+<tr class="even"><td><strong>扔</strong></td><td>牵引、强使顺从</td><td>非今语抛掷</td></tr>
+<tr class="odd"><td><strong>前识</strong></td><td>预揣人心、预判利害</td><td>非「知常曰明」</td></tr>
+<tr class="even"><td><strong>华</strong></td><td>外在文饰、排场</td><td>道之华</td></tr>
+<tr class="odd"><td><strong>厚</strong></td><td>道与上德</td><td>处其厚</td></tr>
+</tbody></table></div>
+<h2 id="一总纲一道五级台阶">一、总纲：一道五级台阶</h2>
+<p>先立一张表，五级摆在明处。</p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>作意</th>
+<th>迹象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>无</td>
+<td>万物自化，无可名</td>
+</tr>
+<tr class="even">
+<td>上德</td>
+<td>无以为</td>
+<td>有德而不自知</td>
+</tr>
+<tr class="odd">
+<td>下德</td>
+<td>有以为</td>
+<td>守德而恐失之</td>
+</tr>
+<tr class="even">
+<td>仁</td>
+<td>为之而无以为</td>
+<td>主动体恤，不图报</td>
+</tr>
+<tr class="odd">
+<td>义</td>
+<td>为之而有以为</td>
+<td>带是非、有立场</td>
+</tr>
+<tr class="even">
+<td>礼</td>
+<td>强之而莫之应</td>
+<td>攘臂而扔之</td>
+</tr>
+</tbody>
+</table></div>
+<p>自上往下看，有一个统一的规律：<strong>越往下，越靠「作意」撑；作意越重，越要靠强制。</strong></p>
+<p>道这一层没有作意，所以什么也不用做；到礼这一层，作意最重，所以做了还得拽着人做。</p>
+<p>这张表还有一层用法：它不是用来给别人分级的，是用来认出自己此刻站在第几级。<strong>你今天做一件好事，是为了它本身，还是为了它在你身上留下的样子？</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="38" data-stem="ch38-wu-ji-tai-jie">
+<svg viewBox="0 0 380 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="越往下，越靠作意撑；作意越重，越要强制" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="548" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 八 章 · 滑 落</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">五级滑落</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">不是一级一级走下去的，是一失再失滑下来的。</text>
+<rect x="26" y="126" width="110" height="30" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="26" y="126" width="3" height="30" fill="#4A5C55"/>
+<text x="38" y="146" font-size="8.4" fill="#4A5C55">道</text>
+<text x="144" y="139" font-size="5.2" fill="#4A5C55">无</text>
+<text x="144" y="151" font-size="5.8" fill="#6E6459">万物自化</text>
+<line x1="78" y1="159" x2="78" y2="152" stroke="#C9B79A" stroke-width="0.7" marker-end="url(#arrS)"/>
+<rect x="40" y="156" width="110" height="30" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="40" y="156" width="3" height="30" fill="#2F2A24"/>
+<text x="52" y="176" font-size="8.4" fill="#2F2A24">上德</text>
+<text x="158" y="169" font-size="5.2" fill="#2F2A24">无以为</text>
+<text x="158" y="181" font-size="5.8" fill="#6E6459">有德而不自知</text>
+<line x1="92" y1="189" x2="92" y2="182" stroke="#C9B79A" stroke-width="0.7" marker-end="url(#arrS)"/>
+<rect x="54" y="186" width="110" height="30" fill="#F6E9E2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="54" y="186" width="3" height="30" fill="#A2503B"/>
+<text x="66" y="206" font-size="8.4" fill="#A2503B">下德</text>
+<text x="172" y="199" font-size="5.2" fill="#A2503B">有以为</text>
+<text x="172" y="211" font-size="5.8" fill="#6E6459">守德而恐失</text>
+<line x1="106" y1="219" x2="106" y2="212" stroke="#C9B79A" stroke-width="0.7" marker-end="url(#arrS)"/>
+<rect x="68" y="216" width="110" height="30" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="68" y="216" width="3" height="30" fill="#2F2A24"/>
+<text x="80" y="236" font-size="8.4" fill="#2F2A24">仁</text>
+<text x="186" y="229" font-size="5.2" fill="#2F2A24">为之而无以为</text>
+<text x="186" y="241" font-size="5.8" fill="#6E6459">体恤不图报</text>
+<line x1="120" y1="249" x2="120" y2="242" stroke="#C9B79A" stroke-width="0.7" marker-end="url(#arrS)"/>
+<rect x="82" y="246" width="110" height="30" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="82" y="246" width="3" height="30" fill="#A2503B"/>
+<text x="94" y="266" font-size="8.4" fill="#A2503B">义</text>
+<text x="200" y="259" font-size="5.2" fill="#A2503B">为之而有以为</text>
+<text x="200" y="271" font-size="5.8" fill="#6E6459">带是非立场</text>
+<line x1="134" y1="279" x2="134" y2="272" stroke="#C9B79A" stroke-width="0.7" marker-end="url(#arrS)"/>
+<rect x="96" y="276" width="110" height="30" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="96" y="276" width="3" height="30" fill="#A2503B"/>
+<text x="108" y="296" font-size="8.4" fill="#A2503B">礼</text>
+<text x="214" y="289" font-size="5.2" fill="#A2503B">攘臂而扔之</text>
+<text x="214" y="301" font-size="5.8" fill="#6E6459">强引使从</text>
+<text x="190" y="332" font-size="5.2" fill="#A2503B" text-anchor="middle">失道而后德，失德而后仁，失仁而后义，失义而后礼。</text>
+<rect x="20" y="346" width="340" height="54" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="363" font-size="5.2" fill="#2F2A24" text-anchor="middle">大丈夫处其厚，不居其薄；处其实，不居其华。</text>
+<text x="190" y="379" font-size="5.2" fill="#6E6459" text-anchor="middle">不是分出谁高谁低，是认出自己此刻站在第几级。</text>
+<text x="190" y="393" font-size="5.2" fill="#A2503B" text-anchor="middle">压住滑落的，不是往上爬，是不再加那层作意。</text>
+<line x1="20" y1="410" x2="360" y2="410" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="424" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="440" font-size="8.4" fill="#2F2A24">失道而后德，失德而后仁，失仁而后义，失义而后礼。</text>
+<text x="20" y="456" font-size="8.4" fill="#2F2A24">药可治病，药不是饭；礼可维序，礼不是和。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、总纲：一道五级台阶」</i><b>五级滑落</b>读图一句：失道而后德，失德而后仁，失仁而后义，失义而后礼。</figcaption>
+</figure>
+<h2 id="二背景礼与仪分了家">二、背景：礼与仪分了家</h2>
+<p>第三十八章是全书「滑落」的总纲：道→德→仁→义→礼。这一条链，在春秋有极具体的现场。</p>
+<p>现场就是「礼」与「仪」分了家。</p>
+<p>礼的本义，是履——人所践履的路径，里面有敬、有诚、有分寸。到春秋末，礼渐渐变成了仪：进退有节，周旋有度，揖让有数，而里面的敬与诚薄了。《左传》记大量朝聘宴享，仪节一丝不乱，背后的算计一分不少。</p>
+<p>忠信一薄，礼就成了表演。表演需要观众，观众需要排场，排场需要财力——于是礼越做越繁，越繁越假。</p>
+<p>老子说「礼者，忠信之薄，而乱之首」，说的不是礼不好，是礼出现在忠信之后；到了礼这一层，前面的都已经失掉了。</p>
+<hr />
+<h2 id="三上德不德是以有德">三、上德不德，是以有德</h2>
+<p>上等的德顺本性自然流露，不刻意彰显、不标榜自己有德。这份德行发自内在，所以是真有德。</p>
+<p>次一等的德，时时刻刻警醒自己不要丢掉有德的形象，刻意维持那副君子模样。德行被「我要守德」这个念头束住，成了外在标准，本真就失了。</p>
+<p><strong>「不德」这三个字是全章的钥匙</strong>：不是没有德，是不把德当一个东西去持有。一持有，德就从身上变成了手里的一件物什；手里有物，就得时时看住它别掉了。</p>
+<p>时代这一层值得补一句：上古物资匮乏、仪节简单，人与人相处质朴直接，接近上德浑然自化的状态。周礼运行数百年，外在形式不断加码——丧葬的饰物垂落长过人身，祭祀宴饮的仪节层层堆叠。形式一重，人就得靠「守」来维持，下德由此而成。</p>
+<hr />
+<h2 id="四上德无为而无以为下德无为而有以为">四、上德无为而无以为；下德无为而有以为</h2>
+<p>上德顺道无为，没有教化他人、拯救天下的目标，万物自然生化。<br />
+下德虽不妄为作乱，但心里始终带着目标：守住德行、成就君子人格——这就是「有以为」。</p>
+<p>这一句的分界极细：两者都不乱动，差别只在<strong>心里有没有那本账</strong>。</p>
+<p>上德做事，做完就完；下德做事，做完还要记一笔。记的那一笔，不是给别人看的，是给自己看的——<strong>给自己看的那一笔，恰恰是要紧处。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="38" data-stem="ch38b-na-ben-zhang">
+<svg viewBox="0 0 380 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两者都不乱动，差别只在心里有没有那本账" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="606" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 八 章 · 其 二</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">那 本 账</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">上德无为而无以为；下德无为而有以为。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">「不德」不是没有德，是不把德当一个东西去持有；一持有，德就从身上变成了手里的一件物什。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459">手里有物，就得时时看住它别掉了。</text>
+<text x="24" y="152" font-size="5.0" fill="#4A5C55">一、上德：做完就完，手上没有东西</text>
+<rect x="26" y="164" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="276" x2="340" y2="276" stroke="#DCCBB0" stroke-width="0.9"/>
+<circle cx="112" cy="222.0" r="6.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M112,228.0 Q118.0,250.0 110.0,246.0" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M110.0,246.0 L102.0,276" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M110.0,246.0 L121.0,276" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M113.0,230.0 L124.0,240.0 M111.0,230.0 L103.0,242.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="268" cy="222.0" r="6.0" fill="none" stroke="#8A7C69" stroke-width="1.0"/>
+<path d="M268,228.0 Q274.0,250.0 266.0,246.0" fill="none" stroke="#8A7C69" stroke-width="1.1"/>
+<path d="M266.0,246.0 L258.0,276" stroke="#8A7C69" stroke-width="1.1"/>
+<path d="M266.0,246.0 L277.0,276" stroke="#8A7C69" stroke-width="1.1"/>
+<path d="M269.0,230.0 L280.0,240.0 M267.0,230.0 L259.0,242.0" fill="none" stroke="#8A7C69" stroke-width="1.0"/>
+<path d="M120,242 l38,7" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M260,242 l-32,7" stroke="#8A7C69" stroke-width="1.0"/>
+<path d="M156,240 L200,240 L196,262 L160,262 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M160,248 L196,248 L196,262 L160,262 Z" fill="#DDE9E1" stroke="none"/>
+<line x1="158" y1="248" x2="198" y2="248" stroke="#E6D8C2" stroke-width="0.5"/>
+<text x="190" y="292" font-size="4.5" fill="#2F2A24" text-anchor="middle">水递过去，手就空了——事做完，事就完了</text>
+<text x="24" y="322" font-size="5.0" fill="#4A5C55">二、下德：另一只手里，攥着一本账</text>
+<rect x="26" y="334" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="446" x2="340" y2="446" stroke="#DCCBB0" stroke-width="0.9"/>
+<circle cx="112" cy="392.0" r="6.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M112,398.0 Q118.0,420.0 110.0,416.0" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M110.0,416.0 L102.0,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M110.0,416.0 L121.0,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M113.0,400.0 L124.0,410.0 M111.0,400.0 L103.0,412.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="268" cy="392.0" r="6.0" fill="none" stroke="#8A7C69" stroke-width="1.0"/>
+<path d="M268,398.0 Q274.0,420.0 266.0,416.0" fill="none" stroke="#8A7C69" stroke-width="1.1"/>
+<path d="M266.0,416.0 L258.0,446" stroke="#8A7C69" stroke-width="1.1"/>
+<path d="M266.0,416.0 L277.0,446" stroke="#8A7C69" stroke-width="1.1"/>
+<path d="M269.0,400.0 L280.0,410.0 M267.0,400.0 L259.0,412.0" fill="none" stroke="#8A7C69" stroke-width="1.0"/>
+<path d="M120,412 l38,7" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M260,412 l-32,7" stroke="#8A7C69" stroke-width="1.0"/>
+<path d="M156,410 L200,410 L196,432 L160,432 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M160,418 L196,418 L196,432 L160,432 Z" fill="#DDE9E1" stroke="none"/>
+<line x1="158" y1="418" x2="198" y2="418" stroke="#E6D8C2" stroke-width="0.5"/>
+<path d="M104,408 l-26,12" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="60" y="394" width="19" height="27" fill="#FBEFE7" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="69.5" y1="396" x2="69.5" y2="419" stroke="#A2503B" stroke-width="0.4"/>
+<line x1="64" y1="404" x2="76" y2="404" stroke="#A2503B" stroke-width="0.4"/>
+<text x="69.5" y="416" font-size="3.8" fill="#A2503B" text-anchor="middle">德</text>
+<text x="190" y="462" font-size="4.5" fill="#2F2A24" text-anchor="middle">事一样做完了，可还记了一笔——这一笔是记给自己看的</text>
+<line x1="24" y1="480" x2="356" y2="480" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="488" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="504" font-size="4.8" fill="#2F2A24" text-anchor="middle">上德做事，做完就完；下德做事，做完还要记一笔。</text>
+<text x="190" y="517" font-size="4.6" fill="#4A5C55" text-anchor="middle">给自己看的那一笔，恰恰是要紧处。</text>
+<line x1="20" y1="534" x2="360" y2="534" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="548" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="564" font-size="8.4" fill="#2F2A24">上德做完就完，下德做完还要记一笔。</text>
+<text x="20" y="580" font-size="8.4" fill="#2F2A24">给自己看的那一笔，恰恰是要紧处。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「四、上德无为而无以为；下德无为而有以为」</i><b>那本账</b>读图一句：上德做完就完，下德做完还要记一笔。</figcaption>
+</figure>
+<h2 id="五上仁为之而无以为上义为之而有以为">五、上仁为之而无以为；上义为之而有以为</h2>
+<p>到仁这一层，已经开始主动作为。上等的仁，发自悲悯去扶助人，没有谋名图报的私心。<strong>这正是孔子理想中的仁。</strong></p>
+<p>落到义，就立起了是非对错的分别标准。行义之时自带评判、站队、取舍，有立场、有期待——这就是「有以为」。</p>
+<p>这一句我要说清一层：<strong>孔子本人的仁，理想状态正是「为之而无以为」。</strong> 老子在这里并没有把孔子放在「有以为」那一格上，而是把「义」放在那一格。「义」向下流传，很容易滑成「借义之名，攻伐异己、争夺话语权」。</p>
+<p>一字之差，位置差得很远：<strong>仁是「我去帮你」，义是「你该如此」。</strong> 前者只有动作，后者带着判词。判词一出，就有了「谁不合义」这个问题，也就有了对立。</p>
+<hr />
+<h2 id="六上礼为之而莫之应则攘臂而扔之">六、上礼为之而莫之应，则攘臂而扔之</h2>
+<p>这一句是全章最见筋骨的地方，也是最需要时代背景的一处。</p>
+<p>西周早期的礼，扎根血缘亲情，仪节简约，器物规格匹配当时有限的生产力。天子九鼎、诸侯七鼎、大夫五鼎、士三鼎，这套数目不是摆设，是当时物力所能承载的上限。礼是人心自然的外化，人发自内心认同。</p>
+<p>到了春秋，两件事同时发生：</p>
+<p><strong>一是礼制自身繁化。</strong> 数百年堆叠，丧葬的璎珞繁长垂地，宴饮的流程层层加码。形式脱离本心，礼慢慢变成一副沉重的外壳。</p>
+<p><strong>二是生产力提升。</strong> 手工业与农耕发展，物资充裕；士与卿大夫有财力置办超越自身等级的鼎器、宴游器具。旧等级的物质约束被现实突破，僭越从念想变成了可以办到的事，攀比之风随之而起。</p>
+<p>于是旧礼制两面吃紧：一边是臃肿繁琐的外壳，一边锁不住富足之后的欲望。人心不再呼应这套等级约束，礼仪只剩应付。</p>
+<p>掌权者仍死守条文，就只能靠名分、刑罚、等级去强逼众人遵从。<strong>这就是「攘臂而扔之」——捋起袖子，把人拽过来。</strong></p>
+<p>金字塔的最底层，离道最远：内在的感通已经耗尽，只剩外在强制。</p>
+<p>这里要替孔子说一句公道话：孔子一生奔走复礼，同时也希望删繁就简，让礼回到内在的仁。老子不是否定礼的价值，他预判的是礼的演化终点：形式臃肿、物力突破旧框架、人心不再呼应，这时候的复礼，最后只能落到强制拉扯。</p>
+<hr />
+<h2 id="七失道而后德失德而后仁失仁而后义失义而后礼">七、失道而后德，失德而后仁，失仁而后义，失义而后礼</h2>
+<p>这是整条滑落链的总纲。</p>
+<p>大道流行，万物自化，不必单独提倡德；本然的道隐去，才需要彰显德；德的本真流失，才提倡仁；仁的温情衰减，才设立义来分辨是非；义的公信耗散，最后只能搬出礼来约束人。</p>
+<p><strong>每一级都是前一级失效之后的替代品，而不是前一级的升级版。</strong> 这句话反着读最清楚：不是礼比义高明，是义不管用了，才需要礼。</p>
+<p>春秋的礼，还叠加了两层时代变量：礼制自身繁化，生产力提升带来物质僭越。这两层加速了瓦解——<strong>不是人心一夜变坏，是外壳变重了、欲望有处可去了。</strong></p>
+<p>第十八章「大道废，有仁义」是现象，这一章是完整的层级演化。孔子整套仁义礼教化体系，全部诞生在这个「失道之后」的代偿链条之中——这不是贬低，是给它定位。</p>
+<hr />
+<h2 id="八夫礼者忠信之薄而乱之首">八、夫礼者，忠信之薄，而乱之首</h2>
+<p>当一个社会只能靠强制的礼维持秩序，就说明人与人天然的忠信已经稀薄。</p>
+<p>这里的「礼」，已经不是西周初年那种朴素的情感表达，而是堆满繁文、器物排场、等级枷锁的礼。生产力放开供给，旧等级规则与现实物力互相冲突，人竞相攀比器用排场——礼从内心的敬意，变成身份与财富的炫示。</p>
+<p>所以礼是忠信不足的补救品，也是动乱持续生发的开端。</p>
+<p><strong>边界要在这里厘清</strong>：礼本身不是祸根。忠信尚存、仪节简约之时，礼是温情的仪节；忠信稀薄之后，礼变得臃肿、沦为攀比与强制的工具，才不断催生伪装与算计，动乱难以根除。</p>
+<p>这与第十八章的孝慈、忠臣是同一个结构：都是裂痕出现之后的补偿，不是本源。</p>
+<hr />
+<h2 id="九前识者道之华而愚之始">九、前识者，道之华，而愚之始</h2>
+<p>「前识」，预先揣度人心、预判利害的权谋智巧。当时游士谋臣盛行，专以揣摩君主心思、设计权谋与教化方案为能事。</p>
+<p>这套预先算计的智巧，只是道浮华的外皮，不是道本身。</p>
+<p>很多人看清了礼仪可以表演、器物可以僭越，于是琢磨怎么用礼制、名分、话术去博弈牟利。<strong>执着于用这套人为设计的智术去改造人心、治理天下，就是迷惑的开端。</strong></p>
+<p>这一句与两处对得上：<br />
+第十六章「知常曰明」——向内观复的明。<br />
+第十九章「绝圣弃智」——所绝者正是这套向外算计的智。</p>
+<p>老子警惕的从来不是思考与谋划本身，是<strong>把算计当根本</strong>。算计能算出别人的下一步，算不出自己该往哪儿走。</p>
+<hr />
+<h2 id="十大丈夫处其厚不居其薄处其实不居其华">十、大丈夫处其厚，不居其薄；处其实，不居其华</h2>
+<p>「厚」，道与上德；「薄」，仁义礼这类次生代偿。「实」，内在本真素朴；「华」，外在文饰、排场、名号。</p>
+<p>体道的人安守厚重本实，不停在浅薄的代偿层；守住内在素朴，不去追那些名号、仪节、器物排场。</p>
+<p>「去彼取此」，就是这道金字塔的最终抉择：<strong>舍浮华表层，归道与素朴。</strong></p>
+<p>这一句不是教人抛弃人伦、拒绝行善。它说的是：<strong>扎根在内，德行自然流露，不必靠繁复仪节、贵重礼器、外在等级来证明自己有德。</strong></p>
+<p>一句分辨：靠仪节证明的德，撤了仪节就没了；从里面长出来的德，撤了什么都还在。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="38" data-stem="ch38c-hou-yu-bo">
+<svg viewBox="0 0 380 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="处其厚，不居其薄；处其实，不居其华" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="606" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 八 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">厚 与 薄</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">大丈夫处其厚，不居其薄；处其实，不居其华。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">「厚」，道与上德；「薄」，仁义礼这类次生代偿；「实」是内在本真，「华」是外在文饰与排场。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459">靠仪节证明的德，撤了仪节就没了；从里面长出来的德，撤了什么都还在。</text>
+<text x="24" y="152" font-size="5.0" fill="#4A5C55">一、薄：一层彩绘，后面是空的</text>
+<rect x="26" y="164" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="120" y="186" width="10" height="92" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="120" y="186" width="3" height="92" fill="#E7C9B8" stroke="none"/>
+<rect x="130" y="186" width="140" height="92" fill="#FAF5E9" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="136" y="192" width="128" height="80" fill="none" stroke="#C9B79A" stroke-width="0.5" stroke-dasharray="3 4"/>
+<text x="200" y="230" font-size="4.5" fill="#A2977F" text-anchor="middle">里面是空的</text>
+<text x="200" y="244" font-size="4.0" fill="#BEB2A0" text-anchor="middle">看得见的只有外面那层彩</text>
+<path d="M120,224 l10,6 M120,236 l10,6" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="70" y1="232" x2="108" y2="232" stroke="#A2503B" stroke-width="1.3" marker-end="url(#arrS)"/>
+<text x="64" y="228" font-size="4.5" fill="#A2503B">撞</text>
+<text x="200" y="292" font-size="4.5" fill="#2F2A24" text-anchor="middle">板薄、里面空：一撞，彩皮先裂</text>
+<text x="24" y="322" font-size="5.0" fill="#4A5C55">二、厚：素面，撞上去只闷响</text>
+<rect x="26" y="334" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="120" y="356" width="96" height="92" fill="#E4D9C0" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="124" y1="362" x2="212" y2="368" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="372" x2="212" y2="378" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="382" x2="212" y2="388" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="392" x2="212" y2="398" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="402" x2="212" y2="408" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="412" x2="212" y2="418" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="422" x2="212" y2="428" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="432" x2="212" y2="438" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="124" y1="442" x2="212" y2="448" stroke="#C9B79A" stroke-width="0.5"/>
+<line x1="70" y1="402" x2="114" y2="402" stroke="#2F2A24" stroke-width="1.0" marker-end="url(#arr)"/>
+<text x="64" y="398" font-size="4.5" fill="#6E6459">撞</text>
+<path d="M216,394 q10,-3 18,0 M216,406 q12,-3 20,0" fill="none" stroke="#BEB2A0" stroke-width="0.6"/>
+<text x="200" y="462" font-size="4.5" fill="#2F2A24" text-anchor="middle">整木厚料，不上一道漆：力走进去，散在里头</text>
+<line x1="24" y1="480" x2="356" y2="480" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="488" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="504" font-size="4.8" fill="#2F2A24" text-anchor="middle">去彼取此：舍浮华的表层，归道与素朴。</text>
+<text x="190" y="517" font-size="4.6" fill="#4A5C55" text-anchor="middle">厚不是笨重，是不靠外面那层撑着。</text>
+<line x1="20" y1="534" x2="360" y2="534" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="548" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="564" font-size="8.4" fill="#2F2A24">靠仪节证明的德，撤了仪节就没了。</text>
+<text x="20" y="580" font-size="8.4" fill="#2F2A24">厚不是笨重，是不靠外面那层撑着。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、大丈夫处其厚，不居其薄；处其实，不居其华」</i><b>厚与薄</b>读图一句：靠仪节证明的德，撤了仪节就没了。</figcaption>
+</figure>
+<h2 id="十一儒道对照同一个病灶两条路径">十一、儒道对照：同一个病灶，两条路径</h2>
+<p>老子与孔子处在同一个春秋晚期的变局里，看见的是同一处病，开出的是两条路。</p>
+<p><strong>孔子</strong>：秩序崩坏，根在人不守仁、不循礼。所以有为救世——克己复礼、兴教化、正名分，用仁义礼这套体系修补裂痕。这套方案属于失道之后的代偿手段，能托住人伦、短期维稳，有不可替代的现实价值。他也希望删减繁礼、回归礼内在的仁，只是整体框架仍是主动修补。</p>
+<p><strong>老子</strong>：乱世的根，不在「有为」，在人与人之间那份质朴不假修饰的忠信散了。礼制繁化、物力丰裕又放大了欲望，进一步加速瓦解。仁义礼是裂痕出现之后才诞生的补救方案；补救性的有为能暂稳局面，一旦固化成外在标准、身份符号、攀比表演的工具，就极易滋生伪装与博弈，动乱反复难根治。</p>
+<p>一句校准：<strong>老子不否认孔子方案的现实功用，只指出它的位置</strong>——仁义礼是本源消散之后的药。</p>
+<p>药能治病，可药一旦变成人人追逐、表演、攀比的目标，就生伪善：旧裂痕未愈，新的伪装与争斗又起，治标难治本。</p>
+<p>所以两条路并不对立：<br />
+站在现实治理、人伦践行的层面，孔子的有为是世间担当；<br />
+站在本源究竟的层面，老子的无为归根，是回到万物本然的路。</p>
+<p><strong>一个是把屋子撑住，一个是把地基补上。</strong> 撑住的人不该被讥为浅，补基的人也不该被讥为空。</p>
+<hr />
+<h2 id="十二与全书贯通">十二、与全书贯通</h2>
+<p>第十四章：道体，无形无象，是一切层级的源头。<br />
+第十五章：体道者的心境，「敦兮其若朴」，正是上德的人格样态。<br />
+第十六章：修法，致虚守静、观复知常，回归大道。<br />
+第十七章：治世四层，是这套层级在邦国治理上的落地。<br />
+第十八章：代偿规律——本源缺损，次生价值显现。<br />
+第十九章：破相之路——撤掉圣智仁义巧利的文饰标杆，向内见素抱朴。<br />
+第三十八章：完整梳理滑落金字塔，并纳入两大时代变量：礼制自身繁化、生产力提升带来的物质僭越；辨析儒者有为救世的位置与局限，给出抉择原则。</p>
+<p>完整演化：</p>
+<p><strong>大道自化（无对立、无需代偿，仪简物朴）→ 道隐而重德 → 德衰而倡仁 → 仁衰而立义判是非 → 义失效而制礼约束 → 礼不断繁化、叠加物质攀比，忠信变薄，动乱滋生。</strong></p>
+<p>层级越往下，人为作意、形式束缚、物质攀比、强制管控越多，本然自化越少。</p>
+<p>一句收束：<strong>第十八章讲「已经出了什么事」，第十九章讲「怎么撤」，这一章讲「为什么会一级一级掉下来」。</strong></p>
+<hr />
+<h2 id="十三避坑要点-6">十三、避坑要点</h2>
+<ol type="1">
+<li><strong>读成老子骂孔子、反仁义礼。</strong> 他反的是把药当饭，不反药。孔子之仁在他笔下正是「为之而无以为」，位置不低。</li>
+<li><strong>读成「所以不必行善、不必守礼」。</strong> 失道之后，代偿体系是必要的托底。这一章给的是位置感，不是撤手令。</li>
+<li><strong>把「上德不德」做成「什么都不用修」。</strong> 上德不是不修来的，是修到不必再记着自己在修。</li>
+<li><strong>把「礼」一棍打死。</strong> 忠信尚存时的简礼是温情；被判的是臃肿、攀比、强制的那一套。<strong>同名为礼，不是一物。</strong></li>
+<li><strong>把「前识」读成一切聪明才智。</strong> 说的是揣人心、算利害、以术驭人的那一类；思虑本身不在摒弃之列。</li>
+<li><strong>拿这五级去给人排座次。</strong> 它是照自己的尺：你今天是在做，还是在守着自己做过的样子。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+判语只在四个字：无以为、有以为。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+仁义礼在失道之后确有用，位置在补救层，不在本体层。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+五级台阶是同一条下坡，不是五种学问。</p>
+</blockquote>
+<h2 id="本章结语">本章结语</h2>
+<p>这一章通篇在讲「位置」。</p>
+<p>道在最上，德次之，仁又次之，义、礼依次往下。往下不是罪，往下是不得已——<strong>每一级都是上一级失效之后的替代。</strong></p>
+<p>老子要人做的，不是站在最高一级去鄙视下面，是知道自己此刻站在哪一级，并且知道还可以往上走一步。</p>
+<p>一句收束：<strong>道为本，德为承；仁义礼，皆衰后之补。处其厚，不居其薄；处其实，不居其华。</strong></p>
+<hr />
+<h2 id="本章金句-37">本章金句</h2>
+<blockquote>
+<p>上德不德，是以有德；下德守德，是以失德。</p>
+<p>失道而后德，失德而后仁，失仁而后义，失义而后礼。</p>
+<p>礼者，忠信之薄，非忠信之源。</p>
+<p>前识者，道之华，非道之实。</p>
+<p>药可治病，药不是饭；礼可维序，礼不是和。</p>
+<p>处其厚，不居其薄；处其实，不居其华。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>判语只在四个字：无以为、有以为。</td></tr>
+<tr class="even"><td>行</td><td>今天做一件不图回报的事。</td></tr>
+<tr class="odd"><td>归</td><td>仁义礼在补救层，不在本体层。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-37">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三十八章｜完整版定稿</p>
+<p>（原文｜字词释义｜时代背景：礼制繁化+生产力变革｜儒道对照｜代偿金字塔模型｜全书串联｜义理边界校准）</p>
+<p>通行原文：</p>
+<p>上德不德，是以有德；下德不失德，是以无德。</p>
+<p>上德无为而无以为；下德无为而有以为。</p>
+<p>上仁为之而无以为；上义为之而有以为。</p>
+<p>上礼为之而莫之应，则攘臂而扔之。</p>
+<p>故失道而后德，失德而后仁，失仁而后义，失义而后礼。</p>
+<p>夫礼者，忠信之薄，而乱之首。</p>
+<p>前识者，道之华，而愚之始。</p>
+<p>是以大丈夫处其厚，不居其薄；处其实，不居其华。</p>
+<p>故去彼取此。</p>
+<p><strong>一、前置总纲</strong></p>
+<p>老子与孔子身处同一个春秋晚期变局，我们以往常简单把“礼崩乐坏”归为人心变坏、贵族僭越，实际上它是多重因素叠加的结果：</p>
+<ol type="1">
+<li><p>周礼绵延数百年，仪节不断自我堆叠、日趋繁琐。丧葬、祭祀、宴饮的流程、配饰层层加码，贵族下葬的璎珞饰物冗长繁复，垂落长过身躯；礼仪慢慢脱离原本敬畏、亲和的内核，变成一套沉重的外在形式外壳。</p></li>
+<li><p>生产力提升，手工业、农耕发展，物资供给变得充裕。西周初年资源有限，鼎簋、食器、车马规格严格绑定身份：天子九鼎、诸侯七鼎、大夫五鼎、士三鼎。到春秋，士与卿大夫有财力置办更高规格的礼器，郊游宴游之时，配套餐具、酒器丰盛奢华。物质条件已经突破旧等级的物质约束，僭越从念想变成可以实现的现实，攀比之风兴起。</p></li>
+</ol>
+<p>在这个底色之上，老子、孔子看见同样的时代病灶，但开出两条完全不同的路径：</p>
+<ul>
+<li><p>孔子：秩序崩坏，根源在于人们背离仁、不守礼。所以选择有为救世，克己复礼、兴教化、正名分，用仁义礼这套体系修补社会裂痕。这套方案属于失道之后的代偿手段，可以托住人伦、短期维稳，具备不可替代的现实价值。孔子也希望删减繁礼，回归礼内在的“仁”，但整体框架依然是主动修补。</p></li>
+<li><p>老子：并非“有为造成乱世”。乱世的根本，是人与人质朴自然、不假修饰的忠信消散。礼制本身繁化、物质富足放大欲望，进一步加速秩序瓦解。仁义礼，是裂痕出现之后才诞生的补救方案。补救性的有为可以暂时稳住局面，但一旦固化成外在标准、身份符号、攀比表演的工具，就极易滋生伪装、博弈、伪诈，动乱反复，难以根治。</p></li>
+</ul>
+<p>本章是老子秩序滑落金字塔的总纲：道→德→仁→义→礼，自上而下，由浑然自化，一步步滑向人为管控、强制约束。本章不是否定孔子的救世努力，而是点明这套仁义礼体系，属于“薄、华”的治标层，而非“厚、实”的本源层。</p>
+<p><strong>二、关键字释义</strong></p>
+<ol type="1">
+<li><p>上德：合道之本德，内在本性自然流露。不德：不自知、不标榜自己有德，没有“我要做有德之人”的主观作意。</p></li>
+<li><p>下德：刻意守持德行，时时警惕自己不要失去有德的形象，把“有德”当成需要守住的目标。不失德：保全有德的外在样貌。</p></li>
+<li><p>无为而无以为：顺道而行，不刻意造作，没有教化、救世、求赞誉的主观目的。</p></li>
+<li><p>无为而有以为：虽不妄为作乱，但心中存着“我要守德、做君子”的目标，带有明确的自我期许。</p></li>
+<li><p>为之而无以为：主动施行仁厚体恤，发自悲悯，没有谋求名利、博取声望的私心，这正是孔子理想中的仁。</p></li>
+<li><p>为之而有以为：依义行事，自带是非、正邪的评判标准，行义带有立场、取舍、期待与分别心。</p></li>
+<li><p>上礼为之而莫之应，则攘臂而扔之：依靠仪节、等级、器物规格维系秩序；当人心不再发自内心认同呼应，就只能强行牵引、逼迫人遵从。扔，牵引、强使顺从。</p></li>
+<li><p>忠信之薄：人跟人之间天然真诚的信任已经衰微稀薄。乱之首：动乱持续蔓延的开端。不是礼本身制造动乱；当社会只能依靠强制推行礼制，就是忠信耗尽、祸乱难以止息的信号。</p></li>
+<li><p>前识：预先揣度人心、预判利害的权谋智巧，是当时游士谋臣流行的本事，不是《道德经》十六章“知常曰明”向内观复的智慧。</p></li>
+<li><p>华 / 实：华＝外在文饰、器物排场、仪节形式、道德名号；实＝内在本真、素朴自然。厚＝道、上德；薄＝仁、义、礼这类次生代偿体系。</p></li>
+<li><p>去彼取此：舍弃浅薄浮华的礼法、排场、名号、机巧标准，安守厚重本实的道与素朴。</p></li>
+</ol>
+<p><strong>三、逐句深度解读（嵌入时代背景、生产力视角、儒道对照）</strong></p>
+<p>上德不德，是以有德；下德不失德，是以无德。</p>
+<p>上等的德顺着本性自然流露，不会刻意彰显、标榜自己有德，这份德行发自内在，所以是真有德。</p>
+<p>次一等的德，时时刻刻警醒自己，不能丢掉有德的模样，刻意维持君子德行的表象。这份德行被“我要守德”的念头束缚，变成外在标准，已经失去德的本真。</p>
+<p>时代补充：上古物资匮乏、仪节简单，人与人相处质朴直接，接近上德浑然自化的状态。周礼运行数百年，外在形式不断加码。孔子一生的修行，落在下德这个层级：日日自省、克己、修德，立志成为有德君子。这份德行非常可贵，但已经带有“修德、成仁、救世”的作意，不再是浑然无迹的自然流露。</p>
+<p>上德无为而无以为；下德无为而有以为。</p>
+<p>上德，顺道无为，没有教化他人、拯救天下的目标，万物自然生化。</p>
+<p>下德，虽不妄为作乱，但内心始终带着目标：守住德行、成就君子人格，存在清晰的自我期许，这就是“有以为”。</p>
+<p>上仁为之而无以为；上义为之而有以为。</p>
+<p>到仁这一层，已经开始主动作为、体恤他人；上等的仁，发自悲悯扶助他人，没有谋取名利声望的私心，这就是孔子毕生追求的理想境界。</p>
+<p>落到义，就建立起是非对错的分别标准。行义之时自带评判、站队、取舍，有立场、有期待，就是“有以为”。</p>
+<p>孔子本人的仁，理想状态是“为之而无以为”；但这套标准向下流传，后世很容易滑向“借义之名，攻伐异己、争夺话语权”的有以为。</p>
+<p>上礼为之而莫之应，则攘臂而扔之。</p>
+<p>依靠礼制仪节、器物等级维系秩序。</p>
+<p>西周早期的礼扎根血缘亲情，仪节简约，器物规格匹配有限的生产力，是人心自然的外化，人们发自内心认同。</p>
+<p>经过数百年发展，礼制持续堆叠：丧葬璎珞繁长，宴饮流程层层加码，形式慢慢脱离本心；同时生产力提升，物资充裕，卿大夫、士阶层有财力置办超越自身等级的鼎器、宴游器具。</p>
+<p>旧礼制一边是臃肿繁琐的外壳，一边锁不住物质富足之后的欲望。大家内心不再认同这套等级约束，礼仪只剩下应付的外壳。掌权者依旧死守礼法条文，只能依靠名分、刑罚、等级强制逼迫众人遵守。</p>
+<p>这是金字塔最底端，离道最远的一层：内在的感通已经耗尽，只剩下外在强制约束。</p>
+<p>孔子一生奔走复礼；老子不是否定礼的价值，而是预判它的演化终点：当礼制形式臃肿、物质条件突破旧框架，人心不再呼应，复礼最终只会走向强制拉扯。</p>
+<p>故失道而后德，失德而后仁，失仁而后义，失义而后礼。</p>
+<p>这是秩序滑落链条的总纲：大道流行之时万物自化，不需要单独提倡德；本然的道隐去，才需要彰显德；德的本真流失，才提倡仁；仁的温情衰减，才设立义分辨是非；义的公信力耗散，最后只能搬出礼约束世人。</p>
+<p>春秋的礼，叠加了两层变量：礼制自身繁化、生产力提升带来物质僭越，进一步加速秩序瓦解。</p>
+<p>对应第十八章“大道废，有仁义”。18章是现象，本章是完整的层级演化。孔子整套仁义礼教化体系，全部诞生在这个“失道之后”的代偿链条之中。</p>
+<p>夫礼者，忠信之薄，而乱之首。</p>
+<p>当一个社会只能依靠强制的礼维持秩序，说明人与人天然的忠信已经稀薄。</p>
+<p>这里的礼，已经不是西周初年朴素的情感表达，而是堆满繁文、器物排场、等级枷锁的礼。生产力放开物质供给，旧等级规则和现实物质条件互相冲突，人们竞相攀比器用、排场，礼从内心的敬意，变成身份、财富的炫耀载体。</p>
+<p>礼是忠信不足的补救品，也是动乱持续生发的开端。</p>
+<p>边界厘清：礼本身不是祸根。忠信尚存、仪节简约之时，礼是温情的仪节；忠信稀薄之后，礼变得臃肿，沦为攀比、强制的工具，就会不断催生伪装、算计，动乱无法根除。正如18章的孝慈、忠臣，都是裂痕出现之后的补偿，不是本源。</p>
+<p>前识者，道之华，而愚之始。</p>
+<p>当时游说谋士盛行，专门揣摩君主心思、预判利害、设计权谋与教化方案。这套预先算计的智巧，只是道浮华的外皮，不是道本身。</p>
+<p>很多人看清礼仪可以表演、器物可以僭越，于是琢磨如何用礼制、名分、话术去博弈谋利。执着依靠这套人为设计的智术、教化方案改造人心、治理天下，就是迷惑的开端。</p>
+<p>对应18章“慧智出，有大伪”、19章“绝圣弃智”：老子警惕的不是思考谋划本身，而是把算计、标榜的智巧当成根本。</p>
+<p>是以大丈夫处其厚，不居其薄；处其实，不居其华。故去彼取此。</p>
+<p>所以体道的大丈夫，安守厚重本实的道、上德，不停留在仁、义、礼这些浅薄的代偿层级；守住内在素朴本真，不去追逐外在名号、仪节、器物排场这些浮华标准。</p>
+<p>“去彼取此”，就是金字塔的最终抉择：舍弃仁、义、礼、机巧前识、奢华仪物这些浮华表层，回归道与素朴的本源。</p>
+<p>这句话不是教人抛弃人伦、拒绝行善；而是扎根内在本真，德行自然流露，不必依靠繁复仪节、贵重礼器、外在等级证明自己。</p>
+<p><strong>四、全书贯通闭环（对接17、18、19章）</strong></p>
+<p>14章：道体，无形无象，是一切层级的源头；</p>
+<p>15章：体道者心境，敦兮其若朴，是上德的人格样态；</p>
+<p>16章：修持法门，致虚守静、观复知常，回归大道；</p>
+<p>17章：治理四层境界（太上→亲而誉之→畏之→侮之），是这套层级在邦国治理上的落地；</p>
+<p>18章：代偿规律：本源缺损，次生价值显现，大道废，仁义生；</p>
+<p>19章：破相路径：抛弃圣智、仁义、巧利的文饰标杆，向内见素抱朴；</p>
+<p>👉38章：完整梳理秩序滑落金字塔，纳入两大时代变量：礼制自身繁化、生产力提升带来物质僭越，辨析儒者有为救世方案的位置与局限，给出抉择原则。</p>
+<p>完整演化链条：</p>
+<p>大道自化（无对立、无需代偿，仪简物朴）→道隐，重德 →德衰，提倡仁 →仁衰，立义判是非 →义失效，制礼约束 →礼不断繁化、叠加物质攀比，忠信变薄，动乱滋生。</p>
+<p>层级越往下，人为作意、形式束缚、物质攀比、强制管控越多，本然自化越少。</p>
+<p><strong>五、儒道调和总结（校准之前的争议）</strong></p>
+<ol type="1">
+<li><p>孔子的价值：身处乱世，他看见礼制崩坏，希望以有为立仁、义、礼，以礼载仁，匡扶人伦，稳住文明底线。在失道的现实之中，这套代偿体系是必不可少的托底方案，能够止乱、教化、安顿世人，价值不可磨灭。孔子本身也希望裁剪繁礼，回归内在的仁，只是路径依然属于有为修复。</p></li>
+<li><p>老子的洞见：老子没有否定孔子方案的现实功用，只是看清它的局限：仁义礼是本源消散之后的“药”。同时还有现实约束：礼制天然会走向繁琐，生产力提升之后，物质欲望持续冲击旧等级框架。药可以治病，但药一旦变成人人追逐、表演、攀比的目标，就会滋生伪善，旧裂痕未修好，新的伪装与争斗又会产生，治标难以治本。</p></li>
+<li><p>严谨结论（修正片面表述）：本然忠信消散，才是乱世的根源；礼制繁化、物质富足放大了冲突；用来补救乱世、被标准化、标榜化的有为，自带滋生伪诈的副作用，让乱局难以彻底平息。</p></li>
+<li><p>两条道路并非对立：</p></li>
+</ol>
+<p>站在现实治理、人伦践行的层面，孔子的有为是世间担当；</p>
+<p>站在本源、究竟的层面，老子的无为归根，是回归万物本然的路径。</p>
+<p><strong>六、收尾总句</strong></p>
+<p>道为本，德为承；仁义礼，皆衰后之补。礼既困于自身繁冗，又被生产力撬动根基；有为可以救世于一时，却容易生出浮华攀比与伪饰；大丈夫扎根本厚，不以外在的仪节器物、礼法名号作为生命根本。继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》。<br />
+〔三〕内证：参本书第十八章、第十六章、第十九章、第十四章、第十五章、第十七章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

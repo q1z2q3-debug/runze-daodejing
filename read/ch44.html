@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十四章｜知足知止</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch43.html" data-next="ch45.html"><h1 id="第四十四章知足知止">第四十四章｜知足知止</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第九章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+名与身孰亲？
+</p>
+<p align="center">
+身与货孰多？
+</p>
+<p align="center">
+得与亡孰病？
+</p>
+<p align="center">
+甚爱必大费，多藏必厚亡。
+</p>
+<p align="center">
+故知足不辱，知止不殆，可以长久。
+</p>
+<hr />
+<h2 id="本章导读-43">本章导读</h2>
+<p>第四十三章讲的是「柔为什么能胜坚」，讲的是外面的事。</p>
+<p><strong>这一章往里收，收到一个人身上：你到底要什么。</strong></p>
+<p><strong>三句问话，一句比一句近：</strong></p>
+<p><strong>名和身，哪个亲？</strong><br />
+<strong>身和货，哪个重？</strong><br />
+<strong>得和亡，哪个病？</strong></p>
+<p><strong>问完，给了一条判词：甚爱必大费，多藏必厚亡。</strong></p>
+<p><strong>再给一条出路：知足不辱，知止不殆。</strong></p>
+<p><strong>而这一章最容易被读滑的地方，正是最后这四个字。</strong></p>
+<p><strong>「知足」不是「觉得够了」，「知止」也不是「别太贪」。</strong></p>
+<p><strong>「足」是脚，「止」是脚趾。</strong></p>
+<p><strong>这两个字本来是身体词。老子不是在劝人心态，是在说一个人得知道自己站在哪儿、什么时候该停脚。</strong></p>
+<hr />
+<h2 id="本章章指-1">本章章指</h2>
+<p>人心天然向外追逐名、货、所得，不断加固「有」的边界；过度抓取，就会触发「反者道之动」，由盛转耗。懂得知止、知足，主动收束边界，不向外无限扩张，方能保全生机、长久自存。</p>
+<h2 id="本章原文-43">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+名与身孰亲？身与货孰多？得与亡孰病？是故甚爱必大费，多藏必厚亡。知足不辱，知止不殆，可以长久。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本与王弼本此章文字大体相同，唯「故」一作「是故」，义同。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「亲」，《说文》「至也」——到得了。「多」，《说文》「重也」。「病」，《说文》「疾加也」——病上加病。「费」，《说文》「散财用也」。「亡」，《说文》「逃也」。「足」，脚；「止」，脚趾。「殆」，《说文》「危也」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>名与身孰亲？身与货孰多？得与亡孰病？——三句问话，一句比一句近。</td></tr>
+<tr class="even"><td>用</td><td>甚爱必大费，多藏必厚亡。</td></tr>
+<tr class="odd"><td>落</td><td>知足不辱，知止不殆，可以长久——「足」是脚，「止」是脚趾，本是身体词。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不是劝人心态，是问一个人知不知道自己站在哪儿、什么时候该停脚。</p>
+<h2 id="一位置四十三章给了力量本章给了分寸">一、位置：四十三章给了力量，本章给了分寸</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：人为什么看不懂这个「反」。<br />
+第四十二章：强梁者不得其死。<br />
+第四十三章：至柔驰骋至坚——柔为什么能胜。</p>
+<p><strong>四章连起来，讲的都是「道怎么运作」。</strong></p>
+<p><strong>第四十四章忽然换了口吻：不再讲原理，开始提问。</strong></p>
+<p><strong>而且问得非常直白，像是当面问你：你要哪个。</strong></p>
+<p><strong>这是全书少有的、把问题直接摆到人面前的一章。</strong></p>
+<p><strong>前面几章他可以站在高处说「道是这样动的」，这一章他必须走到你面前，因为再往下讲道理没用——</strong></p>
+<p><strong>道理你都懂，可你明天还是会去争那个名。</strong></p>
+<p>一句分辨：<strong>四十三章教人怎么用力，本章教人什么时候不必用力。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景列鼎谥号与一场比谁藏得多的葬礼">二、本章依托的社会背景：列鼎、谥号，与一场比谁藏得多的葬礼</h2>
+<p><strong>一、在春秋，「名」和「货」常常是同一件东西。</strong></p>
+<p><strong>《公羊传·桓公二年》记礼制：「天子九鼎，诸侯七，卿大夫五，元士三也。」</strong></p>
+<p><strong>你有几个鼎，不是你有多少钱，是你的名分到哪一级。</strong></p>
+<p><strong>所以那个时代的人争名，争的往往不是一句好评，是能摆几件器、能列几行鼎。</strong></p>
+<p><strong>「名与身孰亲」这一问，在那样的语境里不是玄谈，是问：你为了多摆两个鼎，把命搭进去，值不值。</strong></p>
+<p><strong>二、那个时代还发明了一样东西，专门给「名」定终局：谥。</strong></p>
+<p><strong>一个人死了，后人给他一个字，概括一生。好的一字，坏的一字，从此他就叫这个字。</strong></p>
+<p><strong>活着怎么过，最后压成一个字。</strong></p>
+<p><strong>「名」在这个制度里，是可以盖过「身」的：身没了，名还在。</strong></p>
+<p><strong>老子这一问，等于问：那个还要活几百年的字，和这个只剩几十年的身子，哪个更贴着你。</strong></p>
+<p><strong>三、还有一件更实的：厚葬。</strong></p>
+<p><strong>春秋贵族墓，随葬成组的鼎、簋、编钟，一层一层往下埋。</strong></p>
+<p><strong>埋下去的东西有一个共同点：死者一件也用不上，生者要花十倍力气去挖。</strong></p>
+<p><strong>「多藏必厚亡」——那个「藏」字，在那个时代是看得见的：它叫陪葬。</strong></p>
+<p>一句分辨：<strong>一个把名分铸进鼎里、把一生压成一个谥字的时代，老子问：这两样，哪个是你自己的。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>亲</td>
+<td>「至也」，到得了</td>
+<td>真正贴着自己、够得着</td>
+</tr>
+<tr class="even">
+<td>多</td>
+<td>「重也」</td>
+<td>分量重，不是数量多</td>
+</tr>
+<tr class="odd">
+<td>病</td>
+<td>「疾加也」</td>
+<td>病上加病，不是「有病」</td>
+</tr>
+<tr class="even">
+<td>费</td>
+<td>「散财用也」</td>
+<td>散掉、耗掉</td>
+</tr>
+<tr class="odd">
+<td>藏</td>
+<td>收起来、囤起来</td>
+<td>不断加固边界</td>
+</tr>
+<tr class="even">
+<td>亡</td>
+<td>「逃也」</td>
+<td>跑掉、失掉，不是死</td>
+</tr>
+<tr class="odd">
+<td>足</td>
+<td>脚</td>
+<td>站得住的那个地方</td>
+</tr>
+<tr class="even">
+<td>止</td>
+<td>脚趾</td>
+<td>停住的那个动作</td>
+</tr>
+<tr class="odd">
+<td>殆</td>
+<td>「危也」</td>
+<td>逼近倾覆</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这张表要盯住三个字：亲、病、亡。</strong></p>
+<p><strong>「亲」是「到得了」——所以「孰亲」不是在比感情，是在比：哪一样你真的够得着。</strong></p>
+<p><strong>「病」是「疾加」——所以「孰病」不是在问有没有病，是问：哪一样病得更重。</strong></p>
+<p><strong>「亡」是「逃」——所以「厚亡」不是「死得惨」，是「跑得多」。</strong></p>
+<p>一句分辨：<strong>名够不着，身够得着；这是「亲」这个字自己说出来的答案。</strong></p>
+<hr />
+<h2 id="四名与身孰亲一个到得了一个到不了">四、名与身孰亲：一个「到得了」，一个「到不了」</h2>
+<p><strong>「亲」，《说文》「至也」。</strong></p>
+<p><strong>「至」是抵达。所以这个字的本义不是「关系近」，是「走到了」。</strong></p>
+<p><strong>名，到不了。</strong></p>
+<p><strong>名在别人嘴里、在竹简上、在后人的评价里。它不落在你身上，它落在别人对你的记录上。</strong></p>
+<p><strong>你可以有名，但你摸不到它。别人夸你一句，那句话在你耳朵里响，不在你手里。</strong></p>
+<p><strong>身，一直到了。</strong></p>
+<p><strong>它不需要谁认可，它就在这儿；你疼的时候，疼在你身上；你累的时候，累在你身上。</strong></p>
+<p><strong>所以这一问不必回答。老子只是把两个字的本义摆出来，答案自己就出来了：</strong></p>
+<p><strong>一个你够不着，一个你就在里头。</strong></p>
+<p>一句分辨：<strong>「亲」问的不是感情深浅，是距离——哪一样隔着一层，哪一样就在皮肤底下。</strong></p>
+<hr />
+<h2 id="五身与货孰多多不是数量是分量">五、身与货孰多：多不是数量，是分量</h2>
+<p><strong>「多」，《说文》「重也」。</strong></p>
+<p><strong>所以这一问不是在比多少件，是在比哪个更压人。</strong></p>
+<p><strong>货的特点是：它在身外，可它压在身上。</strong></p>
+<p><strong>你要守它，就得看着它；你要多，就得多看；你看得越多，身上的力气越少。</strong></p>
+<p><strong>这就是「重」这个字的双关：它既是「贵重」，也是「沉」。</strong></p>
+<p><strong>一个人囤到一定程度，不是他拥有货，是货开始拥有他。</strong></p>
+<p>一句分辨：<strong>「多」字底下是「重」；东西一多，压在谁身上，那个字已经写好了。</strong></p>
+<hr />
+<h2 id="六得与亡孰病病是病上加病">六、得与亡孰病：病，是病上加病</h2>
+<p><strong>「病」，《说文》「疾加也」——病之上再加一层。</strong></p>
+<p><strong>「疾」是身上不舒服；「病」是这层不舒服已经重到起不来了。</strong></p>
+<p><strong>所以「得与亡孰病」这一问的狠处在这儿：</strong></p>
+<p><strong>一般人只怕「亡」，不怕「得」。可老子把「得」也列进了病。</strong></p>
+<p><strong>为什么？因为「得」这件事本身要花力气：得到要争，得到要守，守住了还怕丢。</strong></p>
+<p><strong>一次「得」，身上要背着三份工。</strong></p>
+<p><strong>而「亡」，只是把这份工卸了。</strong></p>
+<p><strong>所以真正病重的，常常是那个一直在得的人。</strong></p>
+<p>一句分辨：<strong>失去是丢东西；不停地得，是把自己也搭进去当本钱。</strong></p>
+<hr />
+<h2 id="七甚爱必大费费是散财">七、甚爱必大费：费是散财</h2>
+<p><strong>「费」，《说文》「散财用也」——从贝，本义是花钱。</strong></p>
+<p><strong>「甚爱必大费」，说的不是「爱得太深会伤心」，是「爱得过分，就得一直往外掏」。</strong></p>
+<p><strong>你爱一个名，就要一直维护它：要解释、要澄清、要防人误解、要应酬。</strong></p>
+<p><strong>你爱一件货，就要一直看住它：要防偷、要防坏、要防人惦记。</strong></p>
+<p><strong>「爱」在这里不是温柔，是「锁死」——</strong>你把某样东西锁进自己的边界里，从此每开一次门都要付一次费。</p>
+<p><strong>「大费」的「大」，是说这费不是一次付清，是按天付。</strong></p>
+<p>一句分辨：<strong>喜欢是不要钱的，甚爱是要月供的。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="44" data-stem="ch44b-yue-gong-yu-tao">
+<svg viewBox="0 0 380 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="喜欢不要钱，甚爱要月供；藏得越多，跑得越勤" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="520" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 四 章 · 费 亡</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">月供与逃跑</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">甚爱必大费，多藏必厚亡。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">「费」，《说文》「散财用也」，从贝；「亡」，《说文》「逃也」。</text>
+<text x="190" y="127" font-size="5.7" fill="#6E6459" text-anchor="middle">一个说的是花钱，一个说的是跑掉——都不是「伤心」，也不是「死」。</text>
+<text x="24" y="154" font-size="5.2" fill="#A2503B">一 · 甚爱必大费</text>
+<rect x="40" y="168" width="44" height="40" rx="3" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="52" y="180" width="20" height="16" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M54,180 v-4 a4,4 0 0 1 8,0 v4" fill="none" stroke="#A2503B" stroke-width="1"/>
+<path d="M64,196 v3 a4,4 0 0 0 8,0 v-3" fill="none" stroke="#A2503B" stroke-width="1"/>
+<text x="42" y="218" font-size="5.0" fill="#6E6459">锁进边界</text>
+<rect x="92" y="174" width="7" height="24" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.4"/>
+<rect x="101" y="174" width="7" height="24" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.4"/>
+<rect x="110" y="174" width="7" height="24" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.4"/>
+<rect x="119" y="174" width="7" height="24" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.4"/>
+<rect x="128" y="174" width="7" height="24" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.4"/>
+<text x="108" y="208" font-size="5.2" fill="#A2503B">按天付</text>
+<text x="150" y="170" font-size="5.9" fill="#2F2A24">你爱一个名，就要一直维护它：解释、澄清、防误解、应酬。</text>
+<text x="150" y="186" font-size="5.9" fill="#6E6459">「爱」在这里是锁死：每开一次门，都要付一次费。</text>
+<text x="150" y="204" font-size="6.0" fill="#A2503B">「大费」的「大」，是这费不一次付清，是按天付。</text>
+<text x="24" y="250" font-size="5.2" fill="#2F2A24">二 · 多藏必厚亡</text>
+<rect x="36" y="262" width="52" height="44" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="36" y1="280" x2="88" y2="280" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="41" y="266" width="11" height="10" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.4"/>
+<rect x="56" y="266" width="11" height="10" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.4"/>
+<rect x="71" y="266" width="11" height="10" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.4"/>
+<rect x="41" y="284" width="11" height="10" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.4"/>
+<rect x="56" y="284" width="11" height="10" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.4"/>
+<rect x="71" y="284" width="11" height="10" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.4"/>
+<line x1="88" y1="278" x2="104" y2="268" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect x="101" y="265" width="6" height="6" fill="#A2503B" opacity="0.85"/>
+<line x1="88" y1="278" x2="118" y2="280" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect x="115" y="277" width="6" height="6" fill="#A2503B" opacity="0.85"/>
+<line x1="88" y1="278" x2="114" y2="298" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect x="111" y="295" width="6" height="6" fill="#A2503B" opacity="0.85"/>
+<line x1="88" y1="278" x2="94" y2="304" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect x="91" y="301" width="6" height="6" fill="#A2503B" opacity="0.85"/>
+<line x1="88" y1="278" x2="78" y2="290" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="4 3"/>
+<rect x="75" y="287" width="6" height="6" fill="#A2503B" opacity="0.85"/>
+<text x="30" y="314" font-size="5.0" fill="#6E6459">藏得越多，跑得越勤</text>
+<text x="150" y="266" font-size="5.9" fill="#2F2A24">「亡」是「逃也」——跟「死」不是一回事。</text>
+<text x="150" y="282" font-size="5.9" fill="#6E6459">藏一百样，就有一百样会跑：跑一样疼，跑一样急。</text>
+<text x="150" y="300" font-size="6.0" fill="#2F2A24">藏是一件件往里搬，亡是一件件往外跑。</text>
+<line x1="24" y1="340" x2="338" y2="340" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="350" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="366" font-size="5.2" fill="#2F2A24" text-anchor="middle">这一章不是道德劝谕，是一份成本核算。</text>
+<text x="190" y="380" font-size="5.2" fill="#4A5C55" text-anchor="middle">每一次向外抓取，都在从身家性命里扣一笔。</text>
+<line x1="20" y1="408" x2="360" y2="408" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="422" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="438" font-size="8.4" fill="#2F2A24">喜欢是不要钱的，甚爱是要月供的。</text>
+<text x="20" y="454" font-size="8.4" fill="#2F2A24">藏是一件件往里搬，亡是一件件往外跑；搬得越多，跑得越勤。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、甚爱必大费：费是散财」</i><b>月供与逃跑</b>读图一句：喜欢是不要钱的，甚爱是要月供的。</figcaption>
+</figure>
+<h2 id="八多藏必厚亡亡是逃">八、多藏必厚亡：亡是逃</h2>
+<p><strong>「亡」，《说文》「逃也」。</strong></p>
+<p><strong>这个字在甲骨、金文里就是「逃出去、不见了」，跟「死」不是一回事。</strong></p>
+<p><strong>所以「多藏必厚亡」不是「藏得多、死得惨」，是「藏得多，跑得多」。</strong></p>
+<p><strong>你藏一百样，就有一百样会跑：跑了这一样你心疼，跑了那一样你着急。</strong></p>
+<p><strong>「厚」是加重：不是一次丢光，是天天在丢一点。</strong></p>
+<p><strong>这也正好接上第四十二章的损益反转：</strong></p>
+<p><strong>你越想增益，损耗越大；你越想填满，那个空就越少；空一少，能装的东西反而更少。</strong></p>
+<p>一句分辨：<strong>藏是一件件往里搬，亡是一件件往外跑；搬得越多，跑得越勤。</strong></p>
+<hr />
+<h2 id="九知足不辱足是脚">九、知足不辱：足是脚</h2>
+<p><strong>这里是全章最要紧的一处。</strong></p>
+<p><strong>「足」不是「满足」，是「脚」。</strong></p>
+<p><strong>「知足」不是「觉得够了」，是「知道自己的脚站在哪儿」。</strong></p>
+<p><strong>这个读法一换，整句就活了：</strong></p>
+<p><strong>脚站住了，人才不慌；不慌，就不必去抢；不必去抢，就少受那些争来的羞辱。</strong></p>
+<p><strong>「辱」，《说文》「耻也」。这里的辱不是被人骂，是「求而不得」和「争到了又怕丢」这两种窘迫。</strong></p>
+<p><strong>一个人为什么会受这种辱？因为他脚没落地，一直在往前扑。</strong></p>
+<p>一句分辨：<strong>知足不是心态好，是站得稳；站得稳的人不抢，不抢的人不容易被踩。</strong></p>
+<hr />
+<h2 id="十知止不殆止是脚趾">十、知止不殆：止是脚趾</h2>
+<p><strong>「止」在甲骨文里是脚趾的形状——一只脚，五个趾。</strong></p>
+<p><strong>所以「知止」的本义，是「知道脚该停在哪儿」，不是「知道该收手了」这个抽象道理。</strong></p>
+<p><strong>「殆」，《说文》「危也」——逼近悬崖的那种危。</strong></p>
+<p><strong>第三十二章已经用过这个字：「知止可以不殆」。那里讲的是「名立起来之后在哪儿停手」，这里讲的是「脚走到哪儿就站住」。</strong></p>
+<p><strong>同一个「止」，两处用法一致：</strong></p>
+<p><strong>它不是「忍」，是「落点」。忍是还要往前走，只是按住自己；落点是走完了，脚放下了。</strong></p>
+<p>一句分辨：<strong>忍是拉住自己，止是把脚放下；一个还在跟自己较劲，一个已经不较了。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="44" data-stem="ch44c-jiao-yu-zhi">
+<svg viewBox="0 0 380 566" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="足是脚，止是脚趾：站住，才长久" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="566" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 四 章 · 足 止</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">站住，停脚</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知足不是心态好，是站得稳。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">「足」，脚；「止」，脚趾。这两个字本来是身体词。</text>
+<text x="190" y="127" font-size="5.2" fill="#6E6459" text-anchor="middle">老子不是在劝人心态，是在说一个人得知道自己站在哪儿、什么时候停脚。</text>
+<text x="24" y="156" font-size="6.0" fill="#4A5C55">一 · 足：站得住的那个地方</text>
+<ellipse cx="84" cy="214" rx="17" ry="26" fill="#EFE4CF" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="71" cy="185.2" r="4.2" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="77" cy="182.8" r="4.4" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="83" cy="180.4" r="4.6" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="88" cy="181.6" r="4.2" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="93" cy="183.6" r="3.6" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="106" y1="176" x2="118" y2="168" stroke="#4A5C55" stroke-width="0.6"/>
+<text x="122" y="168" font-size="6.0" fill="#4A5C55">止</text>
+<text x="84" y="250" font-size="5.2" fill="#6E6459" text-anchor="middle">足＝脚：站着的地方</text>
+<text x="150" y="174" font-size="5.9" fill="#2F2A24">「足」是脚。知足不是觉得自己够了，</text>
+<text x="150" y="190" font-size="5.9" fill="#2F2A24">是知道自己站在哪儿——站得稳的人不抢，</text>
+<text x="150" y="204" font-size="5.9" fill="#2F2A24">不抢的人不容易被踩。</text>
+<text x="24" y="282" font-size="6.0" fill="#A2503B">二 · 止：停住的那个动作</text>
+<path d="M42,354 C62,334 82,320 102,318 C118,317 128,326 138,340" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M138,340 C132,348 124,352 116,354" fill="none" stroke="#C9B79A" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="110" y="308" font-size="4.8" fill="#A2503B" text-anchor="middle">顶点</text>
+<line x1="110" y1="312" x2="110" y2="317" stroke="#A2503B" stroke-width="0.5"/>
+<circle cx="90" cy="323" r="4.2" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<text x="74" y="372" font-size="4.9" fill="#4A5C55" text-anchor="middle">在这里停脚</text>
+<text x="144" y="302" font-size="5.8" fill="#2F2A24">「止」是脚趾，是落点：</text>
+<text x="144" y="316" font-size="5.8" fill="#2F2A24">把脚放下，就不较劲了。</text>
+<text x="144" y="334" font-size="5.8" fill="#A2503B">「忍」是拉住自己，还在往前倾。</text>
+<text x="144" y="354" font-size="5.9" fill="#6E6459">一个已经放下，一个还在争。</text>
+<line x1="24" y1="380" x2="338" y2="380" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="390" width="340" height="46" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="406" font-size="5.2" fill="#2F2A24" text-anchor="middle">长久不是不死，是一直没到那个该翻过来的点。</text>
+<text x="190" y="420" font-size="5.2" fill="#6E6459" text-anchor="middle">过了顶点还在迈步，就撞上「物壮则老」。</text>
+<line x1="20" y1="448" x2="360" y2="448" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="462" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="478" font-size="8.4" fill="#2F2A24">知足不是心态好，是站得稳；站得稳的人不抢，不抢的人不容易被踩。</text>
+<text x="20" y="494" font-size="8.4" fill="#2F2A24">忍是拉住自己，止是把脚放下；一个还在跟自己较劲，一个已经不较了。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、知止不殆：止是脚趾」</i><b>站住，停脚</b>读图一句：知足不是心态好，是站得稳；站得稳的人不抢，不抢的人不容易被踩。</figcaption>
+</figure>
+<h2 id="十一可以长久长久的不是命是那个还留着一处空">十一、可以长久：长久的不是命，是那个「还留着一处空」</h2>
+<p><strong>「长久」在这本书里出现过几次，每次都不是「活得久」的意思。</strong></p>
+<p><strong>第六章讲「谷神不死」，讲的是那个空一直在；第三十五章讲「淡乎其无味，用不可既」，讲的是用不完。</strong></p>
+<p><strong>这里的「长久」，接的是同一条：</strong></p>
+<p><strong>不是把命拉长，是不提前撞上那个「物壮则老」的转折点。</strong></p>
+<p><strong>你不到盈满，就不触发反转；不触发反转，那个东西就一直还在用。</strong></p>
+<p><strong>所以「长久」不是静止，是一种持续的、还没到顶的状态。</strong></p>
+<p>一句分辨：<strong>长久不是不死，是一直没到那个该翻过来的点。</strong></p>
+<hr />
+<h2 id="十二三问的次序从外面一层层剥到里面">十二、三问的次序：从外面一层层剥到里面</h2>
+<p><strong>这三问不是随便排的。</strong></p>
+<p><strong>名与身——问的是「别人眼里的你」和「你自己」。</strong><br />
+<strong>身与货——问的是「你自己」和「你手上的东西」。</strong><br />
+<strong>得与亡——问的是「拿」和「放」这两个动作。</strong></p>
+<p><strong>从外到内，从物到心，一层层剥。</strong></p>
+<p><strong>剥到最后，那个「我」也已经不太站得住了——因为第三个问题问的是动作，不是东西。</strong></p>
+<p><strong>而三问之后他没有回答，直接给判词。这是老子的习惯：</strong></p>
+<p><strong>能算出来的账，他不替你算；他只把账本摊开。</strong></p>
+<p>一句分辨：<strong>头一问剥掉别人的眼光，第二问剥掉手里的东西，第三问剥掉「我要拿」这个念头——剥完，剩下那个才是身。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="44" data-stem="ch44a-san-wen">
+<svg viewBox="0 0 380 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="亲是到得了，多是重，病是病上加病" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="520" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 四 章 · 三 问</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">三问，越问越近</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">从别人的眼，到手上的物，到要拿的那个念。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="115" font-size="5.2" fill="#2F2A24" text-anchor="middle">名与身孰亲？身与货孰多？得与亡孰病？</text>
+<text x="190" y="127" font-size="5.7" fill="#6E6459" text-anchor="middle">三问不是三道并列的选择题，是一次往里剥。</text>
+<text x="24" y="156" font-size="5.2" fill="#2F2A24">一 · 名与身孰亲</text>
+<path d="M42,172 h34 a5,5 0 0 1 5,5 v8 a5,5 0 0 1 -5,5 h-22 l-7,7 v-7 h-5 a5,5 0 0 1 -5,-5 v-8 a5,5 0 0 1 5,-5 z" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="64" y="183" font-size="5.8" fill="#2F2A24" text-anchor="middle">名</text>
+<line x1="86" y1="182" x2="104" y2="182" stroke="#C9B79A" stroke-width="0.6" stroke-dasharray="4 4"/>
+<circle cx="116" cy="174" r="4.4" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<line x1="116" y1="178" x2="116" y2="188" stroke="#4A5C55" stroke-width="1"/>
+<text x="116" y="198" font-size="5.2" fill="#4A5C55" text-anchor="middle">身</text>
+<text x="150" y="172" font-size="6.0" fill="#2F2A24">名在别人嘴里，落在别人对你的记录上；你摸不到它。</text>
+<text x="150" y="188" font-size="6.0" fill="#6E6459">「亲」，《说文》「至也」——到得了。</text>
+<text x="150" y="206" font-size="5.2" fill="#4A5C55">一个够不着，一个你就在里头。这一问不必回答。</text>
+<text x="24" y="242" font-size="5.2" fill="#2F2A24">二 · 身与货孰多</text>
+<circle cx="80" cy="256" r="4.2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="80" y1="260" x2="80" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="80" y1="280" x2="72" y2="292" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="80" y1="280" x2="88" y2="292" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="80" y1="266" x2="62" y2="266" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="40" y="250" width="20" height="16" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="40" y="268" width="20" height="16" fill="#E6D8C2" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="50" y1="282" x2="50" y2="294" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="80" y="300" font-size="5.2" fill="#A2503B" text-anchor="middle">压在谁身上</text>
+<text x="150" y="258" font-size="6.0" fill="#2F2A24">「多」，《说文》「重也」——不是数量，是分量。</text>
+<text x="150" y="274" font-size="6.0" fill="#6E6459">货在身外，可它压在身上；要守它，就得一直看着它。</text>
+<text x="150" y="292" font-size="5.2" fill="#2F2A24">一个人囤到一定程度，不是他拥有货，是货拥有他。</text>
+<text x="24" y="330" font-size="5.2" fill="#2F2A24">三 · 得与亡孰病</text>
+<rect x="46" y="340" width="34" height="11" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="46" y="353" width="34" height="11" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.6"/>
+<rect x="46" y="366" width="34" height="11" fill="#F0E3D6" stroke="#A2503B" stroke-width="0.6"/>
+<text x="63" y="348" font-size="4.9" fill="#A2503B" text-anchor="middle">争</text>
+<text x="63" y="361" font-size="4.9" fill="#A2503B" text-anchor="middle">守</text>
+<text x="63" y="374" font-size="4.9" fill="#A2503B" text-anchor="middle">怕丢</text>
+<text x="63" y="390" font-size="5.0" fill="#6E6459" text-anchor="middle">一次「得」，背三份工</text>
+<text x="150" y="346" font-size="6.0" fill="#2F2A24">「病」，《说文》「疾加也」——在病上再加一层。</text>
+<text x="150" y="362" font-size="6.0" fill="#6E6459">得到要争，得到要守，守住了还怕丢。</text>
+<text x="150" y="380" font-size="5.9" fill="#A2503B">而「亡」只是把这份工卸了。病重的常是那个一直在得的人。</text>
+<line x1="24" y1="402" x2="338" y2="402" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="412" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="428" font-size="5.2" fill="#2F2A24" text-anchor="middle">三问剥三层：别人的眼、手上的物、要拿的那个念。</text>
+<text x="190" y="442" font-size="5.2" fill="#4A5C55" text-anchor="middle">剥到底，只剩一句：你要的那样东西，正在拿什么换。</text>
+<line x1="20" y1="470" x2="360" y2="470" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="484" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="500" font-size="8.4" fill="#2F2A24">「亲」是「到得了」——名够不着，身够得着；这一问不必回答，字义已经答了。</text>
+<text x="20" y="516" font-size="8.4" fill="#2F2A24">失去是丢东西；不停地得，是把自己也搭进去当本钱。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「十二、三问的次序：从外面一层层剥到里面」</i><b>三问，越问越近</b>读图一句：「亲」是「到得了」——名够不着，身够得着；这一问不必回答，字义已经答了。</figcaption>
+</figure>
+<h2 id="十三与第二十至四十三章的闭环">十三、与第二十至四十三章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>甚爱大费，多藏厚亡</td>
+<td>损益自转，盈极必反</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>知足、知止</td>
+<td>不辱、不殆</td>
+</tr>
+<tr class="odd">
+<td>治道</td>
+<td>不以聚敛强国，不以名分逼民</td>
+<td>民不匮，国不久敝</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>脚站住，手放下</td>
+<td>长久</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>逐名、积货、必得</td>
+<td>大费、厚亡、及殆</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，少则得。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：果而勿强，物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，用不可既。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，以朴镇躁。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一，贵以贱为本。<br />
+第四十章：反者道之动。<br />
+第四十一章：识「反」为覆，免成故善成。<br />
+第四十二章：负阴抱阳，强梁不得其死。<br />
+第四十三章：至柔驰骋，无有入无间。</p>
+<p>本章：<strong>亲是到得了，病是病上加病，亡是逃；足是脚，止是脚趾——站住、停脚，才长久。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 见生 → 见柔 → 站住。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·逐名</td>
+<td>把评价当自己；名一响就加码，名一冷就慌，身子在账外</td>
+</tr>
+<tr class="even">
+<td>治流·积货</td>
+<td>知道要有度，可度是「再多一点」；守着一堆东西，人替东西看门</td>
+</tr>
+<tr class="odd">
+<td>体道·知足</td>
+<td>脚站在地上，不追不属于自己的东西；该停时脚放下，不跟自己较劲</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-3">十四、儒道校准</h2>
+<p><strong>一、儒家也讲「止」，而且讲得很硬。</strong></p>
+<p><strong>《大学》「知止而后有定」；《论语》「不义而富且贵，于我如浮云」。</strong></p>
+<p><strong>方向上几乎重合：都承认有些东西不该拿。</strong></p>
+<p><strong>二、分歧在「止」在哪儿落。</strong></p>
+<p><strong>儒家的止，落在一个「义」字上：该不该，由礼与义来判；止是为了守住那个正当。</strong></p>
+<p><strong>老子的止，落在一个「度」字上：不问你该不该，问你到没到顶；止是为了不撞上那个反转。</strong></p>
+<p><strong>一个守义，一个守节律。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家贪名。</strong></p>
+<p><strong>儒家恰恰是最重「身后名」的一家，可它要的名是「实至名归」——先有实，名才跟上来；它反对的正是无名之实而先要名。</strong></p>
+<p><strong>老子要指出的是更细的一层：即使名当得起，维护它的成本，也是从身家性命里出的。</strong></p>
+<p>一句收束：<strong>一个问「配不配」，一个问「还撑不撑得住」；前者的尺在礼上，后者的尺在身上。</strong></p>
+<hr />
+<h2 id="十五避坑要点-3">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「知足」读成「安于贫穷」「不求上进」。</strong> 「足」是脚——<strong>知足是知道自己站在哪儿，不是给自己找一个不动的理由。</strong></li>
+<li><strong>把「知止」读成「忍」。</strong> 「止」是脚趾，是落点；<strong>忍是拉住自己，止是把脚放下。</strong></li>
+<li><strong>把「病」读成「有病」。</strong> 《说文》「疾加也」——<strong>病是在病上再加一层；问的是哪一样病得更重。</strong></li>
+<li><strong>把「亡」读成「死」。</strong> 「亡」是「逃」；<strong>藏一百样，就有一百样会跑。</strong></li>
+<li><strong>把「费」读成「伤心」。</strong> 「费」是「散财」，从贝；<strong>喜欢不要钱，甚爱要月供。</strong></li>
+<li><strong>把三问当成三个并列的选择题。</strong> 三问是从外到内剥三层：别人的眼、手上的物、要拿的念。</li>
+<li><strong>把「长久」读成「活得久」。</strong> 长久是不提前撞上「物壮则老」那个点——<strong>不是不死，是一直没到该翻过来的地方。</strong></li>
+<li><strong>把本章读成「清心寡欲」的道德劝谕。</strong> 它是一份成本核算：<strong>每一次向外抓取，都在从身家性命里扣一笔。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+三句问话，一句比一句近：名与身、身与货、得与亡。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+甚爱必大费，多藏必厚亡。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+知足是知道脚站在哪儿，知止是知道什么时候收脚。</p>
+</blockquote>
+<h2 id="十六本章结语-3">十六、本章结语</h2>
+<p>这一章只有三十来个字，却把一个人一生的账算完了。</p>
+<p><strong>它不骂人贪，也不夸人淡。它只做了三件事：</strong></p>
+<p><strong>把「亲」还原成「到得了」，于是名和身的高下不用争；</strong><br />
+<strong>把「多」还原成「重」，于是货的分量自己显出来；</strong><br />
+<strong>把「病」还原成「病上加病」，于是「得」也被拉上了病床。</strong></p>
+<p><strong>然后一句判词：甚爱必大费，多藏必厚亡。</strong></p>
+<p><strong>最后给了两个动作，都极朴素：脚站住，脚放下。</strong></p>
+<p>一句收束：<strong>这一章不是让人少要，是让人算清楚：你要的那样东西，正在拿什么换。</strong></p>
+<hr />
+<h2 id="本章金句-43">本章金句</h2>
+<blockquote>
+<p>「亲」是「到得了」——名够不着，身够得着；这一问不必回答，字义已经答了。</p>
+<p>「多」字底下是「重」；东西一多，压在谁身上，那个字已经写好了。</p>
+<p>失去是丢东西；不停地得，是把自己也搭进去当本钱。</p>
+<p>喜欢是不要钱的，甚爱是要月供的。</p>
+<p>藏是一件件往里搬，亡是一件件往外跑；搬得越多，跑得越勤。</p>
+<p>知足不是心态好，是站得稳；站得稳的人不抢，不抢的人不容易被踩。</p>
+<p>忍是拉住自己，止是把脚放下；一个还在跟自己较劲，一个已经不较了。</p>
+<p>长久不是不死，是一直没到那个该翻过来的点。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>三句问话，一句比一句近。</td></tr>
+<tr class="even"><td>行</td><td>今天在「还要」的那一刻停脚。</td></tr>
+<tr class="odd"><td>归</td><td>知足不辱，知止不殆。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-43">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>原文（帛书底本，对照王弼本）</strong></p>
+<p>名与身孰亲？</p>
+<p>身与货孰多？</p>
+<p>得与亡孰病？</p>
+<p>甚爱必大费，多藏必厚亡。</p>
+<p>故知足不辱，知止不殆，可以长久。</p>
+<p><strong>本章终极定位</strong></p>
+<p>四十三章讲「至柔、无有、无为」的力量原理；</p>
+<p>本章向内收摄，落到人心取舍、欲望边界。</p>
+<p>如果前面是道体、运化的原理，本章就是落地的守界心法。</p>
+<p>人心天然向外追逐名、货、所得，不断加固“有”的边界；过度抓取，就会触发「反者道之动」，由盛转耗。懂得知止、知足，主动收束边界，不向外无限扩张，方能保全生机、长久自存。</p>
+<p><strong>逐句深度拆解，交联整套体系</strong></p>
+<p>名与身孰亲？</p>
+<p>名：标签、名望、评价、外界赋予的分别符号，属于「有」，是心在外画出的边界。</p>
+<p>身：承载生机的本然之体，是阴阳和合、负阴抱阳的完整存在。</p>
+<p>世俗常常把名望、他人的认可看得重于自身生机。</p>
+<p>名是附加在外的相，是假名；身是生机依附的载体。</p>
+<p>追问，是让我们做第一层分辨：向外追逐的符号，和本然的生命，哪一个才是真正亲近、属于自己？</p>
+<p>身与货孰多？</p>
+<p>货：财物、占有物、可抓取的有形资源，固化之有。</p>
+<p>多，不是数量多少，是贵重、值得珍重。</p>
+<p>外物财富是外来、可流失的边界之物；身体生机是内在本有。</p>
+<p>世人颠倒，不断囤积有形之物，损耗自身生机。</p>
+<p>对应42章损益反转：向外增益外物，内在生命反而受损。</p>
+<p>得与亡孰病？</p>
+<p>得：抓取、占有、拿到、建立新的边界；</p>
+<p>亡：失去、消散、边界消解。</p>
+<p>病：祸患、劳损、背离生机的状态。</p>
+<p>世俗恐惧失去，拼命求“得”。</p>
+<p>老子提问：拼命追逐获取，和坦然接受消散，哪一个才是真正的祸患？</p>
+<p>很多“得”的背后，是以持续耗损生机为代价，这种“得”本身就是病根。</p>
+<p>三问，是连续的破执：破名相、破外物、破得失执念。全部都是破除对「有」的攀附。</p>
+<p>甚爱必大费，多藏必厚亡</p>
+<p>甚爱：过分贪爱、执着某一类有形的相（名、货、所得），紧紧锁死边界。</p>
+<p>大费：大量耗散内在的阳、虚场生机。</p>
+<p>多藏：不断囤积、收拢、加固有形边界，把“有”堆积填满。</p>
+<p>厚亡：等到极点，触发反者道之动，会整体性、沉重地丧失。</p>
+<p>这里紧扣42章「或益之而损」：你越是刻意增益、囤积有形，天道反转的损耗来得越重。</p>
+<p>杯子一旦不断填充、封死虚空，虚场生机消失，器物的功用也就结束了。</p>
+<p>故知足不辱，知止不殆，可以长久</p>
+<p>知足：不是安于贫穷、不求发展。是看清边界，不无限向外攀援抓取；接纳当下的虚位，不执着持续填充“有”。</p>
+<p>辱：因过度争夺、求而不得、盈满倾覆带来的困窘与伤害。</p>
+<p>知止：主动为向外的有为设立边界，到节点就停下，不再继续加固有形。</p>
+<p>殆：危殆、倾覆、走向物壮则老的反转点。</p>
+<p>长久，不是永恒不变，是生机持续流转，不提前触发反转损耗。</p>
+<p>这就是弱者道之用：主动不盈、留虚、留白，维持阴阳冲和。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>名：外在符号、分别标签、人我评价，属于“有”，假名，非本真。</p>
+<p>货：有形可占有之物，固化边界，可聚可散。</p>
+<p>身：负阴抱阳、阴阳冲和的生命载体，有无共生。</p>
+<p>甚爱：对某一有形之相产生牢固执取，锁死分别边界。</p>
+<p>大费：虚阳生机持续耗散，内在冲和被打破。</p>
+<p>多藏：持续堆叠有形，挤压虚场的空间。</p>
+<p>厚亡：盈极而反，整体性的消散、丧失，损益反转的结果。</p>
+<p>知足：内心不向外无限索取，守虚，不填满边界。</p>
+<p>知止：行动上设立边界，主动停住向外扩张的有为。</p>
+<p>长久：维持冲和动态平衡，延缓盈满倾覆的到来，生生不息。</p>
+<p><strong>体系融合总解</strong></p>
+<p>人心容易颠倒轻重，把外在的名望、财货、获取所得，看得比自身生命生机更重要。</p>
+<p>名、货，都是向外攀缘的有形边界；过度贪爱抓取，必然大量耗损内在生机；不断囤积固化有形，待到边界填满、生机的虚场被挤占殆尽，就会迎来沉重的倾覆散失，正是「反者道之动」的显现。</p>
+<p>所以修身持守的关键，在于知足、知止。</p>
+<p>知足，是内心不无休止追逐有形；知止，是行事懂得收敛边界、不一路向外强化有为。</p>
+<p>不走向盈满，就不会蒙受倾覆之辱，不会陷入危殆，生命的冲和生机才可以长久维系。</p>
+<p>这一章，把“无为、守柔”落到取舍的关口：无为不是什么都不要，而是不无限追逐、堆叠有形之有，主动保全内在虚阳的空间。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：俗心执有，大道反向守虚</p>
+<p>42：损益反转，强梁不得其死</p>
+<p>43：至柔无有，穿透坚固，无为有益</p>
+<p>44：取舍之戒，甚爱多藏必招损耗；知足知止，留虚长久</p>
+<p>前面讲大道运化的道理，本章给出一个日常抉择的标尺：每一次向外抓取，都在压缩虚的生机。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本此章文字大体相同，「故」一作「是故」。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「亲，至也」「多，重也」「病，疾加也」「费，散财用也」「亡，逃也」「殆，危也」，见第三、四、五、六、七、八、十节；《公羊传·桓公二年》「天子九鼎，诸侯七，卿大夫五，元士三」，见第二节；《大学》「知止而后有定」、《论语》「不义而富且贵，于我如浮云」，见第十四节。<br />
+〔四〕内证：参本书第六章（谷神不死）、第三十二章（知止可以不殆）、第三十五章（用不可既）、第三十章（物壮则老）、第四十二章（损益反转）、第四十三章（至柔之用）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

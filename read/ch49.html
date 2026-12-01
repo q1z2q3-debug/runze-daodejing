@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十九章｜圣人无常心</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch48.html" data-next="ch50.html"><h1 id="第四十九章圣人无常心">第四十九章｜圣人无常心</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+圣人无常心，以百姓心为心。
+</p>
+<p align="center">
+善者，吾善之；不善者，吾亦善之，德善。
+</p>
+<p align="center">
+信者，吾信之；不信者，吾亦信之，德信。
+</p>
+<p align="center">
+圣人在天下，歙歙焉，为天下浑其心。
+</p>
+<p align="center">
+百姓皆注其耳目，圣人皆孩之。
+</p>
+<hr />
+<h2 id="本章导读-48">本章导读</h2>
+<p>第四十八章讲减：越减越少。</p>
+<p><strong>这一章讲减完之后，一个人站在人群里是什么样子。</strong></p>
+<p><strong>而这一章里有三个字，全都不是我们平常读的那个意思：</strong></p>
+<p><strong>「歙」，《说文》「缩鼻也」——一个吸气的动作。</strong><br />
+<strong>「注」，《说文》「灌也」——水往一处灌。</strong><br />
+<strong>「孩」，《说文》「小儿笑也」——一声笑。</strong></p>
+<p><strong>于是最后那两句话，成了一呼一吸、一灌一还：</strong></p>
+<p><strong>百姓把耳目当灌渠，往外灌；圣人往里吸。</strong></p>
+<p><strong>百姓往外看得眼都累了，圣人还他一声笑。</strong></p>
+<hr />
+<h2 id="本章章指-6">本章章指</h2>
+<p>圣人不固守一套固化的主观标尺、成见之心，不拿自己的是非标准作为唯一边界；他消融自心的分别，涵容百姓万千不同的心念。不以善、不善，信、不信作为取舍切割的边界，一体护持生机，使天下之心复归浑朴无分的虚场，如同护持婴儿一般，不强行雕琢塑形。</p>
+<h2 id="本章原文-48">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+圣人常无心，以百姓心为心。善者，吾善之；不善者，吾亦善之，德善。信者，吾信之；不信者，吾亦信之，德信。圣人在天下，歙歙焉，为天下浑其心。百姓皆注其耳目，圣人皆孩之。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：圣人恒无心，以百省之心为心。善者善之，不善者亦善之，德善也。信者信之，不信者亦信之，德信也。圣人之在天下也，欱欱焉，为天下浑其心。百姓皆注其耳目焉，圣人皆孩之。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「恒无心」（通行本（王弼本）改「恒」为「常」，避汉文帝刘恒讳），「百省」即「百姓」。帛书「欱欱」从欠，与通行本「歙歙」同指收敛。「德」，《说文》「升也」。「浑」，「混流声也」。「孩」，「小儿笑也」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>圣人无常心，以百姓心为心。</td></tr>
+<tr class="even"><td>用</td><td>善者吾善之，不善者吾亦善之，德善；信者吾信之，不信者吾亦信之，德信。</td></tr>
+<tr class="odd"><td>落</td><td>圣人在天下，歙歙焉，为天下浑其心；百姓皆注其耳目，圣人皆孩之——歙是吸气，注是灌水，孩是一声笑。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：一呼一吸、一灌一还：百姓往外灌，圣人往里吸。</p>
+<h2 id="一位置四十八章减自己本章减对别人的尺">一、位置：四十八章减自己，本章减对别人的尺</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。</p>
+<p><strong>九章下来，减的一直是自己：减执取、减框、减那只加边的手。</strong></p>
+<p><strong>而本章问了一个更难的问题：减完之后，你怎么看别人？</strong></p>
+<p><strong>答案是：不拿自己那把尺去量别人。</strong></p>
+<p><strong>也就是说，本章减的不是自己的东西，是自己手里那把「用来分人的刀」。</strong></p>
+<p>一句分辨：<strong>四十八章减自己的包袱，本章减自己那把尺；包袱是自己的，尺是量别人的。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一句防民之口和一个百姓的旧义">二、本章依托的社会背景：一句「防民之口」，和一个「百姓」的旧义</h2>
+<p><strong>一、那个时代最著名的一次「有常心」，是周厉王。</strong></p>
+<p><strong>《国语·周语上》记：厉王暴虐，国人谤王。召公谏曰：</strong></p>
+<p><strong>「防民之口，甚于防川。川壅而溃，伤人必多，民亦如之。」</strong></p>
+<p><strong>——堵住百姓的嘴，比堵住河还难；河一堵就溃，溃了伤人更多。</strong></p>
+<p><strong>厉王不听，「国人莫敢言，道路以目」——路上只能用眼睛打招呼。</strong></p>
+<p><strong>三年之后，国人暴动，厉王出奔。</strong></p>
+<p><strong>这个故事里有一件极要紧的东西：厉王有「常心」。</strong></p>
+<p><strong>他有一套固定的、不容改的评判尺：什么该说，什么不该说，谁善谁不善，全由他定。</strong></p>
+<p><strong>老子这一章说的「无常心」，正是把这一把尺放下。</strong></p>
+<p><strong>而召公那句「甚于防川」，与本章的「浑其心」是同一个水字旁：</strong></p>
+<p><strong>水要让它流，人也要让他说。</strong></p>
+<p><strong>二、「百姓」这个词，在老子时代还带着旧义。</strong></p>
+<p><strong>先秦「百姓」多是「百官族姓」——百个氏族，是贵族与官吏，不是今天的平民。</strong></p>
+<p><strong>这一层不必硬断，但它提示一件事：「以百姓心为心」，原初的语境里，先说的是那些「有位置的人」的心。</strong></p>
+<p><strong>一个上位者最容易犯的，就是拿自己一套标准，去量这一群人。</strong></p>
+<p>一句分辨：<strong>厉王的错不在暴，在「准」——他有一套太准的尺，准到不容别人有别的尺寸。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-4">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>常心</td>
+<td>固定、恒常之见</td>
+<td>一套不容改的尺</td>
+</tr>
+<tr class="even">
+<td>无心</td>
+<td>不执一套尺</td>
+<td>不是没有感知</td>
+</tr>
+<tr class="odd">
+<td>百姓心</td>
+<td>各自本然取向</td>
+<td>万千不同的尺寸</td>
+</tr>
+<tr class="even">
+<td>德</td>
+<td>「升也」，从心从直</td>
+<td>生机自升，非条文</td>
+</tr>
+<tr class="odd">
+<td>善之</td>
+<td>以待善之道待之</td>
+<td>不设门槛</td>
+</tr>
+<tr class="even">
+<td>信之</td>
+<td>以持信之态待之</td>
+<td>不做交易</td>
+</tr>
+<tr class="odd">
+<td>歙</td>
+<td>「缩鼻也」，吸气</td>
+<td>往里收，不往外吐</td>
+</tr>
+<tr class="even">
+<td>浑</td>
+<td>「混流声也」</td>
+<td>水还在流，只是不分清</td>
+</tr>
+<tr class="odd">
+<td>孩</td>
+<td>「小儿笑也」</td>
+<td>还他一声笑</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的三个字，是「歙」「浑」「孩」。</strong></p>
+<p><strong>它们三个都不在道德层，全在动作层：一个吸气，一个水流声，一声笑。</strong></p>
+<p><strong>老子讲治世，讲到最深处，用的不是道理，是这三个动作。</strong></p>
+<p>一句分辨：<strong>「歙」是吸，「浑」是流，「孩」是笑；治世治到极处，剩下三个身体动作。</strong></p>
+<hr />
+<h2 id="四圣人无常心那把尺是自己打的">四、圣人无常心：那把尺是自己打的</h2>
+<p><strong>「常心」：常，恒也——一套不变的、固定的、到哪里都带着的评判。</strong></p>
+<p><strong>它属于「有」：是一道边界，一条已经画好的线。</strong></p>
+<p><strong>「无常心」不是没有心，不是麻木，不是谁说什么都点头。</strong></p>
+<p><strong>是不把这一套固定的东西，当成所有人的尺寸。</strong></p>
+<p><strong>这一句的分量在于：那把尺不是天给的，是自己打的。</strong></p>
+<p><strong>人打尺的时候，通常不知道自己在打尺——他以为那就是「常理」。</strong></p>
+<p><strong>老子说：你手里那把「常理」，是你自己做的。</strong></p>
+<p>一句分辨：<strong>「常」这个字最骗人：它听着像天理，其实是你自己的习惯。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="49" data-stem="ch49a-yi-ba-chi">
+<svg viewBox="0 0 380 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="常心是一把自己打的尺：尺一横在人头顶，人就只剩一个读数" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="760" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 九 章 · 尺</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一把尺</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">圣人无常心，以百姓心为心。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「常」这个字最骗人：它听着像天理，其实是你自己的习惯。</text>
+<text x="190" y="127" font-size="5.0" fill="#6E6459" text-anchor="middle">一把尺在手，万物皆有长短；放下尺，不是没有标准，是不再拿它钉人。</text>
+<text x="24" y="150" font-size="5.2" fill="#A2503B">一、有常心：一把尺压在头顶</text>
+<rect x="26" y="162" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="290" x2="330" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<rect x="44" y="184" width="244" height="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="58" y1="184" x2="58" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="85" y1="184" x2="85" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="112" y1="184" x2="112" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="139" y1="184" x2="139" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="166" y1="184" x2="166" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="193" y1="184" x2="193" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="220" y1="184" x2="220" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="247" y1="184" x2="247" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="274" y1="184" x2="274" y2="187.2" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="44" y1="193" x2="288" y2="193" stroke="#A2503B" stroke-width="1.1" stroke-dasharray="6 3"/>
+<text x="296" y="192" font-size="4.5" fill="#A2503B">合格线</text>
+<circle cx="86" cy="200" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="86" y1="206" x2="86" y2="272" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="86" y1="216" x2="79" y2="226" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="86" y1="216" x2="93" y2="226" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="86" y1="272" x2="80" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="86" y1="272" x2="92" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="86" y1="194.4" x2="86" y2="193" stroke="#4A5C55" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="86" y="304" font-size="4.5" fill="#4A5C55" text-anchor="middle">甲：够得到</text>
+<circle cx="148" cy="224" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="148" y1="230" x2="148" y2="272" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="148" y1="240" x2="141" y2="250" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="148" y1="240" x2="155" y2="250" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="148" y1="272" x2="142" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="148" y1="272" x2="154" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="148" y1="218.4" x2="148" y2="198" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="148" y="304" font-size="4.5" fill="#A2503B" text-anchor="middle">乙：差一截</text>
+<circle cx="210" cy="248" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="210" y1="254" x2="210" y2="272" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="210" y1="264" x2="203" y2="274" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="210" y1="264" x2="217" y2="274" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="210" y1="272" x2="204" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="210" y1="272" x2="216" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<line x1="210" y1="242.4" x2="210" y2="222" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="3 2"/>
+<text x="210" y="304" font-size="4.5" fill="#A2503B" text-anchor="middle">丙：差两截</text>
+<text x="190" y="318" font-size="4.5" fill="#4A5C55" text-anchor="middle">尺一压下来，人就成了刻度上的一个读数</text>
+<text x="190" y="346" font-size="4.6" fill="#4A5C55" text-anchor="middle">尺一伸出去，话就跟着出去；尺压在头顶，人就被钉住</text>
+<text x="24" y="370" font-size="5.2" fill="#4A5C55">二、无常心：尺收回腰间，人还是三个人</text>
+<rect x="26" y="382" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="510" x2="330" y2="510" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="86" cy="420" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="86" y1="426" x2="86" y2="492" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="86" y1="436" x2="79" y2="446" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="86" y1="436" x2="93" y2="446" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="86" y1="492" x2="80" y2="510" stroke="#2F2A24" stroke-width="1"/>
+<line x1="86" y1="492" x2="92" y2="510" stroke="#2F2A24" stroke-width="1"/>
+<text x="86" y="524" font-size="4.5" fill="#6E6459" text-anchor="middle">甲</text>
+<circle cx="148" cy="444" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="148" y1="450" x2="148" y2="492" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="148" y1="460" x2="141" y2="470" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="148" y1="460" x2="155" y2="470" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="148" y1="492" x2="142" y2="510" stroke="#2F2A24" stroke-width="1"/>
+<line x1="148" y1="492" x2="154" y2="510" stroke="#2F2A24" stroke-width="1"/>
+<text x="148" y="524" font-size="4.5" fill="#6E6459" text-anchor="middle">乙</text>
+<circle cx="210" cy="468" r="5.6" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="210" y1="474" x2="210" y2="492" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="210" y1="484" x2="203" y2="494" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="210" y1="484" x2="217" y2="494" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="210" y1="492" x2="204" y2="510" stroke="#2F2A24" stroke-width="1"/>
+<line x1="210" y1="492" x2="216" y2="510" stroke="#2F2A24" stroke-width="1"/>
+<text x="210" y="524" font-size="4.5" fill="#6E6459" text-anchor="middle">丙</text>
+<path d="M79,466 q7,3 14,0" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="92" y1="468" x2="124" y2="456" stroke="#EFE6D4" stroke-width="3.4"/>
+<line x1="92" y1="468" x2="124" y2="456" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="100" y1="466" x2="100" y2="470" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="108" y1="463" x2="108" y2="467" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="116" y1="460" x2="116" y2="464" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="238" y="426" font-size="4.5" fill="#4A5C55">尺插回腰间：还在，</text>
+<text x="238" y="438" font-size="4.5" fill="#4A5C55">不横在人头顶</text>
+<text x="190" y="566" font-size="4.6" fill="#4A5C55" text-anchor="middle">头顶那道虚线没有了：不把人划到哪一栏里去</text>
+<text x="24" y="590" font-size="5.2" fill="#2F2A24">尺量长短，是它本分；尺压在头顶，它就把人钉住了。</text>
+<text x="24" y="606" font-size="5.2" fill="#2F2A24">「以百姓心为心」不是照他们说的做，是不把他们划到哪一栏里去。</text>
+<text x="24" y="624" font-size="5.2" fill="#4A5C55">这一章不是教人宽容，是教人把自己那把尺认出来，然后松开手。</text>
+<line x1="24" y1="642" x2="338" y2="642" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="650" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="666" font-size="6.0" fill="#2F2A24" text-anchor="middle">一把尺能定长短，</text>
+<text x="190" y="678" font-size="6.0" fill="#4A5C55" text-anchor="middle">也能把人钉在短的那一格里。</text>
+<line x1="20" y1="704" x2="360" y2="704" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="718" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="734" font-size="8.4" fill="#2F2A24">一把尺能定长短，也能把人钉在短的那一格里。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、圣人无常心：那把尺是自己打的」</i><b>一把尺</b>读图一句：一把尺能定长短，也能把人钉在短的那一格里。</figcaption>
+</figure>
+<h2 id="五以百姓心为心不是随人是不拿一把尺量所有人">五、以百姓心为心：不是随人，是不拿一把尺量所有人</h2>
+<p><strong>这一句最容易被读成「民粹」或者「没原则」。</strong></p>
+<p><strong>它不是。它的意思是：</strong></p>
+<p><strong>每一个人的生机，各有各的朝向；你不可能用一把尺，量出所有人该长成什么样。</strong></p>
+<p><strong>这就是杯子模型的第二层用法：</strong></p>
+<p><strong>前面讲过，你不能拿自己这只杯子的形状，要求所有杯子长成一样。</strong></p>
+<p><strong>现在这一层更细：你连「杯子该是什么形状」这个念头，都不该端在手里。</strong></p>
+<p><strong>而尊重别人的边界，不等于同意别人的判断。</strong></p>
+<p><strong>你可以不同意一个人，同时不把他划到「不善」那一栏里去。</strong></p>
+<p>一句分辨：<strong>「以百姓心为心」不是照他们说的做，是不把他们划到哪一栏里去。</strong></p>
+<hr />
+<h2 id="六善者吾善之不善者吾亦善之德善的德是升">六、善者吾善之，不善者吾亦善之：德善的「德」是「升」</h2>
+<p><strong>先看这个「德」字，它跟今天说的「道德」差得很远。</strong></p>
+<p><strong>「德」，《说文》「升也」——登、往上长。</strong></p>
+<p><strong>字形从彳、从直、从心：心里那一道直的，走出来。</strong></p>
+<p><strong>所以「德善」不是「有道德地行善」，是：善这个东西，自己往上升了一层。</strong></p>
+<p><strong>升到哪儿去？从「我对你好」升到「好本身在」。</strong></p>
+<p><strong>前一种善，是有条件的：你善，我才善——这是一笔账。</strong></p>
+<p><strong>后一种善，是不设门槛的：你善与不善，我这个「善」不撤。</strong></p>
+<p><strong>为什么可以不撤？因为一撤，就说明它本来是靠对方撑着的；不撤，才见它是自己长的。</strong></p>
+<p><strong>这不是纵容。纵容是「随你去」，涵容是「我不撤」。两回事。</strong></p>
+<p>一句分辨：<strong>「德」训「升」，所以德善不是「我做了好事」，是「善在我这儿长高了一层」。</strong></p>
+<hr />
+<h2 id="七信者吾信之不信者吾亦信之信不是交易">七、信者吾信之，不信者吾亦信之：信不是交易</h2>
+<p><strong>这一句与上一句同构，只换一个字。</strong></p>
+<p><strong>世俗的信，是交换：你先守信，我才信你；你一失信，我立刻收线。</strong></p>
+<p><strong>这一套非常合理，也非常累——因为它要求你时时记账。</strong></p>
+<p><strong>圣人的信，不记账。不是他看不出谁在骗他，是他不把「信」当成一笔押金。</strong></p>
+<p><strong>德信，同样是那个「升」：信从「一笔交易」升成「一种状态」。</strong></p>
+<p><strong>这里要挡一手：不记账，不等于不设防。</strong></p>
+<p><strong>看一个人做过什么、防一个人可能做什么，这是清醒；把这个人整体划进「不可信」那一栏，永不复查，这是那把尺。</strong></p>
+<p><strong>老子撤的是后者。</strong></p>
+<p>一句分辨：<strong>信是你自己的状态，不是对方的押金；押金一收，信就变成了账。</strong></p>
+<hr />
+<h2 id="八歙歙焉歙是吸气">八、歙歙焉：「歙」是吸气</h2>
+<p><strong>「歙」，《说文》「缩鼻也」——鼻子往里一缩，吸气。</strong></p>
+<p><strong>这个字极妙，因为它是一个纯身体的动作：往里收，不出声，不吐气。</strong></p>
+<p><strong>老子用它形容圣人在天下：不往外吐。</strong></p>
+<p><strong>吐什么？吐标准、吐评判、吐一整套「应该怎样」。</strong></p>
+<p><strong>而下一句的「注」，正好是它的反面：注，《说文》「灌也」——水往外灌。</strong></p>
+<p><strong>百姓在灌，圣人在吸。</strong></p>
+<p><strong>一个社会的气，是这样一进一出的：大家都往外灌，就没人吸；没人吸，那个场就干了。</strong></p>
+<p>一句分辨：<strong>「歙」是吸气，「注」是灌水；一个往里收，一个往外倒，全章的对位就在这一呼一吸上。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="49" data-stem="ch49c-hun-shui-sheng">
+<svg viewBox="0 0 380 730" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="浑是水混着流的声音：水还在流，只是不再一格一格地流" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="730" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 九 章 · 浑</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">浑，是水声</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">为天下浑其心。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「浑」，《说文》「混流声也」——水混着流的声音。</text>
+<text x="190" y="127" font-size="5.0" fill="#6E6459" text-anchor="middle">不是糊涂，不是把人弄傻：是让被切碎的心重新连成一片。</text>
+<text x="24" y="150" font-size="5.2" fill="#A2503B">一、一格一格：每滴都在自己的格子里</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="208" x2="40" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="104" y1="208" x2="104" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="168" y1="208" x2="168" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="232" y1="208" x2="232" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="296" y1="208" x2="296" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="330" y1="208" x2="330" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="40" y1="208" x2="330" y2="208" stroke="#DCCBB0" stroke-width="0.6"/>
+<line x1="40" y1="280" x2="330" y2="280" stroke="#2F2A24" stroke-width="1"/>
+<line x1="46" y1="254" x2="98" y2="254" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="110" y1="254" x2="162" y2="254" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="174" y1="254" x2="226" y2="254" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="238" y1="254" x2="290" y2="254" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="302" y1="254" x2="324" y2="254" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="190" y="298" font-size="4.5" fill="#A2503B" text-anchor="middle">五格，五潭死水：一格不流到另一格</text>
+<text x="190" y="336" font-size="4.5" fill="#4A5C55" text-anchor="middle">墙一道一道立着：好坏、得失、敌我，每一刀都切得很准</text>
+<text x="24" y="354" font-size="5.2" fill="#4A5C55">二、浑：墙软下来，水连成一片，也出了声</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="484" x2="330" y2="484" stroke="#2F2A24" stroke-width="1"/>
+<line x1="40" y1="412" x2="330" y2="412" stroke="#E6D8C2" stroke-width="0.5" stroke-dasharray="4 3"/>
+<line x1="40" y1="412" x2="40" y2="484" stroke="#2F2A24" stroke-width="1"/>
+<line x1="330" y1="412" x2="330" y2="484" stroke="#2F2A24" stroke-width="1"/>
+<line x1="104" y1="412" x2="104" y2="484" stroke="#E6D8C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="168" y1="412" x2="168" y2="484" stroke="#E6D8C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="232" y1="412" x2="232" y2="484" stroke="#E6D8C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="296" y1="412" x2="296" y2="484" stroke="#E6D8C2" stroke-width="0.5" stroke-dasharray="3 3"/>
+<path d="M44,458 q16,-9 32,0 q16,9 32,0 q16,-9 32,0 q16,9 32,0 q16,-9 32,0 q16,9 32,0 q16,-9 32,0 q16,9 32,0 q14,-7 28,-1" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<line x1="60" y1="424" x2="168" y2="424" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="174" y="426" font-size="4.5" fill="#4A5C55">还是有流向</text>
+<path d="M222,428 q8,-9 16,0" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.85"/>
+<path d="M246,428 q8,-7 16,0" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.6"/>
+<path d="M270,428 q8,-5 16,0" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.4"/>
+<text x="246" y="418" font-size="4.5" fill="#4A5C55" text-anchor="middle">混流声也</text>
+<text x="190" y="502" font-size="4.5" fill="#4A5C55" text-anchor="middle">格子软了，水重新连成一片</text>
+<text x="190" y="540" font-size="4.5" fill="#4A5C55" text-anchor="middle">不是没有分别，是不再一格一格站着</text>
+<text x="24" y="558" font-size="5.2" fill="#2F2A24">一个时代的心被切碎，不是切得不准，是切得太准。</text>
+<text x="24" y="574" font-size="5.2" fill="#2F2A24">每一刀都对，可每个人都站进了一个很小的格子。</text>
+<text x="24" y="592" font-size="5.2" fill="#4A5C55">浑，是把格子的墙软下来——水才又能流到别人那儿去，也才重新有声。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="634" font-size="6.0" fill="#2F2A24" text-anchor="middle">「浑」是水声，不是糊涂；</text>
+<text x="190" y="646" font-size="6.0" fill="#4A5C55" text-anchor="middle">水还在流，只是不再一格一格地流。</text>
+<line x1="20" y1="672" x2="360" y2="672" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="686" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="702" font-size="8.4" fill="#2F2A24">「浑」是水声，不是糊涂；水还在流，只是不再一格一格地流。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、歙歙焉：「歙」是吸气」</i><b>浑，是水声</b>读图一句：「浑」是水声，不是糊涂；水还在流，只是不再一格一格地流。</figcaption>
+</figure>
+<h2 id="九为天下浑其心浑是水流的声音">九、为天下浑其心：「浑」是水流的声音</h2>
+<p><strong>「浑」，《说文》「浑，混流声也」——水混着流的声音。</strong></p>
+<p><strong>这是本章第二个被误读千年的字。「浑」不是糊涂，不是混沌，不是把人弄傻。</strong></p>
+<p><strong>它是水声：水在流，只是分不清哪一滴是哪一滴。</strong></p>
+<p><strong>所以「为天下浑其心」，不是让天下人变笨，是让那颗被切得太碎的心，重新流成一片。</strong></p>
+<p><strong>一个时代的心，被切到什么程度？</strong></p>
+<p><strong>好坏、得失、高下、敌我、内行外行、自己人外人——每一刀都切得很准，准到每个人都站在一个很小的格子里。</strong></p>
+<p><strong>「浑」是让这些格子之间的墙软下来，水重新连成一片。</strong></p>
+<p><strong>注意：软下来不等于没有分别。水还是有流向的；只是它不再一格一格地站着。</strong></p>
+<p>一句分辨：<strong>「浑」是水声，不是糊涂；水还在流，只是不再一格一格地流。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="49" data-stem="ch49b-yi-tiao-qu">
+<svg viewBox="0 0 380 762" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="百姓把耳目当灌渠往外灌，圣人把渠口收一寸" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="762" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 九 章 · 渠</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一条渠</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">歙歙焉，为天下浑其心。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「注」，《说文》「灌也」——水往一处灌；「歙」，「缩鼻也」——鼻子往里一缩。</text>
+<text x="190" y="127" font-size="5.0" fill="#6E6459" text-anchor="middle">全章的对位就在这一出一入：往外灌的是耳目，往里收的是那口气。</text>
+<text x="24" y="150" font-size="5.2" fill="#A2503B">一、注：耳目两条渠，口都朝外</text>
+<rect x="26" y="162" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="292" x2="330" y2="292" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="74" cy="228" r="19" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="67.5" cy="224" r="1.6" fill="#2F2A24"/>
+<circle cx="80.5" cy="224" r="1.6" fill="#2F2A24"/>
+<text x="74" y="201" font-size="4.6" fill="#6E6459" text-anchor="middle">百姓</text>
+<line x1="96" y1="206" x2="300" y2="206" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="96" y1="228" x2="300" y2="228" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="99" y="218" width="198" height="7" fill="#4A5C55" opacity="0.35"/>
+<path d="M102,218 h192" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="126" y1="221" x2="152" y2="221" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="170" y1="221" x2="196" y2="221" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="214" y1="221" x2="240" y2="221" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="258" y1="221" x2="284" y2="221" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="96" y1="250" x2="300" y2="250" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="96" y1="272" x2="300" y2="272" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="99" y="262" width="198" height="7" fill="#4A5C55" opacity="0.35"/>
+<path d="M102,262 h192" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="126" y1="265" x2="152" y2="265" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="170" y1="265" x2="196" y2="265" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="214" y1="265" x2="240" y2="265" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="258" y1="265" x2="284" y2="265" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<circle cx="306" cy="240" r="1.9" fill="#A2503B" opacity="0.5"/>
+<circle cx="312" cy="247" r="1.9" fill="#A2503B" opacity="0.5"/>
+<circle cx="318" cy="254" r="1.9" fill="#A2503B" opacity="0.5"/>
+<text x="150" y="198" font-size="4.2" fill="#6E6459">眼睛一条渠</text>
+<text x="150" y="288" font-size="4.2" fill="#6E6459">耳朵一条渠</text>
+<text x="302" y="202" font-size="4.2" fill="#A2503B">口朝外</text>
+<text x="190" y="318" font-size="4.5" fill="#4A5C55" text-anchor="middle">看见什么、听见什么，心就在哪儿：水一开就关不上</text>
+<text x="190" y="346" font-size="4.6" fill="#4A5C55" text-anchor="middle">百姓把耳目当灌渠，往外灌</text>
+<text x="24" y="370" font-size="5.2" fill="#4A5C55">二、歙：把口收一寸，不堵死</text>
+<rect x="26" y="382" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="512" x2="330" y2="512" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="74" cy="448" r="19" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="67.5" cy="444" r="1.6" fill="#2F2A24"/>
+<circle cx="80.5" cy="444" r="1.6" fill="#2F2A24"/>
+<text x="74" y="421" font-size="4.6" fill="#6E6459" text-anchor="middle">圣人</text>
+<line x1="96" y1="426" x2="292" y2="426" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="96" y1="448" x2="292" y2="448" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="99" y="438" width="190" height="7" fill="#4A5C55" opacity="0.35"/>
+<path d="M102,438 h184" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="252" y1="441" x2="226" y2="441" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="206" y1="441" x2="180" y2="441" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="160" y1="441" x2="134" y2="441" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="292" y1="424" x2="292" y2="450" stroke="#A2503B" stroke-width="1.6"/>
+<line x1="284" y1="426" x2="284" y2="448" stroke="#A2503B" stroke-width="1"/>
+<line x1="96" y1="470" x2="292" y2="470" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="96" y1="492" x2="292" y2="492" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="99" y="482" width="190" height="7" fill="#4A5C55" opacity="0.35"/>
+<path d="M102,482 h184" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="252" y1="485" x2="226" y2="485" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="206" y1="485" x2="180" y2="485" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="160" y1="485" x2="134" y2="485" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<line x1="292" y1="468" x2="292" y2="494" stroke="#A2503B" stroke-width="1.6"/>
+<line x1="284" y1="470" x2="284" y2="492" stroke="#A2503B" stroke-width="1"/>
+<text x="296" y="418" font-size="4.2" fill="#A2503B">口收窄</text>
+<text x="190" y="538" font-size="4.5" fill="#4A5C55" text-anchor="middle">收住不是堵死：堵死是「防民之口」，收住是自己不往外灌</text>
+<text x="190" y="566" font-size="4.6" fill="#4A5C55" text-anchor="middle">圣人做的事，是把灌口往回收一寸</text>
+<text x="24" y="590" font-size="5.2" fill="#2F2A24">大家都往外灌，就没人吸；没人吸，那个场就干了。</text>
+<text x="24" y="606" font-size="5.2" fill="#2F2A24">注是结构，不是罪状：眼睛看什么，心就在哪儿。</text>
+<text x="24" y="624" font-size="5.2" fill="#4A5C55">所以圣人第一件事不是多说，是把灌口往回收一寸。</text>
+<line x1="24" y1="642" x2="338" y2="642" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="650" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="666" font-size="6.0" fill="#2F2A24" text-anchor="middle">「歙」是吸，「注」是灌；</text>
+<text x="190" y="678" font-size="6.0" fill="#4A5C55" text-anchor="middle">一个往里收，一个往外倒。</text>
+<line x1="20" y1="704" x2="360" y2="704" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="718" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="734" font-size="8.4" fill="#2F2A24">「歙」是吸，「注」是灌；一个往里收，一个往外倒。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「九、为天下浑其心：「浑」是水流的声音」</i><b>一条渠</b>读图一句：「歙」是吸，「注」是灌；一个往里收，一个往外倒。</figcaption>
+</figure>
+<h2 id="十百姓皆注其耳目注是灌">十、百姓皆注其耳目：「注」是灌</h2>
+<p><strong>「注」，《说文》「灌也」——把水浇下去。</strong></p>
+<p><strong>「百姓皆注其耳目」：把眼睛和耳朵，当成两条灌渠，往外灌。</strong></p>
+<p><strong>这一句不是骂百姓。它是在描述一个结构：</strong></p>
+<p><strong>耳目是朝外的，人的注意力天生往外流；流出去就收不回来。</strong></p>
+<p><strong>眼睛看什么，心就在哪儿；耳朵听什么，气就跟着往哪儿走。</strong></p>
+<p><strong>第四十七章讲「其出弥远，其知弥少」，说的是同一件事的另一面：</strong></p>
+<p><strong>出去的是注意力，回来的是碎片。</strong></p>
+<p><strong>一个把耳目当灌渠的时代，最不缺的就是信息，最缺的是那个「吸」的动作。</strong></p>
+<p>一句分辨：<strong>耳目是两条灌渠，往外一开就关不上；所以圣人做的第一件事，是把它往回收。</strong></p>
+<hr />
+<h2 id="十一圣人皆孩之孩是一声笑">十一、圣人皆孩之：「孩」是一声笑</h2>
+<p><strong>「孩」，《说文》「孩，古文咳，小儿笑也」——小孩的笑声。</strong></p>
+<p><strong>所以「孩之」不是「把他们当婴儿养」，也不是「把他们看得幼稚」。</strong></p>
+<p><strong>它是「还他一声笑」。</strong></p>
+<p><strong>婴儿的笑有一个特点：不挑人。谁逗都笑，笑完就忘，下一回还是笑。</strong></p>
+<p><strong>那不是不懂事，那是还没有那把尺。</strong></p>
+<p><strong>圣人不是要把成人变成婴儿——他是护着每个人身上那一点「还没被划过的」东西。</strong></p>
+<p><strong>你身上那一点，可能就是你还笑得出来的地方。</strong></p>
+<p><strong>第四十五章讲「大成若缺」：留一个口。本章讲「孩之」：留一处没被量过的地方。</strong></p>
+<p><strong>两章合起来：一个人身上，总得有一块地方，不属于任何标准。</strong></p>
+<p>一句分辨：<strong>「孩」的本义是一声笑；「孩之」不是降格，是把那声笑还给他。</strong></p>
+<hr />
+<h2 id="十二模型对位一把尺一条渠一片水">十二、模型对位：一把尺、一条渠、一片水</h2>
+<p><strong>把本章放回本书的坐标，它是三层。</strong></p>
+<p><strong>一、尺那一层。</strong></p>
+<p><strong>「常心」是一把尺：一尺在手，万物皆有长短。</strong></p>
+<p><strong>「无常心」不是把尺扔了——是知道这把尺是自己打的，所以不拿它去量别人。</strong></p>
+<p><strong>二、渠那一层。</strong></p>
+<p><strong>「注其耳目」是渠：两条沟，朝外。</strong></p>
+<p><strong>「歙歙」是把这个口收住。收住不是堵死——堵死是「防民之口」；收住是自己不往外灌。</strong></p>
+<p><strong>三、水那一层。</strong></p>
+<p><strong>「浑其心」是水：不分清，但还在流。</strong></p>
+<p><strong>「孩之」是水面上的那一声响。水一响，说明它还活着。</strong></p>
+<p>一句分辨：<strong>尺量长短，渠定流向，水自己有声；治世的全部功夫，是把尺放下、把渠收回、让水响。</strong></p>
+<hr />
+<h2 id="十三与第二十至四十八章的闭环">十三、与第二十至四十八章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所有</th>
+<th>其所无</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>常心</td>
+<td>一套固定的尺</td>
+<td>——</td>
+</tr>
+<tr class="even">
+<td>无常心</td>
+<td>——</td>
+<td>那把尺</td>
+</tr>
+<tr class="odd">
+<td>德善</td>
+<td>善自升，不设门槛</td>
+<td>不筛人</td>
+</tr>
+<tr class="even">
+<td>德信</td>
+<td>信自持，不做交易</td>
+<td>不记账</td>
+</tr>
+<tr class="odd">
+<td>治道</td>
+<td>歙（收）、浑（流）</td>
+<td>不灌、不割</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>孩之：还他一声笑</td>
+<td>不雕琢</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明，自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：不言之教，无为之益。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。</p>
+<p>本章：<strong>常心是自己打的尺；歙是吸气，注是灌水，浑是水声，孩是一声笑；放下尺，还他笑。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·量人</td>
+<td>见一个人先归类：这是哪一档的；归完就不再改</td>
+</tr>
+<tr class="even">
+<td>治流·立准</td>
+<td>一年立一套标准，标准越细，越多人不合；不合的越多，管得越紧</td>
+</tr>
+<tr class="odd">
+<td>体道·吸与还</td>
+<td>不吐一套应该，只往里收；人来了不量，走时还他一声笑</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-5">十四、儒道校准</h2>
+<p><strong>一、儒家恰恰要立尺。</strong></p>
+<p><strong>《论语·颜渊》「非礼勿视，非礼勿听，非礼勿言，非礼勿动」——礼就是那把尺，视、听、言、动全要量一量。</strong></p>
+<p><strong>这不是坏事。一把公尺，能让千万人不必各打一把，天下就少了无数争执。</strong></p>
+<p><strong>二、分歧不在要不要尺，在这把尺是「公」还是「私」。</strong></p>
+<p><strong>儒家的尺，是周公传下来的、写在礼书上的公器；老子的怀疑是：</strong></p>
+<p><strong>公器落到人手里，多半会变成私尺——拿着公器的名义，量自己的好恶。</strong></p>
+<p><strong>所以他不去换一把更好的尺，他干脆把尺放下。</strong></p>
+<p><strong>三、这里要挡一手：不能说老子因此就没有是非。</strong></p>
+<p><strong>「不善者吾亦善之」，不是说「不善也是善」。</strong></p>
+<p><strong>他说的是：不把那个人钉在「不善」那一栏里，不给它一个永久的位置。</strong></p>
+<p><strong>是非还在，人不必被是非钉死。</strong></p>
+<p>一句收束：<strong>一把尺能定长短，也能把人钉在短的那一格里；儒家要尺准，老子怕尺钉人。</strong></p>
+<hr />
+<h2 id="十五避坑要点-5">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「无常心」读成「没有主见」。</strong> 它不是麻木，是<strong>不把一套固定的尺当成所有人的尺寸</strong>。</li>
+<li><strong>把「常心」读成「常理」。</strong> 「常」这个字最骗人：<strong>听着像天理，其实是你自己的习惯。</strong></li>
+<li><strong>把「以百姓心为心」读成「照着民意做」。</strong> 它的意思是<strong>不把人划到哪一栏里去</strong>，不是放弃判断。</li>
+<li><strong>把「德善」读成「有道德地行善」。</strong> 「德」训「升」——<strong>善自己长高一层，不是我做了一件好事。</strong></li>
+<li><strong>把「不善者亦善之」读成纵容恶。</strong> 纵容是「随你去」，涵容是「我不撤」；<strong>两回事。</strong></li>
+<li><strong>把「歙歙」读成「小心翼翼」。</strong> 《说文》「缩鼻也」——<strong>一个吸气动作：往里收，不往外吐。</strong></li>
+<li><strong>把「浑其心」读成「把百姓弄糊涂」。</strong> 「浑」是水声——<strong>水还在流，只是不再一格一格地流。</strong></li>
+<li><strong>把「注其耳目」读成骂人。</strong> 注＝灌：<strong>耳目是两条朝外的灌渠，这是结构，不是罪状。</strong></li>
+<li><strong>把「孩之」读成「把人当小孩看」。</strong> 「孩」本义是「小儿笑」——<strong>还他一声笑，不是降他的格。</strong></li>
+<li><strong>把本章读成「治术」，不读成「心法」。</strong> 它先说的是一个人怎么放下自己那把尺，<strong>治世的样子只是它的影子。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+圣人不拿自己的一套是非，当天下的唯一边界。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+百姓把耳目当灌渠往外灌，圣人往里吸。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+还他一声笑，比给一套道理管用。</p>
+</blockquote>
+<h2 id="十六本章结语-5">十六、本章结语</h2>
+<p>这一章有个很奇怪的地方：它讲治天下，可全章最重的三个字，没有一个是政治词。</p>
+<p><strong>一个吸气，一个水声，一声笑。</strong></p>
+<p><strong>老子把这个位置上的全部功夫，压在了这三个身体动作上。</strong></p>
+<p><strong>吸气，是不往外吐一套「应该」。</strong><br />
+<strong>水声，是让被切碎的心重新连成一片。</strong><br />
+<strong>笑，是给每个人留一处没被量过的地方。</strong></p>
+<p><strong>而那把尺，从头到尾都在自己手里——</strong></p>
+<p><strong>放下它，不是失去标准，是不再拿它钉人。</strong></p>
+<p>一句收束：<strong>这一章不是教人宽容，是教人把自己那把尺认出来，然后松开手。</strong></p>
+<hr />
+<h2 id="本章金句-48">本章金句</h2>
+<blockquote>
+<p>「歙」是吸，「浑」是流，「孩」是笑；治世治到极处，剩下三个身体动作。</p>
+<p>「常」这个字最骗人：它听着像天理，其实是你自己的习惯。</p>
+<p>「以百姓心为心」不是照他们说的做，是不把他们划到哪一栏里去。</p>
+<p>「德」训「升」，所以德善不是「我做了好事」，是「善在我这儿长高了一层」。</p>
+<p>信是你自己的状态，不是对方的押金；押金一收，信就变成了账。</p>
+<p>「浑」是水声，不是糊涂；水还在流，只是不再一格一格地流。</p>
+<p>耳目是两条灌渠，往外一开就关不上；所以圣人做的第一件事，是把它往回收。</p>
+<p>「孩」的本义是一声笑；「孩之」不是降格，是把那声笑还给他。</p>
+<p>一把尺能定长短，也能把人钉在短的那一格里。</p>
+<p>这一章不是教人宽容，是教人把自己那把尺认出来，然后松开手。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>百姓往外灌，圣人往里吸。</td></tr>
+<tr class="even"><td>行</td><td>今天把话吸回来一次。</td></tr>
+<tr class="odd"><td>归</td><td>还他一声笑。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-48">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>四十八章给出修持功夫：为道在损，损至无为、无事。</p>
+<p>四十九章落地圣人之心、无为治理的心法内核：</p>
+<p>无为不是冷漠放任，不是没有立场；而是先消融自我固化的边界、自我预设的评判标准，不拿一己的“有”去切割、分别世人。</p>
+<p>圣人不固守一套固化的主观标尺、成见之心，不拿自己的是非标准作为唯一边界；他消融自心的分别，涵容百姓万千不同的心念。不以善、不善，信、不信作为取舍切割的边界，一体护持生机，使天下之心复归浑朴无分的虚场，如同护持婴儿一般，不强行雕琢塑形。</p>
+<p>这是「损之又损」之后，在待人、治世上的呈现。损掉的，就是自己独有的、排他的“常心”。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>圣人无常心，以百姓心为心</p>
+<p>常心：固定不变、固化的主观边界，一套恒定的是非、好恶、取舍标准。属于“有”。</p>
+<p>无常心：不是没有感知、没有心念；是不把自我的成见、好恶、执念当成标尺，不再用自己的边界去框定所有人。</p>
+<p>以百姓心为心，不是盲从所有人的欲望、随波逐流。</p>
+<p>是圣人消融了自我的分别壁垒，能够照见每一个人本然的生机取向，尊重每个人自带的边界，不强行统一、强行改造。</p>
+<p>对应杯子模型：不再拿着自己这只杯子的形状，去要求所有杯子长成一样。</p>
+<p>善者，吾善之；不善者，吾亦善之，德善</p>
+<p>世俗之心，建立二元边界：善=接纳，不善=排斥、矫正、惩罚。这就是四十二章所说“二”的对立分别。</p>
+<p>圣人已经损掉这层取舍边界：</p>
+<p>本性向善的人，我以善待之；</p>
+<p>行为不善、偏离善相的人，我依然以善待之。</p>
+<p>德善：不是强行教化出善，而是本自具足的善性生机，自然显发。</p>
+<p>德，是内在生机，不是外在道德条文。</p>
+<p>圣人不拿“善”这个标签作为筛选门槛，不把一部分人排除在外。他守住冲和的虚场，这份涵容本身，就能唤醒内在本有的善之生机。</p>
+<p>不是纵容恶，是不用对抗、切割的方式去处理对立；不用“以恶制恶”的强梁手段，避免触发激烈的损益反转。</p>
+<p>信者，吾信之；不信者，吾亦信之，德信</p>
+<p>和上一句同构。</p>
+<p>守信之人，我信他；</p>
+<p>没有信用、不可信赖之人，我依然持守信的本态。</p>
+<p>世俗的信是交换式的：你守信，我才信你；你失信，我便舍弃、提防。这是建立条件边界。</p>
+<p>圣人之信，是自身本然的生机状态，不是一场交易。</p>
+<p>德信：信的生机自显。</p>
+<p>不先用怀疑的壁垒把人隔开，以虚而无隔的涵容，护持人人本有的可信之质。</p>
+<p>关键辨析：这不是无底线纵容。老子的逻辑是：对抗式的分别、排斥，只会加固对立边界，激化矛盾；强行切割，属于“有事”，背离四十八章“无事”。涵容是守虚，给生机留转化的空间。</p>
+<p>圣人在天下，歙歙焉，为天下浑其心</p>
+<p>歙歙（xī）：收敛、收束、不向外张扬、不妄起分别。</p>
+<p>圣人居于天下之中，收敛自己的好恶、智巧、评判，不向外输出一套是非标准。</p>
+<p>浑其心：使天下之心复归浑朴，消融层层精细的分别边界，回到未割裂的一体虚态。</p>
+<p>浑，不是愚钝、混沌糊涂；是不再被大量是非标签切割成碎片，回归冲和本态。</p>
+<p>世人的心，被一层一层名相、好坏、得失填满，虚场被遮蔽；圣人所为，是护持这个浑朴的基底，而不是不断新增标准、制造更多对立。</p>
+<p>百姓皆注其耳目，圣人皆孩之</p>
+<p>百姓习惯于向外动用耳目，追逐外在的相、分辨好坏、抓取得失（对应47章“其出弥远”），持续筑造分别边界。</p>
+<p>孩之：视之如婴孩。</p>
+<p>婴儿的特质：分别之心未起，没有牢固的好恶边界，处在浑朴冲和之中。</p>
+<p>圣人不把百姓当成需要被改造、被规训、被雕琢的对象，而是护持那份如同婴孩一般本自具足、未被固化的生机。</p>
+<p>不去强行塑造一个标准化的模样，不填满他的虚位。</p>
+<p>对接45章清静、48章无为无事。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>常心：固化不变的主观成见、是非边界、固有好恶。</p>
+<p>无常心：不执守单一固化标尺，消融自我排他的边界。</p>
+<p>以百姓心为心：涵容万千差异化的生机，不强行统一相状。</p>
+<p>德善：内在生机本有之善，非外在标签式的善。</p>
+<p>德信：生机本有的信实，不是有条件交换的信。</p>
+<p>歙歙：收敛智巧、评判，不向外张扬造分别。</p>
+<p>浑其心：消融割裂的二元分别，回归一体浑朴的虚态。</p>
+<p>注其耳目：向外攀缘色相，持续启用分别之知。</p>
+<p>孩之：护持如婴，不雕琢、不固化，保全本然生机。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>圣人修到无为，首先放下的是自己固化不变的主观成见之心，不再用一套自我的是非好恶作为普适边界，而是能够涵容百姓各自不同的心念。</p>
+<p>世俗习惯二元取舍：善则接纳，不善则拒斥；守信则信赖，无信则防备。圣人打破这层筛选边界：善者善待，不善者同样善待，由此本然的善的生机得以显发；可信者信之，无信者依然持守信的本态，内在信实的生机自然流露。</p>
+<p>圣人处在天下之间，收敛自身的智巧评判，不向外不断树立是非标准，引导天下人心回归浑朴，消融细碎对立分别。</p>
+<p>百姓总习惯向外追逐见闻、分辨高下；圣人如同呵护婴孩一般，护持众人那份未被雕琢、未被固化的本然生机，不强行塑形、不填满虚场。</p>
+<p>本章是无为治理的心性内核：无为，是放下我执的边界，以虚涵万有，不切割、不排他，给万物生机留下冲和转化的空间。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：向外驰求知少，内照方明天道</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生，浑心护朴</p>
+<p>48讲向内减损功夫，49讲减损之后，待人治世的外在显相。功夫在内，显用在外。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「圣人恒无心，以百省之心为心」「欱欱焉」；通行本（王弼本）改「恒」为「常」（避汉文帝刘恒讳），「百省」即「百姓」。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。帛书「欱欱」从欠，通行本「歙歙」，「歙」训「缩鼻」，同指收敛。<br />
+〔三〕他说：《说文解字》「德，升也」「歙，缩鼻也」「浑，混流声也」「注，灌也」「孩，古文咳，小儿笑也」，见第三、八、九、十、十一节；《国语·周语上》召公谏厉王「防民之口，甚于防川」，见第二节；《论语·颜渊》「非礼勿视、听、言、动」，见第十四节。<br />
+〔四〕内证：参本书第二十七章（无弃人）、第三十七章（万物自化）、第四十五章（大成若缺）、第四十七章（其出弥远）、第四十八章（为道日损）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

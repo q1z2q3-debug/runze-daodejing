@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十八章｜其政闷闷</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch57.html" data-next="ch59.html"><h1 id="第五十八章其政闷闷">第五十八章｜其政闷闷</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十五章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+其政闷闷，其民淳淳。
+</p>
+<p align="center">
+其政察察，其民缺缺。
+</p>
+<p align="center">
+祸兮，福之所倚；福兮，祸之所伏。
+</p>
+<p align="center">
+孰知其极？其无正也。
+</p>
+<p align="center">
+正复为奇，善复为妖。
+</p>
+<p align="center">
+人之迷，其日固久。
+</p>
+<p align="center">
+是以圣人方而不割，廉而不刿，
+</p>
+<p align="center">
+直而不肆，光而不耀。
+</p>
+<hr />
+<h2 id="本章导读-57">本章导读</h2>
+<p>上一章讲一个站在位子上的人，怎么把手收住。</p>
+<p><strong>这一章讲两副眼睛：一副关着，一副翻着。</strong></p>
+<p><strong>「闷」，《说文》「懑也」——从心、从门。心关在门里。</strong><br />
+<strong>「察」，《说文》「覆也」——从宀、从祭。屋顶底下，把东西盖过来再审。</strong></p>
+<p><strong>所以「其政闷闷」不是「政治糊涂」，是「心事关在门里，不往外放」。</strong></p>
+<p><strong>「其政察察」也不是「政治清明」，是「盖过来，一遍一遍地翻着看」。</strong></p>
+<p><strong>而全章最妙的一个字，是末段那个「方」：</strong></p>
+<p><strong>「方」，《说文》「併船也」——两条船并在一起。</strong></p>
+<p><strong>所以「方而不割」不是「方正而不割伤人」，是「并着，不切开」。</strong></p>
+<p>一句分辨：<strong>闷是把心关在门里，察是盖过来翻着看；一个是关，一个是翻。</strong></p>
+<hr />
+<h2 id="本章章指-15">本章章指</h2>
+<p>为政宽厚浑朴、不苛察细究，民风就淳厚质朴；为政严苛明察、处处分辨纠查，民风就狡黠残缺。祸里面藏着福的转机，福之中埋伏着祸的隐患。谁能预知变化的终点？本来就没有恒常固定的判定标准。公认的正，会转变为诡变的奇；世人所称的善，也会演变为偏邪的妖。人们困在祸福善恶的分别之中，迷惑由来已久。所以圣人立身：端方而不割裂对立，有棱角而不刺伤旁人，正直而不放肆无忌，内含光明而不向外炫耀刺目。</p>
+<hr />
+<h2 id="本章原文-57">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+其政闷闷，其民淳淳。其政察察，其民缺缺。祸兮，福之所倚；福兮，祸之所伏。孰知其极？其无正也。正复为奇，善复为妖。人之迷，其日固久。是以圣人方而不割，廉而不刿，直而不肆，光而不耀。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》乙本：其政闵闵，其民屯屯。其政察察，其民缺缺。祸兮福之所倚，福兮祸之所伏。孰知其极？其无正也。正复为奇，善复为妖。人之迷也，其日固久矣。是以方而不割，廉而不刺，直而不绁，光而不耀。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书乙本作「闵闵」，通行本作「闷闷」；「闵」读为「闷」。「屯屯」通行本作「淳淳」，「屯」读为「淳」。「廉而不刺」通行本作「廉而不刿」，义同。「直而不绁」通行本作「直而不肆」，「绁」读为「肆」，两存。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>其政闷闷，其民淳淳；其政察察，其民缺缺——闷是心关在门里，察是盖过来翻着看。</td></tr>
+<tr class="even"><td>用</td><td>祸兮福之所倚，福兮祸之所伏；孰知其极？其无正。</td></tr>
+<tr class="odd"><td>落</td><td>是以圣人方而不割，廉而不刿，直而不肆，光而不耀——方是两船并着。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：一个是关，一个是翻；并着，不切开。</p>
+<h2 id="一位置五十七章开药方本章说为什么这药非吃不可">一、位置：五十七章开药方，本章说为什么这药非吃不可</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母。<br />
+第五十三章：大道甚夷。<br />
+第五十四章：善建者不拔。<br />
+第五十五章：含德之厚。<br />
+第五十六章：知者不言。<br />
+第五十七章：以正治国。</p>
+<p><strong>上一章给了四味药：无为、好静、无事、无欲。</strong></p>
+<p><strong>而「为什么非得吃这四味药」，上一章没说透。</strong></p>
+<p><strong>本章才说透：因为那套用来分对错的尺子，本身就不稳。</strong></p>
+<p><strong>今天的正，明天就成奇；今天的善，后天就成妖。</strong></p>
+<p><strong>尺子不稳，你还拿它去量人，量出来的当然也稳不住。</strong></p>
+<p>一句分辨：<strong>上一章说别多用尺子，这一章说那把尺子根本站不稳。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一部八刑一句祸福无门">二、本章依托的社会背景：一部「八刑」，一句「祸福无门」</h2>
+<p><strong>一、「察察之政」在周代是有制度的。</strong></p>
+<p><strong>《周礼·地官·大司徒》：「以乡八刑纠万民：一曰不孝之刑，二曰不睦之刑，三曰不姻之刑，四曰不弟之刑，五曰不任之刑，六曰不恤之刑，七曰造言之刑，八曰乱民之刑。」</strong></p>
+<p><strong>八条刑，配八种人伦过失，一年一年地纠。</strong></p>
+<p><strong>再加《周礼·天官·小宰》「岁终则令百官府各正其治，受其会」——年终考课。</strong></p>
+<p><strong>纠人的条目、考官的账目，都在那儿。这就是「察察」的制度底子。</strong></p>
+<p><strong>所以老子说的不是想象，是一套正在运行的体系。</strong></p>
+<p><strong>二、「祸福无门，唯人所召」——这句话出在《左传·襄公二十三年》。</strong></p>
+<p><strong>与老子同时代的人，已经在说祸福没有固定的门，是人自己招来的。</strong></p>
+<p><strong>本章的「祸兮福之所倚」，接的是同一股时代感觉。</strong></p>
+<p><strong>三、还有一条更早的：</strong></p>
+<p><strong>《左传·僖公十六年》叔兴论宋国那几块陨石，说「吉凶由人」。</strong></p>
+<p><strong>天降的异象，都要归到人身上算。</strong></p>
+<p>一句分辨：<strong>八刑加考课，就是「察察」；「祸福无门」是当时的常语——一边在细密地纠，一边已经有人说纠不准。</strong></p>
+<hr />
+<h2 id="三核心词专释十三组一张表">三、核心词专释：十三组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>闷</td>
+<td>「懑也」，从心从门</td>
+<td>心关在门里</td>
+</tr>
+<tr class="even">
+<td>淳</td>
+<td>通「醇」，未掺水的酒</td>
+<td>不兑水的民风</td>
+</tr>
+<tr class="odd">
+<td>察</td>
+<td>「覆也」，从宀从祭</td>
+<td>盖过来翻着看</td>
+</tr>
+<tr class="even">
+<td>缺</td>
+<td>「器破也」</td>
+<td>被割破的缺口</td>
+</tr>
+<tr class="odd">
+<td>倚</td>
+<td>靠</td>
+<td>一个靠在另一个上</td>
+</tr>
+<tr class="even">
+<td>伏</td>
+<td>趴着藏</td>
+<td>藏在下面</td>
+</tr>
+<tr class="odd">
+<td>极</td>
+<td>屋脊、尽头</td>
+<td>变化的终点</td>
+</tr>
+<tr class="even">
+<td>正</td>
+<td>从止</td>
+<td>本章指人定的标准</td>
+</tr>
+<tr class="odd">
+<td>妖</td>
+<td>「巧也」</td>
+<td>过于巧的那种好</td>
+</tr>
+<tr class="even">
+<td>方</td>
+<td>「併船也」</td>
+<td>两条船并着</td>
+</tr>
+<tr class="odd">
+<td>廉</td>
+<td>「仄也」，堂的侧边</td>
+<td>一条直而窄的边</td>
+</tr>
+<tr class="even">
+<td>刿</td>
+<td>「利伤也」</td>
+<td>边太利，割手</td>
+</tr>
+<tr class="odd">
+<td>肆</td>
+<td>「极陈也」</td>
+<td>全摆出来，一点不留</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「方」「廉」「肆」「闷」「察」五个。</strong></p>
+<p><strong>方是并船，廉是堂的侧边，肆是极陈——三个都是「位置」，不是「品德」。</strong></p>
+<p><strong>闷是关门，察是覆审——两个都是「眼睛的方向」。</strong></p>
+<p>一句分辨：<strong>方是并着，廉是那条边，肆是全摆出来；三个字说的都是位置，不是德行。</strong></p>
+<hr />
+<h2 id="四其政闷闷其民淳淳闷是心关在门里">四、其政闷闷，其民淳淳：闷是心关在门里</h2>
+<p><strong>「闷」，《说文》「懑也」——从心、从门。</strong></p>
+<p><strong>一个「心」在一个「门」里。</strong></p>
+<p><strong>这个字形极准：闷不是「不懂」，是「懂了，但不往外放」。</strong></p>
+<p><strong>放在治国上，就是：上面知道的那些细故，不拿出来说，不拿出来纠。</strong></p>
+<p><strong>第五十六章讲的第一个动作是「闭其门」——本章的「闷闷」，就是那个动作在一个执政者身上的样子。</strong></p>
+<p><strong>「淳」通「醇」：没有掺水的酒。</strong></p>
+<p><strong>所以「其民淳淳」不是「百姓老实」，是「百姓还是原味」——没人往里面兑东西。</strong></p>
+<p>一句分辨：<strong>闷是心关在门里，淳是酒没兑水；上面不往外放，下面就不必往里兑。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="58" data-stem="ch58a-yi-shan-men">
+<svg viewBox="0 0 380 664" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="其政闷闷：闷从心从门，是心关在门里，不往外放" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="664" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 八 章 · 闷</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一扇门</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">其政闷闷，其民淳淳。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「闷」，《说文》「懑也」，从心、从门——心关在门里。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「察」，《说文》「覆也」，从宀、从祭——屋顶底下，把东西盖过来再审。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、门关着：心在门里，酒没兑水</text>
+<line x1="24" y1="254" x2="240" y2="254" stroke="#2F2A24" stroke-width="1"/>
+<rect x="56" y="162" width="60" height="92" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="86" y1="162" x2="86" y2="254" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="74" y1="212" x2="74" y2="220" stroke="#2F2A24" stroke-width="1.4"/>
+<circle cx="74" cy="216" r="2" fill="#2F2A24"/>
+<line x1="88" y1="168" x2="110" y2="168" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="88" y1="188" x2="110" y2="188" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="88" y1="208" x2="110" y2="208" stroke="#DCCBB0" stroke-width="0.5"/>
+<line x1="88" y1="228" x2="110" y2="228" stroke="#DCCBB0" stroke-width="0.5"/>
+<ellipse cx="150" cy="230" rx="15" ry="17" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="143" y="208" width="14" height="9" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="135" y1="212" x2="165" y2="212" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="150" y="268" font-size="4.6" fill="#4A5C55" text-anchor="middle">淳：酒没兑水</text>
+<text x="176" y="188" font-size="4.8" fill="#4A5C55">心关在门里</text>
+<text x="176" y="200" font-size="4.5" fill="#6E6459">懂了不往外放</text>
+<text x="24" y="290" font-size="5.2" fill="#A2503B">二、盖过来审：翻一遍，割一道</text>
+<line x1="24" y1="424" x2="240" y2="424" stroke="#2F2A24" stroke-width="1"/>
+<path d="M40,336 L110,306 L180,336" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<line x1="40" y1="336" x2="180" y2="336" stroke="#A2503B" stroke-width="1"/>
+<line x1="34" y1="338" x2="34" y2="424" stroke="#DCCBB0" stroke-width="1"/>
+<line x1="186" y1="338" x2="186" y2="424" stroke="#DCCBB0" stroke-width="1"/>
+<rect x="62" y="384" width="76" height="40" fill="#F2EADA" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="70" y1="410" x2="86" y2="388" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="74" y1="412" x2="90" y2="390" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="94" y1="410" x2="110" y2="388" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="98" y1="412" x2="114" y2="390" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="118" y1="410" x2="134" y2="388" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="122" y1="412" x2="138" y2="390" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="112" y1="368" x2="112" y2="378" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)"/>
+<ellipse cx="208" cy="400" rx="15" ry="17" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="201" y="378" width="14" height="9" rx="2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="193" y1="382" x2="223" y2="382" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="194" y1="402" x2="222" y2="402" stroke="#A2503B" stroke-width="1"/>
+<text x="208" y="438" font-size="4.6" fill="#A2503B" text-anchor="middle">缺：被割出来的</text>
+<text x="198" y="336" font-size="4.8" fill="#A2503B">一遍一遍翻着看</text>
+<text x="24" y="464" font-size="5.2" fill="#2F2A24">「闷」从心从门：心关在门里，懂了不往外放。</text>
+<text x="24" y="480" font-size="4.8" fill="#2F2A24">「察」训「覆」：屋顶底下，把东西盖过来一遍遍翻着审；越审越割。</text>
+<text x="24" y="496" font-size="5.0" fill="#4A5C55">淳通醇，是酒没兑水；上面不兑，下面才是原味。</text>
+<line x1="24" y1="514" x2="338" y2="514" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="522" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="538" font-size="5.8" fill="#2F2A24" text-anchor="middle">闷是把心关在门里，察是盖过来翻着看；</text>
+<text x="190" y="550" font-size="6.0" fill="#4A5C55" text-anchor="middle">一个是关，一个是翻。</text>
+<line x1="20" y1="576" x2="360" y2="576" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="590" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="606" font-size="8.4" fill="#2F2A24">闷是把心关在门里，察是盖过来翻着看；一个是关，一个是翻。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、其政闷闷，其民淳淳：闷是心关在门里」</i><b>一扇门</b>读图一句：闷是把心关在门里，察是盖过来翻着看；一个是关，一个是翻。</figcaption>
+</figure>
+<h2 id="五其政察察其民缺缺察是盖过来翻着看">五、其政察察，其民缺缺：察是盖过来翻着看</h2>
+<p><strong>「察」，《说文》「覆也」——从宀、从祭。</strong></p>
+<p><strong>宀是屋顶，祭是祭祀。在屋顶底下，把东西盖过来，一遍一遍翻着审。</strong></p>
+<p><strong>这个动作有两个特点：一，它是从上面盖下来的；二，它要翻。</strong></p>
+<p><strong>而「缺」，《说文》「器破也」——器皿破了口。</strong></p>
+<p><strong>这个「缺」字，第四十五章立过：那里的「缺」是主动留的，是泄压的口。</strong></p>
+<p><strong>本章的「缺缺」，是被动破的：被人翻来覆去地审，一遍一遍割出来的口子。</strong></p>
+<p><strong>同一个字，两个来路：一个自己留，一个被人割。</strong></p>
+<p>一句分辨：<strong>第四十五章的缺是自己留的，本章的缺是被人割的；同是破口，来路相反。</strong></p>
+<hr />
+<h2 id="六祸兮福之所倚福兮祸之所伏倚是靠着伏是藏着">六、祸兮福之所倚，福兮祸之所伏：倚是靠着，伏是藏着</h2>
+<p><strong>「倚」是靠着：一个东西靠在另一个上。</strong><br />
+<strong>「伏」是趴着：一个东西藏在另一个下面。</strong></p>
+<p><strong>所以这两句讲的不是「轮流」，是「贴着」：</strong></p>
+<p><strong>祸不在福的后面，它靠在福的身上；福不在祸的后面，它趴在祸的底下。</strong></p>
+<p><strong>这个说法比「轮流」狠得多：你说不清哪一天换，因为它们从来没有分开过。</strong></p>
+<p><strong>第四十二章的「反者道之动」，最典型的一次显现就在这儿。</strong></p>
+<p><strong>而第三十六章讲「微明」，讲的也是这种「还没显出来的那一半」。</strong></p>
+<p>一句分辨：<strong>祸不是等在福后面，是靠在福身上；它们一直贴着，所以换的时候不用通知。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="58" data-stem="ch58b-yi-zhang-zhe-zhi">
+<svg viewBox="0 0 380 568" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="祸兮福之所倚：倚是靠着，伏是藏着——它们不是排队，是背贴背" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="568" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 八 章 · 倚伏</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张折纸</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">祸兮，福之所倚；福兮，祸之所伏。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">「倚」是靠、是贴；「伏」是藏、是底下那面——一张纸的两面，本来就是同一张。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以不是祸完了才轮到福，是福在身上就一直贴着祸。</text>
+<rect x="114" y="192" width="64" height="108" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M178,192 L242,192 L242,272 L216,300 L178,300 Z" fill="#F2EADA" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="178" y1="192" x2="178" y2="300" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="146" y="256" font-size="22" fill="#2F2A24" text-anchor="middle">福</text>
+<text x="212" y="260" font-size="18" fill="#A2503B" text-anchor="middle">祸</text>
+<text x="146" y="180" font-size="4.6" fill="#2F2A24" text-anchor="middle">上面这面</text>
+<text x="212" y="180" font-size="4.6" fill="#A2503B" text-anchor="middle">底下那面</text>
+<line x1="256" y1="292" x2="238" y2="276" stroke="#A2503B" stroke-width="0.8" marker-end="url(#arrS)"/>
+<text x="260" y="298" font-size="4.6" fill="#A2503B">翻过来：</text>
+<text x="260" y="309" font-size="4.6" fill="#A2503B">不用通知</text>
+<text x="178" y="324" font-size="4.6" fill="#6E6459" text-anchor="middle">折线不是界限：同一张纸，只是折了一下</text>
+<text x="24" y="352" font-size="4.8" fill="#2F2A24">「祸兮福之所倚」：倚不是「等着」，是靠、是贴——祸来的时候，福已经在它背后靠着。</text>
+<text x="24" y="368" font-size="4.8" fill="#2F2A24">「福兮祸之所伏」：伏不是「埋伏」，是藏在底下那一面，翻手就到。</text>
+<text x="24" y="384" font-size="5.0" fill="#4A5C55">所以换的时候不用通知：不是排队，是同一张纸的两面。</text>
+<line x1="24" y1="402" x2="338" y2="402" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="410" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="426" font-size="5.8" fill="#2F2A24" text-anchor="middle">祸不是等在福后面，是靠在福身上；</text>
+<text x="190" y="438" font-size="5.2" fill="#4A5C55" text-anchor="middle">它们一直贴着，所以换的时候不用通知。</text>
+<line x1="20" y1="464" x2="360" y2="464" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="478" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="494" font-size="8.4" fill="#2F2A24">祸不是等在福后面，是靠在福身上；它们一直贴着，所以换的时候不用通知。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、祸兮福之所倚，福兮祸之所伏：倚是靠着，伏是藏着」</i><b>一张折纸</b>读图一句：祸不是等在福后面，是靠在福身上；它们一直贴着，所以换的时候不用通知。</figcaption>
+</figure>
+<h2 id="七孰知其极其无正也两个正要分开">七、孰知其极？其无正也：两个「正」，要分开</h2>
+<p><strong>「极」，《说文》「栋也」——屋脊，最高的那根。</strong></p>
+<p><strong>所以「极」是尽头。谁看得见那个尽头？</strong></p>
+<p><strong>「其无正也」——没有一个站得住的「正」。</strong></p>
+<p><strong>这里要挡一手：这个「正」，和上一章「以正治国」的「正」不是同一个。</strong></p>
+<p><strong>上一章的「正」从止，是脚站住，是大道那个不动的位置。</strong><br />
+<strong>本章的「正」，是人心定的对错标准。</strong></p>
+<p><strong>一个是大道的常，一个是人嘴上的准。</strong></p>
+<p><strong>老子在这里说得很清楚：大道有常，人定的标准无定。</strong></p>
+<p><strong>这两句要是读成一回事，整章就乱了。</strong></p>
+<p>一句分辨：<strong>上一章的正是脚站住，本章的正是嘴上那把尺；一个不动，一个天天动。</strong></p>
+<hr />
+<h2 id="八正复为奇善复为妖妖是过于巧">八、正复为奇，善复为妖：妖是「过于巧」</h2>
+<p><strong>「奇」，第五十七章立过：不耦，落单。</strong></p>
+<p><strong>「妖」，《说文》「巧也」——不是鬼怪，是「巧」。</strong></p>
+<p><strong>所以「善复为妖」这句，本义上是这样：善走到头，就变成一种「过于巧的好」。</strong></p>
+<p><strong>过于巧的好，是什么样？</strong></p>
+<p><strong>是那种做得恰到好处、让人挑不出毛病、可又让人觉得哪里不对的好。</strong></p>
+<p><strong>而「正复为奇」：一个标准用得久了，会自己走成最不标准的那一手。</strong></p>
+<p><strong>第十八、十九章讲过：仁义是秩序缺损之后的补救。</strong></p>
+<p><strong>补救本身没错；可补救一旦被立成唯一标准，它就开始生伪。</strong></p>
+<p>一句分辨：<strong>妖不是鬼，是「过于巧」；好做到挑不出毛病，就已经开始不对了。</strong></p>
+<hr />
+<h2 id="九人之迷其日固久迷不是不懂是拿错了尺">九、人之迷，其日固久：迷不是不懂，是拿错了尺</h2>
+<p><strong>「迷」不是没知识。</strong></p>
+<p><strong>这一章把「迷」说得很具体：</strong></p>
+<p><strong>手里有一把尺，尺本身在动，可你拿它去量东西，还嫌东西不稳。</strong></p>
+<p><strong>「其日固久」——不是今天才迷，是迷了很久了。</strong></p>
+<p><strong>第四十七章讲「其出弥远，其知弥少」：越往外找答案，越迷。</strong></p>
+<p><strong>因为找答案这件事本身，就是在用那把不稳的尺。</strong></p>
+<p>一句分辨：<strong>迷不是不懂，是拿一把自己在动的尺去量东西，还怪东西不稳。</strong></p>
+<hr />
+<h2 id="十方而不割这个方是两条船并着">十、方而不割：这个「方」是两条船并着</h2>
+<p><strong>「方」，《说文》「併船也」——两条船并在一起。</strong></p>
+<p><strong>「象两舟省总头形」：两条船的头并在一处。</strong></p>
+<p><strong>所以「方」的本义，是「并」，不是「方正」。</strong></p>
+<p><strong>这个本义一出来，整句就通了：</strong></p>
+<p><strong>「方而不割」不是说「我为人方正，但不割伤人」，是「两条船并着，而不切开」。</strong></p>
+<p><strong>并着，是让它在旁边；切开，是把它划出去。</strong></p>
+<p><strong>而「割」是刀的动作——一个规整的边，只要一动刀，就成了界。</strong></p>
+<p><strong>第五十四章讲「善建」，讲「渗」；本章讲「并」。</strong></p>
+<p><strong>两个动作都不动刀。</strong></p>
+<p>一句分辨：<strong>方是两条船并着；并着不动刀，一动刀就成了界。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="58" data-stem="ch58c-liang-tiao-chuan">
+<svg viewBox="0 0 380 736" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="方而不割：方，《说文》「併船也」——两条船并在一起" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="736" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 八 章 · 方</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">两条船</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">方而不割，廉而不刿，直而不肆，光而不耀。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「方」，《说文》「併船也」——两条船并在一起；所以方不是「棱角」，是「并着」。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">并着不动刀；一动刀，并就成了界。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、两条船并着：中间不留刀口</text>
+<path d="M124,190 C141,208 141,276 124,294 C107,276 107,208 124,190 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="124" y1="210" x2="124" y2="274" stroke="#2F2A24" stroke-width="0.4" stroke-dasharray="3 3"/>
+<path d="M100,208 C94,215 94,222 100,226" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M100,242 C94,249 94,256 100,260" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M100,276 C94,283 94,290 100,294" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<line x1="110" y1="236" x2="91" y2="260" stroke="#2F2A24" stroke-width="1"/>
+<line x1="120" y1="262" x2="128" y2="262" stroke="#2F2A24" stroke-width="0.5"/>
+<path d="M158,190 C175,208 175,276 158,294 C141,276 141,208 158,190 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="158" y1="210" x2="158" y2="274" stroke="#2F2A24" stroke-width="0.4" stroke-dasharray="3 3"/>
+<path d="M134,208 C128,215 128,222 134,226" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M134,242 C128,249 128,256 134,260" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M134,276 C128,283 128,290 134,294" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<line x1="172" y1="236" x2="191" y2="260" stroke="#2F2A24" stroke-width="1"/>
+<line x1="154" y1="262" x2="162" y2="262" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="143" y="168" font-size="4.8" fill="#4A5C55" text-anchor="middle">并着：船帮贴船帮，中间没有刀口</text>
+<text x="124" y="318" font-size="4.6" fill="#6E6459">方：两条船并在一起</text>
+<text x="24" y="326" font-size="5.2" fill="#A2503B">二、一动刀：并就成了界</text>
+<path d="M124,358 C141,376 141,444 124,462 C107,444 107,376 124,358 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="124" y1="378" x2="124" y2="442" stroke="#2F2A24" stroke-width="0.4" stroke-dasharray="3 3"/>
+<path d="M100,376 C94,383 94,390 100,394" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M100,410 C94,417 94,424 100,428" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M100,444 C94,451 94,458 100,462" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<line x1="110" y1="404" x2="91" y2="428" stroke="#2F2A24" stroke-width="1"/>
+<line x1="120" y1="430" x2="128" y2="430" stroke="#2F2A24" stroke-width="0.5"/>
+<path d="M158,358 C175,376 175,444 158,462 C141,444 141,376 158,358 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="158" y1="378" x2="158" y2="442" stroke="#2F2A24" stroke-width="0.4" stroke-dasharray="3 3"/>
+<path d="M134,376 C128,383 128,390 134,394" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M134,410 C128,417 128,424 134,428" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<path d="M134,444 C128,451 128,458 134,462" fill="none" stroke="#E6D8C2" stroke-width="0.45"/>
+<line x1="172" y1="404" x2="191" y2="428" stroke="#2F2A24" stroke-width="1"/>
+<line x1="154" y1="430" x2="162" y2="430" stroke="#2F2A24" stroke-width="0.5"/>
+<line x1="141" y1="346" x2="141" y2="474" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="150" y="364" font-size="4.8" fill="#A2503B">割</text>
+<text x="196" y="442" font-size="4.8" fill="#A2503B">界：船还是两条</text>
+<text x="196" y="456" font-size="4.6" fill="#6E6459">路只剩一边</text>
+<text x="124" y="486" font-size="4.6" fill="#A2503B">一动刀，并就成了界</text>
+<line x1="24" y1="494" x2="338" y2="494" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="24" y="512" font-size="5.2" fill="#2F2A24">四句，是四个方向上的「留一点」：</text>
+<text x="26" y="532" font-size="4.8" fill="#A2503B">方而不割</text>
+<text x="76" y="532" font-size="4.6" fill="#6E6459">——并着，不收刀</text>
+<text x="192" y="532" font-size="4.8" fill="#A2503B">廉而不刿</text>
+<text x="242" y="532" font-size="4.6" fill="#6E6459">——边立着，不利手</text>
+<text x="26" y="551" font-size="4.8" fill="#A2503B">直而不肆</text>
+<text x="76" y="551" font-size="4.6" fill="#6E6459">——话说着，不说尽</text>
+<text x="192" y="551" font-size="4.8" fill="#A2503B">光而不耀</text>
+<text x="242" y="551" font-size="4.6" fill="#6E6459">——灯亮着，不刺眼</text>
+<text x="24" y="582" font-size="5.2" fill="#2F2A24">方是两条船并着：并着不动刀，一动刀就成了界。</text>
+<text x="24" y="598" font-size="5.0" fill="#2F2A24">廉是堂屋那条侧边，不是刀口：边要立着，可不能划手。</text>
+<text x="24" y="614" font-size="4.6" fill="#4A5C55">直是话说着不说尽，光是灯亮着不刺眼——这一章的功夫，都在「留一点」上。</text>
+<rect x="20" y="638" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="654" font-size="5.6" fill="#2F2A24" text-anchor="middle">方是两条船并着；并着不动刀，一动刀就成了界。</text>
+<text x="190" y="666" font-size="5.2" fill="#4A5C55" text-anchor="middle">光在，耀不在；一刺眼，照就变成了压。</text>
+<line x1="20" y1="692" x2="360" y2="692" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="706" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="722" font-size="8.4" fill="#2F2A24">方是两条船并着；并着不动刀，一动刀就成了界。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、方而不割：这个「方」是两条船并着」</i><b>两条船</b>读图一句：方是两条船并着；并着不动刀，一动刀就成了界。</figcaption>
+</figure>
+<h2 id="十一廉而不刿廉是堂屋那条侧边">十一、廉而不刿：廉是堂屋那条侧边</h2>
+<p><strong>「廉」，《说文》「仄也」——仄是侧。</strong></p>
+<p><strong>本义是堂屋的侧边：一条又直又窄的边。</strong></p>
+<p><strong>后来「廉」才用来指「廉洁」——因为那条边又直又不占地方。</strong></p>
+<p><strong>所以「廉而不刿」说的是：边在，但边不利。</strong></p>
+<p><strong>「刿」，《说文》「利伤也」——太利，割手。</strong></p>
+<p><strong>这一句的分寸极准：</strong></p>
+<p><strong>没有边的人，不算廉；边太利的人，也不是廉。</strong></p>
+<p><strong>真正的廉，是那条边立在那儿，你走过去不划手。</strong></p>
+<p>一句分辨：<strong>廉是堂屋那条侧边，不是刀口；边要立着，可不能划手。</strong></p>
+<hr />
+<h2 id="十二直而不肆肆是把东西全摆出来">十二、直而不肆：肆是把东西全摆出来</h2>
+<p><strong>「肆」，《说文》「极陈也」——把东西全部陈列出来，一点不留。</strong></p>
+<p><strong>所以「直而不肆」不是「正直而不放肆」，是「直，但不全倒出来」。</strong></p>
+<p><strong>这个区别很要紧：</strong></p>
+<p><strong>放肆的「放」，是把心里的东西一口气全放出去；</strong><br />
+<strong>「极陈」的「陈」，是摆开来给人看。</strong></p>
+<p><strong>两者都指向一件事：不留余地。</strong></p>
+<p><strong>而直的人最容易犯这个：因为他说的是真话，所以觉得全说出来也无妨。</strong></p>
+<p><strong>可全说出来，听的人就没有余地了。</strong></p>
+<p>一句分辨：<strong>肆是极陈，是把话说尽；真话说到尽处，听的人就没有转身的地方了。</strong></p>
+<hr />
+<h2 id="十三光而不耀光在只是不刺眼">十三、光而不耀：光在，只是不刺眼</h2>
+<p><strong>「耀」，《说文》「照也」。</strong></p>
+<p><strong>光与耀，第五十六章分过一次：光是照东西的，明是那个照本身。</strong></p>
+<p><strong>本章再加一层：耀是照得刺眼的那种照。</strong></p>
+<p><strong>所以「光而不耀」是：灯还亮着，只是不往人眼里打。</strong></p>
+<p><strong>第五十三章的盗夸，是把光打到别人脸上；本章的圣人，是把光留在自己这一侧。</strong></p>
+<p><strong>四句排下来，是四个方向上的「收一点」：</strong></p>
+<p><strong>并着不收刀；边立着不利；话说着不说尽；灯亮着不刺眼。</strong></p>
+<p>一句分辨：<strong>光在，耀不在；一刺眼，照就变成了压。</strong></p>
+<hr />
+<h2 id="十四专题对位本章与第四十二五十七五十六五十三五十五五十二章的六条接线">十四、专题对位：本章与第四十二、五十七、五十六、五十三、五十五、五十二章的六条接线</h2>
+<p><strong>一、与第四十二章：祸福是「反」最典型的样子。</strong></p>
+<p><strong>反不是「反过来」，是「翻过来」（第四十一章立过）。祸福贴着，就是那只手在翻。</strong></p>
+<p><strong>二、与第五十七章：闷闷就是无事，察察就是多忌讳。</strong></p>
+<p><strong>上一章说「多忌讳而民弥贫」，本章说「察察而民缺缺」——同一件事的两种说法。</strong></p>
+<p><strong>三、与第五十六章：玄同是内，四句「而不」是外。</strong></p>
+<p><strong>玄同是不再拿亲疏利害去量人；本章四句，是那把尺收起来之后，手怎么放。</strong></p>
+<p><strong>四、与第五十三章：察察是上位者的盗夸。</strong></p>
+<p><strong>以「明察」显自己高明，和带利剑、服文采，是同一种夸，只是夸的东西不一样。</strong></p>
+<p><strong>五、与第五十五章：执着守福，就是益生。</strong></p>
+<p><strong>想把一个「福」按住不放，就是往身上加；加到最后「物壮则老」。</strong></p>
+<p><strong>六、与第五十二章：祸福都是「子」。</strong></p>
+<p><strong>子在流转，母不动。守母的人，看得见流转，但不跟着流转。</strong></p>
+<p>一句分辨：<strong>第四十二章给「反」的机制，第五十七章给病，第五十六章给心地，第五十三章给反面，第五十五章给后果，第五十二章给根；本章六样合成一把收起来的尺。</strong></p>
+<hr />
+<h2 id="十五模型对位两扇门一条侧边一盏不刺眼的灯">十五、模型对位：两扇门、一条侧边、一盏不刺眼的灯</h2>
+<p><strong>把本章放回坐标，它是三样东西。</strong></p>
+<p><strong>一、门那一层。</strong></p>
+<p><strong>闷是心在门里；察是屋顶底下翻东西。一个关，一个翻。</strong></p>
+<p><strong>二、边那一层。</strong></p>
+<p><strong>方是两条船并着，不动刀；廉是堂屋那条侧边，立着不利。</strong></p>
+<p><strong>三、灯那一层。</strong></p>
+<p><strong>光在，耀不在。照东西可以，照人脸不行。</strong></p>
+<p>一句分辨：<strong>关着门、并着船、立着边、亮着灯但不刺眼；这一章的四个「而不」，全是「留一点」。</strong></p>
+<hr />
+<h2 id="十六与第二十至五十七章的闭环">十六、与第二十至五十七章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>其形</th>
+<th>其字</th>
+<th>其分寸</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>闷</td>
+<td>心在门里</td>
+<td>不往外放</td>
+</tr>
+<tr class="even">
+<td>察</td>
+<td>覆审</td>
+<td>不翻着看</td>
+</tr>
+<tr class="odd">
+<td>方</td>
+<td>併船</td>
+<td>不动刀</td>
+</tr>
+<tr class="even">
+<td>廉</td>
+<td>堂的侧边</td>
+<td>不利</td>
+</tr>
+<tr class="odd">
+<td>直</td>
+<td>不弯</td>
+<td>不说尽</td>
+</tr>
+<tr class="even">
+<td>光</td>
+<td>照</td>
+<td>不刺眼</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知其雄，守其雌。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成；反是覆。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔驰骋。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺；那个缺是自己留的。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。<br />
+第五十一章：道生之，德畜之。<br />
+第五十二章：知子守母，归明袭常。<br />
+第五十三章：大道甚夷，戒盗夸。<br />
+第五十四章：善建者不拔，立律兜怀。<br />
+第五十五章：含德之厚，标本赤子。<br />
+第五十六章：知者不言，玄同。<br />
+第五十七章：以正治国，脚站住。</p>
+<p>本章：<strong>「闷」从心从门是心在门里，「察」从宀从祭是覆审，「方」训併船是两条船并着，「肆」训极陈是全摆出来；四个「而不」，全是留一点。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶 → 归母 → 量路 → 立律 → 含住 → 磨平 → 站住 → 并着。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·察察</td>
+<td>事事要弄清，句句要辨明；一年下来，身边没一个人敢说实话</td>
+</tr>
+<tr class="even">
+<td>治流·执善</td>
+<td>认定一件对的事，就要求所有人都这么做；推得越用力，仿的人越多，真的人越少</td>
+</tr>
+<tr class="odd">
+<td>体道·闷闷</td>
+<td>知道的事不说全，说全的事不追究；底下人慢慢就敢把话讲完</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十七儒道校准-1">十七、儒道校准</h2>
+<p><strong>一、儒家在这个题目上，有一句几乎是本章的正面写法。</strong></p>
+<p><strong>《论语·阳货》：「宽则得众。」——宽厚，才聚得住人。</strong></p>
+<p><strong>《论语·为政》：「道之以政，齐之以刑，民免而无耻；道之以德，齐之以礼，民有耻且格。」</strong></p>
+<p><strong>「民免而无耻」这四个字，就是「其民缺缺」的儒家说法：免是躲过去了，耻是没有了。</strong></p>
+<p><strong>二、分歧不在「宽」与「苛」，在「尺子还要不要」。</strong></p>
+<p><strong>儒家承认要有一把尺，只是要换成德与礼。</strong><br />
+<strong>老子说，所有的尺都会转：今天的正，明天成奇。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家不懂「流转」。</strong></p>
+<p><strong>《论语·为政》「殷因于夏礼，所损益可知也」——儒家非常清楚礼要随时代损益。</strong></p>
+<p><strong>儒家的答案是「随时改」，老子的答案是「不立准」。</strong></p>
+<p><strong>一个勤修尺子，一个把尺子收起来。</strong></p>
+<p>一句收束：<strong>儒家不断地校尺，老子把尺收进袖子里；一个怕尺不准，一个怕尺太准。</strong></p>
+<hr />
+<h2 id="十八避坑要点-1">十八、避坑要点</h2>
+<ol type="1">
+<li><strong>把「闷闷」读成「政治糊涂」。</strong> 「闷」从心从门——<strong>心关在门里，懂了不往外放。</strong></li>
+<li><strong>把「察察」读成「政治清明」。</strong> 「察」训「覆」，是<strong>盖过来翻着审</strong>；越审越割。</li>
+<li><strong>把「淳淳」读成「百姓老实」。</strong> 淳通醇，<strong>是酒没兑水</strong>——上面不兑，下面才是原味。</li>
+<li><strong>把本章的「缺缺」和第四十五章的「若缺」混为一谈。</strong> 那个缺是自己留的泄压口，<strong>这个缺是被人翻着审割出来的。</strong></li>
+<li><strong>把「祸福」读成「轮流」。</strong> 倚是靠、伏是藏——<strong>它们一直贴着，不是排队。</strong></li>
+<li><strong>把「其无正也」的「正」和「以正治国」的「正」当同一个。</strong> 一个是脚站住，<strong>一个是嘴上那把尺。</strong></li>
+<li><strong>把「善复为妖」读成「善会招鬼」。</strong> 「妖」训「巧」——<strong>是「过于巧的那种好」。</strong></li>
+<li><strong>把「方而不割」读成「方正而不割伤人」。</strong> 「方」训「併船」——<strong>是两条船并着，不动刀。</strong></li>
+<li><strong>把「廉」读成「廉洁」。</strong> 本义是<strong>堂屋的侧边</strong>：一条又直又窄的边；边要立着，可不能划手。</li>
+<li><strong>把「直而不肆」读成「不放肆」。</strong> 「肆」训「极陈」——<strong>是把话说尽</strong>；真话说尽，听的人没处转身。</li>
+<li><strong>把四句读成「修养好」。</strong> 四句是四个方向上的「留一点」：<strong>并着不收刀、边立着不利、话说着不说尽、灯亮着不刺眼。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+闷是心关在门里，察是盖过来一遍遍翻着看。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+祸福相倚，因为本来就没有恒常的判定尺。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+方而不割：两条船并着，不切开。</p>
+</blockquote>
+<h2 id="十九本章结语-1">十九、本章结语</h2>
+<p>这一章是全书的「尺」章。</p>
+<p><strong>它不教你怎么量，它说：那把尺自己在动。</strong></p>
+<p><strong>而一个知道尺在动的人，手会变成什么样？</strong></p>
+<p><strong>并着不动刀，边立着不利，话说着不说尽，灯亮着不刺眼。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么判对错，教人判了之后，别把刀跟着落下去。</strong></p>
+<hr />
+<h2 id="本章金句-57">本章金句</h2>
+<blockquote>
+<p>闷是把心关在门里，察是盖过来翻着看；一个是关，一个是翻。</p>
+</blockquote>
+<blockquote>
+<p>上一章说别多用尺子，这一章说那把尺子根本站不稳。</p>
+</blockquote>
+<blockquote>
+<p>闷是心关在门里，淳是酒没兑水；上面不往外放，下面就不必往里兑。</p>
+</blockquote>
+<blockquote>
+<p>第四十五章的缺是自己留的，本章的缺是被人割的；同是破口，来路相反。</p>
+</blockquote>
+<blockquote>
+<p>祸不是等在福后面，是靠在福身上；它们一直贴着，所以换的时候不用通知。</p>
+</blockquote>
+<blockquote>
+<p>上一章的正是脚站住，本章的正是嘴上那把尺；一个不动，一个天天动。</p>
+</blockquote>
+<blockquote>
+<p>妖不是鬼，是「过于巧」；好做到挑不出毛病，就已经开始不对了。</p>
+</blockquote>
+<blockquote>
+<p>迷不是不懂，是拿一把自己在动的尺去量东西，还怪东西不稳。</p>
+</blockquote>
+<blockquote>
+<p>方是两条船并着；并着不动刀，一动刀就成了界。</p>
+</blockquote>
+<blockquote>
+<p>廉是堂屋那条侧边，不是刀口；边要立着，可不能划手。</p>
+</blockquote>
+<blockquote>
+<p>肆是极陈，是把话说尽；真话说到尽处，听的人就没有转身的地方了。</p>
+</blockquote>
+<blockquote>
+<p>光在，耀不在；一刺眼，照就变成了压。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>闷是心关在门里，察是盖过来一遍遍翻。</td></tr>
+<tr class="even"><td>行</td><td>今天少查一遍别人的错。</td></tr>
+<tr class="odd"><td>归</td><td>方而不割：并着，不切开。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-57">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>五十七章讲治理的两条路径：无事清静与多事管控。本章承接这个对比，更进一步，揭示一个深层规律：世间一切价值、状态都处在流转转化之中，没有固定不变的“正”。</p>
+<p>世人总习惯建立二元标尺：福/祸、善/恶、正/邪，执着一端为恒定。这是落在“子”的分别边界之中。</p>
+<p>“闷闷之政”，是承接五十七章的无事、好静，执政者不刻意明察苛责、不层层分辨管控，留给生机流动的空间，百姓自然淳厚质朴；“察察之政”，是细密审察、明察秋毫，不断去分辨、纠察、划定对错，持续叠加后天之“有”，百姓为了规避责罚、投机取巧，心性残破、机诈丛生。</p>
+<p>祸与福互相倚伏转化，没有绝对终点，没有固定不变的标准。正可以转为奇，善也会转向妖异偏邪。世人困在这种二元判断里，迷惑已经太久。</p>
+<p>最后的四句，给出圣人的立身与治世分寸：保有方正、棱角、正直、光明这些特质，但是不切割对立、不刺伤他人、不放肆张扬、不炫耀耀目。这正是五十六章和光同尘、玄同之心，落实在行事、为政上的尺度。</p>
+<p>为政宽厚浑朴、不苛察细究，民风就淳厚质朴；为政严苛明察、处处分辨纠查，民风就狡黠残缺。</p>
+<p>祸里面藏着福的转机，福之中埋伏着祸的隐患。谁能预知变化的终点？本来就没有恒常固定的判定标准。公认的正，会转变为诡变的奇；世人所称的善，也会演变为偏邪的妖。人们困在祸福善恶的分别之中，迷惑由来已久。</p>
+<p>所以圣人立身：端方而不割裂对立，有棱角而不刺伤旁人，正直而不放肆无忌，内含光明而不向外炫耀刺目。</p>
+<p>时代背景：春秋之时，不少邦国推行察察之政，设立细密的监察、考课、纠举制度，君主以明察为贤。君主自以为明辨是非、赏罚分明就是善治，结果催生大量伪装、欺瞒、钻营。老子观察：越执着人为建立的是非标尺，越容易被流转的世事反转，也越容易制造对立伤害。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>其政闷闷，其民淳淳。其政察察，其民缺缺</p>
+<p>闷闷：浑厚、收敛、不精明外露，不热衷于分辨是非、纠察细过。不是昏聩糊涂，是不妄起分别，对应五十七章“无事、好静”，是守母的为政状态。执政者不把心力放在甄别、管控、追责上，生机可以从容流动，百姓不用时刻提防、伪装，自然回归淳厚。</p>
+<p>察察：明察、细密、事事要分辨对错，对细微过失都要纠举。这就是不断向外设立分辨的边界，持续增益“有”。在上者明察无遗，百姓时刻处在被审视的压力之下，为了避罪求赏，心生机巧、伪装掩饰，内在本朴被割裂缺损，所以“缺缺”。</p>
+<p>这一组对照，和五十二章“塞其兑”“开其兑”同构：在上者向内收敛分别之心，则民风归厚；在上者向外开启分辨、纠察的孔窍，则人心离散机变。</p>
+<p>祸兮，福之所倚；福兮，祸之所伏。孰知其极？其无正也</p>
+<p>祸福，是世人最坚固的二元取舍。福就追逐、攀附；祸就厌弃、躲避。</p>
+<p>老子点明：二者不是隔绝固定的两块，而是动态流转、互相蕴藏。这是四十二章“反者道之动”最典型的显现。</p>
+<p>孰知其极：没有人可以锁定祸福流转的终点，流转没有固定的止境。</p>
+<p>其无正也：没有一个固定不变、永远成立的“正”的标准。</p>
+<p>这里的“正”，和前文“以正治国”的正要区分：治国之正，是大道恒常、清静无事的本则；此处的“正”，是人心主观判定的是非、吉凶、好坏的固定标尺。大道有常，人的价值判断无定。一旦把自己一时认定的“好”当成永恒不变，就是落入迷障。</p>
+<p>正复为奇，善复为妖</p>
+<p>世人认定的正道，在时势流转下，会变成诡变之奇；世人推崇的善举，如果执着固化、强行推行，也会转为妖异、偏邪。</p>
+<p>举其理：法度本是求治的“正”，一旦严苛固化、强行施压，就变成束缚生机的“奇”；仁义本是世人推崇之善，刻意标榜、强迫所有人遵从，就变成虚伪造作的妖。</p>
+<p>这承接第十八、十九章：仁义的标榜，本是秩序缺损之后的补救；补救之善，如果被执为唯一标准，本身就会生伪。也是五十五章“益生曰祥”的延伸：哪怕是向好的作为，一旦人为执着、刻意增益，就走向反面。</p>
+<p>人之迷，其日固久</p>
+<p>世人困在这套二元判断里，已经很久了。习惯用固定标签定义境遇、他人、事情，追逐福、规避祸，执着善、厌弃恶，看不见背后循环反转的道动。</p>
+<p>四十七章“其出弥远，其知弥少”，很多向外的求知、分辨、评判，都是在加深这层迷惑。</p>
+<p>是以圣人方而不割，廉而不刿，直而不肆，光而不耀</p>
+<p>这四句，是玄同之心落地的行为分寸，也是对治“察察”的药方。</p>
+<p>方而不割：内心持守端方准则，但是不用这个准则去切割、划分、隔绝他人，不拿自己的标准割裂世界。</p>
+<p>廉而不刿：廉是棱角、边界、底线。保有底线，但是不用棱角去刺伤、苛责旁人。</p>
+<p>直而不肆：内心正直坦诚，但不会肆意放纵、直言伤人、无所顾忌。</p>
+<p>光而不耀：内在本明具足，但是不向外炫耀、刺目张扬，对治五十三章盗夸式的彰显，呼应五十六章“和其光”。</p>
+<p>这套分寸，不是妥协圆滑，是守住内在的德，而不向外制造对立、伤害、夸耀。</p>
+<p>知雄守雌在这里体现：知晓方正、锋芒、正直、光明这些雄的一面，但守住柔和不伤人的雌之用，不任由锋芒向外驰骋。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动四十二章【反者道之动】：祸福相伏、正奇转化，正是“反”的现实显现，万物都处在往复流转之中，没有静态固定的相。</p>
+<p>联动五十七章【其政闷闷/察察】：闷闷=无事清静；察察=多忌讳、多法令、多分辨管控。本章是五十七章治理逻辑的深化，解释为什么“多有为则乱”——人为分辨的标准本身就不稳定，越执着分辨，越容易被反转、制造对立。</p>
+<p>联动五十六章【玄同、和光同尘】：玄同是超越亲疏利害的内心境界；本章“方不割、廉不刿、直不肆、光不耀”，是玄同落在待人、为政上的行动标尺。</p>
+<p>联动五十三章【盗夸】：“光而不耀”直接对治向外彰显、炫耀自我的盗夸；察察之政，很多时候就是君主以“明察”彰显自己高明，属于上位者的盗夸。</p>
+<p>联动五十五章【物壮则老】：执着去维持某个“福”、某个“善”，不断加码维护它，就是益生求壮，流转之下必然转向反面，不道早已。</p>
+<p>联动五十二章【知子守母】：祸福善恶都是“子”层面的表象流转；圣人不追逐、不恐惧表象，守内在冲和之母，所以能持方、廉、直、光而不向外割伤炫耀。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>闷闷：浑厚收敛，不苛察分辨，不显露精明，无事清静之政</p>
+<p>察察：细密明察，事事分辨纠举，执着外在是非边界</p>
+<p>缺缺：人心机巧残缺，本朴破损，善伪装、趋避</p>
+<p>倚、伏：潜藏内含，祸福不是外部交替，而是互相蕴藏</p>
+<p>其无正：没有固定不变、恒常有效的主观吉凶善恶标尺</p>
+<p>正复为奇：世人认定的正道，时移势易，转为诡变偏斜</p>
+<p>善复为妖：标榜的善，一旦固化强制，转为伪饰、害生的偏邪</p>
+<p>方而不割：持守方正，不以此割裂、评判他人</p>
+<p>廉而不刿：保有底线棱角，不以棱角刺伤他人</p>
+<p>直而不肆：内心正直，不放肆张扬、冒犯他人</p>
+<p>光而不耀：内含本明，不向外耀目夸耀，和其光</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>为政有两条路径：宽厚浑朴、不苛察细究，则民风淳厚；细密审察、处处分辨追责，则人心机诈残缺。</p>
+<p>背后是大道往复转化的规律：祸福相依互藏，没有固定不变的结局与评判标准。今日之正，他日可转为奇；世人推崇的善，执着固化之后也会变成偏邪妖伪。世人困在二元吉凶善恶之中，迷惑已久。</p>
+<p>圣人看透流转，守住一个中和的分寸：内在有方正、底线、正直、光明，但是不拿这些特质去切割世界、刺伤他人、放肆张扬、向外炫耀。</p>
+<p>这承接前面的修持体系：先守母、塞兑闭门、消融二元抵达玄同；落实到治理，便是闷闷无事，不执着一套固定的是非标尺去苛察万民。知流转，不执相；有德而不伤人，有明而不炫耀。</p>
+<p>五十七章讲“不要多事管控”，本章进一步解释为什么不能执着管控、执着是非评判——一切后天建立的价值标尺，本身就在流转反转，越是用力抓取、分辨，越容易落入迷惑与对立。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书乙本作「其政闵闵，其民屯屯」「廉而不刺」「直而不绁」「人之迷也，其日固久矣」；「闵」读为「闷」，「屯」读为「淳」，「绁」读为「肆」，两存。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕他说：《说文解字》「闷，懑也」「察，覆也」「缺，器破也」「方，併船也」「廉，仄也」「刿，利伤也」「肆，极陈也」「妖，巧也」，见第三、四、五、八、十、十一、十二节；《周礼·地官·大司徒》「以乡八刑纠万民」、《天官·小宰》「岁终则令百官府各正其治」，见第二节；《左传·襄公二十三年》「祸福无门，唯人所召」、《僖公十六年》「吉凶由人」，见第二节；《论语·为政》「民免而无耻」、第十七节。<br />
+〔四〕内证：参本书第十八、十九章（仁义为补救）、第三十六章（微明）、第四十一章（反是覆）、第四十二章（反者道之动）、第四十五章（大成若缺）、第五十二章（知子守母）、第五十三章（盗夸）、第五十五章（益生，物壮则老）、第五十六章（和其光；光与明分家）、第五十七章（以正治国；奇训不耦）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

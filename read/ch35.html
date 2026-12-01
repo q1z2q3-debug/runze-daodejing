@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三十五章｜执大象</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch34.html" data-next="ch36.html"><h1 id="第三十五章执大象">第三十五章｜执大象</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第七章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+执大象，天下往。往而不害，安平泰。
+</p>
+<p align="center">
+乐与饵，过客止。
+</p>
+<p align="center">
+道之出口，淡乎其无味，
+</p>
+<p align="center">
+视之不足见，听之不足闻，用之不足既。
+</p>
+<hr />
+<h2 id="本章导读-34">本章导读</h2>
+<p>上一章讲道本身：万物归它而不做主，不把自己做大，所以成其大。</p>
+<p>本章换到人这一侧：<strong>人怎么跟这样一个道相处？</strong></p>
+<p>答案落在一个字上——<strong>执。</strong></p>
+<p>这个字历来读坏了。<strong>世人读「执」，读的是抓住：手里握住一套道理，拿它去要求别人。</strong></p>
+<p>可若这样读，本章与上一章立刻互相冲突：<strong>上一章刚说道不做主，这一章若说人要抓住道去统治天下，两章就成了两个说法。</strong></p>
+<p>所以本章第一件事，是把「执」这个字放回它的本义，再看它究竟指向哪儿。</p>
+<p><strong>执的方向，全看宾语。执罪人是抓人，执中是持己。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>执是持己不是抓人；大象无形，往而不害，淡乎无味而用之不足既。</p>
+<h2 id="本章原文-34">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+执大象，天下往。往而不害，安平泰。乐与饵，过客止。道之出口，淡乎其无味，视之不足见，听之不足闻，用之不足既。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本文字与通行本大同，唯「道之出口」一作「道之出言」，余同。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「执」，《说文》「捕罪人也」——本义是捉人。「象」，《说文》「长鼻牙，南越大兽」，本义是大象，引申为形象、为象数之象。「害」，《说文》「伤也」。「安」，《说文》「竫也」，从宀从女——人在屋下曰安。「泰」，《周易·序卦》「泰者，通也」。「乐」，《说文》「五声八音总名」。「饵」，《说文》「粉饼也」，引申为钓饵。「客」，《说文》「寄也」——客是寄居的人。「淡」，《说文》「薄味也」。「既」，《说文》「小食也」，引申为尽。「足」，够。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>执大象，天下往——执的方向全看宾语：执罪人是抓人，执中是持己。</td></tr>
+<tr class="even"><td>用</td><td>往而不害，安平太；乐与饵，过客止。</td></tr>
+<tr class="odd"><td>落</td><td>道之出口，淡乎其无味；视之不足见，听之不足闻，用之不足既。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：执不是握住一套道理去要求别人，是持住那条总的形。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>执</strong></td><td>持，非抓</td><td>执大象</td></tr>
+<tr class="even"><td><strong>大象</strong></td><td>总的形，非具体象</td><td>天下往</td></tr>
+<tr class="odd"><td><strong>往</strong></td><td>归往</td><td>往而不害</td></tr>
+<tr class="even"><td><strong>害</strong></td><td>损</td><td>安平太</td></tr>
+<tr class="odd"><td><strong>饵</strong></td><td>钓饵、食饵</td><td>乐与饵，过客止</td></tr>
+<tr class="even"><td><strong>味</strong></td><td>滋味</td><td>淡乎其无味</td></tr>
+<tr class="odd"><td><strong>既</strong></td><td>尽</td><td>用之不足既</td></tr>
+</tbody></table></div>
+<h2 id="一位置从道怎样到人怎么站">一、位置：从「道怎样」到「人怎么站」</h2>
+<p>第三十四章通篇只说一件事：道怎么对待万物——它不做主。</p>
+<p>本章一句也不说「道怎样」，通篇在说<strong>人</strong>：人在这条道上，站在哪儿、手里拿什么。</p>
+<p>这个转换很有讲究：</p>
+<p><strong>讲道不必做主，人容易听懂，也容易赞叹；讲人怎么站，才是真难。</strong></p>
+<p>因为人一站在「有道」的位置上，第一件想做的事，往往就是<strong>管人</strong>。</p>
+<p>一句分辨：<strong>上一章给的是底气，本章给的是姿势。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景饵能留住过客">二、本章依托的社会背景：饵能留住过客</h2>
+<p><strong>一、春秋招亡纳士，靠的就是「乐与饵」。</strong></p>
+<p>《左传·僖公二十三年》记晋公子重耳出亡过齐：齐桓公「妻之，有马二十乘」，重耳「安之」。</p>
+<p>《史记·晋世家》说得更直：重耳「爱齐女，不欲行」，「留齐凡五岁」。</p>
+<p><strong>一个亡命公子，有女、有马、有安居，就不想走了——最后是随从把他灌醉，抬上车拉走的。</strong></p>
+<p>这是「乐与饵，过客止」最现成的一个例子：</p>
+<p><strong>饵真能让人停下来，停到忘了自己本来要去哪儿。</strong></p>
+<p><strong>二、而「乐」在当时是有正经政治用处的。</strong></p>
+<p>《礼记·乐记》：「乐者，天地之和也；礼者，天地之序也。」</p>
+<p><strong>儒家以乐化民，不是空话，是有制度、有场合、有实效的。</strong> 老子并不否认这个实效。</p>
+<p><strong>三、所以老子要说的不是「乐饵坏」，是「乐饵短」。</strong></p>
+<p><strong>它能让人停，不能让人留；能聚人，不能安人。</strong></p>
+<p><strong>四、另外，「执」在当时的官场上，本来就是「手里握物」。</strong></p>
+<p>执政、执法、执兵、执礼——<strong>每一个「执」，手里都握着一件东西。</strong> 于是「执大象」一读，人人自然读成「握住大道」。</p>
+<p><strong>这正是本章要拆的那个误会。</strong></p>
+<p>一句分辨：<strong>饵留住的是脚步，留不住人。</strong></p>
+<hr />
+<h2 id="三执这个字本义是捕人">三、「执」这个字，本义是捕人</h2>
+<p>先把字放回原处。</p>
+<p>「执」，《说文》「捕罪人也」——<strong>本义是捉拿罪犯。</strong></p>
+<p>字形也是一副手械的样子。<strong>所以「执」最原始的画面，是一个人的手，扣在另一个人的身上。</strong></p>
+<p>这就是世人读「执」时，心里那幅画。<strong>它自带一个被抓的人。</strong></p>
+<p><strong>可汉语里，同一个「执」还有另一条路：宾语是抽象之物时，它是「持守」。</strong></p>
+<p>《尚书·大禹谟》「允执厥中」——<strong>执的是「中」</strong>。<br />
+《论语·子张》「执德不弘」——<strong>执的是「德」。</strong></p>
+<p><strong>这里没有任何人被扣住。</strong> 执中、执德，是手捧着自己的心，把它端平。</p>
+<p><strong>所以「执」的方向，全看宾语：</strong></p>
+<p><strong>执罪人，是抓对方；执中、执德、执大象，是持自己。</strong></p>
+<p>一句分辨：<strong>同一个字，宾语一换，手就转向了——一个向外扣，一个向内捧。</strong></p>
+<hr />
+<h2 id="四阴符经那两句正好把这层意思说清">四、《阴符经》那两句，正好把这层意思说清</h2>
+<p>你提出的对读，可以放在这里，但要把话说得干净。</p>
+<p>《黄帝阴符经》上篇开头：「观天之道，执天之行，尽矣。」</p>
+<p><strong>观，是看见；执，是去行。</strong> 两句是一对：</p>
+<p><strong>观，是照见天道本来的样子，不添自己的意思；</strong><br />
+<strong>执，是让自己的行止与那个样子对齐——调的是自己，不是拿天道去调万物。</strong></p>
+<p><strong>这里要说明一句</strong>：《阴符经》成书年代学界有争论（战国末至唐前皆有说法），<strong>本书不拿它作老子的旁证，只用它说明汉语里「执」确有这样一条义脉。</strong></p>
+<p>而这条义脉在先秦已有确证——就是上一节那两句：<strong>允执厥中、执德不弘。</strong></p>
+<p>所以本章「执大象」的「执」，<strong>不是「握住一套法则」，是「把自己端到与它对齐的位置上」。</strong></p>
+<p>一句分辨：<strong>观是知，执是行；观是照见，执是站正。</strong></p>
+<hr />
+<h2 id="五大象不是图像是整体">五、「大象」：不是图像，是整体</h2>
+<p>「象」，《说文》「长鼻牙，南越大兽」——<strong>本义是大象。</strong></p>
+<p>由大象引申为「形象」，再引申为《易》的「象」——<strong>象，从来是一个「代表整体」的东西</strong>：卦象不是某一件东西，是一整个局势的符号。</p>
+<p><strong>「大象」的「大」，正是为了切断这种「符号化」。</strong></p>
+<p>它指的不是一幅图、一尊像、一套理论、一个名号，而是<strong>道浑然未分的整体本然之象：没有切割、没有标签、不刻意彰显、不设主宰的那个「和」的局面。</strong></p>
+<p><strong>说得更白一点：大象不是一个可以拿在手里的东西，是一个可以站在里面的场。</strong></p>
+<p>一句分辨：<strong>图是可以挂起来的，场只能站进去。</strong></p>
+<hr />
+<h2 id="六执大象天下往">六、执大象，天下往</h2>
+<p>「往」，《说文》「之也」——<strong>去、到。</strong></p>
+<p>「天下往」——<strong>天下都到那儿去。</strong></p>
+<p>注意这里没有「归」字，也没有「服」字，用的是「往」。<strong>往是自己走，归是投向谁，服是低头。</strong></p>
+<p><strong>老子选了一个最轻的动词：他们走过去。</strong></p>
+<p><strong>这不是被收拢，是被吸引；不是被绑定，是愿意来。</strong></p>
+<p>而这一步之所以能发生，恰恰因为执的人不伸手：</p>
+<p><strong>一个不伸手的场，才容得下别人带着自己的样子进来。伸手的场，进门第一件事是先量你合不合尺寸。</strong></p>
+<p>一句分辨：<strong>手一伸出去，场就变成了门槛。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="35" data-stem="ch35a-zhi-yu-chang">
+<svg viewBox="0 0 380 618" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="宾语一换，手就转向：一个向外扣，一个向内捧" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="618" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 五 章 · 执 与 场</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">执大象，天下往</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">图可以挂起来，场只能站进去。</text>
+<rect x="20" y="104" width="340" height="28" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="123" font-size="9.4" fill="#2F2A24" text-anchor="middle">执大象，天下往。往而不害，安平泰。</text>
+<rect x="20" y="146" width="162" height="108" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="198" y="146" width="162" height="108" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="164" font-size="8.2" fill="#A2503B">执罪人：向外扣</text>
+<text x="210" y="164" font-size="8.2" fill="#4A5C55">执中：向内捧</text>
+<line x1="76" y1="180" x2="76" y2="194" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="52" y="192" width="48" height="9" rx="4" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="58" y1="201" x2="58" y2="214" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="68" y1="201" x2="68" y2="214" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="78" y1="201" x2="78" y2="214" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="88" y1="201" x2="88" y2="214" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="76" cy="224" r="4.4" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="76" y1="228" x2="76" y2="238" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="36" y="246" font-size="5.2" fill="#8A7C69">手形自带一个被抓的人</text>
+<path d="M220,230 q6,-14 14,-16" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M256,230 q-6,-14 -14,-16" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="238" cy="208" r="7" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="238" y="211" font-size="5.2" fill="#4A5C55" text-anchor="middle">己</text>
+<text x="214" y="246" font-size="5.2" fill="#8A7C69">捧住的是自己，不是别人</text>
+<rect x="20" y="262" width="340" height="132" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="280" font-size="8.4" fill="#2F2A24">场：不是挂起来的图，是站进去的地方</text>
+<circle cx="108" cy="338" r="38" fill="#F7F1E3" stroke="#4A5C55" stroke-width="0.9" stroke-dasharray="5 3"/>
+<circle cx="108" cy="326" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M108,330 l0,16 M108,334 l-9,8 M108,334 l9,8 M108,346 l-7,10 M108,346 l7,10" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="108" y="386" font-size="5.2" fill="#6E6459" text-anchor="middle">人站在里面</text>
+<rect x="188" y="292" width="46" height="34" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M211,292 l0,-10" stroke="#DCCBB0" stroke-width="0.9"/>
+<circle cx="211" cy="280" r="2" fill="#2F2A24"/>
+<line x1="192" y1="318" x2="230" y2="298" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="211" y="340" font-size="5.2" fill="#8A7C69" text-anchor="middle">图：可以挂起来</text>
+<line x1="146" y1="338" x2="176" y2="338" stroke="#A2503B" stroke-width="1.1"/>
+<line x1="168" y1="332" x2="168" y2="344" stroke="#A2503B" stroke-width="1.1"/>
+<text x="160" y="358" font-size="5.2" fill="#A2503B">手一伸，场变门槛</text>
+<text x="246" y="370" font-size="5.2" fill="#6E6459">进门第一件事，先量你合不合尺寸。</text>
+<text x="246" y="384" font-size="5.2" fill="#6E6459">不伸手的场，才容得下你的样子。</text>
+<rect x="20" y="406" width="340" height="72" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<path d="M46,440 l14,-12 l14,12" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="60" cy="446" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="60" y1="450" x2="60" y2="460" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="60" y="472" font-size="5.2" fill="#6E6459" text-anchor="middle">安：有地方待</text>
+<rect x="142" y="432" width="14" height="22" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="166" y="440" width="14" height="14" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="138" y1="454" x2="184" y2="454" stroke="#DCCBB0" stroke-width="0.9"/>
+<text x="160" y="472" font-size="5.2" fill="#6E6459" text-anchor="middle">平：没人压你</text>
+<path d="M242,436 l0,18 M262,436 l0,18" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="238" y1="446" x2="268" y2="446" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="253" y="472" font-size="5.2" fill="#6E6459" text-anchor="middle">泰：气走得通</text>
+<text x="20" y="490" font-size="5.2" fill="#A2503B">三字连起来：不是大家都一样，是大家都不用改。</text>
+<rect x="20" y="506" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="523" font-size="8.2" fill="#2F2A24" text-anchor="middle">往，是自己走过去；不是被收拢，不是低头。</text>
+<text x="190" y="538" font-size="8.0" fill="#6E6459" text-anchor="middle">手一松，场就开了；场一开，人自己会来。</text>
+<line x1="20" y1="554" x2="360" y2="554" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="568" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="584" font-size="8.4" fill="#2F2A24">同一个「执」字，宾语一换，手就转向了——执罪人是抓人，执中是持己。</text>
+<text x="20" y="600" font-size="8.4" fill="#2F2A24">手一伸出去，场就变成了门槛。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「六、执大象，天下往」</i><b>执与场</b>读图一句：同一个「执」字，宾语一换，手就转向了——执罪人是抓人，执中是持己。</figcaption>
+</figure>
+<h2 id="七往而不害安平泰">七、往而不害：安、平、泰</h2>
+<p>「害」，《说文》「伤也」。</p>
+<p>「往而不害」——<strong>来了不相伤。</strong></p>
+<p>这三个字是本章最实的落点，也是「和」这个字唯一一次有了可验的指标：<strong>看一个场是不是「和」，不用看它多热闹，看它里面的人有没有互相伤。</strong></p>
+<p>再看后三字，一字一层：</p>
+<p><strong>「安」，《说文》「竫也」，从宀从女——人在屋下，叫安。</strong></p>
+<p><strong>所以安的第一义不是「心情平静」，是「有个地方待着，不必再跑」。</strong></p>
+<p><strong>「平」</strong>，本义与语气舒缓有关，引申为不倾斜、不压。<strong>在「和」里，平的意思是：差异之间没有谁被压着。</strong></p>
+<p><strong>「泰」，《周易·序卦》「泰者，通也」。</strong> 泰不是安稳不动，是<strong>通</strong>——生机能流动，物性能舒展。</p>
+<p>三字连起来：<strong>有处可居（安）、没有压迫（平）、气息通畅（泰）。</strong></p>
+<p><strong>这就是「和」最具体的样貌：不是大家都一样，是大家都不用改。</strong></p>
+<p>一句分辨：<strong>安是有地方待，平是没人压你，泰是气走得通。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="35" data-stem="ch35c-an-ping-tai">
+<svg viewBox="0 0 380 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="看一个场和不和，不看它多热闹，看里面的人有没有互相伤" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="606" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 五 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">安 · 平 · 泰</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">执大象，天下往；往而不害，安平泰。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">「害」，《说文》「伤也」；「安」，从宀从女，人在屋下曰安；「平」，不倾斜、不压；「泰」，《序卦》「通也」。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459">三字连起来：有处可居、没有压迫、气息通畅——这就是「和」最具体的样貌。</text>
+<text x="24" y="152" font-size="5.0" fill="#4A5C55">一、有框：进门第一件事，先量你合不合尺寸</text>
+<rect x="26" y="164" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="276" x2="340" y2="276" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="150" y="186" width="150" height="90" fill="none" stroke="#A2503B" stroke-width="1.0"/>
+<line x1="150" y1="194" x2="157" y2="194" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="150" y1="208" x2="157" y2="208" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="150" y1="222" x2="157" y2="222" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="150" y1="236" x2="157" y2="236" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="150" y1="250" x2="157" y2="250" stroke="#A2503B" stroke-width="0.5"/>
+<line x1="150" y1="264" x2="157" y2="264" stroke="#A2503B" stroke-width="0.5"/>
+<text x="120" y="182" font-size="3.9" fill="#A2503B" text-anchor="end">尺寸框</text>
+<circle cx="186" cy="186.51606606606998" r="9.72" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M186,196.24 Q195.72,231.88 182.76,225.4" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M182.76,225.4 L169.8,274" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M182.76,225.4 L200.58,274" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M187.62,199.48 L205.44,215.68 M184.38,199.48 L171.42,218.92" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="212" y="186" font-size="5.0" fill="#A2503B" text-anchor="middle">×</text>
+<circle cx="268" cy="222.0" r="6.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M268,228.0 Q274.0,250.0 266.0,246.0" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M266.0,246.0 L258.0,276" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M266.0,246.0 L277.0,276" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M269.0,230.0 L280.0,240.0 M267.0,230.0 L259.0,242.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M268,238 l-30,4 M268,238 l30,4" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<text x="300" y="244" font-size="4.8" fill="#A2503B" text-anchor="middle">×</text>
+<text x="96" y="220" font-size="4.0" fill="#8A7C69" text-anchor="middle">高一分，撞头</text>
+<text x="96" y="232" font-size="4.0" fill="#8A7C69" text-anchor="middle">宽一分，侧挤</text>
+<text x="96" y="248" font-size="4.0" fill="#A2503B" text-anchor="middle">尺寸先于人间</text>
+<text x="190" y="292" font-size="4.5" fill="#2F2A24" text-anchor="middle">伸手的场，进门第一件事是先量你合不合尺寸</text>
+<text x="24" y="322" font-size="5.0" fill="#4A5C55">二、无框：同一个场，三样东西</text>
+<rect x="26" y="334" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="446" x2="340" y2="446" stroke="#DCCBB0" stroke-width="0.9"/>
+<rect x="150" y="356" width="150" height="90" fill="none" stroke="#BEB2A0" stroke-width="0.7" stroke-dasharray="4 4"/>
+<text x="228" y="352" font-size="3.8" fill="#8A7C69" text-anchor="middle">框撤了</text>
+<path d="M46,348 L126,348 L118,358 L54,358 Z" fill="#E6DCC6" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="84" cy="374.72" r="7.92" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M84,382.64 Q91.92,411.67606606606995 81.36,406.4" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M81.36,406.4 L70.8,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M81.36,406.4 L95.88,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M85.32,385.28 L99.84,398.48 M82.68,385.28 L72.12,401.12" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="190" cy="392.0" r="6.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M190,398.0 Q196.0,420.0 188.0,416.0" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M188.0,416.0 L180.0,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M188.0,416.0 L199.0,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M191.0,400.0 L202.0,410.0 M189.0,400.0 L181.0,412.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="286" cy="403.88" r="4.68" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M286,408.56 Q290.68,425.72 284.44,422.6" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M284.44,422.6 L278.2,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M284.44,422.6 L293.02,446" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M286.78,410.12 L295.36,417.92 M285.22,410.12 L278.98,419.48" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M206,368 q20,-4 40,0 t40,0" fill="none" stroke="#9EB3A8" stroke-width="0.7" stroke-dasharray="6 4"/>
+<path d="M206,380 q20,-4 40,0 t40,0" fill="none" stroke="#9EB3A8" stroke-width="0.7" stroke-dasharray="6 4"/>
+<path d="M206,392 q20,-4 40,0 t40,0" fill="none" stroke="#9EB3A8" stroke-width="0.7" stroke-dasharray="6 4"/>
+<text x="246" y="360" font-size="4.0" fill="#9EB3A8" text-anchor="middle">风</text>
+<text x="84" y="460" font-size="4.1" fill="#4A5C55" text-anchor="middle">安：有处可居</text>
+<text x="190" y="460" font-size="4.1" fill="#4A5C55" text-anchor="middle">平：没有谁被压</text>
+<text x="286" y="460" font-size="4.1" fill="#4A5C55" text-anchor="middle">泰：气走得通</text>
+<line x1="24" y1="480" x2="356" y2="480" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="488" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="504" font-size="4.6" fill="#2F2A24" text-anchor="middle">手一伸出去，场就变成了门槛；手不伸，场才容得下别人带着自己的样子进来。</text>
+<text x="190" y="517" font-size="4.6" fill="#4A5C55" text-anchor="middle">安是有地方待，平是没人压你，泰是气走得通。</text>
+<line x1="20" y1="534" x2="360" y2="534" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="548" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="564" font-size="8.4" fill="#2F2A24">手一伸出去，场就变成了门槛。</text>
+<text x="20" y="580" font-size="8.4" fill="#2F2A24">安是有地方待，平是没人压你，泰是气走得通。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、往而不害：安、平、泰」</i><b>安·平·泰</b>读图一句：手一伸出去，场就变成了门槛。</figcaption>
+</figure>
+<h2 id="八乐与饵过客止客是寄居的人">八、乐与饵，过客止：「客」是寄居的人</h2>
+<p>「乐」，《说文》「五声八音总名」——<strong>音乐。</strong><br />
+「饵」，《说文》「粉饼也」——<strong>一块糕饼。</strong></p>
+<p><strong>这两样东西都很好，问题不在好坏，在它们是什么。</strong></p>
+<p>再看「客」，《说文》「寄也」——<strong>客是寄居的人。</strong></p>
+<p><strong>这一句的分量全在这个字上：过客停下来，不是归，是歇脚。</strong></p>
+<p><strong>他没有把这儿当家，他只是在你这儿吃了一口饼。</strong></p>
+<p><strong>而「饵」这个字，后来正是钓鱼用的那个饵。</strong></p>
+<p><strong>一块饼，能让鱼咬钩，因为鱼要的是饼；可鱼咬住的从来不是饼，是钩。</strong></p>
+<p>于是这一句的判词很轻，也很重：<strong>靠饵聚起来的人，是客，不是民；是停，不是留。</strong></p>
+<p>「过客止」三个字里，还有一个更冷的观察：<strong>客总是要走的。</strong> 不是他薄情，是「客」这个身份本身，就写在「要走」上面。</p>
+<p>对照：<strong>执大象的场里，来的人不是客——因为那儿没有主客之分，谁也不必招待谁。</strong></p>
+<p>一句分辨：<strong>饵能让人停，不能让人留；留不住的，本来就不是你的。</strong></p>
+<hr />
+<h2 id="九一整章都在讲吃饵是饼道是白水">九、一整章都在讲吃：饵是饼，道是白水</h2>
+<p>这一节值得单独说，因为它是本章最容易被读漏的一层。</p>
+<p>把本章的几个关键词排在一起看：</p>
+<p><strong>饵，是一块饼。</strong><br />
+<strong>味，是滋味。</strong><br />
+<strong>既，《说文》「小食也」——本是吃完一顿饭。</strong><br />
+<strong>淡，《说文》「薄味也」——味道薄。</strong></p>
+<p><strong>四个字，全在饭桌上。</strong></p>
+<p>于是「道之出口，淡乎其无味」这句，忽然有了一个极日常的画面：</p>
+<p><strong>乐与饵，是浓汤、是甜饼、是酒——一口下去就抓住你。</strong><br />
+<strong>道，是一碗白水。</strong></p>
+<p><strong>白水没有味道，可你一辈子离不开它；甜饼有味道，吃三块就腻。</strong></p>
+<p>「用之不足既」——<strong>这碗水，喝不完。</strong></p>
+<p>而这正是老子一贯的手法。<strong>第三十一章论兵，用的是味觉字：恬淡；本章论道，用的还是味觉字：淡。</strong></p>
+<p><strong>一章减味（恬淡），一章无味（淡）。他要说的其实是同一件事：真正靠得住的东西，都不加味。</strong></p>
+<p>一句分辨：<strong>加味的抓人，无味的养人。</strong></p>
+<hr />
+<h2 id="十道之出口一说出就薄了">十、道之出口：一说出，就薄了</h2>
+<p>「出口」两个字要咬住：<strong>它说的是「从嘴里说出来」的那一刻。</strong></p>
+<p>帛书一作「道之出言」，意思更直：<strong>道一旦被说成话。</strong></p>
+<p><strong>这一句讲的不是道本身无味，是道一旦被说出来就显得无味。</strong></p>
+<p>因为语言必须给出轮廓，而轮廓就是「有」——<strong>一说，就从那个浑然整体里切下了一块。</strong></p>
+<p>于是听的人常有的反应是：<strong>就这么点？</strong> 太素、太干、不够劲、不解渴。</p>
+<p><strong>而这恰恰是它可信的地方：凡是说起来很够劲的，多半加了味。</strong></p>
+<p>再看后面三句，是同一件事的三个方向：</p>
+<p><strong>视之不足见</strong>——看不见形状，所以没法照着画。<br />
+<strong>听之不足闻</strong>——听不到声调，所以没法跟着喊。<br />
+<strong>用之不足既</strong>——用不完，所以没法算清成本。</p>
+<p><strong>前两句说它不能被抓，第三句说它抓不住的原因：它没有底。</strong></p>
+<p>一句分辨：<strong>能被人一眼看尽的，用不了几回；用不完的，从来看不尽。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="35" data-stem="ch35b-dan-bai-shui">
+<svg viewBox="0 0 380 556" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="加味的抓人，无味的养人" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="556" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 五 章 · 味</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">道之出口，淡乎其无味</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">整章都在饭桌上：饵是饼，味是滋味，淡是薄味。</text>
+<rect x="20" y="104" width="340" height="28" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="123" font-size="9.0" fill="#2F2A24" text-anchor="middle">乐与饵，过客止。道之出口，淡乎其无味。</text>
+<rect x="20" y="144" width="162" height="116" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="198" y="144" width="162" height="116" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="162" font-size="8.2" fill="#A2503B">乐与饵：有味的</text>
+<text x="210" y="162" font-size="8.2" fill="#4A5C55">道：一碗白水</text>
+<circle cx="60" cy="192" r="17" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="50" y1="184" x2="52" y2="190" stroke="#8A7C69" stroke-width="0.6"/>
+<line x1="58" y1="184" x2="60" y2="190" stroke="#8A7C69" stroke-width="0.6"/>
+<line x1="66" y1="184" x2="68" y2="190" stroke="#8A7C69" stroke-width="0.6"/>
+<path d="M60,209 l0,10 q0,12 9,12 q8,0 8,-8" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M77,223 l6,4" stroke="#2F2A24" stroke-width="1"/>
+<text x="96" y="228" font-size="5.2" fill="#6E6459">鱼咬住的是钩，不是饼</text>
+<text x="32" y="244" font-size="5.2" fill="#6E6459">饵能让人停，不能让人留。</text>
+<text x="32" y="256" font-size="5.2" fill="#6E6459">留不住的，本来就不是你的。</text>
+<path d="M222,186 q16,30 32,0" fill="#EEF2EE" stroke="#2F2A24" stroke-width="1"/>
+<line x1="218" y1="186" x2="258" y2="186" stroke="#2F2A24" stroke-width="1"/>
+<path d="M225,194 q13,5 24,0" fill="none" stroke="#9FB0A6" stroke-width="0.8"/>
+<text x="238" y="208" font-size="9.0" fill="#4A5C55" text-anchor="middle">淡</text>
+<text x="272" y="194" font-size="5.2" fill="#6E6459">没味，</text>
+<text x="272" y="206" font-size="5.2" fill="#6E6459">离不开</text>
+<text x="210" y="232" font-size="5.2" fill="#6E6459">甜饼吃三块就腻；白水喝一辈子不腻。</text>
+<text x="210" y="248" font-size="5.2" fill="#A2503B">加味的抓人，无味的养人。</text>
+<rect x="20" y="272" width="340" height="74" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="290" font-size="8.4" fill="#2F2A24">过客止：客是「寄也」——歇脚，不是归</text>
+<line x1="40" y1="334" x2="150" y2="334" stroke="#DCCBB0" stroke-width="0.9"/>
+<circle cx="88" cy="306" r="3.6" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="88" y1="310" x2="88" y2="324" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M88,324 l-5,10 M88,324 l5,10" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="104" y="304" width="18" height="30" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<text x="134" y="318" font-size="5.2" fill="#6E6459">他没有把这儿当家，只是吃了一口饼；客总是要走的。</text>
+<text x="134" y="334" font-size="5.2" fill="#4A5C55">执大象的场里，来的人不是客——那儿没有主客之分。</text>
+<rect x="20" y="358" width="108" height="68" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="74" y="376" font-size="5.2" fill="#2F2A24" text-anchor="middle">视之不足见</text>
+<text x="74" y="394" font-size="5.2" fill="#6E6459" text-anchor="middle">没有形状，没法照着画</text>
+<text x="74" y="414" font-size="5.2" fill="#A2503B" text-anchor="middle">不见其形</text>
+<rect x="136" y="358" width="108" height="68" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="190" y="376" font-size="5.2" fill="#2F2A24" text-anchor="middle">听之不足闻</text>
+<text x="190" y="394" font-size="5.2" fill="#6E6459" text-anchor="middle">没有声调，没法跟着喊</text>
+<text x="190" y="414" font-size="5.2" fill="#A2503B" text-anchor="middle">不闻其声</text>
+<rect x="252" y="358" width="108" height="68" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="306" y="376" font-size="5.2" fill="#2F2A24" text-anchor="middle">用之不足既</text>
+<text x="306" y="394" font-size="5.2" fill="#6E6459" text-anchor="middle">没有底，所以用不完</text>
+<text x="306" y="414" font-size="5.2" fill="#A2503B" text-anchor="middle">不见其底</text>
+<rect x="20" y="438" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="455" font-size="8.2" fill="#2F2A24" text-anchor="middle">能被人一眼看尽的，用不了几回；用不完的，从来看不尽。</text>
+<text x="190" y="470" font-size="5.2" fill="#6E6459" text-anchor="middle">真正靠得住的东西，都不加味。</text>
+<line x1="20" y1="486" x2="360" y2="486" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="500" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="516" font-size="8.4" fill="#2F2A24">客停下来不是归，是歇脚；他没有把这儿当家，只是吃了一口饼。</text>
+<text x="20" y="532" font-size="8.4" fill="#2F2A24">加味的抓人，无味的养人。道是一碗白水：喝不完，也说不浓。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「十、道之出口：一说出，就薄了」</i><b>淡：一碗白水</b>读图一句：客停下来不是归，是歇脚；他没有把这儿当家，只是吃了一口饼。</figcaption>
+</figure>
+<h2 id="十一与第二十至三十四章的闭环">十一、与第二十至三十四章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>汎而无主，功成不名有</td>
+<td>万物自归，成其大</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一、希言、知雄守雌</td>
+<td>归朴</td>
+</tr>
+<tr class="odd">
+<td>侯王</td>
+<td>守朴，制名而知止</td>
+<td>万物自宾</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>执大象而不执人</td>
+<td>天下往，往而不害</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>以乐饵聚人，以标准量人</td>
+<td>客来客散</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，曲全洼盈。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：重为轻根，静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：知雄守雌，大制不割。<br />
+第二十九章：天下神器，和不是合。<br />
+第三十章：兵是强合的极端形态。<br />
+第三十一章：胜而不美，以丧礼处之。<br />
+第三十二章：朴虽小，制名而知止。<br />
+第三十三章：自知自胜，向内熄掉求合之心。<br />
+第三十四章：道不做主，不为大而成大。</p>
+<p>本章：<strong>人这一侧落地——执的是自己，不是别人；场立起来了，人自己会来。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·常人</td>
+<td>用好处、话术、情绪价值把人吸过来；也把学来的道理当尺子去量人</td>
+</tr>
+<tr class="even">
+<td>治流·儒者</td>
+<td>以礼乐教化、仁义感召，把散的人接进一套有序的伦常</td>
+</tr>
+<tr class="odd">
+<td>体道·行者</td>
+<td>只调自己，不调别人；场立住了，人自来自安</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十二儒道校准-6">十二、儒道校准</h2>
+<p><strong>一、儒家用礼乐，用得很清楚。</strong></p>
+<p>礼有仪、乐有声，涵养人心、凝聚社群，是主动的文德感召。<strong>它的目标是一个有序的人伦之合。</strong></p>
+<p><strong>二、老子不否定礼乐，他否定的是「以礼乐为人计」。</strong></p>
+<p><strong>礼乐有效——这是事实；礼乐有限——这是判断。</strong></p>
+<p><strong>有效，因为它真能让人停下来；有限，因为它让人停下来的方式，是给了一块饼。</strong></p>
+<p><strong>三、分野在这一句上：</strong></p>
+<p><strong>儒家：以文乐仁义感召而合一。</strong><br />
+<strong>老子：执大象，平淡无华，不诱不牵，万物自往而不相害。</strong></p>
+<p><strong>这里要挡一手</strong>：不能说儒家「以饵钓人」。<strong>礼乐在儒家那里不只是手段，它本身被认为是天地的和与序（《乐记》），是人之所由生。</strong> 老子不同意的不是礼乐的内容，是<strong>「靠什么让人聚起来」这个思路</strong>：一旦聚人要靠外在的甜，这个「合」的根就扎在甜上。</p>
+<p>一句收束：<strong>一个用礼乐把人请进来，一个把门开着，谁想进就进。</strong></p>
+<hr />
+<h2 id="十三避坑要点-5">十三、避坑要点</h2>
+<ol type="1">
+<li><strong>把「执」读成抓住、掌控。</strong> 全章最要紧的一处。「执」本义是捕人，可它带抽象宾语时是持守：执中、执德、执大象，执的全是自己。</li>
+<li><strong>把「大象」读成一幅图、一尊像、一套理论、一个名号。</strong> 大象是场，不是物；能被挂起来的，都不是它。</li>
+<li><strong>把「天下往」读成万民归顺、臣服。</strong> 老子用的是「往」，不是「归」、不是「服」——往是自己走过去的。</li>
+<li><strong>把「安平泰」读成太平盛世、政局稳定。</strong> 它是场域的品质：有处可居、无人相压、气息通畅。<strong>不是政绩指标。</strong></li>
+<li><strong>把「乐与饵」简单道德谴责。</strong> 老子承认它有效，说的是它短。<strong>把有效的东西说成坏东西，读不出这一章的冷。</strong></li>
+<li><strong>把「淡乎其无味」读成道无聊、冷淡、无情。</strong> 淡是薄味，不是无味之无——它是白水，不是空碗。</li>
+<li><strong>把「用之不足既」读成资源无限、取之不竭。</strong> 说的是它没有底、算不出成本，不是「管够」。</li>
+<li><strong>拿《阴符经》当老子的直接来源。</strong> 该书年代有争论，本书只用它说明「执」的义脉，不作旁证。</li>
+<li><strong>把第一章那句按通行连读「常无欲」。</strong> 本书断句为常「无」，欲以观其妙；常「有」，欲以观其徼（通行连读为误读）。乐与饵，是在「有」的一边取景；淡味，是在「无」的一边取景。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+执是持己，不是抓人。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+大象无形：往而不害。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+淡乎无味，用之不足既。</p>
+</blockquote>
+<h2 id="十四本章结语-5">十四、本章结语</h2>
+<p>这一章读下来，其实只回答一个问题：<strong>你要让人来，靠什么？</strong></p>
+<p><strong>靠饵，人来，是客；客总要走。</strong><br />
+<strong>靠力，人来，是降；降总要反。</strong><br />
+<strong>靠一套道理，人来，是服；服总要问凭什么。</strong></p>
+<p><strong>而执大象的人，什么都没靠——他只是把自己站正了，把场让开了。</strong></p>
+<p>于是天下往；往而不害；安、平、泰。</p>
+<p>而道本身，还在那儿淡着：<strong>看不见，听不着，说不浓，用不完。</strong></p>
+<p><strong>它不是不够味，是不加味。加了味的，都留不住一辈子。</strong></p>
+<p>一句收束：<strong>手一松，场就开了；场一开，人自己会来。</strong></p>
+<hr />
+<h2 id="本章金句-34">本章金句</h2>
+<blockquote>
+<p>同一个「执」字，宾语一换，手就转向了——执罪人是抓人，执中是持己。</p>
+<p>观是知，执是行；观是照见，执是站正。</p>
+<p>图是可以挂起来的，场只能站进去。</p>
+<p>手一伸出去，场就变成了门槛。</p>
+<p>安是有地方待，平是没人压你，泰是气走得通。</p>
+<p>客停下来不是归，是歇脚；他没有把这儿当家，只是吃了一口饼。</p>
+<p>加味的抓人，无味的养人。道是一碗白水：喝不完，也说不浓。</p>
+<p>手一松，场就开了；场一开，人自己会来。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>执是持己，不是抓人。</td></tr>
+<tr class="even"><td>行</td><td>今天只持住那条总的形。</td></tr>
+<tr class="odd"><td>归</td><td>淡乎无味，用之不足既。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-34">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三十五章｜深度贯通定稿版（修订版，「执」字重新校准，对接《阴符经》，和/合体系闭环）</p>
+<p>帛书原文：执大象，天下往。往而不害，安平泰。乐与饵，过客止。道之出口，淡乎其无味，视之不足见，听之不足闻，用之不足既。</p>
+<p>王弼通行本：执大象，天下往。往而不害，安平泰。乐与饵，过客止。道之出口，淡乎其无味，视之不足见，听之不足闻，用之不足既。</p>
+<p>承接脉络：三十四章阐明，大道之德是万物归焉而弗为主，不以主宰、同化的方式求合，以涵容承载成就大和。本章承接这个内核，重点厘清「执」的古义，联动《阴符经》“观天之道，执天之行”，重新定义“执”：执不是抓取、掌控、持一套法则去统御万物，而是自我锚定、以身贴合、顺承运化，向内对齐大道，而非向外裁化众生。</p>
+<p>核心深层锚点：大象，即是大道浑然整体的本然之象，不是某一个具象、某一套教条、某一套名号。执大象，是行者将自身的生命状态对齐大和的本态，守住场域，不生发主宰、同化的妄念；万物自来奔赴，彼此不相妨害，各安其性，这是安平泰。世俗的乐、饵，是用欲望、快感作为诱饵，吸引人心归附，是诱而使之合；大道平淡无味，没有刺激、没有标签、没有诱惑，却取用无穷。</p>
+<p><strong>一、本章定位</strong></p>
+<p>上一章讲道本身：万物归而不主，不为大而成大。</p>
+<p>本章转到人的践行：人如何执大象，把大道这份“不主、不强合”的德性落实在世间。</p>
+<p>先破千古对「执」的误解：</p>
+<p>世俗认知里的执＝抓住、持有、掌控、拿着一套标准去推行、去改造外物，这是向外发力，走向人为之合。</p>
+<p>《阴符经》“观天之道，执天之行”、本章“执大象”，是同一套上古观法体系：</p>
+<p>观，是静照、看见天道本来的节律，不附加主观臆造；</p>
+<p>执，是自我校准、安住贴合、顺承运化，是调自己，不是拿天道去调万物。</p>
+<p>观是知，执是行；观是照见实相，执是让自身生命与实相同频。</p>
+<p>两条完全不同的“使人归附”的道路：</p>
+<ol type="1">
+<li><p>乐与饵：音乐、美食、利益、繁华、光鲜的教化、诱人的许诺。用感官欲望、好处吸引别人停下脚步、聚拢过来。这种聚拢，是被外物牵引，是向外抓取、被诱惑绑定，属于人为的合。诱惑一旦消散，人就会离开。它是短暂的、依附性的聚合。</p></li>
+<li><p>执大象：行者自身对齐大道无形的整体本态，不拿诱惑、不拿强力、不拿名号去捆绑、同化众生。万物自愿前来，彼此之间互不伤害，各自保有自性，共生相安，这是长久的和。</p></li>
+</ol>
+<p>同时呼应第一章：道可道，非常道。道一旦变成语言、说辞、概念向外讲出来，就淡而无味，没有华丽的声色可以抓取；它看不见、听不着，无法固化成一个标签、一套体系用来规训他人，但是它的功用永不枯竭。</p>
+<p><strong>二、本章依托的社会背景</strong></p>
+<p>春秋之时，诸侯笼络民众、招揽士人，多用厚赏、乐舞、美食、功名。用福利、礼乐盛宴吸引人才归附，形成自己的势力集团，这是当时通行的治理手段。本质就是用饵聚人，把人收拢到自己的秩序之下，是求合。</p>
+<p>老子点破：这种聚拢是短暂的。真正能让天下长久安住的，不是繁华诱惑，而是行者向内校准、安住大象，营造一个不扰、不害、容纳差异的场域。</p>
+<p><strong>三、逐句深度贯通解读</strong></p>
+<p>执大象，天下往。</p>
+<p>执：自我锚定、以身贴合、顺承随循，向内对齐大道，不向外掌控、不持象号令天下。</p>
+<p>对照《阴符经》“观天之道，执天之行”：观是照见天道本貌，执是让自身的行止、心念与天道节律对齐，不是去操控天道，也不是拿着天道作为工具去改造世人。</p>
+<p>大象，不是具体物象、神像、图案，是大道浑然整体的本然之象，是无分割、无标签、不刻意彰显、不设主宰的大和之态。</p>
+<p>执大象，不是手握一个“道的形象”，拿这套标准去要求、统一别人；而是行者安住自身，心念行止贴合这个浑然大和的状态，熄灭主宰、同化、修剪万物的妄念。</p>
+<p>当一个人、一个侯王能以此自守，不强行造作、不拿标准去统一他人，天下之人自然向这个场域奔赴。</p>
+<p>天下往，不是万民被迫臣服，不是被诱惑裹挟，是这个场域不伤自性，万物愿意来此安居，是自然奔赴之和，不是被收拢之合。</p>
+<p>往而不害，安平泰。</p>
+<p>万物奔赴而来，彼此各守自性，互不妨害、互不侵削、互不改造。</p>
+<p>安：自性安稳，不必被强行改变；</p>
+<p>平：差异之间没有压迫、没有高下强制的对齐；</p>
+<p>泰：生机流通，万物舒展，共生无碍。</p>
+<p>这是和的最高样貌：多元共存，互不伤害。</p>
+<p>反观强合之路：聚拢之后，必然要统一标准、裁剪差异，于是就会产生妨害、冲突、压迫。</p>
+<p>乐与饵，过客止。</p>
+<p>乐，悦耳的声色、礼乐繁华；饵，利益、美食、功名、奖赏。</p>
+<p>声色与利益，足够吸引人，赶路的过客，会停下脚步。</p>
+<p>但是这里的关键：过客，本是行路之人，停下来，是被诱惑拉住。诱惑是外在附加的，不是他本性自安。</p>
+<p>诱饵一撤，乐声消散，他就会再次离去。</p>
+<p>这种聚合，是短暂的、依附欲望的聚合，是人为之合。依靠诱惑聚拢的群体，欲望消散之时，就是离散纷争之时。</p>
+<p>道之出口，淡乎其无味，视之不足见，听之不足闻，用之不足既。</p>
+<p>如果尝试用语言去述说、传递大道，它没有诱人的滋味，没有华丽的声色。</p>
+<p>它看不见形体，听不到音声，没有可以抓握的标签、没有可以炫耀的功业、没有刺激人心的奖赏。</p>
+<p>世俗喜欢浓烈、鲜明、可感知、可抓取的东西，所以很难爱上这个平淡的道。</p>
+<p>但它的妙处，在于取用无穷，不会枯竭。</p>
+<p>乐与饵，是有限的资源，消耗完就不再有吸引力；大道的淡，是生生不息的场，持续托举万物，永不耗尽。</p>
+<p>这里呼应第一章“常无欲，以观妙；常有欲，以观徼”。</p>
+<p>执着于乐饵，就是有欲，追逐边界、刺激、外在显化；安守平淡大象，趋近无欲，安住幽深的妙场。</p>
+<blockquote>
+<p><strong>编校按</strong>：上二句为原稿连读引文，存其旧。本书正文取分读——常「无」，欲以观其妙；常「有」，欲以观其徼；「欲」作发心志求，不作贪欲。全书引首章此句，一依正文分读。</p>
+</blockquote>
+<p><strong>四、全书闭环（联动前文）</strong></p>
+<ol type="1">
+<li><p>道境：大象浑然无形，平淡无迹，承载万物，万物往而不害，安平泰之和</p></li>
+<li><p>孔德：惟道是从，抱一、希言、重静；袭明包容，知雄守雌，大制不割；天下神器不可强为，区分和与合；不得已用兵止乱，果而勿强、胜而不美；守朴，制名知止；自知自胜，熄灭向外求合之心；效法大道，滋养而不主宰，不为大而成大；执大象，向内自对齐，不依靠诱惑聚拢，安住平淡，成就万物不相妨害的安平泰</p></li>
+<li><p>体道之人：理解“执”是自校准、自贴合，不是掌控外物；不依靠声色、利益、功名去吸引人归附；安住大象，营造不伤害自性的场域，让万物自往、自安</p></li>
+<li><p>失道之人：误解“执”为把持、统御；依赖乐饵、奖赏、繁华诱惑聚拢人群，以欲望绑定众人，看似团聚，根基是欲望，极易生乱离散</p></li>
+</ol>
+<p>人格对照：</p>
+<ul>
+<li><p>常人：习惯用好处、话术、情绪价值吸引别人靠近，靠外在的“饵”维系关系，一旦没有甜头，关系就消散；也容易把学到的道理当成一套标准，执着拿着去改造别人，落入向外的“执”，走向求合。</p></li>
+<li><p>儒家：以礼乐教化，以仁义为感召，以礼乐文德引导人向善，凝聚人伦，走向道义之合</p></li>
+<li><p>老子视角：礼乐、仁义、赏乐可以是一时的饵；执大象，是向内对齐大道，不诱不牵，万物自往而不相害，守住安平泰之和。</p></li>
+</ul>
+<p>20章：看破世俗价值，守母归根</p>
+<p>21章：体察道之精信</p>
+<p>22章：抱一，洼则盈、曲则全</p>
+<p>23章：多言数穷，希言自然</p>
+<p>24章：破自见、自伐、自矜赘行</p>
+<p>25章：道法自然</p>
+<p>26章：重为轻根，静为躁君</p>
+<p>27章：袭明，无弃无割</p>
+<p>28章：知雄守雌并行，复归于朴</p>
+<p>29章：天下神器不可为，和、合之分</p>
+<p>30章：兵为强合之手段，果而勿强</p>
+<p>31章：兵为不祥之器，胜而不美，悲以处之</p>
+<p>32章：守朴，制名而知止</p>
+<p>33章：向内自知自胜，熄灭向外求合之心</p>
+<p>34章：道不为主、不为大，以涵容承载成就万物之和</p>
+<p>本章：执大象，执是自对齐而非向外掌控；区分饵诱之合、安平泰之和</p>
+<p><strong>五、儒道立场校准</strong></p>
+<p>儒家以礼乐为教化，礼乐有文、有乐、有仪，用来涵养人心，凝聚社群，是主动的文德感召，目标是形成有序的人伦之合。</p>
+<p>老子并不否定礼乐、乐饵的吸引力，但是点出它的局限：它是“过客止”的短暂吸引。</p>
+<p>儒家：以文乐仁义，感召而合一；</p>
+<p>老子：执大象，平淡无华，执是调伏自身，不诱不牵，万物自往而不相害，长久安和。</p>
+<p><strong>六、总括</strong></p>
+<p>执守浑然无形的大道本象，这个“执”，不是抓取掌控，而是自身心念行止对齐大道的运化节律，如同“观天之道，执天之行”，先校准自己，而非裁化万物。天下万物自然奔赴而来。万物前来，各安自性，互不伤害，于是得到安稳、平和、舒泰的状态。</p>
+<p>音乐、美食、功名利禄，都是诱人的诱饵，可以让赶路的人停下脚步，聚拢一时。但这种依靠欲望诱惑形成的聚合，根基脆弱，属于人为之合。</p>
+<p>大道一旦用语言表达出来，平淡无味，没有可观可闻的声色，无法刺激感官、抓取人心。可正是这份平淡，它的功用无穷无尽，永不枯竭。</p>
+<p>不靠强力胁迫，不靠利益引诱，向内执守大象，不扰动万物的自性，便是安平泰的大和。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本此章与通行本大同，唯「道之出口」一作「道之出言」，义同。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「执，捕罪人也」「象，长鼻牙，南越大兽」「害，伤也」「安，竫也」「饵，粉饼也」「客，寄也」「淡，薄味也」「既，小食也」，见第三、五、七、八、九节；《周易·序卦》「泰者，通也」，见第七节；《尚书·大禹谟》「允执厥中」、《论语·子张》「执德不弘」，见第三节；《黄帝阴符经》「观天之道，执天之行」，见第四节；《礼记·乐记》「乐者，天地之和也」，见第二节。<br />
+〔四〕内证：参本书第一章（常「无」欲以观其妙，常「有」欲以观其徼）、第三十一章（恬淡）、第三十四章（弗为主）。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

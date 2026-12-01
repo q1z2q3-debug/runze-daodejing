@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十六章｜柔脆</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch75.html" data-next="ch77.html"><h1 id="第七十六章柔脆">第七十六章｜柔脆</h1>
+<blockquote>
+<p><strong>动卷</strong>｜卷内第十章（本卷共十一章）</p>
+</blockquote>
+<p align="center">
+人之生也柔弱，其死也坚强。
+</p>
+<p align="center">
+草木之生也柔脆，其死也枯槁。
+</p>
+<p align="center">
+故坚强者死之徒，柔弱者生之徒。
+</p>
+<p align="center">
+是以兵强则灭，木强则折。
+</p>
+<p align="center">
+强大处下，柔弱处上。
+</p>
+<hr />
+<h2 id="本章导读-75">本章导读</h2>
+<p>这一章有四个字，都是木工和弓匠的语汇。</p>
+<p><strong>「柔」，《说文》「柔，木曲直也。从木，矛声。」</strong></p>
+<p><strong>段玉裁注：「凡木曲者可直，直者可曲，曰柔。」</strong></p>
+<p><strong>「柔」的本义不是「软」，是</strong> 可曲可直<strong>。</strong></p>
+<p><strong>「弱」，《说文》「弱，桡也。上象桡曲。」「桡」，是曲木。</strong></p>
+<p><strong>「坚」，《说文》「坚，刚也。从土。」——「坚」是</strong> 土硬<strong>。</strong></p>
+<p><strong>「强」，《说文》「强，弓有力也。从弓，畺声。」——「强」是</strong> 弓拉满<strong>。</strong></p>
+<p><strong>四个字，分两对：</strong></p>
+<p><strong>一对是木：柔是可曲可直，弱是曲着的木。</strong></p>
+<p><strong>一对是土与弓：坚是土硬，强是弓满。</strong></p>
+<p><strong>所以「柔弱」与「坚强」的对立，不是「软」与「硬」的对立。</strong></p>
+<p><strong>是「能弯」与「不能弯」的对立。</strong></p>
+<p><strong>是「可逆」与「不可逆」的对立。</strong></p>
+<p>再看一个字：「折」。</p>
+<p><strong>「折」，《说文》「折，断也。从斤断艸。」</strong></p>
+<p><strong>「斤」是斧，「艸」是草——「折」是</strong> 用斧头断草<strong>。</strong></p>
+<p><strong>所以「木强则折」四个字，画面是：一根强硬的木头，不是被弯，是被断。</strong></p>
+<p><strong>柔的木头被弯，弯了还能回；强的木头被断，断了接不上。</strong></p>
+<p>一句分辨：柔是可曲可直，强是弓拉满——一个能回，一个会断。</p>
+<hr />
+<h2 id="本章章指-33">本章章指</h2>
+<p>人活着的时候，躯体筋脉柔和柔韧；待到生命消散，身躯便僵硬固结。草木生机充盈之时，枝干花叶柔嫩脆润；生机耗尽枯死之后，枝干就干枯硬槁。所以，凡趋向坚硬固结、逞强自持的，属于走向衰亡一类；持守柔和柔韧、气机流通的，属于保有生机一类。因此军队一味恃强征伐、穷兵黩武，便容易招致覆灭；树木主干强直坚硬、缺少柔韧，便容易摧折断裂。在天道的权衡之中，刚强强大之势居于劣势下位；柔和柔弱、顺物而变，居于优势上位。</p>
+<hr />
+<h2 id="本章原文-75">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+人之生也柔弱，其死也坚强。草木之生也柔脆，其死也枯槁。故坚强者死之徒，柔弱者生之徒。是以兵强则灭，木强则折。强大处下，柔弱处上。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「人之生也柔弱，其死也䠶仞堅強。萬物草木之生也柔脆，其死也枯槁。故曰：堅強者死之徒也，柔弱者生之徒也。是以兵強則不勝，木強則恆。強大居下，柔弱居上。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+三处异文要紧：一、「兵强则<strong>不勝</strong>」，通行作「兵强则<strong>灭</strong>」；二、「木强则<strong>恆</strong>」，通行作「木强则<strong>折</strong>」，一说「恆」读为「亘」，即「断」；三、「居下」「居上」，通行作「处下」「处上」。第一处最要留意：帛书说「不胜」，比「灭」更准——最强的兵，是打不赢的那一支。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>柔是可曲可直，弱是曲着的木；坚是土硬，强是弓满。</td></tr>
+<tr class="even"><td>用</td><td>生也柔弱，死也坚强；坚强者死之徒，柔弱者生之徒。</td></tr>
+<tr class="odd"><td>落</td><td>兵强则不胜（帛书），木强则恒；强大处下，柔弱处上。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：强的时刻就是最危险的时刻：土硬会裂，弓满会断。</p>
+<h2 id="一位置上一章讲碗本章讲弦">一、位置：上一章讲碗，本章讲弦</h2>
+<p>第七十五章说：上者三个「加」——多、为、厚——把百姓的碗收空了。</p>
+<p><strong>本章不说碗，说弦。</strong></p>
+<p><strong>「强」这个字，从弓。</strong></p>
+<p><strong>而「弓有力」这件事，只有一个来源：拉。</strong></p>
+<p><strong>弓的力量，全在「拉」上；拉得越满，张力越大；张力越大，越接近断点。</strong></p>
+<p><strong>所以「强」这个字，从造字那天起，就带着「接近极限」的意思。</strong></p>
+<p><strong>一张弓最强的时刻，就是它最危险的一刻。</strong></p>
+<p><strong>上一章讲「厚」——加量。本章讲「强」——拉满。</strong></p>
+<p><strong>加量会撑破，拉满会绷断。两个动作，同一种病。</strong></p>
+<p><strong>而本章的五句，是全书最完整的一次「由物取证」：</strong></p>
+<p><strong>不讲道理，只讲现象：人活着软，死了硬；草活着脆，死了干。</strong></p>
+<p><strong>然后把现象推成一句判词：坚强者死之徒，柔弱者生之徒。</strong></p>
+<p><strong>再推到兵和木，最后落到一条次序：强大处下，柔弱处上。</strong></p>
+<p>一句分辨：上一章讲加量撑破，本章讲拉满绷断——同一种病。</p>
+<hr />
+<h2 id="二本章依托的社会背景从盟主到灭国九年">二、本章依托的社会背景：从盟主到灭国，九年</h2>
+<p>「兵强则灭」这四个字，春秋有一份极完整的标本：吴国。</p>
+<p><strong>《左传·哀公十三年》（前 482），黄池之会。</strong></p>
+<p><strong>吴王夫差北上，与晋定公争盟主之位。</strong></p>
+<p><strong>《左传》记：「吴公先歃，晋侯亚之。」</strong></p>
+<p><strong>——吴国争到了第一，晋国第二。</strong></p>
+<p><strong>从阖闾到夫差，吴国的兵是当时最锋利的：孙武为将，伍子胥为谋，舟师劲卒，破楚入郢（前 506），伐齐、服鲁、威晋。</strong></p>
+<p><strong>而就在黄池之会这一年，越王句践已经抄了吴国的后路，入吴。</strong></p>
+<p><strong>夫差匆匆南归，与越媾和。</strong></p>
+<p><strong>前 473 年，越再伐吴，吴灭，夫差自杀。</strong></p>
+<p><strong>从黄池争到盟主，到国灭身死：九年。</strong></p>
+<p><strong>这九年的曲线，正是「弓有力」的曲线：</strong></p>
+<p><strong>拉得最满的一年，是它最亮的一年，也是它开始离开轨道的一年。</strong></p>
+<p><strong>因为拉满的弓，只有一个方向：回弹或者崩断。</strong></p>
+<p><strong>而吴国不能回弹——它是盟主，它必须一直强。</strong></p>
+<p><strong>《左传·哀公十三年》里，夫差在黄池说过一句狠话，记在盟辞里：</strong></p>
+<p><strong>「自今日以往，既盟之后，吴将…」</strong></p>
+<p><strong>盟誓的句子是一张绷紧的弦：越紧，越不能说「我弱」。</strong></p>
+<p><strong>而帛书作「兵强则不胜」，不作「灭」。</strong></p>
+<p><strong>「不胜」三个字更准。</strong></p>
+<p><strong>最强的兵，是「不能输」的兵。</strong></p>
+<p><strong>而「不能输」的兵，一旦不能赢，就全盘皆输。</strong></p>
+<p><strong>不是它被打败了，是它没有第二条路。</strong></p>
+<p><strong>所以「灭」是结果，「不胜」是结构。</strong></p>
+<p><strong>帛书说的是结构：强兵的结构里，没有「输」这一格。</strong></p>
+<p><strong>而一格都没有的棋盘，只能掀。</strong></p>
+<p>一句分辨：「灭」是结果，「不胜」是结构——强兵的棋盘上，没有「输」这一格。</p>
+<hr />
+<h2 id="三核心词专释六组一张表">三、核心词专释：六组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>柔</td>
+<td>《说文》「木曲直也」从木</td>
+<td>可曲可直</td>
+<td>可逆</td>
+</tr>
+<tr class="even">
+<td>弱</td>
+<td>《说文》「桡也」</td>
+<td>曲木</td>
+<td>曲着而能直</td>
+</tr>
+<tr class="odd">
+<td>脆</td>
+<td>《说文》「小而易断也」</td>
+<td>易断</td>
+<td>易断但能再发</td>
+</tr>
+<tr class="even">
+<td>坚</td>
+<td>《说文》「刚也」从土</td>
+<td>土硬</td>
+<td>不可逆</td>
+</tr>
+<tr class="odd">
+<td>强</td>
+<td>《说文》「弓有力也」从弓</td>
+<td>弓拉满</td>
+<td>接近断点</td>
+</tr>
+<tr class="even">
+<td>折</td>
+<td>《说文》「断也，从斤断艸」</td>
+<td>斧断草</td>
+<td>被断，不是被弯</td>
+</tr>
+</tbody>
+</table></div>
+<p>六个字里，「柔」「强」「折」三个要单独展开，「弱」紧随「柔」。</p>
+<hr />
+<h2 id="四柔不是软是可曲可直">四、柔：不是软，是可曲可直</h2>
+<p>「人之生也柔弱。」</p>
+<p><strong>「柔」，《说文》「柔，木曲直也。从木，矛声。」</strong></p>
+<p><strong>段玉裁注这一条，讲得极清楚：</strong></p>
+<p><strong>「凡木曲者可直，直者可曲，曰柔。」</strong></p>
+<p><strong>——能弯下去的木头，还能直起来；直着的木头，还能弯下去。这叫柔。</strong></p>
+<p><strong>所以「柔」的本义，不是「软塌塌」，是</strong> 双向的<strong>。</strong></p>
+<p><strong>一根干透的木头，弯它就断；一根活着的枝条，怎么弯都不死，松手还回原位。</strong></p>
+<p><strong>「柔」这个字从「木」——它本来是说树条的。</strong></p>
+<p><strong>而「弱」，《说文》「弱，桡也。」「桡」，是曲木。</strong></p>
+<p><strong>「弱」是「曲着的木」。</strong></p>
+<p><strong>所以「柔弱」两个字连起来，是一幅画：</strong></p>
+<p><strong>一根弯着的枝条——它弯着，但它没断；它弯着，因为它还能直。</strong></p>
+<p><strong>这一层极要紧，因为它把「柔弱」从「无力」里救出来了：</strong></p>
+<p><strong>柔弱不是「承受不住」，是「承受得住而且不变形」。</strong></p>
+<p><strong>枝条被风吹弯，是它在让风；风过了，它回来。</strong></p>
+<p><strong>而一根铁条被风吹，要么不动（那它就不是枝条），要么直接断。</strong></p>
+<p><strong>所以柔不是弱的同义词，柔是</strong> 弹性<strong>。</strong></p>
+<p><strong>弹性这个词，在先秦没有；但「木曲直也」四个字，就是它的古汉语定义。</strong></p>
+<p>一句分辨：柔不是软，是能弯也能直——它弯着，因为它还能回。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="76" data-stem="ch76a-yi-gen-zhi-tiao">
+<svg viewBox="0 0 380 724" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柔的失败是变形，强的失败是断" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="724" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 六 章 · 柔</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根枝条</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">人之生也柔弱，其死也坚强。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">柔，《说文》「木曲直也」——曲者可直，直者可曲。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">柔不是软，是可逆；弱不是无力，是桡——曲而能直。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、被风弯了，风过了它回来</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="294" x2="330" y2="294" stroke="#2F2A24" stroke-width="1"/>
+<path d="M40,202 q26,-6 52,0" fill="none" stroke="#B9A98F" stroke-width="0.9"/>
+<path d="M40,224 q26,-6 52,0" fill="none" stroke="#B9A98F" stroke-width="0.9"/>
+<path d="M40,246 q26,-6 52,0" fill="none" stroke="#B9A98F" stroke-width="0.9"/>
+<polygon points="96,202 84,198 86,208" fill="#B9A98F"/>
+<path d="M136,294 Q140,258 168,240 Q196,224 206,202" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<path d="M146,270 q-16,-2 -22,-12" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<text x="214" y="228" font-size="4.5" fill="#A2503B">弯</text>
+<path d="M206,202 Q198,188 176,190" fill="none" stroke="#4A5C55" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="176,190 186,186 186,196" fill="#4A5C55"/>
+<text x="176" y="180" font-size="4.5" fill="#4A5C55" text-anchor="middle">风过了：回来</text>
+<text x="190" y="328" font-size="4.6" fill="#4A5C55" text-anchor="middle">枝条被风弯，风过了它回来：柔的失败，只是变形</text>
+<text x="24" y="352" font-size="4.8" fill="#4A5C55">二、同一根枝，被折断了</text>
+<rect x="26" y="364" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="496" x2="330" y2="496" stroke="#2F2A24" stroke-width="1"/>
+<path d="M136,496 L140,442" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<path d="M140,442 l-6,-10 l8,-2 l-6,-9" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<path d="M142,440 Q176,456 196,492" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="196" y1="492" x2="214" y2="494" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="228" y="460" font-size="4.5" fill="#A2503B">断口：</text>
+<text x="228" y="472" font-size="4.5" fill="#6E6459">接不回去</text>
+<text x="228" y="492" font-size="4.2" fill="#6E6459">梢落在地上</text>
+<text x="190" y="530" font-size="4.6" fill="#4A5C55" text-anchor="middle">同样一个力：弯的回来了，断的回不来</text>
+<text x="24" y="554" font-size="4.8" fill="#2F2A24">所以柔非软也，可逆也；弱非无力也，桡也——曲而能直。</text>
+<text x="24" y="570" font-size="4.8" fill="#2F2A24">坚强则异：坚者土之刚，硬而不动；强者弓有力，满而将断。</text>
+<text x="24" y="588" font-size="5.0" fill="#4A5C55">柔的失败是变形，强的失败是断。</text>
+<line x1="24" y1="606" x2="338" y2="606" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="614" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="629" font-size="5.2" fill="#2F2A24" text-anchor="middle">人之生也柔弱，其死也坚强。</text>
+<text x="190" y="642" font-size="4.7" fill="#4A5C55" text-anchor="middle">曲者可直，直者可曲。</text>
+<line x1="20" y1="670" x2="360" y2="670" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="684" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="700" font-size="8.4" fill="#2F2A24">人之生也柔弱，其死也坚强。</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">柔者，《说文》曰「木曲直也」——曲者可直，直者可曲。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、柔：不是软，是可曲可直」</i><b>一根枝条</b>读图一句：人之生也柔弱，其死也坚强。</figcaption>
+</figure>
+<h2 id="五脆易断但断了还能再发">五、脆：易断，但断了还能再发</h2>
+<p>「草木之生也柔脆。」</p>
+<p><strong>「脆」，《说文》「脆（脃），小而易断也。」</strong></p>
+<p><strong>注意这个字的坦白：脆，就是「易断」。</strong></p>
+<p><strong>老子没有回避这一点。</strong></p>
+<p><strong>他把「柔脆」放在「生」的那一边，明明知道「脆」就是易断。</strong></p>
+<p><strong>这是本章最微妙的一处：</strong></p>
+<p><strong>生的状态，是「易断」的；死的状态，是「硬」的。</strong></p>
+<p><strong>那么为什么「柔脆」属于生？</strong></p>
+<p><strong>因为易断的，断了还能再发；硬的，硬了就定型。</strong></p>
+<p><strong>春天的枝条，一折就断——但明年还长。</strong></p>
+<p><strong>冬天的枯枝，一折也断——但断了就是断了，它不会再长。</strong></p>
+<p><strong>所以「生之徒」的判据，不是「不断」，是</strong> 断了能再长<strong>。</strong></p>
+<p><strong>「脆」这个字，恰恰是「能再长」的反面证据：</strong></p>
+<p><strong>只有活着的，才脆。因为活着的里面有水、有通路、有往来的余地。</strong></p>
+<p><strong>死掉的东西，水走了，通路封了，就成了「枯槁」。</strong></p>
+<p><strong>「枯」，《说文》「枯，槁也。」「槁，木枯也。」两个字互训——都是「木失水而干」。</strong></p>
+<p><strong>所以这一句是四个字对四个字：</strong></p>
+<p><strong>柔脆（有水，能再发）——枯槁（失水，定型了）。</strong></p>
+<p>一句分辨：脆就是易断，老子知道——但易断的能再发，硬的不能。</p>
+<hr />
+<h2 id="六强一张拉满的弓">六、强：一张拉满的弓</h2>
+<p>「其死也坚强。」</p>
+<p><strong>「坚」，《说文》「坚，刚也。从土。」</strong></p>
+<p><strong>段玉裁注：「坚，土之刚也。」——「坚」是土硬。</strong></p>
+<p><strong>「强」，《说文》「强，弓有力也。从弓，畺声。」</strong></p>
+<p><strong>——「强」是弓有力。</strong></p>
+<p><strong>这两个字放在一起，是两种硬：</strong></p>
+<p><strong>一种是「土」的硬——压出来的，密实，不动的；</strong><br />
+<strong>一种是「弓」的硬——拉出来的，紧绷，待发的。</strong></p>
+<p><strong>土硬，是「已经定了」；弓满，是「马上要动」。</strong></p>
+<p><strong>而「强」这个字从弓，值得单独停一停。</strong></p>
+<p><strong>弓的力量，全在「拉」。</strong></p>
+<p><strong>不拉的弓，是一根弯木；拉的弓，是一股张力。</strong></p>
+<p><strong>所以「强」这个字，不是「力气大」，是</strong> 张力大<strong>。</strong></p>
+<p><strong>而张力这个东西，有一个特性：它必须被另一端拉住。</strong></p>
+<p><strong>一张拉满的弓，两头都是力：弓臂往外撑，弓弦往里收。</strong></p>
+<p><strong>任何一头松了，整张弓就废了。</strong></p>
+<p><strong>所以「强」的状态，是一个</strong> 悬着的平衡<strong>。</strong></p>
+<p><strong>而悬着的平衡，最怕两件事：一是再加一分力，二是松一分力。</strong></p>
+<p><strong>《老子》第五十七章说「以正之国，以畸用兵」；本章说「兵强则灭」。</strong></p>
+<p><strong>两句话接起来，是同一张弓：</strong></p>
+<p><strong>兵是用来「畸」的——用在那个不得不用的地方；</strong></p>
+<p><strong>而一旦「强」了，就成了「常态」，成了必须一直拉满的状态。</strong></p>
+<p><strong>一张一直拉满的弓，不是武器，是负担。</strong></p>
+<p>一句分辨：坚是土硬，强是弓满——一个已经定了，一个悬着。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="76" data-stem="ch76b-yi-zhang-gong">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一张弓最强之时，即其最危之时" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 六 章 · 强</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一张弓</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">故坚强者死之徒，柔弱者生之徒。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">强者，弓有力：满而将断。满不是力量，是离断点只剩一分。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">弓的用处全在「能回」：回弹是放箭，不回就是崩。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、拉满：两头都顶到极限</text>
+<rect x="26" y="162" width="328" height="154" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M136,190 Q104,242 136,294" fill="none" stroke="#2F2A24" stroke-width="2.4"/>
+<line x1="136" y1="190" x2="228" y2="242" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="136" y1="294" x2="228" y2="242" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="228" y1="234" x2="262" y2="234" stroke="#A2503B" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="262,234 250,229 250,239" fill="#A2503B"/>
+<text x="250" y="254" font-size="4.6" fill="#A2503B" text-anchor="middle">满</text>
+<circle cx="136" cy="190" r="3.2" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<circle cx="136" cy="294" r="3.2" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<text x="104" y="184" font-size="4.2" fill="#A2503B">断点</text>
+<text x="104" y="308" font-size="4.2" fill="#A2503B">断点</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">满到极处只有两条路：回弹，或者崩断</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、崩断：落下来的那一下</text>
+<rect x="26" y="366" width="328" height="154" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M136,432 Q118,410 132,388" fill="none" stroke="#2F2A24" stroke-width="2.4"/>
+<path d="M136,432 Q116,462 130,498" fill="none" stroke="#2F2A24" stroke-width="2.4"/>
+<path d="M136,432 l-8,-4 l3,-8 l-9,-2" fill="none" stroke="#A2503B" stroke-width="1.4"/>
+<path d="M132,388 Q186,450 130,498" fill="none" stroke="#2F2A24" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="168" y="462" font-size="4.5" fill="#6E6459">弦松了，箭射不出去</text>
+<text x="104" y="442" font-size="4.2" fill="#A2503B">断在这里</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">一张弓最强之时，即其最危之时</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">弓的用处全在「能回」：弯是力存在库里，回才是力放出去。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">断了的弓，力气一分不少，只是再也回不去了。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">强不是力大，是离断点近。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">故坚强者死之徒，柔弱者生之徒。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">徒者，步行也——两条路，不是一个类。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">故坚强者死之徒，柔弱者生之徒。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">徒者，《说文》曰「步行也」，从辵从土——其字本在走。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、强：一张拉满的弓」</i><b>一张弓</b>读图一句：故坚强者死之徒，柔弱者生之徒。</figcaption>
+</figure>
+<h2 id="七徒与折不是分类是方向不是弯是断">七、徒与折：不是分类，是方向；不是弯，是断</h2>
+<p>「故坚强者死之徒，柔弱者生之徒。」</p>
+<p><strong>「徒」，《说文》「徒，步行也。从辵，土声。」</strong></p>
+<p><strong>「徒」的本义是「走路」——徒步、徒行。</strong></p>
+<p><strong>引申为「同类」「党徒」，而在先秦，「徒」常带「空手、白身」的意味：徒手、徒搏、徒歌。</strong></p>
+<p><strong>所以「死之徒」三个字，若按本义读，不是「死亡这一类」。</strong></p>
+<p><strong>是</strong> 往死里去的那一伙走路的<strong>。</strong></p>
+<p><strong>「徒」这个字，从「辵」（走）从「土」——它本身就在走。</strong></p>
+<p><strong>所以这一句不是分类，是</strong> 走向<strong>。</strong></p>
+<p><strong>没有「坚强的人」和「柔弱的人」两类。</strong></p>
+<p><strong>只有「往死里走」和「往生里走」两个方向。</strong></p>
+<p><strong>而「方向」这个词，在《老子》里有一个专门的说法：第四十章「反者道之动」。</strong></p>
+<p><strong>道在动，人也在动。人不能「是」什么，人只能「往」哪儿。</strong></p>
+<p><strong>这一层与用户原稿的「类、属」并不冲突：</strong></p>
+<p><strong>「徒」训「类」，是后起的引申；而它的字根在「走」。</strong></p>
+<p><strong>引申义说「你属于哪一类」，字根说「你在往哪儿走」。</strong></p>
+<p><strong>两读并存，我更愿意取后者——因为它和全书的「动」接得上。</strong></p>
+<p>再看「折」。</p>
+<p><strong>「折」，《说文》「折，断也。从斤断艸。」</strong></p>
+<p><strong>「斤」是斧头，「艸」是草。</strong></p>
+<p><strong>「折」的构形，是</strong> 一把斧头落在草上<strong>。</strong></p>
+<p><strong>所以「木强则折」，画面不是「弯过头了」，是「被断」。</strong></p>
+<p><strong>柔的木头被弯——弯了还能回；</strong><br />
+<strong>强的木头被断——断了接不上。</strong></p>
+<p><strong>一个字，把本章的核心说完了：</strong></p>
+<p><strong>柔的失败方式是「变形」，强的失败方式是「断」。</strong></p>
+<p><strong>变形可逆，断不可逆。</strong></p>
+<p><strong>而「木强则折」还与上一句「兵强则灭」对仗：</strong></p>
+<p><strong>兵的失败是「灭」（整个没了），木的失败是「折」（从中断了）。</strong></p>
+<p><strong>两种失败，都不可逆。</strong></p>
+<p>一句分辨：徒是走路的方向，折是斧断草——一个是往哪儿，一个是怎么完。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="76" data-stem="ch76c-yi-ba-fu">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="折是从斤断艸：斧落下来，草弯，木断" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 六 章 · 折</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一把斧</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以兵强则灭，木强则折。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">折，《说文》「断也，从斤断艸」——这个字画的就是斧落于草。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">帛书作「兵强则不勝」：至强之兵，是一支不能输的兵。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、字：从斤断艸</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="294" x2="330" y2="294" stroke="#2F2A24" stroke-width="1"/>
+<path d="M74,294 q-3,-30 2,-46" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M76,248 q6,-4 10,-2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M90,294 q-3,-30 2,-46" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M92,248 q6,-4 10,-2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M106,294 q-3,-30 2,-46" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M108,248 q6,-4 10,-2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M122,294 q-3,-30 2,-46" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M124,248 q6,-4 10,-2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M112,278 q10,-4 18,-10" fill="none" stroke="#B9A98F" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="150" y="286" font-size="4.2" fill="#6E6459">断落的草尖</text>
+<path d="M112,234 L174,236 L180,248 L118,250 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<line x1="118" y1="250" x2="180" y2="248" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="174" y1="236" x2="240" y2="186" stroke="#2F2A24" stroke-width="2"/>
+<text x="196" y="262" font-size="4.5" fill="#A2503B">斤：斧</text>
+<text x="88" y="308" font-size="4.5" fill="#6E6459">艸：草</text>
+<text x="190" y="328" font-size="4.6" fill="#4A5C55" text-anchor="middle">折：斧落下来，断了的那一丛草</text>
+<text x="24" y="352" font-size="4.8" fill="#4A5C55">二、同一个力，落在草上／落在木上</text>
+<rect x="26" y="364" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="500" x2="330" y2="500" stroke="#2F2A24" stroke-width="1"/>
+<path d="M40,434 q26,-8 52,0" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<polygon points="96,434 84,429 84,439" fill="#4A5C55"/>
+<path d="M108,500 Q116,468 142,450" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M120,500 Q128,468 154,450" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M132,500 Q140,468 166,450" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M144,500 Q152,468 178,450" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<text x="132" y="430" font-size="4.5" fill="#4A5C55" text-anchor="middle">草弯了，没断</text>
+<rect x="228" y="470" width="52" height="30" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<rect x="290" y="474" width="40" height="26" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M282,470 l8,8 l-8,8 l8,8" fill="none" stroke="#A2503B" stroke-width="1.3"/>
+<text x="282" y="456" font-size="4.5" fill="#A2503B" text-anchor="middle">木断了</text>
+<text x="190" y="532" font-size="4.6" fill="#4A5C55" text-anchor="middle">柔者见弯，强者见断：弯可复，断不可复</text>
+<text x="24" y="556" font-size="4.8" fill="#2F2A24">柔的失败是变形——弯了还能直回来；强的失败是断——断口没有第二种可能。</text>
+<text x="24" y="572" font-size="4.8" fill="#2F2A24">至强之兵，是不能输的兵：一不能赢，则全输——非败于人也，无第二途也。</text>
+<text x="24" y="590" font-size="5.0" fill="#4A5C55">故强大处下，柔弱处上。</text>
+<line x1="24" y1="608" x2="338" y2="608" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="616" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="631" font-size="5.2" fill="#2F2A24" text-anchor="middle">是以兵强则灭，木强则折。</text>
+<text x="190" y="644" font-size="4.7" fill="#4A5C55" text-anchor="middle">强者见断，柔者见弯。</text>
+<line x1="20" y1="672" x2="360" y2="672" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="686" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="702" font-size="8.4" fill="#2F2A24">是以兵强则灭，木强则折。</text>
+<text x="20" y="718" font-size="8.4" fill="#2F2A24">折者，《说文》曰「断也，从斤断艸」——斧落于草。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、徒与折：不是分类，是方向；不是弯，是断」</i><b>一把斧</b>读图一句：是以兵强则灭，木强则折。</figcaption>
+</figure>
+<h2 id="八处这个字是停下来">八、处：这个字是「停下来」</h2>
+<p>「强大处下，柔弱处上。」</p>
+<p><strong>「处」，《说文》「处，止也。得几而止。」</strong></p>
+<p><strong>——「处」是「停」，是「人靠着几案停下来」。</strong></p>
+<p><strong>所以「强大处下」，不是「强大地位低」，是</strong> 强大最后停在下边<strong>。</strong></p>
+<p><strong>这一层正好接上用户原稿的判断：「并非指柔弱在空间位次上高高在上，而是天道取舍的次序与权衡。」</strong></p>
+<p><strong>若按字形补一句：「处」本义是「止」，是落点。</strong></p>
+<p><strong>所以这句话不是评价，是</strong> 预言落点<strong>。</strong></p>
+<p><strong>弓拉满的，最后落在断的那一边；枝条弯着的，最后还立着。</strong></p>
+<p><strong>这不是「柔比刚高级」，这是「柔比刚久」。</strong></p>
+<p><strong>「久」这个字，本章没有出现，但它是全章的时间轴。</strong></p>
+<p><strong>而《老子》全书讲「久」讲得最多：第七章「天长地久」，第十章「能无离乎」，第五十五章「含德之厚」。</strong></p>
+<p><strong>久的标准，从来不是「强」，是「不断」。</strong></p>
+<p><strong>而「不断」的办法，只有一个：留出能弯的余地。</strong></p>
+<p>一句分辨：处是停下来——不是地位，是停的地方。</p>
+<hr />
+<h2 id="九专题对位本章与第八二十五四十五十五七十三七十五七十八八十一章的八条接线">九、专题对位：本章与第八、二十五、四十、五十五、七十三、七十五、七十八、八十一章的八条接线</h2>
+<p><strong>一、与第八章：上善若水。</strong></p>
+<p>水是天下最柔的，也是攻坚最强的。<strong>柔不是不能攻，是不硬攻。</strong></p>
+<p><strong>二、与第二十五章：有物混成。</strong></p>
+<p>「强」是人为的拉；「混成」是不拉。</p>
+<p><strong>三、与第四十章：反者道之动。</strong></p>
+<p>往死里走的路，起点是最强。<strong>「反」就是这一条曲线。</strong></p>
+<p><strong>四、与第五十五章：含德之厚。</strong></p>
+<p>赤子「骨弱筋柔而握固」——<strong>最柔的手，握得最紧。</strong></p>
+<p><strong>五、与第七十三章：勇于敢则杀。</strong></p>
+<p>勇于敢，是弓拉满；勇于不敢，是弦不拉。</p>
+<p><strong>六、与第七十五章：求生之厚。</strong></p>
+<p>厚养，是给形体加硬。<strong>「求生之厚」的反面，就是本章的「柔」。</strong></p>
+<p><strong>七、与第七十八章：天下莫柔弱于水。</strong></p>
+<p>那一章说「柔之胜刚，弱之胜强」——<strong>本章是它的物证。</strong></p>
+<p><strong>八、与第八十一章：为而不争。</strong></p>
+<p>不争，是不拉那张弓。</p>
+<hr />
+<h2 id="十模型对位一根枝条一张弓一把斧">十、模型对位：一根枝条、一张弓、一把斧</h2>
+<p><strong>第一，一根枝条。</strong> 柔是可曲可直。<strong>弯了能回。</strong></p>
+<p><strong>第二，一张弓。</strong> 强是弓有力。<strong>拉满就接近断点。</strong></p>
+<p><strong>第三，一把斧。</strong> 折是从斤断艸。<strong>强的失败是断，不是弯。</strong></p>
+<p><strong>三样合起来，是一件事：</strong></p>
+<p><strong>枝条被风弯，风过了它回来；弓被拉满，满到极处只有两条路：回弹或崩断；而一旦崩断，落下来的就是那把斧。</strong></p>
+<p>一句分辨：枝、弓、斧——柔的失败是变形，强的失败是断。</p>
+<hr />
+<h2 id="十一与第一至七十五章的闭环">十一、与第一至七十五章的闭环</h2>
+<p>一：观妙——妙在「还能回」的那个余地。</p>
+<p>二：不尚贤——不尚，是不表彰那个「满」。</p>
+<p>三：不贵难得之货——不贵，是不标价。</p>
+<p>四：道冲——冲是虚，虚才容得下弯。</p>
+<p>五：天地不仁——天不偏爱硬的东西。</p>
+<p>六：谷神不死——谷是空处，空处不死。</p>
+<p>七：天长地久——久的标准是「不断」。</p>
+<p>八：上善若水——水至柔而攻坚最强。</p>
+<p>九：持而盈之——盈是满，满是断的前一步。</p>
+<p>十：载营魄抱一——抱一，是不让力分到两头。</p>
+<p>十一：虚位——虚位，就是可弯的余地。</p>
+<p>十二：五色令人目盲——看见硬的好处，就看不见断的风险。</p>
+<p>十三：宠辱若惊——惊，是弦绷着。</p>
+<p>十四：夷希微——那条「极限」的线，看不见。</p>
+<p>十五：深不可识——不可识，所以不敢拉满。</p>
+<p>十六：致虚守静——静，是弦松下来。</p>
+<p>十七：太上不知有之——最好的在上者，不让人看见他拉弓。</p>
+<p>十八：大道废有仁义——开始表彰「刚」，说明刚已经少了。</p>
+<p>十九：绝圣弃智——弃的是「我要更强」的算计。</p>
+<p>二十：绝学无忧——不学怎么拉满。</p>
+<p>二十一：孔德之容——德的样子是「唯道是从」，不是「唯力是从」。</p>
+<p>二十二：曲则全——<strong>这一章与本章最近：曲，正是柔。</strong></p>
+<p>二十三：希言自然——少说，是不把弦绷在嘴上。</p>
+<p>二十四：企者不立——踮脚，是把自己拉成一条直线。</p>
+<p>二十五：有物混成——混成，是不拉。</p>
+<p>二十六：重为轻根——重是根；「强」是轻。</p>
+<p>二十七：善行无辙迹——不留痕，因为不硬撞。</p>
+<p>二十八：知其雄守其雌——知雄守雌，就是知满而守弯。</p>
+<p>二十九：天下神器——不可执；执就是拉满。</p>
+<p>三十：物壮则老——<strong>壮就是满。这一句与本章是同一句的两面。</strong></p>
+<p>三十一：兵者不祥——兵不祥，因为它必须拉满。</p>
+<p>三十二：知止——知止，是知道停在哪儿。</p>
+<p>三十三：自知者明——明，是看见自己在拉。</p>
+<p>三十四：弗为主——不为主，是不做那个拉弓的人。</p>
+<p>三十五：执大象——执那道刻线，不执弓。</p>
+<p>三十六：微明——明在微处，断也在微处。</p>
+<p>三十七：守无为——无为，是不再加那一分力。</p>
+<p>三十八：上德不德——不以为自己有德，就不必证明自己强。</p>
+<p>三十九：昔之得一者——一，是那张弓的两头同源。</p>
+<p>四十：反者道之动——反，是最强之后的那条曲线。</p>
+<p>四十一：大器免成——免成，是不必成那个「满」的形。</p>
+<p>四十二：冲气以为和——冲是虚，和是两头相称。</p>
+<p>四十三：至柔驰骋——至柔能入无间，因为不硬。</p>
+<p>四十四：知足知止——知足，是不再拉。</p>
+<p>四十五：大成若缺——留着缺，就是留着弯。</p>
+<p>四十六：知足之足——足，是弦刚好够。</p>
+<p>四十七：不见而明——不见，才看得见自己的手在拉。</p>
+<p>四十八：为道日损——损，是把那一分力减掉。</p>
+<p>四十九：无常心——不以自己的「强」为心。</p>
+<p>五十：善摄生——善摄生的人，不把命拉满。</p>
+<p>五十一：玄德——生而不有，是连「生」都不攥紧。</p>
+<p>五十二：知子守母——守母，是守那个能回的余地。</p>
+<p>五十三：盗夸——盗夸的人，弓一直拉满。</p>
+<p>五十四：善建不拔——建在柔处，拔不动。</p>
+<p>五十五：含德之厚——骨弱筋柔而握固：最柔最紧。</p>
+<p>五十六：玄同——挫锐解纷，是把尖磨圆。</p>
+<p>五十七：以正治国——正是那道线；「强」是越线。</p>
+<p>五十八：闷闷——闷闷的政，弦是松的。</p>
+<p>五十九：啬——啬，是少拉。</p>
+<p>六十：两不相伤——不拉满，就不伤。</p>
+<p>六十一：大者宜为下——下，是把弓放下。</p>
+<p>六十二：万物之奥——奥是最低那个角。</p>
+<p>六十三：图难于易——断，起于那一分力。</p>
+<p>六十四：辅而不塑——辅是托，不是拉。</p>
+<p>六十五：不打光——不照人，就是不把人绷紧。</p>
+<p>六十六：善下之——下，是不往上拉。</p>
+<p>六十七：三宝——慈是柔，儉是少拉，不敢先是弦不先动。</p>
+<p>六十八：不武——戈在手，脚不动。</p>
+<p>六十九：为客——为客，是不先拉弓。</p>
+<p>七十：怀玉——被褐，是把弓藏在衣里。</p>
+<p>七十一：病病——知道自己拉满了，是第一步。</p>
+<p>七十二：不厌——不厌其所生，是不把人绷紧。</p>
+<p>七十三：天网——疏而不失：网眼松，网线紧。</p>
+<p>七十四：司杀——代斫的手，是被拉满的那只手。</p>
+<p>七十五：食税——厚的反面，就是本章的柔。</p>
+<hr />
+<h2 id="十二儒道校准-11">十二、儒道校准</h2>
+<p>这一章，孟子有一句话可以对读，而且是反着来的。</p>
+<p><strong>《孟子·公孙丑上》：</strong></p>
+<p><strong>「以力假仁者霸，霸必有大国；以德行仁者王，王不待大。」</strong></p>
+<p><strong>「以力服人者，非心服也，力不赡也；以德服人者，中心悦而诚服也。」</strong></p>
+<p><strong>「力不赡也」——「赡」是「足」。孟子说：靠力服人，人心不服，因为力不够。</strong></p>
+<p><strong>注意，孟子判「力」的理由是</strong> 不够<strong>。</strong></p>
+<p><strong>而老子判「力」的理由，是</strong> 太过<strong>。</strong></p>
+<p><strong>孟子说：力服不了心，因为力总有用尽的时候。</strong><br />
+<strong>老子说：力本身会断，因为力拉满就接近断点。</strong></p>
+<p><strong>一个说「不够」，一个说「太过」。</strong></p>
+<p><strong>而两个人反对的是同一件事：以力服人。</strong></p>
+<p><strong>这就是儒道在这一章的分野：</strong></p>
+<p><strong>儒家算的是「人心」——力不够，所以不服；</strong><br />
+<strong>老子算的是「结构」——力太满，所以不能久。</strong></p>
+<p><strong>一个从「服不服」看，一个从「断不断」看。</strong></p>
+<p><strong>再看《论语·季氏》：</strong></p>
+<p><strong>「远人不服，则修文德以来之。既来之，则安之。」</strong></p>
+<p><strong>——不服，就修文德，不修兵甲。</strong></p>
+<p><strong>这句话的路子，与孟子同：不服是「德不够」，不是「力不够」。</strong></p>
+<p><strong>而老子连「德」都不修。他说的是：你把弓放下。</strong></p>
+<p><strong>这里要挡一手：</strong> 老子不是不要力量。</p>
+<p><strong>第五十五章说赤子「骨弱筋柔而握固」——最柔的手，握得最紧。</strong></p>
+<p><strong>第七十八章说「天下莫柔弱于水，而攻坚强者莫之能胜」。</strong></p>
+<p><strong>老子全书讲的柔，都是</strong> 能以柔用刚<strong>，不是「没有刚」。</strong></p>
+<p><strong>一张没拉过的弓，射不出箭；老子说的是「不要把弓一直拉满」。</strong></p>
+<p><strong>再挡一手：</strong> 「强大处下，柔弱处上」也不是「示弱术」。</p>
+<p><strong>示弱术是把「弱」当手段，目的是「上」；</strong></p>
+<p><strong>而老子说的是「处」——「处」是「停」。</strong></p>
+<p><strong>你停在哪里，是因为你是什么。</strong></p>
+<p><strong>不是「装弱能赢」，是「弱的那种活法，最后还站着」。</strong></p>
+<p><strong>最后一条要挡：</strong> 本章不是「懦弱哲学」。</p>
+<p><strong>「柔」是可曲可直——它有两向。</strong></p>
+<p><strong>一个只能弯不能直的，不是柔，是软。</strong></p>
+<p><strong>老子要的是「能弯也能直」，不是「只会弯」。</strong></p>
+<p>一句分辨：孟子说力不够，老子说力太满；一个算人心，一个算结构。</p>
+<hr />
+<h2 id="十三避坑要点-11">十三、避坑要点</h2>
+<p><strong>一、把「柔弱」读成「软弱」。</strong></p>
+<p>柔是「木曲直也」——能弯也能直。<strong>只会弯的，是软，不是柔。</strong></p>
+<p><strong>二、把「坚强」读成「意志坚强」。</strong></p>
+<p>坚是土硬，强是弓满。<strong>两个字说的都是「形质状态」，不是「品格」。</strong></p>
+<p><strong>三、把「徒」读成「类别」。</strong></p>
+<p>徒本义是「步行」，字根在「走」。<strong>是方向，不是标签。</strong></p>
+<p><strong>四、把「柔脆」当成纯粹的褒义。</strong></p>
+<p>脆就是易断。<strong>老子知道——但易断的能再发，硬的不能。</strong></p>
+<p><strong>五、把「兵强则灭」读成「不要军队」。</strong></p>
+<p>老子反对的是「一直拉满」，不是「有弓」。</p>
+<p><strong>六、把「强大处下」读成「地位低」。</strong></p>
+<p>「处」是「止」，是落点。<strong>这是预言，不是评价。</strong></p>
+<p><strong>七、把本章读成「懦弱哲学」。</strong></p>
+<p>柔有两向。<strong>本章要的是「可逆」，不是「无力」。</strong></p>
+<p><strong>八、忽略帛书「兵强则不胜」。</strong></p>
+<p>「灭」是结果，「不胜」是结构。<strong>最强的兵，棋盘上没有「输」这一格。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+柔不是软，是可曲可直。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+折，能弯的时候不弯，就是在准备断。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+兵强则灭，木强则折，硬的地方先裂。</p>
+</blockquote>
+<h2 id="本章结语-1">本章结语</h2>
+<p><strong>这一章有四个字，都是木工与弓匠的语汇。</strong></p>
+<p><strong>「柔」，《说文》「木曲直也」——段玉裁说：「凡木曲者可直，直者可曲，曰柔。」</strong></p>
+<p><strong>所以柔不是软，是</strong> 可逆<strong>。</strong></p>
+<p><strong>「弱」，《说文》「桡也」——曲着的木。</strong></p>
+<p><strong>望文生义常把「柔弱」解作「无力」，而它的字根是「一根弯着的枝条」：它弯着，因为它还能直。</strong></p>
+<p><strong>「坚」，《说文》「坚，刚也。从土」——土硬。</strong></p>
+<p><strong>「强」，《说文》「强，弓有力也。从弓」——拉满的弓。</strong></p>
+<p><strong>一个硬，一个紧。硬的东西会裂，紧的东西会断。</strong></p>
+<p><strong>而「强」这个字最值得停：弓的力量全在「拉」，拉得越满，越接近断点。</strong></p>
+<p><strong>一张弓最强的时刻，是它最危险的一刻。</strong></p>
+<p><strong>第五句「木强则折」，那个「折」字给了最后一刀：</strong></p>
+<p><strong>《说文》「折，断也。从斤断艸」——斧头落在草上。</strong></p>
+<p><strong>所以强的木头不是被弯，是被断。</strong></p>
+<p><strong>柔的失败是变形，强的失败是断；变形可逆，断不可逆。</strong></p>
+<p><strong>而「柔脆」那个「脆」字，老子没有回避：脆就是「小而易断」。</strong></p>
+<p><strong>生的状态是易断的——但断了还能再发。</strong></p>
+<p><strong>死的状态是硬的——硬了就定型。</strong></p>
+<p><strong>所以「生之徒」的判据，不是「不断」，是「断了能再长」。</strong></p>
+<p><strong>而「徒」这个字，本义是「步行」。</strong></p>
+<p><strong>所以「死之徒」「生之徒」不是两类人，是两个方向。</strong></p>
+<p><strong>没有「坚强的人」，只有往死里走的；没有「柔弱的人」，只有往生里走的。</strong></p>
+<p><strong>最后一句「强大处下，柔弱处上」，「处」是「止」，是停下来的地方。</strong></p>
+<p><strong>这不是评价，是预言：弓拉满的，最后停在断的那一边；枝条弯着的，最后还立着。</strong></p>
+<p><strong>而帛书作「兵强则不胜」，不作「灭」。</strong></p>
+<p><strong>「不胜」更准：最强的兵，是「不能输」的兵；而「不能输」的兵，一旦不能赢，就全盘皆输。</strong></p>
+<p><strong>不是它被打败了，是它没有第二条路。</strong></p>
+<p><strong>一格都没有的棋盘，只能掀。</strong></p>
+<hr />
+<h2 id="本章金句-75">本章金句</h2>
+<p align="center">
+人之生也柔弱，其死也坚强。
+</p>
+<p align="center">
+柔者，《说文》曰「木曲直也」——曲者可直，直者可曲。
+</p>
+<p align="center">
+故柔非软也，可逆也；弱非无力也，桡也，曲而能直也。
+</p>
+<p align="center">
+坚强则异：坚者土之刚，硬而不动；强者弓有力，满而将断。
+</p>
+<p align="center">
+一张弓最强之时，即其最危之时。
+</p>
+<p align="center">
+草木之生也柔脆，其死也枯槁。
+</p>
+<p align="center">
+脆者，《说文》曰「小而易断也」——老子未尝讳之。
+</p>
+<p align="center">
+生者易断，然而断而能再发；死者已硬，硬则定型而不复生。
+</p>
+<p align="center">
+故生之徒者，非以不断为断，以能再长为断。
+</p>
+<p align="center">
+故坚强者死之徒，柔弱者生之徒。
+</p>
+<p align="center">
+徒者，《说文》曰「步行也」，从辵从土——其字本在走。
+</p>
+<p align="center">
+故非二类之人，乃两向之路：一向死，一向生。
+</p>
+<p align="center">
+是以兵强则灭，木强则折。
+</p>
+<p align="center">
+帛书作「兵强则不勝」——「灭」者其果，「不胜」者其构。
+</p>
+<p align="center">
+至强之兵，乃不能输之兵；不能输者，一不能赢，则全输。
+</p>
+<p align="center">
+非败于人也，无第二途也。
+</p>
+<p align="center">
+折者，《说文》曰「断也，从斤断艸」——斧落于草。
+</p>
+<p align="center">
+柔者见弯，强者见断；弯可复，断不可复。
+</p>
+<p align="center">
+强大处下，柔弱处上。
+</p>
+<p align="center">
+处者，《说文》曰「止也，得几而止」——乃是落点。
+</p>
+<p align="center">
+非品第之高下，乃终局之所止：
+</p>
+<p align="center">
+满者止于断之一边，弯者犹立于原处。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>柔不是软，是可曲可直。</td></tr>
+<tr class="even"><td>行</td><td>该弯的时候，弯一次。</td></tr>
+<tr class="odd"><td>归</td><td>最硬的那一处，先裂。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-75">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>前面数章，依次警戒威压、擅杀、重敛、妄为，核心都在戒除向外逞强的“勇于敢”。本章不再从政事刑杀立论，而是取象于生命本身，直接由天地万物的本相取证：生机存续的本然样态，是柔弱、柔韧、可屈伸；一旦形体、心念固化紧绷、一味刚强，便是生机闭塞、走向衰亡的征兆。</p>
+<p>世俗认知，恒以刚强坚挺为强、为依靠，以柔弱为弱小、不足。老子再次翻转视角，正是六十五章所言“与物反矣”：世人追逐的刚强，往往是生机被封固之后形成的硬壳；而柔弱不是软弱无力、被动屈服，它内在容纳虚空、气机流通，拥有随顺应变的余地，这才是生机得以长久维系的状态。</p>
+<p>本章是则天观察的典范：不凭人情好恶定高下，直接观察万物生灭节律。七十三章区分勇于敢、勇于不敢，本章以物象印证：勇于敢，就是向外撑持、自我固化的刚强之态；勇于不敢，正是这份不硬抗、不固持的柔弱顺随。</p>
+<p>同时可归入附录「X而不Y」范式：刚而不强。保有立身的骨格本心，却不向外逞强硬抗。</p>
+<p>一句话终极总纲：</p>
+<p>人活着的时候，躯体筋脉柔和柔韧；待到生命消散，身躯便僵硬固结。</p>
+<p>草木生机充盈之时，枝干花叶柔嫩脆润；生机耗尽枯死之后，枝干就干枯硬槁。</p>
+<p>所以，凡趋向坚硬固结、逞强自持的，属于走向衰亡一类；持守柔和柔韧、气机流通的，属于保有生机一类。</p>
+<p>因此军队一味恃强征伐、穷兵黩武，便容易招致覆灭；树木主干强直坚硬、缺少柔韧，便容易摧折断裂。</p>
+<p>在天道的权衡之中，刚强强大之势居于劣势下位；柔和柔弱、顺物而变，居于优势上位。</p>
+<p>时代语境：春秋之世，列国争相扩军备战，迷信兵强力胜，以武力压服邻邦、争夺土地与霸权。君主与将帅普遍把“强大、刚强”当作保全国家、成就功业的依仗。老子从最朴素的生命现象提炼天道节律：强固，是生机收敛、不再流通的征象；一意逞强，是逆生生之天则而行。本章并非否定力量本身，而是警示，不可将“刚强、强力”作为持身、治国、用兵的根本依靠。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>人之生也柔弱，其死也坚强</p>
+<p>柔弱：并非无力，是气血筋脉通达不僵，形体留有虚空回旋的余地，可以随境屈伸、顺应变化。生机能够流转，方能呈现柔态。</p>
+<p>坚强：这里的坚、强，是硬化、固结，形体失去舒展、回旋的空间。生机消散，流转之路断绝，形质就此固化变硬。</p>
+<p>生死对照，是最直观的标本：生机在，则虚柔可变；生机尽，则形质僵固。呼应第十一章“无之以为用”，正是这份虚空回旋，让生机的功用得以持续发挥。</p>
+<p>草木之生也柔脆，其死也枯槁</p>
+<p>柔脆：新生枝条柔嫩，看似脆弱，实则内含生发之力，遇风可俯仰弯曲，不容易直接折断。柔之中，藏着生生不息的势能。</p>
+<p>枯槁：生机断绝，津液耗散，木质干硬板结，失去弹性，外力稍加便断裂。</p>
+<p>万物同此一理：生机的前提是流通虚柔；一旦紧实固化，生机的通路便自行闭塞。</p>
+<p>故坚强者死之徒，柔弱者生之徒</p>
+<p>徒：类、属，同一品类。</p>
+<p>这一句是本章核心断语。世人好恶颠倒，喜刚强、厌柔弱；天道尺度全然相反：刚强固化，属于趋向衰亡的品类；柔和善顺，才是长久保生的根基。</p>
+<p>对照七十三章义理：勇于敢，即是心念、态势上的“坚强”，向外硬冲硬抗；勇于不敢，就是柔弱知止，顺时而不逆势硬抗。</p>
+<p>是以兵强则灭，木强则折</p>
+<p>兵强：军队恃武逞强、好战喜伐，依靠兵力优势压服对方，是向外执有的强力扩张，属于典型的勇于敢。</p>
+<p>木强：树木主干强直、缺少柔韧，大风震荡之时，最容易从中拦腰折断。</p>
+<p>兵之强、木之强，都是主动把自身推向固结闭塞的状态。力量越是向外彰显、紧绷对抗，毁坏的契机就越临近。承接七十四戒擅杀、七十五戒厚取妄为：一切向外逞刚逞强，本质都是生机的透支。</p>
+<p>强大处下，柔弱处上</p>
+<p>并非指柔弱在空间位次上高高在上，而是天道取舍的次序与权衡：刚强强大这种态势，居于劣势、下位；柔弱顺变、不固持对抗，居于优势、上位。</p>
+<p>这不是教人刻意示弱、故作软弱，而是行道者的取舍准则：不主动造作刚强对峙之态，不依靠强力支配、征服外物，守柔、守虚，顺随生机本有的节律。</p>
+<p><strong>全书81章体系联动锚点</strong></p>
+<p>第一章：有无相生。坚强，是形质凝固之“有”；柔弱，内含流通虚空之“无”。</p>
+<p>第十一章：无之以为用。柔弱之中留有屈伸回旋的虚空余地，方能承载持续的生机功用。</p>
+<p>六十五章：与物反矣。世人尚刚强、尚力胜；道者贵柔弱、贵顺随。</p>
+<p>七十三章：勇于敢则杀。兵强，即是典型的勇于敢；柔弱知止，同于勇于不敢。</p>
+<p>七十五章：求生之厚。刻意厚养、强化自身形质，本质也是追逐“坚强”，反而耗损生机。</p>
+<p>七十七章：高者抑之，下者举之。天道抑强扶柔，和本章“强大处下，柔弱处上”一脉贯通。</p>
+<p>八十一章：为而不争。柔弱顺物，不逞强力相争，正是不争之心的根基。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章取象于人身、草木生灭，揭示一条恒定的天则：生机的内核，在于流通、柔韧、保有回旋的虚空；一旦心念、形体固化紧绷，向外逞强对抗，生机便走向闭塞枯竭。</p>
+<p>世人向往刚强、推崇强力，以为强大可以护持自身、征服外物。老子则天观照所见恰恰相反：刚强是衰亡的征兆，柔弱才是保生的常态。</p>
+<p>落到修身、治国、用兵之中：穷兵黩武、一味强硬压制，都是执着于“坚强”，属于勇于敢，极易快速折损；守柔知止，顺物之变，不强行逆势对抗，才契合生生不息的大道。</p>
+<p>守柔，不等于懦弱退让。它的真义，是不逞刚强之妄，不执着于对抗征服，给生机留足舒展、回旋的虚空余地，顺承天则而自化。</p>
+<p>继续推进融合</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第二节。「兵强则不勝」通行作「兵强则灭」；「木强则恆」通行作「木强则折」，一说「恆」读为「亘」即断；「居下」「居上」通行作「处下」「处上」；帛书「萬物草木」多「萬物」二字。<br />
+〔三〕字书：《说文解字》「柔，木曲直也」「弱，桡也」「脆，小而易断也」「坚，刚也」「强，弓有力也」「折，断也，从斤断艸」「处，止也，得几而止」「徒，步行也」，并段玉裁《说文解字注》「凡木曲者可直，直者可曲曰柔」，见第三至第八节。<br />
+〔四〕史证：《左传·哀公十三年》黄池之会「吴公先歃，晋侯亚之」；哀公二十二年越灭吴，夫差自杀。见第二节。<br />
+〔五〕儒道对读：《孟子·公孙丑上》「以力服人者，非心服也，力不赡也」、《论语·季氏》「远人不服，则修文德以来之」。见第十二节。<br />
+〔六〕今语辨：《老子》第五十五章「骨弱筋柔而握固」、第七十八章「天下莫柔弱于水，而攻坚强者莫之能胜」，皆言「以柔用刚」，非「无刚」。见第十二节。<br />
+〔七〕内证：参本书第八章（上善若水）、第二十二章（曲则全）、第三十章（物壮则老）、第五十五章（含德之厚）、第七十三章（勇于敢则杀）、第七十八章（柔弱于水）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

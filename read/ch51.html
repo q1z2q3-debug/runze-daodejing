@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第五十一章｜道生之，德畜之</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch50.html" data-next="ch52.html"><h1 id="第五十一章道生之德畜之">第五十一章｜道生之，德畜之</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第十一章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+道生之，德畜之，物形之，势成之。
+</p>
+<p align="center">
+是以万物莫不尊道而贵德。
+</p>
+<p align="center">
+道之尊，德之贵，夫莫之命而常自然。
+</p>
+<p align="center">
+故道生之，德畜之；长之育之，亭之毒之，养之覆之。
+</p>
+<p align="center">
+生而不有，为而不恃，长而不宰，是谓玄德。
+</p>
+<hr />
+<h2 id="本章导读-50">本章导读</h2>
+<p>上一章讲一个人怎么护住自己的命：<strong>别往上堆。</strong></p>
+<p><strong>这一章抬头看：那个生养万物的东西，它是怎么养的？</strong></p>
+<p><strong>答案在两个几乎没人细看的字上：</strong></p>
+<p><strong>「亭」，《说文》「民所安定也」——一个只有顶、没有四壁的小屋子。</strong><br />
+<strong>「毒」，《说文》「厚也」——让草木长厚。</strong></p>
+<p><strong>所以「亭之毒之」不是「让它成熟」，是：给它一个能停一停的顶，然后让它自己长厚。</strong></p>
+<p><strong>而「长而不宰」的「宰」，《说文》「罪人在屋下执事者」——一个在屋底下当差的。</strong></p>
+<p><strong>不宰，就是不钻进那间屋去当那个当差的。</strong></p>
+<hr />
+<h2 id="本章章指-8">本章章指</h2>
+<p>道提供虚妙本源，德承载蓄养生机；依托材质而显有形之相，依托运化之势而得以长成。万物自然尊崇道、珍贵德，不是道和德发号施令，而是本然如此。道生发万物，德蓄养万物，助长、培育、成熟、庇护万物；它生发万物却不占有，有所作为却不自恃功劳，长养万物却不做主宰。这一层不执边界、不做掌控的德性，就是玄德。</p>
+<h2 id="本章原文-50">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+道生之，德畜之，物形之，势成之。是以万物莫不尊道而贵德。道之尊，德之贵，夫莫之命而常自然。故道生之，德畜之；长之育之，亭之毒之，养之覆之。生而不有，为而不恃，长而不宰，是谓玄德。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：道生之而德畜之，物形之而器成之。是以万物尊道而贵德。道之尊、德之贵也，夫莫之爵而恒自然也。道生之、畜之，长之、育之，亭之、毒之，养之、覆之。生而弗有也，为而弗恃也，长而弗宰也，此之谓玄德。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书作「器成之」，通行本作「势成之」；一为器，一为势，两存。「莫之爵」与「莫之命」异文：一谓不封爵，一谓不号令，义皆指向「不加予」。「弗有」「弗恃」「弗宰」，与通行本「不有」「不恃」「不宰」同。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>道生之，德畜之，物形之，势成之——生、畜、形、成，四道工序。</td></tr>
+<tr class="even"><td>用</td><td>亭之毒之：亭是只有顶没有四壁的小屋，毒是《说文》「厚也」——给一个能停一停的顶，让它自己长厚。</td></tr>
+<tr class="odd"><td>落</td><td>生而不有，为而不恃，长而不宰，是谓玄德。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：「宰」是屋下当差的人；不宰，就是不钻进那间屋去当差。</p>
+<h2 id="一位置五十章讲人怎么活本章讲道怎么养">一、位置：五十章讲人怎么活，本章讲道怎么养</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。<br />
+第四十七章：不出于户。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心。<br />
+第五十章：出生入死，戒生生之厚。</p>
+<p><strong>十一章下来，一直在讲「少」：少堆、少要、少看、少说。</strong></p>
+<p><strong>而本章换了一个角度抬头往上：那个「不少」的东西，它是怎么运转的？</strong></p>
+<p><strong>答案是：它养一切，却一件也不拿。</strong></p>
+<p><strong>所以本章是前面十一章的根：之所以要少，是因为源头本来就不多拿。</strong></p>
+<p>一句分辨：<strong>上一章教你别把自己堆厚，本章给你看一个从不堆厚、却养了万物的先例。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一座只有顶的小屋和一个屋下当差的人">二、本章依托的社会背景：一座只有顶的小屋，和一个屋下当差的人</h2>
+<p><strong>一、「亭」这个字，先秦是建筑。</strong></p>
+<p><strong>《说文》「亭，民所安定也」——百姓在这里停一停、安一安的地方。</strong></p>
+<p><strong>汉制「十里一亭」，亭有亭长，掌治安、邮传。这个制度的根，在先秦的边地亭障与邮亭。</strong></p>
+<p><strong>而亭这个建筑有一个特点，一眼就看得见：它只有顶，没有四壁。</strong></p>
+<p><strong>有顶，所以能遮；无壁，所以不拦。</strong></p>
+<p><strong>谁都能进去，谁都不算被关在里面。</strong></p>
+<p><strong>老子用这个字来说「长养」：亭之——给它一个能停的顶。</strong></p>
+<p><strong>这不是巧合。这个字选得太准了：老子要说的是「护而不围」。</strong></p>
+<p><strong>二、「宰」这个字，先秦是一个官职。</strong></p>
+<p><strong>《说文》「宰，罪人在屋下执事者」——屋底下干活的。</strong></p>
+<p><strong>先秦「宰」是家臣之长：一家的家务、仆役、财用，都归他管。</strong><br />
+<strong>《论语》里就有「求也为宰」——冉求去做那个邑的长官。</strong></p>
+<p><strong>所以「宰」的本义里，有一样很具体的东西：他住在你屋里，管你屋里的事。</strong></p>
+<p><strong>「长而不宰」——长养你，却不搬进你屋里来当那个管事的。</strong></p>
+<p><strong>这句话的分量，全在这个「屋下」上：不是不管，是不进屋。</strong></p>
+<p>一句分辨：<strong>亭是有顶无壁的屋子，宰是屋下当差的人；一个给顶，一个进屋——老子的分别是这个分别。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-6">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>生</td>
+<td>引出、发生</td>
+<td>从虚处生出</td>
+</tr>
+<tr class="even">
+<td>畜</td>
+<td>蓄、养</td>
+<td>把生机存住</td>
+</tr>
+<tr class="odd">
+<td>形</td>
+<td>边界显出来</td>
+<td>有了这一件</td>
+</tr>
+<tr class="even">
+<td>势／器</td>
+<td>大势／器</td>
+<td>顺着势长成</td>
+</tr>
+<tr class="odd">
+<td>尊</td>
+<td>高</td>
+<td>不由人封</td>
+</tr>
+<tr class="even">
+<td>贵</td>
+<td>价钱高</td>
+<td>不由人定</td>
+</tr>
+<tr class="odd">
+<td>亭</td>
+<td>「民所安定」</td>
+<td>有顶无壁</td>
+</tr>
+<tr class="even">
+<td>毒</td>
+<td>「厚也」</td>
+<td>让它自己长厚</td>
+</tr>
+<tr class="odd">
+<td>宰</td>
+<td>「屋下执事」</td>
+<td>不进屋管事</td>
+</tr>
+<tr class="even">
+<td>玄德</td>
+<td>两股丝交织</td>
+<td>看不见的深德</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的是「亭」「毒」「宰」三个字。</strong></p>
+<p><strong>一个建筑，一个农事，一个官职——三个字，三种完全不同的领域，指的是同一件事：护着，但不进去。</strong></p>
+<p>一句分辨：<strong>「亭」给顶，「毒」给厚，「宰」不给位；三个字，一个「不进屋」。</strong></p>
+<hr />
+<h2 id="四道生之德畜之一个虚一个存">四、道生之，德畜之：一个虚，一个存</h2>
+<p><strong>「道生之」——道是虚的，它「生」的方式，是不占地方。</strong></p>
+<p><strong>这是全书一贯的：无，名天地之始。它不是先有一个东西，然后造出万物；它是那个「能容」的场。</strong></p>
+<p><strong>「德畜之」——德是把这份生机存住。</strong></p>
+<p><strong>「畜」，蓄也：像存粮一样，一点点攒起来，留在那里。</strong></p>
+<p><strong>一个生，一个存：道给的是「有这回事」，德给的是「这事能留住」。</strong></p>
+<p><strong>所以道与德不是两位，是一条链上的两段：一虚一实，一放一收。</strong></p>
+<p>一句分辨：<strong>道负责「有」，德负责「留住」；一个不占地方，一个专门存。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="51" data-stem="ch51a-si-ceng-lian-tiao">
+<svg viewBox="0 0 380 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="道生、德畜、物形、势成：四层链条，顺序不可颠倒" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="592" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 一 章 · 链</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">四层链条</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">道生之，德畜之，物形之，势成之。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">道不占地方，它「生」的方式是给一个能容的场；德是把这份生机存住。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">物给边界，势给时候——形管你在哪儿，势管你什么时候。</text>
+<text x="24" y="146" font-size="5.2" fill="#A2503B">四层链条，从虚到成</text>
+<line x1="52" y1="186" x2="52" y2="220" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="4 4"/>
+<line x1="52" y1="218" x2="52" y2="238" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="86" y="171" font-size="5.2" fill="#2F2A24">道 生 之</text>
+<text x="86" y="186" font-size="4.8" fill="#6E6459">虚：不占地方，先有「这回事」</text>
+<line x1="52" y1="256" x2="52" y2="290" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="4 4"/>
+<line x1="52" y1="288" x2="52" y2="308" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="86" y="241" font-size="5.2" fill="#2F2A24">德 畜 之</text>
+<text x="86" y="256" font-size="4.8" fill="#6E6459">蓄：像存粮，把生机留住</text>
+<line x1="52" y1="326" x2="52" y2="360" stroke="#E6D8C2" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="86" y="311" font-size="5.2" fill="#2F2A24">物 形 之</text>
+<text x="86" y="326" font-size="4.8" fill="#6E6459">形：落到质料上，有了边界</text>
+<text x="86" y="381" font-size="5.2" fill="#2F2A24">势 成 之</text>
+<text x="86" y="396" font-size="4.8" fill="#6E6459">势：顺着时令风气，才长得成</text>
+<circle cx="52" cy="164" r="15" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="52" y="167" font-size="5.8" fill="#A2503B" text-anchor="middle">道</text>
+<rect x="36" y="222" width="32" height="28" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="36" y1="226" x2="68" y2="226" stroke="#2F2A24" stroke-width="0.5"/>
+<text x="52" y="243" font-size="5.8" fill="#2F2A24" text-anchor="middle">德</text>
+<rect x="36" y="290" width="32" height="32" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="44" y="298" width="16" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M32,390 C44,384 60,376 72,364" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="66" y1="370" x2="74" y2="362" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="24" y="424" font-size="5.2" fill="#2F2A24">世俗习惯反过来：只看见有形之物，看不见它后面的虚源与生机。</text>
+<text x="24" y="440" font-size="5.2" fill="#2F2A24">所以「物形之」不是起点，是第三层；头一层，是一个不占地方的场。</text>
+<text x="24" y="456" font-size="5.2" fill="#4A5C55">四层不能颠倒：先有虚，才有存；先有形，才谈得上顺时。</text>
+<line x1="24" y1="474" x2="338" y2="474" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="482" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="498" font-size="6.0" fill="#2F2A24" text-anchor="middle">道负责「有」，德负责「留住」；</text>
+<text x="190" y="510" font-size="6.0" fill="#4A5C55" text-anchor="middle">一个不占地方，一个专门存。</text>
+<line x1="20" y1="536" x2="360" y2="536" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="550" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="566" font-size="8.4" fill="#2F2A24">道负责「有」，德负责「留住」；一个不占地方，一个专门存。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、道生之，德畜之：一个虚，一个存」</i><b>四层链条</b>读图一句：道负责「有」，德负责「留住」；一个不占地方，一个专门存。</figcaption>
+</figure>
+<h2 id="五物形之势成之成形与长成是两件事">五、物形之，势成之：成形与长成是两件事</h2>
+<p><strong>「物形之」：物，是有质料的那一层。生机落到质料上，就有了边界、有了形状、有了可以被指着说「这一件」的东西。</strong></p>
+<p><strong>「势成之」：形体有了，还要顺着一股大势，才长得成。</strong></p>
+<p><strong>「势」这个字很要紧：它不是「努力」，是「顺着的那股力」。</strong></p>
+<p><strong>农时、水势、风气、时令——这些都不是你能造的，你只能顺。</strong></p>
+<p><strong>所以这一句讲的是两重限制：</strong></p>
+<p><strong>形，是空间上的限制；势，是时间上的限制。</strong></p>
+<p><strong>一件东西要成，得占一个位置，还得等一个时候。</strong></p>
+<p>一句分辨：<strong>形管你在哪儿，势管你什么时候；两样都不是你能决定的。</strong></p>
+<hr />
+<h2 id="六道之尊德之贵夫莫之命而常自然没有人封它">六、道之尊，德之贵，夫莫之命而常自然：没有人封它</h2>
+<p><strong>这一句有个异文很值钱：帛书作「莫之爵」。</strong></p>
+<p><strong>爵，是封爵。周代封爵有公、侯、伯、子、男，一级一级封下去，是天子给的。</strong></p>
+<p><strong>所以「莫之爵」的意思是：没有人给它封过爵位。</strong></p>
+<p><strong>通行本作「莫之命」：没有人给它下过命令。</strong></p>
+<p><strong>两种说法，其实是一件事的两面：</strong></p>
+<p><strong>没有人封它，它自己就在那个位置上；没有人命令它，它自己就那么做。</strong></p>
+<p><strong>而「自然」这两个字，在老子的用法里不是「大自然」，是「自己如此」：</strong></p>
+<p><strong>自，自己；然，这样。</strong></p>
+<p><strong>道之所以尊，不是因为它被谁承认，是因为它本来就那样。</strong></p>
+<p>一句分辨：<strong>「自然」不是风景，是「自己这样」；一个不需要谁来批准的尊，才是真的尊。</strong></p>
+<hr />
+<h2 id="七长之育之让它展开">七、长之育之：让它展开</h2>
+<p><strong>「长之育之」——长，让它长；育，让它养。</strong></p>
+<p><strong>这两个字都是顺着来的动作：你不拉它，你只在旁边把土松一松。</strong></p>
+<p><strong>注意这一句的主语还是道与德，不是人。</strong></p>
+<p><strong>所以在老子的图里，长养从来不是「我把它养大」，是「我让它长」。</strong></p>
+<p><strong>这两句话的差别，就在那个「让」字上：一个手里有它，一个手里没有它。</strong></p>
+<p>一句分辨：<strong>「养大」和「让它长」的差别，不在动作，在手里有没有那一把。</strong></p>
+<hr />
+<h2 id="八亭之毒之一个顶一层厚">八、亭之毒之：一个顶，一层厚</h2>
+<p><strong>这一句是本章最难、也最妙的一句。</strong></p>
+<p><strong>「亭」，《说文》「民所安定也」——有顶无壁的小屋。</strong></p>
+<p><strong>「毒」，《说文》「厚也」——让草木长厚。这个义今天几乎没人记得了，可它是本义。</strong></p>
+<p><strong>所以「亭之毒之」是两件事：</strong></p>
+<p><strong>亭之：给它一个能停一停的顶——遮一遮，不围起来。</strong><br />
+<strong>毒之：让它自己长厚——不是替它长，是给它长厚的条件。</strong></p>
+<p><strong>而这里的「厚」，与第五十章那个「厚」，是同一个字、两种用法：</strong></p>
+<p><strong>第五十章「生生之厚」，是自己动手往上堆；本章「毒」训「厚」，是让它自己长厚。</strong></p>
+<p><strong>一个是人堆，一个是它长。同一个「厚」字，分出了全书最重要的一条界线。</strong></p>
+<p>一句分辨：<strong>「厚」这个字有两种：一种是自己堆的，一种是让它长的；前一种成地，后一种成材。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="51" data-stem="ch51b-yi-jian-wu">
+<svg viewBox="0 0 380 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="亭是有顶无壁的屋子，宰是屋下当差的人：一个给顶，一个进屋" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="592" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 一 章 · 屋</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一间屋</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">亭之毒之……长而不宰。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「亭」，《说文》「民所安定也」——有顶，所以能遮；无壁，所以不拦。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「宰」，屋下执事者——长养你，却不搬进你屋里当那个管事的。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、亭之：给一个能停一停的顶</text>
+<line x1="24" y1="254" x2="356" y2="254" stroke="#2F2A24" stroke-width="1"/>
+<path d="M56,170 L156,142 L256,170" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<line x1="72" y1="167" x2="240" y2="167" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="76" y1="170" x2="76" y2="254" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="236" y1="170" x2="236" y2="254" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="156" cy="214" r="4" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="156" y1="218" x2="156" y2="240" stroke="#4A5C55" stroke-width="0.9"/>
+<line x1="156" y1="240" x2="148" y2="254" stroke="#4A5C55" stroke-width="0.8"/>
+<line x1="156" y1="240" x2="164" y2="254" stroke="#4A5C55" stroke-width="0.8"/>
+<text x="292" y="180" font-size="4.8" fill="#4A5C55">有顶：能遮</text>
+<text x="292" y="194" font-size="4.8" fill="#4A5C55">无壁：不拦</text>
+<text x="292" y="206" font-size="4.6" fill="#6E6459">谁都能进</text>
+<text x="292" y="218" font-size="4.6" fill="#6E6459">谁也不算</text>
+<text x="292" y="228" font-size="4.6" fill="#6E6459">被关在里面</text>
+<text x="24" y="268" font-size="4.8" fill="#4A5C55">毒之：不是替它长，是给它长厚的条件</text>
+<text x="24" y="290" font-size="5.2" fill="#A2503B">二、宰：加了四壁，又搬进一个当差的</text>
+<line x1="24" y1="394" x2="356" y2="394" stroke="#2F2A24" stroke-width="1"/>
+<path d="M56,310 L156,282 L256,310" fill="none" stroke="#2F2A24" stroke-width="1.4"/>
+<rect x="76" y="310" width="160" height="84" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="140" y1="310" x2="140" y2="370" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="140" y1="370" x2="176" y2="370" stroke="#2F2A24" stroke-width="0.6"/>
+<circle cx="196" cy="348" r="3.4" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<line x1="196" y1="352" x2="196" y2="372" stroke="#A2503B" stroke-width="0.9"/>
+<text x="196" y="386" font-size="5.0" fill="#A2503B" text-anchor="middle">宰</text>
+<text x="292" y="334" font-size="4.6" fill="#A2503B">墙一立，里面就</text>
+<text x="292" y="344" font-size="4.6" fill="#A2503B">有了「谁说了算」</text>
+<text x="24" y="408" font-size="4.8" fill="#A2503B">「长养」最自然的下一步，就是搬进去管——这一步要按住的正是它</text>
+<text x="24" y="434" font-size="5.2" fill="#2F2A24">「养大」和「让它长」的差别，不在动作，在手里有没有那一把。</text>
+<text x="24" y="450" font-size="5.2" fill="#2F2A24">三个字，一个「不进屋」：亭给顶，毒给厚，宰不给位。</text>
+<text x="24" y="466" font-size="5.2" fill="#4A5C55">这一章不教人怎么施恩，教人怎么施恩之后，不进那间屋。</text>
+<line x1="24" y1="484" x2="338" y2="484" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="492" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="508" font-size="6.0" fill="#2F2A24" text-anchor="middle">亭是有顶无壁的屋子，宰是屋下当差的人；</text>
+<text x="190" y="520" font-size="6.0" fill="#4A5C55" text-anchor="middle">一个给顶，一个进屋。</text>
+<line x1="20" y1="546" x2="360" y2="546" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="560" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="576" font-size="8.4" fill="#2F2A24">亭是有顶无壁的屋子，宰是屋下当差的人；一个给顶，一个进屋。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、亭之毒之：一个顶，一层厚」</i><b>一间屋</b>读图一句：亭是有顶无壁的屋子，宰是屋下当差的人；一个给顶，一个进屋。</figcaption>
+</figure>
+<h2 id="九养之覆之覆是盖过来">九、养之覆之：覆是盖过来</h2>
+<p><strong>「覆」，《说文》「覆，覂也」——翻过来盖住。</strong></p>
+<p><strong>「养之覆之」：养它，再盖它一下。</strong></p>
+<p><strong>盖，不是压。盖是遮风、是护住，是把天光留在下面。</strong></p>
+<p><strong>而「覆」这个字在第四十一章出现过一次：反者道之动，那个「反」是「覆也」——翻过来。</strong></p>
+<p><strong>同一只手，两个方向：</strong></p>
+<p><strong>第四十一章，那只手把东西翻过来，露出背面；</strong><br />
+<strong>本章，那只手把东西盖过来，护住正面。</strong></p>
+<p><strong>一个翻，一个盖，都是同一只手在动。</strong></p>
+<p>一句分辨：<strong>同一只手，翻是让你看见背面，盖是替你挡住风；用的都是「覆」这个字。</strong></p>
+<hr />
+<h2 id="十生而不有最难的是不有">十、生而不有：最难的是「不有」</h2>
+<p><strong>「生而不有」——让它生出来，却不把它归给自己。</strong></p>
+<p><strong>「有」这个字，在本书的坐标里就是「划一道界」：这一块是我的。</strong></p>
+<p><strong>所以「不有」不是谦虚，是不划那道界。</strong></p>
+<p><strong>而这道界最容易被划在什么地方？划在「我养的」这三个字上。</strong></p>
+<p><strong>一旦有了「我养的」，后面两样就自动跟上来：为而恃，长而宰。</strong></p>
+<p><strong>所以这一句是总开关。它一开，后面两样就关不上。</strong></p>
+<p>一句分辨：<strong>「不有」是总开关：一划「这是我的」，恃与宰就自己跟上来了。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="51" data-stem="ch51c-yi-ben-zhang">
+<svg viewBox="0 0 380 552" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「不有」是总开关：一划「这是我的」，恃与宰就自己跟上来" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="552" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 五 十 一 章 · 账</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一本账</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">生而不有，为而不恃，长而不宰。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">「有」就是划一道界：这一块是我的。而这道界最常划在「我养的」这三个字上。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">恃与宰，是「我养了它」的利息；本金不借，利息不来。</text>
+<text x="24" y="146" font-size="5.2" fill="#4A5C55">一、生而不有：账上不记这一笔</text>
+<rect x="48" y="168" width="92" height="64" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="48" y1="186" x2="140" y2="186" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="48" y1="204" x2="140" y2="204" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="64" y1="168" x2="64" y2="232" stroke="#E6D8C2" stroke-width="0.4"/>
+<text x="168" y="194" font-size="4.8" fill="#6E6459">没有这一笔，就没有利息</text>
+<text x="168" y="210" font-size="4.6" fill="#4A5C55">为而不恃：做了，不靠着它站直</text>
+<text x="168" y="222" font-size="4.6" fill="#4A5C55">长而不宰：养大了，不进去当管事</text>
+<text x="24" y="258" font-size="5.2" fill="#A2503B">二、一划界：记上「我养的」，两笔利息自己来</text>
+<rect x="48" y="288" width="92" height="64" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="48" y1="306" x2="140" y2="306" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="48" y1="324" x2="140" y2="324" stroke="#DCCBB0" stroke-width="0.45"/>
+<line x1="64" y1="288" x2="64" y2="352" stroke="#E6D8C2" stroke-width="0.4"/>
+<text x="70" y="302" font-size="4.6" fill="#A2503B">我养的</text>
+<line x1="142" y1="312" x2="208" y2="294" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="142" y1="328" x2="208" y2="346" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="214" y="288" font-size="4.8" fill="#A2503B">恃：靠着它站直</text>
+<text x="214" y="300" font-size="4.5" fill="#6E6459">说话硬一点，眼神定一点</text>
+<text x="214" y="340" font-size="4.8" fill="#A2503B">宰：搬进它屋里</text>
+<text x="214" y="352" font-size="4.5" fill="#6E6459">养了，就顺手管起来</text>
+<text x="30" y="364" font-size="4.6" fill="#6E6459">这是「好人」的病：坏事的人不恃，好事的人才恃</text>
+<text x="24" y="390" font-size="5.0" fill="#2F2A24">三个「不」是一条递进的线：不有不划界，不恃不靠它站直，不宰不搬进它屋里。</text>
+<text x="24" y="406" font-size="5.0" fill="#2F2A24">玄德不是深：玄是两股丝绞在一起——一根看不出怎么绞的绳，才承得住重。</text>
+<text x="24" y="422" font-size="5.2" fill="#4A5C55">开关一合，后面两样就关不上；这个开关，就在「这是我的」四个字上。</text>
+<line x1="24" y1="440" x2="338" y2="440" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="448" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="464" font-size="6.0" fill="#2F2A24" text-anchor="middle">「不有」是总开关：一划「这是我的」，</text>
+<text x="190" y="476" font-size="6.0" fill="#4A5C55" text-anchor="middle">恃与宰就自己跟上来了。</text>
+<line x1="20" y1="502" x2="360" y2="502" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="516" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="532" font-size="8.4" fill="#2F2A24">「不有」是总开关：一划「这是我的」，恃与宰就自己跟上来了。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、生而不有：最难的是「不有」」</i><b>一本账</b>读图一句：「不有」是总开关：一划「这是我的」，恃与宰就自己跟上来了。</figcaption>
+</figure>
+<h2 id="十一为而不恃长而不宰两样最体面的病">十一、为而不恃，长而不宰：两样最体面的病</h2>
+<p><strong>「为而不恃」：做了，却不靠着这份功劳站着。</strong></p>
+<p><strong>「恃」，依仗。人做了事，就会靠着这件事站直一点：说话硬一点，眼神定一点。</strong></p>
+<p><strong>这一层最难防，因为它是「好人」的病——坏事的人不恃，好事的人才恃。</strong></p>
+<p><strong>「长而不宰」：养大了它，却不进去当那个管事的。</strong></p>
+<p><strong>「宰」，《说文》「罪人在屋下执事者」——屋底下那个当差的。</strong></p>
+<p><strong>养大一个人、养大一件事，最自然的下一步，就是搬进去管。</strong></p>
+<p><strong>所以这三句是一条递进的线：</strong></p>
+<p><strong>不有（不划界）→ 不恃（不靠它站）→ 不宰（不进屋）。</strong></p>
+<p>一句分辨：<strong>恃是靠着它站直，宰是搬进它屋里；两样都是「我养了它」的利息。</strong></p>
+<hr />
+<h2 id="十二玄德两股丝绞在一起">十二、玄德：两股丝绞在一起</h2>
+<p><strong>「玄」，《说文》「黑而有赤色者」；字形是两股丝绞在一起。</strong></p>
+<p><strong>第一章立过这个字：玄，是两股丝交织——分不清哪股是哪股，可它是一根绳。</strong></p>
+<p><strong>所以「玄德」不是「深奥的德」，是：</strong>看不见接头的那根绳<strong>。</strong></p>
+<p><strong>它的德性不在明处：不在谁夸过、不在谁记着、不在账上。</strong></p>
+<p><strong>而它确实在起作用——就像那根绳，你看不见它怎么绞的，可它承着重量。</strong></p>
+<p><strong>这一句是本章的落点，也是全书的落点之一：</strong></p>
+<p><strong>最深的那一层德，是看不见接头的。</strong></p>
+<p>一句分辨：<strong>玄德不是深，是看不出接头；一根看不出怎么绞的绳，才承得住重。</strong></p>
+<hr />
+<h2 id="十三模型对位一个顶一层土一只没握紧的手">十三、模型对位：一个顶、一层土、一只没握紧的手</h2>
+<p><strong>把本章放回坐标，它是三层。</strong></p>
+<p><strong>一、顶那一层。</strong></p>
+<p><strong>「亭」是顶：遮住，不围住。有顶，万物能停；无壁，万物能走。</strong></p>
+<p><strong>二、土那一层。</strong></p>
+<p><strong>「毒」训「厚」：土松了，草木自己长厚。你只松土，不拔苗。</strong></p>
+<p><strong>而第五十章那个「生生之厚」是往自己身上堆土——堆成地，就有死地。</strong></p>
+<p><strong>三、手那一层。</strong></p>
+<p><strong>「生而不有」是那只手：伸出去，扶着，不握紧。</strong></p>
+<p><strong>手一握紧，就成了「有」；一靠它站，就成了「恃」；一搬进屋，就成了「宰」。</strong></p>
+<p>一句分辨：<strong>给它一个顶，替它松松土，然后把手松开；养的全部功夫，就在这三样。</strong></p>
+<hr />
+<h2 id="十四与第二十至五十章的闭环">十四、与第二十至五十章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所为</th>
+<th>其所不为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>生</td>
+<td>不有</td>
+</tr>
+<tr class="even">
+<td>德</td>
+<td>畜</td>
+<td>不恃</td>
+</tr>
+<tr class="odd">
+<td>物</td>
+<td>形</td>
+<td>——</td>
+</tr>
+<tr class="even">
+<td>势</td>
+<td>成</td>
+<td>——</td>
+</tr>
+<tr class="odd">
+<td>玄德</td>
+<td>长之育之，亭之毒之，养之覆之</td>
+<td>不宰</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：少则得，多则惑。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，万物自化。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：不言之教，无为之益。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：知足之足，常足。<br />
+第四十七章：不出于户，撤框。<br />
+第四十八章：为学日益，为道日损。<br />
+第四十九章：圣人无常心，放尺。<br />
+第五十章：出生入死，戒厚。</p>
+<p>本章：<strong>「亭」有顶无壁，「毒」训「厚」，「宰」是屋下执事；生而不有，为而不恃，长而不宰，是谓玄德。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框 → 减手 → 放尺 → 撤土 → 给顶。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·养而据</td>
+<td>帮人一把，记三十年；每逢机会，提一次</td>
+</tr>
+<tr class="even">
+<td>治流·养而宰</td>
+<td>修一条渠，渠上立三块碑；碑上刻自己的名字</td>
+</tr>
+<tr class="odd">
+<td>体道·给顶</td>
+<td>搭个棚就走；棚塌了不追账，棚还在不认领</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-3">十五、儒道校准</h2>
+<p><strong>一、儒家恰恰要「有」：有土、有民、有教、有责。</strong></p>
+<p><strong>《孟子·滕文公上》讲井田、讲「有恒产者有恒心」——要有，才能安。</strong></p>
+<p><strong>这不是贪，是治：一个什么都没有的人，管不住自己，也护不住别人。</strong></p>
+<p><strong>二、分歧不在要不要有，在「有」之后那一步。</strong></p>
+<p><strong>儒家的有，是有分寸的有：该是你的，你拿着，还要拿得正（义）。</strong></p>
+<p><strong>老子的怀疑更前一步：连「该是我的」这个念头，都在划界。</strong></p>
+<p><strong>他不问「取得正不正」，他问「为什么要取」。</strong></p>
+<p><strong>三、这里要挡一手：不能说老子因此反对一切归属。</strong></p>
+<p><strong>本章说的是「生而不有」——生这件事上不有，不是说万物没有位置。</strong></p>
+<p><strong>父母养孩子，孩子当然是父母的；老子要说的是：别把「我的」这三个字，写到孩子身上去。</strong></p>
+<p>一句收束：<strong>儒家问取得正不正，老子问为什么要取；一个管账，一个连账本也不立。</strong></p>
+<hr />
+<h2 id="十六避坑要点-3">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把「道生之」读成「道造出万物」。</strong> 道是那个「能容」的场，它生的方式是不占地方。</li>
+<li><strong>把「德」读成「道德」。</strong> 本章的德是「蓄」：把生机存住；道为体，德为用。</li>
+<li><strong>把「物形之，势成之」读成一件事。</strong> 形是空间，势是时间；一个定位置，一个等时候。</li>
+<li><strong>把「莫之命」读成「不命令」。</strong> 帛书作「莫之爵」——<strong>没有人给它封过爵位</strong>；两种说法是一件事的两面。</li>
+<li><strong>把「自然」读成「大自然」。</strong> 自，自己；然，这样——<strong>自己如此，不是风景。</strong></li>
+<li><strong>把「亭」读成「亭子」。</strong> 《说文》「民所安定也」——<strong>有顶无壁：能遮，不拦。</strong></li>
+<li><strong>把「毒」读成「毒害」。</strong> 《说文》「毒，厚也」——<strong>让它自己长厚；这是本义。</strong></li>
+<li><strong>把「宰」读成「宰杀」。</strong> 「罪人在屋下执事者」——<strong>不搬进你屋里当管事的人。</strong></li>
+<li><strong>把「生而不有」读成谦虚。</strong> 它是不划那道界；<strong>这道界一划，「恃」和「宰」自动跟上来。</strong></li>
+<li><strong>把「玄德」读成「深奥的德」。</strong> 玄是两股丝绞在一起——<strong>看不见接头的那根绳。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+亭是有顶没四壁的小屋：给它一个能停一停的顶。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+毒是让它自己长厚，不是催熟。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不宰，就是不钻进那间屋去当差。</p>
+</blockquote>
+<h2 id="十七本章结语-3">十七、本章结语</h2>
+<p>这一章是全书唯一一次，把「道怎么做事」摊开来讲。</p>
+<p><strong>四层链条：生、畜、形、成。</strong><br />
+<strong>五样动作：长、育、亭、毒、养、覆。</strong><br />
+<strong>三个「不」：不有、不恃、不宰。</strong></p>
+<p><strong>而这三个「不」，是这一章真正的骨头：</strong></p>
+<p><strong>不有，是不划界；不恃，是不靠它站直；不宰，是不搬进它屋里。</strong></p>
+<p><strong>这三个动作，全都指向同一件事：养它，但不进去。</strong></p>
+<p><strong>一个只有顶、没有四壁的小屋——这一章把道的样子，画成了那么一个东西。</strong></p>
+<p>一句收束：<strong>这一章不教人怎么施恩，教人怎么施恩之后，不进那间屋。</strong></p>
+<hr />
+<h2 id="本章金句-50">本章金句</h2>
+<blockquote>
+<p>上一章教你别把自己堆厚，本章给你看一个从不堆厚、却养了万物的先例。</p>
+<p>亭是有顶无壁的屋子，宰是屋下当差的人；一个给顶，一个进屋。</p>
+<p>「亭」给顶，「毒」给厚，「宰」不给位；三个字，一个「不进屋」。</p>
+<p>道负责「有」，德负责「留住」；一个不占地方，一个专门存。</p>
+<p>形管你在哪儿，势管你什么时候；两样都不是你能决定的。</p>
+<p>「自然」不是风景，是「自己这样」；一个不需要谁来批准的尊，才是真的尊。</p>
+<p>「养大」和「让它长」的差别，不在动作，在手里有没有那一把。</p>
+<p>「厚」这个字有两种：一种是自己堆的，一种是让它长的；前一种成地，后一种成材。</p>
+<p>「不有」是总开关：一划「这是我的」，恃与宰就自己跟上来了。</p>
+<p>恃是靠着它站直，宰是搬进它屋里；两样都是「我养了它」的利息。</p>
+<p>玄德不是深，是看不出接头；一根看不出怎么绞的绳，才承得住重。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>给它一个能停一停的顶，让它自己长厚。</td></tr>
+<tr class="even"><td>行</td><td>今天只搭顶，不盖四壁。</td></tr>
+<tr class="odd"><td>归</td><td>不宰，就是不进屋当差。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-50">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>第五十章讲个体生命摄生，破除“刻意厚养以求生”的执念；</p>
+<p>第五十一章向上回溯，讲万物生成的完整链条，定义道与德的本分，并且收束全书最核心的那句“生而不有”。</p>
+<p>这一章是宇宙生化的总纲，把“有无、冲和、无为”落到万物诞生、生长、成熟、护持的全过程。</p>
+<p>道提供虚妙本源，德承载蓄养生机；依托材质而显有形之相，依托运化之势而得以长成。万物自然尊崇道、珍贵德，不是道和德发号施令，而是本然如此。道生发万物，德蓄养万物，助长、培育、成熟、庇护万物；它生发万物却不占有，有所作为却不自恃功劳，长养万物却不做主宰。这一层不执边界、不做掌控的德性，就是玄德。</p>
+<p>本章开篇搭建完整生化链条，末尾重提“生而不有”，呼应第二章，是全书核心义理的闭环锚点。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>道生之，德畜之，物形之，势成之</p>
+<p>道生之：道是虚无的本源，阴阳冲和的场域，万物由此得以生发。对应四十二章“道生一”。道本身没有固定形相，是阳、是虚妙，是一切生机的源头。</p>
+<p>德畜之：德，是道落实下来、可以蓄存流转的生机。道为体，德为用。道本虚，德承载这份生机，涵养、蓄积，令生机持续运转。</p>
+<p>物形之：物，即是有形质料，阴之层面。生机落于质料之上，才显现出边界、形体，成为可以被分辨的一物，也就是“有”、徼。</p>
+<p>势成之：势，是阴阳消长、损益流转的运化大势。形体有了之后，还要顺着时序、气机的趋势，历经生长变化，才能最终成型。</p>
+<p>四层链条，顺序不可颠倒：</p>
+<p>道（虚无本源）→德（蓄养生机）→物（有形边界）→势（时序运化）</p>
+<p>先有虚妙生机，再凝结形体，再借大势完成成长。世俗习惯反过来，只看见有形之物，忽略背后的虚源与生机。</p>
+<p>是以万物莫不尊道而贵德</p>
+<p>万物的生化，根源依托于道与德，不是人为赋予的价值。</p>
+<p>尊、贵，不是万物有意识地朝拜、礼敬；是万物的存在本身，就印证了道德为根基。只要有一物在，就内含道之虚、德之机。</p>
+<p>世人向外追逐有形之物，却遗忘生化之本，这正是前面章节反复点破的执有之弊。</p>
+<p>道之尊，德之贵，夫莫之命而常自然</p>
+<p>莫之命：没有命令、没有强制的指令，不立下管控的边界，不发号施令。</p>
+<p>自然：自己如此，自本自根，不是外力安排、强迫而成。</p>
+<p>道不会下指令要求万物该如何生长，德也不会强行塑造形体。</p>
+<p>它只是提供虚场、蓄养生机，万物顺着冲和的法则自行演化。</p>
+<p>这是无为最本源的定义，承接四十八章无为、四十九章不强行改造众生。</p>
+<p>对比春秋时代：人君以政令、礼法号令万民，是“有命”；道德的运作，是无命而自然。</p>
+<p>故道生之，德畜之；长之育之，亭之毒之，养之覆之</p>
+<p>长之育之：助长、培育，生机舒展；</p>
+<p>亭之毒之：亭，定、成；毒，熟。使万物成熟、定型，完成它自身的阶段；</p>
+<p>养之覆之：养护、庇护，涵容托举，不使其生机无故断绝。</p>
+<p>这一整句，是道德完整的作用周期：生发→蓄养→培育→成熟→庇护。</p>
+<p>全程都在成全万物自身的节律，不是按照某个外在标准去改造。</p>
+<p>生而不有，为而不恃，长而不宰，是谓玄德</p>
+<p>这是本章的收束，也是全书核心心法，呼应第二章。</p>
+<p>生而不有：令万物生发，却不划定边界、不归为自己所有。不把万物当成属于“我”的所有物。</p>
+<p>为而不恃：有长养、化育的作为，却不依仗这份功劳，不生出自得、居功的执念。</p>
+<p>长而不宰：长养万物，却不做主宰、不掌控、不强制它按照自己的意愿运行。宰，是主宰、决断、控制。</p>
+<p>玄德：玄，即是幽微、虚实之间、冲和之地。不是显在外、可以标榜的善德，是根植于虚无、不起占有掌控之心的深层德性。</p>
+<p>玄德的内核，就是不筑占有、掌控、居功的边界。</p>
+<p>对照五十章“生生之厚”：玄德恰恰相反，它滋养万物，却不抓取、不固化、不占有。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>生之：自虚道之中引发生机，开启生化。</p>
+<p>畜之：蓄积、涵养生机，德之用。</p>
+<p>形之：生机凝于质料，显现有形边界（阴、徼）。</p>
+<p>势之：顺着阴阳损益的大势，完成生长成熟。</p>
+<p>莫之命：无号令、无强制管控，不施加主观意志。</p>
+<p>自然：物自如此，顺冲和本律，非外力驱使。</p>
+<p>亭之毒之：使之安定时序、成熟长成。</p>
+<p>覆之：涵容庇护，托持生机。</p>
+<p>不有：不执取归属，不划下“属于我”的边界。</p>
+<p>不恃：不依仗功劳，不生矜傲。</p>
+<p>不宰：不做主宰、不控制支配。</p>
+<p>玄德：虚实冲和之中，生养而无执的深层德性。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>万物生化，有四层次第：由虚妙之道生发本源，由德蓄积承载生机；依托质料显现有形形体，顺着阴阳消长的大势，完成生长。</p>
+<p>故而万物的存在根基就在道与德。这份尊贵，不是谁赋予的，道不发号令、不强制安排，万物本自顺应冲和而演化，这就是自然。</p>
+<p>道生发万物，德蓄养万物；助长培育，令其成熟，养护庇护。</p>
+<p>它完成这一切长养之功，却不占有万物，不依仗功劳，不主宰支配万物。</p>
+<p>这种不落占有、控制、居功等执念边界，安守虚冲的德性，便是玄德。</p>
+<p>本章打通前面所有心法：</p>
+<p>无为、无事、不执、守虚、知止，最终落到玄德。玄德，就是道在万物长养之中，本然的样子。</p>
+<p>世人的误区，恰恰是模仿生化之能之后，生出占有、主宰、居功之心，不断向外固化边界，落入执有的循环。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：向外驰求知少，内照方明天道</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>50是个体如何护持生机而不厚养；51是大道本身如何长养万物而不主宰，为所有修身、治世树立最高范本。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本作「物形之而器成之」「夫莫之爵而恒自然也」「生而弗有」；「器」与「势」、「爵」与「命」两存。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「亭，民所安定也」「毒，厚也」「宰，罪人在屋下执事者」「覆，覂也」「玄，黑而有赤色者」，见第三、八、九、十一、十二节；《论语·子路》「求也为宰」，见第二节；《孟子·滕文公上》「有恒产者有恒心」，见第十五节。<br />
+〔四〕内证：参本书第一章（玄，两股丝交织）、第二章（生而不有）、第三十四章（弗为主，不为大）、第四十一章（覆也，反也）、第五十章（生生之厚）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

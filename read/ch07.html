@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七章｜天长地久</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch06.html" data-next="ch08.html"><h1 id="第七章天长地久">第七章｜天长地久</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第三章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+天长地久。
+</p>
+<p align="center">
+天地所以能长且久者，以其不自生，故能长生。
+</p>
+<p align="center">
+是以圣人后其身而身先，外其身而身存。
+</p>
+<p align="center">
+非以其无私邪？故能成其私。
+</p>
+<hr />
+<h2 id="本章导读-6">本章导读</h2>
+<p>前六章讲的是「道如何」。这一章第一次把镜头转到人：<strong>从天地为什么长久，说到人该怎么立身。</strong></p>
+<p>逻路只有三步：天地长久，因为它不自生；圣人效法，所以后身、外身；最后一句「非以其无私邪？故能成其私」，是补语，也是全章最容易读歪的一句。</p>
+<p>读歪的方式只有一种：把「无私」当手段，把「成其私」当回报——先退一步，等着赚回来。那是权谋，不是老子。这一章真正说的，是无私之后，那个「私」是被成全的，不是被交换的。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>天地不自生故长生；后身外身不是退让术，无私之后那个私是被成全的，不是交换来的。</p>
+<h2 id="本章原文-6">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天长地久。天地所以能长且久者，以其不自生，故能长生。是以圣人后其身而身先，外其身而身存。非以其无私邪？故能成其私。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+帛书乙本：天长地久。天地之所以能长且久者，以其不自生也，故能长生。是以圣人后其身而身先，外其身而身存。非以其无私邪？故能成其私。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「不自生」，旧注谓不为己而生，即运化不以滋养自身为目的。「后其身」，把自己置于人后。「外其身」，置之一身得失之外。「邪」，同「耶」，疑问语气。「成其私」，旧注多以「身」解「私」，谓其身得全。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天长地久。天地所以能长且久者，以其不自生，故能长生——运化不以滋养自身为目的。</td></tr>
+<tr class="even"><td>用</td><td>圣人后其身而身先，外其身而身存。</td></tr>
+<tr class="odd"><td>落</td><td>非以其无私邪？故能成其私。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：无私之后那个「私」是被成全的；把无私当手段去换，就成了权谋。</p>
+<h2 id="核心词">核心词｜7 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>长</strong></td><td>久远</td><td>天长地久</td></tr>
+<tr class="even"><td><strong>久</strong></td><td>持久</td><td>所以能长且久者</td></tr>
+<tr class="odd"><td><strong>不自生</strong></td><td>运化不以滋养自身为目的</td><td>故能长生</td></tr>
+<tr class="even"><td><strong>后</strong></td><td>置之于后</td><td>后其身而身先</td></tr>
+<tr class="odd"><td><strong>外</strong></td><td>置之于外</td><td>外其身而身存</td></tr>
+<tr class="even"><td><strong>私</strong></td><td>一身之得失</td><td>成其私：被成全，非交换</td></tr>
+<tr class="odd"><td><strong>邪</strong></td><td>同「耶」，疑问语气</td><td>非以其无私邪</td></tr>
+</tbody></table></div>
+<h2 id="一底层总纲不为己而生">一、底层总纲：不为己而生</h2>
+<p>天地承载万物、化育万物，恒常运转，所以能长久。</p>
+<p>要紧的只有三个字：<strong>不自生。</strong></p>
+<p>不自生不是说天地舍弃自己、牺牲自己——天地没有「自己」可舍。它说的是：天地的运化，没有那个「为了保全我、滋养我、壮大我」的主观目的。它顺道的本性去承载、生发、收纳；万物在天地之间生长、成熟、归根，这一整套流转，不是为天地这个形体服务的。</p>
+<p>天地没有一颗以「自身获益」为目标的索取之心。</p>
+<p>正因为没有这颗心，它不会被「取—耗」的闭环困住：生发与归根往复循环，流通不滞，所以长久——这叫「长生」。</p>
+<p><strong>天地的长久，不是它追求来的，是它放下「为己」之后自然有的。</strong></p>
+<p>这句话是全章的钥匙，也是后面一切「后身」「外身」的根。不是先有一个长久的目标，再去学不自生；是先不自生，长久自己来。</p>
+<hr />
+<h2 id="二背景国祚能久吗">二、背景：国祚能久吗</h2>
+<p>春秋诸侯最大的焦虑，是「久」。</p>
+<p>国祚能延几世？盟约能守几年？霸业能传几代？《左传》所记盟辞，常有「世世子孙无相害也」一类话——越是反复盟誓，越说明谁都不信谁能久。弑君、逐君、灭族、兼国，史不绝书。</p>
+<p>旧有的解释是「天命」。《左传》引《周书》「皇天无亲，惟德是辅」：天不久任何人，只久有德者。这套说法把「久」系在德上，是西周最重要的政治遗产。</p>
+<p>老子不否认这条链，但他把「德」换成了「不自生」。天之所以长、地之所以久，不是因为它们有德于万物，是因为它们不为自己活。不以自生为务，所以能久；越是把自己放在最后，越是被推到前面。</p>
+<hr />
+<h2 id="三不自生两种活法">三、不自生：两种活法</h2>
+<p>一般有形之物，本能是不断向外攫取资源来滋养自己：多吃一口、多占一处、多存一份。一切活动的重心，都落在「养活我、成就我」上。</p>
+<p>这个模式看着有效，却有一个必然结局：有取就有耗，耗到某处就尽——第五章说的「数穷」，落点正在这里。</p>
+<p>天地的活法相反：它只是敞开、容纳、化育。万物自然生长，也自然归向它；这份归向不是它索来的，是万物本然的归宿。它不刻意索取这份回馈，运化只是顺性而行。</p>
+<p>两种活法的差别不在善恶，在<strong>闭环</strong>：</p>
+<p>为己的活法，是一条单向的通道——取进来，堵在里头，越堵越紧，尽头是枯。<br />
+不为己的活法，是一个循环——生出去，收回来，再出去，通了就能久。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+为己者，取而入，入而塞；<br />
+不为己者，生而出，出而复。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="07" data-stem="ch07-bu-zi-sheng">
+<svg viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不自生：天地一链，圣人两链，收口是一句「成其私」" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="760" height="640" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 章 · 立 身</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">不自生，故能长生</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">无私之后，那个「私」是被成全的，不是被交换的。</text>
+<rect x="40" y="144" width="316" height="214" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<rect x="404" y="144" width="316" height="214" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="198" y="172" font-size="11" fill="#4A5C55" text-anchor="middle" letter-spacing="1">天 地</text>
+<text x="562" y="172" font-size="11" fill="#A2503B" text-anchor="middle" letter-spacing="1">圣 人</text>
+<text x="198" y="218" font-size="14" fill="#2F2A24" text-anchor="middle">不自生</text>
+<line x1="198" y1="230" x2="198" y2="260" stroke="#A2503B" stroke-width="1.3" marker-end="url(#arr)"/>
+<text x="198" y="284" font-size="14" fill="#4A5C55" text-anchor="middle">长 生</text>
+<text x="198" y="318" font-size="8.4" fill="#6E6459" text-anchor="middle">运化不以滋养自身为目的</text>
+<text x="198" y="334" font-size="8.4" fill="#6E6459" text-anchor="middle">长久不是求来的，是放下之后自然有的</text>
+<text x="482" y="218" font-size="12.5" fill="#2F2A24" text-anchor="middle">后其身</text>
+<line x1="482" y1="228" x2="482" y2="254" stroke="#A2503B" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="482" y="278" font-size="12.5" fill="#A2503B" text-anchor="middle">身先</text>
+<text x="642" y="218" font-size="12.5" fill="#2F2A24" text-anchor="middle">外其身</text>
+<line x1="642" y1="228" x2="642" y2="254" stroke="#A2503B" stroke-width="1.2" marker-end="url(#arr)"/>
+<text x="642" y="278" font-size="12.5" fill="#A2503B" text-anchor="middle">身存</text>
+<text x="562" y="318" font-size="8.4" fill="#6E6459" text-anchor="middle">先不是争来的，是人心自归</text>
+<text x="562" y="334" font-size="8.4" fill="#6E6459" text-anchor="middle">松的是执念之我，不是血肉之身</text>
+<text x="190" y="396" font-size="13" fill="#2F2A24" text-anchor="middle">无 私</text>
+<line x1="238" y1="391" x2="522" y2="391" stroke="#4A5C55" stroke-width="1.4" marker-end="url(#arr)"/>
+<text x="570" y="396" font-size="13" fill="#4A5C55" text-anchor="middle">成 其 私</text>
+<text x="380" y="422" font-size="9.6" fill="#6E6459" text-anchor="middle">成，是顺带的；不是先讲价、再让利。</text>
+<rect x="70" y="442" width="620" height="66" fill="#F6EFE0" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="380" y="470" font-size="10.5" fill="#A2503B" text-anchor="middle">若先退一步，等着赚回来——那是权谋，不是老子。</text>
+<text x="380" y="490" font-size="9.2" fill="#6E6459" text-anchor="middle">用无私做筹码，本身就是最精致的自生。</text>
+<line x1="20" y1="572" x2="360" y2="572" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="586" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="602" font-size="8.4" fill="#2F2A24">非以其无私邪？故能成其私。</text>
+<text x="20" y="618" font-size="8.4" fill="#2F2A24">那个「私」是被成全的，不是被交换的。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「三、不自生：两种活法」</i><b>不自生</b>读图一句：非以其无私邪？故能成其私。</figcaption>
+</figure>
+<h2 id="四后其身而身先">四、后其身而身先</h2>
+<p>看懂天地不自生，圣人就有了立身的参照。</p>
+<p>世人的习性，凡事以小我为标尺：先抢位置，再争名分，处处彰显自己；一切考量都绕着这个小我的得失转，牢牢困在「利己」这一端。</p>
+<p>「后其身」，不是刻意装出一副退让的样子，心里等着后来居上。那是另一种抢，只是把抢的动作换成了等的姿势。</p>
+<p>它说的是：放下「我要争先、我要凸显」的执念，不把自我的需求与名望摆在第一位，愿意托举、成全别人，顺时机、顺大势。</p>
+<p>不再抢前面那个位置，不再争话语权与优先权；在自然的流转里，因缘到了，众人自然愿意推重他、信赖他——他反而站在了前面。</p>
+<p><strong>这个「先」，不是争来的，是人心自归的。</strong> 争来的位置要守，守不住就掉；人推上来的位置不必守，因为推它的手还在。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="07" data-stem="ch07c-yi-shan-zhai-men">
+<svg viewBox="0 0 380 754" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="后其身而身先：不是让出位置，是先让开门口" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="754" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 章 · 窄 门</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一扇窄门</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以圣人后其身而身先，外其身而身存。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">窄门只容一人：两头同时挤，谁也过不去。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">后其身不是退到队尾等着后来居上，是先把门口让开——这一让，两个人都过去了。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、挤：两头同时抢，门卡住了</text>
+<rect x="26" y="164" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="160" y="204" width="9" height="88" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/><rect x="211" y="204" width="9" height="88" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/><line x1="160" y1="204" x2="220" y2="204" stroke="#2F2A24" stroke-width="1.6"/><line x1="169" y1="204" x2="169" y2="292" stroke="#2F2A24" stroke-width="0.7" stroke-dasharray="3 3"/><line x1="202" y1="204" x2="202" y2="292" stroke="#2F2A24" stroke-width="0.7" stroke-dasharray="3 3"/>
+<line x1="169" y1="204" x2="169" y2="292" stroke="#A2503B" stroke-width="1.6"/>
+<line x1="202" y1="204" x2="202" y2="292" stroke="#A2503B" stroke-width="1.6"/>
+<rect x="169" y="256" width="16" height="13" rx="4" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.9"/>
+<rect x="170" y="248" width="3.4" height="9" rx="1.6" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.7"/>
+<rect x="175" y="248" width="3.4" height="9" rx="1.6" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.7"/>
+<rect x="180" y="248" width="3.4" height="9" rx="1.6" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.7"/>
+<rect x="186" y="256" width="16" height="13" rx="4" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.9"/>
+<rect x="187" y="248" width="3.4" height="9" rx="1.6" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.7"/>
+<rect x="192" y="248" width="3.4" height="9" rx="1.6" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.7"/>
+<rect x="197" y="248" width="3.4" height="9" rx="1.6" fill="#EFE6D4" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="185.5" y1="246" x2="185.5" y2="270" stroke="#A2503B" stroke-width="1.2"/>
+<line x1="116" y1="230" x2="170" y2="264" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<line x1="264" y1="230" x2="202" y2="264" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="190" y="314" font-size="4.5" fill="#A2503B" text-anchor="middle">门只有一扇的宽：两人同时抓，谁也进不去</text>
+<text x="24" y="360" font-size="5.2" fill="#4A5C55">二、让：一人先松手，两个人都过去了</text>
+<rect x="26" y="372" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="160" y="412" width="9" height="88" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/><rect x="211" y="412" width="9" height="88" fill="#E4D8BF" stroke="#2F2A24" stroke-width="0.9"/><line x1="160" y1="412" x2="220" y2="412" stroke="#2F2A24" stroke-width="1.6"/><line x1="169" y1="412" x2="169" y2="500" stroke="#2F2A24" stroke-width="0.7" stroke-dasharray="3 3"/><line x1="202" y1="412" x2="202" y2="500" stroke="#2F2A24" stroke-width="0.7" stroke-dasharray="3 3"/>
+<path d="M130,500 q-16,4 -20,-12 q-3,-14 12,-16" fill="none" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="138" y="508" font-size="4.5" fill="#4A5C55" text-anchor="middle">退半步</text>
+<line x1="90" y1="462" x2="264" y2="462" stroke="#4A5C55" stroke-width="1.1" marker-end="url(#arr2)"/>
+<text x="294" y="454" font-size="4.5" fill="#4A5C55" text-anchor="middle">先过</text>
+<line x1="90" y1="484" x2="236" y2="484" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="294" y="480" font-size="4.5" fill="#4A5C55" text-anchor="middle">跟上</text>
+<text x="190" y="522" font-size="4.5" fill="#4A5C55" text-anchor="middle">让开的不是位置，是门口：一让，路就通了</text>
+<text x="24" y="568" font-size="5.2" fill="#2F2A24">「后其身」不是装出一副退让的样子、心里等着后来居上——那是另一种抢。</text>
+<text x="24" y="584" font-size="5.2" fill="#2F2A24">它说的是放下「我要争先、我要凸显」的那只手；手一松，门口就通了。</text>
+<text x="24" y="602" font-size="5.2" fill="#4A5C55">这个「先」不是争来的，是人心自归的：争来的位置要守，推上来的位置不必守。</text>
+<line x1="24" y1="620" x2="338" y2="620" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="628" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="644" font-size="6.0" fill="#2F2A24" text-anchor="middle">退不是姿态，是把手松开；</text>
+<text x="190" y="656" font-size="6.0" fill="#4A5C55" text-anchor="middle">松开了，位置在哪，看势。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">是以圣人后其身而身先，外其身而身存。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">先不是争来的，是人心自归的；退不是姿态，是把手松开。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「四、后其身而身先」</i><b>一扇窄门</b>读图一句：是以圣人后其身而身先，外其身而身存。</figcaption>
+</figure>
+<h2 id="五外其身而身存">五、外其身而身存</h2>
+<p>「外其身」，不是轻贱身体，不是刻意伤身，更不是弃生。</p>
+<p>它说的是：不再把全部心神绑在守护、滋养这具肉身小我上，不再把保全小我当作一切行动唯一的归宿；把自己的祸福得失，放到利害纠缠之外去看。</p>
+<p>一旦不再耗费全部心力去抓取、去供养这个小我，也不再困在「我会不会失去」的焦虑里，生命反而有了舒展的空间——不被执念耗损，才能安稳长久。</p>
+<p>这一句正接第十三章。「贵大患若身」说的是所有忧患都落脚在这个「身」上；那章分得很清：血肉之身是杯壁之实，要养；执念之我是杯壁之形被误当全部，要松。「外其身」松的是后者，不是前者。</p>
+<p>身体要养，位置要看淡。两件事分开做，才不打架。</p>
+<hr />
+<h2 id="六无私与成其私两个私">六、无私与成其私：两个「私」</h2>
+<p>最后一句是全章的收口，也是最容易被读成心术的一句。</p>
+<p>「私」在这里有两层，必须分开：</p>
+<p><strong>一层是世俗之私</strong>：以小我为中心，算计取舍，一切作为都盼着给自己换回好处、名望、回报。它的底层发心是利己，是抓取。</p>
+<p><strong>一层是自性之私</strong>：生命本来具足的安稳、舒展、长久，是自性圆满自在的本貌，不是向外争来的东西。旧注多以「身」解此「私」，正是这个意思——成的是这个身，不是那笔账。</p>
+<p>「无私」，放下的是第一层那颗抓取的心。圣人向外托举、向外成全时，并没有预设一个交换条件：我付出，必须换回什么。</p>
+<p>「成其私」不是回报，不是「无私是手段、获利是目的」。当抓取的执念散了，人我之间的通道不再被私欲堵住，大道的周流自然运行；他人发自本心的敬重、信赖、成全，自然汇聚过来。这份汇聚成全的，是他生命本来安稳的自性，不是他的贪欲。</p>
+<p>反过来说就明白了：倘若心里还在盘算「我先退、先让、先付出，好换他们的推举」——骨子里仍是利己，只换了层壳，本质还是「自生」，还是造作，最后仍会困竭。<strong>用无私做筹码，本身就是最精致的自生。</strong></p>
+<p>还要挡住另一头：「不自生」不等于不能接纳万物的归向。天地接纳万物归根，但这份接纳不是它主动索取、刻意谋求的目标，是运化自然的往来——<strong>来者自来，不由它召唤；去者自去，不由它挽留。</strong></p>
+<blockquote>
+<p><strong>心 法</strong><br />
+无私不是价码，成私不是货款；<br />
+一存交换的心，两边都落空。</p>
+</blockquote>
+<hr />
+
+<figure class="yili-fig" data-ch="07" data-stem="ch07b-yi-ge-huan">
+<svg viewBox="0 0 380 746" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="为己是一条通道，尽头是枯；不为己是一个环，通了就能久" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="746" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 章 · 环</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一个环</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天地所以能长且久者，以其不自生，故能长生。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.0" fill="#2F2A24" text-anchor="middle">两种活法的差别不在善恶，在闭环：为己的是一条单向通道，不为己的是一个循环。</text>
+<text x="190" y="128" font-size="5.0" fill="#6E6459" text-anchor="middle">取进来、堵在里头，越堵越紧；生出去、收回来、再出去，通了就能久。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、为己：取进来，堵在里头</text>
+<rect x="26" y="164" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="52" y1="222" x2="286" y2="222" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="52" y1="274" x2="286" y2="274" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="286" y1="222" x2="286" y2="274" stroke="#2F2A24" stroke-width="3.0"/>
+<line x1="238" y1="226" x2="238" y2="270" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="248" y1="226" x2="248" y2="270" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="258" y1="226" x2="258" y2="270" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="268" y1="226" x2="268" y2="270" stroke="#B9A98F" stroke-width="0.6"/>
+<line x1="66" y1="248" x2="128" y2="248" stroke="#A2503B" stroke-width="1.2" marker-end="url(#arrS)"/>
+<text x="74" y="214" font-size="5.0" fill="#A2503B">取</text>
+<line x1="140" y1="248" x2="196" y2="248" stroke="#A2503B" stroke-width="1.0" marker-end="url(#arrS)"/>
+<text x="214" y="214" font-size="5.0" fill="#A2503B" text-anchor="middle">堵</text>
+<text x="304" y="242" font-size="4.5" fill="#A2503B" text-anchor="end">尽头</text>
+<text x="304" y="254" font-size="4.5" fill="#A2503B" text-anchor="end">是枯</text>
+<text x="190" y="318" font-size="4.5" fill="#A2503B" text-anchor="middle">通道只进不出：越堵越紧，紧到某处就尽</text>
+<text x="24" y="356" font-size="5.2" fill="#4A5C55">二、不为己：生出去，再回来</text>
+<rect x="26" y="368" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="190" cy="452" rx="92" ry="54" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<circle cx="190.0" cy="398.0" r="2.2" fill="#4A5C55"/>
+<circle cx="282.0" cy="452.0" r="2.2" fill="#4A5C55"/>
+<circle cx="190.0" cy="506.0" r="2.2" fill="#4A5C55"/>
+<circle cx="98.0" cy="452.0" r="2.2" fill="#4A5C55"/>
+<path d="M110,425 Q190,380 270,425" fill="none" stroke="#4A5C55" stroke-width="1.3" marker-end="url(#arr2)"/>
+<path d="M270,479 Q190,524 110,479" fill="none" stroke="#4A5C55" stroke-width="1.3" marker-end="url(#arr2)"/>
+<text x="190" y="446" font-size="5.0" fill="#4A5C55" text-anchor="middle">空</text>
+<text x="294" y="408" font-size="4.5" fill="#4A5C55">生出去</text>
+<text x="86" y="504" font-size="4.5" fill="#4A5C55" text-anchor="end">收回来</text>
+<text x="190" y="522" font-size="4.5" fill="#4A5C55" text-anchor="middle">环里始终空着：不占住哪一段，才转得下去</text>
+<text x="24" y="560" font-size="5.2" fill="#2F2A24">天地没有一颗「为我」的心，所以不被「取—耗」这条闭环困住。</text>
+<text x="24" y="576" font-size="5.2" fill="#2F2A24">生发与归根往复流通，不滞一处，所以长久——这叫长生，不是求来的。</text>
+<text x="24" y="594" font-size="5.2" fill="#4A5C55">不是先有一个长久的目标再去不自生；是先不自生，长久自己来。</text>
+<line x1="24" y1="612" x2="338" y2="612" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="620" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="636" font-size="6.0" fill="#2F2A24" text-anchor="middle">为己者，取而入，入而塞；</text>
+<text x="190" y="648" font-size="6.0" fill="#4A5C55" text-anchor="middle">不为己者，生而出，出而复。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">天地所以能长且久者，以其不自生，故能长生。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">为己者，取而入，入而塞；不为己者，生而出，出而复——差别不在善恶，在闭环。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、无私与成其私：两个「私」」</i><b>一个环</b>读图一句：天地所以能长且久者，以其不自生，故能长生。</figcaption>
+</figure>
+<h2 id="七守中的读法先后内外都不是站定一端">七、守中的读法：先后内外，都不是站定一端</h2>
+<p>这一章形式上在讲「先与后」「内与外」，很容易被读成一套固定的处世姿态：永远退、永远让、永远把自己放最后。</p>
+<p>那就成了新的僵点。</p>
+<p>第五章说过，守中不是钉在某一端。先与后、内与外，本是相对相待的态势：圣人不把自己钉死在「争先得利」这一边，也不是僵硬地守住一味退让、舍弃自我的另一边。时机该他承担，他承担；该他出头，他出头。随因缘流转，不偏执，不造作。</p>
+<p><strong>退不是姿态，是把手松开；松开了，位置在哪，看势。</strong></p>
+<hr />
+<h2 id="八七章连读从道的运行到人的立身">八、七章连读：从道的运行，到人的立身</h2>
+<p>第三章：虚其心，涤除外物带来的贪执。<br />
+第十三章：破我执，忧患起于固守这个小我。<br />
+第四十章：反者道之动，对待之势相成相生。<br />
+第四章：道冲虚空，不滞一端。<br />
+第五章：橐龠开合，自性无为，守中不偏。<br />
+第六章：玄牝绵绵，生发归根，是生生之源。<br />
+第七章：天地长久，因不自生；圣人效法，放下争先与护我；后身、外身，不把小我当归宿；放下算计的私心，不攀回报，自性的安稳反被成全。</p>
+<p>一句收束：<strong>前六章说道怎么转，这一章说人怎么站。</strong></p>
+<hr />
+<h2 id="九儒道校准-2">九、儒道校准</h2>
+<p><strong>一、儒家的长久之道是「德」。「皇天无亲，惟德是辅」，积德则祚长，失德则祚短。</strong> 这把「久」变成了可修的事，是极重要的文明贡献。</p>
+<p><strong>二、老子把「德」再往下拆一层：为什么不自生者能久？</strong> 因为不自生，就没有一个需要不断维护、不断争夺、不断防人的「我」。有我就有敌，有敌就要争，争则必有一日被争掉。</p>
+<p><strong>三、「后其身而身先，外其身而身存」是这条理在人与上的写法。</strong> 不是策略性的退让，是位置本来就该这么放——把「我」从中心挪开，事才转得开。</p>
+<p>一句收束：<strong>儒家问「怎样才能久」，老子问「谁在急着久」——急着久的那个，正是久不了的原因。</strong></p>
+<hr />
+<h2 id="十避坑要点-2">十、避坑要点</h2>
+<p><strong>境界上的五个坑</strong></p>
+<ol type="1">
+<li><strong>不自生＝自我牺牲、一味付出。</strong> 不自生是不为己，不是亏待自己；天地没有「自己」可舍，人也不靠自损来学它。</li>
+<li><strong>后其身＝刻意退让，等着后来居上。</strong> 那是把抢换成了等，仍是争先，只是慢了半拍。</li>
+<li><strong>外其身＝不爱身、轻贱身体。</strong> 松的是执念之我，不是血肉之身；身体要养，位置要看淡。</li>
+<li><strong>成其私＝用无私换好处。</strong> 这是后世最流行的误读，也是老子最反对的一层：一存交换心，仍是自生。</li>
+<li><strong>无私＝什么都不能要。</strong> 成全的自性安稳，本身就是「成其私」；不是把自己削成零。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="6" type="1">
+<li><strong>把「后身」「外身」当固定人设。</strong> 一味退到底，是新的僵点。该承担的时机，仍要站出去。</li>
+<li><strong>拿这一章当处世术去算人。</strong> 「我先让，他必回报」——这一步算下去，通道就又堵上了。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+不自生：不把自己放在最前头，才长久。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+后身不是退一步等赚回来，是把自己挪开。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无私之后那个私是被成全的，不是换来的。</p>
+</blockquote>
+<h2 id="十一本章结语-2">十一、本章结语</h2>
+<p>天地长久，不是它活得好，是它根本没在为自己活。</p>
+<p>人学这一章，常学错方向：学「后身」的姿势，学「无私」的话术，学完了拿去换人心。可老子说的是另一件事——<strong>把「为己」那颗心放下，位置与长久，是放下之后自然有的。</strong></p>
+<p>不为己而生，方能长久。这句话不是策略，是实相。</p>
+<hr />
+<h2 id="本章金句-6">本章金句</h2>
+<blockquote>
+<p>天长地久，以其不自生；</p>
+<p>不为己生，故能长生。</p>
+<p>后身而身先，先非争来；</p>
+<p>外身而身存，存非死守。</p>
+<p>无私不是价码，成私不是货款；</p>
+<p>放下抓取处，自性自圆满。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>不自生，才长久。</td></tr>
+<tr class="even"><td>行</td><td>今天把自己往后挪一步。</td></tr>
+<tr class="odd"><td>归</td><td>无私之后，那个私是被成全的。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-6">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第七章｜完整版深度解读（剥离箭头意象，回归义理本身，承接整套体系）</p>
+<p>承接一贯的理解脉络：</p>
+<p>道本自性自持、自然而然，也就是前文所说的“不仁”；所谓守中，不是一个固定不变的平衡点，而是不固守单一偏执一端，在对待之势之间随运化流转、不僵死卡住。上一章第六章，我们读懂谷神玄牝：本源虚空之中，生出发散与归藏两种本然的趋向，绵绵不绝，取用不竭。本章从天地长久的实相，过渡到人效法大道的立身之心。</p>
+<p>帛书乙本原文：</p>
+<p>天长地久。</p>
+<p>天地之所以能长且久者，以其不自生也，故能长生。</p>
+<p>是以圣人后其身而身先，外其身而身存。</p>
+<p>非以其无私邪？故能成其私。</p>
+<p>通行本对照：</p>
+<p>天长地久。</p>
+<p>天地所以能长且久者，以其不自生，故能长生。</p>
+<p>是以圣人后其身而身先，外其身而身存。</p>
+<p>非以其无私邪，故能成其私。</p>
+<p>前置脉络串联回顾</p>
+<p><strong>第三章</strong>　虚其心，清空外欲带来的执念，护持内心虚空本态</p>
+<p><strong>第十三章</strong>　破我执，一切忧患的根源，是紧紧固守、看重这个小我</p>
+<p><strong>第四十章</strong>　有生于无，反者道之动，大道的运转，本就在对待相反而相成之中</p>
+<p><strong>第四章</strong>　道沖虚而弗盈，消融人我、是非、取舍的僵硬边界</p>
+<p><strong>第五章</strong>　橐龠开合，一动一静、一开一合；自性自然，不主观干预；守中，即是不偏执单边</p>
+<p><strong>第六章</strong>　玄牝为本，有显发、有归藏，生生不息，绵绵若存</p>
+<p><strong>一、天长地久。天地之所以能长且久者，以其不自生也，故能长生</strong></p>
+<p>天地承载万物、化育万物，恒常运转，故而能够长久。</p>
+<p>这里的核心，是不自生。</p>
+<p>不自生，不是天地舍弃自身、自我牺牲，而是天地的运化，没有一个“为了保全自己、滋养自己、壮大自己”的主观目的。</p>
+<p>天地只是顺着道的本然之性去承载、去生发、去收纳。万物在天地之间生长、成熟、归根，这整套运化，不是服务于天地这个形体的存续。天地没有一个以“自身获益”为目标的索取之心。</p>
+<p>一般有形之物，本能是不断向外攫取资源，用来滋养自己，一切活动的重心，都落在“养活我、成就我”上。这样的模式，有取有耗，终有枯竭之时，便是“数穷”。</p>
+<p>天地不一样：它只是敞开、容纳、化育。万物自然生长，也自然归向天地。这份归向，不是天地主动强求来的，是万物自身本然的归宿。天地不曾刻意索取这份回馈，运化只是顺性而行。</p>
+<p>正因为没有“为己”的执念，它不会被单向的索取闭环困住，生发与归根往复循环，流通无碍，所以能够长久，谓之长生。</p>
+<p>天地的长久，不是它刻意追求长久得来的，是放下了“为己”这个目标之后，大道周流自然带来的结果。</p>
+<p><strong>二、是以圣人后其身而身先，外其身而身存</strong></p>
+<p>看懂天地不自生的法则，便是圣人立身的参照。</p>
+<p>世人的习性，凡事以小我为标尺：优先抢占位置、争夺名利、彰显自我，一切考量，都围绕这个小我得失展开，牢牢困在“利己”这一端。</p>
+<p>后其身，不是刻意装出退让的样子，心里等着后来居上。</p>
+<p>是放下“我要争先、我要凸显”的执念，不把自我的需求、自我的名望放在第一位，愿意托举、成全他人，顺随时机与大势。</p>
+<p>当他不再执着去争抢靠前的位置，不再主动去争夺话语权、优先权；在自然的流转之中，因缘具足之时，众人自然愿意推重他、信赖他，他反而居于先行的位置，这就是后其身而身先。这个“先”，不是争来的，是人心自然归向的结果。</p>
+<p>外其身，不是轻贱身体、刻意伤害自己，也不是抛弃生命。</p>
+<p>是不再把全部心神捆绑在守护、滋养这个肉身小我之上，不再把保全小我当成所有行动唯一的归宿。把自己的祸福得失，放到利害纠缠之外去观照。</p>
+<p>当不再耗费全部心力去抓取、供养这个小我，不再困在对自身得失的焦虑之中，生命反而拥有舒展的空间，不被执念耗损，得以安稳长久，便是外其身而身存。</p>
+<p>这里依旧是守中的内涵：先与后、内与外，本是相对相待的态势。圣人不把自己钉死在“争先得利”这一边，也不是僵硬地固守一味退让、舍弃自我的另一边。随顺因缘流转，不偏执、不造作。</p>
+<p><strong>三、非以其无私邪？故能成其私</strong></p>
+<p>这一句最容易落入权谋的误解，需要分清两层完全不同的“私”。</p>
+<p>第一层，是世俗狭隘之私：以小我为中心，算计取舍，一切作为，都期待给自己带来收益、好处、名望。行动的底层发心，是利己、抓取。</p>
+<p>第二层，是生命自性本然的私：生命本来具足的安稳、舒展、长久，是自性圆满自在的本貌，不是向外争夺来的私利。</p>
+<p>所谓无私，放下的，是那一份以小我获益为目标的抓取之心。圣人向外托举、向外成全的时候，并没有预设一个交换条件：我付出，就一定要得到回报。</p>
+<p>而“成其私”，不是一种交易回报，不是无私是手段、获利是目的。</p>
+<p>当抓取的执念消散，人我之间的通道不再被一己私欲堵塞，大道的周流自然运行。他人发自本心的敬重、信赖、成全，会自然汇聚而来。这份汇聚，成全的是他生命本来自在安稳的自性，不是满足他的贪欲。</p>
+<p>倘若内心深处依旧盘算：我先退让、先付出，以此换取别人的推举与回报。那么骨子里，依旧是利己的执念，只是换了一层外壳，本质还是落入“自生”，依旧是造作，终会困竭。</p>
+<p>全章脉络串联</p>
+<p><strong>第三章</strong>　虚其心，涤除对外物的贪执</p>
+<p><strong>第十三章</strong>　破我执，忧患起于执着小我</p>
+<p><strong>第四十章</strong>　反者道之动，对待之势相成相生</p>
+<p><strong>第四章</strong>　道沖虚空，不滞于一端</p>
+<p><strong>第五章</strong>　橐龠开合，自性无为，守中不偏执</p>
+<p><strong>第六章</strong>　玄牝绵绵，生发归根，生生之源</p>
+<p><strong>第七章</strong>　天地长久，核心在于不自生，运化不为滋养自身；圣人效法天地之心，放下争先、护我的执念；后身、外身，不把小我作为一切行动的归宿；放下抓取算计的私心，不攀求回报，自性的安稳圆满，自然得以成全。</p>
+<p>义理边界，规避偏解</p>
+<ol type="1">
+<li><p>“不自生”不等于不能接纳万物的归向。天地接纳万物归根，但这份接纳不是它主动索取、刻意谋求的目标，是运化自然的往来。</p></li>
+<li><p>“后其身”不是消极避世、一味退缩。是不主动争抢，时机该承担时自然承担，顺道而行。</p></li>
+<li><p>“外其身”不是不爱身。是破除对肉身得失的执着，不被对身体、祸福的恐惧牢牢捆住。</p></li>
+<li><p>“成其私”绝非教人情术权谋。老子从来不是教我们用无私做筹码换取好处，那是后世的曲解。成全的是自性本然的长久安稳，不是名利财利。</p></li>
+<li><p>和“反者道之动”相通：世人习惯往抓取、利己一端走；圣人松开这一端，顺大道相反相成的流转，于是得到不一样的结果。</p></li>
+</ol>
+<p>总括收束</p>
+<p>天地之所以能够长久，在于它的化育承载，本不为滋养它自身。</p>
+<p>没有为己的执念，运化敞开流通，生发与归根往复不息，是以天长地久。</p>
+<p>圣人效法这份本心，不执着争先彰显，愿意托举他人，故而后其身而身先；</p>
+<p>不困守在守护小我的执念里，不把一切作为用来供养一己之身，故而外其身而身存。</p>
+<p>放下算计抓取、期待回报的狭隘私心，不把小我定为一切行动的归宿；</p>
+<p>人我之间的阻隔消散，大道自在周流，生命自性本来的安稳与长久，自然得以成全。</p>
+<p>玄牝生生，橐龠往复；</p>
+<p>不为己而生，方能长久。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本。<br />
+〔三〕内证：参本书第五章、第十三章、第三章、第四十章、第四章、第六章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

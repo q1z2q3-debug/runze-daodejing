@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十一章｜大器免成</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch40.html" data-next="ch42.html"><h1 id="第四十一章大器免成">第四十一章｜大器免成</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第十章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+上士闻道，勤能行之；
+</p>
+<p align="center">
+中士闻道，若存若亡；
+</p>
+<p align="center">
+下士闻道，大笑之。
+</p>
+<p align="center">
+弗笑，不足以为道。
+</p>
+<p align="center">
+是以建言有之曰：
+</p>
+<p align="center">
+明道如昧，进道如退，夷道如颣。
+</p>
+<p align="center">
+上德如谷，大白如辱，
+</p>
+<p align="center">
+广德如不足，建德如偷，质真如渝。
+</p>
+<p align="center">
+大方无隅，大器免成，
+</p>
+<p align="center">
+大音希声，大象无形，道隐无名。
+</p>
+<p align="center">
+夫唯道，善始且善成。
+</p>
+<hr />
+<h2 id="本章导读-40">本章导读</h2>
+<p>上一章给了一条公式：<strong>反者道之动。</strong></p>
+<p>这一章接着问一个问题：<strong>如果道是「反」着动的，那它落在人眼里，会是什么样子？</strong></p>
+<p><strong>答案是：难看。</strong></p>
+<p><strong>不是深奥，是不好看。</strong></p>
+<p><strong>明的看着像暗的，前进的看着像后退的，平坦的看着像有疙瘩的；德厚的看着像空谷，最白的看着像有污点，最广的德看着像不够，最扎实的建设看着像敷衍，最真的质地看着像变了质。</strong></p>
+<p><strong>一整章，十一个「如」字，全是「看起来不对」。</strong></p>
+<p><strong>所以这一章真正的题目不是「道有多深」，是「道为什么总被看错」。</strong></p>
+<p><strong>而「看错」这件事有个原因：「反」。《说文》「反，覆也」——不是「返回」，是「翻过来」。</strong></p>
+<p><strong>翻过来的东西，永远背对着站在原来那一面的人。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>「反」是翻面：道总背对着站在原面的人，故十一个「如」全是「看起来不对」。</p>
+<h2 id="本章原文-40">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+上士闻道，勤而行之；中士闻道，若存若亡；下士闻道，大笑之。不笑不足以为道。故建言有之：明道若昧，进道若退，夷道若纇。上德若谷，大白若辱，广德若不足，建德若偷，质真若渝。大方无隅，大器晚成，大音希声，大象无形，道隐无名。夫唯道，善贷且成。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：上士闻道，堇能行之；中士闻道，若存若亡；下士闻道，大笑之。弗笑，不足以为道。是以建言有之曰：明道如费，进道如退，夷道如类。上德如谷，大白如辱，广德如不足，建德如偷，质真如渝。大方无隅，大器免成，大音希声，大象无形，道隐无名。夫唯道，善始且善成。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「反」，《说文》「覆也」，本义是翻转、倾覆；上古无「返」字，「反」一字兼「转向反面」与「翻转归本」两义。「颣（纇）」，《说文》「丝节也」——丝上的疙瘩。「偷」，《说文》「苟且也」。「渝」，《说文》「变污也」。「免」，脱除、除去。末句帛书作「善始且善成」，通行本作「善贷且成」，本书从帛书。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>「反」，《说文》「覆也」：不是返回，是翻过来。</td></tr>
+<tr class="even"><td>用</td><td>翻过来的东西，永远背对着站在原来那一面的人——故有十一个「如」。</td></tr>
+<tr class="odd"><td>落</td><td>明道若昧、进道若退、夷道若颣……大器免成、大音希声、大象无形。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不是道有多深，是道为什么总被看错；看错的原因不在眼，在站位。</p>
+<h2 id="一位置四十章给了公式本章给了为什么看着不对">一、位置：四十章给了公式，本章给了「为什么看着不对」</h2>
+<p>第四十章三句话：<strong>反者道之动，弱者道之用，有生于无。</strong> 那是道这一边的运动学。</p>
+<p><strong>本章转到人这一边：这套运动，被看见的时候是什么样子。</strong></p>
+<p><strong>答案是：被看错的样子。</strong></p>
+<p><strong>所以这两章是一对：</strong><br />
+<strong>四十章说道怎么动；四十一章说人为什么看不懂它怎么动。</strong></p>
+<p><strong>而「看不懂」不是智力问题。下士不笨，中士也不笨。他们看错，是因为他们拿的尺子本身就长反了。</strong></p>
+<p><strong>本章的全部力气，就花在把这条尺子的反向上——十一个「如」字，每一条都是一次「你以为的」和「其实的」之间的落差。</strong></p>
+<p>一句分辨：<strong>不是道难懂，是道难看；难懂可以学，难看只能翻过来看。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景三不朽与子孙永宝用">二、本章依托的社会背景：「三不朽」与「子孙永宝用」</h2>
+<p><strong>一、春秋人衡量一个人成不成，有三条硬标准。</strong></p>
+<p>《左传·襄公二十四年》，鲁国叔孙豹论「死而不朽」，给出三件事：</p>
+<p><strong>「太上有立德，其次有立功，其次有立言，虽久不废，此之谓不朽。」</strong></p>
+<p><strong>注意这三个词：立德、立功、立言。全是「立」。</strong></p>
+<p><strong>立，就是站住、竖起来、留下痕迹。</strong></p>
+<p><strong>二、这三个字，正好对上老子要反的那一整套：尚德、尚功、尚名、尚形。</strong></p>
+<p><strong>春秋人眼里的「成」，是立起来、看得见、留得住、传得下去。</strong></p>
+<p><strong>而老子在本章末尾说的是「善始且善成」——成，但不成一个「立」。</strong></p>
+<p><strong>三、还有一件更实的物证，刻在铜上。</strong></p>
+<p><strong>出土的青铜器，铭文结尾常有一句：「子子孙孙永宝用。」</strong></p>
+<p><strong>造一件器，铸一段字，盼它千百年不坏、代代相传——这是把「不朽」焊在金属上。</strong></p>
+<p><strong>那个时代对「成」的想象，就是一只鼎：厚重、定型、有铭、可传。</strong></p>
+<p><strong>四、所以「大器免成」这四个字，在那个语境里是刺人的。</strong></p>
+<p><strong>因为那个时代的「大器」，恰恰要「成」：成器、成铭、成礼器、成传家宝。</strong></p>
+<p><strong>老子说：真正的大器，是把「成」这件事脱掉。</strong></p>
+<p>一句分辨：<strong>一个时代把「不朽」刻在鼎上，老子把「成」从器上摘了下来。</strong></p>
+<hr />
+<h2 id="三核心词专释十二组一张表">三、核心词专释：十二组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>反</td>
+<td>「覆也」，翻过来</td>
+<td>转向反面；亦翻转归本</td>
+</tr>
+<tr class="even">
+<td>勤</td>
+<td>帛书作「堇」，通勤</td>
+<td>绵绵不断，不是用力猛冲</td>
+</tr>
+<tr class="odd">
+<td>建言</td>
+<td>古立言之语</td>
+<td>老子自陈此非己创，是引旧语</td>
+</tr>
+<tr class="even">
+<td>昧</td>
+<td>暗</td>
+<td>真明没有影子，所以看着暗</td>
+</tr>
+<tr class="odd">
+<td>颣</td>
+<td>「丝节也」，丝上的疙瘩</td>
+<td>至平之路，看着有结</td>
+</tr>
+<tr class="even">
+<td>辱</td>
+<td>耻</td>
+<td>最白的东西含着污</td>
+</tr>
+<tr class="odd">
+<td>偷</td>
+<td>「苟且也」</td>
+<td>真建树看着像敷衍</td>
+</tr>
+<tr class="even">
+<td>渝</td>
+<td>「变污也」</td>
+<td>真质地看着像变了质</td>
+</tr>
+<tr class="odd">
+<td>隅</td>
+<td>角落</td>
+<td>大方没有角</td>
+</tr>
+<tr class="even">
+<td>免</td>
+<td>脱除</td>
+<td>大器脱掉了「成」</td>
+</tr>
+<tr class="odd">
+<td>希</td>
+<td>稀</td>
+<td>大音近于无声</td>
+</tr>
+<tr class="even">
+<td>隐</td>
+<td>蔽</td>
+<td>道藏起来，且没有名字</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这张表里最要紧的是头一个字。「反」不是「返回」，是「翻过来」。</strong></p>
+<p><strong>这两义今天常被混成一条：反正都要回去，翻过去和走回来差不多。</strong></p>
+<p><strong>可它们的手感完全不同：</strong><br />
+<strong>「返回」是沿着原路走回来，脚下还是那条路；</strong><br />
+<strong>「翻覆」是把整张桌子掀过来，桌上摆的东西全都颠倒了。</strong></p>
+<p><strong>「反者道之动」是后一种。所以道不是在原路上往回走，是把人摆的那个正反面整个掀过来。</strong></p>
+<p>一句分辨：<strong>返回是同一条路走两遍，翻覆是同一张桌子换一面。</strong></p>
+<hr />
+<h2 id="四反一只手掀翻一个面">四、「反」：一只手，掀翻一个面</h2>
+<p>「反」，从又从厂。</p>
+<p><strong>「又」是手，「厂」是崖岸——一只手在崖上扳动什么，把东西翻过去。</strong></p>
+<p><strong>所以这个字的画面是「动手翻」，不是「转身走」。</strong></p>
+<p><strong>而本章十一个「如」，全是这个动作的结果：</strong></p>
+<p><strong>你把一件东西翻过来，它朝着你的那一面，就成了反面。</strong></p>
+<p><strong>明翻过来是昧，进翻过来是退，平翻过来是颣；谷、辱、不足、偷、渝，也全是同一只手翻出来的。</strong></p>
+<p><strong>这也解释了本章那个奇怪的开头：为什么下士要「大笑」？</strong></p>
+<p><strong>因为他不笨。他看见的确实是一个反面——一个被翻过来的、背面朝外的道。</strong></p>
+<p><strong>他笑的是那个背面。而老子站在正面，知道自己手里握着的是同一件东西。</strong></p>
+<p>一句分辨：<strong>下士没有看错，他看的是背面；他只是不知道那件东西还有另一面。</strong></p>
+<hr />
+<h2 id="五三士不是三种人是三种边界">五、三士：不是三种人，是三种边界</h2>
+<p><strong>下士执有。</strong></p>
+<p><strong>他只认有形、有成果、有输赢、有定型的东西。你跟他讲虚、讲退、讲不足、讲无名，他听到的不是另一个层次，是「没有」。</strong></p>
+<p><strong>所以「大笑」不是轻慢，是真诚的不信——他确实觉得你在说一件不存在的事。</strong></p>
+<p><strong>中士在中间。</strong></p>
+<p><strong>他看见了那个空的作用，可他一动手，还是照着边界去动。所以他「若存若亡」：早上信，晚上疑；讲的时候通，做的时候断。</strong></p>
+<p><strong>上士勤能行之。</strong></p>
+<p><strong>「勤」在这里不是刻苦。帛书作「堇」，通「勤」——绵绵不断的意思，不是一次用力。</strong></p>
+<p><strong>上士的不同不在他更能吃苦，在他不再需要边界。他知道那条线是自己画的，所以线一撤，路就通了。</strong></p>
+<p><strong>这三层的分界，不是境界高低，是「把边界当不当真」。</strong></p>
+<p><strong>下士把边界当真，所以只信边界内的东西；中士知道边界是画的，可还是照着它活；上士知道边界是画的，于是不照它活。</strong></p>
+<p>一句分辨：<strong>三个人看同一只杯子：一个只看见壁，一个看见空却不敢松手，一个知道壁和空本来是一回事。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="41" data-stem="ch41b-fan-guo-lai">
+<svg viewBox="0 0 380 566" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一整章十一个「如」，都在说同一件事：道难看" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="566" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 一 章 · 翻 面</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">翻过来，全是反面</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">不是深奥，是不好看。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">反，《说文》「覆也」，从又从厂——</text>
+<text x="190" y="127" font-size="5.2" fill="#6E6459" text-anchor="middle">一只手在崖上把东西翻过来；不是转身走。</text>
+<rect x="70" y="166" width="76" height="9" fill="#F2EADA" stroke="#2F2A24" stroke-width="1"/>
+<line x1="78" y1="166" x2="78" y2="152" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="138" y1="166" x2="138" y2="152" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M156,182 a16,16 0 0 1 0,-22" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M156,160 l-5,5 M156,160 l5,5" fill="none" stroke="#A2503B" stroke-width="0.8"/>
+<text x="60" y="190" font-size="5.2" fill="#2F2A24" text-anchor="middle">正面</text>
+<text x="196" y="164" font-size="5.2" fill="#2F2A24">翻一下，正面对你的那一面，就成了反面。</text>
+<text x="196" y="178" font-size="6.0" fill="#6E6459">下士笑的是那个背面；老子手里握的是同一件东西。</text>
+<text x="196" y="194" font-size="5.2" fill="#A2503B">他笑，是因为他站在原来那一面。</text>
+<line x1="24" y1="208" x2="338" y2="208" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="218" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="34" y="234" font-size="5.2" fill="#2F2A24">明道</text>
+<text x="82" y="233" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="116" y="234" font-size="5.2" fill="#A2503B">昧</text>
+<rect x="188" y="218" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="202" y="234" font-size="5.2" fill="#2F2A24">进道</text>
+<text x="250" y="233" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="284" y="234" font-size="5.2" fill="#A2503B">退</text>
+<rect x="20" y="248" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="34" y="264" font-size="5.2" fill="#2F2A24">夷道</text>
+<text x="82" y="263" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="116" y="264" font-size="5.2" fill="#A2503B">颣</text>
+<rect x="188" y="248" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="202" y="264" font-size="5.2" fill="#2F2A24">上德</text>
+<text x="250" y="263" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="284" y="264" font-size="5.2" fill="#A2503B">谷</text>
+<rect x="20" y="278" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="34" y="294" font-size="5.2" fill="#2F2A24">大白</text>
+<text x="82" y="293" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="116" y="294" font-size="5.2" fill="#A2503B">辱</text>
+<rect x="188" y="278" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="202" y="294" font-size="5.2" fill="#2F2A24">广德</text>
+<text x="250" y="293" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="284" y="294" font-size="5.2" fill="#A2503B">不足</text>
+<rect x="20" y="308" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="34" y="324" font-size="5.2" fill="#2F2A24">建德</text>
+<text x="82" y="323" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="116" y="324" font-size="5.2" fill="#A2503B">偷</text>
+<rect x="188" y="308" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="202" y="324" font-size="5.2" fill="#2F2A24">质真</text>
+<text x="250" y="323" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="284" y="324" font-size="5.2" fill="#A2503B">渝</text>
+<rect x="20" y="338" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="34" y="354" font-size="5.2" fill="#2F2A24">大方</text>
+<text x="82" y="353" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="116" y="354" font-size="5.2" fill="#A2503B">无隅</text>
+<rect x="188" y="338" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="202" y="354" font-size="5.2" fill="#2F2A24">大器</text>
+<text x="250" y="353" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="284" y="354" font-size="5.2" fill="#A2503B">免成</text>
+<rect x="20" y="368" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="34" y="384" font-size="5.2" fill="#2F2A24">大音</text>
+<text x="82" y="383" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="116" y="384" font-size="5.2" fill="#A2503B">希声</text>
+<rect x="188" y="368" width="160" height="24" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="202" y="384" font-size="5.2" fill="#2F2A24">大象</text>
+<text x="250" y="383" font-size="5.2" fill="#6E6459" text-anchor="middle">如</text>
+<text x="284" y="384" font-size="5.2" fill="#A2503B">无形</text>
+<text x="190" y="406" font-size="5.2" fill="#4A5C55" text-anchor="middle">道隐无名：名字贴不住，因为它分不开。</text>
+<rect x="20" y="418" width="340" height="46" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="434" font-size="5.2" fill="#2F2A24" text-anchor="middle">不是道难懂，是道难看；难懂可以学，难看只能翻过来看。</text>
+<text x="190" y="449" font-size="5.2" fill="#6E6459" text-anchor="middle">翻过来的东西，永远背对着站在原来那一面的人。</text>
+<text x="190" y="462" font-size="5.2" fill="#4A5C55" text-anchor="middle">方到极处，是不需要角来证明自己是方的。</text>
+<line x1="20" y1="478" x2="360" y2="478" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="492" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="508" font-size="8.4" fill="#2F2A24">「晚成」是把终点挪远，「免成」是把终点取消。</text>
+<text x="20" y="524" font-size="8.4" fill="#2F2A24">不是它没有样子，是任何样子都只是它的一块。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、三士：不是三种人，是三种边界」</i><b>翻过来，全是反面</b>读图一句：「晚成」是把终点挪远，「免成」是把终点取消。</figcaption>
+</figure>
+<h2 id="六明道如昧真明没有影子">六、明道如昧：真明没有影子</h2>
+<p>「明道如昧」。</p>
+<p><strong>俗世的明，是有对象的明：灯照亮一张桌子，就有明处，也有暗处。有明必有影，这是它成立的代价。</strong></p>
+<p><strong>而道的明，没有对象——它不是照亮什么，是它本身就没有暗处可对照。</strong></p>
+<p><strong>没有对照，在人的眼里就等于「不明」。</strong></p>
+<p><strong>所以「如昧」不是道的谦辞，是它的处境：</strong></p>
+<p><strong>一个没有影子的东西，站在一个到处是影子的世界里，看上去就是暗的。</strong></p>
+<p>一句分辨：<strong>不是它暗，是它没有影子可以证明自己亮。</strong></p>
+<hr />
+<h2 id="七进道如退颣是丝上的结">七、进道如退：颣是丝上的结</h2>
+<p>「进道如退，夷道如颣」。</p>
+<p><strong>俗世的进，是向外扩：多一点地盘、多一点名、多一点成果。它的「进」可以用尺量。</strong></p>
+<p><strong>道的进，是向内撤：撤掉一层边界，撤掉一层自我。撤掉之后，尺上什么都没涨——所以看着是退。</strong></p>
+<p><strong>「夷道如颣」更狠。</strong></p>
+<p><strong>「夷」是平。而「颣」，《说文》「丝节也」——丝上的疙瘩。</strong></p>
+<p><strong>一根丝，最要紧的是匀；只要有一处粗了一点，就成了「节」。</strong></p>
+<p><strong>而一根丝上的节，摸上去只有一点点，却让整匹布在那儿挂住、跳线。</strong></p>
+<p><strong>所以「夷道如颣」说的是：最平的大路，在人看来处处是疙瘩。</strong></p>
+<p><strong>为什么？因为那些「疙瘩」不在路上，在手摸的那一层。路是平的，手上有茧、有旧伤、有偏见，摸哪儿都硌。</strong></p>
+<p>一句分辨：<strong>丝上的结是真的，可它只在丝上；路上的「颣」，多数在走路的人手上。</strong></p>
+<hr />
+<h2 id="八上德如谷大白如辱">八、上德如谷，大白如辱</h2>
+<p>「上德如谷」。</p>
+<p><strong>谷是水的出口。它的德不是蓄，是让水从自己身上过去。</strong></p>
+<p><strong>所以「上德如谷」不是「上德很谦虚」，是「上德的形状是一个空的通道」。</strong></p>
+<p><strong>一个人德行真的厚，别人在他身边的感觉不是被压住，是水能流过去。</strong></p>
+<p>「大白如辱」。</p>
+<p><strong>俗世的白，要干净，要排除：白墙上有一个点，整面墙就不白了。</strong></p>
+<p><strong>而真正的白，是不跟黑对立的那种白——它含着垢也不显脏。</strong></p>
+<p><strong>《说文》「辱，耻也」。这里的「辱」不是被人侮辱，是「看上去有污点」。</strong></p>
+<p><strong>所以这一句是说：最干净的东西，看上去反而不那么干净，因为它不筛。</strong></p>
+<p>一句分辨：<strong>筛得干净的是筛子，不是水。</strong></p>
+<hr />
+<h2 id="九广德如不足建德如偷质真如渝">九、广德如不足，建德如偷，质真如渝</h2>
+<p>「广德如不足」。</p>
+<p><strong>俗世的广，是「够」：圆满、齐备、没有缺口。</strong></p>
+<p><strong>而真正的广，是永远留着一个口——一围死，就不再长了。</strong></p>
+<p><strong>所以它看起来永远差一点。</strong></p>
+<p>「建德如偷」。</p>
+<p><strong>「偷」，《说文》「苟且也」——马虎、不认真、不见功夫。</strong></p>
+<p><strong>俗世的建树，要看得见：奠基、立柱、刻碑、留名。</strong></p>
+<p><strong>而真正在建的人，做的是拆自己：拆一层自见、拆一层自伐。这活儿全是往里的，外头看，像什么都没干。</strong></p>
+<p><strong>所以「如偷」：一个真在修的人，在旁人眼里像个混日子的。</strong></p>
+<p>「质真如渝」。</p>
+<p><strong>「渝」，《说文》「变污也」——从清变浊。</strong></p>
+<p><strong>俗世的真，要恒定：人设不变、口径不变、立场不变。</strong></p>
+<p><strong>而真正的真，是体不变、相随缘：该硬的时候硬，该软的时候软，看着像反复无常。</strong></p>
+<p><strong>所以「如渝」：最真的那个，看着像变脏了、变节了。</strong></p>
+<p>一句分辨：<strong>不变的是那个东西，变的是它今天的样子；把样子当成本体的人，就以为它脏了。</strong></p>
+<hr />
+<h2 id="十大方无隅方而没有角">十、大方无隅：方而没有角</h2>
+<p>「大方无隅」。</p>
+<p><strong>「隅」是角落。</strong></p>
+<p><strong>凡「方」，必有四角；有角，就有内外、有边界、有「这边」和「那边」。</strong></p>
+<p><strong>大方无隅，不是说它圆，是说它没有边——</strong></p>
+<p><strong>一个没有角落的方，你从哪儿进去都算里面。</strong></p>
+<p><strong>这是本章从「德」转到「象」的那一步：前面讲的是人的样子，从这里开始讲物的样子。</strong></p>
+<p><strong>而四种最大的物——方、器、音、象——一条条都被取掉了它们最要紧的那个特征：角、成、声、形。</strong></p>
+<p>一句分辨：<strong>方到极处，是不需要角来证明自己是方的。</strong></p>
+<hr />
+<h2 id="十一大器免成免是脱掉">十一、大器免成：免，是脱掉</h2>
+<p>这是本章最要紧的一处，也是千年误读最深的一处。</p>
+<p><strong>通行本作「大器晚成」——大的器物，成熟得晚。</strong></p>
+<p><strong>帛书甲、乙本作「大器免成」。</strong></p>
+<p><strong>「免」，脱除、除去。所以「大器免成」不是「来不及成」，是「把成这件事脱掉了」。</strong></p>
+<p><strong>这两个读法差得极远：</strong></p>
+<p><strong>「晚成」是一句安慰话：慢慢来，总会成的。它承认「成」是终点，只是把终点推远一点。</strong></p>
+<p><strong>「免成」是一句拆台话：真正的器，不往那个终点去。</strong></p>
+<p><strong>为什么不去？因为「成」在这个体系里，就是「定型」。</strong></p>
+<p><strong>而一定型，就碰上第三十章那句「物壮则老」：壮是顶点，顶点后面只有下坡。</strong></p>
+<p><strong>所以「免成」不是「不成器」，是「不封口」——永远还留着一处在变。</strong></p>
+<p><strong>这也正好接上本章前面那九个「如」：凡是被翻过来的东西，都在「未完成」的状态里；一完成，它就硬了，硬了就不再翻。</strong></p>
+<p>一句分辨：<strong>「晚成」是把终点挪远，「免成」是把终点取消。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="41" data-stem="ch41c-san-zhong-kan-bei">
+<svg viewBox="0 0 380 606" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="下士看见壁，就把空当作「没有」" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="606" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 一 章 · 有 无</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">三种看杯</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">有之以为利，无之以为用。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">上士闻道，勤能行之；中士闻道，若存若亡；下士闻道，大笑之。</text>
+<text x="190" y="127" font-size="5.2" fill="#A2503B" text-anchor="middle">弗笑，不足以为道。</text>
+<text x="24" y="162" font-size="8.4" fill="#A2503B">下士</text>
+<text x="24" y="176" font-size="5.8" fill="#6E6459">只看见壁</text>
+<path d="M80,164 L87,216 L125,216 L132,164 " fill="none" stroke="#2F2A24" stroke-width="1"/><line x1="87" y1="216" x2="125" y2="216" stroke="#2F2A24" stroke-width="1"/><ellipse cx="106" cy="166" rx="25" ry="5" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<text x="106" y="186" font-size="9.0" fill="#A2503B" text-anchor="middle">×</text>
+<text x="138" y="174" font-size="5.2" fill="#A2503B">空＝</text>
+<text x="144" y="186" font-size="5.2" fill="#A2503B">「没有」</text>
+<text x="170" y="178" font-size="5.2" fill="#2F2A24">他摸得到的是壁：有形、有成果、有输赢、有定型。</text>
+<text x="170" y="194" font-size="5.2" fill="#6E6459">壁里的那一块，他听成「不存在」。</text>
+<text x="170" y="214" font-size="5.2" fill="#A2503B">所以他笑——笑的是那块空。</text>
+<text x="24" y="278" font-size="8.4" fill="#2F2A24">中士</text>
+<text x="24" y="292" font-size="5.6" fill="#6E6459">看见空，不敢松手</text>
+<path d="M80,280 L87,332 L125,332 L132,280 " fill="none" stroke="#2F2A24" stroke-width="1"/><line x1="87" y1="332" x2="125" y2="332" stroke="#2F2A24" stroke-width="1"/><ellipse cx="106" cy="282" rx="25" ry="5" fill="none" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="4 4"/>
+<text x="106" y="306" font-size="6.0" fill="#A2503B" text-anchor="middle">空</text>
+<path d="M134,284 a12,9 0 0 1 14,4" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="148" y1="288" x2="150" y2="296" stroke="#2F2A24" stroke-width="1"/>
+<text x="136" y="308" font-size="4.9" fill="#6E6459">手抓着壁</text>
+<text x="170" y="294" font-size="5.2" fill="#2F2A24">他看得出空有用，可一动手，还是照着壁去动。</text>
+<text x="170" y="310" font-size="5.2" fill="#6E6459">早上信，晚上疑；讲的时候通，做的时候断。</text>
+<text x="170" y="330" font-size="5.2" fill="#2F2A24">知道了是一回事，松手是另一回事。</text>
+<text x="24" y="394" font-size="8.4" fill="#4A5C55">上士</text>
+<text x="24" y="408" font-size="5.8" fill="#6E6459">壁空一起用</text>
+<path d="M80,396 L87,448 L125,448 L132,396 " fill="none" stroke="#2F2A24" stroke-width="1"/><line x1="87" y1="448" x2="125" y2="448" stroke="#2F2A24" stroke-width="1"/><ellipse cx="106" cy="398" rx="25" ry="5" fill="none" stroke="#2F2A24" stroke-width="1"/><path d="M83,416 L129,416 L126,447 L86,447 Z" fill="#DCE6E0" stroke="none"/><line x1="83" y1="416" x2="129" y2="416" stroke="#4A5C55" stroke-width="0.7"/>
+<text x="106" y="424" font-size="5.6" fill="#4A5C55" text-anchor="middle">水</text>
+<path d="M76,388 a30,10 0 0 1 60,0" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<text x="106" y="384" font-size="5.0" fill="#4A5C55" text-anchor="middle">一体</text>
+<text x="170" y="410" font-size="5.2" fill="#2F2A24">壁围出空，空盛住水；两样一起，杯才成杯。</text>
+<text x="170" y="426" font-size="5.2" fill="#6E6459">他不照那条线活，所以线一撤，路就通了。</text>
+<text x="170" y="446" font-size="5.2" fill="#4A5C55">弗笑，不足以为道：被笑，是道的常态。</text>
+<rect x="20" y="472" width="340" height="46" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="488" font-size="5.2" fill="#2F2A24" text-anchor="middle">下士把空当成「没有」，所以只认壁；他并没有看错——</text>
+<text x="190" y="503" font-size="5.2" fill="#6E6459" text-anchor="middle">空不是没有，是这个器能用的那一处。</text>
+<text x="190" y="516" font-size="5.2" fill="#4A5C55" text-anchor="middle">有之以为利，无之以为用。</text>
+<line x1="20" y1="532" x2="360" y2="532" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="546" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="562" font-size="8.4" fill="#2F2A24">下士没有看错，他看的是背面；他只是不知道那件东西还有另一面。</text>
+<text x="20" y="578" font-size="8.4" fill="#2F2A24">有之以为利，无之以为用。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「十一、大器免成：免，是脱掉」</i><b>三种看杯</b>读图一句：下士没有看错，他看的是背面；他只是不知道那件东西还有另一面。</figcaption>
+</figure>
+
+<figure class="yili-fig" data-ch="41" data-stem="ch41d-da-qi-mian-cheng">
+<svg viewBox="0 0 380 486" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「晚成」把终点挪远，「免成」把终点取消" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="486" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 一 章 · 免 成</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">大器免成</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">不是不成器，是不封口。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.2" fill="#2F2A24" text-anchor="middle">帛书本作「大器免成」；通行本作「大器晚成」。</text>
+<text x="190" y="127" font-size="5.2" fill="#A2503B" text-anchor="middle">「免」，脱除、除去——把「成」这件事从器上摘下来。</text>
+<text x="24" y="154" font-size="5.2" fill="#6E6459">通行本 · 晚成</text>
+<path d="M58,172 L64,222 L104,222 L110,172 Z" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="57" y1="166" x2="111" y2="166" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="57" y1="166" x2="57" y2="172" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="111" y1="166" x2="111" y2="172" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="118" y1="182" x2="150" y2="182" stroke="#C9B79A" stroke-width="0.6" stroke-dasharray="6 5"/>
+<line x1="150" y1="174" x2="150" y2="206" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M150,174 l14,4 l-14,4 z" fill="#A2503B"/>
+<text x="157" y="218" font-size="5.2" fill="#A2503B" text-anchor="middle">终点还在</text>
+<text x="84" y="238" font-size="5.6" fill="#6E6459" text-anchor="middle">慢慢来，总会成的</text>
+<text x="190" y="182" font-size="5.2" fill="#2F2A24">承认「成」是终点，只把终点推远一点。</text>
+<text x="190" y="198" font-size="5.2" fill="#6E6459">盖还盖着，器还朝定型走。</text>
+<text x="190" y="216" font-size="5.2" fill="#2F2A24">这是一句安慰话。</text>
+<text x="24" y="258" font-size="5.2" fill="#4A5C55">帛书本 · 免成</text>
+<path d="M58,276 L64,326 L104,326 L110,276 Z" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<ellipse cx="84" cy="276" rx="26" ry="5" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M70,270 a14,6 0 0 1 28,0" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="4 3"/>
+<text x="84" y="262" font-size="5.2" fill="#A2503B" text-anchor="middle">口一直开着</text>
+<text x="130" y="288" font-size="9.0" fill="#A2503B" text-anchor="middle">成</text>
+<line x1="120" y1="284" x2="140" y2="284" stroke="#A2503B" stroke-width="1.1"/>
+<text x="130" y="306" font-size="5.0" fill="#6E6459" text-anchor="middle">免＝脱除</text>
+<text x="84" y="334" font-size="5.2" fill="#4A5C55" text-anchor="middle">不封口，还留着一处在变</text>
+<text x="190" y="286" font-size="5.2" fill="#2F2A24">不往那个终点去，因为「成」就是「定型」。</text>
+<text x="190" y="302" font-size="5.9" fill="#6E6459">一定型，就碰上「物壮则老」：顶点后面只有下坡。</text>
+<text x="190" y="320" font-size="5.2" fill="#4A5C55">所以它一直留着一处没完成。</text>
+<line x1="24" y1="346" x2="338" y2="344" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="352" width="340" height="48" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="368" font-size="5.2" fill="#2F2A24" text-anchor="middle">「免成」不是不成器，是不封口——永远还留着一处在变。</text>
+<text x="190" y="383" font-size="5.2" fill="#6E6459" text-anchor="middle">一个「免」字和一个「善」字，把「成」分成两件事：自己的成，和让别人成。</text>
+<text x="190" y="396" font-size="5.2" fill="#4A5C55" text-anchor="middle">它不给自己定型，所以能给别人留出形。</text>
+<line x1="20" y1="414" x2="360" y2="414" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="428" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="444" font-size="8.4" fill="#2F2A24">「晚成」是把终点挪远，「免成」是把终点取消。</text>
+<text x="20" y="460" font-size="8.4" fill="#2F2A24">不是它没有样子，是任何样子都只是它的一块。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十一、大器免成：免，是脱掉」</i><b>大器免成</b>读图一句：「晚成」是把终点挪远，「免成」是把终点取消。</figcaption>
+</figure>
+<h2 id="十二大音希声大象无形">十二、大音希声，大象无形</h2>
+<p>「大音希声」。</p>
+<p><strong>「希」是稀，是少到近乎没有。</strong></p>
+<p><strong>凡有声，都是两个东西碰上：鼓与槌，弦与指，气与喉。</strong></p>
+<p><strong>一碰就有摩擦，有摩擦就有边——所以一切声音都在宣布「这里是两样东西」。</strong></p>
+<p><strong>而大的音，是一体的振动，没有两样东西相碰，因此听不到那个「碰」。</strong></p>
+<p><strong>不是它声音小，是没有谁在敲。</strong></p>
+<p>「大象无形」。</p>
+<p><strong>凡是「象」，都是被框出来的一块：一扇窗、一个取景、一个定义。</strong></p>
+<p><strong>而大象，是整个——你没法用框子框住整片天，因为框子的边也是天的一部分。</strong></p>
+<p><strong>所以「无形」不是「没有形状」，是「框不住」。</strong></p>
+<p>一句分辨：<strong>不是它没有样子，是任何样子都只是它的一块。</strong></p>
+<hr />
+<h2 id="十三道隐无名善始且善成">十三、道隐无名，善始且善成</h2>
+<p>「道隐无名。」</p>
+<p><strong>「隐」，《说文》「蔽也」——被遮住。</strong></p>
+<p><strong>而「无名」不是「还没有名字」，是「名字贴不住」。</strong></p>
+<p><strong>一个东西能被命名，前提是它能被和别的东西分开；道分不开，所以名不上。</strong></p>
+<p><strong>「夫唯道，善始且善成。」</strong></p>
+<p><strong>这一句是全章的落点，也是全书的落点之一。</strong></p>
+<p><strong>注意它没有说「善成其大」「善成其名」。它说的是「善始且善成」：</strong></p>
+<p><strong>善于开始，也善于完成——但完成的那个「成」，不是本章前面被「免」掉的那个「成」。</strong></p>
+<p><strong>前面免掉的是「定型之成」；这里说的是「成物之成」：万物该长的都长成了，道没有替它们长。</strong></p>
+<p><strong>一个「免」字和一个「善」字，把「成」分成了两件事：自己的成，和让别人成。</strong></p>
+<p>一句分辨：<strong>它不给自己定型，所以能给别人留出形。</strong></p>
+<hr />
+<h2 id="十四与第二十至四十章的闭环">十四、与第二十至四十章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>反为动，弱为用</td>
+<td>万物自化，善始善成</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>明如昧，进如退，德如谷</td>
+<td>不见其德而德厚</td>
+</tr>
+<tr class="odd">
+<td>治道</td>
+<td>不以名裁物，不以兵强天下</td>
+<td>天下自宾</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>识反则行，执俗则笑</td>
+<td>勤而行之</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>尚进、尚显、尚满、尚名</td>
+<td>大笑，且终身不得</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，曲全洼盈。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：果而勿强，物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止，朴虽小。<br />
+第三十三章：自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：执大象，执的是自己。<br />
+第三十六章：微明观往复，守渊藏器。<br />
+第三十七章：守无为，以朴镇躁。<br />
+第三十八章：去彼取此，舍华取实。<br />
+第三十九章：得一，贵以贱为本。<br />
+第四十章：反者道之动，弱者道之用。</p>
+<p>本章：<strong>识「反」为覆，则十一个「如」皆是同一只手翻出来的背面；免成，故善成。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·下士</td>
+<td>只认有形有果；听见虚、退、不足、无名，判定为「没有」，故大笑</td>
+</tr>
+<tr class="even">
+<td>治流·中士</td>
+<td>知道空有用，动手仍照边界；早上信晚上疑，若存若亡</td>
+</tr>
+<tr class="odd">
+<td>体道·上士</td>
+<td>知边界是心画的，撤线即通路；绵绵而行，不靠一次用力</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-2">十五、儒道校准</h2>
+<p><strong>一、儒家的「成」，是「立」。</strong></p>
+<p>立德、立功、立言，三样都要立起来，还要「虽久不废」。<strong>这是把一个更好的人，立在世人眼前。</strong></p>
+<p><strong>这个方向本身没有错。</strong> 一个社会若无人肯立，就没有标准可循。</p>
+<p><strong>二、老子的「成」，是「不立而成」。</strong></p>
+<p><strong>他也讲成，但他把「成」的落点从「立起来给人看」挪到「长出来不必看」。</strong></p>
+<p><strong>所以分歧不在「成不成」，在「成给谁看」。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家只好虚名。</strong></p>
+<p><strong>「三不朽」的原文里，「立言」排在「立德」「立功」之后，且三者的前提都是「虽久不废」——它讲的是经得起时间的检验，不只是经得起当世的掌声。</strong></p>
+<p><strong>老子要挑的，是另一处：一个人一旦把「成」定在「被看见」，他的成就有多重，就依赖看的人有多少。</strong></p>
+<p>一句收束：<strong>一个把德立在世上，一个把德放回身上；前者要人记得，后者只要自己不散。</strong></p>
+<hr />
+<h2 id="十六避坑要点-2">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把「反」读成「返回」。</strong> 《说文》「覆也」——翻过来；<strong>返回是同一条路走两遍，翻覆是同一张桌子换一面。</strong></li>
+<li><strong>把三士读成三种悟性。</strong> 分界不在聪明，在「把边界当不当真」：一个当真、一个知道却照做、一个不照做。</li>
+<li><strong>把「勤能行之」读成刻苦。</strong> 帛书作「堇」，通勤，是绵绵不断；<strong>上士不是更用力，是更不需要用力。</strong></li>
+<li><strong>把「大笑」读成轻慢。</strong> 下士看见的确实是一个反面；<strong>他不是看错，是只看了背面。</strong></li>
+<li><strong>把「明道如昧」读成谦虚。</strong> 真明没有影子——<strong>一个没有影子的东西，站在到处是影子的世界里，看着就是暗的。</strong></li>
+<li><strong>把「夷道如颣」读成路真的不平。</strong> 颣是「丝节」，丝上的疙瘩；<strong>那些疙瘩多半在摸它的那只手上。</strong></li>
+<li><strong>把「建德如偷」读成消极。</strong> 「偷」是「苟且」，是看着不用功；<strong>真在修的人做的是拆自己，外头看像什么都没干。</strong></li>
+<li><strong>把「质真如渝」读成变节。</strong> 「渝」是「变污」；<strong>变的是样子，不是本体——把样子当本体，才以为它脏了。</strong></li>
+<li><strong>把「大器晚成」当成原文。</strong> 帛书作「大器免成」，免是脱除；<strong>「晚成」把终点挪远，「免成」把终点取消。</strong></li>
+<li><strong>把「善始且善成」读成「道把事都办好了」。</strong> 它免掉的是自己定型，善成的是让别人成——<strong>它不给自己定型，所以能给别人留出形。</strong></li>
+</ol>
+<hr />
+<h2 id="十七本章结语-2">十七、本章结语</h2>
+<p>这一章读起来像一篇谜语：十一个「如」，条条都反。</p>
+<p><strong>但它不是谜语，是一份误读记录。</strong></p>
+<p><strong>老子把「道在人眼里长什么样」一条一条抄了下来：暗的、退的、有疙瘩的、空的、有污的、不够的、敷衍的、变质的、没有角的、没做完的、没声音的、没形状的、没名字的。</strong></p>
+<p><strong>十三条，没有一条是好看的。</strong></p>
+<p><strong>而他要说的只有一句：这不是道的问题，是「反」的问题。</strong></p>
+<p><strong>同一件东西，翻过来就是另一个样子；而人总是站在自己那一面，判定翻过来的那一面是假的。</strong></p>
+<p><strong>所以本章真正教人的，不是十三个形容词，是一个动作：把东西翻过来看。</strong></p>
+<p><strong>翻过来看，还不算完——还要知道，翻过来的那一面，本来也是它。</strong></p>
+<p>一句收束：<strong>道不是难懂，是难看；能看懂难看的东西，才叫上士。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+被看错不是失败，是站位不同：翻过来的东西，总背着人。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+明道若昧：亮到刺眼的那一步，先收一收。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+大器免成：别急着完工，器还在长。</p>
+</blockquote>
+<h2 id="本章金句-40">本章金句</h2>
+<blockquote>
+<p>「反」不是返回，是翻过来；返回是同一条路走两遍，翻覆是同一张桌子换一面。</p>
+<p>下士没有看错，他看的是背面；他只是不知道那件东西还有另一面。</p>
+<p>不是它暗，是它没有影子可以证明自己亮。</p>
+<p>丝上的结是真的，可它只在丝上；路上的「颣」，多数在走路的人手上。</p>
+<p>筛得干净的是筛子，不是水。</p>
+<p>不变的是那个东西，变的是它今天的样子。</p>
+<p>「晚成」是把终点挪远，「免成」是把终点取消。</p>
+<p>不是它没有样子，是任何样子都只是它的一块。</p>
+<p>它不给自己定型，所以能给别人留出形。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>不是道有多深，是你站错了那一面。</td></tr>
+<tr class="even"><td>行</td><td>听见「不像」的时候，先换站位，再判断。</td></tr>
+<tr class="odd"><td>归</td><td>十一个「如」，都是翻面看见的。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-40">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>原文（以帛书为正，校正传世本谬误）</strong></p>
+<p>上士闻道，勤能行之；</p>
+<p>中士闻道，若存若亡；</p>
+<p>下士闻道，大笑之。</p>
+<p>弗笑，不足以为道。</p>
+<p>是以建言有之曰：</p>
+<p>明道如昧，进道如退，夷道如颣。</p>
+<p>上德如谷，大白如辱，广德如不足，建德如偷，质真如渝。</p>
+<p>大方无隅，大器免成，大音希声，大象无形，道隐无名。</p>
+<p>夫唯道，善始且善成。</p>
+<p><strong>本章终极定位（全书枢纽）</strong></p>
+<p>第四十章给出道的客观运动公式：</p>
+<p>反者道之动，弱者道之用，有生于无。</p>
+<p>第四十一章给出人的主观认知匹配公式：</p>
+<p>道的一切显化，皆遵循「反」的翻转机制，因此必然反向于人类世俗本能认知。</p>
+<p>本章整章，只有一个核心：</p>
+<p>用「反」的字源本义 + 春秋时代世人价值观偏差，解释为什么道永远“看起来不对、不合常理、被俗人嘲笑”。</p>
+<p><strong>关键基石：「反」字说文解字·春秋真义（本章一切悖论的源头）</strong></p>
+<p>《说文解字》本义</p>
+<p>反，覆也。从又，厂反形。</p>
+<p>本义：翻转、倾覆、颠倒另一面。</p>
+<p>上古春秋无“返”字。</p>
+<p>「反」一字双义并存（未分化）：</p>
+<p>翻转对立：物极必反、转向反面（反俗、反向、反转）</p>
+<p>翻转归本：周行复返、回到本源（归根、复朴、归无）</p>
+<p>老子时代的社会语境（核心关键）</p>
+<p>春秋世人的主流价值观极其单一：</p>
+<ul>
+<li>尚进、尚强、尚显、尚满、尚刚、尚功、尚名、尚形</li>
+</ul>
+<p>所有人默认：向外扩张、彰显、占有、成型、胜出 = 正确、高级、上进</p>
+<p>老子观天地周行，发现：</p>
+<p>天地大道的真实运动，是持续“翻转世俗认知”。</p>
+<p>世人执「有、进、刚、显、满、形」</p>
+<p>大道行「无、退、柔、隐、虚、化」</p>
+<p>👉 道的运动逻辑，天生和人类世俗认知完全反向。</p>
+<p>这就是本章所有“看似矛盾、看似吃亏、看似倒退”的唯一底层原因。</p>
+<p>「反者道之动」落地本章的终极定义</p>
+<p><strong>向外翻转：</strong>一切世俗极致，必翻转为对立面（盛极必衰、满极必虚、刚极必断）</p>
+<p><strong>向内翻转：</strong>一切向外生发，终将翻转归本（由有返无、由形返虚、由分立返一体）</p>
+<p>四十一章整章，就是「反者道之动」在人性、德行、认知、境界上的全景落地。</p>
+<p><strong>杯子三层认知模型（全章心性底层）</strong></p>
+<p>为彻底贯通，固定终极喻体：</p>
+<ul>
+<li><p>杯壁 = 有、边界、分别、定型、世俗实相</p></li>
+<li><p>杯内空 = 局部之无、有限虚空、功用之用</p></li>
+<li><p>杯外无垠虚空 = 大道一体、无边界、心即宇宙</p></li>
+</ul>
+<p>三层人，不是天赋差异，是执边界深浅差异：</p>
+<p>下士｜执死杯壁（执有）</p>
+<p>只认有形、成果、显相、输赢、定型。</p>
+<p>完全无法理解「虚、退、隐、不足、无名」的大用。</p>
+<p>所以闻道必笑：道完全反他的世界观。</p>
+<p>中士｜看见杯空、困于杯壁（滞有无之间）</p>
+<p>懂“无之为用”，但破不了心造边界。</p>
+<p>时而悟道、时而落俗，若存若亡、摇摆不定。</p>
+<p>上士｜洞见边界为假名（归无合一）</p>
+<p>看透杯壁是心画的虚假分隔。</p>
+<p>杯内杯外本一空，心消边界即宇宙。</p>
+<p>看懂「反」是天地必然规律，所以主动顺反、勤而行之。</p>
+<p><strong>全章核心词汇·终极深解（交联字源+反道+边界体系）</strong></p>
+<p>三士层级（人心执边界的三种状态）</p>
+<ul>
+<li><p>下士大笑：执有太重，完全不兼容“反向之道”，道反俗，故必嘲。</p></li>
+<li><p>中士若存若亡：能见局部虚空，却脱不出分别边界，有无拉扯。</p></li>
+<li><p>上士勤能行之：不是努力苦修，是持续消融心的边界、持续顺道之反转规律。</p></li>
+</ul>
+<p>三句大道反向总相（反者道之动第一重显化）</p>
+<p>明道如昧</p>
+<p>世俗之明：光亮、清晰、有形可见、棱角分明</p>
+<p>大道之明：一体无边界、无分别、无光影对立</p>
+<p>正因为无相对、无分割，在俗人眼里反而幽暗不明。</p>
+<p>真明，反世俗之明。</p>
+<p>进道如退</p>
+<p>世俗之进：向外抓取、扩张、争先、立名、成型</p>
+<p>大道之进：向内消融边界、破除固化、收敛、归虚</p>
+<p>外在看似退让，内在是回归本源的深层跃进。</p>
+<p>真进，反世俗之进。</p>
+<p>夷道如颣</p>
+<p>夷＝平坦大通</p>
+<p>颣＝牵绊曲折</p>
+<p>道本体绝对平坦无障碍。</p>
+<p>所有曲折、卡点、内耗，全是人心层层画出的杯壁边界。</p>
+<p>人心多一分分别，大道多一分阻碍。</p>
+<p>五句上德反向之相（反者道之动第二重显化）</p>
+<p>上德如谷</p>
+<p>世俗德：行善彰显、端正立相、自我标榜</p>
+<p>大道德：空谷虚纳、无框无执、承载万有</p>
+<p>有德而不居德，是反世俗有德之相。</p>
+<p>大白如辱</p>
+<p>世俗白：洁净排他、高高在上、拒绝污浊</p>
+<p>大道白：无对立、无拣择、含纳一切垢辱</p>
+<p>一旦执着纯白之相，立刻生出边界割裂，纯白即污。</p>
+<p>真白，反世俗洁净之相。</p>
+<p>广德如不足</p>
+<p>世俗广德：圆满丰盛、完备有成、自我满足</p>
+<p>大道广德：虚空无尽、永不封边、永留生机</p>
+<p>一满即止、一封即死，永远不足，才是生生不息。</p>
+<p>建德如偷</p>
+<p>世俗建德：刻意修行、累加功德、向外展示</p>
+<p>大道建德：默默消融自我边界、无迹无相、不立有为</p>
+<p>真建树，是拆边界，不是建高度。</p>
+<p>真建，反世俗有为建树之相。</p>
+<p>质真如渝</p>
+<p>世俗真：固定人设、恒定形态、标准不变</p>
+<p>大道真：本体恒定、形态随缘、不被边界锁死</p>
+<p>体不变，相常变，看似游移，实则全真。</p>
+<p>四象终极破相（反者道之动第三重显化）</p>
+<p>大方无隅</p>
+<p>世俗方正：有棱角、有对错、有切割、有对立</p>
+<p>大道大方：不割裂一体虚空、不制造分别对立</p>
+<p>最大的公正，是不生出分割万物的边界。</p>
+<p>大器免成（帛书真义，推翻千年“晚成”误读）</p>
+<p>世俗器：定型、完成、封闭、有限、有终点</p>
+<p>大道大器：永不固化、永不封边、永不完成</p>
+<p>一旦彻底成型、完全为有，立刻抵达物壮则老的反转点。</p>
+<p>免成 = 不执完成态，永远处在运化生生之中。</p>
+<p>大音希声</p>
+<p>世俗声：碰撞、喧嚣、波动、对立</p>
+<p>大道音：一体虚空共振、无摩擦、无对立、近乎无声</p>
+<p>凡有声，皆是二相摩擦；无声，是一体圆融。</p>
+<p>大象无形</p>
+<p>世俗象：有形、有框、有图像、可定义</p>
+<p>大道象：无边虚空、不可截取、不可框定</p>
+<p>所有形相，都是心截取的局部；大道是整体，无形无相。</p>
+<p>道隐无名、善始且善成</p>
+<p>道不显现、不命名、不固化、不主宰。</p>
+<p>以弱者道之用的虚柔姿态，敞开无边场域，</p>
+<p>让万物从无中生有、有极反无、自化自成。</p>
+<p><strong>全章终极融合总解（一字不漏、全程闭环）</strong></p>
+<p>因《说文》「反」本义为翻转倾覆，且春秋时代世人价值观独尊向外进取、刚强显相、有形实有，</p>
+<p>而大道的核心运动规律正是反者道之动：</p>
+<p>万物极致必翻转对立，万物远行必翻转归本；</p>
+<p>道的一切运作，天然反向、逆俗、归虚、去相。</p>
+<p>人心执持边界（杯壁）的深浅不同，便生出闻道三层境界：</p>
+<p>下士完全执有，以世俗显相为真理，见大道反向、幽暗、退让、虚空、无名，完全违背自己的认知体系，故而大笑；</p>
+<p>中士窥见虚空功用，却无法破除心造边界，在有无、俗道之间拉扯摇摆、若存若亡；</p>
+<p>上士洞彻一切分立、对立、形相、定型皆是心画假名，内外虚空本为一体、心即宇宙，故主动顺道之反转规律，持续消融分别、绵绵践行。</p>
+<p>因此上古建言总结大道、上德的本真样貌：</p>
+<p>真明如暗、真进如退、真坦如曲；</p>
+<p>真德虚谷、真白含辱、真广常缺、真建无迹、真质无定；</p>
+<p>终极物象彻底破执：</p>
+<p>至方无棱角、大器不固化、大音无喧嚣、大象无形相；</p>
+<p>道隐无名、不立一切相，以柔弱虚空为用，</p>
+<p>善开万物之始、善成万物之化，</p>
+<p>任万物循「反」自动周行、自化归根。</p>
+<p>本章终极一句话定乾坤：</p>
+<p>一切世俗认知执“有”、执正、执显、执进、执定；</p>
+<p>大道运行恒“反”、翻转、归虚、去框、无名，</p>
+<p>故而真道真德，永远逆俗、隐朴、无成、无形、无尽。</p>
+<p><strong>全书连锁闭环（40→41章绝对咬合）</strong></p>
+<ul>
+<li><p>40章：道的客观规律——反为动、弱为用、有生于无</p></li>
+<li><p>41章：人的主观匹配——识反则行道，执俗则笑道，悟道皆反向</p></li>
+</ul>
+<p>不懂“反”字翻转本义，永远读不懂第四十一章。</p>
+<p>不懂心造边界、执有滞框，永远修不出上士境界。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章于「大器免成」「善始且善成」从帛书，异文与用字详见〔二〕。帛书异文六处：「勤而行之」帛书作「堇能行之」；「不笑」帛书作「弗笑」；「若昧」「若纇」帛书作「如费」「如类」；「大器晚成」帛书作「大器免成」；「善贷且成」帛书作「善始且善成」。本章「大器免成」「善始且善成」从帛书。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「反，覆也」「纇，丝节也」「偷，苟且也」「渝，变污也」「隐，蔽也」，见第三、六至十三节；《左传·襄公二十四年》叔孙豹「立德、立功、立言」三不朽，见第二节；青铜器铭文「子子孙孙永宝用」，见第二节。<br />
+〔四〕内证：参本书第三章（不尚贤）、第十六章（归根曰静）、第二十二章（抱一）、第二十八章（复归于朴）、第三十章（物壮则老）、第三十二章（知止）、第三十四章（弗为主）、第三十六章（微明）、第三十七章（守无为）、第三十九章（得一）、第四十章（反者道之动）。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

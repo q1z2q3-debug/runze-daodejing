@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十四章｜企者不立</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch23.html" data-next="ch25.html"><h1 id="第二十四章企者不立">第二十四章｜企者不立</h1>
+<blockquote>
+<p><strong>动卷</strong>｜卷内第二章（本卷共十一章）</p>
+</blockquote>
+<p align="center">
+企者不立，跨者不行；
+</p>
+<p align="center">
+自见者不明，自是者不彰，
+</p>
+<p align="center">
+自伐者无功，自矜者不长。
+</p>
+<p align="center">
+其在道也，曰：余食赘行。
+</p>
+<p align="center">
+物或恶之，故有道者不处。
+</p>
+<hr />
+<h2 id="本章导读-23">本章导读</h2>
+<p>上一章说：多言即用力，用力必不久。这一章把镜头推近，看那个「用力」具体长什么样子。</p>
+<p>两个动作：踮脚，跨步。四个后果：不明、不彰、无功、不长。一个总判：余食赘行。</p>
+<p>这一章短，六十个字，但它是全书最不客气的一章。前面各章多是说「怎样才对」，这一章直接指着人的鼻子说：<strong>你这个动作是多余的，而且难看。</strong></p>
+<p>要知道，老子很少用这么具体的身体动作来骂人。踮脚、跨步、剩饭、瘤子——这四个词放在一起，一点都不玄。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>踮脚与跨步是同一件事：把身子借出去换高与快；四个「自」是同一只手，余食赘行即其形状。</p>
+<h2 id="本章原文-23">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+企者不立，跨者不行；自见者不明，自是者不彰，自伐者无功，自矜者不长。其在道也，曰：余食赘行。物或恶之，故有道者不处。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「企」，《说文》「举踵也」，踮起脚跟。「跨」，《说文》「渡也」，大步越行。「余食」，吃剩的食物。「赘行」，赘瘤；「行」一说通「形」，谓身上多出来的瘤疣，与「余食」并举，皆就形体口腹言。「或」，先秦常作不定代词，谓「有……者」，非「或者」。「处」，居处、安放。帛书甲、乙本此章字句与通行本接近，差别甚小。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>企者不立，跨者不行：踮脚求高、跨步求速，都是加出来的动作。</td></tr>
+<tr class="even"><td>用</td><td>自见者不明，自是者不彰，自伐者无功，自矜者不长——四个「自」，同一只手。</td></tr>
+<tr class="odd"><td>落</td><td>其在道也，曰余食赘行；物或恶之，故有道者不处。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：多出来的那一截，别人一眼看见，自己看不见。</p>
+<h2 id="核心词">核心词｜10 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>企</strong></td><td>《说文》「举踵也」，踮脚跟</td><td>企者不立</td></tr>
+<tr class="even"><td><strong>跨</strong></td><td>《说文》「渡也」，大步越行</td><td>跨者不行</td></tr>
+<tr class="odd"><td><strong>见</strong></td><td>显</td><td>自见者不明</td></tr>
+<tr class="even"><td><strong>是</strong></td><td>自以为是</td><td>自是者不彰</td></tr>
+<tr class="odd"><td><strong>伐</strong></td><td>自夸其功</td><td>自伐者无功</td></tr>
+<tr class="even"><td><strong>矜</strong></td><td>自恃</td><td>自矜者不长</td></tr>
+<tr class="odd"><td><strong>余食</strong></td><td>吃剩的饭</td><td>余</td></tr>
+<tr class="even"><td><strong>赘行</strong></td><td>赘瘤；行通形</td><td>赘</td></tr>
+<tr class="odd"><td><strong>或</strong></td><td>先秦不定代词，有……者</td><td>物或恶之，非「或者」</td></tr>
+<tr class="even"><td><strong>处</strong></td><td>居处、安放</td><td>有道者不处</td></tr>
+</tbody></table></div>
+<h2 id="一企与跨两个动作一个方向">一、企与跨：两个动作，一个方向</h2>
+<p>先看这两个字。</p>
+<p><strong>「企」</strong>，《说文》「举踵也」——踮起脚跟。「企」字的构形是人加止（足），画的正是一个人把脚后跟抬起来的样子。踮脚是为了更高一点，看得更远一点。</p>
+<p><strong>「跨」</strong>，《说文》「渡也」——大步越过。跨是为了更快一点，一步顶两步。</p>
+<p>一个求高，一个求快。<strong>方向不同，动机是一个：想越过自己本来的位置。</strong></p>
+<p>这两句的判语极干脆：企者不立，跨者不行。</p>
+<p>踮脚能站住，靠的是小腿那点力气；力气一松，人就落回原高。跨步能走远，靠的是每一步都省了半步；省下的半步，迟早要还。</p>
+<p><strong>这两句不是劝人别努力，是告诉人：借来的高度，站不住；省下的步子，走不远。</strong></p>
+<p>把这两句和上一章、上上章并看，能看出一组对照：</p>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>字</th>
+<th>象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第二十二章</td>
+<td>洼</td>
+<td>低而能聚</td>
+</tr>
+<tr class="even">
+<td>第二十二章</td>
+<td>曲</td>
+<td>弯而能受</td>
+</tr>
+<tr class="odd">
+<td>本章</td>
+<td>企</td>
+<td>拔高而失据</td>
+</tr>
+<tr class="even">
+<td>本章</td>
+<td>跨</td>
+<td>求速而失续</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>洼是往下让，企是往上拔；曲是能受力，跨是想省力。</strong> 一面是把自己放低，一面是把自己撑高。老子在相邻两章里，把这两条路各画了一遍。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="24" data-stem="ch24-dian-jiao-kua-bu">
+<svg viewBox="0 0 380 708" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="借来的高度站不住，省下的步子走不远" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="708" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 四 章 · 企 者 不 立</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">踮脚与跨步</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">企者不立，跨者不行。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">企，《说文》「举踵也」：踮起脚跟；跨，「渡也」：大步越过。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">一个求高，一个求快；动机是同一个：想越过自己本来的位置。</text>
+<rect x="26" y="152" width="328" height="158" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="284" x2="340" y2="284" stroke="#C9B79A" stroke-width="0.9"/>
+<circle cx="108" cy="192" r="6.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="108" y1="199" x2="108" y2="236" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="108" y1="206" x2="96" y2="226" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="108" y1="206" x2="120" y2="224" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="108" y1="236" x2="106" y2="270" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="108" y1="236" x2="110" y2="268" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M106,270 C102,278 114,282 126,284" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M106,270 C112,280 120,282 126,284" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="126" y1="284" x2="126" y2="280.5" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="98" y1="270" x2="98" y2="284" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="3 2"/>
+<text x="78" y="274" font-size="3.7" fill="#A2503B" text-anchor="end">脚跟离地</text>
+<line x1="80" y1="272" x2="96" y2="276" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="110" y="300" font-size="3.9" fill="#6E6459" text-anchor="middle">踮起半寸：靠小腿撑着</text>
+<circle cx="254" cy="192" r="6.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="254" y1="199" x2="254" y2="236" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="254" y1="206" x2="241" y2="224" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="254" y1="206" x2="267" y2="222" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="254" y1="236" x2="280" y2="281" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="254" y1="236" x2="230" y2="281" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="272" y1="284" x2="292" y2="284" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="222" y1="284" x2="240" y2="284" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M228,274 C246,264 264,264 280,274" fill="none" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="5 3"/>
+<text x="306" y="258" font-size="3.7" fill="#A2503B">省下的半步</text>
+<line x1="304" y1="256" x2="284" y2="268" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="248" y="300" font-size="3.9" fill="#6E6459" text-anchor="middle">一步当两步走：赊的</text>
+<text x="24" y="323" font-size="5.0" fill="#A2503B">一、踮脚与跨步：借来的高度、赊来的步子</text>
+<rect x="26" y="336" width="328" height="156" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="88" y="368" font-size="5.2" fill="#A2503B">自见者</text>
+<line x1="146" y1="366" x2="192" y2="366" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="206" y="368" font-size="7.4" fill="#2F2A24">不明</text>
+<text x="88" y="400" font-size="5.2" fill="#A2503B">自是者</text>
+<line x1="146" y1="398" x2="192" y2="398" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="206" y="400" font-size="7.4" fill="#2F2A24">不彰</text>
+<text x="88" y="432" font-size="5.2" fill="#A2503B">自伐者</text>
+<line x1="146" y1="430" x2="192" y2="430" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="206" y="432" font-size="7.4" fill="#2F2A24">无功</text>
+<text x="88" y="464" font-size="5.2" fill="#A2503B">自矜者</text>
+<line x1="146" y1="462" x2="192" y2="462" stroke="#DCCBB0" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="206" y="464" font-size="7.4" fill="#2F2A24">不长</text>
+<text x="88" y="478" font-size="3.9" fill="#4A5C55">四个方向，同一个人往上举；举的是自己，落下去的是那一样。</text>
+<text x="24" y="505" font-size="5.0" fill="#4A5C55">二、四句：同一根线往上举，落下去的是那一样</text>
+<text x="24" y="522" font-size="4.9" fill="#2F2A24">踮脚能站住，靠的是小腿那点力气；力气一松，人就落回原高。</text>
+<text x="24" y="538" font-size="4.9" fill="#2F2A24">跨步能走远，靠的是每一步省了半步；省下的半步，迟早要还。</text>
+<text x="24" y="556" font-size="4.9" fill="#4A5C55">功本身没丢，丢的是功的成色：做完还要说，就成了买卖。</text>
+<line x1="24" y1="574" x2="338" y2="574" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="582" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="598" font-size="5.2" fill="#2F2A24" text-anchor="middle">借来的高度站不住，省下的步子走不远。</text>
+<text x="190" y="610" font-size="4.5" fill="#4A5C55" text-anchor="middle">问题不在能力，在姿势。</text>
+<line x1="20" y1="636" x2="360" y2="636" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="650" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="666" font-size="8.4" fill="#2F2A24">借来的高度站不住，省下的步子走不远。</text>
+<text x="20" y="682" font-size="8.4" fill="#2F2A24">功本身没丢，丢的是功的成色。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、企与跨：两个动作，一个方向」</i><b>踮脚与跨步</b>读图一句：借来的高度站不住，省下的步子走不远。</figcaption>
+</figure>
+<h2 id="二四句为什么全是不字">二、四句：为什么全是「不」字</h2>
+<p>「自见者不明，自是者不彰，自伐者无功，自矜者不长」。</p>
+<p>这四句，上一章之外还有一面镜子——第二十二章的四句：不自见，故明；不自是，故彰；不自伐，故有功；不自矜，故长。</p>
+<p>一模一样的四个词，一正一反，隔了两章。</p>
+<p>这个排法有讲究：<strong>第二十二章是「怎样得到」，本章是「为什么得不到」。</strong> 前者像医嘱，后者像病理解剖。老子把同一件事，从两头各说一遍，是因为这件事太容易听岔——<strong>顺着说，怕你听成方法；倒着说，怕你听成修养。两头都堵住了，剩下的才是那个动作本身。</strong></p>
+<p>四个动作，一个一个拆：</p>
+<ul>
+<li><strong>自见</strong>：把自己摆到明处给人看。看得见的欲望一上来，看见别的东西的能力就下去了——所以「不明」。</li>
+<li><strong>自是</strong>：认定自己才对。一对上，就不必再听了；不听，理就不在你这里——所以「不彰」。</li>
+<li><strong>自伐</strong>：夸自己的功。功一被夸，就变成了换名声的筹码；换过之后，功还是那个功，人已经不是那个人——所以「无功」。</li>
+<li><strong>自矜</strong>：恃着自己那点长处。长处一举起来，人就得一直举着；举着的手，撑不了太长——所以「不长」。</li>
+</ul>
+<p>四句里最见功夫的是「自伐者无功」：<strong>功本身没丢，丢的是功的成色。</strong> 一件事做了，是功；做完还要说，就成了买卖。</p>
+<p>要分清：老子不反对人有知、有功、有德。他反对的是把知、功、德<strong>拿来供养自我</strong>。一旦绑上自我彰显，就落入企、跨那类造作。</p>
+<hr />
+<h2 id="三余食赘行两个喻一个意思">三、余食赘行：两个喻，一个意思</h2>
+<p>「其在道也，曰：余食赘行」。</p>
+<p>「余食」，吃剩的饭。「赘行」，赘瘤；「行」一说通「形」，指身上多长出来的瘤子。</p>
+<p>两个喻选得极准，因为它们分别指着两处：<strong>一个指口腹，一个指身体。</strong></p>
+<p>剩饭的问题不在难吃，在于<strong>已经吃过了</strong>。身子已经饱了，还要再端上来——那不是营养，是负担。</p>
+<p>赘瘤的问题不在难看，在于<strong>它不是长出来的，是多出来的</strong>。它和身体连着，有自己的血供，甚至比正常的肉长得更快——<strong>它靠你的养分活着，却不替你做事。</strong></p>
+<p>这两句合起来，判语就出来了：自见、自是、自伐、自矜这一类彰显，<strong>在道的视角下，都是多吃的那一口、多长的那一块。</strong></p>
+<p>值得注意的是老子用的介词：「其在道也」。他不说「这不合礼」，不说「这不合君子之德」，他说「<strong>在道的眼里</strong>」。这个视角一换，判语的性质就变了：礼看的是合不合分寸，道看的是<strong>多不多出来</strong>。</p>
+<p>一句分辨：<strong>礼问「你做得对不对」，道问「这一块本来该不该长」。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="24" data-stem="ch24b-yu-shi">
+<svg viewBox="0 0 380 682" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="已经吃过，还要再添" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="682" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 四 章 · 余 食</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">余食</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">其在道也，曰：余食赘行。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.8" fill="#2F2A24" text-anchor="middle">余食＝吃剩的饭：不是没吃过，是已经吃过、还端上来。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">判据只有一条：这一份，还有人吃吗。</text>
+<rect x="26" y="152" width="328" height="154" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="58" y="270" width="266" height="7" fill="#E7DCC4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="78" y1="277" x2="78" y2="294" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="304" y1="277" x2="304" y2="294" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M104,228 L120,268 L168,268 L184,228" fill="#FCF8EF" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="144" cy="228" rx="40" ry="7.5" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M118,260 C130,264 158,264 170,260" fill="none" stroke="#C9B79A" stroke-width="0.8"/>
+<path d="M208,216 L226,268 L280,268 L298,216" fill="#FCF8EF" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M213,220 C222,240 284,240 293,220 L293,226 C284,246 222,246 L213,226 Z" fill="#DAC9A4" stroke="none"/>
+<ellipse cx="253" cy="216" rx="45" ry="8" fill="#E3D3AE" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="253" y1="202" x2="244" y2="218" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="144" y="294" font-size="4.0" fill="#4A5C55" text-anchor="middle">吃到底：够了</text>
+<text x="253" y="294" font-size="4.0" fill="#A2503B" text-anchor="middle">还满着：没人动</text>
+<text x="24" y="319" font-size="5.0" fill="#A2503B">一、余食：同一张桌上，一只是空的，一只没人动</text>
+<rect x="26" y="332" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="58" y="428" width="266" height="7" fill="#E7DCC4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="78" y1="435" x2="78" y2="452" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="304" y1="435" x2="304" y2="452" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M96,392 L112,428 L160,428 L176,392" fill="#FCF8EF" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="136" cy="392" rx="40" ry="7.5" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M226,388 L232,424 L288,424 L294,388 Z" fill="none" stroke="#C9B79A" stroke-width="0.9" stroke-dasharray="4 2"/>
+<ellipse cx="260" cy="388" rx="34" ry="6" fill="none" stroke="#C9B79A" stroke-width="0.9" stroke-dasharray="4 2"/>
+<path d="M178,394 L214,388" fill="none" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 2"/>
+<path d="M210,385 L216,388 L210,392 Z" fill="#A2503B"/>
+<text x="260" y="376" font-size="3.7" fill="#8A7C69" text-anchor="middle">端下去：这一碗没人吃</text>
+<text x="190" y="450" font-size="4.0" fill="#A2503B" text-anchor="middle">多出来的那一碗，本来不必端上来。</text>
+<text x="24" y="495" font-size="5.0" fill="#4A5C55">二、端下去：碗不会少一个，是桌上不必再来这一碗</text>
+<text x="24" y="512" font-size="4.9" fill="#2F2A24">余食不是「吃得多」：吃到底，够了；判它作余食的，是「再添」那个动作。</text>
+<text x="24" y="528" font-size="4.9" fill="#2F2A24">碗还满着而没人动，说明添的时候，要的不是饭，是被看着吃。</text>
+<text x="24" y="546" font-size="4.9" fill="#4A5C55">所以不必把它倒掉，也不必自责：看清这一碗没人吃，手就不伸过去了。</text>
+<line x1="24" y1="564" x2="338" y2="564" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="572" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="588" font-size="5.2" fill="#2F2A24" text-anchor="middle">不处不是割掉，是不长。</text>
+<text x="190" y="600" font-size="4.5" fill="#4A5C55" text-anchor="middle">约束是按住它，不处是根本不在那儿站。</text>
+<line x1="20" y1="626" x2="360" y2="626" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="640" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="656" font-size="8.4" fill="#2F2A24">不处不是割掉，是不长——约束是按住它，不处是根本不在那儿站。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、余食赘行：两个喻，一个意思」</i><b>余食</b>读图一句：不处不是割掉，是不长——约束是按住它，不处是根本不在那儿站。</figcaption>
+</figure>
+
+<figure class="yili-fig" data-ch="24" data-stem="ch24c-zhui-liu">
+<svg viewBox="0 0 380 718" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不是长出来的，是多出来的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="718" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 四 章 · 赘 行</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">赘：树瘤</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">赘行（一说通「形」）：不是长出来，是多出来。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">余食指口腹，赘行指身体：一个已经吃过还端上来，一个不是长出来却挂在身上。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">它靠你的养分活着，却不替你做事。</text>
+<rect x="26" y="152" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M176,166 L246,166 L244,306 L178,306 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="176" y1="166" x2="246" y2="166" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="178" y1="306" x2="244" y2="306" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="186" y1="196" x2="236" y2="196" stroke="#C9B79A" stroke-width="0.7"/>
+<line x1="182" y1="230" x2="228" y2="230" stroke="#C9B79A" stroke-width="0.7"/>
+<line x1="190" y1="286" x2="238" y2="286" stroke="#C9B79A" stroke-width="0.7"/>
+<path d="M176,216 C156,218 150,232 150,244 C150,256 156,270 176,272 Z" fill="#D3C4A4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M176,226 C164,228 158,236 158,244" fill="none" stroke="#B5A583" stroke-width="0.7"/>
+<path d="M176,236 C168,238 164,242 164,244" fill="none" stroke="#B5A583" stroke-width="0.7"/>
+<line x1="182" y1="230" x2="168" y2="232" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="4 2"/>
+<path d="M164,232 L169,229.6 L169,234.4 Z" fill="#A2503B"/>
+<line x1="182" y1="260" x2="170" y2="262" stroke="#A2503B" stroke-width="0.9" stroke-dasharray="4 2"/>
+<path d="M166,262 L171,259.6 L171,264.4 Z" fill="#A2503B"/>
+<text x="146" y="204" font-size="3.6" fill="#A2503B" text-anchor="middle">养分往这块里走</text>
+<line x1="154" y1="208" x2="160" y2="226" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="190" y="322" font-size="4.2" fill="#4A5C55" text-anchor="middle">这块瘤从树干里取养分，却不替树干长年轮。</text>
+<text x="24" y="341" font-size="5.0" fill="#A2503B">一、赘：挂在身上，取你的养分，不替你做事</text>
+<rect x="26" y="354" width="328" height="148" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M176,366 L246,366 L244,458 L178,458 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="176" y1="366" x2="246" y2="366" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="178" y1="458" x2="244" y2="458" stroke="#2F2A24" stroke-width="1.6"/>
+<line x1="186" y1="388" x2="236" y2="388" stroke="#C9B79A" stroke-width="0.7"/>
+<line x1="182" y1="412" x2="232" y2="412" stroke="#C9B79A" stroke-width="0.7"/>
+<line x1="190" y1="438" x2="238" y2="438" stroke="#C9B79A" stroke-width="0.7"/>
+<path d="M176,398 C160,400 154,408 154,418 C154,426 160,434 176,436" fill="none" stroke="#B5A583" stroke-width="0.9" stroke-dasharray="5 3"/>
+<text x="148" y="386" font-size="3.6" fill="#8A7C69" text-anchor="middle">这一块，本来没有</text>
+<line x1="156" y1="390" x2="162" y2="404" stroke="#DCCBB0" stroke-width="0.6"/>
+<text x="190" y="482" font-size="4.0" fill="#4A5C55" text-anchor="middle">不处：不是砍掉它，是让它一开始就不长在这儿。</text>
+<text x="24" y="515" font-size="5.0" fill="#4A5C55">二、不处：不是砍掉，是这里本来不长这一块</text>
+<text x="24" y="532" font-size="4.9" fill="#2F2A24">「其在道也」——他不说这不合礼，也不说这不合君子之德，他说「在道的眼里」。</text>
+<text x="24" y="548" font-size="4.9" fill="#4A5C55">礼问「你做得对不对」，道问「这一块本来该不该长」。</text>
+<text x="24" y="566" font-size="4.9" fill="#2F2A24">「物或恶之」的「或」是「有……的」，不是「或许」：不必人人厌恶，有一部分排斥，它就立不住。</text>
+<line x1="24" y1="584" x2="338" y2="584" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="592" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="608" font-size="5.2" fill="#2F2A24" text-anchor="middle">礼问「你做得对不对」，道问「这一块本来该不该长」。</text>
+<text x="190" y="620" font-size="4.5" fill="#4A5C55" text-anchor="middle">不处不是割掉，是不长——不在那儿立，它就得不着你。</text>
+<line x1="20" y1="646" x2="360" y2="646" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="660" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="676" font-size="8.4" fill="#2F2A24">礼问「你做得对不对」，道问「这一块本来该不该长」。</text>
+<text x="20" y="692" font-size="8.4" fill="#2F2A24">「物或恶之」的「或」是「有……的」，不是「或许」。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「三、余食赘行：两个喻，一个意思」</i><b>赘：树瘤</b>读图一句：礼问「你做得对不对」，道问「这一块本来该不该长」。</figcaption>
+</figure>
+<h2 id="四物或恶之的或">四、「物或恶之」的「或」</h2>
+<p>「物或恶之」四个字，注家多解作「万物或许厌恶它」，这个「或许」是多余的。</p>
+<p>先秦的「或」，常用作不定代词，意思是「有……的」「有的」。所以这一句是：<strong>万物之中，有厌恶它的。</strong></p>
+<p>差别很大。「或许厌恶」是猜；「有厌恶它的」是陈述——不必全体都厌恶，只要有一部分本能地排斥，这东西就立不住。</p>
+<p>而且这个「恶」不是道德谴责，是<strong>趋向上的排斥</strong>：水不往高处去，草木不往石头上长，身体不容异物久留。老子借的是这条共同的趋向，说的是：<strong>不只是人不喜欢矫饰，整个运化的秩序本身就不容纳它。</strong></p>
+<p>所以下一句才接得顺：<strong>「故有道者不处。」</strong></p>
+<hr />
+<h2 id="五不处处与住的分别">五、「不处」：处与住的分别</h2>
+<p>「处」，居处、安放。</p>
+<p>「有道者不处」，是说有道之人不把自己安放在这种状态里。</p>
+<p>这个「处」字，和上一章那个「得」字，正好是一对。</p>
+<p>第二十三章说「同于失者，失亦乐得之」——迷失会好好把你收着。<br />
+本章说「有道者不处」——他不往那儿站，所以收不着他。</p>
+<p><strong>得与处，是一件事的两面</strong>：你不处在那儿，它就得不着你。上一章讲的是「会被收住」，这一章讲的是「怎么不被收住」。</p>
+<p>这个呼应很要紧：第二十章说「失亦乐得之」，读起来像宿命；本章给了一个出口——<strong>出口不在别处，在于你不站过去。</strong></p>
+<p>一字之差，全章的落点就在这里：<strong>不是把赘瘤割掉，是压根不让它长。</strong></p>
+<hr />
+<h2 id="六背景一个急于求成的时代">六、背景：一个急于求成的时代</h2>
+<p>这一章之所以写得这么急，是因为那个时代很急。</p>
+<p><strong>一是士阶层急于求名。</strong> 春秋晚期游士崛起，向上流动的通道打开。一个士人想得到君主、贵族的赏识，需要很快显出高明、贤善、才干。于是刻意抬高自己、急于表态、刻意展示德行，用激烈的言辞与突出的姿态，换一个「君子」「贤才」的评价。《左传》所记士人急于邀功、逞才、在朝堂上抢着凸显己见，例子不少。</p>
+<p><strong>二是德行从修养变成了资本。</strong> 礼乐异化之后，德行不再只是内在流露，而成了一套可以展演的符号。有人做出守礼向善的样子，目的不是归向本真，是被看见、被肯定。这套行为在外人眼里是贤德；放在道的标尺下，就是多出来的赘物。</p>
+<p><strong>三是整个时代都在追「速成」。</strong> 诸侯争霸，盼立刻见效；游士献策，盼一朝被用。踮起脚，想比别人高一点；大步跨，想比别人快一步。而自然的生长、心性的修养、大道的运化，都没有捷径。</p>
+<p>第四条线索更细：周代器物审美的变化。早期礼器质朴，后世不断加纹饰、加附件、加层数。<strong>冗余是一点一点长上去的，长的时候每一笔都有理由。</strong> 老子借这条共识说：不止是人，整个秩序本身就排斥刻意增生。</p>
+<hr />
+<h2 id="七与第三十八二十至二十三章的闭环">七、与第三十八、二十至二十三章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所为</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>自然本然，不生赘行</td>
+<td>处</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一、希言、不自显</td>
+<td>不处赘行</td>
+</tr>
+<tr class="odd">
+<td>仁义</td>
+<td>立善的标准，劝人向善</td>
+<td>近于德，易生表演</td>
+</tr>
+<tr class="even">
+<td>礼</td>
+<td>仪节可展演、可评比</td>
+<td>余食赘行丛生</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：看清昭昭察察的追逐。<br />
+第二十一章：体认大道恍惚本真。<br />
+第二十二章：正面立下抱一不争的准则。<br />
+第二十三章：明白强为造势如飘风骤雨，不可持久。<br />
+本章：反面点明，一切刻意彰显都是多余的赘疣，有道者不处。</p>
+<p>五章连读，一正一反，一进一退：<strong>先看清坡，再选择不滑，再认出母体，再找到站法，再明白为什么站得住，最后知道哪些动作根本不必做。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>众人</td>
+<td>企跨求进，自见自伐自矜，造作不休</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>以礼约束矜夸之心，在人伦秩序内克制彰显</td>
+</tr>
+<tr class="odd">
+<td>体道</td>
+<td>不处者</td>
+<td>不取矫饰造作，守朴不彰，不处赘行</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="八儒道校准-3">八、儒道校准</h2>
+<p><strong>一、儒家同样反对自矜伐善。</strong> 《论语·里仁》「君子欲讷于言而敏于行」，正是反对急于表现、巧言求誉；《公冶长》记颜渊「愿无伐善，无施劳」，也是同一个方向。</p>
+<p><strong>二、儒家的落脚点在分寸。</strong> 用礼来节制，做到恰到好处——过与不及都要收，收在「中」上。这是人伦秩序里的功夫，属于治流。</p>
+<p><strong>三、老子的层次更深。</strong> 问题不在于「夸耀这个动作不合礼节」，而在于<strong>想要彰显自我的这颗动机本身，就是脱离自然的增生</strong>。儒家在次生价值层面做节制，老子直接从本源层面看破这个动机的造作。</p>
+<p>一句收束：<strong>一个教你把手放下，一个说这只手本来就不该长出来。</strong></p>
+<hr />
+<h2 id="九避坑要点-2">九、避坑要点</h2>
+<ol type="1">
+<li><strong>读成反对上进、反对努力。</strong> 企、跨针对的是「越过自己本来的位置」，不是一切进取。</li>
+<li><strong>把「余食赘行」读成骂人的狠话。</strong> 它是两个很实在的喻：多吃的饭，多长的瘤。</li>
+<li><strong>把「物或恶之」读成「万物或许厌恶」。</strong> 「或」是「有……的」，不是「或许」。</li>
+<li><strong>把「不处」读成「不去做」。</strong> 处是安放、久住；不处是不把家安在那儿。</li>
+<li><strong>在四句「自」上做新的自我要求。</strong> 一边念「我不能自见」，一边已经在自见——那还是昭昭。</li>
+<li><strong>把这一章读成对他人的评判。</strong> 这四个动作，先照自己：今天哪一句是在把「我」举起来。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+踮脚，多出来的那一截是借的，不是长的。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+跨步，步子开得太大，接不上下一脚。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+余食赘行，剩饭和瘤子都长在「多给一点」上。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+自见、自伐、自矜，都是替自己举牌的手。</p>
+</blockquote>
+<h2 id="十本章结语-3">十、本章结语</h2>
+<p>这一章短得像一句判词，落笔却极准。</p>
+<p>踮脚的人，站不稳；跨步的人，走不远。<strong>问题不在能力，在姿势。</strong></p>
+<p>而「余食赘行」四个字，是全章最狠的地方：它不给这种行为留任何体面——不是「你做得过了」，是「<strong>你不该多这一块</strong>」。</p>
+<p>末句一转，把话收回到自己身上：有道者不处。</p>
+<p><strong>不处，不是割掉，是不长。</strong> 这一层，比任何自我约束都省力：约束是按住它，不处是根本不在那儿站。</p>
+<p>一句收束：<strong>企者求高而立失，跨者求速而行失；不处者不求，故不失。</strong></p>
+<hr />
+<h2 id="本章金句-23">本章金句</h2>
+<blockquote>
+<p>踮脚能站住，靠的是小腿那点力气；力气一松，人就落回原高。</p>
+<p>借来的高度站不住，省下的步子走不远。</p>
+<p>礼问「你做得对不对」，道问「这一块本来该不该长」。</p>
+<p>功本身没丢，丢的是功的成色。</p>
+<p>不处不是割掉，是不长——约束是按住它，不处是根本不在那儿站。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>多出来的那一截，别人一眼看见，自己看不见。</td></tr>
+<tr class="even"><td>行</td><td>今天少做那个「再用一点力」的动作。</td></tr>
+<tr class="odd"><td>归</td><td>去掉余食赘行，人反而轻。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-23">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十四章｜深度定稿完整版（史料锚定·体系贯通版）</p>
+<p>王弼通行原文：</p>
+<p>企者不立，跨者不行；自见者不明，自是者不彰，自伐者无功，自矜者不长。</p>
+<p>其在道也，曰：余食赘行。物或恶之，故有道者不处。</p>
+<p>版本说明：帛书甲乙本文本接近，字句差别很小。承接前文：三十八章秩序滑落金字塔、二十章两种心性抉择、二十一章孔德体道、二十二章抱一不争、二十三章希言自然与同频感应，延续史料引用、儒道对照、体系闭环的统一框架。</p>
+<p><strong>一、本章定位</strong></p>
+<p>二十三章讲：强行造势、多言强教如同飘风骤雨，不能持久，人心贵在与道同频、希言自然。</p>
+<p>本章承接这个结论，专门拆解有为造作、刻意彰显的内在弊病。</p>
+<p>二十二章从正面给出圣人的准则：不自见、不自是、不自伐、不自矜；本章从反面举证，把刻意向外彰显、急于求成的状态比作踮脚、跨步，再定一个总判：这类造作，在道的视角看来，都是多余的赘疣。</p>
+<p>如果说二十二章是“该如何做”，本章就是“为什么这么做会失败”。</p>
+<p>春秋时代，士人为了快速获取名望、德行评价、功业，刻意拔高自我、用力表演德行；老子直接点破：这种刻意造作本身，和自然之道相悖。儒家警惕“过”，在礼的框架下节制行为；老子直接指出，刻意彰显自我这件事本身，就是多余的赘行。</p>
+<p><strong>二、本章依托的社会背景（原文引述+史料支撑）</strong></p>
+<ol type="1">
+<li>士阶层急于求名，刻意修饰德行，以求快速立身</li>
+</ol>
+<p>春秋晚期，游士崛起，向上流动的通道打开。一个士人想要获得君主、贵族的赏识，需要快速展现自己的高明、贤善、才干。</p>
+<p>于是出现一类风气：刻意抬高自己、急于表态、刻意展示德行，用激烈的言辞、突出的姿态，来换取“君子、贤才”的评价。《左传》中不少士人急于邀功、逞才，急于在朝堂上凸显自己的见解。</p>
+<p>儒家同样警惕这种状态，孔子说“君子欲讷于言而敏于行”，反对急于表现、巧言求誉，但是儒家的落脚点，是用礼来节制，做到恰到好处。老子更进一步：这种“刻意彰显”的动作，本身就是背离本然。</p>
+<ol start="2" type="1">
+<li>德行从内在修养，变成一种可以表演的资本</li>
+</ol>
+<p>承接二十章“俗人昭昭，我独昏昏”、二十二章的自见自是。</p>
+<p>在礼乐异化之后，德行不再是内在自然的流露，而变成一套可以展演的符号。有人刻意做出守礼、向善、高明的样子，目的不是归向本真，而是为了被看见、被肯定。</p>
+<p>这套行为，在外人眼里是贤德；放在道的标尺下，就是多余的附加物，如同剩饭、多余的肉瘤，也就是“余食赘行”。</p>
+<ol start="3" type="1">
+<li>时人对“速成”的追逐</li>
+</ol>
+<p>诸侯争霸，都盼望立刻见到治理成效；游士献策，也希望一朝被用、立刻建功。整个时代弥漫一种心态：想要踮起脚尖，比别人更高；想要大步跨越，更快抵达目标。</p>
+<p>但是自然的生长、心性的修养、大道的运化，没有捷径。强行拔高、强行跨越，短期看起来突出，根基不稳，无法长久。这和二十三章“飘风不终朝，骤雨不终日”一脉相通：凡是用力过猛、勉强造作的，都无法持久。</p>
+<ol start="4" type="1">
+<li>上古的取舍观念：万物厌弃冗余</li>
+</ol>
+<p>“物或恶之”是上古的一种共通认知：天地万物，都趋向简约本然，厌恶多余、累赘、矫饰。</p>
+<p>在周代祭祀、器物审美上也能看见线索：早期礼器质朴，后世不断增加繁复纹饰、附加装饰，冗余增生；老子借用这一共识说明：不止是人，整个大道运化的秩序，本就排斥刻意增生的矫饰。</p>
+<p><strong>三、逐句深度解读（锚定时代背景，厘清历代误读）</strong></p>
+<p>企者不立，跨者不行</p>
+<p>企，踮起脚跟，想要站得更高、看得更远；跨，大步跨越式奔走，想要走得更快。</p>
+<p>踮脚，一时可以抬高身形，却无法长久站稳；大步跨跃，一时走得迅猛，却不能长途持续。</p>
+<p>这是比喻一切刻意拔高、急于求进的有为。</p>
+<p>对应时代：刻意抬高自己的德行、见解、功劳，急于获得世人认可。靠外力撑起来的高度，不是本然的高度，必然站不稳。</p>
+<p>这一句是全章的喻体，后面四句，都是企、跨在心性层面的四种形态。</p>
+<p>自见者不明，自是者不彰，自伐者无功，自矜者不长</p>
+<p>和二十二章正面四句两两对照：</p>
+<ul>
+<li>二十二章：不自见，故明｜本章：自见者不明</li>
+</ul>
+<p>刻意显露自我、处处想要展示自己高明的人，反而看不清事物本貌。自我的展示欲，会遮蔽觉知。</p>
+<ul>
+<li>二十二章：不自是，故彰｜本章：自是者不彰</li>
+</ul>
+<p>固执认定唯有自己的见解正确，争对错、辩是非，真理反而被争执掩盖，无法彰显。</p>
+<ul>
+<li>二十二章：不自伐，故有功｜本章：自伐者无功</li>
+</ul>
+<p>主动夸耀自己的功劳，功业就变质为博取名声的工具；一旦依附自我的夸耀，这份功业的真实性就损耗了，难以被长久承认。</p>
+<ul>
+<li>二十二章：不自矜，故长｜本章：自矜者不长</li>
+</ul>
+<p>恃才自傲、居功自满，这份德行、地位、声望，都无法长久维系。</p>
+<p>要区分：老子不是反对人有知、有功、有德；他反对的是把知、功、德拿来供养自我，向外彰显。一旦绑定自我彰显，就落入企、跨的造作。</p>
+<p>其在道也，曰：余食赘行。物或恶之，故有道者不处。</p>
+<p>余食：吃剩下来的食物，本已多余，还要反复拿出来夸耀；赘行：赘瘤、多余的肢体，不是生命本有的，是额外增生出来的东西。</p>
+<p>在大道的视野里，自见、自是、自伐、自矜这一类造作彰显，都属于多余累赘之物。</p>
+<p>“物或恶之”，不是有一个神明来厌恶惩罚，而是万物运化的本然趋向，本就排斥冗余矫饰。</p>
+<p>所以有道之人，不会安处在这种刻意造作、向外炫示的状态之中。</p>
+<p><strong>四、全书闭环（和38、20、21、22、23章严格联动）</strong></p>
+<p>文明滑落层级：</p>
+<ol type="1">
+<li><p>道：自然本然，无刻意拔高、无自我彰显，不生赘行</p></li>
+<li><p>孔德：惟道是从，抱一、不自显、希言，顺性而为</p></li>
+<li><p>仁义：设立善的标准，劝人向善，在框架内节制矜伐（治流）</p></li>
+<li><p>礼：容易催生表演式德行，企跨自矜，生出大量余食赘行</p></li>
+</ol>
+<p>人格对应：</p>
+<ul>
+<li><p>俗世众人：企跨求进，自见自是自伐自矜，追逐外在名望，造作不休</p></li>
+<li><p>儒者：以礼约束矜夸之心，在人伦秩序之内克制自我彰显，补救流弊</p></li>
+<li><p>有道者：不取矫饰造作，守朴不彰，不处赘行</p></li>
+</ul>
+<p>20章：看清世俗昭昭察察的追逐；</p>
+<p>21章：体认大道恍惚本真；</p>
+<p>22章：正面立下抱一不争的准则；</p>
+<p>23章：明白强为造势如飘风骤雨，不可持久；</p>
+<p>本章：反面点明，一切刻意彰显自我的行为，都是大道视角下多余的赘疣，有道者不为。</p>
+<p><strong>五、儒道立场校准（结合时代史实）</strong></p>
+<ol type="1">
+<li><p>儒家同样反对自矜伐善。《论语》“无伐善，无施劳”，就是告诫不要夸耀自己的善与功劳。但是儒家的落脚点，是人伦秩序、君子的仪容分寸，属于在“礼”的框架里节制自己。</p></li>
+<li><p>老子的层次更深：问题不在于“夸耀这个动作不合礼节”，而在于想要彰显自我的这颗动机本身，就是脱离自然的增生赘物。</p></li>
+</ol>
+<p>儒家是在次生价值层面做节制；老子是直接从本源层面，看破这一动机的造作本质。</p>
+<ol start="3" type="1">
+<li>二者有相似的戒条，但出发点不同：儒家为社群和谐、维护人伦；老子为回归自然、不背离大道。</li>
+</ol>
+<p><strong>六、总括</strong></p>
+<p>春秋游士争相逞才显德、急于求进，常常踮脚跨跃一般刻意拔高自我；老子以企、跨为喻，点明自见、自是、自伐、自矜，都是根基不稳的造作。在道的视角，这类向外炫示的德行与才干，如同剩饭、赘瘤，属于多余的附加之物，为万物本然的趋向所不取，所以体道之人不会安住于这种状态。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本，本章字句与通行本接近，差别甚小；「赘行」之「行」，一说通「形」，见小注。<br />
+〔三〕他说：《说文解字》「企，举踵也」「跨，渡也」，见第一节；《论语·里仁》「君子欲讷于言而敏于行」、《论语·公冶长》颜渊「无伐善，无施劳」，见第八节；《左传》所记士人邀功逞才，见第六节。<br />
+〔四〕内证：参本书第二十章、第二十一章、第二十二章、第二十三章、第三十八章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

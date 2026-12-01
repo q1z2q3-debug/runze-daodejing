@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第三十六章｜微明</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch35.html" data-next="ch37.html"><h1 id="第三十六章微明">第三十六章｜微明</h1>
+<blockquote>
+<p><strong>动卷</strong>｜卷内第四章（本卷共十一章）</p>
+</blockquote>
+<p align="center">
+将欲歙之，必固张之；将欲弱之，必固强之；
+</p>
+<p align="center">
+将欲废之，必固兴之；将欲取之，必固与之。
+</p>
+<p align="center">
+是谓微明。柔弱胜刚强。
+</p>
+<p align="center">
+鱼不可脱于渊，国之利器不可以示人。
+</p>
+<hr />
+<h2 id="本章导读-35">本章导读</h2>
+<p>这一章是全书最容易被读坏的一章。</p>
+<p>四句排比，句式太整齐：<strong>要收它，先让它张；要弱它，先让它强；要废它，先让它兴；要取它，先给它。</strong></p>
+<p>整齐得像一套操作手册。于是历来有人读成权谋：<strong>先养肥，再收割。</strong></p>
+<p><strong>这条路必须挡掉，而且要从字上挡，不能只从道理上挡。</strong></p>
+<p>本章只有一个字承载全部歧义——那个「固」。</p>
+<p><strong>读作「本来就」，这四句是实相；读作「故意地」，这四句是术。</strong> 一字之差，老子从观天的人变成了下棋的人。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>四句排比不是操作手册；「固」训「本来就」，则收张、强弱、兴废、取与皆是实相，利器不示人即其守。</p>
+<h2 id="本章原文-35">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+将欲歙之，必固张之；将欲弱之，必固强之；将欲废之，必固兴之；将欲取之，必固与之。是谓微明。柔弱胜刚强。鱼不可脱于渊，国之利器不可以示人。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本文字与通行本全同，唯句末间有「也」字，义无增损。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「歙」，《说文》「缩鼻也」——本义是缩鼻吸气。「张」，《说文》「施弓弦也」——把弓弦拉上。「固」，《说文》「四塞也」，本义是围死、牢固；旧注多训为「必」，此字为全章歧义之根，详见第三节。「弱」，《说文》「桡也」，桡者曲木——弱不是没力，是能弯。「废」，《说文》「屋顿也」——屋子塌了。「兴」，《说文》「起也，从舁从同，同力也」——众手共举。「取」，《说文》「捕取也」，古以割敌左耳记功曰取。「微」，《说文》「隐行也」——走路不让人看见。「胜」，《说文》「任也」——担得起。「渊」，《说文》「回水也」。「利」，《说文》「铦也」，从刀从禾——利字带刀。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>将欲歙之，必固张之：歙是缩鼻吸气，张是上弓弦——收与张本是一事之两端。</td></tr>
+<tr class="even"><td>用</td><td>歧义全在一个「固」：读「本来就」，四句是实相；读「故意地」，四句是术。</td></tr>
+<tr class="odd"><td>落</td><td>是谓微明：隐行而明。柔弱胜刚强；鱼不可脱于渊，国之利器不可以示人。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：一字之差，观天的人变成了下棋的人；本书取「本来就」。</p>
+<h2 id="一位置前一章讲站法这一章讲眼光">一、位置：前一章讲站法，这一章讲眼光</h2>
+<p>第三十五章把人站的位置说清了：执大象，执的是自己，不是别人。</p>
+<p>本章不动位置，动的是眼睛。</p>
+<p><strong>它教人看见一件平时看不见的事：凡是被推到极处的东西，自己就会往回走。</strong></p>
+<p>张到极处就要收，强到极处就要弱，兴到极处就要废，给到极处就要取。</p>
+<p><strong>这不是老子的发明，是老子指出来的一件实情。</strong></p>
+<p><strong>而看见这件实情之后怎么用，才是本章真正的考题。</strong></p>
+<p>一句分辨：<strong>看见节律的人有两种：一种跟着它走，一种拿它下套。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景铸刑书与示人">二、本章依托的社会背景：铸刑书与「示人」</h2>
+<p>「国之利器不可以示人」这句，在春秋是有具体背景的。</p>
+<p><strong>一、当时有一句成规：「刑不上大夫，礼不下庶人」。</strong></p>
+<p>刑法条文不公开给民众看，只由贵族掌握尺度。<strong>谁知道刀在哪儿、有多长，本身就是一种特权。</strong></p>
+<p><strong>二、公元前五三六年，郑国子产把刑法铸在鼎上，公之于众。</strong></p>
+<p>《左传·昭公六年》记此事，晋国叔向写信责备子产，话说得很直：</p>
+<p>「民知有辟，则不忌于上，皆有争心，以徼幸而徼于上。」——<strong>民一旦知道条文，就不怕上位者了，都要拿条文去争。</strong></p>
+<p>叔向还留了一句极准的预言：「锥刀之末，将尽争之。」——<strong>连锥尖刀锋那么小的字句，都要争。</strong></p>
+<p><strong>这段记载太有意思了：一边是「不示人」的制度惯性，一边是「示人」必然带来争。</strong></p>
+<p><strong>三、所以老子这句话，表面上与旧制度同调，底子完全不同。</strong></p>
+<p>旧制度「不示人」，是不让你知道刀有多长——<strong>那还是把你当外人。</strong><br />
+老子「不示人」，是我不轻易用刀——<strong>那是把你当人。</strong></p>
+<p><strong>这一层必须分开，否则本章就成了愚民术（详见第十三节）。</strong></p>
+<p><strong>四、而儒家对刑的态度，也正是在这个背景下成形。</strong></p>
+<p>《论语·为政》：「道之以政，齐之以刑，民免而无耻；道之以德，齐之以礼，有耻且格。」</p>
+<p><strong>刑不是不要，是只能垫底。</strong> 这正是儒家的「礼主刑辅」。</p>
+<p>一句分辨：<strong>旧制度藏刀是为了让你怕，老子藏刀是为了不必让你怕。</strong></p>
+<hr />
+<h2 id="三核心词专释十四个字一张表">三、核心词专释：十四个字，一张表</h2>
+<p>本章几乎不靠句子立论，靠的是这批词彼此相扣。先把它们逐一摆平，后面的解才站得住。</p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>本义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>歙</td>
+<td>缩鼻吸气</td>
+<td>显发之后向内归回；闭藏、收束</td>
+</tr>
+<tr class="even">
+<td>张</td>
+<td>把弓弦拉上</td>
+<td>向外舒展、充分铺展</td>
+</tr>
+<tr class="odd">
+<td>弱</td>
+<td>曲木（桡）</td>
+<td>边界松弛，生机内收；能弯</td>
+</tr>
+<tr class="even">
+<td>强</td>
+<td>弓有力</td>
+<td>张力拉满，边界硬化的顶点</td>
+</tr>
+<tr class="odd">
+<td>废</td>
+<td>屋子塌了</td>
+<td>功用褪去，不再维持原形</td>
+</tr>
+<tr class="even">
+<td>兴</td>
+<td>众手共举</td>
+<td>形态充分展开，众人把它抬起来</td>
+</tr>
+<tr class="odd">
+<td>取</td>
+<td>割耳记功</td>
+<td>剥取据有，手从别人身上拿走</td>
+</tr>
+<tr class="even">
+<td>与</td>
+<td>给予交付</td>
+<td>先有充盈的给出，才生出被取的契机</td>
+</tr>
+<tr class="odd">
+<td>微明</td>
+<td>隐行＋照见</td>
+<td>不留行迹的照看；不是谋略，是观法</td>
+</tr>
+<tr class="even">
+<td>柔弱</td>
+<td>木可曲可直</td>
+<td>边界不固化、不硬顶，可曲可直</td>
+</tr>
+<tr class="odd">
+<td>刚强</td>
+<td>张力饱满</td>
+<td>边界固化，到顶即崩</td>
+</tr>
+<tr class="even">
+<td>渊</td>
+<td>打旋的水</td>
+<td>看不见底的虚静基底，生机所依</td>
+</tr>
+<tr class="odd">
+<td>利器</td>
+<td>从刀从禾</td>
+<td>权柄、法度、武力、刑赏，属「有」这一层</td>
+</tr>
+<tr class="even">
+<td>示人</td>
+<td>拿出来给人看</td>
+<td>显露、炫耀、动辄亮出来威慑</td>
+</tr>
+</tbody>
+</table></div>
+<p>（各字《说文》原文见章前小注与各节。）</p>
+<p><strong>这张表本身已经说了一半的义理：</strong> 十四个词里，一半是「形」的字（张、强、兴、刚强），一半是「收」的字（歙、弱、废、渊）；而中间那个「微明」，恰是看见这两半其实是同一件事的那只眼睛。</p>
+<p><strong>还有一处要提</strong>：「示」这个动作有次数之分。<strong>一次是亮，三次就成了规矩</strong>——本章防的不是偶尔一动，是「动辄」。</p>
+<hr />
+<h2 id="四一个固字隔开两条路">四、一个「固」字，隔开两条路</h2>
+<p>「必固张之」的「固」，是本章全部争议的落脚点。</p>
+<p><strong>一、它的本义是「四塞也」——四面围死，牢固。</strong></p>
+<p>由此引申出两条完全不同的用法：</p>
+<p><strong>「固」作「本来、固然」讲</strong>：天要收它，本来就先让它张。<br />
+<strong>「固」作「故意、特意」讲</strong>：你想收它，就特意先让它张。</p>
+<p><strong>二、旧注大多取前者，训「固」为「必」。</strong></p>
+<p>这一训，四句就成了一串必然次第：<strong>张是歙的必然前段，强是弱的必然前段。</strong></p>
+<p><strong>这是描述，不是指令。</strong></p>
+<p><strong>三、而取后者，四句立刻变成手册。</strong></p>
+<p>先张之、先强之、先兴之、先与之——四步走完，等人到顶，再收、再弱、再废、再取。</p>
+<p><strong>这是操盘，是拿节律当工具。</strong></p>
+<p><strong>四、所以本章的分野，可以落到三层上：</strong></p>
+<p><strong>天道本然</strong>：张歙、强弱、兴废、予取，是有形之物自带的往复。无主观意志，只是实相自己的节奏。</p>
+<p><strong>顺道而为</strong>：看见节律，不逆其本然。当张任其张，当歙任其歙，不挽留，也不助推。<strong>行者只调自己，不拨动事物。</strong></p>
+<p><strong>人心机用</strong>：主动助长其张、助推其强、扶持其兴、刻意给予，等它到顶再收。<strong>这是拿规律服务掌控欲。</strong></p>
+<p><strong>五、老子陈述的是第一层。</strong></p>
+<p><strong>他没有一句「你可以这样做」。</strong> 全章没有一个祈使句——<strong>四个「必」都是判断，不是命令。</strong></p>
+<p>对照第二十五章「道法自然」、第三十章「果而勿强」：<strong>老子从不给操作步骤，他只给判词。</strong></p>
+<p>一句分辨：<strong>说「必然如此」的是观天的人，说「你就这样办」的是下棋的人。</strong></p>
+<hr />
+<h2 id="五歙与张一个呼吸一张弓">五、歙与张：一个呼吸，一张弓</h2>
+<p>这四个字放在一起，几乎就是一幅画。</p>
+<p>「歙」，《说文》「缩鼻也」——<strong>本义是缩鼻子吸气。</strong></p>
+<p>「张」，《说文》「施弓弦也」——<strong>本义是把弓弦拉上。</strong></p>
+<p><strong>一个是吸气，一个是上弦。</strong></p>
+<p><strong>吸气之后必然要呼，上弦之后必然要放。</strong> 这两个动作本身都没有「对错」，它们只是同一件事的两半。</p>
+<p><strong>这就是「必固张之」最朴素的意思：你要收，是因为它已经张满了；不是你要收，它才张。</strong></p>
+<p>与第三十章咬合：<strong>那边说「拉满的弓不能久张」，这边说「张是歙的前一段」。两章说的是同一张弓的两个时辰。</strong></p>
+<p>一句分辨：<strong>歙是吸气，张是上弦；一口气吸到底，下一口只能是呼。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="36" data-stem="ch36a-si-dui-jie-lv">
+<svg viewBox="0 0 380 536" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="「固」是必然如此，不是「你就这样办」" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="536" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 六 章 · 四 对</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">四对：一张一阖</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">看清节律的人有两种：一种跟着走，一种拿它下套。</text>
+<rect x="20" y="102" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="118" font-size="5.2" fill="#2F2A24" text-anchor="middle">将欲歙之，必固张之；将欲弱之，必固强之；</text>
+<text x="190" y="134" font-size="5.2" fill="#2F2A24" text-anchor="middle">将欲废之，必固兴之；将欲取之，必固与之。</text>
+<rect x="20" y="150" width="162" height="126" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="198" y="150" width="162" height="126" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="20" y="286" width="162" height="126" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<rect x="198" y="286" width="162" height="126" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="168" font-size="8.2" fill="#A2503B">歙 / 张：一口气</text>
+<path d="M48,188 Q68,212 48,236" fill="none" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="44" y1="188" x2="44" y2="236" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="62" y1="202" x2="92" y2="194" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="100" y="202" font-size="5.2" fill="#6E6459">上弦之后必放</text>
+<text x="32" y="250" font-size="5.2" fill="#2F2A24">吸气之后必呼，上弦之后必放。</text>
+<text x="32" y="264" font-size="5.2" fill="#A2503B">你要收，是因为它已经张满了。</text>
+<text x="210" y="168" font-size="8.2" fill="#4A5C55">弱 / 强：能弯的不折</text>
+<path d="M216,230 Q236,194 256,230" fill="none" stroke="#4A5C55" stroke-width="1.3"/>
+<line x1="268" y1="192" x2="292" y2="192" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M268,192 l-6,-4 M292,192 l6,-4" stroke="#A2503B" stroke-width="0.8"/>
+<text x="280" y="206" font-size="5.2" fill="#A2503B" text-anchor="middle">绷到断</text>
+<text x="210" y="250" font-size="5.2" fill="#2F2A24">弱是桡：一根能弯的枝；</text>
+<text x="210" y="264" font-size="5.2" fill="#A2503B">强是弦绷紧。弯的不断，绷的会断。</text>
+<text x="32" y="304" font-size="8.2" fill="#A2503B">废 / 兴：众手与撤手</text>
+<rect x="38" y="342" width="36" height="24" fill="none" stroke="#DCCBB0" stroke-width="0.9"/>
+<path d="M34,342 l10,-10 l12,8 l14,-12" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M40,370 l26,-8" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="38" y="382" font-size="5.2" fill="#6E6459">屋塌：不用人管</text>
+<rect x="118" y="338" width="26" height="18" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="117" y1="370" x2="117" y2="358" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="127" y1="370" x2="127" y2="358" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="139" y1="370" x2="139" y2="358" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arrS)"/>
+<line x1="149" y1="370" x2="149" y2="358" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arrS)"/>
+<text x="131" y="382" font-size="5.2" fill="#4A5C55" text-anchor="middle">四手共举</text>
+<text x="32" y="400" font-size="5.2" fill="#A2503B">举起来要合力，塌下去不用人管。</text>
+<text x="210" y="304" font-size="8.2" fill="#4A5C55">取 / 与：拿与给</text>
+<circle cx="220" cy="334" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M228,334 l16,0" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M244,330 l0,6 M244,336 l0,6" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="250" y="336" font-size="5.2" fill="#6E6459">取：从别人身上拿</text>
+<circle cx="238" cy="360" r="8" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M220,372 q14,-3 24,-1" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M244,371 l4,2 l-4,2" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="210" y="386" font-size="5.2" fill="#A2503B">给出去的，都在等着被取。</text>
+<text x="210" y="398" font-size="5.2" fill="#6E6459">给是给，取是拿，两件事。</text>
+<rect x="20" y="424" width="340" height="44" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="442" font-size="8.2" fill="#2F2A24" text-anchor="middle">「固」＝必然如此：说这话的是观天的人。</text>
+<text x="190" y="458" font-size="5.2" fill="#6E6459" text-anchor="middle">若读成「你就这样办」，就成了下棋的人——同一句，两条路。</text>
+<line x1="20" y1="476" x2="360" y2="476" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="490" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="506" font-size="8.4" fill="#2F2A24">歙是吸气，张是上弦；一口气吸到底，下一口只能是呼。</text>
+<text x="20" y="522" font-size="8.4" fill="#2F2A24">兴是众手共举，废是无人再举。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、歙与张：一个呼吸，一张弓」</i><b>四对：一张一阖</b>读图一句：歙是吸气，张是上弦；一口气吸到底，下一口只能是呼。</figcaption>
+</figure>
+<h2 id="六弱与强能弯的不折">六、弱与强：能弯的不折</h2>
+<p>「弱」这个字，本义不是「没力气」。</p>
+<p>《说文》「弱，桡也」——<strong>桡是曲木。</strong></p>
+<p><strong>所以弱的原型，是一根能弯的枝。</strong></p>
+<p>「强」，古字作「彊」，《说文》「弓有力也」——<strong>强是弦绷紧的状态。</strong></p>
+<p><strong>一个能弯，一个绷紧。绷紧的会在某个点上断，能弯的不会。</strong></p>
+<p><strong>这里已经埋下「柔弱胜刚强」的种子：胜的不是力量，是「还能弯」这件事。</strong></p>
+<p>一句分辨：<strong>弱不是弱，是没到断的那一步。</strong></p>
+<hr />
+<h2 id="七废与兴塌了的屋众手举的物">七、废与兴：塌了的屋，众手举的物</h2>
+<p>「废」，《说文》「屋顿也」——<strong>屋子塌了。</strong></p>
+<p>「兴」，《说文》「起也。从舁从同，同力也」——<strong>四只手一起把东西举起来。</strong></p>
+<p>这一对极妙：<strong>一个是众人把它抬起来，一个是它自己塌下去。</strong></p>
+<p><strong>抬起来要合力，塌下去不用人管。</strong></p>
+<p>所以「将欲废之，必固兴之」不是阴谋，是一句很冷的常识：<strong>凡被众人举起来的东西，撤了人手就会落下。</strong></p>
+<p>一句分辨：<strong>兴是众手共举，废是无人再举。</strong></p>
+<hr />
+<h2 id="八取与与割耳与给饼">八、取与与：割耳与给饼</h2>
+<p>「取」，《说文》「捕取也」——古时割下敌人左耳记功，叫「取」（见第二十九章）。</p>
+<p><strong>它从一开始就是一只手从别人身上拿走什么。</strong></p>
+<p>「与」，是给予、交付。</p>
+<p><strong>于是这一对最刺眼：一边是拿走，一边是给出；而老子把它们排成了一条线——先给，后被取。</strong></p>
+<p>这一句最容易被读成「先给甜头，后收本金」。</p>
+<p><strong>但换个角度看，它说的是一件更朴素的事：能被取走的，一定是先被给出去的。</strong></p>
+<p><strong>凡是「给」，都留着被取回的可能；这不是人心险，是「给」这个动作本身的结构。</strong></p>
+<p>更进一层：<strong>「与」不只是「让出去的」，它是「充盈到溢出来」。</strong> 一个东西满到往外流，才叫给；而满到往外流的时候，也是它最容易被舀走的时候。<strong>所以「取」盯上的从来不是匮乏者，是盈满者。</strong></p>
+<p>一句分辨：<strong>取是拿，与是给；凡是给出去的，都在某处等着被取。</strong></p>
+<hr />
+<h2 id="九是谓微明微是隐行">九、是谓微明：微是「隐行」</h2>
+<p>「微」，《说文》「隐行也」——<strong>走路不让人看见。</strong></p>
+<p>这个训极妙。<strong>微不是「细小」，是「没有行迹」。</strong></p>
+<p>「明」，《说文》「照也」（见第三十三章）。</p>
+<p><strong>两个字合起来：一种不留痕迹的照见。</strong></p>
+<p><strong>所以「微明」不是「微弱的聪明」，是「看得见，却看不出你看见了」。</strong></p>
+<p>与第二十七章咬合：「善行无辙迹」——<strong>那边说走路不留印，这边说看事不留痕。</strong></p>
+<p><strong>这是本章的心法眼目：常人只看见张扬、兴盛、强大的表象；微明看见的是——盛相里面已经埋着的那个回程。</strong></p>
+<p>一句分辨：<strong>看得见的人很多，看得见而不动声色的人很少。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="36" data-stem="ch36b-wei-ming-yuan">
+<svg viewBox="0 0 380 592" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="胜，本义是「任」：刚撑不住自己，柔撑得住" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="592" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 六 章 · 微 明</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">微明 · 渊 · 利器</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">看得见的人很多，看得见而不动声色的人很少。</text>
+<rect x="20" y="102" width="340" height="28" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="121" font-size="5.2" fill="#2F2A24" text-anchor="middle">是谓微明。柔弱胜刚强。鱼不可脱于渊，国之利器不可以示人。</text>
+<rect x="20" y="138" width="340" height="118" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="156" font-size="8.2" fill="#2F2A24">微明：拐点还没显出来</text>
+<path d="M40,202 Q64,206 88,176 Q102,160 116,174 Q132,192 160,200" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="104" cy="168" r="2.4" fill="#A2503B"/>
+<line x1="102" y1="170" x2="102" y2="192" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 2"/>
+<text x="104" y="212" font-size="5.2" fill="#A2503B">顶点之前，已经有信</text>
+<line x1="200" y1="188" x2="270" y2="188" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M232,188 l-3,4 M236,188 l3,-4" stroke="#A2503B" stroke-width="1"/>
+<text x="235" y="178" font-size="5.2" fill="#A2503B" text-anchor="middle">直：撑不住</text>
+<path d="M200,224 Q235,200 270,224" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<text x="235" y="240" font-size="5.2" fill="#4A5C55" text-anchor="middle">弯：承得住</text>
+<text x="304" y="208" font-size="12" fill="#4A5C55" text-anchor="middle">任</text>
+<text x="304" y="222" font-size="5.2" fill="#6E6459" text-anchor="middle">胜＝任</text>
+<text x="32" y="238" font-size="5.2" fill="#2F2A24">柔不打败刚；刚没有自己站住的地方。</text>
+<text x="32" y="250" font-size="5.2" fill="#6E6459">微不是细小，是没有行迹。</text>
+<rect x="20" y="268" width="340" height="120" fill="#F7F1E3" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="286" font-size="8.2" fill="#2F2A24">渊：回水，看不见底</text>
+<circle cx="82" cy="326" r="32" fill="#DCE5DF" stroke="#B9C7BE" stroke-width="0.8"/>
+<circle cx="82" cy="326" r="24" fill="none" stroke="#9FB0A6" stroke-width="0.5" stroke-dasharray="4 3"/>
+<circle cx="82" cy="326" r="17" fill="none" stroke="#9FB0A6" stroke-width="0.5" stroke-dasharray="4 3"/>
+<circle cx="82" cy="326" r="10" fill="none" stroke="#9FB0A6" stroke-width="0.5" stroke-dasharray="4 3"/>
+<ellipse cx="82" cy="326" rx="9" ry="4" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.8"/>
+<path d="M91,326 l7,-4 l0,8 z" fill="#F7F1E3" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="82" y="372" font-size="5.2" fill="#4A5C55" text-anchor="middle">在渊：有地方转</text>
+<line x1="160" y1="364" x2="330" y2="364" stroke="#DCCBB0" stroke-width="0.9"/>
+<ellipse cx="212" cy="356" rx="10" ry="4.4" fill="#F7F1E3" stroke="#A2503B" stroke-width="0.8"/>
+<path d="M222,356 l8,-4 l0,8 z" fill="#F7F1E3" stroke="#A2503B" stroke-width="0.7"/>
+<path d="M206,350 l-4,-6 M212,349 l0,-7 M218,350 l4,-6" stroke="#A2503B" stroke-width="0.7"/>
+<text x="212" y="380" font-size="5.2" fill="#A2503B" text-anchor="middle">脱渊：鳃里进沙</text>
+<text x="170" y="308" font-size="5.2" fill="#2F2A24">不是被捉走，是自己跳上岸。</text>
+<text x="170" y="322" font-size="5.2" fill="#6E6459">鱼是「有」，渊是「无」；</text>
+<text x="170" y="334" font-size="5.2" fill="#6E6459">本事全长在那片「无」上。</text>
+<rect x="20" y="400" width="340" height="76" fill="#FBF6EC" stroke="#E6D8C2" stroke-width="1.0"/>
+<text x="32" y="418" font-size="8.2" fill="#4A5C55">利器：刀可以挂在墙上</text>
+<line x1="40" y1="434" x2="140" y2="434" stroke="#DCCBB0" stroke-width="0.9"/>
+<path d="M76,434 l0,6" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="75" y="434" width="6" height="8" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M74,442 l9,-1 l1,30 l-8,1 z" fill="#E9DFCC" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="96" y="454" font-size="5.2" fill="#6E6459">挂起来：看得见，但不随手</text>
+<text x="196" y="418" font-size="8.2" fill="#A2503B">不能挂在嘴上</text>
+<path d="M206,452 q16,-9 32,0" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M206,452 q16,9 32,0" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<line x1="222" y1="426" x2="222" y2="444" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M222,444 l-4,-5 l8,0 z" fill="#A2503B" stroke="#A2503B" stroke-width="0.6"/>
+<circle cx="222" cy="436" r="13" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<line x1="211" y1="447" x2="233" y2="425" stroke="#A2503B" stroke-width="1"/>
+<text x="246" y="454" font-size="5.2" fill="#6E6459">说出来就成了刀</text>
+<rect x="20" y="488" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="505" font-size="8.0" fill="#2F2A24" text-anchor="middle">藏刀不是为了让你不知道有刀，是为了让你不必怕刀。</text>
+<text x="190" y="520" font-size="5.2" fill="#6E6459" text-anchor="middle">这一问，就把本章和权术分开了。</text>
+<line x1="20" y1="536" x2="360" y2="536" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="550" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="566" font-size="8.4" fill="#2F2A24">不是柔把刚打败了，是刚撑不住自己，柔撑得住。</text>
+<text x="20" y="582" font-size="8.4" fill="#2F2A24">鱼不是被捉走的，是自己跳上岸的。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「九、是谓微明：微是「隐行」」</i><b>微明 · 渊 · 利器</b>读图一句：不是柔把刚打败了，是刚撑不住自己，柔撑得住。</figcaption>
+</figure>
+<h2 id="十柔弱胜刚强胜本义是任">十、柔弱胜刚强：胜，本义是「任」</h2>
+<p>这一句最容易被读成「软的打败硬的」。</p>
+<p>可「胜」这个字，《说文》「任也」——<strong>本义是「担得起」。</strong></p>
+<p>《说文》释「胜」为「任」，是「能承受、能负荷」的意思。<strong>所以「柔弱胜刚强」可以正面读作：柔弱担得起刚强。</strong></p>
+<p><strong>这就和「打败」完全分开了：它不是一场较量，是一种承载能力。</strong></p>
+<p>再看「柔」，《说文》「木曲直也」——<strong>木头可曲可直。</strong></p>
+<p><strong>所以柔不是软塌塌，是「可塑」：能弯，也能回直。</strong></p>
+<p>合起来：<strong>刚强是固定形状，柔弱是保持可塑。固定形状的东西担不起变，可塑的东西担得起。</strong></p>
+<p>第三十章说「物壮则老」，第四十二章说「强梁者不得其死」——<strong>那两处是本句的判词，这里给出的是理由。</strong></p>
+<p>一句分辨：<strong>不是柔把刚打败了，是刚撑不住自己，柔撑得住。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="36" data-stem="ch36c-bian-dan">
+<svg viewBox="0 0 380 628" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="柔不是软塌塌，是可塑；胜不是打败，是担得起" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="628" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 三 十 六 章 · 其 三</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">竹 扁 担</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">柔弱胜刚强。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.6" fill="#2F2A24" text-anchor="middle">「柔」，《说文》「木曲直也」——可曲可直；「胜」，《说文》「任也」——担得起、负荷得住。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459">所以这一句不是「软的打败硬的」，是「可塑的担得起定形的」。</text>
+<text x="24" y="152" font-size="5.0" fill="#4A5C55">一、木杠：形状定死了，就担不起变</text>
+<rect x="26" y="164" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="290" x2="340" y2="290" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="190" y1="290" x2="190" y2="210" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M180,290 L200,290" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="78" y="202" width="224" height="8" fill="#DED3BC" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M178,202 l8,8 M186,202 l8,8" stroke="#A2503B" stroke-width="1.2"/>
+<line x1="86" y1="210" x2="86" y2="236" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M70,236 L102,236 L98,264 L74,264 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M74,248 L98,248 L98,264 L74,264 Z" fill="#DDE9E1" stroke="none"/>
+<line x1="294" y1="210" x2="294" y2="222" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M294,222 l5,4 M294,222 l-5,4" stroke="#A2503B" stroke-width="1.0"/>
+<path d="M280,242 L310,230 L314,256 L284,268 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M282,268 q10,10 22,2 q-6,10 -18,4" fill="#DDE9E1" stroke="none"/>
+<text x="258" y="184" font-size="4.2" fill="#A2503B">杠从当中断了</text>
+<text x="190" y="304" font-size="4.5" fill="#2F2A24" text-anchor="middle">固定形状的东西担不起变：一压，就在自己断掉的那一处断</text>
+<text x="24" y="328" font-size="5.0" fill="#4A5C55">二、竹扁担：可曲可直，弯下去也担得住</text>
+<rect x="26" y="340" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="466" x2="340" y2="466" stroke="#DCCBB0" stroke-width="0.9"/>
+<line x1="190" y1="466" x2="190" y2="405" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M180,466 L200,466" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M78,380 Q190,406 302,380" fill="none" stroke="#4A5C55" stroke-width="3.0"/>
+<path d="M78,380 Q190,406 302,380" fill="none" stroke="#CBDDCB" stroke-width="1.0" stroke-dasharray="2 4"/>
+<line x1="86" y1="386" x2="86" y2="412" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M70,412 L102,412 L98,440 L74,440 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M74,424 L98,424 L98,440 L74,440 Z" fill="#DDE9E1" stroke="none"/>
+<line x1="72" y1="424" x2="100" y2="424" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="294" y1="386" x2="294" y2="412" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M278,412 L310,412 L306,440 L282,440 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M282,424 L306,424 L306,440 L282,440 Z" fill="#DDE9E1" stroke="none"/>
+<line x1="280" y1="424" x2="308" y2="424" stroke="#E6D8C2" stroke-width="0.5"/>
+<path d="M160,414 q30,12 60,0" fill="none" stroke="#4A5C55" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="214" y1="420" x2="220" y2="406" stroke="#4A5C55" stroke-width="0.7" marker-end="url(#arr2)"/>
+<text x="126" y="424" font-size="4.0" fill="#4A5C55" text-anchor="middle">弯了还回来</text>
+<text x="190" y="480" font-size="4.5" fill="#2F2A24" text-anchor="middle">可曲可直的东西担得起变：弯下去，力就散到整根上</text>
+<line x1="24" y1="502" x2="356" y2="502" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="510" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="526" font-size="4.9" fill="#2F2A24" text-anchor="middle">不是柔把刚打败了，是刚撑不住自己，柔撑得住。</text>
+<text x="190" y="539" font-size="4.6" fill="#4A5C55" text-anchor="middle">刚强是固定形状，柔弱是保持可塑。</text>
+<line x1="20" y1="556" x2="360" y2="556" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="570" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="586" font-size="8.4" fill="#2F2A24">不是柔把刚打败了，是刚撑不住自己，柔撑得住。</text>
+<text x="20" y="602" font-size="8.4" fill="#2F2A24">刚强是固定形状，柔弱是保持可塑。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、柔弱胜刚强：胜，本义是「任」」</i><b>竹扁担</b>读图一句：不是柔把刚打败了，是刚撑不住自己，柔撑得住。</figcaption>
+</figure>
+<h2 id="十一鱼不可脱于渊渊是回水">十一、鱼不可脱于渊：渊是回水</h2>
+<p>「渊」，《说文》「回水也」——<strong>打旋的水，看不见底。</strong></p>
+<p>鱼离了回水会怎样？<strong>到浅滩上，鳃里进沙，背露出水面——不是被打败，是没地方待了。</strong></p>
+<p><strong>所以这一句讲的不是「鱼要躲」，是「鱼要有水」。</strong></p>
+<p><strong>渊在这里是那个虚的基底：不显、不硬、不亮，可一切生机在里面转。</strong></p>
+<p>与第十一章咬合：「有之以为利，无之以为用」。</p>
+<p><strong>鱼是「有」，渊是「无」；鱼的全部本事，都长在那片「无」上。</strong></p>
+<p><strong>而「脱」这个动作最要命的地方在于：它不是因为被攻击，是因为自己跳出去了。</strong></p>
+<p>一句分辨：<strong>鱼不是被捉走的，是自己跳上岸的。</strong></p>
+<hr />
+<h2 id="十二国之利器不可以示人利字带刀">十二、国之利器不可以示人：「利」字带刀</h2>
+<p>「利」，《说文》「铦也」，从刀从禾——<strong>本义是用刀割禾，它自带一把刀。</strong></p>
+<p>「器」，在本书里已经出现过两次重要的用法：<br />
+第二十八章「朴散则为器」——<strong>器是朴被切开之后的东西。</strong><br />
+第十一章「器之为用，在其虚」——<strong>器的用处，在它空的那一部分。</strong></p>
+<p><strong>于是「利器」二字合起来，指的是「有」这一层里最锋利、最带强制性的那部分：</strong> 权柄、法度、武力、刑赏、机巧手段。</p>
+<p><strong>它可以备着。它不能被亮着。</strong></p>
+<p>「示」，是拿出来给人看。</p>
+<p><strong>注意老子说的不是「不可用」，是「不可示」——用与不用是另一件事，亮不亮是心的事。</strong></p>
+<p>第三十一章说兵「不得已而用之」——<strong>那是用；本章说不可以示人——那是亮。老子把这两件事分得很清。</strong></p>
+<p>一句分辨：<strong>刀可以挂在墙上，不能挂在嘴上。</strong></p>
+<hr />
+<h2 id="十三藏器不是愚民">十三、藏器不是愚民</h2>
+<p>这一层必须单独说，因为它是本章最容易被歪读的地方。</p>
+<p>旧制度讲「刑不上大夫」，讲「不示人」，意思是<strong>不让你知道尺度，你好摆布。</strong></p>
+<p><strong>那是愚民：藏的是信息。</strong></p>
+<p>老子讲「利器不可以示人」，意思是<strong>我不轻易动用强制，让万物自己走。</strong></p>
+<p><strong>那是自敛：藏的是手。</strong></p>
+<p><strong>两件事外形一样，发心相反。</strong></p>
+<p><strong>判别的方法很简单：看藏起来之后，人是不是更自在了。</strong></p>
+<ul>
+<li><strong>藏信息的人，需要你无知才能安分；你一旦知道，他就得改口、加压。</strong></li>
+<li><strong>藏手的人，不需要你无知；你知道了也无所谓，因为他本来就不打算按你。</strong></li>
+</ul>
+<p>一句分辨：<strong>藏刀是为了让你不必怕刀，还是为了让你不知道有刀——这一问，就把本章和权术分开了。</strong></p>
+<hr />
+<h2 id="十四与第二十至三十五章的闭环">十四、与第二十至三十五章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>往复自运，张歙有时</td>
+<td>万物自化</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>抱一、希言、知雄守雌</td>
+<td>归朴</td>
+</tr>
+<tr class="odd">
+<td>侯王</td>
+<td>守朴，制名而知止</td>
+<td>万物自宾</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>微明观往复，守渊藏器</td>
+<td>长久，不倾</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>以术造势，以利器示人</td>
+<td>到顶即覆</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：曲则全——能曲的才全。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：重为轻根，静为躁君。<br />
+第二十七章：善行无辙迹。<br />
+第二十八章：朴散则为器，大制不割。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：拉满的弓不能久张。<br />
+第三十一章：兵者不祥，不得已而用之。<br />
+第三十二章：制名而知止。<br />
+第三十三章：自胜者强。<br />
+第三十四章：不为大而成大。<br />
+第三十五章：执大象，执的是自己。</p>
+<p>本章：<strong>看见往复，不动手；守渊，藏器。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变。</strong></p>
+<p>（第七十六章、第七十八章还会把「柔弱胜刚强」再说一次，到那里再展开。）</p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·常人</td>
+<td>向往强势与赢取，爱亮出自己的标准和手段；也把「顺势」读成「抓机会」</td>
+</tr>
+<tr class="even">
+<td>治流·儒者</td>
+<td>礼主刑辅，以礼乐刑政主动匡扶世道，在流变中稳住人伦</td>
+</tr>
+<tr class="odd">
+<td>体道·行者</td>
+<td>见盛衰而不助推，守渊藏器，让万物自己走</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十五儒道校准-1">十五、儒道校准</h2>
+<p><strong>一、儒家也看见了流变，而且看得不浅。</strong></p>
+<p>《论语·为政》那一句，正是对「刑」的定位：能让人不犯，不能让人知耻。<strong>所以礼在前，刑在后。</strong></p>
+<p>儒家要在流变里稳住一套人伦，所以必须动手：<strong>立法度、正名分、行礼乐、用刑赏。</strong></p>
+<p><strong>二、老子的选择不是「不动」，是「不动别人」。</strong></p>
+<p><strong>见流转，顺其本然，不借机谋、不亮利器、收敛主宰的冲动，让万物自化。</strong></p>
+<p><strong>三、分野落在「器」的用法上：</strong></p>
+<p><strong>儒家：器是必须备的，而且要摆在该摆的位置——礼有仪，刑有书，赏有格。</strong><br />
+<strong>老子：器也是必须备的，但不能亮；亮了，人心就先被那道光灼了一下。</strong></p>
+<p><strong>这里要挡一手</strong>：不能说儒家「好刑」。<strong>儒家的刑是底线的底线</strong>，而且它认为礼乐本身就是天地的和与序（《礼记·乐记》）。<strong>老子不同意的不是「该不该有法度」，是「法度该不该成为治理的主调」。</strong></p>
+<p>一句收束：<strong>一个把刀放在案上按规矩用，一个把刀收进鞘里，希望永远用不上。</strong></p>
+<hr />
+<h2 id="十六避坑要点-1">十六、避坑要点</h2>
+<ol type="1">
+<li><strong>把四句读成权谋手册。</strong> 分歧全在「固」字：训「本来就」是实相，训「故意」才是术。<strong>老子全章没有一个祈使句。</strong></li>
+<li><strong>把「必固张之」读成「你要先让它扩张」。</strong> 原文是判断句，说的是已张者必歙，不是教人先张。</li>
+<li><strong>把「微明」读成「小聪明、深沉的算计」。</strong> 微是「隐行」，不是「微小」；明是照见。<strong>它是观法，不是计策。</strong></li>
+<li><strong>把「柔弱胜刚强」读成「软能打赢硬」。</strong> 胜本义是「任」，担得起。<strong>这不是较量，是承载。</strong></li>
+<li><strong>把「柔」读成软弱、无原则。</strong> 柔是「木曲直」——可曲可直，是韧，不是塌。</li>
+<li><strong>把「鱼不可脱于渊」读成「人要躲起来避祸」。</strong> 它说的是生机必须有那个虚的基底，<strong>不是藏身，是活水。</strong></li>
+<li><strong>把「利器不可以示人」读成愚民术。</strong> 旧制度藏信息，老子藏手；<strong>判别标准是：藏了之后，人是不是更自在了。</strong></li>
+<li><strong>把「不可以示人」读成「不可以动用」。</strong> 老子分得很清：可用，不可亮（参第三十一章「不得已而用之」）。</li>
+<li><strong>把本章当成纯然的「循环论」宿命。</strong> 老子说的是有形之物的命数，<strong>不是人只能等着；人能选的是顺还是逆，不是有没有循环。</strong></li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+「固」读作本来就，四句是实相；读作故意，四句是术。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+微明，看得见已经长出来的叫明，看得见还没长出来的才叫微明。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+利器不示人，能收能放的力，不摆到桌面上。</p>
+</blockquote>
+<h2 id="十七本章结语-1">十七、本章结语</h2>
+<p>这一章读到最后，其实只有一个问题：</p>
+<p><strong>你看见张到极处必收，然后呢？</strong></p>
+<p><strong>你可以等着看，也可以动手推。</strong> 等着看的，什么都不必做；动手推的，要先让它更张——<strong>那一下推，就把自己变成了那个「使」的人。</strong></p>
+<p><strong>老子只写到「是谓微明」，就停住了。他没有教下一步。</strong></p>
+<p><strong>这就是本章的克制：他给你一双眼睛，不给你一只手。</strong></p>
+<p>而后三句，是这只眼睛看见的三件事：</p>
+<p><strong>柔弱担得起刚强，因为刚撑不住自己。</strong><br />
+<strong>鱼不能离开那片看不见底的水。</strong><br />
+<strong>刀可以备着，不能亮着。</strong></p>
+<p>一句收束：<strong>看见循环的人，最容易想去做那个拨动循环的人；老子在这里把手收了回去。</strong></p>
+<hr />
+<h2 id="本章金句-35">本章金句</h2>
+<blockquote>
+<p>歙是吸气，张是上弦；一口气吸到底，下一口只能是呼。</p>
+<p>弱不是弱，是没到断的那一步。</p>
+<p>兴是众手共举，废是无人再举。</p>
+<p>凡是给出去的，都在某处等着被取。</p>
+<p>微不是细小，是没有行迹；看得见的人很多，看得见而不动声色的人很少。</p>
+<p>不是柔把刚打败了，是刚撑不住自己，柔撑得住。</p>
+<p>鱼不是被捉走的，是自己跳上岸的。</p>
+<p>刀可以挂在墙上，不能挂在嘴上。</p>
+<p>他给你一双眼睛，不给你一只手。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>「固」读作本来就，四句是实相。</td></tr>
+<tr class="even"><td>行</td><td>看见苗头，先别急着用它。</td></tr>
+<tr class="odd"><td>归</td><td>利器不示人，力才留得住。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-35">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第三十六章｜深度贯通定稿（聚焦核心词，无和合框架，含顺道辨析）</p>
+<p>帛书原文：将欲歙之，必固张之；将欲弱之，必固强之；将欲废之，必固兴之；将欲取之，必固与之。是谓微明。柔弱胜刚强。鱼不可脱于渊，国之利器不可以示人。</p>
+<p>王弼通行本：将欲歙之，必固张之；将欲弱之，必固强之；将欲废之，必固兴之；将欲取之，必固与之。是谓微明。柔弱胜刚强。鱼不可脱于渊，国之利器不可以示人。</p>
+<p>承接脉络：三十五章勘定「执大象」的本义。执，是向内自对齐、让自身生命节律贴合大道，不是向外持取一套标准去牵引、收拢世人；安守大象，万物自来，淡而不穷。</p>
+<p>本章核心关键词：歙、张、弱、强、废、兴、取、与、微明、柔弱、刚强、渊、利器。经文以一组对举的运化现象铺陈，落脚点落在观照的智慧与持守的分寸；重点区分「顺道而为」与「借势用术」的发心差异，经文只是呈现万物本然的流转实相，不直接下达行动指令。</p>
+<p><strong>一、本章定位</strong></p>
+<p>前面一路递进：知雄守雌、知止、自知自胜、长而不宰、执大象向内校准。</p>
+<p>本章转入动态运化的观照：一切有形、有边界、向外显发的存在，都处在向对立面回返的循环当中。</p>
+<p>当行者看见这层往复节律，会走向两条完全不同的路：</p>
+<p>其一，知晓趋势，主动助推造势，加速事物抵达顶点而后回落，借流转满足自身掌控、获取的意愿，这是有心之术。</p>
+<p>其二，知晓趋势，看懂强盛、张扬、固化皆有尽头，不逆势强拦，也不刻意助推，只校准自身，守住生机根基，这便是老子语境下的顺道而为。</p>
+<p>「微明」就是本章的核心眼目，是穿透表象看见运化隐势的观照能力。</p>
+<p><strong>二、核心词专释</strong></p>
+<p>歙（xī）：收敛、闭藏、向内收束，事物显发之后向内归回的状态。</p>
+<p>张：舒展、向外铺展、扩张显发，事物向外伸展、充分彰显的状态。</p>
+<p>弱：力量衰减、边界松弛，生机向内收摄。</p>
+<p>强：力量充盈、边界硬化、向外凸显，张力拉满的显化顶点。</p>
+<p>废：消散、停息、功用褪去，不再维持原有形态。</p>
+<p>兴：兴起、繁盛、向外生发，形态充分展开。</p>
+<p>取：收取、剥离、据为己有，是带有抓取、占有倾向的动作。</p>
+<p>与：给予、交付、充盈，先有充盈给予，才会生出被取的契机。</p>
+<p>微明：本章枢纽。微，幽隐、藏在表象之下，常人不易察觉；明，静观而生的通透洞见。不是谋略，是观法：看见繁华背后自带的回返趋势，不被眼前盛相迷惑。</p>
+<p>柔弱：不是软弱无力。是边界不固化、不硬顶、不刻意彰显，贴近虚静基底，能够容纳流转，不和运化节律对抗。</p>
+<p>刚强：边界固化、向外凸显、张力拉满的有形形态，容易抵达顶点之后崩损。</p>
+<p>渊：幽深虚静、包容承载的基底场域，万物生机赖以存续的根本。</p>
+<p>利器：不限于兵器。一切用来裁决、管控、惩戒、强制规训、统一标准的权柄、法度、武力、机巧手段，属于“有之以为利”的备用工具。</p>
+<p>示人：显露、炫耀、频繁启用、动辄拿出来威慑约束。</p>
+<p><strong>三、逐句深度贯通解读</strong></p>
+<p>将欲歙之，必固张之；将欲弱之，必固强之；将欲废之，必固兴之；将欲取之，必固与之。</p>
+<p>这一组排比，陈述有形之物自带的运化时序：一物将要走向收敛闭藏，必先经过充分舒展扩张；将要走向衰弱，必先抵达强盛的顶点；将要归于废歇消散，必先经历兴盛繁华；将要被收取剥离，必先有充盈给予的阶段。</p>
+<p>这里分出三层边界，是读懂本章的关键：</p>
+<ol type="1">
+<li><p>天道本然：张歙、强弱、兴废、予取，是有形万物自然往复，没有主观意志，只是实相自身的节奏，事物自行展开、自行回落。</p></li>
+<li><p>顺道而为：看见节律，不逆其本然。当张则任其张，当歙则任其歙。不强行挽留扩张，也不刻意加速收敛。行者只调整自己，不扰动事物本身走向，没有预先夺取、掌控的目标，不以主宰之心造作。</p></li>
+<li><p>人心机用：主动助长其张、助推其强、扶持其兴、刻意给予，等候它衰败之后收割、削弱、夺取。这是拿客观规律服务自身的掌控欲，属于借势用术。</p></li>
+</ol>
+<p>老子只是陈述实相，并没有教人主动促成这个过程。读懂这四句，是看见：一切向外彰显、扩张、强盛的形相，都只是暂时，无法永久定格。</p>
+<p>是谓微明。</p>
+<p>微明，是本章的核心心法。</p>
+<p>它不是头脑算计出来的计策，是静观得来的洞照。常人只看见张扬、兴盛、强大的表象，微明，则能看见盛相之中已经埋藏的收歇、衰颓的内在趋势。</p>
+<p>对应开篇的「观」：静候实相显化，看清本来走向，而不是拿着标尺去规划、操控。</p>
+<p>柔弱胜刚强。</p>
+<p>此处“胜”，取长久持存、不易耗散之义，不是击败、征服、对抗刚强。</p>
+<p>刚强的形态固化、张力饱满，极易触发“张而歙、强而弱”的循环，容易崩毁；柔弱贴近虚静的渊底，不与运化硬抗，容纳流转，所以能够长久承载生机。</p>
+<p>顺道而行，常常落脚于柔弱；执着要强、执着掌控，便落入刚强的危途。</p>
+<p>鱼不可脱于渊</p>
+<p>鱼，喻一切显化的生机、万物，也包括治理之中的百姓生机；渊，就是虚静包容的承载之场。</p>
+<p>鱼依托渊水而生，一旦离开幽深的虚场，暴露在坚硬光亮的表层，生机立刻陷入危殆。</p>
+<p>呼应第十一章「有之以为利，无之以为用」：所有有形的生机，它的存续、功用，都依托背后虚的基底。顺道，即是不离渊；离渊逞强谋算，便是脱离根本。</p>
+<p>国之利器不可以示人。</p>
+<p>利器是不得已才备下的有形工具，可以存而备用，但不可轻易显露、频繁启用。</p>
+<p>一旦常常亮出利器，以强制、威慑约束众人，人心生畏惧、生对抗，原本虚静包容的基底就被扰动破碎。</p>
+<p>藏器，不是暗藏阴谋，是不轻易启动强制力量；顺道的治理，优先让万物自化，不到不得已，不动用利器。</p>
+<p><strong>四、全书闭环（联动前文，无和合二分标签）</strong></p>
+<ol type="1">
+<li><p>道境：有形万物，张歙、强弱、兴废、予取循环往复；刚强有尽，渊中虚柔之场，是生生不息的根基</p></li>
+<li><p>孔德：惟道是从，抱一、希言、重静；袭明包容，知雄守雌，大制不割；天下神器不可妄为；不得已用兵，果而勿强、胜而不美；守朴，制名而知止；自知自胜，收敛向外征服之心；滋养万物而不主宰，不为大而成大；执大象，向内自对齐，不依靠诱惑聚拢，安住平淡；以微明观往复，分清顺道而为与有心之术，守渊藏器，不执刚强</p></li>
+<li><p>体道之人：以微明为观镜，看透盛衰流转；顺道，是不逆万物本然，不刻意助推盛衰；不利用规律布局算计，不追逐强势掌控；守住渊一般的虚柔底色，权柄强制之器藏而不用，不随意裁剪万物自性</p></li>
+<li><p>失道之人：误读微明为术，主动造势设局，借天道规律达成吞并、控制；崇尚刚强，好显利器，以强力、机谋去约束他人，终在循环之中倾覆</p></li>
+</ol>
+<p>人格对照：</p>
+<ul>
+<li><p>常人：本能向往强势、掌控、赢取，喜欢亮出自己的标准、手段，总想改变别人，落入刚强向外的路径；也容易把“顺势”简单理解为抓住机会谋取利益。</p></li>
+<li><p>儒家：刑政、法度是治理的底线，以礼为主、刑为辅，用制度匡正人伦，维系人伦秩序。</p></li>
+<li><p>老子视角：利器是不得已而备用的“有”，不可彰显、不可依赖；看见流变，守柔处渊，顺道而不造作，不以利器强行裁化万物。</p></li>
+</ul>
+<p>20章：看破世俗价值，守母归根</p>
+<p>21章：体察道之精信</p>
+<p>22章：抱一，洼则盈、曲则全</p>
+<p>23章：多言数穷，希言自然</p>
+<p>24章：破自见、自伐、自矜赘行</p>
+<p>25章：道法自然，无强为</p>
+<p>26章：重为轻根，静为躁君</p>
+<p>27章：袭明，无弃无割</p>
+<p>28章：知雄守雌并行，复归于朴</p>
+<p>29章：天下神器不可妄为</p>
+<p>30章：兵，不得已而用，果而勿强</p>
+<p>31章：兵为不祥之器，胜而不美</p>
+<p>32章：守朴，制名而知止</p>
+<p>33章：自知自胜，收敛向外征服之心</p>
+<p>34章：滋养万物而不为主，不为大而成大</p>
+<p>35章：执大象，执是自对齐而非向外掌控；大道淡而不穷</p>
+<p>本章：核心词：歙、张、弱、强、废、兴、取、与、微明、柔弱、刚强、渊、利器；观往复之理，辨顺道与术，守渊藏柔</p>
+<p><strong>五、儒道立场校准</strong></p>
+<p>儒家同样看见盛衰往复的道理，但是主张以仁义、礼乐、刑政主动匡扶世道，在流变之中稳住人伦秩序。</p>
+<p>老子看见同样的流变，选择的路径不同：</p>
+<p>儒家：见流转，以礼义法度主动匡救，维系人伦秩序；</p>
+<p>老子：见流转，顺万物本然节律，不借机谋、不轻易亮出利器操控局势，收敛主宰的冲动，让万物自化。</p>
+<p><strong>六、总括</strong></p>
+<p>歙张、弱强、废兴、取与，是有形事物自带的往复节律，能够照见这一层隐微趋势，叫作微明。微明是本章的核心，是观照的智慧，不是算计的计谋。</p>
+<p>这里有一条关键边界：顺道而为，是知晓节律、不逆万物本然走向，不刻意加速盛衰、不预设收割的目标，只校准自身、任物自化；借势用术，则是主动助长趋势，等候时机夺取掌控，是以人心征用天道。</p>
+<p>刚强向外、边界固化，终有消散之时；贴近渊泽、不凸显、不硬争的柔弱，才能够长久承载生机。</p>
+<p>鱼不能脱离渊水，生机不可离开虚静包容的基底。治理之中，用来裁决约束的权柄利器，不可轻易显露、频繁动用。</p>
+<p>读懂微明，不攀附强盛、不迷恋掌控；顺道而不造作，守渊藏柔，不随意以利器裁剪万物自性，跳出争夺操控的循环，安守生机之本。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。帛书甲、乙本此章与通行本全同，唯句末间有「也」字。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。本章无异文可述，唯「固」字训释历来分歧，说见第四节。<br />
+〔三〕他说：《说文解字》「歙，缩鼻也」「张，施弓弦也」「固，四塞也」「弱，桡也」「废，屋顿也」「兴，起也」「取，捕取也」「微，隐行也」「胜，任也」「渊，回水也」「利，铦也」，见第五至十二节；《左传·昭公六年》郑人铸刑书、叔向使诒子产书，见第二节；《论语·为政》「道之以政，齐之以刑」，见第二节。<br />
+〔四〕内证：参本书第十一章（有之以为利，无之以为用）、第二十七章（善行无辙迹）、第二十八章（朴散则为器）、第三十章（弓不能久张）、第三十一章（不得已而用之）、第四十二章（强梁者不得其死）。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第七十八章｜受垢</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch77.html" data-next="ch79.html"><h1 id="第七十八章受垢">第七十八章｜受垢</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十四章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之。
+</p>
+<p align="center">
+弱之胜强，柔之胜刚，天下莫不知，莫能行。
+</p>
+<p align="center">
+是以圣人云：受国之垢，是谓社稷主；受国不祥，是为天下王。
+</p>
+<p align="center">
+正言若反。
+</p>
+<hr />
+<h2 id="本章导读-77">本章导读</h2>
+<p>这一章有四个字，值得各停一次。</p>
+<p><strong>第一个是「易」。</strong></p>
+<p><strong>「易」，《说文》「易，蜥蜴。蝘蜓，守宫也。象形。」</strong></p>
+<p><strong>许慎说「易」是蜥蜴——一种四脚蛇。这是「易」的一说。</strong></p>
+<p><strong>而古文字里另有一说：从「一器倾水入另一器」取象，两器相对，水从这边倒到那边。</strong></p>
+<p><strong>这一说的「易」，正是「转移」「替换」的本义：把这边的东西，倒进那边。</strong></p>
+<p><strong>而本章说的正是水：「以其无以易之」。</strong></p>
+<p><strong>——没有谁能让它倒到别处去；没有谁能把它替换掉。</strong></p>
+<p><strong>一个「易」字，本来画的是一器倒水；老子用它来说：这水，倒不掉。</strong></p>
+<p><strong>器可以换，水不倒。</strong></p>
+<p><strong>第二个是「垢」。</strong></p>
+<p><strong>「垢」，《说文》「垢，浊也。从土，后声。」</strong></p>
+<p><strong>「垢」从「土」——垢是土。</strong></p>
+<p><strong>而水受了土，会怎么样？土沉下去，水又清了。</strong></p>
+<p><strong>「澄」，《说文》「澄（澂），清也。」</strong></p>
+<p><strong>所以「受垢」的完整过程是三步：接住、沉下、复清。</strong></p>
+<p><strong>水不是把土吃掉了，是把土放下了。</strong></p>
+<p><strong>第三个是「社」。「社」，《说文》「社，地主也。从示土。」——社是土神。</strong></p>
+<p><strong>「垢」从土，「社」也从土。</strong></p>
+<p><strong>接过土的，才配当土神的主人。</strong></p>
+<p><strong>第四个是「反」。</strong></p>
+<p><strong>「反」，《说文》「反，覆也。从又，厂反形。」——「反」是把手翻过来。</strong></p>
+<p><strong>「覆」是「翻面」，不是「对立」。</strong></p>
+<p><strong>所以「正言若反」不是「真理与世俗相反」，是「同一句话翻个面」。</strong></p>
+<p><strong>不是两个道理，是同一张纸的两面。</strong></p>
+<p>一句分辨：易是倒水，垢是土，社也是土，反是翻面。</p>
+<hr />
+<h2 id="本章章指-35">本章章指</h2>
+<p>普天之下，没有比水更柔弱的事物，但是冲击攻克坚硬刚强之物，没有什么能够胜过水。它外在流变万千、滋养承载万物，本体始终不变，这份特质无可替代。弱能够胜过强，柔能够胜过刚；天下人大多知晓这个道理，却很少有人能够践行。所以圣人说：能够承担一国之中的诟辱与非议，才配称作社稷的宗主；能够承担天下的灾殃祸难，才堪为天下之王。合乎大道的真话，听起来反倒和世俗认知相反。</p>
+<hr />
+<h2 id="本章原文-77">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之。弱之胜强，柔之胜刚，天下莫不知，莫能行。是以圣人云：受国之垢，是谓社稷主；受国不祥，是为天下王。正言若反。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「天下莫柔弱於水，而攻堅強者莫之能勝，以其無以易之也。柔之勝剛，弱之勝強，天下莫弗知也，而莫能行也。是故聖人之言云：受國之垢，是謂社稷之主；受國之不祥，是為天下之王。正言若反。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书两处异文要紧：一、次序作「柔之胜刚，弱之胜强」，通行本倒之；二、「天下莫弗知」是双重否定，即「没有不知道的」，通行作「莫不知」，意同而语气更重。另帛书多「也」字，是先秦判断句常式。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之。</td></tr>
+<tr class="even"><td>用</td><td>弱之胜强，柔之胜刚，天下莫不知，莫能行。</td></tr>
+<tr class="odd"><td>落</td><td>圣人云：受国之垢，是谓社稷主——受垢三步：接住、沉下、复清（澄，清也）。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：「正言若反」是同一句话翻个面，不是两个道理。</p>
+<h2 id="一位置上一章讲弓本章讲水">一、位置：上一章讲弓，本章讲水</h2>
+<p>第七十六章讲的是弓：弓有力，拉满了会断。</p>
+<p><strong>本章换了一样东西：水。</strong></p>
+<p><strong>弓是「绷着」，水是「流着」。</strong></p>
+<p><strong>弓的力量来自「拉紧」，水的力量来自「能变」。</strong></p>
+<p><strong>而这两样东西的结局在同一个方向：</strong></p>
+<p><strong>拉满的弓，断；流动的水，还在。</strong></p>
+<p><strong>而本章与第八章的关系要说明：第八章讲水的「德」——善利万物而不争，处众人之所恶；本章讲水的「理」——它凭什么能这样。</strong></p>
+<p><strong>第八章是「水怎么样」，本章是「水为什么能这样」。</strong></p>
+<p><strong>答案两个字：无以易之。</strong></p>
+<p><strong>没有谁能把它换掉。</strong></p>
+<p>一句分辨：第八章讲水的德，本章讲水凭什么能有这个德。</p>
+<hr />
+<h2 id="二本章依托的社会背景一个尝胆的人">二、本章依托的社会背景：一个尝胆的人</h2>
+<p>上一章（第七十六章）的标本是夫差：黄池争盟主，九年后国灭。</p>
+<p>本章的标本，是同一场战争的另一头：句践。</p>
+<p><strong>《史记·越王句践世家》：</strong></p>
+<p><strong>「吴既赦越，越王句践反国，乃苦身焦思，置胆于坐，坐卧即仰胆，饮食亦尝胆也。曰：『女忘会稽之耻邪？』」</strong></p>
+<p><strong>——苦身、焦思、置胆、尝胆。四个动作，都是「往下受」。</strong></p>
+<p><strong>而《史记》还记了一句更狠的：</strong></p>
+<p><strong>「其身亲为夫差前马。」</strong></p>
+<p><strong>——他亲自给夫差牵马。</strong></p>
+<p><strong>这就是「受国之垢」。</strong></p>
+<p><strong>垢是土。他把土接住了，没有把它吐出去。</strong></p>
+<p><strong>而夫差在做另一件事：争盟主。</strong></p>
+<p><strong>一个往上争，一个往下受。</strong></p>
+<p><strong>九年之后，往下受的灭了往上争的。</strong></p>
+<p><strong>这条线，与本章的四个字完全对得上：</strong></p>
+<p><strong>夫差是「易」的反面——他要换，换一个更响的名号；</strong></p>
+<p><strong>句践是「垢」的正面——他接，接一国的耻。</strong></p>
+<p><strong>而「社稷主」「天下王」这两个位置，最后落在接的那个人手里。</strong></p>
+<p><strong>更有意思的是，句践这件事在《老子》里有一个精确的说法：</strong></p>
+<p><strong>「受国之垢，是谓社稷主」。</strong></p>
+<p><strong>「社」，是土神。句践接的是「会稽之耻」——会稽是一座山，是越国的土。</strong></p>
+<p><strong>他接的是那块土上的耻。</strong></p>
+<p><strong>而他后来成为的，正是那块土的主人。</strong></p>
+<p>一句分辨：一个往上争名号，一个往下接耻——九年后，接的那个人立着。</p>
+<hr />
+<h2 id="三核心词专释六组一张表-1">三、核心词专释：六组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>易</td>
+<td>《说文》「蜥蜴」；一说两器倾水</td>
+<td>倒、移、替换</td>
+<td>倒不掉，换不掉</td>
+</tr>
+<tr class="even">
+<td>垢</td>
+<td>《说文》「浊也」从土</td>
+<td>土混于水</td>
+<td>接住、沉下、复清</td>
+</tr>
+<tr class="odd">
+<td>祥</td>
+<td>《说文》「福也」从示从羊</td>
+<td>祭而得福</td>
+<td>不祥＝天所弃</td>
+</tr>
+<tr class="even">
+<td>社</td>
+<td>《说文》「地主也」从示土</td>
+<td>土神</td>
+<td>接土者为其主</td>
+</tr>
+<tr class="odd">
+<td>稼</td>
+<td>《说文》「禾之秀实为稼」</td>
+<td>谷</td>
+<td>稷为五谷之长</td>
+</tr>
+<tr class="even">
+<td>反</td>
+<td>《说文》「覆也」从又</td>
+<td>翻面</td>
+<td>同一句话翻面</td>
+</tr>
+</tbody>
+</table></div>
+<p>六字里，「易」「垢」「反」三个要单独展开。</p>
+<hr />
+<h2 id="四易这个字画的是一器倒水">四、易：这个字画的是一器倒水</h2>
+<p>「以其无以易之。」</p>
+<p><strong>「易」这个字，有两说。</strong></p>
+<p><strong>《说文》：「易，蜥蜴。蝘蜓，守宫也。象形。」——许慎取「蜥蜴」说。</strong></p>
+<p><strong>而古文字里另有一说：字形取象于「一器倾水入另一器」——两器相对，水从这边倒进那边。</strong></p>
+<p><strong>两说并存，此处不判是非。但第二说与本章贴得极紧，值得展开。</strong></p>
+<p><strong>因为「倾水于器」这个动作，就是「易」的全部意思：</strong></p>
+<p><strong>把这边的东西，倒到那边去。</strong></p>
+<p><strong>所以「易」不是「变化」，是「转移」——</strong></p>
+<p><strong>变化是「它自己变成了别的」，转移是「它从这只器到了那只器」。</strong></p>
+<p><strong>而本章说的是水：「以其无以易之」。</strong></p>
+<p><strong>——没有谁能让它倒到别处去。</strong></p>
+<p><strong>水最容易被「倒」：倒进杯里是杯形，倒进壶里是壶形，倒进江里就没有形。</strong></p>
+<p><strong>可你若真要「易」它——把它换掉、把它倒空、把它变成别的东西——</strong></p>
+<p><strong>你办不到。</strong></p>
+<p><strong>你可以换器，不能换水。</strong></p>
+<p><strong>这就是「无以易之」四个字的物理：</strong></p>
+<p><strong>器是「形」，水是「体」。形可以换一万次，体一次也没换过。</strong></p>
+<p><strong>而这一层，正好落在你提出的那个洞见上：水化为蒸汽、凝成云、落为雨、汇入江河、容纳泥沙，样貌与环境全然不同，而水之所以还是水，是因为那一点没变。</strong></p>
+<p><strong>古人没有「分子」这个词，但他们有一个更朴素的说法：水之性。</strong></p>
+<p><strong>性不变，所以形可变。</strong></p>
+<p><strong>「以今语释古义」在这里要划一条线：</strong></p>
+<p><strong>「H₂O」是现代化学的命名，「水之性」是先秦的语汇。两层可以对着看，但不可混为一谈——古人说的「性」，是「它之为它的那一点」，不是「两个氢一个氧」。</strong></p>
+<p><strong>这一层必须说清，否则一部古典读本会变成一本化学讲义。</strong></p>
+<p><strong>而两层的接榫处，恰恰是那句「无以易之」：</strong></p>
+<p><strong>无论叫「性」还是叫「H₂O」，指的都是「倒不掉的那一点」。</strong></p>
+<p>一句分辨：易是转移不是变化——器可以换一万次，水一次也没换过。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="78" data-stem="ch78a-yi-zhi-qi">
+<svg viewBox="0 0 380 744" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="器可以换，水不倒：形易万次，体未尝一易" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="744" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 八 章 · 易</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只器</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">以其无以易之。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">易，《说文》曰「蜥蜴」，一说象两器倾水之形。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">倾水者非变也，移也：自此器倒之彼器——器换了，水还是那水。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、倒过来：器换了，水没换</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="294" x2="330" y2="294" stroke="#2F2A24" stroke-width="1"/>
+<path d="M96,224 Q74,266 96,290" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M96,224 L130,212 Q146,254 130,280 L96,290" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="96" y1="224" x2="130" y2="212" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M132,218 Q170,232 206,226" fill="none" stroke="#4A5C55" stroke-width="2"/>
+<path d="M206,226 Q214,246 214,266" fill="none" stroke="#4A5C55" stroke-width="2"/>
+<text x="150" y="208" font-size="4.5" fill="#4A5C55">水在倒</text>
+<path d="M200,222 Q186,254 196,292" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M232,222 Q246,254 236,292" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M196,292 Q216,302 236,292" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="200" y1="222" x2="232" y2="222" stroke="#2F2A24" stroke-width="1.2"/>
+<text x="216" y="312" font-size="4.2" fill="#6E6459" text-anchor="middle">另一只器</text>
+<text x="190" y="334" font-size="4.6" fill="#4A5C55" text-anchor="middle">器可易，水不可易：器者形也，水者体也</text>
+<text x="24" y="358" font-size="4.8" fill="#4A5C55">二、都破了：水还在那里</text>
+<rect x="26" y="370" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="502" x2="330" y2="502" stroke="#2F2A24" stroke-width="1"/>
+<path d="M66,498 l14,-16 l12,6 l-2,10 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M100,500 l10,-18 l14,10 l-6,8 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M124,488 l6,-14 l10,8 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<text x="96" y="470" font-size="4.2" fill="#A2503B">器碎了</text>
+<path d="M150,502 Q196,482 250,502 Q200,512 150,502 Z" fill="#4A5C55" fill-opacity="0.25" stroke="#4A5C55" stroke-width="1"/>
+<text x="200" y="466" font-size="4.5" fill="#4A5C55" text-anchor="middle">还是那滩水</text>
+<text x="190" y="542" font-size="4.6" fill="#4A5C55" text-anchor="middle">形易万次，体未尝一易</text>
+<text x="24" y="566" font-size="4.8" fill="#2F2A24">故「无以易之」者，非不可变也，乃不可倒也。</text>
+<text x="24" y="582" font-size="4.8" fill="#2F2A24">器一次就碎，水一次也不倒：这就是「莫之能胜」的意思。</text>
+<text x="24" y="600" font-size="5.0" fill="#4A5C55">弱者非无力，是不可倒。</text>
+<line x1="24" y1="618" x2="338" y2="618" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="626" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="641" font-size="5.0" fill="#2F2A24" text-anchor="middle">天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之。</text>
+<text x="190" y="654" font-size="4.7" fill="#4A5C55" text-anchor="middle">器可易，水不可易。</text>
+<line x1="20" y1="682" x2="360" y2="682" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="696" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="712" font-size="8.4" fill="#2F2A24">天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之。</text>
+<text x="20" y="728" font-size="8.4" fill="#2F2A24">易者，《说文》曰「蜥蜴」，一说象两器倾水之形。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、易：这个字画的是一器倒水」</i><b>一只器</b>读图一句：天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之。</figcaption>
+</figure>
+<h2 id="五垢接住沉下复清">五、垢：接住、沉下、复清</h2>
+<p>「受国之垢，是谓社稷主。」</p>
+<p><strong>「垢」，《说文》「垢，浊也。从土，后声。」</strong></p>
+<p><strong>「垢」是土。</strong></p>
+<p><strong>而「浊」，《说文》「浊，水。出齐郡厉妫山，东北入钜定。」——「浊」本来也是一条河的名字。</strong></p>
+<p><strong>所以「垢」与「浊」，都与水和土有关。</strong></p>
+<p><strong>而水土相遇，会发生什么？</strong></p>
+<p><strong>浑。</strong></p>
+<p><strong>「浑」是水土相混的状态：水里有土，看不见底。</strong></p>
+<p><strong>但水有一个本事：它会静。</strong></p>
+<p><strong>静下来，土就沉；土沉下去，水就清。</strong></p>
+<p><strong>「澄」，《说文》「澄（澂），清也。」</strong></p>
+<p><strong>所以「受垢」的完整动作，是三步：</strong></p>
+<p><strong>一、接住。土来了，不推。</strong><br />
+<strong>二、沉下。静下来，让它落。</strong><br />
+<strong>三、复清。土在底下，水在上面。</strong></p>
+<p><strong>水不是把土吃掉了，是把土放下了。</strong></p>
+<p><strong>这是本章最要紧的一层物象：</strong></p>
+<p><strong>「受垢」不是「变得脏」，是「容得下脏，然后放它下去」。</strong></p>
+<p><strong>而这一层，与「受国之垢」的义理严丝合缝：</strong></p>
+<p><strong>一国的诟辱、非议、罪责，是土。</strong></p>
+<p><strong>你接住它——不推给别人；</strong></p>
+<p><strong>你让它沉——不天天翻搅；</strong></p>
+<p><strong>你复清——该办的事照办，水还是水。</strong></p>
+<p><strong>而那点「H₂O」，从头到尾没变。</strong></p>
+<p><strong>变的只是「水里悬着什么」。</strong></p>
+<p><strong>所以「受垢」的人，不是「被污染」的人。</strong></p>
+<p><strong>是被污染过、又清回来的人。</strong></p>
+<p><strong>「浊」与「清」不是两种水，是同一种水的两个时刻。</strong></p>
+<p>一句分辨：受垢不是变脏，是容得下脏，然后放它下去。</p>
+<hr />
+<h2 id="六祥这个字本来是祭坛上的羊">六、祥：这个字本来是祭坛上的羊</h2>
+<p>「受国不祥，是为天下王。」</p>
+<p><strong>「祥」，《说文》「祥，福也。从示，羊声。」</strong></p>
+<p><strong>「示」，是神主；「羊」，是牺牲。</strong></p>
+<p><strong>所以「祥」这个字，本来是祭祀的语汇：把羊放在神主前，得福。</strong></p>
+<p><strong>「祥」是「祭的结果」。</strong></p>
+<p><strong>而「不祥」，在先秦是一个极重的词。</strong></p>
+<p><strong>它不是「运气不好」，是「天不要你了」。</strong></p>
+<p><strong>《左传》里「不祥」屡见，用的大多是这个意思——不是灾，是「天所弃」。</strong></p>
+<p><strong>所以「受国不祥」五个字，读起来比「承担灾祸」重得多：</strong></p>
+<p><strong>不是接一场旱灾，是接「天弃」的那一份。</strong></p>
+<p><strong>而这件事，古史里有一个最完整的现场：商汤祷雨。</strong></p>
+<p><strong>《吕氏春秋·顺民》：</strong></p>
+<p><strong>「汤克夏而正天下，天大旱，五年不收。汤乃以身祷于桑林曰：『余一人有罪，无及万夫。万夫有罪，在余一人。无以一人之不敏，使上帝鬼神伤民之命。』于是剪其发，磨其手，以身为牺牲，用祈福于上帝。民乃甚说，雨乃大至。」</strong></p>
+<p><strong>注意那两句：「余一人有罪，无及万夫。万夫有罪，在余一人。」</strong></p>
+<p><strong>——我有罪，别祸及万人；万人有罪，罪在我一人。</strong></p>
+<p><strong>这就是「受国不祥」。</strong></p>
+<p><strong>而接着的动作更重：「剪其发，磨其手，以身为牺牲。」</strong></p>
+<p><strong>——剪发、磨手，把自己当祭品摆上去。</strong></p>
+<p><strong>「牺牲」这个词，本来就是祭祀的牛羊。汤把自己摆成了那一头羊。</strong></p>
+<p><strong>而「祥」这个字从「羊」——</strong></p>
+<p><strong>「受不祥」的那个人，就是那只羊。</strong></p>
+<p><strong>这一层极冷，也极准：</strong></p>
+<p><strong>「祥」是羊换来的福；「受不祥」是把羊的位置自己站上去。</strong></p>
+<p>一句分辨：祥是羊换来的福；受不祥是自己站到羊的位置上。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="78" data-stem="ch78b-yi-peng-tu">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="受垢者三步：接之、沉之、复清之" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 八 章 · 垢</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一捧土</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">受国之垢，是谓社稷主。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">垢，《说文》「浊也」，从土——垢即土也。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459" text-anchor="middle">水土相遇则浑，静则土沉，土沉则水清。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、接住：一捧土落进水里</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="296" x2="330" y2="296" stroke="#2F2A24" stroke-width="1"/>
+<path d="M148,218 Q148,284 190,288 Q232,284 232,218" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="148" y1="218" x2="232" y2="218" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M150,220 L230,220 L228,262 Q190,272 152,262 Z" fill="#4A5C55" fill-opacity="0.3" stroke="#4A5C55" stroke-width="0.7"/>
+<path d="M150,180 Q190,200 230,180" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="162" cy="208" r="1.6" fill="#B9A98F"/>
+<circle cx="168" cy="218" r="1.4" fill="#B9A98F"/>
+<circle cx="182" cy="214" r="1.6" fill="#B9A98F"/>
+<circle cx="186" cy="223" r="1.4" fill="#B9A98F"/>
+<circle cx="202" cy="208" r="1.6" fill="#B9A98F"/>
+<circle cx="204" cy="218" r="1.4" fill="#B9A98F"/>
+<circle cx="222" cy="214" r="1.6" fill="#B9A98F"/>
+<circle cx="222" cy="223" r="1.4" fill="#B9A98F"/>
+<text x="196" y="172" font-size="4.5" fill="#A2503B" text-anchor="middle">土落下来</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">接住：土落进来，水不拒——拒的，就不是受</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、沉之，复清之</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="500" x2="330" y2="500" stroke="#2F2A24" stroke-width="1"/>
+<path d="M148,422 Q148,488 190,492 Q232,488 232,422" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="148" y1="422" x2="232" y2="422" stroke="#2F2A24" stroke-width="1.3"/>
+<path d="M150,424 L230,424 L228,470 Q190,478 152,470 Z" fill="#4A5C55" fill-opacity="0.16" stroke="#4A5C55" stroke-width="0.7"/>
+<path d="M152,470 Q190,478 228,470 Q228,484 190,488 Q152,484 152,470 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="252" y="440" font-size="4.5" fill="#4A5C55">上：清</text>
+<text x="252" y="482" font-size="4.5" fill="#A2503B">下：土沉了</text>
+<line x1="240" y1="476" x2="248" y2="480" stroke="#B9A98F" stroke-width="0.7"/>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">土沉了，水自己就清了：不是吞土，是放土</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">故受垢者三步：接之、沉之、复清之。非吞土也，乃放土也。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">能受者，非力大也，其体不倒也——水不清，是因为它一直在晃。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">垢从土，社亦从土：一污一神，一土之两面。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">受国之垢，是谓社稷主。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">垢者，浊也，从土：垢即土也。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">受国之垢，是谓社稷主。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">垢者，《说文》曰「浊也」，从土——垢即土也。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、祥：这个字本来是祭坛上的羊」</i><b>一捧土</b>读图一句：受国之垢，是谓社稷主。</figcaption>
+</figure>
+<h2 id="七社与稷土神与谷神">七、社与稷：土神与谷神</h2>
+<p>「是谓社稷主。」</p>
+<p><strong>「社」，《说文》「社，地主也。从示土。」——社是土神。</strong></p>
+<p><strong>「稷」，《说文》「稷，齍也。五谷之长。」——稷是谷神。</strong></p>
+<p><strong>所以「社稷」两个字，是两块牌位：一块给土，一块给谷。</strong></p>
+<p><strong>而本章的结构，妙在一个字的重合：</strong></p>
+<p><strong>「垢」从土。</strong><br />
+<strong>「社」也从土。</strong></p>
+<p><strong>接过土的，才配当土神的主人。</strong></p>
+<p><strong>这不是修辞，是字形的照面：</strong></p>
+<p><strong>「受国之垢」的「垢」是土，「社稷主」的「社」是土神——</strong></p>
+<p><strong>同一块土，一头是脏的，一头是神的。</strong></p>
+<p><strong>而站在中间的那个人，就是把脏的那一头接到自己身上的人。</strong></p>
+<p><strong>用一句更直的话说：</strong></p>
+<p><strong>「社稷主」不是「国君」这个职位，是「土与谷的主人」。</strong></p>
+<p><strong>而要做土与谷的主人，先得接住土里最脏的那一部分。</strong></p>
+<p><strong>这就是「正言若反」的第一层：</strong></p>
+<p><strong>世人以为王是往上坐的，老子说王是往下接的；</strong></p>
+<p><strong>而「往下接」的那个动作，恰恰是「坐上去」的唯一资格。</strong></p>
+<p>一句分辨：垢是土，社也是土——接过脏的那一头，才配当那一头的主人。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="78" data-stem="ch78c-yi-kuai-pai-wei">
+<svg viewBox="0 0 380 726" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="接过土的，才配当它的主" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="726" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 七 十 八 章 · 社</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一块牌位</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">受国不祥，是为天下王。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">社，《说文》「地主也」，从示土——土神也。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459" text-anchor="middle">垢从土，社亦从土：一污一神；以污之一面自受，而后为神之一面之主。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、土：先是一捧土</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="296" x2="330" y2="296" stroke="#2F2A24" stroke-width="1"/>
+<path d="M96,296 Q120,258 150,254 Q182,258 206,296 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="112" cy="282" r="1.3" fill="#B9A98F"/>
+<circle cx="126" cy="272" r="1.3" fill="#B9A98F"/>
+<circle cx="140" cy="262" r="1.3" fill="#B9A98F"/>
+<circle cx="154" cy="282" r="1.3" fill="#B9A98F"/>
+<circle cx="168" cy="272" r="1.3" fill="#B9A98F"/>
+<circle cx="182" cy="262" r="1.3" fill="#B9A98F"/>
+<path d="M84,274 Q100,288 116,274" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M190,274 Q206,288 222,274" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="92" y1="276" x2="91" y2="268" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="198" y1="276" x2="197" y2="268" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="100" y1="276" x2="99" y2="268" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="206" y1="276" x2="205" y2="268" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="150" y="240" font-size="4.5" fill="#A2503B" text-anchor="middle">一捧土</text>
+<text x="252" y="266" font-size="4.5" fill="#A2503B">垢就是土：</text>
+<text x="252" y="278" font-size="4.5" fill="#6E6459">最脏的那一面</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">土是最贱的东西：踩在脚下，也落在衣上</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、同一捧土，立成社主</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="500" x2="330" y2="500" stroke="#2F2A24" stroke-width="1"/>
+<rect x="128" y="492" width="64" height="9" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<rect x="144" y="412" width="32" height="80" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="150" y="406" width="20" height="7" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<text x="160" y="458" font-size="15" fill="#A2503B" text-anchor="middle">社</text>
+<path d="M144,482 q16,-6 32,0" fill="none" stroke="#B9A98F" stroke-width="1"/>
+<text x="196" y="432" font-size="4.5" fill="#A2503B">接过土的，</text>
+<text x="196" y="444" font-size="4.5" fill="#A2503B">才配当它的主</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">土神不是另请一位：是把接过的那捧土立起来</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">受垢者不是不脏：是脏过之后还立得住，于是那块土立成了他的位。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">受不祥者，自置于羊之位也：羊在神主之前，先被牵去。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">垢从土，社从土：一污一神，同一块土。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">受国不祥，是为天下王。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">社者，地主也，从示土。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">受国不祥，是为天下王。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">社者，《说文》曰「地主也」，从示土——土神也。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「七、社与稷：土神与谷神」</i><b>一块牌位</b>读图一句：受国不祥，是为天下王。</figcaption>
+</figure>
+<h2 id="八反这个字是翻面">八、反：这个字是翻面</h2>
+<p>「正言若反。」</p>
+<p><strong>「反」，《说文》「反，覆也。从又，厂反形。」</strong></p>
+<p><strong>「又」是手，「覆」是翻过来。</strong></p>
+<p><strong>所以「反」的本义，是</strong> 把手翻过来<strong>——翻面。</strong></p>
+<p><strong>而「覆」还有一层：「覆，覂也。一曰盖也。」——覆是盖子。</strong></p>
+<p><strong>所以「反」这个动作，是把盖子翻过来。</strong></p>
+<p><strong>这一层极要紧，因为「若反」常被读成「相反」。</strong></p>
+<p><strong>「相反」是两个东西对着；「翻面」是同一个东西的两面。</strong></p>
+<p><strong>「正言若反」不是「真理与世俗相反」，是「同一句话，翻个面看」。</strong></p>
+<p><strong>举个本章的例子：</strong></p>
+<p><strong>「受国之垢，是谓社稷主」——</strong></p>
+<p><strong>正面读：接下耻的人，才配当主。</strong></p>
+<p><strong>翻面读：想当主的人，得先接下耻。</strong></p>
+<p><strong>同一句话，两个方向，都是它。</strong></p>
+<p><strong>而世俗读到的，总是翻过来的那一面：</strong></p>
+<p><strong>「耻」是坏的，「主」是好的——所以这句话听起来是反的。</strong></p>
+<p><strong>它之所以听起来反，是因为世俗把「好」和「上」钉在了一起。</strong></p>
+<p><strong>老子只是把这个盖子翻了过来：好不在上，好在下。</strong></p>
+<p>一句分辨：反是翻面不是对立——同一句话，两个方向。</p>
+<hr />
+<h2 id="九专题对位本章与第七八十一二十二四十四十三六十六六十七七十六七十七八十一章的十一条接线">九、专题对位：本章与第七、八、十一、二十二、四十、四十三、六十六、六十七、七十六、七十七、八十一章的十一条接线</h2>
+<p><strong>一、与第七章：天长地久。</strong></p>
+<p>「后其身而身先」——<strong>后其身，就是往下受。</strong></p>
+<p><strong>二、与第八章：上善若水。</strong></p>
+<p>本章是第八章的「理」：<strong>水凭什么能处下？因为它倒不掉。</strong></p>
+<p><strong>三、与第十一章：无之以为用。</strong></p>
+<p>器中空，才能倒水。<strong>「无以易之」的前提，是器是空的。</strong></p>
+<p><strong>四、与第二十二章：曲则全。</strong></p>
+<p>曲是弯，垢是土。<strong>两个都是「往下」。</strong></p>
+<p><strong>五、与第四十章：反者道之动。</strong></p>
+<p>「反」是翻面。<strong>道之动，就是把盖子翻过来。</strong></p>
+<p><strong>六、与第四十三章：至柔驰骋。</strong></p>
+<p>至柔能入无间——<strong>因为它不硬。</strong></p>
+<p><strong>七、与第六十六章：善下之。</strong></p>
+<p>江海能为百谷王，以其善下。<strong>本章给它一个物理解释：水往下走，所以能容。</strong></p>
+<p><strong>八、与第六十七章：三宝之慈。</strong></p>
+<p>慈是「承担」。<strong>受垢，是慈在国事上的落地。</strong></p>
+<p><strong>九、与第七十六章：强大处下。</strong></p>
+<p>那一章的标本是夫差；<strong>本章的标本是句践。</strong></p>
+<p><strong>十、与第七十七章：张弓。</strong></p>
+<p>高者抑之，下者举之。<strong>一张弓的调法，就是「把高的往下按」。</strong></p>
+<p><strong>十一、与第八十一章：为而不争。</strong></p>
+<p>受垢而不推，是「为」；不居功，是「不争」。</p>
+<hr />
+<h2 id="十模型对位一只器一捧土一块牌位">十、模型对位：一只器、一捧土、一块牌位</h2>
+<p><strong>第一，一只器。</strong> 「易」是一器倒水。<strong>器可以换，水不倒。</strong></p>
+<p><strong>第二，一捧土。</strong> 「垢」是土。<strong>接住、沉下、复清。</strong></p>
+<p><strong>第三，一块牌位。</strong> 「社」是土神。<strong>接过土的，才配当它的主。</strong></p>
+<p><strong>三样合起来，是一件事：</strong></p>
+<p><strong>水被倒进器里，器换了形；水里落了土，土沉了底；而那块土，最后成了一块牌位。</strong></p>
+<p>一句分辨：器、土、牌位——倒不掉的水，接得住的土，坐得上的位。</p>
+<hr />
+<h2 id="十一与第一至第七十七章的闭环">十一、与第一至第七十七章的闭环</h2>
+<p>一：观妙——妙在「倒不掉」的那一点上。</p>
+<p>二：不尚贤——不尚，是不表彰「往上争」的。</p>
+<p>三：不贵难得之货——不贵，是不标价。</p>
+<p>四：道冲——冲是器空，空才容得下。</p>
+<p>五：天地不仁——天不偏爱，水也不偏爱。</p>
+<p>六：谷神不死——谷神即稷；本章的「社稷」，正是这两块牌位。</p>
+<p>七：天长地久——久，因为后其身。</p>
+<p>八：上善若水——<strong>本章是这一章的下半篇。</strong></p>
+<p>九：持而盈之——盈则溢；水满则不能受垢。</p>
+<p>十：载营魄抱一——抱一，是不把自己分成「干净的」和「脏的」。</p>
+<p>十一：虚位——器中空，才容得下另一器倒来的水。</p>
+<p>十二：五色令人目盲——看见「上」的好，就看不见「下」的力。</p>
+<p>十三：宠辱若惊——<strong>本章正相反：受辱而不惊。</strong></p>
+<p>十四：夷希微——那点「性」，看不见。</p>
+<p>十五：深不可识——不可识，所以不敢说自己「倒得掉」。</p>
+<p>十六：致虚守静——静下来，土才沉。</p>
+<p>十七：太上不知有之——最好的在上者，人不知他接了多少。</p>
+<p>十八：大道废有仁义——开始表彰「受垢」，说明受垢已经少了。</p>
+<p>十九：绝圣弃智——弃的是「我要换个更好的」的算计。</p>
+<p>二十：绝学无忧——不学怎么往上争。</p>
+<p>二十一：孔德之容——德的样子是「唯道是从」，不是「唯名是从」。</p>
+<p>二十二：曲则全——曲则全，枉则直；受垢，是「枉」。</p>
+<p>二十三：希言自然——少说，是不替自己辩。</p>
+<p>二十四：企者不立——踮脚站不住，往上争的也站不住。</p>
+<p>二十五：有物混成——混成，是水土未分的那一状。</p>
+<p>二十六：重为轻根——重是根；「名」是轻。</p>
+<p>二十七：善行无辙迹——受垢不留痕，因为不推。</p>
+<p>二十八：知其雄守其雌——知雄守雌，是知上而守下。</p>
+<p>二十九：天下神器——不可执；「主」这个位置也是神器。</p>
+<p>三十：物壮则老——壮就是满，满了受不了。</p>
+<p>三十一：兵者不祥——<strong>「不祥」两个字，兵是其中之一。</strong></p>
+<p>三十二：知止——知止，是知道接到哪儿为止。</p>
+<p>三十三：自知者明——明，是看见自己在推。</p>
+<p>三十四：弗为主——不为主，是不去争那个名。</p>
+<p>三十五：执大象——执那道刻线，不执那个位。</p>
+<p>三十六：微明——明在微处：土沉下去的那一刻。</p>
+<p>三十七：守无为——无为，是不去搅。</p>
+<p>三十八：上德不德——不以为自己有德，就不必证明自己干净。</p>
+<p>三十九：昔之得一者——一，是水土未分时的那个整。</p>
+<p>四十：反者道之动——反是翻面。</p>
+<p>四十一：大器免成——免成，是不必做成「主」的样子。</p>
+<p>四十二：冲气以为和——和，是水与土各归其位。</p>
+<p>四十三：至柔驰骋——至柔能入无间。</p>
+<p>四十四：知足知止——知足，是不再倒。</p>
+<p>四十五：大成若缺——留着缺，就是留着能受的余地。</p>
+<p>四十六：知足之足——足，是器刚好够装。</p>
+<p>四十七：不见而明——不见，才看得见水里有什么。</p>
+<p>四十八：为道日损——损，是把那捧土放下去。</p>
+<p>四十九：无常心——不以自己的「干净」为心。</p>
+<p>五十：善摄生——善摄生的人，不怕沾一点土。</p>
+<p>五十一：玄德——生而不有，是连「干净」都不攥紧。</p>
+<p>五十二：知子守母——守母，是守住那点不变的。</p>
+<p>五十三：盗夸——盗夸的人，一点土都不肯沾。</p>
+<p>五十四：善建不拔——建在土里的，拔不掉。</p>
+<p>五十五：含德之厚——厚德如赤子，骨弱筋柔。</p>
+<p>五十六：玄同——挫锐解纷，是把水搅匀再让它沉。</p>
+<p>五十七：以正治国——正是那道线。</p>
+<p>五十八：闷闷——闷闷的政，是不天天搅水。</p>
+<p>五十九：啬——啬，是少倒。</p>
+<p>六十：两不相伤——不推，就不伤。</p>
+<p>六十一：大者宜为下——下，是水的方向。</p>
+<p>六十二：万物之奥——奥是最低那个角。</p>
+<p>六十三：图难于易——最难的那一步，是接第一捧土。</p>
+<p>六十四：辅而不塑——辅是托，不是换。</p>
+<p>六十五：不打光——不照人，是不把人逼到「必须干净」。</p>
+<p>六十六：善下之——水善下，故能为百谷王。</p>
+<p>六十七：三宝——慈能受垢，儉能少取，不敢先能不争。</p>
+<p>六十八：不武——戈在手，脚不动。</p>
+<p>六十九：为客——为客，是不抢主人的位。</p>
+<p>七十：怀玉——被褐，是把干净藏在粗布里。</p>
+<p>七十一：病病——知道自己也在推，是第一步。</p>
+<p>七十二：不厌——不厌其所生，是不把那块土嫌脏。</p>
+<p>七十三：天网——疏而不失；土沉了，网还在。</p>
+<p>七十四：司杀——代斫的手，是不肯接土的手。</p>
+<p>七十五：食税——厚取，是把土都刮走。</p>
+<p>七十六：柔脆——那一章讲弓，本章讲水。</p>
+<p>七十七：张弓——高者抑之，是把水引下来。</p>
+<hr />
+<h2 id="十二儒道校准-13">十二、儒道校准</h2>
+<p>这一章最难的一段，儒家也有，而且是同一段。</p>
+<p><strong>商汤祷雨那两句：「余一人有罪，无及万夫。万夫有罪，在余一人。」</strong></p>
+<p><strong>《论语·尧曰》也引了，作：</strong></p>
+<p><strong>「朕躬有罪，无以万方；万方有罪，罪在朕躬。」</strong></p>
+<p><strong>这是儒家经典里保留的一段祷辞，与本章「受国不祥」是同一件事。</strong></p>
+<p><strong>所以「受垢」这条，儒道是通的。</strong></p>
+<p><strong>分野在</strong> 为什么受<strong>：</strong></p>
+<p><strong>儒家说：这是「德」——君有德，天乃降雨，民乃归之。（《论语·尧曰》前后文讲的是「谨权量、审法度、修废官」这一套治道。）</strong><br />
+<strong>老子说：这是「理」——水倒不掉，所以它能受；受不是德行，是物理。</strong></p>
+<p><strong>一个把它讲成「应该」，一个把它讲成「本来」。</strong></p>
+<p><strong>这一层分野很小，但很要紧：</strong></p>
+<p><strong>若「受垢」是德行，那它可以被表彰、被奖励、被表演；</strong><br />
+<strong>若「受垢」是物理，那它只是一件事：你是什么，就受得住什么。</strong></p>
+<p><strong>老子全书都不表彰德行。他只说「这样才立得住」。</strong></p>
+<p><strong>再看《孟子·梁惠王下》：「乐以天下，忧以天下，然而不王者，未之有也。」</strong></p>
+<p><strong>——与民同乐、同忧，才王。</strong></p>
+<p><strong>孟子讲的是「同」，老子讲的是「受」。</strong></p>
+<p><strong>同，是分享；受，是承担。</strong></p>
+<p><strong>分享是双向的，承担是单向的。</strong></p>
+<p><strong>这一章要挡一手：</strong> 老子不是教人「自虐」。</p>
+<p><strong>「受国之垢」是「接住」，不是「找罪受」。</strong></p>
+<p><strong>接住是有对象的：那一国的垢。不是把天下所有的脏都往自己身上搬。</strong></p>
+<p><strong>水受土，受的是落进它里面的那一捧；它不去挖别人的河床。</strong></p>
+<p><strong>再挡一手：</strong> 「弱之胜强」不是「以弱取胜的术」。</p>
+<p><strong>老子没有教你「装弱能赢」。他讲的是水的物理：水不硬碰，所以不碎；不碎，所以能久；久了，就穿石了。</strong></p>
+<p><strong>如果你「装弱」是为了赢，那你还是在「争」——只是换了一个姿势争。</strong></p>
+<p><strong>最后一条要挡：</strong> 「正言若反」不是「说反话」。</p>
+<p><strong>「反」是翻面。老子说的每句话，正面都对；只是世俗只肯看另一面。</strong></p>
+<p><strong>他没有说反话，他说的是一句正面的话，被听成了反的。</strong></p>
+<p>一句分辨：儒家把它讲成应该，老子把它讲成本来；一个可以表彰，一个只能如此。</p>
+<hr />
+<h2 id="十三避坑要点-13">十三、避坑要点</h2>
+<p><strong>一、把「柔弱」读成「软弱」。</strong> 已在第七十六章辨过：柔是可曲可直。</p>
+<p><strong>二、把「无以易之」读成「无法改变」。</strong></p>
+<p>「易」是「转移」——倒不掉，不是变不了。<strong>水变得了形，换不掉体。</strong></p>
+<p><strong>三、把「垢」读成「耻辱」这一层就停。</strong></p>
+<p>垢从土。<strong>受垢的物理是接住、沉下、复清。</strong></p>
+<p><strong>四、把「不祥」读成「倒霉」。</strong></p>
+<p>「祥」从示从羊，是祭而得福。<strong>「不祥」是「天所弃」，比灾重。</strong></p>
+<p><strong>五、把「社稷主」读成「国君」。</strong></p>
+<p>社是土神，稷是谷神。<strong>「社稷主」是土与谷的主人。</strong></p>
+<p><strong>六、把「正言若反」读成「真理与世俗相反」。</strong></p>
+<p>「反」是覆，是翻面。<strong>同一句话的两个方向，不是两个道理。</strong></p>
+<p><strong>七、把 H₂O 直接写成本章古义。</strong></p>
+<p>「H₂O」是现代化学命名，「水之性」是先秦语汇。<strong>两层可对看，不可混说。</strong>本章正文已划出这条线。</p>
+<p><strong>八、把「受国之垢」读成「自虐」。</strong></p>
+<p>接住是有对象的。<strong>水受落进它里面的那一捧，不去挖别人的河床。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+易是一器倾水入另一器：无以易之，是替换不掉。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+弱胜强、柔胜刚，天下莫不知，莫能行。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+正言若反，是同一句话翻个面。</p>
+</blockquote>
+<h2 id="本章结语-3">本章结语</h2>
+<p><strong>这一章，从一句「无以易之」开始。</strong></p>
+<p><strong>「易」这个字，许慎说是蜥蜴；古文字里另有一说，画的是「一器倾水入另一器」。</strong></p>
+<p><strong>两说并存，而第二说与本章贴得极紧：</strong></p>
+<p><strong>「易」不是「变化」，是「转移」——把这边的东西，倒到那边去。</strong></p>
+<p><strong>所以「无以易之」是说：这水，倒不掉。</strong></p>
+<p><strong>你可以换器，不能换水。器是形，水是体；形换一万次，体一次也没换。</strong></p>
+<p><strong>而「受国之垢」的那个「垢」，从土。</strong></p>
+<p><strong>水土相遇，是浑；静下来，土沉；土沉了，水清。</strong></p>
+<p><strong>所以「受垢」是三步：接住、沉下、复清。</strong></p>
+<p><strong>水不是把土吃掉了，是把土放下了。</strong></p>
+<p><strong>受垢的人不是「被污染」的人，是「被污染过、又清回来」的人。</strong></p>
+<p><strong>「浊」与「清」不是两种水，是同一种水的两个时刻。</strong></p>
+<p><strong>而「社」也是从土。</strong></p>
+<p><strong>「垢」是土，「社」是土神——同一块土，一头是脏的，一头是神的。</strong></p>
+<p><strong>站在中间的那个人，就是把脏的那一头接到自己身上的人。</strong></p>
+<p><strong>所以「社稷主」不是「国君」这个职位，是「土与谷的主人」。</strong></p>
+<p><strong>而「不祥」，「祥」从示从羊：把羊摆在神主前，得福。</strong></p>
+<p><strong>「受国不祥」，是自己站到那只羊的位置上。</strong></p>
+<p><strong>商汤祷雨说：「余一人有罪，无及万夫；万夫有罪，在余一人。」</strong></p>
+<p><strong>然后「剪其发，磨其手，以身为牺牲」。</strong></p>
+<p><strong>《论语·尧曰》也引了这段话。儒道在这里是通的，分野只在「为什么」：</strong></p>
+<p><strong>儒家说这是德，老子说这是理。</strong></p>
+<p><strong>若它是德，可以被表彰；若它是理，只能说：你是什么，就受得住什么。</strong></p>
+<p><strong>最后四个字「正言若反」，「反」是「覆」，是把手翻过来。</strong></p>
+<p><strong>所以它不是「相反」，是「翻面」。</strong></p>
+<p><strong>「受国之垢，是谓社稷主」——正面读：接下耻的，才配当主；翻面读：想当主的，得先接下耻。</strong></p>
+<p><strong>同一句话，两个方向。而世俗只肯看那一面，因为世俗把「好」和「上」钉在了一起。</strong></p>
+<p><strong>老子只是把盖子翻过来：好不在上，好在下。</strong></p>
+<p><strong>上一章（第七十六章）的标本是夫差，争盟主；本章的标本是句践，尝胆、为前马。</strong></p>
+<p><strong>九年之后，往下受的灭了往上争的。</strong></p>
+<p><strong>这不是道德故事，是水的物理。</strong></p>
+<hr />
+<h2 id="本章金句-77">本章金句</h2>
+<p align="center">
+天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之。
+</p>
+<p align="center">
+易者，《说文》曰「蜥蜴」，一说象两器倾水之形。
+</p>
+<p align="center">
+倾水者，非变也，移也：自此器倒之彼器。
+</p>
+<p align="center">
+故「无以易之」者，非不可变也，乃不可倒也。
+</p>
+<p align="center">
+器可易，水不可易；器者形也，水者体也。
+</p>
+<p align="center">
+形易万次，体未尝一易。
+</p>
+<p align="center">
+弱之胜强，柔之胜刚，天下莫不知，莫能行。
+</p>
+<p align="center">
+知者在外，行者在内；趋高趋荣，人之常也。
+</p>
+<p align="center">
+能受者，非力大也，其体不倒也。
+</p>
+<p align="center">
+是以圣人云：受国之垢，是谓社稷主；受国不祥，是为天下王。
+</p>
+<p align="center">
+垢者，《说文》曰「浊也」，从土——垢即土也。
+</p>
+<p align="center">
+水土相遇则浑，静则土沉，土沉则水清。
+</p>
+<p align="center">
+故受垢者三步：接之、沉之、复清之。
+</p>
+<p align="center">
+非吞土也，乃放土也。
+</p>
+<p align="center">
+祥者，《说文》曰「福也」，从示从羊——羊在神主之前。
+</p>
+<p align="center">
+受不祥者，自置于羊之位也。
+</p>
+<p align="center">
+社者，《说文》曰「地主也」，从示土——土神也。
+</p>
+<p align="center">
+垢从土，社亦从土：一土之两面，一污一神。
+</p>
+<p align="center">
+居其间者，以污之一面自受，而后为神之一面之主。
+</p>
+<p align="center">
+正言若反。
+</p>
+<p align="center">
+反者，《说文》曰「覆也」——翻面也，非对立也。
+</p>
+<p align="center">
+非二理相攻，乃一纸两面。
+</p>
+<p align="center">
+世俗以「好」与「上」钉为一处，故闻此语而以为反。
+</p>
+<p align="center">
+老子特覆其盖：好在不上，好在下。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>易是一器倾水入另一器：无以易之。</td></tr>
+<tr class="even"><td>行</td><td>今天用柔的那一手。</td></tr>
+<tr class="odd"><td>归</td><td>正言若反，是同一句翻面。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-77">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（81章全局贯通）</strong></p>
+<p>第八章「上善若水」点明：水善利万物而不争，处众人之所恶。</p>
+<p>这里有一层极易忽略的关键：水在云、雨、江河、潭泉、茶汤之间千变万化，接纳泥沙污垢，滋养草木生灵，它的形态、所处环境、承载之物一直在变，但是作为水本身的H₂O，从来没有改变。</p>
+<p>这正是“无以易之”更深一层的内涵：</p>
+<p>外在可以随物、随境流转、屈伸、承担、布施，但是内在本体恒常如一，不被外物同化、不被境遇裹挟。</p>
+<p>它柔弱、顺势、处下纳垢，不是随波逐流而丧失本心；它入世利万物，却不攀附、不占有、不索取回报，始终守住自身本然。</p>
+<p>归入附录「X而不Y」范式：柔而不弱，外形柔顺随物，内里蕴藏长久穿破、承载的力量，本体恒定不移。</p>
+<p>普天之下，没有比水更柔弱的事物，但是冲击攻克坚硬刚强之物，没有什么能够胜过水。它外在流变万千、滋养承载万物，H₂O本体始终不变，这份特质无可替代。</p>
+<p>弱能够胜过强，柔能够胜过刚；天下人大多知晓这个道理，却很少有人能够践行。</p>
+<p>所以圣人说：能够承担一国之中的诟辱与非议，才配称作社稷的宗主；能够承担天下的灾殃祸难，才堪为天下之王。</p>
+<p>合乎大道的真话，听起来反倒和世俗认知相反。</p>
+<p>时代语境：春秋之时，诸侯争霸，君主争相彰显威权、耀武扬威，追求尊贵荣光，把功劳、美名归于自身，一旦有失败、祸乱，便推诿罪责、迁罪臣下、百姓。老子借水开示：上善之德，如同H₂O之水，和光同尘、入世利物，外在随境而变，自性本体不变；甘于处下纳垢，不是被动软弱，这份恒定本心之上的承载，才藏着无物可挡的长久力量。</p>
+<p><strong>逐句终极字源+古义+体系深解</strong></p>
+<p>天下莫柔弱于水，而攻坚强者莫之能胜，以其无以易之</p>
+<p>柔弱：水无定形，随器赋形，随天地相变，不固守固定形态，不做正面硬碰的对抗，是柔；看似无力，是弱。</p>
+<p>攻坚强：洪水穿堤、滴水穿石，不是一瞬间的蛮力爆发，是持续不断、迂回渗透。</p>
+<p>无以易之：它的可贵，不只在于柔变，而在于千变万化之下，H₂O本身不变。</p>
+<p>化为蒸汽、凝成云、落为雨、汇入江河、容纳泥沙，外在样貌、所处环境完全不同，水分子的结构始终如一。它去利益万物，却不会被万物改变，不抓取万物归于自己。</p>
+<p>对比七十三章勇于敢：强攻硬撞，是把力量一次性释放，自身极易耗损折损；水的柔弱，是顺势、绵长、无对抗，属于勇于不敢的深层内涵，不正面争抗，而成就其功。和第八章“利万物而不争”相合：滋养万物、成全万物，本体自守，不居功、不占有。</p>
+<p>弱之胜强，柔之胜刚，天下莫不知，莫能行</p>
+<p>道理并不晦涩，人人都能听懂，难处在于践行。</p>
+<p>人心天然趋高、趋荣、趋强，想要彰显自我、争先取胜；一旦进入复杂境遇、承受非议屈辱，本心很容易跟着外境摇摆、被得失裹挟。</p>
+<p>水的参照就在这里：云升雨降，清浊皆纳，H₂O不变。可以入世利物，可以承受垢辱，但是本心不随外境动摇。</p>
+<p>第八章讲水“处众人之所恶”，众人厌恶污浊、低处、委屈；水安然居之，自性恒定。知，属于认知层面；行，是在复杂境遇里守住不变本体，柔和承物，这才极难。</p>
+<p>是以圣人云：受国之垢，是谓社稷主；受国不祥，是为天下王</p>
+<p>垢：污垢、诟辱、非议、罪责、所有不光彩的名声。大家都想要美名，垢是人所避之。</p>
+<p>不祥：灾患、祸殃、危难、失败、所有负面的果。世人皆趋吉避凶，不祥是人所推离的。</p>
+<p>社稷主、天下王，不是独享尊荣，而是承担众人不愿承担的沉重。如同流水，泥沙污秽一并接纳，奔流不息，而H₂O本身不会变成泥沙、不会被污浊同化。别人要往上走，他自愿居下；别人要撇清罪责，他愿意揽受。</p>
+<p>这正是对上善若水的升维诠释：水往低处流，容纳污浊，不拒垢秽；圣王如水，接纳一国的非议、苦难，外承万事，内守本真。这不是被动忍受欺凌，是主动承担的慈。和六十七章三宝之慈相合，慈，愿意承载众生之苦，而自性不移。</p>
+<p>正言若反</p>
+<p>本章核心总括，承接六十五章“与物反矣”，同时收束第八章水德的两层义理。</p>
+<p>世俗以为：强者当凌厉争先、正面决胜；为王当尊贵、威严、高高在上、远离污辱灾患。</p>
+<p>大道所言恰恰相反：能承载垢辱、不祥、处在低处，才配为王；长久制胜的力量，是如水一般——外在柔和迂回、利物不争，内在本体恒定不变。</p>
+<p>第八章“上善若水”本身，已经是一句“正言若反”：世人以高位、光鲜、争胜为美，大道却以处下、纳垢、不争为至善。</p>
+<p>世人顺着欲望向外追逐，容易跟着外物摇摆、迷失自我（执有、徼）；上善如水，随物而化，却守住不变之本体（妙、无）。</p>
+<p><strong>水相轮回辅证（H₂O恒定，串联上善若水）</strong></p>
+<p>水的整套相变循环，H₂O始终不变，完整诠释上善的全部内涵：</p>
+<p>蒸汽（无形、归零、虚化）：藏起形迹，不彰显、不居功，利万物而不争；分子结构不变。</p>
+<p>云（悬浮、遍布虚空）：均匀布施，无分别心，准备降下甘霖；分子结构不变。</p>
+<p>雨（降下、处下、布施）：主动奔赴低处，滋养草木土石，践行“处众人之所恶”；分子结构不变。</p>
+<p>江河（纳百川、受垢、容污）：万千泥沙、污浊一并收纳，长久奔流，是“受垢”之象；分子结构不变，不化为泥沙。</p>
+<p>静水潭泉（静定、归根）：沉静照物，利物而不扰动；分子结构不变。</p>
+<p>茶水（入世淬炼）：入水调和，化燥润心，在人世之中发挥滋养之用；融入茶味，而H₂O本身不变。</p>
+<p>整个循环，外在形态、际遇千差万别，H₂O恒定不改；同时始终守住上善底色：利生、不争、居下、纳垢。本章新增洞见：柔变承载是外用，H₂O不变是本体。</p>
+<p><strong>全书81章体系联动锚点</strong></p>
+<p>第一章：有无相生。刚强是有形固化之“有”；水之外相流变合虚妙之无，H₂O为不变之体。</p>
+<p>第八章：上善若水。本章是水之德的深度延伸，把“处下、不争、利万物”，和“本体恒定不变”合一。</p>
+<p>六十五章：与物反矣。正言若反，就是“与物反”的凝练表达，上善本身就是反世俗的价值判断。</p>
+<p>七十三章：勇于敢则杀。刚强攻坚是勇于敢；水之柔胜，是勇于不敢，体用兼备。</p>
+<p>七十六章：强大处下，柔弱处上。本章用水之象，实证柔弱胜刚强，和水善下彼此呼应。</p>
+<p>八十一章：为而不争。受垢承不祥，处下不争，是不争的至高体现，也是上善的终点。</p>
+<p><strong>全章融合总解</strong></p>
+<p>本章以水喻道，把第八章“上善若水”的德行，升维到体用层面：H₂O是水之体，流变利物、处下纳垢是水之用。</p>
+<p>世人执着刚强、崇尚强攻、追逐荣光，总想避开屈辱、灾厄、非议，一旦入世接物，便容易被外境牵动本心、随得失流转。</p>
+<p>第八章告诉我们，至善如水，甘居人所恶的低处、滋养万物而不争；本章继续揭示：这份如水的善，不是软弱可欺。水之所以可以长久流转、穿石攻坚、承载污垢，根源在于：外在万千变化，滋养万物、承接苦难，但是自身H₂O的本体恒定不变，不被万物同化、不被境遇裹挟，利万物而不争。</p>
+<p>柔胜刚、弱胜强，道理浅显，最难在心性上践行。圣人所揭示的王者之道，不在耀武扬威、独享美名，而在于愿意承担一国的诟辱，扛起天下的灾殃。如水一般，外在顺物、处下承垢，内在本心恒定不移。</p>
+<p>末尾“正言若反”，注解上善若水：世俗价值向外攀求、随境摇摆；大道之善，是随物屈伸、利物不争，而自性如H₂O一般，恒常不变。</p>
+<p>继续推进融合</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。帛书次序作「柔之胜刚，弱之胜强」，通行本倒之；「天下莫弗知」为双重否定，通行作「莫不知」；帛书多「也」字。<br />
+〔三〕字书：《说文解字》「易，蜥蜴」「垢，浊也，从土」「祥，福也，从示羊声」「社，地主也，从示土」「稷，齍也」「反，覆也」「澄，清也」，见第三至第八节。「易」字「两器倾水」一说不见于《说文》，属古文字形体说，与许慎「蜥蜴」说并存，此处两存不判。<br />
+〔四〕史证：《史记·越王句践世家》「苦身焦思，置胆于坐」「其身亲为夫差前马」；《吕氏春秋·顺民》商汤桑林祷雨「余一人有罪，无及万夫」。见第二节、第六节。<br />
+〔五〕儒道对读：《论语·尧曰》「朕躬有罪，无以万方；万方有罪，罪在朕躬」；《孟子·梁惠王下》「乐以天下，忧以天下」。见第十二节。<br />
+〔六〕今语辨：本章论水之「体」，古人曰「水之性」，今人曰「H₂O」。二者所指皆为「倒不掉的那一点」，然命名系统不同，不可混说。正文已就此划界，见第四节。<br />
+〔七〕内证：参本书第七章（后其身而身先）、第八章（上善若水）、第十一章（虚位）、第四十章（反者道之动）、第六十六章（善下之）、第七十六章（柔脆）、第七十七章（张弓）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

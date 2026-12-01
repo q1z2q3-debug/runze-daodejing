@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第十五章｜古之善为道者</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch14.html" data-next="ch16.html"><h1 id="第十五章古之善为道者">第十五章｜古之善为道者</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第四章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+古之善为道者，微妙玄通，深不可识。
+</p>
+<p align="center">
+夫唯不可识，故强为之容：
+</p>
+<p align="center">
+豫兮若冬涉川；犹兮若畏四邻；俨兮其若客。
+</p>
+<p align="center">
+涣兮其若凌释；敦兮其若朴；旷兮其若谷；混兮其若浊。
+</p>
+<p align="center">
+孰能浊以静之徐清？孰能安以动之徐生？
+</p>
+<p align="center">
+保此道者，不欲盈。夫唯不盈，故能蔽而新成。
+</p>
+<hr />
+<h2 id="本章导读-14">本章导读</h2>
+<p>这一章是全书写人写得最细的一处。老子不说他做了什么，只说他站在那里是什么样子：冬涉川、畏四邻、做客、冰将释、原木、空谷、浑水。</p>
+<p>七喻之外，还有六个字：微妙玄通，深不可识。</p>
+<p>读这一章，最容易读成一篇美德清单——审慎、恭敬、朴素、谦和。那就读反了。<strong>老子用的这批字，在当时大多不是道德褒奖词，是描述一种心念的运化状态。</strong></p>
+<p>所以这一章要先做一件事：把字放回老子那个时代，看它本来说的是什么。字义一正，七喻就不是七种美德，是七种「不」。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>善为道者不显美德之形，唯在不盈：浊以静而徐清，弊而新成。</p>
+<h2 id="本章原文-14">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+古之善为道者，微妙玄通，深不可识。夫唯不可识，故强为之容：豫兮若冬涉川；犹兮若畏四邻；俨兮其若客；涣兮其若凌释；敦兮其若朴；旷兮其若谷；混兮其若浊。孰能浊以静之徐清？孰能安以动之徐生？保此道者，不欲盈。夫唯不盈，故能蔽而新成。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「眇」，帛书用字，通行本作「妙」，谓目之所及有限、视之难明。「犹」，旧说兽名，性多疑，与「豫」联用为审慎之貌。「凌」，冰也。「朴」，未斫之原木。「蔽」，通行本作「蔽而新成」，帛书乙本作「蔽而不成」，二读并存，详第十二节。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>善为道者微妙玄通，深不可识，故强为之容。</td></tr>
+<tr class="even"><td>用</td><td>七喻皆「不」：豫、犹、俨、涣、敦、旷、混，写的是心念的运化，不是七种美德。</td></tr>
+<tr class="odd"><td>落</td><td>浊以静之徐清，安以动之徐生；保此道者不欲盈，故能蔽而新成。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：字义一正，美德清单就还原成七道「不」；不盈，是唯一持得住的样子。</p>
+<h2 id="核心词">核心词｜10 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>眇</strong></td><td>帛书用字，通行作「妙」；目所及有限</td><td>微眇玄通</td></tr>
+<tr class="even"><td><strong>犹</strong></td><td>旧说兽名，性多疑</td><td>豫兮若冬涉川、犹兮若畏四邻</td></tr>
+<tr class="odd"><td><strong>豫</strong></td><td>审慎</td><td>与「犹」联用</td></tr>
+<tr class="even"><td><strong>俨</strong></td><td>庄敬</td><td>俨兮其若客</td></tr>
+<tr class="odd"><td><strong>涣</strong></td><td>散</td><td>涣兮其若凌释</td></tr>
+<tr class="even"><td><strong>敦</strong></td><td>厚</td><td>敦兮其若朴</td></tr>
+<tr class="odd"><td><strong>旷</strong></td><td>空阔</td><td>旷兮其若谷</td></tr>
+<tr class="even"><td><strong>混</strong></td><td>浑而未分</td><td>混兮其若浊</td></tr>
+<tr class="odd"><td><strong>朴</strong></td><td>未斫之原木</td><td>若朴：不雕</td></tr>
+<tr class="even"><td><strong>蔽</strong></td><td>旧本一作「蔽而新成」，一作「蔽而不成」</td><td>两读并存</td></tr>
+</tbody></table></div>
+<h2 id="一方法与底色先把字放回它的时代">一、方法与底色：先把字放回它的时代</h2>
+<p>这一章有十来个关键字，后世注家多按「道德修养」去解，解得都通，但解得都不像老子。</p>
+<p>先秦用字，一字有一字的本义，多半落在具体事物上：善是「合宜」，朴是「原木」，涣是「冰化」，盈是「器满」。这些字后来被抽象化、被道德化，才有了「善良」「朴素」「涣散」「圆满」这些今天的读法。</p>
+<p>这一章要做的，就是把这些字拉回本义，让它们各自站回自己的位置上。站回去了，全章的语气会变：不是老子在夸一个人，是他在描摹一种状态，而且反复声明描摹不准。</p>
+<p>「强为之容」的「强」，就是这份自觉：不得已，勉强说说。</p>
+<hr />
+<h2 id="二背景托古">二、背景：托古</h2>
+<p>春秋是托古的时代。</p>
+<p>孔子「述而不作，信而好古」，「祖述尧舜，宪章文武」；墨子「言必称三代」，凡立一说，先举夏禹、商汤、周文之事。诸子论政，几乎都要找一个古人作证：古人这么做，所以你也该这么做。</p>
+<p>「古」在那时不是历史兴趣，是权威。今不如古，是共识；说一件事「古之道也」，就等于说它不容置疑。</p>
+<p>老子也托古，「古之善为道者」。但他托的不是尧舜禹汤，不是任何一位有姓名的圣王，而是一群「微妙玄通，深不可识」的无名之人。</p>
+<p>这是一个极要紧的选择：托圣王，权威来自那个人；托无名者，权威来自那件事本身。</p>
+<hr />
+<h2 id="三上半段八字考">三、上半段八字考</h2>
+<div class="tbl"><table><colgroup><col style="width:30.0%"><col style="width:32.2%"><col style="width:37.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>先秦本义</th>
+<th>后世易混</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>善</td>
+<td>合宜、契合（从羊从言，羊为祥）</td>
+<td>善良、好心</td>
+</tr>
+<tr class="even">
+<td>微</td>
+<td>幽隐、细小难察</td>
+<td>微弱、微小</td>
+</tr>
+<tr class="odd">
+<td>眇（妙）</td>
+<td>目所不及，视之难明</td>
+<td>美妙、奇妙</td>
+</tr>
+<tr class="even">
+<td>玄</td>
+<td>两股丝绞合，深而不可二分</td>
+<td>玄秘、神奇</td>
+</tr>
+<tr class="odd">
+<td>通</td>
+<td>贯穿无阻隔</td>
+<td>通晓知识</td>
+</tr>
+<tr class="even">
+<td>识</td>
+<td>分类、标定、贴标签</td>
+<td>认识、懂得</td>
+</tr>
+<tr class="odd">
+<td>强</td>
+<td>勉强、不得已</td>
+<td>强大、强行</td>
+</tr>
+<tr class="even">
+<td>容</td>
+<td>状貌、情态</td>
+<td>容貌、长相</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐条说。</p>
+<p><strong>善</strong>。金文从羊从言，羊为祥，本义是妥善、合宜、契合。老子说「善为道者」，是「能够契合道而行的人」，不是「品德很好的人」。这一字之差，把全章的入口从「修养」改到了「契合」。</p>
+<p><strong>微</strong>。幽隐、细小而难以察见，不是「微弱」。先秦的「微」，指事物隐而未显、不容易被感官与思虑捕捉的那一面。与第十四章「搏之不得，名曰微」同源。</p>
+<p><strong>眇（妙）</strong>。帛书用「眇」，目少，谓视之难明——视野边界之外、看不真切。后世才写成「妙」，附会上美妙神奇。「微妙」合起来，就是「幽隐而看不清」，不是「精妙得令人赞叹」。</p>
+<p><strong>玄</strong>。金文两股丝绞合，黑而深远、不分黑白。本义是幽远、无明确分界、不可简单二分。不是「玄妙神秘」。所以「玄通」是通达于无分别的本源，不卡在是非、好坏、动静的二元里。</p>
+<p><strong>通</strong>。贯穿无阻隔，不是「通晓知识」。玄通，说的是心念不被边界与成见卡住，与道的运化贯通。</p>
+<p><strong>识</strong>。从言从戠，先秦本义是识别、标定、归类、贴标签。「深不可识」，不是「高深到看不懂」，是<strong>没办法用世人那套分别、归类、评判的框架去标定他</strong>——他不在那套标签体系里。</p>
+<p><strong>强</strong>。本义是勉强、不得已（《说文》本义为弓有力，引申为强勉）。「强为之容」，是实在没法准确描述，勉强拿譬喻来描摹。这里有一层自觉：老子知道语言有边界，不是他要强行定义道。</p>
+<p><strong>容</strong>。此处是状貌、情态、内在之相，不是长相。「为之容」，是描摹它的情态样貌，不是给它画像。</p>
+<p>八字串起来是一句话：<strong>一个人可以契合道而行，他的心幽隐难察、通达无分别，因而无法被贴标签；老子只好勉强描摹他那副情态。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="15" data-stem="ch15-bu-wang-qian-zhan">
+<svg viewBox="0 0 380 508" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微妙玄通，深不可识：认不出，是因为他不把自己摆出来" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="508" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 五 章 · 体 道</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">不肯往前站一步</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">七样说的都不是长相，是他站着的样子。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「强为之容」的「强」是不得已：语言描不准，只好拿譬喻来凑。</text>
+<text x="190" y="128" font-size="4.9" fill="#6E6459" text-anchor="middle">「识」是分类、标定、贴标签——他不在那一栏里。</text>
+<text x="24" y="158" font-size="5.1" fill="#A2503B">一、七个字，一个也没走到箭头那头</text>
+<line x1="36" y1="276" x2="340" y2="276" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="344" y1="272" x2="344" y2="172" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<path d="M-3.2,-3.2 L4.2,0 L-3.2,3.2 z" fill="#A2503B" transform="translate(344,168) rotate(-90)"/>
+<text x="338" y="160" font-size="4.5" fill="#A2503B" text-anchor="end">往前站一步</text>
+<text x="338" y="172" font-size="3.8" fill="#8A7C69" text-anchor="end">（世人的方向）</text>
+<circle cx="48" cy="236" r="5.0" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="48" y1="241" x2="48" y2="268" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="48" y1="268" x2="43" y2="278" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="48" y1="268" x2="53" y2="278" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="48" y="222" font-size="4.2" fill="#8A7C69" text-anchor="middle">他</text>
+<circle cx="92" cy="276" r="2.4" fill="#A2503B"/>
+<text x="92" y="300" font-size="5.6" fill="#A2503B" text-anchor="middle">豫</text>
+<text x="92" y="316" font-size="4.2" fill="#6E6459" text-anchor="middle">不冒进</text>
+<circle cx="132" cy="276" r="2.4" fill="#A2503B"/>
+<text x="132" y="300" font-size="5.6" fill="#A2503B" text-anchor="middle">犹</text>
+<text x="132" y="316" font-size="4.2" fill="#6E6459" text-anchor="middle">不放纵</text>
+<circle cx="172" cy="276" r="2.4" fill="#A2503B"/>
+<text x="172" y="300" font-size="5.6" fill="#A2503B" text-anchor="middle">俨</text>
+<text x="172" y="316" font-size="4.2" fill="#6E6459" text-anchor="middle">不为主</text>
+<circle cx="212" cy="276" r="2.4" fill="#A2503B"/>
+<text x="212" y="300" font-size="5.6" fill="#A2503B" text-anchor="middle">涣</text>
+<text x="212" y="316" font-size="4.2" fill="#6E6459" text-anchor="middle">不僵持</text>
+<circle cx="252" cy="276" r="2.4" fill="#A2503B"/>
+<text x="252" y="300" font-size="5.6" fill="#A2503B" text-anchor="middle">敦</text>
+<text x="252" y="316" font-size="4.2" fill="#6E6459" text-anchor="middle">不雕琢</text>
+<circle cx="292" cy="276" r="2.4" fill="#A2503B"/>
+<text x="292" y="300" font-size="5.6" fill="#A2503B" text-anchor="middle">旷</text>
+<text x="292" y="316" font-size="4.2" fill="#6E6459" text-anchor="middle">不塞满</text>
+<circle cx="332" cy="276" r="2.4" fill="#A2503B"/>
+<text x="332" y="300" font-size="5.6" fill="#A2503B" text-anchor="middle">混</text>
+<text x="332" y="316" font-size="4.2" fill="#6E6459" text-anchor="middle">不分判</text>
+<text x="24" y="338" font-size="4.7" fill="#2F2A24">七个字，一个褒词也没有：不冒进、不放纵、不为主、不僵持、不雕琢、不塞满、不分判。</text>
+<text x="24" y="354" font-size="4.7" fill="#6E6459">后世把「犹豫」「朴」「浊」读成德目或缺点，全章就读反了——它们是状态，不是品行。</text>
+<rect x="20" y="372" width="340" height="42" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="1.0"/>
+<text x="190" y="387" font-size="5.6" fill="#2F2A24" text-anchor="middle">深不可识：不是高深到看不懂。</text>
+<text x="190" y="403" font-size="4.9" fill="#4A5C55" text-anchor="middle">是没办法用世人那套分别、归类、评判，去标定他。</text>
+<line x1="20" y1="436" x2="360" y2="436" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="450" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="466" font-size="8.4" fill="#2F2A24">微妙者，非精妙，是看不清；玄通者，非玄秘，是不二分。</text>
+<text x="20" y="482" font-size="8.4" fill="#2F2A24">豫犹者，非犹豫，是不妄动；若朴者，非俭朴，是未雕琢。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「三、上半段八字考」</i><b>不肯往前站一步</b>读图一句：微妙者，非精妙，是看不清；玄通者，非玄秘，是不二分。</figcaption>
+</figure>
+<h2 id="四豫与犹一组被后世读反的词">四、豫与犹：一组被后世读反的词</h2>
+<p>豫、犹本是两种生性迟疑、警觉的兽，先秦常联用。</p>
+<p>联用时的本义是<strong>警觉、审慎，不轻率驰进</strong>——不含后世那个贬义的「犹豫不决」。</p>
+<p>「豫兮若冬涉川」：临事审慎，像冬天踩着冰过河，脚下每一寸都要试。冰下有水，试错一步就沉。<br />
+「犹兮若畏四邻」：常存戒惕，像防着四邻，时时觉察自己心念的驰逐，不敢肆意放任。</p>
+<p>后世把「犹豫」读成优柔寡断，这一句就变成缺点。可老子这里是褒义：<strong>不妄动。</strong></p>
+<p>审慎与胆怯的分界在哪儿？胆怯是怕结果，审慎是怕自己动错。前者盯着外面，后者盯着里面。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="15" data-stem="ch15b-dong-chuan">
+<svg viewBox="0 0 380 758" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="豫兮若冬涉川：不是不敢过，是不肯踏碎它" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="758" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 五 章 · 涉 川</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">冬涉川</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">豫兮若冬涉川，犹兮若畏四邻。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">七喻皆是一「不」：不抢先、不逼近、不占满。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">冰薄，脚重；心一急，先碎的是脚下的路。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、一步试：脚尖先点一下，冰上裂一圈</text>
+<rect x="26" y="164" width="328" height="184" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="26" y="260" width="328" height="52" fill="#EDEFEA" stroke="none"/>
+<line x1="26" y1="260" x2="354" y2="260" stroke="#8A9A92" stroke-width="0.9"/>
+<line x1="44" y1="264" x2="38" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="80" y1="264" x2="74" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="116" y1="264" x2="110" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="152" y1="264" x2="146" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="188" y1="264" x2="182" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="224" y1="264" x2="218" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="260" y1="264" x2="254" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="296" y1="264" x2="290" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="332" y1="264" x2="326" y2="282" stroke="#B9C4BC" stroke-width="0.6"/>
+<text x="40" y="328" font-size="4.7" fill="#6E6459">冬河·薄冰</text>
+<line x1="172" y1="190" x2="175" y2="252" stroke="#2F2A24" stroke-width="1.8"/>
+<path d="M165,252 q12,-3 21,2 q7,3 3,6 q-12,3 -24,1 z" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="154" y1="261" x2="150" y2="271" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="162" y1="261" x2="158" y2="271" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="171" y1="261" x2="167" y2="271" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="182" y1="261" x2="186" y2="271" stroke="#A2503B" stroke-width="0.7"/>
+<line x1="191" y1="261" x2="195" y2="271" stroke="#A2503B" stroke-width="0.7"/>
+<text x="220" y="250" font-size="4.7" fill="#A2503B">点一下：听它响不响</text>
+<text x="190" y="340" font-size="4.8" fill="#A2503B" text-anchor="middle">豫：不是慢，是先把脚下的实虚探清</text>
+<text x="24" y="364" font-size="5.2" fill="#4A5C55">二、轻步过：人到了对岸，冰面还是完的</text>
+<rect x="26" y="376" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="26" y="472" width="328" height="52" fill="#EDEFEA" stroke="none"/>
+<line x1="26" y1="472" x2="354" y2="472" stroke="#8A9A92" stroke-width="0.9"/>
+<line x1="44" y1="476" x2="38" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="80" y1="476" x2="74" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="116" y1="476" x2="110" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="152" y1="476" x2="146" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="188" y1="476" x2="182" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="224" y1="476" x2="218" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="260" y1="476" x2="254" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="296" y1="476" x2="290" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<line x1="332" y1="476" x2="326" y2="494" stroke="#B9C4BC" stroke-width="0.6"/>
+<text x="40" y="540" font-size="4.7" fill="#6E6459">冬河·薄冰</text>
+<line x1="66" y1="472" x2="292" y2="472" stroke="#4A5C55" stroke-width="0.7" stroke-dasharray="5 6" opacity="0.75"/>
+<path d="M26,472 L64,472 L64,454 L26,458 z" fill="#E4E7E0" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M296,472 L354,472 L354,450 L296,456 z" fill="#E4E7E0" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="322" cy="416" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="322" y1="422" x2="322" y2="450" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="322" y1="450" x2="315" y2="462" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="322" y1="450" x2="329" y2="462" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="150" y="456" font-size="4.7" fill="#4A5C55">一路轻过：冰面不留痕</text>
+<text x="190" y="542" font-size="4.8" fill="#4A5C55" text-anchor="middle">犹兮若畏四邻：畏不是怕，是时时觉察自己的心念有没有跑出去</text>
+<text x="24" y="572" font-size="5.0" fill="#2F2A24">豫与犹，都是「先看后动」：先探实虚，再定脚步；不是迟疑，是不莽撞。</text>
+<text x="24" y="588" font-size="5.0" fill="#2F2A24">冰薄，脚重；心一急，先碎的是脚下的路，摔的是自己。</text>
+<text x="24" y="606" font-size="4.9" fill="#4A5C55">善为道者，走路像过冬河：每一步都自带敬意。</text>
+<line x1="24" y1="624" x2="338" y2="624" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="632" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="648" font-size="6.0" fill="#2F2A24" text-anchor="middle">豫兮若冬涉川，</text>
+<text x="190" y="660" font-size="6.0" fill="#4A5C55" text-anchor="middle">犹兮若畏四邻。</text>
+<line x1="20" y1="686" x2="360" y2="686" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="700" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="716" font-size="8.4" fill="#2F2A24">豫兮若冬涉川，犹兮若畏四邻。</text>
+<text x="20" y="732" font-size="8.4" fill="#2F2A24">善为道者，走路像过冬河：每一步都自带敬意。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「四、豫与犹：一组被后世读反的词」</i><b>冬涉川</b>读图一句：豫兮若冬涉川，犹兮若畏四邻。</figcaption>
+</figure>
+<h2 id="五俨兮其若客寄寓不为主">五、俨兮其若客：寄寓，不为主</h2>
+<p>「俨」，从人从严，严为庄重自持、收敛不放肆。不是威严吓人。</p>
+<p>「客」，与「主」相对，先秦本义是寄寓者、不为这里的主人。客没有支配、占有主场的权力。</p>
+<p>「俨兮其若客」：心存恭肃，<strong>不以己意为主宰</strong>。</p>
+<p>这一句是全章的骨头。十章讲「对外做租客，对内做主人」，那个意思在这一个字里早就有了雏形：古义只到「寄寓、不为主」为止，没有后来那一大套推演。</p>
+<p>一个做客的人，会把主人的屋子打扫干净，会把事办妥，会替主人着想；但他不会拆墙改梁，不会宣布这屋子归他。<strong>分寸感不是礼貌，是位置感。</strong></p>
+<hr />
+<h2 id="六涣兮若凌释把绷紧的松开">六、涣兮若凌释：把绷紧的松开</h2>
+<p>「涣」，从水从奂，奂为散开、消解，本义是离散、融释、舒展。不是「涣散散乱」。</p>
+<p>「凌」，冰。「凌释」，冰消融。</p>
+<p>「涣兮其若凌释」：<strong>寒冰慢慢融开，那副紧绷的固结状态化掉了。</strong></p>
+<p>注意这个象的力道：冰不是被打碎的，是自己化的。冰化成水，靠的不是锤子，是温度。修行里很多结也是这样——硬砸只会多几块碎冰，化开要的是让它自己到温。</p>
+<hr />
+<h2 id="七敦兮其若朴朴是原木">七、敦兮其若朴：朴是原木</h2>
+<p>「敦」，本义厚重、笃实，不轻薄、不雕琢。不是「忠厚老实」这个道德词，是<strong>质地本厚，无浮巧</strong>。</p>
+<p>「朴」，本字是未经加工的原木——木料没有被斧斤雕琢、改造、塑形，保持本然质地。</p>
+<p><strong>这是全章最要紧的一个字。</strong> 老子的「朴」，重点在「没有人为造作加工」，不在「朴素节俭」。节俭是一种美德，朴是一种未加工的状态；前者讲你少用什么，后者讲你没被改成什么样。</p>
+<p>「敦兮其若朴」：内心不被后天的智巧、心机雕琢，守着本来的质地。</p>
+<p>一句分辨：雕琢过的木头更漂亮，也更不能承重——纹理被切断的地方，最先开裂。</p>
+<hr />
+<h2 id="八旷兮其若谷空而能容">八、旷兮其若谷：空而能容</h2>
+<p>「旷」，从日从广，广而虚空，无填塞，本义空阔、不留滞。</p>
+<p>「谷」，山间空谷，中空能容，不自居。</p>
+<p>「旷兮其若谷」：内心虚空，不被成见、得失、固有见解塞满，能容万象来去。</p>
+<p>这一句与第四章的「冲」、第六章的「谷神」是同一个空：山谷之所以能生，先因为它能受。</p>
+<hr />
+<h2 id="九混兮其若浊不急于分拣">九、混兮其若浊：不急于分拣</h2>
+<p>「混」，水流合聚，不分清浊，本义糅合、不分判，不是「混乱」。</p>
+<p>「浊」，泥水相杂，清界不分明。先秦的「浊」不等于「污浊恶坏」，是<strong>清浊未分的原生样态</strong>。</p>
+<p>「混兮其若浊」：不主动去拆分、拣择、切割是非善恶，接纳万物交织的本然状态。</p>
+<p>这里要防一手：不是说不能分辨，是说<strong>不随时都在分</strong>。水浑着的时候，你分不出哪一粒是沙；一直分，就一直搅。</p>
+<hr />
+<h2 id="十两句问话徐清与徐生">十、两句问话：徐清与徐生</h2>
+<p>七喻说完，老子忽然连问两句。这两句是全章的修行枢机。</p>
+<p><strong>「孰能浊以静之徐清？」</strong></p>
+<p>「静」，从争从青，青为安定，本义止息扰动、平息躁动——不是死寂不动，不是躺平。<br />
+「徐」，从彳从余，本义缓、不急、依时序而行。<strong>不是慢慢吞吞，是顺节律，不加速、不催迫。</strong></p>
+<p>这一句：谁能面对纷扰交杂的局面，停下向外扰动与干预，让一切依时序缓缓沉淀、自然澄明？</p>
+<p><strong>清不是搅出来的，是停下来之后自己沉出来的。</strong> 你越搅，它越浑；你停手，泥沙自己落底。</p>
+<p><strong>「孰能安以动之徐生？」</strong></p>
+<p>「安」，女在屋下，本义定心、扎根、静定自持——内心有安稳的根基。它区别于静：<strong>静是止扰动，安是有根、能承载。</strong><br />
+「生」，先秦指草木破土，生机自发涌现，不是人为制造。</p>
+<p>这一句：谁能扎根安稳，不困守死寂；待因缘时至，顺势而起，让生机缓缓自生？</p>
+<p>两句合看，动静不是对立的两件事：<strong>先静下来让它清，再安住了让它生。</strong> 中间那个「徐」是同一个——都依时序，都不催。</p>
+<p>而人最常做的恰是相反的两件事：心里乱时拼命搅，想要它快点清；根基未稳时急着动，想要它快点生。</p>
+<blockquote>
+<p><strong>心 法</strong><br />
+清不可搅，生不可催；<br />
+一搅一反，一催一夭。</p>
+</blockquote>
+<hr />
+<h2 id="十一保此道者不欲盈">十一、保此道者，不欲盈</h2>
+<p>「保」，金文像手抱幼子，本义持守、护持、不丢失，不是「保护」。「保此道」，是持守这种合道的状态，不使散失。</p>
+<p>「欲」，先秦多指心念上的向往、求取、趋向，不单指情欲。</p>
+<p>「盈」，从皿，器皿装满、溢出来，本义填满、满溢、饱和。先秦共识：物盈则亏。<strong>盈代表封闭、饱和，没有容纳空间。</strong></p>
+<p>「不欲盈」，不是「不要太多」，是：内心不趋向那个「满溢、圆满、顶点」的位置。不求自我圆满，不求全部掌握，不求抵达极致。</p>
+<p>这一句把全章收了：前面七喻都是「不」，此处给出「不」的根——<strong>不求满。</strong></p>
+<p>求满，就必然要装；装，就必然要封；封了，就再没有新的进来。</p>
+<hr />
+<h2 id="十二蔽而新成两种读法一个内核">十二、蔽而新成：两种读法，一个内核</h2>
+<p>最后一句两读。</p>
+<p><strong>一读「蔽而新成」</strong>（通行本）：蔽，旧敝、陈旧、被旧迹覆盖——带着旧迹，却不被旧迹困住，仍能更新。</p>
+<p><strong>一读「蔽而不成」</strong>（帛书乙本）：藏蔽、不彰显、不自居其成。</p>
+<p>两读字面相反，内核一致：<strong>不因已有的成就与认知而自满固化。</strong></p>
+<p>「成」，金文像斧刃完成器物，本义造就、达成、定型。「新成」是不断有新的生机成就，而不困在旧的定型里。</p>
+<p>所以「新成」的「新」，不是「更好」，是「还活着」：器成了就定型，人成了还能长，分别只在他肯不肯留那道缝。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="15" data-stem="ch15c-bu-yu-ying">
+<svg viewBox="0 0 380 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="夫唯不盈，故能蔽而新成：旧罐不满，反而常新" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="740" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 五 章 · 不 欲 盈</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">旧罐</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">夫唯不盈，故能蔽而新成。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">盈不是「多」，是「没有再往里的余地」。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">不盈：留一处空，器物才换得动、久得住。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、新罐盛满：一次就要盛到头，罐口溢、罐身裂</text>
+<rect x="26" y="164" width="328" height="172" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="110" cy="268.0" rx="30" ry="24.0" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="92.6" y="218" width="34.8" height="28" fill="#F8F3E6" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="110" cy="218" rx="17.4" ry="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M80,292.0 a30,9 0 0 0 60,0" fill="none" stroke="#2F2A24" stroke-width="0.0"/>
+<path d="M116,248 l5,12 l-4,9 l6,10" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<path d="M94,222 q-5,8 -8,13 M126,222 q5,8 8,13" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="84" cy="238" r="1.6" fill="#4A5C55"/>
+<circle cx="136" cy="238" r="1.6" fill="#4A5C55"/>
+<text x="110" y="314" font-size="4.7" fill="#A2503B" text-anchor="middle">满到没处可加：脆</text>
+<text x="258" y="256" font-size="4.7" fill="#A2503B" text-anchor="middle">新的、满的、不碰就裂的</text>
+<text x="258" y="276" font-size="4.7" fill="#6E6459" text-anchor="middle">盈则无余地：换不动，也久不住</text>
+<text x="24" y="354" font-size="5.2" fill="#4A5C55">二、旧罐七分：斑驳却完好，留三口空在里头</text>
+<rect x="26" y="366" width="328" height="168" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="110" cy="464.0" rx="27" ry="22.0" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="94.34" y="416" width="31.317407407407407" height="28" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="110" cy="416" rx="15.657407407407408" ry="4" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M83,486.0 a27,9 0 0 0 54,0" fill="none" stroke="#2F2A24" stroke-width="0.0"/>
+<circle cx="101" cy="456" r="1.6" fill="#C9B79A"/>
+<circle cx="117" cy="470" r="1.4" fill="#C9B79A"/>
+<ellipse cx="98" cy="458" rx="5" ry="3" fill="#DCCBB0" stroke="none" opacity="0.65"/>
+<ellipse cx="118" cy="472" rx="4" ry="2.4" fill="#DCCBB0" stroke="none" opacity="0.65"/>
+<ellipse cx="108" cy="450" rx="3.2" ry="2" fill="#DCCBB0" stroke="none" opacity="0.65"/>
+<line x1="86" y1="450" x2="134" y2="450" stroke="#4A5C55" stroke-width="0.7" stroke-dasharray="3 2"/>
+<text x="140" y="450" font-size="4.6" fill="#4A5C55">只到七分：留三口空</text>
+<text x="110" y="514" font-size="4.7" fill="#4A5C55" text-anchor="middle">旧而不坏：蔽而新成</text>
+<text x="262" y="456" font-size="4.7" fill="#4A5C55" text-anchor="middle">旧了、不满、还在用</text>
+<text x="262" y="476" font-size="4.7" fill="#6E6459" text-anchor="middle">留白处换得动气，故常新</text>
+<text x="24" y="554" font-size="4.9" fill="#2F2A24">「蔽」是旧、是覆着的那层旧相；「新成」是它仍能成事。留一处不满，旧物就还在生长。</text>
+<text x="24" y="570" font-size="4.9" fill="#2F2A24">人不肯留空，是怕不够；越怕不够，越先裂。</text>
+<text x="24" y="588" font-size="4.9" fill="#4A5C55">不欲盈：不是不要，是不肯盛到没有余地的那一步。</text>
+<line x1="24" y1="606" x2="338" y2="606" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="614" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="630" font-size="6.0" fill="#2F2A24" text-anchor="middle">夫唯不盈，</text>
+<text x="190" y="642" font-size="6.0" fill="#4A5C55" text-anchor="middle">故能蔽而新成。</text>
+<line x1="20" y1="668" x2="360" y2="668" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="682" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="698" font-size="8.4" fill="#2F2A24">夫唯不盈，故能蔽而新成。</text>
+<text x="20" y="714" font-size="8.4" fill="#2F2A24">留一处不满，旧物就还在生长。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十二、蔽而新成：两种读法，一个内核」</i><b>旧罐</b>读图一句：夫唯不盈，故能蔽而新成。</figcaption>
+</figure>
+<h2 id="十三与全书贯通">十三、与全书贯通</h2>
+<p>第六章「谷」，是这一章「若谷」的源；第四章「冲」，是「不欲盈」的源。<br />
+第十章「天门开阖，能为雌乎」，讲的是感知那一头怎么守；这一章讲的是守住之后，人是什么样子——七喻就是那副样子。<br />
+第十一章「有之以为利，无之以为用」，是「盈则无用」的另一说法：器满了，用就没了。<br />
+第十二章「为腹不为目」，是「不欲盈」在感官上的落法。</p>
+<p>一句收束：<strong>第十章讲门怎么开，第十二章讲进来什么，这一章讲开合之后那个人站成什么样。</strong></p>
+<hr />
+<h2 id="十四儒道校准-1">十四、儒道校准</h2>
+<p><strong>一、儒家托古于圣王，是把权威落在人上。</strong> 尧舜如何、文武如何，可以称、可以学、可以效法。有榜样，教化才有着力处。</p>
+<p><strong>二、老子托古于无名者，是把权威落在状态上。</strong> 善为道者没有名字，不能称引，只能描摹：豫兮若冬涉川，犹兮若畏四邻，俨兮其若客……描摹下来，是一组姿态，不是一个人。</p>
+<p><strong>三、两者都在借古，但借的东西不同。</strong> 一个借「谁做过」，一个借「那样做是什么样子」。前者可效法，后者只能自证。</p>
+<p>一句收束：<strong>孔子指着尧舜说「你学他」，老子指着冬天的河说「你看这一步怎么迈」。</strong></p>
+<hr />
+<h2 id="十五避坑要点-1">十五、避坑要点</h2>
+<p><strong>境界上的四个坑</strong></p>
+<ol type="1">
+<li><strong>七喻＝七种美德，照着一一做到。</strong> 它们不是举止规范，是心念状态；刻意做出样子，就是用智巧造作，正是「求盈」。</li>
+<li><strong>犹豫＝优柔寡断。</strong> 先秦联用是警觉审慎、不妄动；怕结果与怕自己动错，是两回事。</li>
+<li><strong>朴＝朴素节俭。</strong> 朴是未雕之原木，讲的是没被改造，不是用得少。</li>
+<li><strong>浊＝污浊坏事。</strong> 是清浊未分的原生样态；不是要你去认同脏，是让你别一直搅。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="5" type="1">
+<li><strong>把「静之徐清」做成硬压念头。</strong> 压是搅的另一种；停手才是静。</li>
+<li><strong>把「安以动之徐生」做成有了根就急着动。</strong> 有根只是能承载，动还要等时；时未至而动，仍是催。</li>
+</ol>
+<hr />
+<h2 id="十六本章结语-1">十六、本章结语</h2>
+<p>这一章通篇在描摹一个人，却从头到尾在说「描不准」。</p>
+<p>七个譬喻，没有一个说他有多了不起：谨慎、戒惕、恭谨、松脱、厚实、空、浑。全是「不」——不冒进、不放纵、不为主、不僵持、不雕琢、不塞满、不分判。</p>
+<p>「不」到极处，是一句「不欲盈」。</p>
+<p>人若真能不满，就不必再问怎么新成了——不满的东西，自己会长。</p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+慎不是慢，是脚落地之前先看冰。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+朴不必修：把斧子放下，木头自己就是。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不欲盈，故能蔽而新成：留一处不填，才换得新。</p>
+</blockquote>
+<h2 id="本章金句-14">本章金句</h2>
+<blockquote>
+<p>微妙者，非精妙，是看不清；</p>
+<p>玄通者，非玄秘，是不二分。</p>
+<p>豫犹者，非犹豫，是不妄动；</p>
+<p>若朴者，非俭朴，是未雕琢。</p>
+<p>盈则封，封则死；不盈则虚，虚则生。</p>
+<p>浊不须搅，静之自清；根不须催，安之自生。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>不盈是唯一持得住的样子。</td></tr>
+<tr class="even"><td>行</td><td>浊的时候先静一静，别先去搅。</td></tr>
+<tr class="odd"><td>归</td><td>静而徐清，弊而新成。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-14">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第十五章｜关键字词古义考辨（老子时代，先秦古义，以楚简、帛书、王弼本对照，聚焦单字本义）</p>
+<p>原文（通行王弼本）：</p>
+<p>古之善为道者，微妙玄通，深不可识。夫唯不可识，故强为之容：</p>
+<p>豫兮若冬涉川；犹兮若畏四邻；俨兮其若客；涣兮其若凌释；敦兮其若朴；旷兮其若谷；混兮其若浊；</p>
+<p>孰能浊以静之徐清？孰能安以动之徐生？</p>
+<p>保此道者，不欲盈。夫唯不盈，故能蔽而新成。</p>
+<p>说明：取春秋晚期—战国早期的用字本义，优先甲骨、金文、楚简、帛书用字习惯，区别后世汉儒、唐宋注家引申义；最后再串联回经文义理。</p>
+<p><strong>一、上半段核心单字、词</strong></p>
+<p>金文：从羊从言。羊为祥，本义妥善、合宜、契合，不是现代“善良、好心”。</p>
+<p>老子时代「善为XX」= 善于、能够契合、依循而行。</p>
+<p>善为道者 ≠ 品德很好的人；是能够契合、践行大道的人。</p>
+<p>金文：从彳从𢼸，本义幽隐、细小而难以察见，不是微弱。</p>
+<p>先秦“微”：事物隐而未显、不容易被感官、思虑捕捉的那一面。</p>
+<p>微妙：幽隐、难以用思虑分辨。（对应十四章夷希微之微，同源）</p>
+<p>帛书写作「眇」（目+少），是本字！非常关键。</p>
+<p>眇：一目偏小，视之难明；本义视野边界之外、难以看清，不是奇妙、美妙。</p>
+<p>后世才写成“妙”，附会美妙神奇。</p>
+<p>微妙（眇微）：隐微，超出常规认知所能明察的范围。</p>
+<p>金文：两股丝绞合，黑而深远、不分黑白。本义幽远、无明确分界、不可简单二分。</p>
+<p>不是玄妙神秘。玄通：通达于无分别的本源，不卡在是非、好坏、动静的二元对立里面。</p>
+<p>本义通达、贯穿无阻隔，不是通晓知识。</p>
+<p>玄通：心念不被边界、成见卡住，和大道的运化贯通。</p>
+<p>識，从言戠。先秦本义：识别、标定、归类、贴标签。</p>
+<p>深不可识：没办法用世人一套分别、归类、评判的认知框架去标定这个人。</p>
+<p>≠ 高深到看不懂；是他不在二元标签体系之内。</p>
+<p>強，本义勉强、不得已。不是强大。</p>
+<p>强为之容：实在没办法准确描述，勉强用譬喻来描摹。</p>
+<p>重点：老子自知语言有边界，这是自觉，不是他要强行定义道。</p>
+<p>这里极容易误读成容貌。先秦此处：状貌、情态、内在之相（心境样态），不是外在长相。</p>
+<p>为之容：描绘它的情态样貌。</p>
+<p>豫 / 犹（一组）</p>
+<p>豫、犹本是两种兽（豫象、犹兽），生性迟疑、警觉。</p>
+<p>先秦固定联用「犹豫」，本义：警觉、审慎，不轻率驰进，不含贬义的“犹豫不决”。</p>
+<p>豫兮：临事审慎，如冬涉川；犹兮：常存戒惕，如畏四邻。</p>
+<p>⚠️ 后世才变成优柔寡断，老子这里是褒义：不妄动。</p>
+<p>儼，从人严。严，本义庄重自持、收敛不放肆。</p>
+<p>不是严肃威严、吓人。俨兮：自持恭谨，不放纵己意。</p>
+<p>客，与「主」相对。先秦本义：寄寓者，不为主。</p>
+<p>客没有支配、占有主场的权力。俨兮其若客：心存恭肃，不以己意为主宰。</p>
+<p>（这字就是之前租客意象的文字源头，但古义仅：寄寓，不为主）</p>
+<p>渙，从水奂。奂，散开、消解。本义离散、融释、舒展。</p>
+<p>不是涣散散乱。涣兮若凌释：寒冰慢慢融开，紧绷的固结状态消解。</p>
+<p>凌，冰。凌释：冰消融。</p>
+<p>从攴从享，本义厚重、笃实，不轻薄、不雕琢。</p>
+<p>敦不是忠厚老实的道德词；是质地本厚，无浮巧。</p>
+<p>樸，本字：未经加工的原木。核心关键字！</p>
+<p>先秦：木料没有被斧斤雕琢、改造、塑形，保持本然质地。</p>
+<p>老子的朴，重点：没有人为造作加工，不是朴素节俭。</p>
+<p>敦兮其若朴：内心不被后天智巧、心机雕琢，守本来质地。</p>
+<p>曠，从日广。广而虚空，无填塞。本义空阔、不留滞。</p>
+<p>谷：山间空谷，中空能容，不自居。</p>
+<p>旷兮其若谷：内心虚空，不塞满成见、得失。</p>
+<p>渾，水流合聚，不分清浊。本义糅合、不分判，不是混乱。</p>
+<p>浊：泥水相杂，清界不分明。</p>
+<p>混兮其若浊：不主动去拆分、拣择、切割是非善恶；接纳万物交织的本然状态。</p>
+<p>先秦的浊≠污浊恶坏，是「清浊未分」的原生样态。</p>
+<p><strong>二、下半段核心单字</strong></p>
+<p>靜，从爭从青。青为安定；本义：止息扰动，平息躁动。</p>
+<p>不是死寂不动、躺平。</p>
+<p>浊以静之徐清：停止向外扰动、搅动，扰动止，则自然沉淀。</p>
+<p>徐，从彳余，本义缓、不急，依时序而行。非常重要。</p>
+<p>徐不是慢慢吞吞，是顺节律，不加速、不催迫。</p>
+<p>徐清、徐生：清与生，都是时序自然生发，不是人为催促出来。</p>
+<p>安，女在屋下，本义：定心、扎根、静定自持，内心有安稳的根基。</p>
+<p>区别于静：静=止扰动；安=有根、稳定，可以承载生机。</p>
+<p>安以动之徐生：根基安稳，而后顺势起生。</p>
+<p>先秦「生」：草木破土，生机自发涌现，不是人为制造。</p>
+<p>徐生：生机依时自然兴起，不是主动造作去生出什么。</p>
+<p>保，金文像手抱幼子，本义持守、护持、不丢失，不是保护。</p>
+<p>保此道：持守这一种合道的状态，不使散失。</p>
+<p>慾，先秦多指心念上的向往、求取、趋向，不单指情欲。</p>
+<p>不欲盈：内心不趋向、不追求“满溢、圆满、顶点”。</p>
+<p>盈，从皿，器皿装满、溢出来。本义：填满、满溢、达到饱和。</p>
+<p>先秦共识：物盈则亏。盈，代表封闭、饱和，没有容纳空间。</p>
+<p>不欲盈：不求自我圆满、不求全部掌握、不求抵达极致。</p>
+<p>通行本：蔽而新成；帛书乙本作「蔽而不成」，楚简有异文。</p>
+<p>蔽：本义遮蔽、旧敝、陈旧、被旧迹覆盖。</p>
+<p>两种古义路径：</p>
+<ol type="1">
+<li><p>蔽：旧敝，不除旧迹，而能更新 → 蔽而新成（王弼）</p></li>
+<li><p>蔽：藏蔽，不彰显、不自居其成 → 蔽而不成（帛书）</p></li>
+</ol>
+<p>老子原意内核一致：不因为已有成就、已有认知而自满固化。</p>
+<p>成：金文，斧刃完成器物，本义：造就、达成、定型。</p>
+<p>新成：不断有新的生机成就，而不困在旧的定型之中。</p>
+<p><strong>三、汇总关键字古义对照表（精简，方便留存）</strong></p>
+<p>字 先秦本义（老子时代） 后世容易混淆的今义</p>
+<p>眇（妙） 视野难及，边界之外 美妙、奇妙</p>
+<p>微 幽隐难察 弱小</p>
+<p>玄 深远无分界，不可二分 玄秘、神奇</p>
+<p>识 分类、标定、贴标签 认识、懂得</p>
+<p>豫、犹 警觉审慎 犹豫、懦弱</p>
+<p>客 寄寓，不以己为主 客人、访客</p>
+<p>朴 未被雕琢的原木，无人工造作 朴素、俭省</p>
+<p>混/浊 清浊未分，交织一体 混乱、肮脏</p>
+<p>徐 顺时序而缓，不催迫 缓慢、拖拉</p>
+<p>静 止息扰动 静止、什么都不做</p>
+<p>安 根基安定自持 安全、平安</p>
+<p>盈 满溢饱和 充足、圆满（褒义）</p>
+<p>蔽 旧敝、覆藏 遮蔽、坏掉</p>
+<p><strong>四、词义串起来，一句话总括本章的语言底色</strong></p>
+<p>老子用当时这些字，全部不是道德褒奖词，是描述一种内在运化状态：</p>
+<p>合道之人，心念幽隐（眇微）、超越二元（玄通），无法被世俗认知标定；只能勉强用七喻描摹——审慎戒惕、不为主宰、固结消融、不事雕琢、虚空能容、不强行分拣清浊；懂得止扰动以待自澄、扎根安稳而后顺时生发；持守此道，不求内心满溢饱和，故而不被旧有定型困住，生机常新</p>
+<p>这个很重要，先对核心词汇探究其含义，尤其是单字的探究以及在老子时代的含义</p>
+<p>直接 第十六章｜先秦古义字源考据 + 逐句正统深解（纯义理、无外意、严格还原老子本字本义、春秋语境）</p>
+<p>《道德经》第十六章｜终极古义正版解读</p>
+<p>原文</p>
+<p>致虚极，守静笃。</p>
+<p>万物并作，吾以观复。</p>
+<p>夫物芸芸，各复归其根。</p>
+<p>归根曰静，是谓复命。</p>
+<p>复命曰常，知常曰明。</p>
+<p>不知常，妄作凶。</p>
+<p>知常容，容乃公，公乃全，全乃天，天乃道，道乃久，没身不殆。</p>
+<p><strong>一、本章核心关键字「单字古义深考」（老子时代本义）</strong></p>
+<p>本义：推至、抵达极致。非“导致”。</p>
+<p>致虚极＝把虚的状态推到极致、彻底。</p>
+<p>先秦本义：无滞、无积、无填塞。</p>
+<p>不是空、不是无，是心中不积存成见、欲望、自我、执念。</p>
+<p>顶端、究竟、彻底，无残余。</p>
+<p>持而不失、安住，不是死守不动。</p>
+<p>古义：止躁、止扰动，不是静止。</p>
+<p>人心所有攀缘、抓取、造作、妄想全部止息，叫静。</p>
+<p>厚重、稳固、深定、不浮。</p>
+<p>守静笃＝静定深厚、扎扎实实、不摇晃。</p>
+<p>先秦本义：兴起、生发、运作、显现。</p>
+<p>万物并作＝万物一齐蓬勃生发、纷纷运化。</p>
+<p>本章最核心字</p>
+<p>甲骨文：往来、回返、归回本始。</p>
+<p>不是重复，是返回本源、回归初始状态。</p>
+<p>芸芸</p>
+<p>纷杂繁多、生生不息、千姿百态。</p>
+<p>本义：本根、源头、初始、生发之基。</p>
+<p>不是植物根，是万物生命的本源根据。</p>
+<p>春秋道家本义：天赋本然、自性禀赋、本来机制。</p>
+<p>≠ 命运、宿命。</p>
+<p>复命＝回归事物本来的天赋自性、本来节律。</p>
+<p>老子专有核心概念：恒常不变、不变的运化法则。</p>
+<p>不是经常、平常。</p>
+<p>古义：照见、通透、觉察真实。</p>
+<p>不是聪明、智慧。</p>
+<p>本义：不以常道为依据的造作、躁动、乱动。</p>
+<p>古义：包容、无排斥、无分别、不执不对立。</p>
+<p>不是宽容大度（后世儒家义）。</p>
+<p>无私、无偏、无自我立场。</p>
+<p>不拿自我标准丈量万物。</p>
+<p>周全、无缺、无割裂、不偏颇（通行本多写“王”，帛书甲本为「全」，是老子原文）</p>
+<p>天然本然、天道本序，非人格上天。</p>
+<p>危、不安、滞碍、灾祸、困乏。</p>
+<p><strong>二、逐句纯古义深解（100%贴合老子体系）</strong></p>
+<p>致虚极，守静笃。</p>
+<p>把心念的清空、无滞、无执，推到彻底极致；</p>
+<p>将止息扰动、不妄造、不攀缘的静定，守得深厚稳固。</p>
+<p>这是修道总入手功夫。</p>
+<p>虚＝清空执念</p>
+<p>静＝停止妄动</p>
+<p>极、笃＝真修、实修、彻底修，不是表面平静。</p>
+<p>万物并作，吾以观复。</p>
+<p>万物一齐蓬勃兴起、纷繁运化、千姿百态；</p>
+<p>我只观察它们共同的规律：所有兴起，终将回返本源。</p>
+<p>普通人观“万物繁华”；</p>
+<p>修道人观“万物循环归根”。</p>
+<p>夫物芸芸，各复归其根。</p>
+<p>万物看似无尽繁多、千变万化，</p>
+<p>但无一例外：所有生发，必回本源。</p>
+<p>繁华是暂时显现，归根是永恒机制。</p>
+<p>归根曰静，是谓复命。</p>
+<p>回归本根的状态，就是彻底止躁、止妄、止扰动；</p>
+<p>这就是回归万物天赋的本然自性、本来节律。</p>
+<p>万物躁动，是离根；</p>
+<p>万物静定，是归命。</p>
+<p>复命曰常，知常曰明。</p>
+<p>能回归本然自性，即是永恒不变的大道法则；</p>
+<p>能照见、觉知这个不变法则，即是本心通透清明。</p>
+<p>常 = 宇宙恒定运行规律</p>
+<p>明 = 见真、见实、见道</p>
+<p>不知常，妄作凶。</p>
+<p>若不知万物恒常规律，</p>
+<p>所有行动、心念、作为，都是无根躁动、妄动，必招致困厄与凶险。</p>
+<p>凶，不是鬼神降灾，</p>
+<p>是违背节律必然自困。</p>
+<p>知常容，容乃公，公乃全，全乃天，天乃道，道乃久，没身不殆。</p>
+<p>知恒常大道者，心无对立、无所排斥、全然容纳；</p>
+<p>无所分别，则无私无偏；</p>
+<p>无偏则周全完备；</p>
+<p>周全则合天然本序；</p>
+<p>合天然即是合道；</p>
+<p>合道则恒久不坏；</p>
+<p>终身无滞、无危、无困、无败。</p>
+<p><strong>三、全章义理终极总结（贯通14–15–16章）</strong></p>
+<p>14章：道体——道无形、无象、不可捕捉，是万物本源</p>
+<p>15章：道人——合道者心境审慎、不盈、不执、随节律而动</p>
+<p>16章：修法——虚极静笃、观复归根、知常合道、终身不危</p>
+<p>本章老子完整逻辑链</p>
+<p>虚极静笃 → 观万物运化 → 见万物归根 → 复命 → 知常 → 心明 → 不妄作 → 包容无私 → 周全合天 → 合道长久</p>
+<p>这是老子最核心、最完整的修道次第，全书最重要的修行总纲。</p>
+<p><strong>四、一句话终极定章</strong></p>
+<p>虚至极、静至笃，观万物生灭往复，知天地恒常本根；</p>
+<p>顺常道而动、无私执而行，方能合道长久、终身不危。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》乙本（见第十二节）。<br />
+〔三〕字书：许慎《说文解字》（见第三节）。<br />
+〔四〕内证：参本书第十四章、第四章、第六章、第十章、第十一章、第十二章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

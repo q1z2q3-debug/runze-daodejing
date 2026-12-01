@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第十六章｜致虚极，守静笃</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch15.html" data-next="ch17.html"><h1 id="第十六章致虚极守静笃">第十六章｜致虚极，守静笃</h1>
+<blockquote>
+<p><strong>生卷</strong>｜卷内第六章（本卷共十四章）</p>
+</blockquote>
+<p align="center">
+致虚极，守静笃。
+</p>
+<p align="center">
+万物并作，吾以观复。
+</p>
+<p align="center">
+夫物芸芸，各复归其根。
+</p>
+<p align="center">
+归根曰静，是谓复命。复命曰常，知常曰明。
+</p>
+<p align="center">
+不知常，妄作凶。
+</p>
+<p align="center">
+知常容，容乃公，公乃全，全乃天，天乃道，道乃久，没身不殆。
+</p>
+<hr />
+<h2 id="本章导读-15">本章导读</h2>
+<p>第十四章讲道体：看不见、听不到、抓不着。第十五章讲合道的人：谨慎、不为主、不满。这一章第一次把<strong>修法</strong>完整摆出来——从怎么入手，到怎么见，到怎么活，一条链走到底。</p>
+<p>全章可分三段：前四句是功夫（虚、静、观），中间六句是见地（归根、复命、常、明），后段是果（妄作凶，或知常而容、公、全、天、道、久）。</p>
+<p>这一章的读法有个总关：<strong>关键几个字都不是后世的常用义。</strong> 虚不是「空」，静不是「不动」，命不是「命运」，常不是「经常」，明不是「聪明」。字义一错，这条链就断在第一环。</p>
+<p>所以先考字，再讲句，最后串成一条次第。</p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>全书唯一讲全修法次第的一章：虚静、观复、知常、不妄作，然后容而至久。</p>
+<h2 id="本章原文-15">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+致虚极，守静笃。万物并作，吾以观复。夫物芸芸，各复归其根。归根曰静，是谓复命。复命曰常，知常曰明。不知常，妄作凶。知常容，容乃公，公乃全，全乃天，天乃道，道乃久，没身不殆。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「静」，止躁、止扰动，非静止不动。「笃」，厚重稳固。「复」，回返本始，非重复。「命」，天赋本然、自性禀赋，非命运。「常」，恒常不变的运化法则，非「经常」。「全」，诸本或作「王」，此处从「全」，与上文「容—公」的义理相属；异文并存，义皆可通。「殆」，危也。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>致虚极，守静笃——虚不是空，静不是不动，是把扰动停下。</td></tr>
+<tr class="even"><td>用</td><td>万物并作，吾以观复；归根曰静，是谓复命——复是回返本始，命是自性禀赋。</td></tr>
+<tr class="odd"><td>落</td><td>复命曰常，知常曰明；不知常，妄作凶。知常容，容乃公，公乃全，全乃天，天乃道，道乃久。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：虚静不是目的，是让万物各回其根的那双眼。</p>
+<h2 id="核心词">核心词｜10 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>致</strong></td><td>推致、做到</td><td>致虚极</td></tr>
+<tr class="even"><td><strong>虚</strong></td><td>中空无执</td><td>非「空无所有」</td></tr>
+<tr class="odd"><td><strong>静</strong></td><td>止躁止扰</td><td>非静止不动</td></tr>
+<tr class="even"><td><strong>笃</strong></td><td>厚重稳固</td><td>守静笃</td></tr>
+<tr class="odd"><td><strong>复</strong></td><td>回返本始</td><td>观复，非重复</td></tr>
+<tr class="even"><td><strong>命</strong></td><td>天赋本然、自性</td><td>复命，非命运</td></tr>
+<tr class="odd"><td><strong>常</strong></td><td>恒常运化法则</td><td>知常，非「经常」</td></tr>
+<tr class="even"><td><strong>明</strong></td><td>照见</td><td>知常曰明，非聪明</td></tr>
+<tr class="odd"><td><strong>容</strong></td><td>容纳</td><td>知常容</td></tr>
+<tr class="even"><td><strong>殆</strong></td><td>危</td><td>没身不殆</td></tr>
+</tbody></table></div>
+<h2 id="一总纲全书最完整的一条次第">一、总纲：全书最完整的一条次第</h2>
+<p>把全章压成一条链，是这样：</p>
+<p><strong>虚极静笃 → 观万物并作 → 见其归根 → 复命 → 知常 → 明 → 不妄作 → 容 → 公 → 全 → 天 → 道 → 久 → 没身不殆。</strong></p>
+<p>前两步是入手，中间是见地，后面是活法。三者缺一不可：只有功夫没有见地，是死坐；只有见地没有功夫，是空谈；两者都有了却不落到活法上，是白修。</p>
+<p>这一章之所以要紧，就在它是全书唯一一处把「怎么修、修见什么、见后怎么活」一次讲全的地方。</p>
+<hr />
+<h2 id="二背景农时与复">二、背景：农时与复</h2>
+<p>这一章的底子，是农时。</p>
+<p>春生、夏长、秋收、冬藏。草木一年一轮：春天一齐发出来，秋天一齐枯下去，枯到极处，根还在土里，明年再发。站在秋天的田里看，就是「万物并作，吾以观复」。</p>
+<p>古人以此立历：观星以定分至，观物以定节候。历法不是空谈，它决定什么时候下种、什么时候收、什么时候出兵、什么时候熄火。循环不是哲学，是活命的节奏。</p>
+<p>「复」这个字，在春秋有两路用法：一路是回到礼，一路是回到根。孔子讲「克己复礼」，回到秩序的原点；老子讲「归根曰静，是谓复命」，回到生命的原点。</p>
+<p>两路都叫「复」，原点不同。</p>
+<hr />
+<h2 id="三致虚极">三、致虚极</h2>
+<p><strong>致</strong>：推至、抵达极致。不是「导致」。<br />
+<strong>虚</strong>：无滞、无积、无填塞——心中不积存成见、欲望、自我、执念。不是「空」，不是「无」。<br />
+<strong>极</strong>：顶端、究竟、彻底，无残余。</p>
+<p>三字合起来：把「虚」这个状态推到彻底。</p>
+<p>「虚」在这里是动词性的：不是「心里本来是空的」，是<strong>把积着的东西一件件搬出去，一直搬到无可再搬</strong>。</p>
+<p>这与第四章的「冲」、第六章的「谷」是同一件事的三种说法：冲是它装不满，谷是它能受，虚是你不往里填。</p>
+<hr />
+<h2 id="四守静笃">四、守静笃</h2>
+<p><strong>守</strong>：持而不失、安住，不是死守不动。<br />
+<strong>静</strong>：止躁、止扰动。人心所有攀缘、抓取、造作、妄想一齐止息，叫静。不是「不动」，更不是「什么都不做」。<br />
+<strong>笃</strong>：厚重、稳固、深定、不浮。</p>
+<p>「守静笃」：把这份止息守得深厚扎实，不摇晃。</p>
+<p>这里有个次序问题：<strong>先能止，才谈得上守；守得住，才谈得上笃。</strong> 多数人的「静」是三分钟的，风一吹就散——那不叫静，叫歇。</p>
+<p>「极」与「笃」是一对：虚要虚到极，静要静到笃。前者讲彻底，后者讲稳固；一个管深度，一个管厚度。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="16" data-stem="ch16b-tian-ban-ge-xia">
+<svg viewBox="0 0 380 890" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="致虚极，守静笃：一口缸，三次动手" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="890" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 六 章 · 守 静</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">填、搬、搁下</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">虚是搬到底，不是空掉；静是手搁下，不是把人按住。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">致虚极：虚不是「心里本来是空的」。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">守静笃：静不是「不动」，是止躁、止搅。</text>
+<rect x="26" y="146" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M84,168 C81,220.8 93,252 93,264 Q120,272 147,264 C147,252 159,220.8 156,168 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M86.25,176 Q120,181 153.75,176 L146,258 Q120,267 94,258 Z" fill="#E9F0E6" stroke="none" opacity="0.9"/>
+<path d="M86.25,176 Q120,181 153.75,176" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<ellipse cx="120" cy="168" rx="36" ry="5" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M90,174 q-6,10 -9,18 M150,174 q6,10 9,18" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="79" cy="196" r="1.5" fill="#4A5C55"/>
+<circle cx="161" cy="196" r="1.5" fill="#4A5C55"/>
+<path d="M113.6,150.8 L116.8,160.8 Q122,163 127.2,160.8 L130.4,150.8 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M115.8,156.6 q6.2,2.8 12.4,0" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="130.4" y1="150.8" x2="155.62768888317592" y2="144.51003071440866" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="121" y1="160" x2="121" y2="176" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="200" y="208" font-size="4.8" fill="#A2503B">满了还在加</text>
+<text x="200" y="226" font-size="4.6" fill="#6E6459">加不进去，就往外淌</text>
+<text x="24" y="314" font-size="5.2" fill="#A2503B">一、填：一瓢一瓢往里加，早就满了，手还在加</text>
+<rect x="26" y="330" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M84,352 C81,404.8 93,436 93,448 Q120,456 147,448 C147,436 159,404.8 156,352 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M91.6875,418 Q120,423 148.3125,418 L146,442 Q120,451 94,442 Z" fill="#E9F0E6" stroke="none" opacity="0.9"/>
+<path d="M91.6875,418 Q120,423 148.3125,418" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<ellipse cx="120" cy="352" rx="36" ry="5" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="108" cy="434" r="1.6" fill="#C9B79A"/>
+<circle cx="128" cy="438" r="1.6" fill="#C9B79A"/>
+<circle cx="102" cy="430" r="1.6" fill="#C9B79A"/>
+<path d="M123.6,417.8 L126.8,427.8 Q132,430 137.2,427.8 L140.4,417.8 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M125.8,423.6 q6.2,2.8 12.4,0" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="140.4" y1="417.8" x2="162.9166604983954" y2="404.8" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="162" y1="394" x2="194" y2="360" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="200" y="392" font-size="4.8" fill="#4A5C55">一瓢一瓢舀出去</text>
+<text x="200" y="410" font-size="4.6" fill="#6E6459">舀到见得着底</text>
+<text x="24" y="498" font-size="5.2" fill="#4A5C55">二、搬：把积着的一件件搬出去，搬到无可再搬</text>
+<rect x="26" y="514" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M84,536 C81,588.8 93,620 93,632 Q120,640 147,632 C147,620 159,588.8 156,536 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M91.6875,602 Q120,607 148.3125,602 L146,626 Q120,635 94,626 Z" fill="#E9F0E6" stroke="none" opacity="0.9"/>
+<path d="M91.6875,602 Q120,607 148.3125,602" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<ellipse cx="120" cy="536" rx="36" ry="5" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="104" cy="610" r="1.5" fill="#C9B79A"/>
+<circle cx="116" cy="616" r="1.5" fill="#C9B79A"/>
+<circle cx="130" cy="610" r="1.5" fill="#C9B79A"/>
+<circle cx="140" cy="616" r="1.5" fill="#C9B79A"/>
+<path d="M149.6,537.8 L152.8,547.8 Q158,550 163.2,547.8 L166.4,537.8 Z" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M151.8,543.6 q6.2,2.8 12.4,0" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="166.4" y1="537.8" x2="191.62768888317592" y2="544.0899692855913" stroke="#2F2A24" stroke-width="1.3"/>
+<text x="200" y="576" font-size="4.8" fill="#4A5C55">瓢搁在缸沿</text>
+<text x="200" y="594" font-size="4.6" fill="#6E6459">手不回去了</text>
+<text x="200" y="612" font-size="4.6" fill="#6E6459">水自己平，沙自己沉</text>
+<text x="24" y="682" font-size="5.2" fill="#2F2A24">三、搁下：手停下来，这份不搅守得住，才叫笃</text>
+<text x="24" y="704" font-size="4.9" fill="#2F2A24">致虚极：不是心里本来是空的，是把积着的搬出去，一直搬到无可再搬。</text>
+<text x="24" y="720" font-size="4.9" fill="#2F2A24">守静笃：搬完的手不回去；这份不动守得深厚，才叫笃。</text>
+<text x="24" y="738" font-size="4.9" fill="#4A5C55">极管深度，笃管厚度：一个虚到底，一个静到底。</text>
+<line x1="24" y1="756" x2="338" y2="756" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="764" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="780" font-size="6.0" fill="#2F2A24" text-anchor="middle">致虚极，守静笃。</text>
+<text x="190" y="792" font-size="6.0" fill="#4A5C55" text-anchor="middle">虚到无可虚；静到无可动。</text>
+<line x1="20" y1="818" x2="360" y2="818" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="832" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="848" font-size="8.4" fill="#2F2A24">致虚极，守静笃。</text>
+<text x="20" y="864" font-size="8.4" fill="#2F2A24">致虚者，虚到无可虚；守静者，静到无可动。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「四、守静笃」</i><b>填、搬、搁下</b>读图一句：致虚极，守静笃。</figcaption>
+</figure>
+<h2 id="五万物并作吾以观复">五、万物并作，吾以观复</h2>
+<p><strong>作</strong>：兴起、生发、运作、显现。「并作」，一齐蓬勃生发、纷纷运化。<br />
+<strong>复</strong>：本章最核心的字。甲骨文取往来、回返之义，是<strong>归回本始</strong>，不是「重复」。</p>
+<p>这一句立的是「观」的位置：万物一齐在长、在动、在变，我不逐着它们看，我看的是它们共同的去处——一切兴起，终将回返本源。</p>
+<p>普通人也观万物，观的是繁华：谁起得快、谁落得慢、谁正当时。修道人观的是同一样东西的另一头：它们都要回去。</p>
+<p><strong>同一场热闹，两种看法：一种看它往哪儿去，一种看它从哪儿来。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="16" data-stem="ch16-yi-ke-shu-de-yi-nian">
+<svg viewBox="0 0 380 762" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="万物并作，吾以观复：一棵树发满又落尽，回到根那一层" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="762" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 六 章 · 修 法</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一棵树的一年</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">万物并作，吾以观复：看的不是它长到多高，是它回到哪里。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">作：一齐发出来。复：一齐回到底。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">同一场生长，看它往哪儿去，还是看它从哪儿来。</text>
+<rect x="26" y="146" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="190" y1="276" x2="190" y2="198" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="190" y1="242" x2="146" y2="216" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="190" y1="254" x2="234" y2="222" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="190" y1="222" x2="164" y2="202" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="190" y1="212" x2="216" y2="196" stroke="#2F2A24" stroke-width="1.1"/>
+<ellipse cx="146" cy="212" rx="6" ry="4" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="234" cy="218" rx="6" ry="4" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="164" cy="198" rx="5.5" ry="3.6" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="216" cy="192" rx="5.5" ry="3.6" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="190" cy="192" rx="6" ry="4" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="172" cy="230" rx="4.6" ry="3.2" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="210" cy="238" rx="4.6" ry="3.2" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="152" cy="232" rx="4.4" ry="3.0" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="146" y1="205" x2="146" y2="193" stroke="#4A5C55" stroke-width="1.2" marker-end="url(#arr2)"/>
+<line x1="234" y1="211" x2="234" y2="199" stroke="#4A5C55" stroke-width="1.2" marker-end="url(#arr2)"/>
+<line x1="164" y1="191" x2="164" y2="179" stroke="#4A5C55" stroke-width="1.2" marker-end="url(#arr2)"/>
+<line x1="216" y1="185" x2="216" y2="173" stroke="#4A5C55" stroke-width="1.2" marker-end="url(#arr2)"/>
+<rect x="26" y="276" width="328" height="46" fill="#EFE6D4" stroke="none" opacity="0.55"/>
+<line x1="40" y1="276" x2="340" y2="276" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M190,276 C186,288 174,292 168,300" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M190,276 C194,288 206,292 212,300" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="190" y1="276" x2="190" y2="306" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="298" y="204" font-size="8.4" fill="#4A5C55" text-anchor="middle">作</text>
+<text x="298" y="220" font-size="4.6" fill="#6E6459" text-anchor="middle">一齐发</text>
+<text x="24" y="344" font-size="5.2" fill="#4A5C55">一、并作：一齐发出来，各往各的方向长</text>
+<rect x="26" y="360" width="328" height="180" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="190" y1="490" x2="190" y2="412" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="190" y1="456" x2="146" y2="430" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="190" y1="468" x2="234" y2="436" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="190" y1="436" x2="164" y2="416" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="190" y1="426" x2="216" y2="410" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="26" y="490" width="328" height="46" fill="#EFE6D4" stroke="none" opacity="0.55"/>
+<line x1="40" y1="490" x2="340" y2="490" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M190,490 C186,502 174,506 168,514" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M190,490 C194,502 206,506 212,514" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="190" y1="490" x2="190" y2="520" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="150" cy="510" rx="5.4" ry="3.4" fill="#E4D8BF" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="170" cy="520" rx="5.4" ry="3.4" fill="#E4D8BF" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="198" cy="512" rx="5.4" ry="3.4" fill="#E4D8BF" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="222" cy="522" rx="5.4" ry="3.4" fill="#E4D8BF" stroke="#4A5C55" stroke-width="0.6"/>
+<ellipse cx="242" cy="508" rx="5.4" ry="3.4" fill="#E4D8BF" stroke="#4A5C55" stroke-width="0.6"/>
+<line x1="146" y1="420" x2="146" y2="478" stroke="#6E6459" stroke-width="0.9" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<line x1="234" y1="426" x2="234" y2="478" stroke="#6E6459" stroke-width="0.9" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+<ellipse cx="190" cy="402" rx="4.6" ry="3.1" fill="none" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="206" y="398" font-size="4.5" fill="#A2503B">次年从这里再发</text>
+<text x="126" y="484" font-size="4.8" fill="#6E6459">根</text>
+<text x="298" y="418" font-size="8.4" fill="#A2503B" text-anchor="middle">复</text>
+<text x="298" y="434" font-size="4.6" fill="#6E6459" text-anchor="middle">一齐归</text>
+<text x="24" y="558" font-size="5.2" fill="#A2503B">二、归根：芸芸满天满地，最后都回到根那一层</text>
+<text x="24" y="576" font-size="4.9" fill="#2F2A24">归根曰静：叶落尽了，树不再动——静不是死，是有一处归到位了。</text>
+<text x="24" y="592" font-size="4.9" fill="#2F2A24">是谓复命：回的不是原样，是回到自己那条本来节律。</text>
+<text x="24" y="610" font-size="4.9" fill="#4A5C55">复命曰常，知常曰明：这条规矩年年都在，看见了就叫明。</text>
+<line x1="24" y1="628" x2="338" y2="628" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="636" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="652" font-size="6.0" fill="#2F2A24" text-anchor="middle">万物并作，观其归；</text>
+<text x="190" y="664" font-size="6.0" fill="#4A5C55" text-anchor="middle">归根曰静，静曰复命。</text>
+<line x1="20" y1="690" x2="360" y2="690" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="704" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">万物并作，观其归；归根曰静，静曰复命。</text>
+<text x="20" y="736" font-size="8.4" fill="#2F2A24">复归其根，是把今年长出来的、重新变成明年的底。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、万物并作，吾以观复」</i><b>一棵树的一年</b>读图一句：万物并作，观其归；归根曰静，静曰复命。</figcaption>
+</figure>
+<h2 id="六夫物芸芸各复归其根">六、夫物芸芸，各复归其根</h2>
+<p><strong>芸芸</strong>：纷杂繁多、生生不息、千姿百态。<br />
+<strong>根</strong>：本根、源头、初始、生发之基。不是植物学意义上的根，是万物生命的本源根据。</p>
+<p>万物看似无尽繁多、千变万化，但无一例外：所有生发，必回本源。</p>
+<p>一句判语：<strong>繁华是暂时显现，归根是永恒机制。</strong></p>
+<p>这一句也解释了上一章为什么「不欲盈」——满了就没有回的路；留虚，才留得下归处。</p>
+<hr />
+<h2 id="七归根曰静是谓复命">七、归根曰静，是谓复命</h2>
+<p><strong>命</strong>：春秋义为天赋本然、自性禀赋、本来机制。<strong>不是命运、不是宿命。</strong></p>
+<p>回本根的那个状态，就是彻底止躁、止妄、止扰动——所以「归根曰静」。</p>
+<p>而这份静，不是空白，是<strong>回到它本来的自性节律</strong>，所以「是谓复命」。</p>
+<p>一句对照最清楚：<strong>万物躁动，是离根；万物静定，是归命。</strong></p>
+<p>由此可知，「静」在本章不是目的，是<strong>归途的标记</strong>：你一静下来，就说明你回到了根上；你一躁起来，就说明你已经离了。</p>
+<hr />
+<h2 id="八复命曰常知常曰明">八、复命曰常，知常曰明</h2>
+<p><strong>常</strong>：老子专有概念，恒常不变的运化法则。不是「经常」「平常」。<br />
+<strong>明</strong>：照见、通透、觉察真实。不是聪明、智慧。</p>
+<p>能回到本然自性，那个「能回」的机制本身就是恒常的法则；能照见这个不变法则，本心就是通透的。</p>
+<p><strong>常</strong>，是客观那一面：法则本来如此，你在不在都一样。<br />
+<strong>明</strong>，是主观那一面：你看清了它。</p>
+<p>两者一合，就是「知常」——不是知道一句道理，是<strong>看见了那条一直在运行的规矩</strong>。</p>
+<hr />
+<h2 id="九不知常妄作凶">九、不知常，妄作凶</h2>
+<p><strong>妄</strong>：不以常道为依据的造作、躁动、乱动。</p>
+<p>若不知万物恒常的规律，一切行动、心念、作为都是无根的躁动，必招困厄。</p>
+<p>「凶」不是鬼神降灾，是<strong>违背节律必然自困</strong>。</p>
+<p>这一句是全章的转折：前面讲见地，这里讲代价。不知常的人不是「不做」，是「乱做」；乱做不是没结果，是有结果，而且是自己不想的那个。</p>
+<hr />
+<h2 id="十知常容容乃公公乃全全乃天天乃道道乃久">十、知常容，容乃公，公乃全，全乃天，天乃道，道乃久</h2>
+<p>这一串六个「乃」，是本书里最紧凑的一段递进。</p>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>六阶</th>
+<th>字义</th>
+<th>一步落点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>容</td>
+<td>包容、无排斥、无分别</td>
+<td>知常者先不排他</td>
+</tr>
+<tr class="even">
+<td>公</td>
+<td>无私、无偏、不拿自我标准量物</td>
+<td>不排他，才可能不偏</td>
+</tr>
+<tr class="odd">
+<td>全</td>
+<td>周全、无缺、不割裂</td>
+<td>不偏，才看得全</td>
+</tr>
+<tr class="even">
+<td>天</td>
+<td>天然本然、天道本序</td>
+<td>全，才合天然</td>
+</tr>
+<tr class="odd">
+<td>道</td>
+<td>万物运行之总则</td>
+<td>合天然，即合道</td>
+</tr>
+<tr class="even">
+<td>久</td>
+<td>恒久不坏，没身不殆</td>
+<td>合道，才久</td>
+</tr>
+</tbody>
+</table></div>
+<p>一句一句连着读，会看出这段不是玄谈，是一串因果：<strong>容是起点，久是终点，中间每一步都由前一步撑住。</strong></p>
+<p>先「容」：知常的人不再排斥异己，因为他看见了万物同归一处。<br />
+再「公」：既然同归一处，自我那副尺就不该是唯一的尺。<br />
+再「全」：不拿一副尺量天下，才看得见全貌。<br />
+再「天」：全貌本就在天然秩序里，不必另造一套。<br />
+再「道」：合了天然，也就是合了道。<br />
+最后「久」：合道者不靠硬撑，所以能久；不硬撑，所以「没身不殆」——终身无滞、无危、无困。</p>
+<p>注意这段的落点不是「长生」，是「不殆」：不是活得久，是<strong>一辈子没有那种自己给自己造的险</strong>。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="16" data-stem="ch16c-yi-quan-tui-yi-quan">
+<svg viewBox="0 0 380 684" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="知常容，容乃公，公乃全，全乃天，天乃道，道乃久：六阶是一圈推一圈" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="684" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 六 章 · 知 常</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一圈推一圈</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">知常容，容乃公，公乃全，全乃天，天乃道，道乃久。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">六阶不是六个字并排。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">外环由内环推起来：抽掉内环，外环不起。</text>
+<rect x="26" y="146" width="328" height="316" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<circle cx="190" cy="306" r="22" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.9"/>
+<text x="190" y="324" font-size="5.6" fill="#4A5C55" text-anchor="middle" opacity="0.9">容</text>
+<circle cx="190" cy="306" r="44" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.8"/>
+<text x="190" y="346" font-size="5.6" fill="#4A5C55" text-anchor="middle" opacity="0.8">公</text>
+<circle cx="190" cy="306" r="66" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.72"/>
+<text x="190" y="368" font-size="5.6" fill="#4A5C55" text-anchor="middle" opacity="0.72">全</text>
+<circle cx="190" cy="306" r="92" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.62"/>
+<text x="190" y="394" font-size="5.6" fill="#4A5C55" text-anchor="middle" opacity="0.62">天</text>
+<circle cx="190" cy="306" r="118" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.5"/>
+<text x="190" y="420" font-size="5.6" fill="#4A5C55" text-anchor="middle" opacity="0.5">道</text>
+<circle cx="190" cy="306" r="142" fill="none" stroke="#4A5C55" stroke-width="0.9" opacity="0.38"/>
+<text x="190" y="444" font-size="5.6" fill="#4A5C55" text-anchor="middle" opacity="0.38">久</text>
+<circle cx="190" cy="306" r="2.6" fill="#A2503B"/>
+<text x="190" y="296" font-size="5.6" fill="#A2503B" text-anchor="middle">知常</text>
+<text x="42" y="450" font-size="4.6" fill="#8A7C69">久在最外：再往外，就看不见边了。</text>
+<text x="24" y="482" font-size="4.9" fill="#2F2A24">容是起点，久是终点：每一环都由内环推起来，不是并排六个字。</text>
+<text x="24" y="498" font-size="4.9" fill="#2F2A24">容＝不排他；公＝不拿自己那副尺量天下；全＝这才看得见全貌。</text>
+<text x="24" y="514" font-size="4.9" fill="#2F2A24">全则合天然，合天然即合道；合道不靠硬撑，所以能久。</text>
+<text x="24" y="532" font-size="4.9" fill="#A2503B">不知常，妄作凶：环还没推出去，先把自己搅碎。</text>
+<line x1="24" y1="550" x2="338" y2="550" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="558" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="574" font-size="5.8" fill="#2F2A24" text-anchor="middle">知常容，容乃公，公乃全，</text>
+<text x="190" y="586" font-size="5.8" fill="#4A5C55" text-anchor="middle">全乃天，天乃道，道乃久。</text>
+<line x1="20" y1="612" x2="360" y2="612" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="626" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="642" font-size="8.4" fill="#2F2A24">知常容，容乃公，公乃全，全乃天，天乃道，道乃久。</text>
+<text x="20" y="658" font-size="8.4" fill="#2F2A24">没身不殆者，非命长，是险少。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十、知常容，容乃公，公乃全，全乃天，天乃道，道乃久」</i><b>一圈推一圈</b>读图一句：知常容，容乃公，公乃全，全乃天，天乃道，道乃久。</figcaption>
+</figure>
+<h2 id="十一与前后章贯通">十一、与前后章贯通</h2>
+<p>第十四章：道体——无形、无象、不可捕捉，是万物本源。<br />
+第十五章：道人——合道者谨慎、不为主、不欲盈。<br />
+第十六章：修法——虚极静笃、观复归根、知常、不妄作、容而至久。</p>
+<p>三章连读，是一条完整的三段：<strong>体是什么，人是什么样，怎么修成那样。</strong></p>
+<p>放回全书看，这一章还接了几处：<br />
+第三章「虚其心」，是「致虚」的入门版。<br />
+第四章「道冲，用之不盈」，是「虚」的理据。<br />
+第五章「守中」不是定点，正因所守的是一条「常」的运化，不是一格静止。<br />
+第九章「功遂身退」、第十五章「不欲盈」，都是「归根」的活法。<br />
+第四十章「反者道之动」，就是「复」的总法则。</p>
+<p>一句收束：<strong>这一章把前面散着讲的功夫，串成了一条有先后、有验证、有结果的次第。</strong></p>
+<hr />
+<h2 id="十二儒道校准-3">十二、儒道校准</h2>
+<p><strong>一、孔子的复，是复礼。</strong> 人的行为脱了轨，把它拉回礼的轨道上：非礼勿视、非礼勿听、非礼勿言、非礼勿动。礼是公共的原点，回到那里，人与人才接得上。</p>
+<p><strong>二、老子的复，是复命。</strong> 不问行为合不合礼，问生命还认不认得自己的根。芸芸万物，各复归其根；归根曰静，静曰复命。根是个体的、向内的，不是公共的。</p>
+<p><strong>三、「知常容，容乃公，公乃全」是复命之后的能力。</strong> 认得常，才容得下反常；容得下，才不偏私；不偏私，才全。这是从根上长出来的公道，不是从规矩里逼出来的公道。</p>
+<p>一句收束：<strong>孔子把人拉回礼，老子把人拉回根——礼是大家共守的原点，根是各人自己的原点。</strong></p>
+<hr />
+<h2 id="十三避坑要点-2">十三、避坑要点</h2>
+<p><strong>境界上的五个坑</strong></p>
+<ol type="1">
+<li><strong>虚＝空、什么都没有。</strong> 虚是无滞无积，是搬空积存，不是把心做成一块空白。</li>
+<li><strong>静＝不动、什么都不做。</strong> 静是止躁，止的是攀缘与造作；该做的事照做。</li>
+<li><strong>复＝重复、循环论。</strong> 复是回返本始；不是同一件事再来一遍，是回到那个能生的根。</li>
+<li><strong>命＝命运、宿命。</strong> 命是天赋本然、自性禀赋；「复命」是回到自己的本来节律，不是认命。</li>
+<li><strong>常＝经常，明＝聪明。</strong> 常是恒常法则，明是照见真实；两个都是见地词，不是频率词、智力词。</li>
+</ol>
+<p><strong>实操上的两个坑</strong></p>
+<ol start="6" type="1">
+<li><strong>把「致虚极」做成硬压念头。</strong> 压是另一种填；搬出去才是虚。</li>
+<li><strong>跳过「观复」直接求「久」。</strong> 不知常而求久，只能靠硬撑；硬撑的都不久。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+虚不是空，是让万物各回其位的那双眼。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+静不是不动，是不抢在事前面动。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+知常不是知道「经常」，是知道它本来会回到哪儿。</p>
+</blockquote>
+<h2 id="十四本章结语-2">十四、本章结语</h2>
+<p>这一章从头到尾只做一件事：教人<strong>看见「回去」这条线</strong>。</p>
+<p>万物都在往前长，人也都在往前赶；老子让你偶尔退一步，看看它们最后都去了哪儿。看清楚了，就不敢乱动了——不是不敢，是不必。</p>
+<p>虚到极处，静到笃处，剩下的路，万物自己会走。</p>
+<hr />
+<h2 id="本章金句-15">本章金句</h2>
+<blockquote>
+<p>致虚者，虚到无可虚；</p>
+<p>守静者，静到无可动。</p>
+<p>万物并作，观其归；归根曰静，静曰复命。</p>
+<p>知常则容，容则公，公则全，全则天。</p>
+<p>妄作者凶，顺常者久；</p>
+<p>没身不殆者，非命长，是险少。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>虚静是那双眼，不是目的。</td></tr>
+<tr class="even"><td>行</td><td>今天先静三分钟，再判断。</td></tr>
+<tr class="odd"><td>归</td><td>知常，才不妄作。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-15">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第十六章｜终极古义正版解读</p>
+<p>原文</p>
+<p>致虚极，守静笃。</p>
+<p>万物并作，吾以观复。</p>
+<p>夫物芸芸，各复归其根。</p>
+<p>归根曰静，是谓复命。</p>
+<p>复命曰常，知常曰明。</p>
+<p>不知常，妄作凶。</p>
+<p>知常容，容乃公，公乃全，全乃天，天乃道，道乃久，没身不殆。</p>
+<p><strong>一、本章核心关键字「单字古义深考」（老子时代本义）</strong></p>
+<p>本义：推至、抵达极致。非“导致”。</p>
+<p>致虚极＝把虚的状态推到极致、彻底。</p>
+<p>先秦本义：无滞、无积、无填塞。</p>
+<p>不是空、不是无，是心中不积存成见、欲望、自我、执念。</p>
+<p>顶端、究竟、彻底，无残余。</p>
+<p>持而不失、安住，不是死守不动。</p>
+<p>古义：止躁、止扰动，不是静止。</p>
+<p>人心所有攀缘、抓取、造作、妄想全部止息，叫静。</p>
+<p>厚重、稳固、深定、不浮。</p>
+<p>守静笃＝静定深厚、扎扎实实、不摇晃。</p>
+<p>先秦本义：兴起、生发、运作、显现。</p>
+<p>万物并作＝万物一齐蓬勃生发、纷纷运化。</p>
+<p>本章最核心字</p>
+<p>甲骨文：往来、回返、归回本始。</p>
+<p>不是重复，是返回本源、回归初始状态。</p>
+<p>芸芸</p>
+<p>纷杂繁多、生生不息、千姿百态。</p>
+<p>本义：本根、源头、初始、生发之基。</p>
+<p>不是植物根，是万物生命的本源根据。</p>
+<p>春秋道家本义：天赋本然、自性禀赋、本来机制。</p>
+<p>≠ 命运、宿命。</p>
+<p>复命＝回归事物本来的天赋自性、本来节律。</p>
+<p>老子专有核心概念：恒常不变、不变的运化法则。</p>
+<p>不是经常、平常。</p>
+<p>古义：照见、通透、觉察真实。</p>
+<p>不是聪明、智慧。</p>
+<p>本义：不以常道为依据的造作、躁动、乱动。</p>
+<p>古义：包容、无排斥、无分别、不执不对立。</p>
+<p>不是宽容大度（后世儒家义）。</p>
+<p>无私、无偏、无自我立场。</p>
+<p>不拿自我标准丈量万物。</p>
+<p>周全、无缺、无割裂、不偏颇（通行本多写“王”，帛书甲本为「全」，是老子原文）</p>
+<p>天然本然、天道本序，非人格上天。</p>
+<p>危、不安、滞碍、灾祸、困乏。</p>
+<p><strong>二、逐句纯古义深解（100%贴合老子体系）</strong></p>
+<p>致虚极，守静笃。</p>
+<p>把心念的清空、无滞、无执，推到彻底极致；</p>
+<p>将止息扰动、不妄造、不攀缘的静定，守得深厚稳固。</p>
+<p>这是修道总入手功夫。</p>
+<p>虚＝清空执念</p>
+<p>静＝停止妄动</p>
+<p>极、笃＝真修、实修、彻底修，不是表面平静。</p>
+<p>万物并作，吾以观复。</p>
+<p>万物一齐蓬勃兴起、纷繁运化、千姿百态；</p>
+<p>我只观察它们共同的规律：所有兴起，终将回返本源。</p>
+<p>普通人观“万物繁华”；</p>
+<p>修道人观“万物循环归根”。</p>
+<p>夫物芸芸，各复归其根。</p>
+<p>万物看似无尽繁多、千变万化，</p>
+<p>但无一例外：所有生发，必回本源。</p>
+<p>繁华是暂时显现，归根是永恒机制。</p>
+<p>归根曰静，是谓复命。</p>
+<p>回归本根的状态，就是彻底止躁、止妄、止扰动；</p>
+<p>这就是回归万物天赋的本然自性、本来节律。</p>
+<p>万物躁动，是离根；</p>
+<p>万物静定，是归命。</p>
+<p>复命曰常，知常曰明。</p>
+<p>能回归本然自性，即是永恒不变的大道法则；</p>
+<p>能照见、觉知这个不变法则，即是本心通透清明。</p>
+<p>常 = 宇宙恒定运行规律</p>
+<p>明 = 见真、见实、见道</p>
+<p>不知常，妄作凶。</p>
+<p>若不知万物恒常规律，</p>
+<p>所有行动、心念、作为，都是无根躁动、妄动，必招致困厄与凶险。</p>
+<p>凶，不是鬼神降灾，</p>
+<p>是违背节律必然自困。</p>
+<p>知常容，容乃公，公乃全，全乃天，天乃道，道乃久，没身不殆。</p>
+<p>知恒常大道者，心无对立、无所排斥、全然容纳；</p>
+<p>无所分别，则无私无偏；</p>
+<p>无偏则周全完备；</p>
+<p>周全则合天然本序；</p>
+<p>合天然即是合道；</p>
+<p>合道则恒久不坏；</p>
+<p>终身无滞、无危、无困、无败。</p>
+<p><strong>三、全章义理终极总结（贯通14–15–16章）</strong></p>
+<p>14章：道体——道无形、无象、不可捕捉，是万物本源</p>
+<p>15章：道人——合道者心境审慎、不盈、不执、随节律而动</p>
+<p>16章：修法——虚极静笃、观复归根、知常合道、终身不危</p>
+<p>本章老子完整逻辑链</p>
+<p>虚极静笃 → 观万物运化 → 见万物归根 → 复命 → 知常 → 心明 → 不妄作 → 包容无私 → 周全合天 → 合道长久</p>
+<p>这是老子最核心、最完整的修道次第，全书最重要的修行总纲。</p>
+<p><strong>四、一句话终极定章</strong></p>
+<p>虚至极、静至笃，观万物生灭往复，知天地恒常本根；</p>
+<p>顺常道而动、无私执而行，方能合道长久、终身不危。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章于「公乃全」从帛书（通行本作「公乃王」），异文与用字详见〔二〕。<br />
+〔二〕内证：参本书第十四章、第十五章、第四章、第六章、第三章、第五章、第九章、第四十章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

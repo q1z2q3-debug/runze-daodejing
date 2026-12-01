@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第十七章｜太上，下知有之</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch16.html" data-next="ch18.html"><h1 id="第十七章太上下知有之">第十七章｜太上，下知有之</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第五章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+太上，下知有之；
+</p>
+<p align="center">
+其次，亲而誉之；其次，畏之；其次，侮之。
+</p>
+<p align="center">
+信不足焉，有不信焉。
+</p>
+<p align="center">
+悠兮其贵言。
+</p>
+<p align="center">
+功成事遂，百姓皆谓：我自然。
+</p>
+<hr />
+<h2 id="本章导读-16">本章导读</h2>
+<p>第十五章讲合道的人是什么样子，第十六章讲怎么修成那个样子。这一章把这两章的东西搬到人我之间：一个虚静、知常、不妄作的人，站在有权力、有位置的地方，会怎么待人。</p>
+<p>老子给了四级台阶，从上往下：知有之、亲誉之、畏之、侮之。</p>
+<p>这四级不是四种管理者，是<strong>同一件事的四次退化</strong>：从「不必被感念」退到「要被感念」，再退到「只能被怕」，最后退到「连怕都不怕了」。</p>
+<p>四级之下还有一句判语，是全章的要害：<strong>信不足焉，有不信焉。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>四级台阶是同一条退化线：不必被感念→要被感念→只能被怕→连怕都不怕。</p>
+<h2 id="本章原文-16">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+太上，下知有之；其次，亲而誉之；其次，畏之；其次，侮之。信不足焉，有不信焉。悠兮其贵言。功成事遂，百姓皆谓：我自然。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「太上」，最上、最高之层，非人格化的上帝。「知」，知晓、察知，不含亲近依附。「誉」，主动称颂。「畏」，忌惮慑服，源于外在威势。「侮」，轻慢、非议而不复认可。「信」，信实、表里如一，不限于人际信义。「悠」，舒缓澹泊，帛书本作「犹」，与第十五章「犹兮」同源。「贵言」，以言为珍重，不轻发号令，即「希言」。「自然」，自，自身；然，如是——依其自性如此，非「自然界」，亦非放任不管。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>太上，下知有之；其次亲而誉之；其次畏之；其次侮之——四级台阶是同一件事的四次退化。</td></tr>
+<tr class="even"><td>用</td><td>信不足焉，有不信焉：不是威严不够，是表里不一先起。</td></tr>
+<tr class="odd"><td>落</td><td>悠兮其贵言；功成事遂，百姓皆谓：我自然。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：最上那一级不必被感念，功成之后百姓只说一句「我自然」。</p>
+<h2 id="核心词">核心词｜8 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>太上</strong></td><td>最上之层</td><td>非人格化的上帝</td></tr>
+<tr class="even"><td><strong>知</strong></td><td>知晓、察知</td><td>下知有之：不含依附</td></tr>
+<tr class="odd"><td><strong>誉</strong></td><td>称颂</td><td>亲而誉之</td></tr>
+<tr class="even"><td><strong>畏</strong></td><td>忌惮慑服</td><td>源于外在威势</td></tr>
+<tr class="odd"><td><strong>侮</strong></td><td>轻慢非议</td><td>不复认可</td></tr>
+<tr class="even"><td><strong>信</strong></td><td>信实、表里如一</td><td>信不足焉</td></tr>
+<tr class="odd"><td><strong>贵言</strong></td><td>以言为珍重，不轻发</td><td>即「希言」</td></tr>
+<tr class="even"><td><strong>自然</strong></td><td>依其自性如此</td><td>非自然界，亦非放任</td></tr>
+</tbody></table></div>
+<h2 id="一总纲四级台阶是离道的四级">一、总纲：四级台阶，是离道的四级</h2>
+<p>先立一张表，四级台阶摆在明处。</p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层级</th>
+<th>民之应</th>
+<th>离道一步</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>太上</td>
+<td>知有之</td>
+<td>不必被感念</td>
+</tr>
+<tr class="even">
+<td>其次</td>
+<td>亲而誉之</td>
+<td>要人感念</td>
+</tr>
+<tr class="odd">
+<td>其次</td>
+<td>畏之</td>
+<td>只求人服</td>
+</tr>
+<tr class="even">
+<td>其次</td>
+<td>侮之</td>
+<td>连服也不得</td>
+</tr>
+</tbody>
+</table></div>
+<p>看这四格，会看出一个规律：<strong>越往下，越需要人的反应来确认自己还在位。</strong></p>
+<p>太上不必确认，因为他本来就没打算被谁记住；亲誉需要感谢，畏需要畏惧，侮是连畏惧都没有了。</p>
+<p>所以这四级不是好坏的打分，是<strong>离道远近的次序</strong>。老子不是在评四种人，是在画一条下滑的坡。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="17" data-stem="ch17-yi-gen-sheng">
+<svg viewBox="0 0 380 672" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="太上，下知有之：四级是同一根绳，从没有，到拉紧，到断" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="672" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 七 章 · 治 道</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根绳</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">四级不是四种人，是同一根绳：从没有，到拉紧，到断。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">越往下，越要用一根外来的绳把位置拴住。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">绳的材质是信；信不足，绳就断在头里。</text>
+<rect x="26" y="146" width="328" height="320" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<text x="40" y="180" font-size="4.9" fill="#8A7C69">太上</text>
+<text x="40" y="194" font-size="4.9" fill="#4A5C55">下知有之</text>
+<line x1="124" y1="198" x2="124" y2="152" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="116" y1="182" x2="132" y2="182" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="252" y1="198" x2="252" y2="182" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M252,182 l-5,-7 M252,182 l5,-7 M252,189 l-4,-6 M252,189 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="272" y1="198" x2="272" y2="182" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M272,182 l-5,-7 M272,182 l5,-7 M272,189 l-4,-6 M272,189 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="292" y1="198" x2="292" y2="182" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M292,182 l-5,-7 M292,182 l5,-7 M292,189 l-4,-6 M292,189 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="112" y1="198" x2="340" y2="198" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="40" y="258" font-size="4.9" fill="#8A7C69">其次</text>
+<text x="40" y="272" font-size="4.9" fill="#8A7C69">亲而誉之</text>
+<line x1="124" y1="276" x2="124" y2="230" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="116" y1="260" x2="132" y2="260" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="252" y1="276" x2="252" y2="260" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M252,260 l-5,-7 M252,260 l5,-7 M252,267 l-4,-6 M252,267 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="272" y1="276" x2="272" y2="260" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M272,260 l-5,-7 M272,260 l5,-7 M272,267 l-4,-6 M272,267 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="292" y1="276" x2="292" y2="260" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M292,260 l-5,-7 M292,260 l5,-7 M292,267 l-4,-6 M292,267 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="112" y1="276" x2="340" y2="276" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="40" y="336" font-size="4.9" fill="#8A7C69">其次</text>
+<text x="40" y="350" font-size="4.9" fill="#8A7C69">畏之</text>
+<line x1="124" y1="354" x2="124" y2="308" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="116" y1="338" x2="132" y2="338" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="252" y1="354" x2="252" y2="338" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M252,338 l-5,-7 M252,338 l5,-7 M252,345 l-4,-6 M252,345 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="272" y1="354" x2="272" y2="338" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M272,338 l-5,-7 M272,338 l5,-7 M272,345 l-4,-6 M272,345 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="292" y1="354" x2="292" y2="338" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M292,338 l-5,-7 M292,338 l5,-7 M292,345 l-4,-6 M292,345 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="112" y1="354" x2="340" y2="354" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="40" y="414" font-size="4.9" fill="#8A7C69">其次</text>
+<text x="40" y="428" font-size="4.9" fill="#A2503B">侮之</text>
+<line x1="124" y1="432" x2="124" y2="386" stroke="#2F2A24" stroke-width="1.8"/>
+<line x1="116" y1="416" x2="132" y2="416" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="252" y1="432" x2="252" y2="416" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M252,416 l-5,-7 M252,416 l5,-7 M252,423 l-4,-6 M252,423 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="272" y1="432" x2="272" y2="416" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M272,416 l-5,-7 M272,416 l5,-7 M272,423 l-4,-6 M272,423 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="292" y1="432" x2="292" y2="416" stroke="#4A5C55" stroke-width="1.0"/>
+<path d="M292,416 l-5,-7 M292,416 l5,-7 M292,423 l-4,-6 M292,423 l4,-6" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="112" y1="432" x2="340" y2="432" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="132" y1="182" x2="250" y2="182" stroke="#E6D8C2" stroke-width="0.8" stroke-dasharray="1 5"/>
+<text x="190" y="170" font-size="4.5" fill="#4A5C55" text-anchor="middle">还没有绳：位置本来就在</text>
+<path d="M132,260 Q190,282 250,260" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="190" y="244" font-size="4.5" fill="#8A7C69" text-anchor="middle">「谢」：一根软绳，要人递一句谢</text>
+<line x1="132" y1="338" x2="250" y2="338" stroke="#2F2A24" stroke-width="2.0"/>
+<text x="190" y="328" font-size="4.5" fill="#8A7C69" text-anchor="middle">「令」：一根绷紧的粗绳，只能靠它拉住</text>
+<path d="M132,416 Q146,424 158,430" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<path d="M224,431 Q238,424 250,416" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<text x="190" y="428" font-size="5.2" fill="#A2503B" text-anchor="middle">断</text>
+<text x="190" y="446" font-size="4.6" fill="#A2503B" text-anchor="middle">信不足焉，有不信焉</text>
+<text x="24" y="486" font-size="4.9" fill="#2F2A24">太上不必被感念：没有绳，位置也稳——所以说「知有之」。</text>
+<text x="24" y="502" font-size="4.9" fill="#2F2A24">亲誉要一句谢，畏要一条令，侮是连令也不管用了：一级比一级更靠外力。</text>
+<text x="24" y="520" font-size="4.9" fill="#4A5C55">不是下面不信，是上面先不足；绳是从头里断的。</text>
+<line x1="24" y1="538" x2="338" y2="538" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="546" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="562" font-size="5.6" fill="#2F2A24" text-anchor="middle">上焉者，人知其有，不知其功；</text>
+<text x="190" y="574" font-size="5.6" fill="#4A5C55" text-anchor="middle">信不足，则令繁；令繁，则愈不信。</text>
+<line x1="20" y1="600" x2="360" y2="600" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="614" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="630" font-size="8.4" fill="#2F2A24">上焉者，人知其有，不知其功；</text>
+<text x="20" y="646" font-size="8.4" fill="#2F2A24">信不足，则令繁；令繁，则愈不信。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「一、总纲：四级台阶，是离道的四级」</i><b>一根绳</b>读图一句：上焉者，人知其有，不知其功；。</figcaption>
+</figure>
+<h2 id="二背景治理的降级">二、背景：治理的降级</h2>
+<p>这一章讲的是治理的降级。</p>
+<p>春秋之世，治民的手段一层层加码：先是德，再是刑，再是盟，最后是税。每加一层，君民之间的距离就远一层。</p>
+<p>鲁国「初税亩」在宣公十五年，按亩收税，废了井田的旧法；郑国铸刑书在昭公六年，晋国铸刑鼎在昭公二十九年——把法条铸在鼎上公之于众。成文法一公布，治理就从「以德化之」变成「以文束之」：百姓知道什么会被罚，于是学会了避。</p>
+<p>盟誓也一样。诸侯屡盟，盟辞越来越长，誓言越来越重，背盟的事越来越多。《左传》里「盟」与「背盟」几乎同时出现。</p>
+<p>「信不足焉，有不信焉」说的正是这件事：不是百姓不信，是上面先不信了；信不够，才有不信。</p>
+<hr />
+<h2 id="三太上下知有之">三、太上，下知有之</h2>
+<p>最高的治境，是体道者辅持万物而不彰显自己：不频施教化、不刻意施恩、不搅动下面固有的节律。</p>
+<p>百姓只知道有这么一个治理者，不受惊扰，顺着自身本然过日子。</p>
+<p>「知」这个字要咬住：<strong>仅仅是知道他在。</strong> 不含亲近，不含感念，不含依附。就像你知道天上有太阳，不必每天谢它一次。</p>
+<p>这一层与全书几处是同一件事：<br />
+第二章「处无为之事，行不言之教」——不靠言语塑造人心。<br />
+第五十一章「生而不有，为而不恃，长而不宰」——成全而不占有。<br />
+第十五章「不欲盈」——不渴求美名，也不渴求被感念。</p>
+<p>三处合起来，就是「下知有之」的底：<strong>不欲盈的人，不需要别人来证明他满。</strong></p>
+<hr />
+<h2 id="四其次亲而誉之">四、其次，亲而誉之</h2>
+<p>道境衰落一层，转而主动施惠、以德教化。百姓受了恩，心生亲近，交口称颂。</p>
+<p>这一层已经落入「有为」：<strong>有施予者，就有受惠者；有恩德，就有感恩与称颂这组相待关系。</strong></p>
+<p>要紧的是这句判断：这份善是后天建立起来的，不是万物本然自化的状态。</p>
+<p>第三十八章说「失道而后德，失德而后仁」，正是这一格的注解。道是无待自化；德与仁，是道失落之后人为补建的秩序。</p>
+<p>老子不是否定仁善，只是点明：<strong>靠仁德博取赞誉，已经是次一等。</strong> 一流的人做了事，人不知道是谁做的；二流的人做了事，人知道该谢谁——差别不在事，在他是否需要那份谢。</p>
+<hr />
+<h2 id="五其次畏之">五、其次，畏之</h2>
+<p>再往下，仁德教化撑不住了，转而靠禁令、刑罚、威势管控。</p>
+<p>民众因惧怕惩戒而顺从：外在秩序还维持着，内心没有归向。</p>
+<p>第七十五章「民之难治，以其上之有为」，第七十四章「民不畏死，奈何以死惧之」，都在说这一格的短处：<strong>靠威慑建立的顺从，根基是脆的。</strong></p>
+<p>第十六章讲「不知常，妄作凶」。以威势压人，正是妄作的一种：它不问对方的节律，只问自己的命令有没有被执行。</p>
+<hr />
+<h2 id="六其次侮之">六、其次，侮之</h2>
+<p>再往下，政令苛繁、机巧百出、内外失信，管控终于失效。百姓不再敬畏，反生轻慢、非议与抵触。上下隔开，秩序从根上散了。</p>
+<p>第六十五章「以智治国，国之贼」，说的就是这一路：靠机巧、权术、伪饰去管人，伪诈互生，信实溃散，最后招来的不是服从，是轻侮。</p>
+<p>注意这一格的位置：<strong>侮不是百姓变坏了，是上面先把自己耗空了。</strong> 轻侮是结果，不是原因。</p>
+<hr />
+<h2 id="七信不足焉有不信焉">七、信不足焉，有不信焉</h2>
+<p>这一句是全章的根，也是四级台阶的总解释。</p>
+<p>一切隔阂、对立、轻侮，源头都在上位者自身信实不足——多伪、多饰、多妄求。<strong>自身不能持守本真，才生出众人的不信。</strong></p>
+<p>第八十一章「信言不美，美言不信」，第二十三章「飘风不终朝，骤雨不终日」，都可以并到这里看：繁复的许诺、华丽的说辞、频繁的造势，都是信不足；躁动的有为，本来就难以持久。</p>
+<p>一句倒过来读更清楚：<strong>不是民不信，是上先不可信。</strong></p>
+<hr />
+<h2 id="八悠兮其贵言">八、悠兮其贵言</h2>
+<p>「悠」，舒缓澹泊，不躁动，不汲汲造事。帛书本作「犹」，与第十五章「犹兮若畏四邻」同源——那里面有戒慎、不妄动的意思。所以「悠」不是慢，是<strong>不急着动</strong>。</p>
+<p>「贵言」，以言为珍重：不轻发号令，不滥施教化。</p>
+<p>这一句与第二十三章「希言自然」、第五十六章「知者不言，言者不知」是同一个意思：<strong>贵言就是希言。</strong></p>
+<p>为什么要紧？因为过多言说与指令，本身就是一种扰动：每说一句，就在别人的节律上按一下。第十六章「致虚极，守静笃」的功夫在这里落地——<strong>内心静定的人，才不会忍不住向外输出意志。</strong></p>
+<p>话多的人，往往是心里没底的人：他要靠不断说话，来确认自己还在场。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="17" data-stem="ch17b-an-yi-xia">
+<svg viewBox="0 0 380 722" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="悠兮其贵言：话不是不能说，是不拿话去按别人的节律" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="722" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 七 章 · 贵 言</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">按一下</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">每说一句，就在别人的节律上按一下。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">言不是不能说：是不拿话去替别人按他的节律。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459" text-anchor="middle">贵言就是希言：不轻发号令，不滥施教化。</text>
+<rect x="26" y="164" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="158" cy="220" rx="70" ry="10" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="88" y="220" width="140" height="50" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M88,220 L88,270 M228,220 L228,270" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="114" y1="270" x2="114" y2="284" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="202" y1="270" x2="202" y2="284" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="158" cy="221" rx="10" ry="3.4" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M134,223 Q158,234 182,223" fill="none" stroke="#4A5C55" stroke-width="0.7" opacity="0.75"/>
+<path d="M118,224 Q158,242 198,224" fill="none" stroke="#4A5C55" stroke-width="0.6" opacity="0.45"/>
+<line x1="160" y1="176" x2="160" y2="192" stroke="#2F2A24" stroke-width="3.0"/>
+<rect x="143" y="188" width="30" height="18" rx="7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="145" y="202" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="152" y="202" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="159" y="202" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="166" y="202" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="135" y="196" width="9" height="5" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="266" y="204" font-size="4.8" fill="#A2503B">说一句</text>
+<text x="266" y="222" font-size="4.5" fill="#6E6459">就按一下</text>
+<text x="266" y="240" font-size="4.5" fill="#6E6459">按得越勤，底下越乱</text>
+<text x="24" y="328" font-size="5.2" fill="#A2503B">一、多言：皮面上一个坑，又一圈漾开的圈</text>
+<rect x="26" y="346" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<ellipse cx="158" cy="402" rx="70" ry="10" fill="#E4D8BF" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="88" y="402" width="140" height="50" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M88,402 L88,452 M228,402 L228,452" fill="none" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="114" y1="452" x2="114" y2="466" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="202" y1="452" x2="202" y2="466" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="160" y1="344" x2="160" y2="360" stroke="#2F2A24" stroke-width="3.0"/>
+<rect x="143" y="356" width="30" height="18" rx="7" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="145" y="370" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="152" y="370" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="159" y="370" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="166" y="370" width="5" height="18" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="135" y="364" width="9" height="5" rx="2.5" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="158" y1="340" x2="158" y2="326" stroke="#4A5C55" stroke-width="0.9" marker-end="url(#arr2)"/>
+<text x="266" y="386" font-size="4.8" fill="#4A5C55">手抬起来</text>
+<text x="266" y="404" font-size="4.5" fill="#6E6459">面自己平</text>
+<text x="266" y="422" font-size="4.5" fill="#6E6459">不是不说，是不必说</text>
+<text x="24" y="510" font-size="5.2" fill="#4A5C55">二、贵言：手不按，面自己平——话留在嘴上，事才落到地上</text>
+<text x="24" y="536" font-size="4.9" fill="#2F2A24">为什么要紧：每一句指令，都是按在别人节律上的一根指头。</text>
+<text x="24" y="552" font-size="4.9" fill="#2F2A24">内心静定的人，才忍得住不往外输出意志；话多的人，往往心里没底。</text>
+<text x="24" y="570" font-size="4.9" fill="#4A5C55">贵言不是闭嘴：是不以言夺人之自性。</text>
+<line x1="24" y1="588" x2="338" y2="588" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="596" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="612" font-size="5.8" fill="#2F2A24" text-anchor="middle">贵言者，非不言，</text>
+<text x="190" y="624" font-size="5.8" fill="#4A5C55" text-anchor="middle">是不以言夺人之自性。</text>
+<line x1="20" y1="650" x2="360" y2="650" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="664" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">贵言者，非不言，是不以言夺人之自性。</text>
+<text x="20" y="696" font-size="8.4" fill="#2F2A24">言不在多：一句按下去，就是一道坑。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、悠兮其贵言」</i><b>按一下</b>读图一句：贵言者，非不言，是不以言夺人之自性。</figcaption>
+</figure>
+<h2 id="九功成事遂百姓皆谓我自然">九、功成事遂，百姓皆谓：我自然</h2>
+<p>诸事因缘成熟，目标自成。整个过程里没有强为的干预，也没有被彰显的功业。</p>
+<p>百姓并不觉得这是外力塑造、他人赐予，只说：这本来就是我们自己这样的。</p>
+<p>「自然」这两个字必须解准：<strong>自，自身；然，如是。</strong> 依其自性如此。不是「自然界」，也不是「放任不管」。</p>
+<p>第二十五章「道法自然」，第六十四章「辅万物之自然而不敢为」，都指着这一层。</p>
+<p>「不敢为」不是不作为，是<strong>不敢拿一己的主观意志，去替代万物本有的节律。</strong> 「辅」是护持、顺助，不是主宰、改造。</p>
+<p>这一句是全章的落点，也是本书「租客」那一层意思在治理上的正面写法：<strong>你可以养护、可以顺助，但不能替它做主。</strong> 做主做到极处，就是把它改成你的样子；改成你的样子，它就不再自己长了。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="17" data-stem="ch17c-gong-cheng">
+<svg viewBox="0 0 380 750" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="功成事遂，百姓皆谓我自然" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="750" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 十 七 章 · 功 成</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">功成之后</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">功成事遂，百姓皆谓我自然。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">最难的不是把事做成，是做成之后站在哪儿。</text>
+<text x="190" y="127" font-size="4.8" fill="#6E6459">站在中间，事就成了他的；退到边上，事才是大家的。</text>
+<text x="24" y="152" font-size="5.2" fill="#A2503B">一、站在中间：旗子一举，功都算在他头上</text>
+<rect x="26" y="164" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="26" y="260" width="328" height="58" fill="#EFE9DA" stroke="none"/>
+<line x1="26" y1="260" x2="354" y2="260" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="52" y1="260" x2="52" y2="244" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M52,246 l-5,-6 M52,246 l5,-6 M52,252 l-5,-5 M52,252 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="96" y1="260" x2="96" y2="244" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M96,246 l-5,-6 M96,246 l5,-6 M96,252 l-5,-5 M96,252 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="140" y1="260" x2="140" y2="244" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M140,246 l-5,-6 M140,246 l5,-6 M140,252 l-5,-5 M140,252 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="184" y1="260" x2="184" y2="244" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M184,246 l-5,-6 M184,246 l5,-6 M184,252 l-5,-5 M184,252 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="228" y1="260" x2="228" y2="244" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M228,246 l-5,-6 M228,246 l5,-6 M228,252 l-5,-5 M228,252 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="272" y1="260" x2="272" y2="244" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M272,246 l-5,-6 M272,246 l5,-6 M272,252 l-5,-5 M272,252 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="316" y1="260" x2="316" y2="244" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M316,246 l-5,-6 M316,246 l5,-6 M316,252 l-5,-5 M316,252 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<circle cx="190" cy="204" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="190" y1="210" x2="190" y2="238" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="190" y1="238" x2="183" y2="250" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="190" y1="238" x2="197" y2="250" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="194" y1="218" x2="216" y2="198" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M216,198 l12,4 l-12,10 z" fill="#A2503B" stroke="#2F2A24" stroke-width="0.6"/>
+<text x="190" y="310" font-size="4.2" fill="#A2503B" text-anchor="middle">众人围着他：这是他做成的</text>
+<text x="24" y="356" font-size="5.2" fill="#4A5C55">二、退到边上：事还是成了，只是没人记得谁做的</text>
+<rect x="26" y="368" width="328" height="176" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="26" y="464" width="328" height="76" fill="#EFE9DA" stroke="none"/>
+<line x1="26" y1="464" x2="354" y2="464" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="52" y1="464" x2="52" y2="438" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M52,440 l-5,-6 M52,440 l5,-6 M52,446 l-5,-5 M52,446 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="96" y1="464" x2="96" y2="438" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M96,440 l-5,-6 M96,440 l5,-6 M96,446 l-5,-5 M96,446 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="140" y1="464" x2="140" y2="438" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M140,440 l-5,-6 M140,440 l5,-6 M140,446 l-5,-5 M140,446 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="184" y1="464" x2="184" y2="438" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M184,440 l-5,-6 M184,440 l5,-6 M184,446 l-5,-5 M184,446 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="228" y1="464" x2="228" y2="438" stroke="#4A5C55" stroke-width="0.9"/>
+<path d="M228,440 l-5,-6 M228,440 l5,-6 M228,446 l-5,-5 M228,446 l5,-5" fill="none" stroke="#4A5C55" stroke-width="0.7"/>
+<line x1="316" y1="464" x2="316" y2="416" stroke="#2F2A24" stroke-width="1.6"/>
+<ellipse cx="310" cy="410" rx="13" ry="8" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.8"/>
+<ellipse cx="324" cy="416" rx="11" ry="7" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.8"/>
+<ellipse cx="318" cy="402" rx="10" ry="6.5" fill="#E9F0E6" stroke="#4A5C55" stroke-width="0.8"/>
+<circle cx="288" cy="420" r="6" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="288" y1="426" x2="288" y2="454" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="288" y1="454" x2="281" y2="466" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="288" y1="454" x2="295" y2="466" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="118" cy="430" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="118" y1="434" x2="118" y2="454" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="118" y1="454" x2="114" y2="464" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="118" y1="454" x2="122" y2="464" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="166" cy="430" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="166" y1="434" x2="166" y2="454" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="166" y1="454" x2="162" y2="464" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="166" y1="454" x2="170" y2="464" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="214" cy="430" r="4.2" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="214" y1="434" x2="214" y2="454" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="214" y1="454" x2="210" y2="464" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="214" y1="454" x2="218" y2="464" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="118" y="418" font-size="4.5" fill="#4A5C55">我自然</text>
+<text x="166" y="492" font-size="4.2" fill="#6E6459">没人记得谁做成的，事却成了</text>
+<text x="190" y="528" font-size="4.5" fill="#4A5C55" text-anchor="middle">功成事遂，百姓皆谓我自然</text>
+<text x="24" y="564" font-size="4.9" fill="#2F2A24">举旗的人，把众人的力气记成自己的功劳；退到树下的人，把功劳还给做事的人。</text>
+<text x="24" y="580" font-size="4.9" fill="#2F2A24">「我自然」不是百姓不知情，是他们不必知道——这正是太上该有的样子。</text>
+<text x="24" y="598" font-size="4.9" fill="#4A5C55">功成之后最难的一步：从中间退到边上，让事自己站着。</text>
+<line x1="24" y1="616" x2="338" y2="616" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="624" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="640" font-size="6.0" fill="#2F2A24" text-anchor="middle">功成事遂，</text>
+<text x="190" y="652" font-size="6.0" fill="#4A5C55" text-anchor="middle">百姓皆谓我自然。</text>
+<line x1="20" y1="678" x2="360" y2="678" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="692" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="708" font-size="8.4" fill="#2F2A24">功成事遂，百姓皆谓我自然。</text>
+<text x="20" y="724" font-size="8.4" fill="#2F2A24">从中间退到边上，让事自己站着。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「九、功成事遂，百姓皆谓：我自然」</i><b>功成之后</b>读图一句：功成事遂，百姓皆谓我自然。</figcaption>
+</figure>
+<h2 id="十与全书贯通内外一套">十、与全书贯通：内外一套</h2>
+<p>第十四章：道体——无形无象，不可捕捉。<br />
+第十五章：体道之人的心境——审慎、不为主、不欲盈，静而能清、安而能生。<br />
+第十六章：修持法门——致虚守静，观复归根，知常、不妄作。<br />
+第十七章：向外的推扩——把虚静、知常、不妄作、不欲盈，落到与人、与事、与场域相处上。</p>
+<p>一套理路，内外双用：</p>
+<p><strong>向内修身</strong>：止妄、归根、知常。<br />
+<strong>向外应世</strong>：希言、无扰、辅其自然。</p>
+<p>两句是一句：<strong>心里不妄作，外面才不妄为。</strong> 外面忍不住动手的人，多半是里面先慌了。</p>
+<hr />
+<h2 id="十一儒道校准">十一、儒道校准</h2>
+<p><strong>一、儒家「为政以德，譬如北辰」。</strong> 以德化民，民自归之；德是最省力、最根本的治理。这一层，老子同意。</p>
+<p><strong>二、老子把「德治」再往前推一步：最好的治理，百姓不觉得被治理。</strong> 太上，下知有之——只知道有这么个人，不觉得他在管我。「功成事遂，百姓皆谓：我自然」。</p>
+<p><strong>三、「亲而誉之」已经退了一层。</strong> 百姓爱你、称你，说明你已经在他们心里占了一个位置；占了位置，就要维护位置；要维护，就要做事给人看。德治走到极处，也会生出表演。</p>
+<p>一句收束：<strong>儒家把德治做到最好，老子问：最好之后，还能不能做到让人忘了你在治？</strong></p>
+<hr />
+<h2 id="十二避坑要点">十二、避坑要点</h2>
+<ol type="1">
+<li><strong>太上＝放任躺平。</strong> 「下知有之」不是什么都不做，是为而不恃、长而不宰：默默护持，不彰显、不主宰。这与「辅万物之自然」完全是同一件事。</li>
+<li><strong>亲而誉之＝恶。</strong> 四级是离道远近的次序，不是善恶打分。仁德有用，但它是次生的、有待的，不如自化之本。</li>
+<li><strong>自然＝放任自流。</strong> 自然是万物自性本然；辅自然，是顺其节律、不横加干涉，不是放任乱象。</li>
+<li><strong>贵言＝闭口不言。</strong> 是不妄言、不滥发指令，不用言语强行牵引与教化，不是把嘴封上。</li>
+<li><strong>把四级读成对别人的评分。</strong> 这四级是照自己的：你今天在靠什么让人配合？靠他信你，靠他谢你，靠他怕你——三样都不是坏事，但三样都在往下走。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+最上一级不必被感念，功成之后百姓只说一句「我自然」。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+信不足，才有不信；四级台阶是同一条退化线。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+亲誉已是第二级：要被感念，就种下了怕。</p>
+</blockquote>
+<h2 id="十三本章结语-1">十三、本章结语</h2>
+<p>这一章写的是治理，说的是分寸。</p>
+<p>由道而德、由无扰而施仁、由威服而至失信轻侮，是一条逐层背离本常的下滑之路。体道者澹泊贵言，不起主宰之念，不贪美名与功业；事成之后，万物各归其自性。</p>
+<p>这既是治世的最高准则，也是一个人待人接物的标尺：<strong>知常则不妄作，不妄作则不拿自我意志去改造外面的一切。</strong></p>
+<p>一句收束：知常则不扰，不扰则万物自化；功成不居，是玄德，亦是自然。</p>
+<hr />
+<h2 id="本章金句-16">本章金句</h2>
+<blockquote>
+<p>上焉者，人知其有，不知其功；</p>
+<p>下焉者，人畏其威，不畏其心。</p>
+<p>信不足，则令繁；令繁，则愈不信。</p>
+<p>贵言者，非不言，是不以言夺人之自性。</p>
+<p>功成事遂，百姓曰「我自然」——此谓善治。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>最上一级，不必被感念。</td></tr>
+<tr class="even"><td>行</td><td>今天做完事，不留名字。</td></tr>
+<tr class="odd"><td>归</td><td>百姓只说一句「我自然」。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-16">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第十七章｜融合版深度定本</p>
+<p>（先秦古义考据 + 经文逐句释读 + 全书义理互证 + 义理闭环，纯义理，剥离附加譬喻）</p>
+<p>通行原文：</p>
+<p>太上，下知有之；其次，亲而誉之；其次，畏之；其次，侮之。</p>
+<p>信不足焉，有不信焉。</p>
+<p>悠兮其贵言。功成事遂，百姓皆谓：我自然。</p>
+<p><strong>一、关键字古义总纲（春秋晚期语境，区分后世衍生义）</strong></p>
+<ol type="1">
+<li><p>太上：最高的层级，指合道而行的治理境界，不是人格化的上帝。</p></li>
+<li><p>知：知晓、察知，仅仅知道其存在，不含亲近、感念、依附之义。</p></li>
+<li><p>次：等次、层级，是道境逐层衰减的序列，不是简单好坏评判。</p></li>
+<li><p>誉：主动称颂、赞美，建立恩德与感念的对应关系。</p></li>
+<li><p>畏：忌惮、慑服，源于外在威势约束，非内心认同。</p></li>
+<li><p>侮：轻慢、讥诽、不认可，秩序根基崩坏后的疏离对立。</p></li>
+<li><p>信：信实、表里如一，政令与本心不伪不欺，不限于人际信义。</p></li>
+<li><p>悠：舒缓澹泊，不躁动、不汲汲造事，帛书本作“犹”，与十五章“犹兮”同源，内含戒慎不妄动之意。</p></li>
+<li><p>贵言：以言为珍重，不轻发号令、不滥施教化，对应“希言”。</p></li>
+<li><p>遂：自成、顺遂，因缘自然达成，非人力强行促成。</p></li>
+<li><p>自然：核心术语。自，自身；然，如是。义为依其本自性如此，不等于自然界，也不等于放任不管。</p></li>
+</ol>
+<p><strong>二、逐句深度释读，同步勾连全书脉络</strong></p>
+<p>太上，下知有之；</p>
+<p>最高的治境，体道者辅持万物而不彰显自我，不频施教化、不刻意施恩、不搅动百姓固有的节律。百姓仅仅知晓有这样一个治理者存在，不受外力惊扰，顺着自身本然生活。</p>
+<p>互证根基：二章“处无为之事，行不言之教”、五十一章“生而不有，为而不恃，长而不宰，是谓玄德”、十五章“保此道者，不欲盈”。</p>
+<p>不欲盈，就是不渴求美名、不渴求被人感念；不言之教，就是不依靠言语教化塑造人心；玄德的内核，即是成全而不主宰。</p>
+<p>其次，亲而誉之；</p>
+<p>道境衰减之后，转而主动施行惠泽、以德教化。百姓得到恩惠，心生亲近、交口称赞。</p>
+<p>这一层已经落入有为：有施予者，就有受惠者；有恩德，就有感恩与称颂的相待关系。这份善是后天建立起来的，不是万物本然自化的状态。</p>
+<p>互证根基：三十八章“失道而后德，失德而后仁”。道是无待自化；德、仁，是道失落之后，人为补建的秩序。老子并非否定仁善，只是点明：依靠仁德博取赞誉，已经是次一等的境界。</p>
+<p>其次，畏之；</p>
+<p>再往下，仁德教化难以为继，转而依靠禁令、刑罚、威势管控。民众因为惧怕惩戒而顺从，外在秩序尚能维持，内心没有归向。</p>
+<p>互证根基：七十五章“民之难治，以其上之有为，是以难治”、七十四章“民不畏死，奈何以死惧之”。依靠威慑建立的顺从，根基脆弱，属于以强力妄作，背离“知常不妄作”的准则（十六章）。</p>
+<p>其次，侮之。</p>
+<p>政令苛繁、机巧百出、内外失信，管控失效。百姓不再敬畏，反而生出轻慢、非议与抵触。上下隔阂，秩序从根基上瓦解。</p>
+<p>互证根基：六十五章“以智治国，国之贼”。依赖机巧、权术、伪饰去管控，伪诈互生，信实溃散，最终招来轻侮。</p>
+<p>信不足焉，有不信焉。</p>
+<p>一切隔阂、对立、轻侮的源头，在于上位者自身信实不足，多伪、多饰、多妄求。自身不能持守本真，才会生出大众的不信任。</p>
+<p>互证根基：八十一章“信言不美，美言不信”、二十三章“飘风不终朝，骤雨不终日”。繁复的许诺、华丽的说辞、频繁的造势，都是信不足；躁动的有为，本就难以持久。</p>
+<p>悠兮其贵言。</p>
+<p>体道之人，心性舒缓安定，戒慎不妄动，珍重言语，不轻易发号施令、不频频训导干预。</p>
+<p>互证根基：二十三章“希言自然”、五十六章“知者不言，言者不知”。贵言即是希言。真正通达常道者，明白过多言说、指令，本身就是扰动自性。这承接十六章“致虚极，守静笃”的修心功夫：内心静定，才不会忍不住向外输出意志、改造他者。</p>
+<p>功成事遂，百姓皆谓：我自然。</p>
+<p>诸事因缘成熟，目标自成。整个过程之中，没有强为的干预、彰显的功业，百姓并不觉得是外力塑造、他人赐予，只说这一切本来就是我们自己如此。</p>
+<p>互证根基：二十五章“道法自然”、六十四章“辅万物之自然而不敢为”。这一句是本章落脚点，也是老子身国同构的枢纽。“不敢为”不是不作为，是不敢以一己主观意志替代万物本有的节律；所谓辅，是护持、顺助，而非主宰、改造。</p>
+<p><strong>三、贯通前面十四、十五、十六章，搭建完整次第链条</strong></p>
+<ul>
+<li><p>第十四章：道之体。道无形无象，不可捕捉、不可定义，是一切存在的本源。</p></li>
+<li><p>第十五章：体道之人的心境。审慎戒惕、消融我执、虚旷含藏、不欲盈，静而能清，安而能生。</p></li>
+<li><p>第十六章：修持法门。致虚守静，观复归根，知常、不妄作，是向内修身的根本。</p></li>
+<li><p>第十七章：向外的推扩。把虚静、知常、不妄作、不欲盈的内在功夫，落实到与人、与天下相处的治理层面。</p></li>
+</ul>
+<p>一套理路，内外双用：</p>
+<p>向内修身：止妄、归根、知常；</p>
+<p>向外应世：希言、无扰、辅其自然。</p>
+<p><strong>四、关键义理勘正（规避历代常见误读）</strong></p>
+<ol type="1">
+<li><p>太上不是放任躺平。“下知有之”不是什么都不做，是为而不恃、长而不宰，默默护持而不彰显、不主宰，和“辅万物之自然”完全统一。</p></li>
+<li><p>“亲而誉之”不是恶。老子的层级，是离道远近的次序，不是善恶好坏打分。仁德有其作用，但它是次生的、有待的，不如自化本源。</p></li>
+<li><p>自然绝非放任自流。自然是万物自性本然，辅自然，是顺其节律，不横加干涉，不等于放任乱象。</p></li>
+<li><p>贵言不是闭口不言。是不妄言、不滥发指令，不用言语强行牵引、教化、控制他人。</p></li>
+</ol>
+<p><strong>五、本章总旨结语</strong></p>
+<p>由道而德、由无扰而施仁、由威服而至失信轻侮，是一条逐层背离本常的下滑之路。</p>
+<p>体道者澹泊贵言，不起主宰之念，不贪求美名与功业；事成之后，万物自归于自性本然。</p>
+<p>这既是治国的最高准则，也同时是每一个人待人接物、安顿自心的标尺：知常不妄作，不拿自我意志去改造外在一切。</p>
+<p>一句话收束：知常则不扰，不扰则万物自化；功成不居，是玄德，亦是自然。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》（见第八节）。<br />
+〔三〕内证：参本书第十五章、第十六章、第二章、第五十一章、第三十八章、第七十五章、第七十四章、第六十五章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

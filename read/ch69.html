@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十九章｜为客</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch68.html" data-next="ch70.html"><h1 id="第六十九章为客">第六十九章｜为客</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第二十章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+用兵有言：
+</p>
+<p align="center">
+「吾不敢为主，而为客；
+</p>
+<p align="center">
+不敢进寸，而退尺。」
+</p>
+<p align="center">
+是谓行无行；攘无臂；扔无敌；执无兵。
+</p>
+<p align="center">
+祸莫大于轻敌，轻敌几丧吾宝。
+</p>
+<p align="center">
+故抗兵相若，哀者胜矣。
+</p>
+<hr />
+<h2 id="本章导读-68">本章导读</h2>
+<p>「哀者胜矣」四个字，后世凝成了一个成语：哀兵必胜。</p>
+<p><strong>而《说文》给「哀」的训，是两个字：</strong></p>
+<p><strong>「哀，闵也。」</strong></p>
+<p><strong>闵，是悯。</strong></p>
+<p><strong>而「闵」这个字，《说文》又解：「闵，吊者在门也。」</strong></p>
+<p><strong>吊丧的人站在门口。</strong></p>
+<p><strong>所以「哀」不是「我很伤心」，是「我看见有人死了，我站在他家门口」。</strong></p>
+<p><strong>「哀者胜矣」——不是「悲愤的一方胜」，是「还肯站在死者门口的那一方胜」。</strong></p>
+<p><strong>「哀兵必胜」这个成语，把老子说反了。</strong></p>
+<p><strong>它被用成了「受压迫的一方必能翻盘」的士气论。</strong></p>
+<p><strong>而士气论的做法，是「激怒士兵」——项羽破釜沉舟、韩信「陷之死地然后生」，那都是「怒」的运用。</strong></p>
+<p><strong>上一章刚说过：「善战者，不怒。」</strong></p>
+<p><strong>这一章的「哀」，正是「不怒」的另一面。</strong></p>
+<p>第二个字，是「客」。</p>
+<p><strong>《说文》「客，寄也。」</strong></p>
+<p><strong>寄，是寄居。</strong></p>
+<p><strong>用兵上，「为主」是「主人」——主人定时间、定地点；「为客」是「客人」——客人只能跟着走。</strong></p>
+<p><strong>所以「不敢为主而为客」，让出去的不是胜负，是「定时间、定地点」的那把椅子。</strong></p>
+<p>第三个字，是「扔」。</p>
+<p><strong>今人说「扔」，是「扔东西」。</strong></p>
+<p><strong>但先秦的「扔」，不扔东西。《说文》「扔，因也」——因，是就、是迎。</strong></p>
+<p><strong>「扔无敌」——迎上去，没有敌人可迎。</strong></p>
+<p>一句分辨：哀是站在死者门口，不是憋着一口气；客是寄居，不是客气；扔是迎上去，不是抛出去。</p>
+<hr />
+<h2 id="本章章指-26">本章章指</h2>
+<p>古来用兵的人有这样的说法：「我不敢主动挑起战端做进攻的主方，而只做不得已应战的客方；不敢主动向前推进一寸去抢占土地，宁可向后退让一尺。」这就是：虽有行阵，而不起对阵之心；虽有奋攘之力，而不扬臂示威；虽可抗衡，而心中不执有一个必须击败的敌人；手中持有兵器，却不依仗兵器逞威。祸患没有比轻敌更大的了，一旦心生轻敌，几乎就要丧失我持守的三宝。所以当两军兵力相当、势均对抗的时候，心怀哀悯、护惜生灵的一方，能够获得胜利。</p>
+<hr />
+<h2 id="本章原文-68">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+用兵有言：「吾不敢为主，而为客；不敢进寸，而退尺。」是谓行无行；攘无臂；扔无敌；执无兵。祸莫大于轻敌，轻敌几丧吾宝。故抗兵相若，哀者胜矣。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「用兵有言曰：吾不敢為主而為客，不敢進寸而退尺。是謂行無行，攘無臂，執無兵，扔無敵。禍莫大於輕敵，輕敵幾喪吾寶。故抗兵相若，而哀者勝矣。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书四句的次序是「行无行、攘无臂、执无兵、扔无敌」，通行本把「执无兵」与「扔无敌」对调。王弼本、河上公本皆作「扔无敌，执无兵」。两存，次序不同不影响义：「执」讲手，「扔」讲向外的动作，帛书把手放在前，通行本把向外的动作放在前。帛书多「曰」「而」二字，句气更缓。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>用兵有言：吾不敢为主而为客，不敢进寸而退尺。</td></tr>
+<tr class="even"><td>用</td><td>「客」，《说文》「寄也」——让出去的，是定时间、定地点的那把椅子。</td></tr>
+<tr class="odd"><td>落</td><td>扔无敌，执无兵；祸莫大于轻敌；故抗兵相若，哀者胜矣。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：哀是站在死者门口，不是憋着一口气。</p>
+<h2 id="一位置上一章讲不做什么本章讲站在哪一边">一、位置：上一章讲不做什么，本章讲站在哪一边</h2>
+<p>第六十八章是四条「不」——不武、不怒、不与、为之下。</p>
+<p><strong>本章接着给一个「是」：站在哪一边。</strong></p>
+<p><strong>「不敢为主，而为客。」</strong></p>
+<p><strong>这不是一句态度话，是一个位置的选择。</strong></p>
+<p><strong>主与客，差别极具体：</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>主</th>
+<th>客</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>时间</td>
+<td>我定</td>
+<td>他定</td>
+</tr>
+<tr class="even">
+<td>地点</td>
+<td>我选</td>
+<td>他选</td>
+</tr>
+<tr class="odd">
+<td>开头</td>
+<td>我开</td>
+<td>他开</td>
+</tr>
+<tr class="even">
+<td>结束</td>
+<td>我说停</td>
+<td>我说不了停</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「主人」的全部好处，就是这张表左边那四格。</strong></p>
+<p><strong>而老子把这四格全让出去。</strong></p>
+<p><strong>为什么让？下一句给了答案：「不敢进寸，而退尺。」</strong></p>
+<p><strong>一寸一寸地争，是「主」的打法；一尺一尺地让，是「客」的打法。</strong></p>
+<p><strong>让出去的不是地，是「谁先动」这个权力。</strong></p>
+<p>一句分辨：主是定时间定地点的那个人，客是跟着走的那个人；老子让的是那把椅子，不是那块地。</p>
+<hr />
+<h2 id="二本章依托的社会背景一次远征一双抬高的脚一堵墙">二、本章依托的社会背景：一次远征、一双抬高的脚、一堵墙</h2>
+<p><strong>先说「为主」的下场。</strong></p>
+<p><strong>《左传·僖公三十二年》，秦穆公要越境袭郑。</strong></p>
+<p><strong>老臣蹇叔拦他，说的话里有一句极准：</strong></p>
+<p><strong>「师劳力竭，远主备之，无乃不可乎？」</strong></p>
+<p><strong>——军队走累了，力气用尽了，而远方的「主人」早有准备，这恐怕不行吧？</strong></p>
+<p><strong>「远主备之」四个字，把主客关系点透了：你越境去打，你就是客，人家才是主。</strong></p>
+<p><strong>秦穆公不听。第二年，秦军在殽山全军覆没，三个主将被俘。</strong></p>
+<p><strong>《左传》写这一战，先写蹇叔哭师：「吾见师之出而不见其入也。」</strong></p>
+<p><strong>这是春秋最著名的一次「为主」而亡。</strong></p>
+<p><strong>再说「轻敌」的样子。</strong></p>
+<p><strong>《左传·桓公十一年》，楚国的莫敖屈瑕要去打罗国。</strong></p>
+<p><strong>大夫斗伯比送他出门，回来对车夫说了一句话：</strong></p>
+<p><strong>「莫敖必败。举趾高，心不固矣。」</strong></p>
+<p><strong>——他走路脚抬得太高，心就不稳了。</strong></p>
+<p><strong>「举趾高」三个字，是中国最早的一条「看走路就知道要败」的记录。</strong></p>
+<p><strong>轻敌不是心里的一个念头，它先长在脚上。</strong></p>
+<p><strong>屈瑕果然大败，自缢于荒谷。</strong></p>
+<p><strong>最后说「哀」。</strong></p>
+<p><strong>《左传·定公四年》，吴军破郢，楚国几乎亡国。</strong></p>
+<p><strong>申包胥跑到秦国求救。秦哀公不肯出兵。</strong></p>
+<p><strong>申包胥就站在秦国朝廷的墙边哭。</strong></p>
+<p><strong>「立依于庭墙而哭，日夜不绝声，勺饮不入口七日。」</strong></p>
+<p><strong>——靠着墙哭，日夜不停，七天没喝一口水。</strong></p>
+<p><strong>秦哀公听见了，说：「楚虽无道，有臣若是，可无存乎？」</strong></p>
+<p><strong>出兵了。</strong></p>
+<p><strong>申包胥这一哭，不是为了打赢，是为了「存亡」。</strong></p>
+<p><strong>他不是憋着一口气，他是站在一个正在死的国家的门口。</strong></p>
+<p><strong>这就是「哀」。</strong></p>
+<p>一句分辨：脚抬得高，心就不稳；靠墙哭七天的人，不是憋气，是不忍。</p>
+<hr />
+<h2 id="三核心词专释九组一张表-16">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table class="wide">
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主</td>
+<td>灯中火主</td>
+<td>定时间定地点的人</td>
+<td>主动发起者</td>
+</tr>
+<tr class="even">
+<td>客</td>
+<td>《说文》「寄也」从宀从各</td>
+<td>寄居在别人家里</td>
+<td>客场、跟着走</td>
+</tr>
+<tr class="odd">
+<td>行</td>
+<td>十字路口</td>
+<td>行伍、列阵</td>
+<td>阵是排的，不是执的</td>
+</tr>
+<tr class="even">
+<td>攘</td>
+<td>推攘、扬臂</td>
+<td>捋袖举臂</td>
+<td>示威的动作</td>
+</tr>
+<tr class="odd">
+<td>扔</td>
+<td>《说文》「因也」</td>
+<td>就、迎上去</td>
+<td>不是抛掷</td>
+</tr>
+<tr class="even">
+<td>执</td>
+<td>拘捕、握持</td>
+<td>抓住不放</td>
+<td>手攥得太紧</td>
+</tr>
+<tr class="odd">
+<td>轻</td>
+<td>从车巠声，轻便</td>
+<td>看轻、不当回事</td>
+<td>先长在脚上</td>
+</tr>
+<tr class="even">
+<td>抗</td>
+<td>《说文》「扞也」</td>
+<td>举得一样高相抵</td>
+<td>势均力敌</td>
+</tr>
+<tr class="odd">
+<td>哀</td>
+<td>《说文》「闵也」</td>
+<td>吊者站在门口</td>
+<td>不忍，不是悲愤</td>
+</tr>
+</tbody>
+</table></div>
+<p>九字里，「哀」「客」「扔」三个要单独展开。</p>
+<hr />
+<h2 id="四主与客谁定时间谁就是主人">四、主与客：谁定时间，谁就是主人</h2>
+<p>「主」，甲骨文是「灯中火主」——一盏灯里那一星火。</p>
+<p><strong>灯是容器，火是主。所以「主」的本义是「那一处最要紧的、别人围着它转的东西」。</strong></p>
+<p><strong>「客」，《说文》「寄也。从宀从各。」</strong></p>
+<p><strong>寄，是寄居——住在别人家里。</strong></p>
+<p><strong>所以主客这对词，不是「主人／客人」的礼节关系，是「谁的地盘」的关系。</strong></p>
+<p><strong>在兵事上，这一层落得极实：</strong></p>
+<p><strong>主人定时间——他可以说「明天早上打」；</strong><br />
+<strong>主人定地点——他可以说「就在这儿打」；</strong><br />
+<strong>主人开头——他先动手；</strong><br />
+<strong>主人收尾——他可以选择什么时候停。</strong></p>
+<p><strong>客人只能接。</strong></p>
+<p><strong>而老子说：我不接这个「主人」的位置。</strong></p>
+<p><strong>不是打不过，是不肯坐那把椅子。</strong></p>
+<p><strong>因为一坐上那把椅子，全部的动作都变成「我开始的」——</strong></p>
+<p><strong>这场仗是我的，这些死人是我的。</strong></p>
+<p><strong>这才是「不敢为主」的真正分量：不是不敢打，是不敢让这场仗归自己所有。</strong></p>
+<p>一句分辨：主人定时间地点，客人只能接；坐上那把椅子，死人就都算你的。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="69" data-stem="ch69a-yi-zhan-deng">
+<svg viewBox="0 0 380 714" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主是灯里那一星火，众物绕着它转；客是寄居，时辰在人" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="714" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 九 章 · 主</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一盏灯</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">吾不敢为主，而为客。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「客」，《说文》「寄也」，从宀从各——寄居在别人家里。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">为主：时辰、地点、开头、收场都归我；为客：这四样全归他。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、为主：灯在当中，众物绕着它转</text>
+<rect x="26" y="160" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M180,212 L200,212 L196,204 L184,204 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="190" cy="217" r="4.4" fill="#A2503B" stroke="none"/>
+<circle cx="190" cy="217" r="8" fill="none" stroke="#A2503B" stroke-width="0.6" opacity="0.5"/>
+<text x="190" y="234" font-size="6.0" fill="#A2503B" text-anchor="middle">主</text>
+<rect x="181" y="172" width="18" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="190" y="183" font-size="4.2" fill="#6E6459" text-anchor="middle">物</text>
+<circle cx="246" cy="220" r="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="246" y="223" font-size="4.2" fill="#6E6459" text-anchor="middle">物</text>
+<rect x="181" y="252" width="18" height="16" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="190" y="263" font-size="4.2" fill="#6E6459" text-anchor="middle">物</text>
+<circle cx="134" cy="220" r="9" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<text x="134" y="223" font-size="4.2" fill="#6E6459" text-anchor="middle">物</text>
+<circle cx="190" cy="220" r="54" fill="none" stroke="#4A5C55" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.8"/>
+<line x1="232" y1="250" x2="238" y2="240" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<line x1="148" y1="190" x2="142" y2="200" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="190" y="316" font-size="4.6" fill="#A2503B" text-anchor="middle">一切从它这儿起：定时间、定地点的人，就是主人</text>
+<text x="24" y="350" font-size="4.8" fill="#4A5C55">二、为客：宿在人家的屋里，时辰在他</text>
+<rect x="26" y="362" width="328" height="130" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M70,418 L170,382 L270,418 L270,478 L70,478 Z" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="270" y1="478" x2="270" y2="434" stroke="#2F2A24" stroke-width="2.2" opacity="0.55"/>
+<path d="M70,418 L170,382 L270,418" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M138,428 L156,428 L152,420 L142,420 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="147" cy="424" r="3.6" fill="#A2503B" stroke="none"/>
+<text x="147" y="446" font-size="4.2" fill="#6E6459" text-anchor="middle">主人家的灯</text>
+<circle cx="243" cy="422" r="5.2" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="238" y="428" width="10" height="22" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="241" y1="450" x2="239" y2="478" stroke="#2F2A24" stroke-width="1"/>
+<line x1="246" y1="450" x2="247" y2="478" stroke="#2F2A24" stroke-width="1"/>
+<rect x="252" y="460" width="13" height="11" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0" stroke-dasharray="2 2"/>
+<text x="222" y="420" font-size="4.6" fill="#4A5C55" text-anchor="middle">客</text>
+<text x="190" y="508" font-size="4.6" fill="#4A5C55" text-anchor="middle">寄居：屋是他的，灯是他的，什么时候走也是他定</text>
+<text x="24" y="526" font-size="4.8" fill="#2F2A24">主是灯里那一星火，别的东西围着它转：当主人，就是让所有事从你这儿起。</text>
+<text x="24" y="542" font-size="4.8" fill="#2F2A24">让出去的不是那块地，是「谁先动」这个权力。</text>
+<text x="24" y="560" font-size="5.0" fill="#4A5C55">不敢为主者，非不能战，乃不敢使此战归我所有。</text>
+<line x1="24" y1="576" x2="338" y2="576" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="584" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="599" font-size="5.2" fill="#2F2A24" text-anchor="middle">主者，灯中一火，众物绕之；</text>
+<text x="190" y="612" font-size="4.9" fill="#4A5C55" text-anchor="middle">客者，寄也，宿于人家之屋。</text>
+<line x1="20" y1="638" x2="360" y2="638" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="652" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="668" font-size="8.4" fill="#2F2A24">主者，灯中一火，众物绕之；客者，寄也，宿于人家之屋。</text>
+<text x="20" y="684" font-size="8.4" fill="#2F2A24">不敢为主者，非不能战，乃不敢使此战归我所有。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「四、主与客：谁定时间，谁就是主人」</i><b>一盏灯</b>读图一句：主者，灯中一火，众物绕之；客者，寄也，宿于人家之屋。</figcaption>
+</figure>
+<h2 id="五进寸退尺让的量是争的十倍">五、进寸退尺：让的量，是争的十倍</h2>
+<p>「不敢进寸，而退尺」。</p>
+<p><strong>寸与尺，是先秦的长度单位，十寸为尺。</strong></p>
+<p><strong>所以这句话里藏着一道算术：</strong></p>
+<p><strong>进，是一寸一寸地进；退，是一尺一尺地退。</strong></p>
+<p><strong>退的量，是进的十倍。</strong></p>
+<p><strong>这不是修辞，是分寸。</strong></p>
+<p><strong>一寸一寸地争，是「我要多一点点」；</strong><br />
+<strong>一尺一尺地让，是「我给你十点点」。</strong></p>
+<p><strong>而让十寸，换的是什么？</strong></p>
+<p><strong>换的是「谁先动」这个名分。</strong></p>
+<p><strong>《左传》里晋文公退三舍（九十里），换来的正是这个：</strong></p>
+<p><strong>楚军追上来，先动手的是楚；理在晋这边，诸侯站晋这边。</strong></p>
+<p><strong>名分让出去以后，力气才用得实。</strong></p>
+<p><strong>所以「退尺」不是软弱，是把「先动手」这个最贵的东西，白送出去。</strong></p>
+<p><strong>因为先动手的人，要背「这场仗是我挑的」这一笔账。</strong></p>
+<p>一句分辨：寸是争，尺是让；让十寸换一个「不是我挑的」。</p>
+<hr />
+<h2 id="六行无行攘无臂排了阵不执那个阵">六、行无行，攘无臂：排了阵，不执那个阵</h2>
+<p>这四句是一个格式：X 无 X。</p>
+<p><strong>「行无行」——行（háng），行伍、列阵。</strong></p>
+<p><strong>阵是排出来的，不是执出来的。</strong></p>
+<p><strong>「行无行」的意思是：阵排了，但不把「这个阵」当成一件事攥着。</strong></p>
+<p><strong>这个区别极精：</strong></p>
+<p><strong>执阵的人，是在等一个「对阵」的时刻；排阵而不执的人，只是在做准备。</strong></p>
+<p><strong>准备和等，是两件事。</strong></p>
+<p><strong>准备是「如果来了，我就应付」；等是「你什么时候来，我都已经想好了怎么打你」。</strong></p>
+<p><strong>后者一出现，这场仗就已经开始了——在对方的脑子里。</strong></p>
+<p><strong>「攘无臂」——攘，是捋袖、扬臂，示威的动作。</strong></p>
+<p><strong>扬臂这个动作，在春秋的战场上是有实物对应的：挑战、致师。</strong></p>
+<p><strong>《左传》里两军相接，常先「致师」——派勇士冲到对方阵前，耀武一番再回来。</strong></p>
+<p><strong>「攘无臂」，就是不做这个动作。</strong></p>
+<p><strong>有力气，但不举起来给人看。</strong></p>
+<p>一句分辨：排阵是准备，执阵是等；扬臂是示威，不扬臂是留着劲。</p>
+<hr />
+<h2 id="七扔先秦的扔是迎上去">七、扔：先秦的「扔」，是迎上去</h2>
+<p>「扔无敌」的「扔」，今天的意思是「抛掷」。</p>
+<p><strong>而先秦的「扔」，不扔东西。</strong></p>
+<p><strong>《说文》「扔，因也。」</strong></p>
+<p><strong>因，是就、是依、是迎上去。</strong></p>
+<p><strong>段玉裁注说：「扔与仍音义略同。」「仍」也是「因」。</strong></p>
+<p><strong>所以「扔无敌」是：迎上去，没有敌人可迎。</strong></p>
+<p><strong>这个意思，恰好是本章最要紧的一处。</strong></p>
+<p><strong>因为「迎」这个动作，得先有一个「对面」。</strong></p>
+<p><strong>第六十八章讲过：「与」是四手抬一物，「争」是两手拽一物，两个动作都要「有一个对面」。</strong></p>
+<p><strong>而「扔」（迎）比「与」还早一步——它是「朝那个对面走过去」。</strong></p>
+<p><strong>「扔无敌」——不朝任何对面走过去。</strong></p>
+<p><strong>不是没有敌人，是不肯把对面「坐实」。</strong></p>
+<p><strong>《说文》给「因」的另一层意思也帮得上：因，是「就着现有的」——不新造一个敌人。</strong></p>
+<p><strong>所以这四句排下来，是一条极完整的内在动作链：</strong></p>
+<p><strong>排阵而不执阵（行无行）→ 有力而不扬（攘无臂）→ 不迎上去（扔无敌）→ 握兵而不恃（执无兵）。</strong></p>
+<p><strong>外四样都在，内四样都不动。</strong></p>
+<p>一句分辨：扔是先前的「迎」，不是抛；不迎上去，对面就坐不实。</p>
+<hr />
+<h2 id="八轻敌先长在脚上">八、轻敌：先长在脚上</h2>
+<p>「祸莫大于轻敌，轻敌几丧吾宝」。</p>
+<p><strong>「轻」，从车、巠声，本义是「车轻」，走得快。</strong></p>
+<p><strong>「轻敌」——把对方看得轻，于是走得快。</strong></p>
+<p><strong>《左传》里的斗伯比看得最准：</strong></p>
+<p><strong>「举趾高，心不固矣。」</strong></p>
+<p><strong>脚抬得高，是因为心里觉得这一趟不费劲。</strong></p>
+<p><strong>所以轻敌这件事，不是心里的一个判断，是一个走路的样子。</strong></p>
+<p><strong>它先在脚上表现出来，然后才在心里成话。</strong></p>
+<p><strong>「几丧吾宝」——「几」，《说文》「微也，殆也」。</strong></p>
+<p><strong>殆，是「差一点」。</strong></p>
+<p><strong>差一点就丢了。</strong></p>
+<p><strong>丢的是什么？第六十七章的三宝：慈、俭、不敢为天下先。</strong></p>
+<p><strong>一层一层对得上：</strong></p>
+<p><strong>轻敌，先丢「慈」——因为对方不算人，杀了也不算杀。</strong><br />
+<strong>轻敌，再丢「俭」——因为不必收着，可以全押上去。</strong><br />
+<strong>轻敌，最后丢「不敢为先」——因为是我挑的，我先进去的。</strong></p>
+<p><strong>三宝丢尽，只用了「举趾高」这一个动作。</strong></p>
+<p>一句分辨：轻敌先长在脚上；脚一抬，三宝就开始掉。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="69" data-stem="ch69b-yi-shuang-jiao">
+<svg viewBox="0 0 380 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="轻敌不是一个念头，是一个姿势：举趾高，心不固矣" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="720" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 九 章 · 轻</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一双抬高的脚</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">祸莫大于轻敌，轻敌几丧吾宝。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">《左传》斗伯比只看了一眼屈瑕走路：「举趾高，心不固矣」——莫敖必败。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">轻敌先长在脚上：脚一抬，三宝先落。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、趾抬得高：脚下虚，心就没落处</text>
+<rect x="26" y="160" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="288" x2="340" y2="288" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="176" cy="194" r="6.4" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M170,202 L184,201 L190,244 L174,246 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="177" y1="246" x2="168" y2="282" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M160,282 L176,282 Q180,286 174,288 L160,288 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="188" y1="244" x2="206" y2="222" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="206" y1="222" x2="216" y2="236" stroke="#2F2A24" stroke-width="1.2"/>
+<g transform="translate(219,231) rotate(-32)"><ellipse cx="0" cy="0" rx="9" ry="4.6" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/><line x1="7" y1="-2" x2="11" y2="-3" stroke="#2F2A24" stroke-width="0.8"/><line x1="8" y1="0" x2="12" y2="0" stroke="#2F2A24" stroke-width="0.8"/><line x1="7" y1="2" x2="11" y2="3" stroke="#2F2A24" stroke-width="0.8"/></g>
+<line x1="212" y1="244" x2="212" y2="286" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="2 2"/>
+<line x1="230" y1="246" x2="230" y2="286" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="2 2"/>
+<text x="221" y="270" font-size="4.5" fill="#A2503B" text-anchor="middle">虚</text>
+<line x1="258" y1="278" x2="238" y2="248" stroke="#A2503B" stroke-width="0.9" marker-end="url(#arrS)"/>
+<text x="262" y="282" font-size="4.5" fill="#A2503B">举趾高</text>
+<text x="190" y="322" font-size="4.6" fill="#A2503B" text-anchor="middle">趾离地一寸，整只脚就没了根：心也跟着浮起来</text>
+<text x="24" y="366" font-size="4.8" fill="#4A5C55">二、脚放平：根落在土里，心才稳</text>
+<rect x="26" y="378" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="502" x2="340" y2="502" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="176" cy="412" r="6.4" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M170,420 L184,419 L184,464 L170,464 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="166" y1="464" x2="163" y2="496" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M154,496 L172,496 Q176,500 170,502 L154,502 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="188" y1="464" x2="191" y2="496" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M182,496 L200,496 Q204,500 198,502 L182,502 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<path d="M160,504 L200,504 L196,510 L164,510 Z" fill="#4A5C55" opacity="0.16" stroke="none"/>
+<text x="190" y="522" font-size="4.6" fill="#4A5C55" text-anchor="middle">两只脚都落在土上：脚一放平，三宝才拿得住</text>
+<text x="24" y="552" font-size="4.8" fill="#2F2A24">轻敌不是心里的一个念头，它先长在脚上：步子一浮，人就先浮了。</text>
+<text x="24" y="568" font-size="4.8" fill="#2F2A24">轻敌几丧吾宝——三宝先落：慈落了，俭落了，不敢为先也落了。</text>
+<text x="24" y="586" font-size="5.0" fill="#4A5C55">脚底有没有土，别人一眼就看得见。</text>
+<line x1="24" y1="602" x2="338" y2="602" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="610" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="625" font-size="5.2" fill="#2F2A24" text-anchor="middle">斗伯比一眼而知其败：举趾高，心不固矣。</text>
+<text x="190" y="638" font-size="4.9" fill="#4A5C55" text-anchor="middle">轻敌先长在脚上，脚一抬，三宝先落。</text>
+<line x1="20" y1="664" x2="360" y2="664" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="678" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="694" font-size="8.4" fill="#2F2A24">斗伯比一眼而知其败：举趾高，心不固矣。</text>
+<text x="20" y="710" font-size="8.4" fill="#2F2A24">轻敌先长在脚上，脚一抬，三宝先落。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「八、轻敌：先长在脚上」</i><b>一双抬高的脚</b>读图一句：斗伯比一眼而知其败：举趾高，心不固矣。</figcaption>
+</figure>
+<h2 id="九哀吊者在门">九、哀：吊者在门</h2>
+<p>现在到本章最要紧的一处。</p>
+<p><strong>「故抗兵相若，哀者胜矣。」</strong></p>
+<p><strong>「哀」，《说文》「闵也。从口，衣声。」</strong></p>
+<p><strong>注意：是「从口」——口在下，是声符衣，形在口。</strong></p>
+<p><strong>而「闵」，《说文》「吊者在门也。」</strong></p>
+<p><strong>吊丧的人站在门口。</strong></p>
+<p><strong>所以「哀」这个字里的画面是：一个人站在门口，屋里有人死了。</strong></p>
+<p><strong>这个画面，决定了「哀者胜」怎么解：</strong></p>
+<p><strong>它不是「悲愤者胜」——悲愤的人是「我要报仇」，眼睛盯着对面。</strong><br />
+<strong>它是「站在门口的人胜」——他不看对面，他看着屋里。</strong></p>
+<p><strong>「哀兵必胜」这个成语，把这层丢干净了。</strong></p>
+<p><strong>它现在多半被用来讲「受压迫的一方终会翻盘」，是一种士气论。</strong></p>
+<p><strong>而士气论的技术是「激怒」——</strong></p>
+<p><strong>项羽破釜沉舟，是把退路烧了，让士兵只剩「拼命」这一条；</strong><br />
+<strong>韩信背水列阵，是「陷之死地然后生」，让士兵没有活路可退。</strong></p>
+<p><strong>这两套都有效，都靠「怒」。</strong></p>
+<p><strong>而上一章刚立了规矩：「善战者，不怒。」</strong></p>
+<p><strong>所以「哀」和「怒」，是两条完全相反的路，被成语合成了一条。</strong></p>
+<p><strong>申包胥在秦庭墙边哭了七天，他不是在激怒谁。</strong></p>
+<p><strong>他没有兵，没有仇人，他只是一个亡国的人，站在另一个国家的门口。</strong></p>
+<p><strong>秦哀公出兵，不是被激怒，是被「不忍」打动。</strong></p>
+<p><strong>「哀」的传染方式是「不忍」，不是「愤怒」。</strong></p>
+<p><strong>而「抗兵相若」这个前提极重要：</strong></p>
+<p><strong>两边实力相当，计谋、勇力拉不开差距。</strong></p>
+<p><strong>这时候胜负不在力上，在心上的「稳」与「躁」。</strong></p>
+<p><strong>「哀」的人是稳的——他不想赢，他只想少死几个。</strong><br />
+<strong>「怒」的人是躁的——他非赢不可。</strong></p>
+<p><strong>一个人不想赢的时候，他做的每个决定都比想赢的人准。</strong></p>
+<p>一句分辨：哀是吊者站在门口，看的是屋里；怒是报仇的人盯着对面。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="69" data-stem="ch69c-yi-shan-men">
+<svg viewBox="0 0 380 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="闵是吊者站在门：哀是站在那儿，不进去，也不走" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="720" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 九 章 · 哀</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一扇门</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">故抗兵相若，哀者胜矣。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「哀」，《说文》「闵也」；闵，又解「吊者在门也」——吊丧的人站在门口。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">不是「我很伤心」，是「我看见有人死了，我站在他家门口」。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、站在门外：不进去，也不走</text>
+<rect x="26" y="160" width="328" height="146" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="288" x2="340" y2="288" stroke="#2F2A24" stroke-width="1"/>
+<path d="M214,288 L214,190 L296,190 L296,288" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="222" y="198" width="66" height="90" fill="none" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="255" y1="198" x2="255" y2="288" stroke="#DCCBB0" stroke-width="0.6" stroke-dasharray="3 3"/>
+<text x="255" y="184" font-size="4.8" fill="#2F2A24" text-anchor="middle">门</text>
+<circle cx="196" cy="212" r="6.4" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M190,220 L202,219 L204,264 L190,265 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="192" y1="265" x2="190" y2="288" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="202" y1="265" x2="204" y2="288" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="204" y1="226" x2="218" y2="224" stroke="#2F2A24" stroke-width="1.1"/>
+<circle cx="190" cy="218" r="1.2" fill="#A2503B" stroke="none" opacity="0.8"/>
+<circle cx="188" cy="223" r="1.2" fill="#A2503B" stroke="none" opacity="0.8"/>
+<circle cx="186" cy="228" r="1.2" fill="#A2503B" stroke="none" opacity="0.8"/>
+<text x="180" y="206" font-size="4.2" fill="#A2503B">吊者</text>
+<text x="190" y="304" font-size="4.6" fill="#A2503B" text-anchor="middle">立在庭墙边哭：不进门，也不离开</text>
+<text x="24" y="366" font-size="4.8" fill="#4A5C55">二、门里：还有人活着</text>
+<rect x="26" y="378" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="500" x2="340" y2="500" stroke="#2F2A24" stroke-width="1"/>
+<path d="M50,428 L120,400 L190,428 L190,500 L50,500 Z" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<rect x="174" y="446" width="16" height="54" fill="#FBF6EC" stroke="none"/>
+<rect x="174" y="446" width="16" height="54" fill="none" stroke="#A2503B" stroke-width="0.6" stroke-dasharray="2 2"/>
+<path d="M106,444 L122,444 L119,436 L109,436 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="114" cy="440" r="3" fill="#A2503B" stroke="none" opacity="0.7"/>
+<circle cx="76" cy="452" r="4.6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="71.5" y="457" width="9" height="18" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="74" y1="475" x2="73" y2="492" stroke="#2F2A24" stroke-width="1"/>
+<line x1="78" y1="475" x2="79" y2="492" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="150" cy="452" r="4.6" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="145.5" y="457" width="9" height="18" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="148" y1="475" x2="147" y2="492" stroke="#2F2A24" stroke-width="1"/>
+<line x1="152" y1="475" x2="153" y2="492" stroke="#2F2A24" stroke-width="1"/>
+<path d="M206,500 L206,466 Q206,454 214,452 Q222,454 222,466 L222,500" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<circle cx="214" cy="444" r="6" fill="none" stroke="#A2503B" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="214" y="514" font-size="4.2" fill="#A2503B" text-anchor="middle">门外</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">哭不是为打赢，是为存亡：门里的人还活着</text>
+<text x="24" y="552" font-size="4.8" fill="#2F2A24">申包胥立依于庭墙而哭，日夜不绝声，七日不入口：秦哀公因此出兵。</text>
+<text x="24" y="568" font-size="4.8" fill="#2F2A24">哀兵必胜把老子说反了：哀不是憋着一口气，是不忍。</text>
+<text x="24" y="586" font-size="5.0" fill="#4A5C55">怒是气往外烧，哀是把眼睛留在那个还活着的人身上。</text>
+<line x1="24" y1="602" x2="338" y2="602" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="610" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="625" font-size="5.2" fill="#2F2A24" text-anchor="middle">哀者，闵也；闵者，吊者在门。</text>
+<text x="190" y="638" font-size="4.7" fill="#4A5C55" text-anchor="middle">不是悲愤的一方胜，是还肯站在门口的一方胜。</text>
+<line x1="20" y1="664" x2="360" y2="664" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="678" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="694" font-size="8.4" fill="#2F2A24">哀者，闵也；闵者，吊者在门。</text>
+<text x="20" y="710" font-size="8.4" fill="#2F2A24">哀不是憋着一口气，是不忍：看见门里还有人活着。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「九、哀：吊者在门」</i><b>一扇门</b>读图一句：哀者，闵也；闵者，吊者在门。</figcaption>
+</figure>
+<h2 id="十专题对位本章与第三十四十六十五六十七六十八章的五条接线">十、专题对位：本章与第三十、四十、六十五、六十七、六十八章的五条接线</h2>
+<p><strong>一、与第六十七章：三宝是本章的账。</strong></p>
+<p>不敢为主，是「不敢为天下先」；退尺，是「俭」；哀，是「慈」。<strong>三宝在这一章全数落地，一件不缺。</strong></p>
+<p><strong>二、与第六十八章：不武、不怒、不与，本章给的是「为什么」。</strong></p>
+<p>不武是脚停，不怒是夺回主位，不与时不给对面；本章说：因为不当主人、不迎上去、只存不忍。</p>
+<p><strong>三、与第三十章：兵者不祥之器。</strong></p>
+<p>那一章说「不得已而用之」，本章说「不敢为主」——<strong>「不得已」这三个字，在本章有了具体做法：让时间地点由对方定。</strong></p>
+<p><strong>四、与第四十章：弱者道之用。</strong></p>
+<p>为客、退尺，都是「用弱」；不用强，用位置。</p>
+<p><strong>五、与第六十五章：与物反矣。</strong></p>
+<p>世人为主、喜进、轻敌；本章为客、退尺、存哀。<strong>「反」在兵事上的三个具体。</strong></p>
+<hr />
+<h2 id="十一模型对位一盏灯一双抬高的脚一扇门">十一、模型对位：一盏灯、一双抬高的脚、一扇门</h2>
+<p><strong>第一，一盏灯。</strong> 「主」是灯里那一星火，别的东西围着它转。当主人，就是让自己成为那个「围着转」的中心——所有的事都从你这儿起。</p>
+<p><strong>第二，一双抬高的脚。</strong> 斗伯比只看了一眼屈瑕走路，就说「必败」。轻敌不是一个念头，是一个姿势。</p>
+<p><strong>第三，一扇门。</strong> 「闵」是吊者站在门。「哀」是站在那儿，不进去，也不走。</p>
+<p><strong>三样对应三层：位置（谁在中心）、姿态（脚抬多高）、眼睛（看哪儿）。</strong></p>
+<p>一句分辨：灯讲谁在中心，脚讲心里松没松，门讲眼睛朝哪边看。</p>
+<hr />
+<h2 id="十二与第四十至六十八章的闭环">十二、与第四十至六十八章的闭环</h2>
+<p>四十：弱者道之用——为客退尺，就是用弱。</p>
+<p>四十一：大器免成——不为主，是不必成那个「我挑的」。</p>
+<p>四十二：冲气以为和——哀是不把气烧成火。</p>
+<p>四十三：至柔驰骋——不迎上去，是最柔的走法。</p>
+<p>四十四：知足知止——退尺就是止。</p>
+<p>四十五：大成若缺——让出十寸，留着那个缺。</p>
+<p>四十六：知足之足——不进寸，所以不缺。</p>
+<p>四十七：不见而明——不迎，也看得清。</p>
+<p>四十八：为道日损——四句「无」，四个损。</p>
+<p>四十九：无常心——不为主，是不以自己的心为心。</p>
+<p>五十：善摄生——哀者，是不拿命去换。</p>
+<p>五十一：玄德——不为主，是「功成而不居」。</p>
+<p>五十二：知子守母——守母是不进那个场。</p>
+<p>五十三：盗夸——举趾高，就是盗夸的样子。</p>
+<p>五十四：善建不拔——建在客位，拔不动。</p>
+<p>五十五：含德之厚——赤子不轻敌。</p>
+<p>五十六：玄同——不迎，是不制造对立。</p>
+<p>五十七：以奇用兵——奇不是诈，是不按对方的谱走。</p>
+<p>五十八：闷闷——闷闷的将，不举趾高。</p>
+<p>五十九：啬——退尺是啬，把十寸收着。</p>
+<p>六十：两不相伤——哀，就是不忍相伤。</p>
+<p>六十一：大者宜为下——为客，是邦交的同一位置。</p>
+<p>六十二：万物之奥——奥是那个最低的角，客位在那里。</p>
+<p>六十三：图难于易——轻敌起于脚，止轻敌也在脚。</p>
+<p>六十四：辅而不塑——哀是托，不是推。</p>
+<p>六十五：不打光——不扬臂，就是不拿光照人。</p>
+<p>六十六：善下之——为客，是善下的兵事版。</p>
+<p>六十七：三宝——慈俭不为先，本章全用上。</p>
+<p>六十八：不武不怒不与——本章把「为什么」补齐。</p>
+<hr />
+<h2 id="十三儒道校准-7">十三、儒道校准</h2>
+<p>「哀」这个字，儒家也极重，而且说得比老子更狠。</p>
+<p><strong>《孟子·离娄上》：</strong></p>
+<p><strong>「争地以战，杀人盈野；争城以战，杀人盈城。此所谓率土地而食人肉，罪不容于死。」</strong></p>
+<p><strong>——为了一块地打仗，死人堆满原野；为了一座城打仗，死人堆满城池。这叫带着土地吃人肉，死罪都不够抵。</strong></p>
+<p><strong>「杀人盈野」四个字，就是「哀」的现场。</strong></p>
+<p><strong>但两家把这份「哀」放到了不同的地方：</strong></p>
+<p><strong>孟子把它放进了「判罪」——谁发动战争，谁罪不容死。</strong><br />
+<strong>老子把它留在了「心」——还肯站在门口的那一方，胜。</strong></p>
+<p><strong>一个判，一个存。</strong></p>
+<p><strong>这个区别，在具体做法上看得最清：</strong></p>
+<p><strong>孟子的路，是让发动战争的人受罚（虽然先秦没人能执行）。</strong><br />
+<strong>老子的路，是让应战的人不变成发动战争的人——</strong> 位置让出去，名分让出去，只留那份不忍。</p>
+<p><strong>这里要挡一手：</strong> 不能说儒家只会空骂。<strong>《孟子·公孙丑上》「取之而燕民悦，则取之」，儒家对「什么仗可以打」有一套极细的标准：看百姓的脸色。</strong></p>
+<p><strong>还要挡一手：</strong> 也不能把本章读成「弱势方必胜」的鸡汤。<strong>「抗兵相若」四个字是前提——实力相当。实力悬殊的时候，这一章不给任何保证。</strong></p>
+<p><strong>最后一个要挡的：</strong> 这一章不能被读成兵法的「士气学」。<strong>士气学要的是「怒」，本章要的是「不怒」；两者在技术上完全相反。</strong></p>
+<p><strong>若把「哀」当作一种能提振士气的情绪去用，那它立刻变成「怒」的化装。</strong></p>
+<hr />
+<h2 id="十四避坑要点-7">十四、避坑要点</h2>
+<p><strong>一、把「哀」读成「悲愤」。</strong></p>
+<p>《说文》「哀，闵也」，闵是「吊者在门」。<strong>是悯，不是愤。</strong></p>
+<p><strong>二、把「哀兵必胜」读成「弱者必胜」。</strong></p>
+<p>前提是「抗兵相若」。<strong>实力悬殊，这一章什么也不保证。</strong></p>
+<p><strong>三、把「客」读成「客气」。</strong></p>
+<p>《说文》「客，寄也」。<strong>客是寄居，是客场，是没法定时间地点的那一方。</strong></p>
+<p><strong>四、把「为主」读成「做主将」。</strong></p>
+<p>主是「定时间定地点」的那个人。<strong>不敢为主，是不肯坐那把椅子。</strong></p>
+<p><strong>五、把「扔」读成「抛掷」。</strong></p>
+<p>先秦的「扔」是《说文》「因也」——就、迎。<strong>「扔无敌」是迎上去而无敌可迎。</strong></p>
+<p><strong>六、把「退尺」读成「撤退」。</strong></p>
+<p>十寸为尺。<strong>退尺是让十寸，换「不是我挑的」这个名分。</strong></p>
+<p><strong>七、把「轻敌」读成纯粹的心理活动。</strong></p>
+<p>斗伯比只看了一眼走路：「举趾高，心不固矣。」<strong>轻敌先长在脚上。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+哀是站在死者门口，不是憋着一口气。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不敢进寸，宁可退尺：手上带着兵，心里没有敌人。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+祸莫大于轻敌，轻敌近于丧宝。</p>
+</blockquote>
+<h2 id="十五本章结语-7">十五、本章结语</h2>
+<p><strong>这一章只有一句话值得背下来：「不敢为主，而为客。」</strong></p>
+<p><strong>它的分量不在「不敢」，在「主」这个字上。</strong></p>
+<p><strong>主人定时间、定地点、开头、收尾。</strong></p>
+<p><strong>坐上那把椅子，全部的事就都算你的——包括那些死人。</strong></p>
+<p><strong>老子不坐。</strong></p>
+<p><strong>他宁可做客人：跟着走，让出十寸，把「谁先动」这个最贵的东西白送出去。</strong></p>
+<p><strong>然后四句「无」：排了阵不执阵，有力气不扬臂，不迎上去，握着兵不靠兵。</strong></p>
+<p><strong>外在四样俱全，内在四样全不动。</strong></p>
+<p><strong>最大的祸，是「轻敌」。</strong></p>
+<p><strong>而轻敌这个东西，斗伯比一眼就看出来了：「举趾高，心不固矣。」</strong></p>
+<p><strong>它先长在脚上，然后才在心里成话。</strong></p>
+<p><strong>最后一句最容易被用错：「哀者胜矣。」</strong></p>
+<p><strong>「哀」是「闵」，是「吊者站在门」。</strong></p>
+<p><strong>不是悲愤，是不忍。</strong></p>
+<p><strong>申包胥靠着秦国朝廷的墙哭了七天，他不是要打赢，他是要那个国家还在。</strong></p>
+<p><strong>秦哀公出兵，不是被激怒，是不忍。</strong></p>
+<p><strong>而「怒」和「哀」，被后人合成了一句成语，成了同一条路。</strong></p>
+<p><strong>这是这一章被读坏的地方，也是最该还回去的地方。</strong></p>
+<hr />
+<h2 id="本章金句-68">本章金句</h2>
+<p align="center">
+用兵有言：吾不敢为主，而为客。
+</p>
+<p align="center">
+主者，灯中一火，众物绕之；
+</p>
+<p align="center">
+客者，寄也，宿于人家之屋。
+</p>
+<p align="center">
+为主则时辰在我，为客则时辰在人。
+</p>
+<p align="center">
+不敢为主者，非不能战，
+</p>
+<p align="center">
+乃不敢使此战归我所有。
+</p>
+<p align="center">
+不敢进寸，而退尺。
+</p>
+<p align="center">
+十寸为尺，让之量十倍于争；
+</p>
+<p align="center">
+所换者，非土地，乃「谁先动」之名。
+</p>
+<p align="center">
+是谓行无行；攘无臂；扔无敌；执无兵。
+</p>
+<p align="center">
+阵可排，不可执；力可在，不可扬；
+</p>
+<p align="center">
+扔者，因也，迎也，非抛也——
+</p>
+<p align="center">
+不迎，则对面不实。
+</p>
+<p align="center">
+祸莫大于轻敌，轻敌几丧吾宝。
+</p>
+<p align="center">
+斗伯比一眼而知其败：举趾高，心不固矣。
+</p>
+<p align="center">
+轻敌先长在脚上，脚一抬，三宝先落。
+</p>
+<p align="center">
+故抗兵相若，哀者胜矣。
+</p>
+<p align="center">
+哀者，闵也；闵者，吊者在门也。
+</p>
+<p align="center">
+非悲愤之谓，乃不忍之谓；
+</p>
+<p align="center">
+悲愤者目注于敌，不忍者目注于室。
+</p>
+<p align="center">
+不忍者不欲胜，故其所决皆准；
+</p>
+<p align="center">
+欲胜者心躁，躁则不待算而动。
+</p>
+<p align="center">
+哀与怒，后世合为一语；
+</p>
+<p align="center">
+此处当还其两途：
+</p>
+<p align="center">
+一者焚舟激士，一者倚墙七日。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>哀是站在死者门口，不是憋着一口气。</td></tr>
+<tr class="even"><td>行</td><td>今天不主动挑那一寸。</td></tr>
+<tr class="odd"><td>归</td><td>手上带兵，心里无敌人。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-68">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>上一章68章，讲将帅临敌的修养：不武、不怒、不与、谦下，以不争护生为根本。本章接续兵道主题，把用兵的底线原则继续向内收束，承接六十七章的三宝，重点落实“不敢为天下先”。</p>
+<p>春秋用兵的常态，是主动举兵、抢占先机、向前推进、争尺寸之地。老子引用古来兵家的一句箴言，翻转攻守逻辑：不主动挑起战事、不做进攻的“主方”；万不得已应战，也是被动应敌的“客方”；宁可向后退让一尺，也不主动向前推进一寸。</p>
+<p>这不是胆怯避战，是严格区分“主动征伐”和“被动守御”。真正合道的防御，心中没有列阵对抗的执念，不刻意扬起臂膀示威，不执着于有敌人可对抗，手中虽有兵器而不恃仗兵器。</p>
+<p>本章给出用兵最大的戒：轻敌。轻敌之心，就是贪胜、逞强、轻视对方，一念升起，就丢掉了以慈护生的三宝根基。当两军实力相当、相持对抗之时，那一份心怀悲悯、不愿伤生、不得已才应战的一方，更容易取胜。</p>
+<p>67章立三宝，68章定将帅之心，本章划定兵事的边界、攻守的取舍，三章连在一起，构成一套完整的道家兵学体系，始终不离“与物反矣”：世人用兵喜主动、喜前进、喜轻敌求胜，道者主守、主退让、存哀悯护生之心。</p>
+<p>古来用兵的人有这样的说法：</p>
+<p>“我不敢主动挑起战端做进攻的主方，而只做不得已应战的客方；不敢主动向前推进一寸去抢占土地，宁可向后退让一尺。”</p>
+<p>这就是：虽有行阵，而不起对阵之心；虽有奋攘之力，而不扬臂示威；虽可抗衡，而心中不执有一个必须击败的敌人；手中持有兵器，却不依仗兵器逞威。</p>
+<p>祸患没有比轻敌更大的了，一旦心生轻敌，几乎就要丧失我持守的三宝。</p>
+<p>所以当两军兵力相当、势均对抗的时候，心怀哀悯、护惜生灵的一方，能够获得胜利。</p>
+<p>时代背景：春秋晚期，诸侯兼并愈烈，将领常恃国力强盛、兵力众多而主动出击，贪求拓土战功，轻易轻视对手。很多败局，根源都来自主帅的轻敌骄心。当时的主流兵道重在谋胜、争先、夺地；老子的兵道不追求战胜之功，优先保全生机，把哀悯、退守、不主动启战作为第一准则，和世俗军功追求完全反向。</p>
+<p><strong>逐句终极深解（内嵌核心字造字溯源与春秋语义）</strong></p>
+<p>用兵有言：“吾不敢为主，而为客；不敢进寸，而退尺。”</p>
+<p>主【造字溯源】：甲骨文「主」，灯中火主，引申为主导、主动发起者。</p>
+<p>春秋语境：兵中“为主”，主动兴兵、主动进攻，挑起战事的一方。</p>
+<p>老子本章义涵：为主，主动开启争端、征伐攻伐。</p>
+<p>客【造字溯源】：金文「客」，外来依附、前来做客之人。</p>
+<p>春秋语境：为客，被动应接、被迫防御，不主动发难。</p>
+<p>老子本章义涵：为客，不是主动寻衅，敌来犯，方才应战。</p>
+<p>主与客，是先秦兵学一对核心范畴，不是主君与宾客，是主动攻伐和被动守御之别。</p>
+<p>寸、尺：先秦长度单位，寸短尺长。进寸，哪怕微小的利益、寸土也要向前争夺；退尺，主动让出空间，不抢占先机。</p>
+<p>老子本章义涵：进，主动进取、夺地争胜；退，收敛锋芒、让出空间，是“不敢为天下先”的直接落地。</p>
+<p>是谓行无行；攘无臂；扔无敌；执无兵</p>
+<p>行【造字溯源】：甲骨文「行」，十字路口，引申行列、军阵。</p>
+<p>春秋语境：行（háng），行伍、列阵。行无行：可以排布军阵，但内心不执着于这个对阵的格局，不为厮杀而列阵。</p>
+<p>攘【造字溯源】：金文「攘」，推攘、扬臂奋举，古时示威、发力的姿态。</p>
+<p>老子本章义涵：攘臂，捋袖扬臂，示强、示威。攘无臂：虽有奋击之力，却不刻意扬起臂膀耀武。</p>
+<p>扔【造字溯源】：扔，相就、抗衡、对接。</p>
+<p>老子本章义涵：扔无敌，不去执着、紧盯一个“敌人”作为对抗对象。一旦固化敌念，仇恨、争胜之心随之而起，背离慈的本心。</p>
+<p>执【造字溯源】：甲骨文「执」，拘捕、握持。</p>
+<p>老子本章义涵：执无兵，手中握持兵器，但是内心不依仗兵器、不迷恋武力。兵器只是不得已的防护器具，不是取胜依仗。</p>
+<p>这四句是体道者临战时的心地状态：外在有防御的布置，内在没有对抗、逞强、嗜胜的执念。</p>
+<p>祸莫大于轻敌，轻敌几丧吾宝</p>
+<p>轻【造字溯源】：金文「輕」，轻便、轻视，把对方看得容易、弱小。</p>
+<p>老子本章义涵：轻敌，小看对手、心生骄慢，以为可以轻易取胜。轻敌背后，是好胜、贪功之心。</p>
+<p>宝：承接上一章，即是六十七章慈、俭、不敢为天下先三宝。</p>
+<p>老子本章义涵：一旦轻敌，就会贸然进兵、肆意杀伐，护生之慈丢失，收敛之俭丢失，谦下不敢争先之心丢失，三宝随之丧失。</p>
+<p>故抗兵相若，哀者胜矣</p>
+<p>抗【造字溯源】：金文「抗」，相抵、对等、抗衡。</p>
+<p>春秋语境：抗兵，两军举兵相持、对抗。相若，兵力、实力大体相当。</p>
+<p>老子本章义涵：当双方势均力敌，计谋勇力不相上下之时，胜负的枢纽不在兵力，而在心。</p>
+<p>哀【造字溯源】：金文「哀」，从衣口，心中悲悯、伤痛。不是哀伤胆怯，是看见战事将起，怜惜双方将士百姓将要殒命的哀悯之心，根植于慈。</p>
+<p>老子本章义涵：哀者，心怀哀悯，不愿开战，只为保全生民而应战的一方。他不求杀敌立功，只求止乱保全，心不躁动、不贪胜，契合天道生生，故而能胜。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动六十七章【三宝】：本章不敢为主、退尺、戒轻敌、哀，根基都在慈，是不敢为天下先的兵道实践。</p>
+<p>联动六十八章【不武、不怒、不与】：行无行、扔无敌，延续不陷入两两相争对局的思路。</p>
+<p>联动四十章【弱者道之用】：为客、退尺，守柔退守，不主动扩张，弱者道之用。</p>
+<p>联动六十五章【与物反矣】：世人用兵，喜为主、喜进、喜轻敌求胜；道者反其道，为客、退让、存哀悯。</p>
+<p>联动三十章【兵者不祥之器】：始终以兵为不得已而用，不以兵为荣。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>本章承接67、68两章的兵道脉络，进一步划定用兵不可逾越的底线。</p>
+<p>老子引用古兵家之言，区分主动进攻与被动防御：有道之人，绝不主动挑起战端，不做兴兵进攻的主方；只在遭受侵犯时，作为客方被动应战。哪怕只是寸土小利，也不主动向前争夺；宁可主动后退、让出空间，守住“不敢为天下先”。</p>
+<p>临敌之时，外在虽有防御的阵列、兵器，内在却不生强烈的对抗执念：不刻意耀武示威，不紧盯敌人以求剿灭，不依仗兵器逞强。</p>
+<p>最大的祸患，是轻敌骄心。轻敌，是贪胜、好功的躁动，会直接毁掉慈俭为先的三宝。</p>
+<p>在两军实力均衡的相持局面下，计谋、勇力很难拉开差距。此时心怀哀悯、痛惜生灵、不得已才应战的一方，内心安定、不躁不贪，契合生生天道，所以能够取胜。</p>
+<p>67章立心性三宝，68章明将帅临事修养，本章定攻守取舍与心念警戒，三章合一，构成一套完整、以护生为核心的道家兵学。它的目标从来不是战胜敌人，而是尽可能避免战争；迫不得已应战，也守住哀悯、谦退的本心。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<p>62：万物之奥，道无弃人；拱璧驷马，不如坐进此道</p>
+<p>63：为无为，事无事，味无味；图难于易，为大于细，圣人终不为大</p>
+<p>64：为之于未有，治之于未乱；慎终如始，辅万物之自然而不敢为</p>
+<p>65：善为道者，非以明民，将以愚之；知稽式，与物反，乃大顺</p>
+<p>66：江海为百谷王，善下；圣人下之、后之，以其不争，故莫能与之争</p>
+<p>67：我有三宝，慈、俭、不敢为天下先；慈以战胜，以守则固</p>
+<p>68：善为士者不武，善战者不怒，善胜敌者不与，善用人者为之下，是谓配天古之极</p>
+<p>69：用兵有言，不敢为主而为客，不敢进寸而退尺；祸莫大于轻敌，抗兵相若，哀者胜矣</p>
+<p>继续融合解读</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。四句次序帛书作「行无行、攘无臂、执无兵、扔无敌」，通行本「执」「扔」对调。<br />
+〔三〕字书：《说文解字》「客，寄也」「扔，因也」「哀，闵也」「闵，吊者在门也」「抗，扞也」「几，微也，殆也」，见第三至第九节。段玉裁「扔与仍音义略同」，见第七节。<br />
+〔四〕史证：《左传·僖公三十二年》蹇叔「师劳力竭，远主备之」与殽之战秦军覆没；《左传·桓公十一年》斗伯比「举趾高，心不固矣」而屈瑕败；《左传·定公四年》申包胥「立依于庭墙而哭……七日」而秦哀公出兵。见第二节。<br />
+〔五〕儒道对读：《孟子·离娄上》「杀人盈野」「罪不容于死」、《孟子·公孙丑上》「取之而燕民悦」。见第十三节。<br />
+〔六〕内证：参本书第三十章（兵者不祥之器）、第四十章（弱者道之用）、第六十五章（与物反）、第六十七章（三宝）、第六十八章（不武不怒不与）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

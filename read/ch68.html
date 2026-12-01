@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第六十八章｜不武</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch67.html" data-next="ch69.html"><h1 id="第六十八章不武">第六十八章｜不武</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第十九章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+善为士者，不武；
+</p>
+<p align="center">
+善战者，不怒；
+</p>
+<p align="center">
+善胜敌者，不与；
+</p>
+<p align="center">
+善用人者，为之下。
+</p>
+<p align="center">
+是谓不争之德，
+</p>
+<p align="center">
+是谓用人之力，
+</p>
+<p align="center">
+是谓配天，古之极也。
+</p>
+<hr />
+<h2 id="本章导读-67">本章导读</h2>
+<p>这一章有四句「不」，最容易读成一串消极的劝告：不打、不气、不缠、不傲。</p>
+<p><strong>但第一句的「不武」，藏着中国最早的一条军事定义，而且说这句话的人，刚刚打了一场大胜仗。</strong></p>
+<p><strong>《左传·宣公十二年》，邲之战，楚军大败晋军。</strong></p>
+<p><strong>战后，大夫潘党向楚庄王提议：</strong></p>
+<p><strong>「君盍筑武军，而收晋尸以为京观？臣闻克敌必示子孙，以无忘武功。」</strong></p>
+<p><strong>——把晋军的尸体堆成一座大坟（京观），让后人别忘了这次武功。</strong></p>
+<p><strong>楚庄王拒绝了。</strong></p>
+<p><strong>他给的理由，就是《说文》引的那一句：</strong></p>
+<p><strong>「夫文，止戈为武。」</strong></p>
+<p><strong>——「武」这个字，是「止」加「戈」。</strong></p>
+<p><strong>「止」，是脚。</strong></p>
+<p><strong>所以「止戈为武」不是「制止战争」，是「脚走到戈跟前，停住」。</strong></p>
+<p><strong>拿着戈，脚停住。</strong></p>
+<p><strong>这就是「不武」：不是没有戈，是脚停在戈前面。</strong></p>
+<p>第二个关窍在「不与」。</p>
+<p><strong>《说文》「与，党与也」。</strong></p>
+<p><strong>而上一章讲过的「争」，《说文》「引也」，甲骨文是两只手拽一件东西。</strong></p>
+<p><strong>「争」要成对，「与」也要成对——四只手抬一件东西，才是「党与」。</strong></p>
+<p><strong>两个动作的共同前提，是「有一个对手」。</strong></p>
+<p><strong>所以「不与」不是避战，是不给对方一个「对手」。</strong></p>
+<p><strong>不给对手，就没有争。</strong></p>
+<p><strong>而全章末句突然讲「配天」：</strong></p>
+<p><strong>「是谓配天，古之极也。」</strong></p>
+<p><strong>「配」是两相对、合得上。</strong></p>
+<p><strong>不跟敌人配对，却跟天配上了。</strong></p>
+<p>一句分辨：武是有戈而脚停；与是四手抬一物——不给对手，就没有争。</p>
+<hr />
+<h2 id="本章章指-25">本章章指</h2>
+<p>真正善于领兵掌兵的士者，不炫耀武力；善于作战的人，不会被忿怒的情绪支配；善于克敌制胜的人，不陷入和敌人正面缠斗相持；善于调动众人才干的人，对人谦下居卑。这就是不争的德行，这就是善用众人力量的智慧，这就是与天道相合，是自古以来至高的准则。</p>
+<hr />
+<h2 id="本章原文-67">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+善为士者，不武；善战者，不怒；善胜敌者，不与；善用人者，为之下。是谓不争之德，是谓用人之力，是谓配天，古之极也。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》：「善為士者不武，善戰者不怒，善勝敵者弗與，善用人者為之下。是謂不爭之德，是謂用人，是謂配天，古之極也。」</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书「弗與」通行作「不与」，弗是「不之」的合音，劲直。「是謂用人」帛书无「之力」二字，河上公、王弼本有；有力则重在「借人之劲」，无力则重在「用人之身」，两存。帛书末句同作「古之極也」。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>善为士者不武——武，是有戈而脚停住。</td></tr>
+<tr class="even"><td>用</td><td>善战者不怒，善胜敌者不与——与是党与，四手抬一物；不给对手，就没有争。</td></tr>
+<tr class="odd"><td>落</td><td>善用人者为之下；是谓不争之德，是谓配天，古之极也。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不跟敌人配对，却跟天配上了。</p>
+<h2 id="一位置上一章立本本章临场">一、位置：上一章立本，本章临场</h2>
+<p>第六十七章立三宝，殿后一句是「慈，以战则胜，以守则固」。</p>
+<p><strong>那一句把「慈」放进了一个最不慈的场子里：战。</strong></p>
+<p><strong>本章就顺着这个口子进去了——整章都在战场、对敌、用人。</strong></p>
+<p><strong>而它要回答的问题很窄：</strong></p>
+<p><strong>一个手里有兵的人，怎么才不变成他手里那把刀？</strong></p>
+<p><strong>四句「不」，就是四条界线：</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>场子</th>
+<th>最容易失控的</th>
+<th>本章的界</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>掌兵</td>
+<td>炫耀武力</td>
+<td>不武：脚停在戈前</td>
+</tr>
+<tr class="even">
+<td>开战</td>
+<td>被怒气推着走</td>
+<td>不怒：不做怒的奴</td>
+</tr>
+<tr class="odd">
+<td>对敌</td>
+<td>缠成一团</td>
+<td>不与：不给对手</td>
+</tr>
+<tr class="even">
+<td>用人</td>
+<td>居高驱使</td>
+<td>为之下：站到下面</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>四条界线不是四种美德，是四道「不许」。</strong></p>
+<p>一句分辨：上一章立本，本章临场；四条不是美德，是四道闸。</p>
+<hr />
+<h2 id="二本章依托的社会背景一座京观与一句认错">二、本章依托的社会背景：一座京观与一句认错</h2>
+<p><strong>先说「不武」。</strong></p>
+<p>邲之战（前 597）是楚庄王一生最大的一胜——楚军大败晋军于邲。</p>
+<p><strong>胜后，潘党提出筑「京观」。「京」，是高丘；「观」，是给人看。</strong> 把敌人的尸骨堆成高丘，让后人来看，这是春秋最通行的「武功展示」。</p>
+<p><strong>楚庄王拒绝，还顺手给「武」重新下了定义。</strong></p>
+<p><strong>《左传》原文列了七条：「夫武，禁暴、戢兵、保大、定功、安民、和众、丰财者也。」</strong></p>
+<p><strong>「戢兵」——戢，是把兵器收进鞘里。</strong></p>
+<p><strong>一个刚打赢的人，先说的是「把兵器收起来」。</strong></p>
+<p><strong>这不是唱高调，这是胜利者才有资格说的话。打输的人说这句，是自我安慰。</strong></p>
+<p><strong>再说「不怒」。</strong></p>
+<p><strong>《左传·僖公二十八年》城濮之战，楚方主帅是子玉。</strong></p>
+<p><strong>晋文公退三舍，子玉的反应，《左传》只写一个字：「怒。」</strong></p>
+<p><strong>「子玉怒，从晋师。」</strong></p>
+<p><strong>他追上去，然后大败。战后楚王派人责他，他自杀了。</strong></p>
+<p><strong>《左传》给这一战的评语是：「子玉之败，实自取之。」</strong></p>
+<p><strong>这一战，晋胜楚败，两个原因：一边肯退，一边发怒。</strong></p>
+<p><strong>最后说「善用人者为之下」。</strong></p>
+<p><strong>《左传·僖公三十年》，秦晋围郑，郑国将亡。</strong></p>
+<p><strong>佚之狐说：让烛之武去见秦君，必退兵。</strong></p>
+<p><strong>郑伯去找烛之武，烛之武推辞，说的话极刺人：</strong></p>
+<p><strong>「臣之壮也，犹不如人；今老矣，无能为也已。」</strong></p>
+<p><strong>——我壮年的时候，你还不如用我；现在我老了，干不了了。</strong></p>
+<p><strong>郑伯回的不是命令，是认错：</strong></p>
+<p><strong>「吾不能早用子，今急而求子，是寡人之过也。」</strong></p>
+<p><strong>——我没早用你，现在急了才求你，这是我的错。</strong></p>
+<p><strong>烛之武答应了。夜里用绳子缒下城，见了秦君，一夜之间说退了秦军。</strong></p>
+<p><strong>一句「是寡人之过也」，换回一国的活路。</strong></p>
+<p><strong>三件事，正好落在四句「不」里的三句上。</strong></p>
+<p>一句分辨：京观是把别人的尸骨堆起来给人看，认错是把自己的位置放下去给人看。</p>
+<hr />
+<h2 id="三核心词专释九组一张表-15">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table class="wide">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>出处</th>
+<th>本义</th>
+<th>本章怎么落</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>士</td>
+<td>《说文》「士，事也」</td>
+<td>推十合一为士</td>
+<td>能领兵的人</td>
+</tr>
+<tr class="even">
+<td>武</td>
+<td>《说文》引楚庄王「止戈为武」</td>
+<td>止是脚，脚停在戈前</td>
+<td>有戈，脚停住</td>
+</tr>
+<tr class="odd">
+<td>怒</td>
+<td>《说文》「恚也」从心奴声</td>
+<td>心里的奴</td>
+<td>发怒的人不是主人，是奴</td>
+</tr>
+<tr class="even">
+<td>与</td>
+<td>《说文》「党与也」</td>
+<td>四手抬一物，成对</td>
+<td>不给对手</td>
+</tr>
+<tr class="odd">
+<td>用</td>
+<td>甲骨文如盛器</td>
+<td>承载而发挥功用</td>
+<td>使人能出力</td>
+</tr>
+<tr class="even">
+<td>下</td>
+<td>基准线下的短画</td>
+<td>位置在低处</td>
+<td>站到下面去</td>
+</tr>
+<tr class="odd">
+<td>德</td>
+<td>从彳从直</td>
+<td>走得直</td>
+<td>不是品格，是走法</td>
+</tr>
+<tr class="even">
+<td>力</td>
+<td>《说文》「筋也」</td>
+<td>筋，连骨之物</td>
+<td>把筋连起来</td>
+</tr>
+<tr class="odd">
+<td>配</td>
+<td>两相当之称</td>
+<td>对得上</td>
+<td>不与人配，与天配</td>
+</tr>
+</tbody>
+</table></div>
+<p>九字里，「武」「怒」「与」三个要单独展开。</p>
+<hr />
+<h2 id="四士推十合一">四、士：推十合一</h2>
+<p>「善为士者」的「士」，今人一听就想到读书人。</p>
+<p><strong>但春秋的「士」，是阶层，不是职业——士之下是庶人，士之上是大夫。</strong></p>
+<p><strong>《说文》「士，事也。数始于一，终于十，从一从十。孔子曰：推十合一为士。」</strong></p>
+<p><strong>「推十合一」——把十件事归成一件事。</strong></p>
+<p><strong>这个训极妙，它说的不是「会读书」，是「会归纳」。</strong></p>
+<p><strong>十个人十种主意，能把它归成一条，这才是士。</strong></p>
+<p><strong>而这个训，恰好接住了本章的末句「用人之力」：</strong></p>
+<p><strong>士不是「一人当十」，是「十人合一」。</strong></p>
+<p><strong>「善为士者」——善于做这个「合」的人。</strong></p>
+<p>一句分辨：士不是一人当十，是推十合一；合不成的，只是力气大。</p>
+<hr />
+<h2 id="五武脚停在戈前">五、武：脚停在戈前</h2>
+<p>「武」这个字，《说文》给的解释不是许慎自己的话，是他引的：</p>
+<p><strong>「武，楚莊王曰：夫武，定功戢兵。故止戈为武。」</strong></p>
+<p><strong>许慎引的是一个王。而这个王刚刚打赢了一场大仗。</strong></p>
+<p><strong>「止戈」两个字，今人大都读成「制止干戈」——把战争停下来。</strong></p>
+<p><strong>但字形不是这个意思：</strong></p>
+<p><strong>「武」＝「止」＋「戈」。</strong></p>
+<p><strong>《说文》「止，下基也。象艸木出有址，故以止为足。」</strong></p>
+<p><strong>止，就是脚。</strong></p>
+<p><strong>所以「止戈」是「脚」和「戈」放在一起——脚走到戈跟前。</strong></p>
+<p><strong>「止」在这里不是「停止」这个动作，是「脚」这个器官。</strong></p>
+<p><strong>那么「止戈为武」的画面是：</strong></p>
+<p><strong>一只手拿着戈，一只脚站在戈前面，停住。</strong></p>
+<p><strong>不是把戈扔了，是把脚停住。</strong></p>
+<p><strong>这就是「不武」的准确含义：</strong></p>
+<p><strong>武不是「没有武力」，是「武力在手，脚不动」。</strong></p>
+<p><strong>楚庄王拒绝筑京观，用的就是这个道理：</strong></p>
+<p><strong>打赢了，尸骨堆在那里——戈还在手。堆不堆起来给人看，那是「脚」的事。</strong></p>
+<p><strong>「定功戢兵」：定功，是把功劳定住；戢兵，是把兵器收起来。</strong></p>
+<p><strong>「戢」是从「戈」从「咠」，把戈收进鞘。</strong></p>
+<p><strong>所以楚庄王给「武」的定义，是一条完整的收势：</strong></p>
+<p><strong>先定功（承认赢了），再戢兵（把刀收起来）。</strong></p>
+<p><strong>赢了以后不收刀的人，是还没有赢。</strong></p>
+<p>一句分辨：止戈不是扔戈；戈在手，脚不动，才叫武。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="68" data-stem="ch68a-yi-zhi-jiao">
+<svg viewBox="0 0 380 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="武从止从戈：不是扔下戈，是脚停在戈前" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="690" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 八 章 · 武</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只脚</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">善为士者，不武。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「武」，《说文》引楚庄王「夫武，定功戢兵。故止戈为武」。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">止是脚：脚走到戈跟前，停住——不是把戈扔了。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、脚停在戈前：有戈，脚不动</text>
+<rect x="26" y="160" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="236" y1="184" x2="236" y2="286" stroke="#2F2A24" stroke-width="1.6"/>
+<path d="M236,182 L168,190 L236,197 Z" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<rect x="228" y="197" width="8" height="18" fill="#DED2B8" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="236" cy="278" r="2.6" fill="#A2503B" stroke="none"/>
+<text x="214" y="178" font-size="5.0" fill="#2F2A24">戈</text>
+<path d="M176,280 Q174,271 184,269 L202,268 Q212,268 213,276 Q214,285 202,286 L184,286 Q176,286 176,280 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="213" y1="271" x2="220" y2="271" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<line x1="213" y1="275" x2="220" y2="275" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<line x1="213" y1="279" x2="220" y2="279" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<line x1="213" y1="283" x2="220" y2="283" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<text x="176" y="296" font-size="5.0" fill="#A2503B">脚</text>
+<line x1="222" y1="256" x2="222" y2="288" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="222" y="252" font-size="4.5" fill="#A2503B" text-anchor="middle">停</text>
+<line x1="40" y1="286" x2="340" y2="286" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="316" font-size="4.6" fill="#A2503B" text-anchor="middle">不是没有戈，是脚不动：趾尖离柲一寸，停在那儿</text>
+<text x="24" y="358" font-size="4.8" fill="#4A5C55">二、戈收进鞘：功定，兵戢</text>
+<rect x="26" y="370" width="328" height="130" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="486" x2="340" y2="486" stroke="#2F2A24" stroke-width="1"/>
+<path d="M236,392 L168,400 L236,407 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8" stroke-dasharray="2 2"/>
+<rect x="150" y="390" width="94" height="18" rx="9" fill="#4A5C55" opacity="0.18" stroke="#4A5C55" stroke-width="1"/>
+<rect x="176" y="394" width="4" height="16" rx="1.5" fill="none" stroke="#A2503B" stroke-width="1"/>
+<rect x="216" y="394" width="4" height="16" rx="1.5" fill="none" stroke="#A2503B" stroke-width="1"/>
+<line x1="236" y1="402" x2="236" y2="486" stroke="#2F2A24" stroke-width="1.6"/>
+<text x="196" y="388" font-size="4.8" fill="#4A5C55">鞘</text>
+<path d="M176,480 Q174,471 184,469 L202,468 Q212,468 213,476 Q214,485 202,486 L184,486 Q176,486 176,480 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<line x1="213" y1="471" x2="220" y2="471" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<line x1="213" y1="475" x2="220" y2="475" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<line x1="213" y1="479" x2="220" y2="479" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<line x1="213" y1="483" x2="220" y2="483" stroke="#2F2A24" stroke-width="1" stroke-linecap="round"/>
+<text x="190" y="502" font-size="4.6" fill="#4A5C55" text-anchor="middle">刃收进鞘，脚还在原地：这就是止戈</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">邲之战后潘党要筑京观，楚庄王不肯：打赢的人先说的是「戢兵」。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">定功戢兵——功先定，刀后收；胜而不收者，犹未胜也。</text>
+<text x="24" y="554" font-size="5.0" fill="#4A5C55">打输的人说收刀，是自慰；打赢的人说收刀，才算赢。</text>
+<line x1="24" y1="570" x2="338" y2="570" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="578" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="593" font-size="5.2" fill="#2F2A24" text-anchor="middle">武从止从戈，止者足也；</text>
+<text x="190" y="606" font-size="4.9" fill="#4A5C55" text-anchor="middle">非扔其戈，乃停其足。</text>
+<line x1="20" y1="632" x2="360" y2="632" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="646" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="662" font-size="8.4" fill="#2F2A24">武从止从戈，止者足也；非扔其戈，乃停其足。</text>
+<text x="20" y="678" font-size="8.4" fill="#2F2A24">定功戢兵——功先定，刀后收；胜而不收者，犹未胜也。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、武：脚停在戈前」</i><b>一只脚</b>读图一句：武从止从戈，止者足也；非扔其戈，乃停其足。</figcaption>
+</figure>
+<h2 id="六怒心里的奴">六、怒：心里的奴</h2>
+<p>「怒」这个字，《说文》「恚也。从心奴声。」</p>
+<p><strong>注意这个声符：奴。</strong></p>
+<p><strong>「奴」，是罪人、是被役使的人。</strong></p>
+<p><strong>所以「怒」这个字，画的是「心里有个奴」。</strong></p>
+<p><strong>这一层极反常识：我们以为发怒的人是「火大」，是「气势足」，是「压住了别人」。</strong></p>
+<p><strong>而字形说：发怒的人是「被使唤的那一个」。</strong></p>
+<p><strong>怒一上来，人就不是主人了。</strong></p>
+<p><strong>他说什么、做什么、往哪儿冲，都是那个「奴」在替他安排。</strong></p>
+<p><strong>子玉就是活例：</strong></p>
+<p><strong>晋军退了，他「怒」，然后「从晋师」。</strong></p>
+<p><strong>他是主帅，他可以不打。可那个「怒」替他做了决定。</strong></p>
+<p><strong>《左传》写这一战，写得很冷：一句「怒」，后面就是「败」。</strong></p>
+<p><strong>所以「善战者不怒」不是「压着火」，是不让火替自己做决定。</strong></p>
+<p><strong>这跟第六十七章的「慈故能勇」正好接上：</strong></p>
+<p><strong>勇是护生而起的果决，主人是自己；</strong><br />
+<strong>怒是泄愤而起的冲动，主人是那个奴。</strong></p>
+<p><strong>「果决」和「冲动」看起来一样快，一个是自己按的，一个是别人按的。</strong></p>
+<p>一句分辨：怒从心奴声——火一上来，做主的就不是你了。</p>
+<hr />
+<h2 id="七与四手抬一物成对才算与">七、与：四手抬一物，成对才算「与」</h2>
+<p>「善胜敌者，不与」。</p>
+<p><strong>「与」字最容易读成「给予」，进而读成「不给他机会」。</strong></p>
+<p><strong>但《说文》「与，党与也。从舁从与。」</strong></p>
+<p><strong>「舁」（yú），是四只手一起抬。</strong></p>
+<p><strong>所以「与」的本义是「几个人抬起同一件东西」——同伙、结党。</strong></p>
+<p><strong>而成「伙」，先要「有一个对方」。</strong></p>
+<p><strong>上一章讲过「争」：《说文》「引也」，甲骨文是两只手拽同一件东西。</strong></p>
+<p><strong>「争」要两只手，「与」要四只手。</strong></p>
+<p><strong>两个动作的共同前提是一样的：得有一个「对面」。</strong></p>
+<p><strong>所以「不与」不是避战，是不给对方一个「对面」。</strong></p>
+<p><strong>「善胜敌者不与」——会赢的人，不让这场仗变成「我们对他们」。</strong></p>
+<p><strong>一旦变成「我们对他们」，输赢就定了：一边赢，一边输，输的那边一定不服。</strong></p>
+<p><strong>而「不与」的做法，历史上有个极干净的样本：烛之武。</strong></p>
+<p><strong>他不是去跟秦军打，他是去跟秦君说：你打郑国，得到的是郑国的地，可中间隔着晋国——你这是替晋国开路。</strong></p>
+<p><strong>秦君一听，退兵了。晋国也跟着撤了。</strong></p>
+<p><strong>这一场，郑国没有「对面」。</strong></p>
+<p><strong>没有对面，就没有输赢。</strong></p>
+<p>一句分辨：争要两只手，与要四只手；不给对面，就没有输赢。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="68" data-stem="ch68b-yi-dao-feng">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="与是党与：四手抬一物就成一对；不与，是留住那条缝" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 八 章 · 与</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一道缝</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">善胜敌者，不与。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「与」，《说文》「党与也」；争是两手引一物——两个动作都要有一个对手。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">不给对手，就没有争：不与不是避战，是不成对。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、四手抬一物：成了对，就只剩输赢</text>
+<rect x="26" y="160" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="160" y="212" width="60" height="42" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="190" y="238" font-size="4.8" fill="#2F2A24" text-anchor="middle">一物</text>
+<line x1="56" y1="218" x2="138" y2="208" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M138,208 q6,-6 14,0 q4,4 0,8 q-8,5 -14,0 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="138" y1="204" x2="144" y2="203" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="139" y1="207" x2="145" y2="206" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="140" y1="210" x2="146" y2="209" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="324" y1="218" x2="242" y2="208" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M242,208 q-6,-6 -14,0 q-4,4 0,8 q8,5 14,0 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="242" y1="204" x2="236" y2="203" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="241" y1="207" x2="235" y2="206" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="240" y1="210" x2="234" y2="209" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="56" y1="256" x2="138" y2="246" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M138,246 q6,-6 14,0 q4,4 0,8 q-8,5 -14,0 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="138" y1="242" x2="144" y2="241" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="139" y1="245" x2="145" y2="244" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="140" y1="248" x2="146" y2="247" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="324" y1="256" x2="242" y2="246" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M242,246 q-6,-6 -14,0 q-4,4 0,8 q8,5 14,0 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="242" y1="242" x2="236" y2="241" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="241" y1="245" x2="235" y2="244" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="240" y1="248" x2="234" y2="247" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="96" y="200" font-size="4.5" fill="#6E6459" text-anchor="middle">我们</text>
+<text x="284" y="200" font-size="4.5" fill="#6E6459" text-anchor="middle">他们</text>
+<text x="190" y="316" font-size="4.6" fill="#A2503B" text-anchor="middle">四手抬一物：两边成了一对，中间没有缝</text>
+<text x="24" y="344" font-size="4.8" fill="#4A5C55">二、手收回来：缝留着，两边才还是两边</text>
+<rect x="26" y="356" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="178" y="382" width="24" height="86" fill="#F2EADA" stroke="none"/>
+<line x1="178" y1="382" x2="178" y2="468" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="202" y1="382" x2="202" y2="468" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="60" y1="412" x2="116" y2="404" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="124" cy="403" rx="8" ry="5" fill="none" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="2 2"/>
+<line x1="320" y1="412" x2="264" y2="404" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="256" cy="403" rx="8" ry="5" fill="none" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="2 2"/>
+<line x1="60" y1="450" x2="116" y2="442" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="124" cy="441" rx="8" ry="5" fill="none" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="2 2"/>
+<line x1="320" y1="450" x2="264" y2="442" stroke="#2F2A24" stroke-width="1.2"/>
+<ellipse cx="256" cy="441" rx="8" ry="5" fill="none" stroke="#2F2A24" stroke-width="0.9" stroke-dasharray="2 2"/>
+<text x="190" y="480" font-size="4.6" fill="#A2503B" text-anchor="middle">缝</text>
+<text x="96" y="396" font-size="4.5" fill="#6E6459" text-anchor="middle">我们</text>
+<text x="284" y="396" font-size="4.5" fill="#6E6459" text-anchor="middle">他们</text>
+<text x="190" y="512" font-size="4.6" fill="#4A5C55" text-anchor="middle">手停在半路，缝里没有东西：谁也拽不进谁</text>
+<text x="24" y="530" font-size="4.8" fill="#2F2A24">争要成对，与也要成对：两个动作的前提，是有一个对手。</text>
+<text x="24" y="546" font-size="4.8" fill="#2F2A24">不给对手，就没有争；没有争，才谈得上胜。</text>
+<text x="24" y="564" font-size="5.0" fill="#4A5C55">不跟敌人配对，却跟天配上了：是谓配天。</text>
+<line x1="24" y1="580" x2="338" y2="580" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="588" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="603" font-size="5.2" fill="#2F2A24" text-anchor="middle">与者党与，四手抬一物；</text>
+<text x="190" y="616" font-size="4.9" fill="#4A5C55" text-anchor="middle">缝留着，两边才还是两边。</text>
+<line x1="20" y1="642" x2="360" y2="642" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="656" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="672" font-size="8.4" fill="#2F2A24">与者党与，四手抬一物；争者两手引一物，皆须有对。</text>
+<text x="20" y="688" font-size="8.4" fill="#2F2A24">不与：不给对手，就没有争；不跟敌人配对，却跟天配上了。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「七、与：四手抬一物，成对才算「与」」</i><b>一道缝</b>读图一句：与者党与，四手抬一物；争者两手引一物，皆须有对。</figcaption>
+</figure>
+<h2 id="八用人之力筋是把骨头连起来的东西">八、用人之力：筋，是把骨头连起来的东西</h2>
+<p>「是谓用人之力」。</p>
+<p><strong>「力」，《说文》「筋也。象人筋之形。」</strong></p>
+<p><strong>不是肌肉，是筋。</strong></p>
+<p><strong>筋和肌肉的差别在哪？</strong></p>
+<p><strong>肌肉是一块一块的，各管各的；筋是「连着」的——把骨头连起来，把力传过去。</strong></p>
+<p><strong>所以「用人之力」，不是「借他的劲」，是「把大家的筋连起来」。</strong></p>
+<p><strong>一个人有劲，那是肌肉；一群人能一起使劲，那要筋。</strong></p>
+<p><strong>而「筋」怎么连？上一句给了：为之下。</strong></p>
+<p><strong>「善用人者，为之下」——站到下面去。</strong></p>
+<p><strong>这个「下」不是姿态，是位置。理由很硬：</strong></p>
+<p><strong>你站在上面，力气是往下压的；你站在下面，力气是往上托的。</strong></p>
+<p><strong>压和托，用的人是完全两样：被压的人，出的是「应付」；被托的人，出的是「自己那份」。</strong></p>
+<p><strong>而郑伯那句「是寡人之过也」，就是把自己放到下面去托。</strong></p>
+<p><strong>托了一下，烛之武就肯出一夜之力。</strong></p>
+<p>一句分辨：力是筋不是肌；压出来的是应付，托出来的才是自己的那份。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="68" data-stem="ch68c-yi-gen-jin">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="力是筋：筋不使劲，筋是连——连上了，劲自然传过去" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 六 十 八 章 · 力</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一根筋</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">善用人者，为之下。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.9" fill="#2F2A24" text-anchor="middle">「力」，《说文》「筋也」——筋连骨，不使劲；力是传过去的，不是攒出来的。</text>
+<text x="190" y="126" font-size="4.9" fill="#6E6459" text-anchor="middle">「为之下」：站到下面，筋才连得上。</text>
+<text x="24" y="148" font-size="4.8" fill="#A2503B">一、各站各的高处：筋搭不上</text>
+<rect x="26" y="160" width="328" height="164" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="78" y="194" width="26" height="12" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="78" y="268" width="26" height="12" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M104,200 Q136,212 150,222" fill="none" stroke="#A2503B" stroke-width="1.3"/>
+<path d="M104,274 Q136,260 150,248" fill="none" stroke="#A2503B" stroke-width="1.3"/>
+<line x1="152" y1="218" x2="152" y2="252" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 3"/>
+<text x="160" y="238" font-size="4.5" fill="#A2503B">断</text>
+<text x="60" y="200" font-size="4.5" fill="#6E6459" text-anchor="end">骨</text>
+<text x="60" y="274" font-size="4.5" fill="#6E6459" text-anchor="end">骨</text>
+<text x="230" y="206" font-size="4.5" fill="#6E6459">一人站高</text>
+<text x="230" y="272" font-size="4.5" fill="#6E6459">一人站低</text>
+<line x1="300" y1="220" x2="300" y2="256" stroke="#B9A98F" stroke-width="1.0" marker-end="url(#arr)"/>
+<text x="190" y="316" font-size="4.6" fill="#A2503B" text-anchor="middle">高低差着，筋搭不上：各使各的劲，谁也不传</text>
+<text x="24" y="344" font-size="4.8" fill="#4A5C55">二、站到下面：两端齐了，筋一连，劲就传过去</text>
+<rect x="26" y="356" width="328" height="140" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="50" y="420" width="26" height="12" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="304" y="420" width="26" height="12" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="44" y="426" font-size="4.2" fill="#6E6459" text-anchor="end">骨</text>
+<text x="336" y="426" font-size="4.2" fill="#6E6459" text-anchor="end">骨</text>
+<line x1="76" y1="426" x2="304" y2="426" stroke="#4A5C55" stroke-width="1.8"/>
+<path d="M172,464 L190,430 L208,464 Z" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<line x1="164" y1="464" x2="216" y2="464" stroke="#2F2A24" stroke-width="1"/>
+<text x="190" y="480" font-size="4.5" fill="#4A5C55" text-anchor="middle">为之下：支点在下面</text>
+<line x1="190" y1="420" x2="96" y2="420" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arrL)"/>
+<line x1="190" y1="420" x2="284" y2="420" stroke="#4A5C55" stroke-width="1.0" marker-end="url(#arr2)"/>
+<text x="190" y="512" font-size="4.6" fill="#4A5C55" text-anchor="middle">一端在下面托住，筋才绷得直：两头的劲接上了</text>
+<text x="24" y="530" font-size="4.8" fill="#2F2A24">力不是攒出来的，是传过去的：士是推十合一，不是一人当十。</text>
+<text x="24" y="546" font-size="4.8" fill="#2F2A24">烛之武推辞，郑伯认错「是寡人之过也」——一句低头，换回一国。</text>
+<text x="24" y="564" font-size="5.0" fill="#4A5C55">站低一处，众人的劲才连成一根筋。</text>
+<line x1="24" y1="580" x2="338" y2="580" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="588" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="603" font-size="5.2" fill="#2F2A24" text-anchor="middle">力者，筋也；筋不使劲，筋是连。</text>
+<text x="190" y="616" font-size="4.9" fill="#4A5C55" text-anchor="middle">连上了，劲自然传过去。</text>
+<line x1="20" y1="642" x2="360" y2="642" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="656" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="672" font-size="8.4" fill="#2F2A24">力者，筋也；筋不使劲，筋是连。</text>
+<text x="20" y="688" font-size="8.4" fill="#2F2A24">善用人者为之下：站低一处，众人的劲才连成一根筋。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、用人之力：筋，是把骨头连起来的东西」</i><b>一根筋</b>读图一句：力者，筋也；筋不使劲，筋是连。</figcaption>
+</figure>
+<h2 id="九配天与古之极不与人配与天配极是那根梁">九、配天与古之极：不与人配，与天配；极是那根梁</h2>
+<p>「是谓配天，古之极也」。</p>
+<p><strong>「配」，两相当之称——对得上、配成一对。</strong></p>
+<p><strong>这一句是全章的收口，也是全章最妙的一处转：</strong></p>
+<p><strong>前面全在讲「不与」——不给对面，不成对。</strong><br />
+<strong>到这里突然讲「配」——配上了。</strong></p>
+<p><strong>不跟人成对，是为了跟天成对。</strong></p>
+<p><strong>这个结构极紧： 「不与」不是孤立，是换了一个配对对象。 </strong></p>
+<p><strong>跟人配，配的是一个「输赢」；跟天配，配的是一个「生生」。</strong></p>
+<p><strong>「天」在这里不是神，是那个「生」。</strong></p>
+<p><strong>而「极」，《说文》「极，栋也。」</strong></p>
+<p><strong>栋，是屋脊上那根主梁。</strong></p>
+<p><strong>今人把「极」读成「极致」「顶点」，是后起的引申。</strong></p>
+<p><strong>「古之极」——古时候那根梁。</strong></p>
+<p><strong>梁的特点是什么？</strong></p>
+<p><strong>它不往上长。它横着，把两端连起来，撑住整间屋。</strong></p>
+<p><strong>屋子越高，梁越要吃重。</strong></p>
+<p><strong>所以「古之极」不是「最高境界」，是「那根一直在托着的横木」。</strong></p>
+<p><strong>而这一章的四句「不」，恰好就是四根梁：不武、不怒、不与、为之下，横在那儿，把兵事的两头托住。</strong></p>
+<p>一句分辨：极是梁不是顶；梁不往上长，它横着托住两边。</p>
+<hr />
+<h2 id="十专题对位本章与第八二十二三十四十六十五六十六六十七章的七条接线">十、专题对位：本章与第八、二十二、三十、四十、六十五、六十六、六十七章的七条接线</h2>
+<p><strong>一、与第六十七章：慈是根，本章是枝。</strong></p>
+<p>三宝立心，本章临场。「不怒」是慈的反面，「为之下」是「不敢为天下先」的实战版。</p>
+<p><strong>二、与第六十六章：善用人者为之下。</strong></p>
+<p>那一章的「下」在治国，本章的「下」在用人。同一位置，两个场子。</p>
+<p><strong>三、与第三十章：兵事不祥。</strong></p>
+<p>第三十章说「师之所处，荆棘生焉」，本章说拿着戈的人脚要停。一个说不要开打，一个说打了要收。</p>
+<p><strong>四、与第四十章：弱者道之用。</strong></p>
+<p>不武、不怒、不与，都是「用弱」：不用劲压，用位置。</p>
+<p><strong>五、与第六十五章：与物反矣。</strong></p>
+<p>世俗的将帅崇尚武、怒、相搏；本章反着来。这就是「与物反」在战场上的样子。</p>
+<p><strong>六、与第八章：水善利万物而不争。</strong></p>
+<p>水打不还手，却无处不到。「不与」是水的打法。</p>
+<p><strong>七、与第二十二章：夫唯不争。</strong></p>
+<p>那一章讲不争的理，本章讲不争的用兵细则。</p>
+<hr />
+<h2 id="十一模型对位一只脚一道缝一根筋">十一、模型对位：一只脚、一道缝、一根筋</h2>
+<p><strong>第一，一只脚。</strong> 「武」从止从戈，脚走到戈前停住。不武不是没有戈，是脚不动。</p>
+<p><strong>第二，一道缝。</strong> 「不与」是不成对——把「我们」和「他们」之间那条缝留住。缝在，两边就还是两边；缝没了，就只剩输赢。</p>
+<p><strong>第三，一根筋。</strong> 「力」是筋。筋不使劲，筋是「连」。连上了，劲自然传过去。</p>
+<p><strong>三样都不是力量，都是「不使力量」的办法。</strong></p>
+<p>一句分辨：脚停、缝留、筋连——三个动作，都不使劲。</p>
+<hr />
+<h2 id="十二与第四十至六十七章的闭环">十二、与第四十至六十七章的闭环</h2>
+<p>四十：弱者道之用——不武不怒，都是用弱。</p>
+<p>四十一：大器免成——不筑京观，是不必成那个「武功」。</p>
+<p>四十二：冲气以为和——不怒，气才不和成火。</p>
+<p>四十三：至柔驰骋——不与，是至柔的打法。</p>
+<p>四十四：知足知止——脚停在戈前，就是止。</p>
+<p>四十五：大成若缺——赢了不收刀，那个缺就补不上。</p>
+<p>四十六：知足之足——不贪功，所以不缺。</p>
+<p>四十七：不见而明——不与，是不进那个场子也看得清。</p>
+<p>四十八：为道日损——四句「不」，四个损。</p>
+<p>四十九：无常心——不为之下，就是以人之心为心。</p>
+<p>五十：善摄生——不怒，是不拿命去泄愤。</p>
+<p>五十一：玄德——定功戢兵，是「功成而不有」。</p>
+<p>五十二：知子守母——守母是不进对面的场。</p>
+<p>五十三：盗夸——京观就是盗夸，把成果堆起来给人看。</p>
+<p>五十四：善建不拔——建在下面，拔不动。</p>
+<p>五十五：含德之厚——赤子不怒。</p>
+<p>五十六：玄同——不与，是不制造对立。</p>
+<p>五十七：以奇用兵——奇不是诈，是不按对方的谱走。</p>
+<p>五十八：闷闷——闷闷的将，不耀武。</p>
+<p>五十九：啬——戢兵是啬，把刀收进鞘。</p>
+<p>六十：两不相伤——不与，就是两不相伤。</p>
+<p>六十一：大者宜为下——为之下，是邦交的同一位置。</p>
+<p>六十二：万物之奥——奥是那个最低处，用人从那里起。</p>
+<p>六十三：图难于易——怒起于微，止怒也在微。</p>
+<p>六十四：辅而不塑——托，不推。</p>
+<p>六十五：不打光——不耀武，就是不拿光去照人。</p>
+<p>六十六：善下之——为之下，是善下的用人版。</p>
+<p>六十七：三宝——慈为根，不武不怒是慈的两只手。</p>
+<hr />
+<h2 id="十三儒道校准-6">十三、儒道校准</h2>
+<p>这一章讲兵，最容易引出「儒家主战、道家主和」的旧话。</p>
+<p><strong>这个说法两头都不准。</strong></p>
+<p><strong>儒家对战争极慎重：</strong></p>
+<p><strong>《论语·述而》：</strong> 「子之所慎：齐、战、疾。」</p>
+<p><strong>——孔子一生最慎重的三件事，战是其中之一。</strong></p>
+<p><strong>《论语·颜渊》：</strong> 子贡问政，孔子答「足食、足兵、民信之矣」；子贡问「必不得已而去」，先去兵，再去食，最后留的是「信」。</p>
+<p><strong>——兵是可以去掉的。</strong></p>
+<p><strong>《孟子·尽心下》：</strong> 「春秋无义战。」</p>
+<p><strong>——孟子说得比老子狠：整个春秋，没有一场正义的战争。</strong></p>
+<p><strong>所以「道家反战、儒家好战」这话，一句都站不住。</strong></p>
+<p><strong>真正的分野在判什么：</strong></p>
+<p><strong>孟子判「义不义」——这场仗该不该打。</strong><br />
+<strong>老子判「怒不怒」——打的人稳不稳。</strong></p>
+<p><strong>一个管性质，一个管状态。</strong></p>
+<p><strong>而这两件事的关系，比看起来要深：</strong></p>
+<p><strong>义是别人能替你判的，怒只有自己知道。</strong></p>
+<p><strong>一场「义战」里，主帅照样可以发怒；一场不义的仗，主帅也可能冷静。</strong></p>
+<p><strong>所以老子的这一章，补的是孟子判不到的那一格。</strong></p>
+<p><strong>这里要挡一手：</strong> 不能说儒家不懂「怒」的害处。<strong>《论语·颜渊》「一朝之忿，忘其身，以及其亲，非惑与？」——为一时忿怒忘了自身、连累亲人，这不是糊涂吗？</strong> 孔子看得极清楚。</p>
+<p><strong>还要挡一手：</strong> 也不能把「止戈为武」算作儒家的说法。<strong>这句话出自楚庄王，是霸主的话，被《说文》收进去了。</strong> 它进的是字书，不是经书。</p>
+<p><strong>最后要挡的是：</strong> 这一章不能被读成「战争技术」。<strong>若把「不武、不怒、不与、为之下」当成四种取胜技巧，那它就是《孙子》一类的兵书，而不是《老子》。</strong></p>
+<p><strong>分别在一个字上：技巧的目的是「胜」，本章的目的是「不使这个胜成为那个争」。</strong></p>
+<p><strong>赢了以后收不收刀，是这两条路真正的岔口。</strong></p>
+<hr />
+<h2 id="十四避坑要点-6">十四、避坑要点</h2>
+<p><strong>一、把「不武」读成「不用兵」。</strong></p>
+<p>戈还在手，只是脚停住。<strong>不武不是放下武器，是不拿武器说话。</strong></p>
+<p><strong>二、把「不怒」读成「没情绪」。</strong></p>
+<p>怒从心奴声——发怒的人是被役使的。<strong>不怒是夺回主导权，不是压住火。</strong></p>
+<p><strong>三、把「不与」读成「避战」。</strong></p>
+<p>与是党与，是四手抬一物。<strong>不与是不给对方一个「对面」，不是逃。</strong></p>
+<p><strong>四、把「为之下」读成「客气」。</strong></p>
+<p>下是位置。<strong>站在下面才托得起来；站在上面只能压。</strong></p>
+<p><strong>五、把「古之极」读成「最高境界」。</strong></p>
+<p>《说文》「极，栋也」。<strong>极是梁，横着托住两头，不往上长。</strong></p>
+<p><strong>六、把「用人之力」读成「借力」。</strong></p>
+<p>力是筋。<strong>借是拿过来用，连是传过去。</strong></p>
+<p><strong>七、把这一章读成兵书。</strong></p>
+<p>四句「不」若成了取胜术，就成了《孙子》；<strong>老子要的是「胜而不成争」。</strong></p>
+<p><strong>八、把「配天」读成「天命所归」。</strong></p>
+<p>配是两相当。<strong>不与人配，与天配——换的是配对对象，不是升格。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+不武：止戈为武，打赢了也不堆京观。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+善胜敌者不与，不跟敌人配成一对。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不争之德，是不跟人配，却跟天配上了。</p>
+</blockquote>
+<h2 id="十五本章结语-6">十五、本章结语</h2>
+<p><strong>这一章里最重的一句话，是一个打赢了的人说的。</strong></p>
+<p><strong>邲之战后，潘党要把晋军的尸骨堆成京观，让后人别忘了这次武功。</strong></p>
+<p><strong>楚庄王说：不。</strong></p>
+<p><strong>他说「夫文，止戈为武」——「武」这个字，止加戈。</strong></p>
+<p><strong>止是脚。</strong></p>
+<p><strong>所以「武」的画面不是刀，是脚：脚走到刀跟前，停住。</strong></p>
+<p><strong>这就是「不武」：不是没有刀，是刀在手，脚不动。</strong></p>
+<p><strong>而四句「不」排下来，是一排闸：</strong></p>
+<p><strong>不武——脚停在戈前；</strong><br />
+<strong>不怒——不做那个「奴」的替身；</strong><br />
+<strong>不与——不给对方一个对面；</strong><br />
+<strong>为之下——站到下面去托。</strong></p>
+<p><strong>四条都不是软弱，是「不使力」的四种技术。</strong></p>
+<p><strong>最后一句突然换了方向：「是谓配天，古之极也。」</strong></p>
+<p><strong>全章都在「不与」，收口却是「配」。</strong></p>
+<p><strong>因为「不与」不是不结伴，是换了一个结伴的对象。</strong></p>
+<p><strong>跟人配，配的是输赢；跟天配，配的是生。</strong></p>
+<p><strong>而「极」不是顶，是梁。</strong></p>
+<p><strong>梁不往上长——它横在那儿，把两头托住。</strong></p>
+<p><strong>一间屋子能盖多高，看那根梁吃得住多重。</strong></p>
+<hr />
+<h2 id="本章金句-67">本章金句</h2>
+<p align="center">
+善为士者，不武。
+</p>
+<p align="center">
+武从止从戈，止者足也；
+</p>
+<p align="center">
+非扔其戈，乃停其足。
+</p>
+<p align="center">
+楚庄王胜邲而辞京观，曰：夫文，止戈为武。
+</p>
+<p align="center">
+定功戢兵——功先定，刀后收；
+</p>
+<p align="center">
+胜而不收者，犹未胜也。
+</p>
+<p align="center">
+善战者，不怒。
+</p>
+<p align="center">
+怒从心奴声，奴者役也；
+</p>
+<p align="center">
+火一起，做主者非我。
+</p>
+<p align="center">
+子玉一怒而从晋师，遂败；
+</p>
+<p align="center">
+晋文公一退而霸。
+</p>
+<p align="center">
+善胜敌者，不与。
+</p>
+<p align="center">
+与者党与，四手抬一物；
+</p>
+<p align="center">
+争者两手引一物，皆须有对。
+</p>
+<p align="center">
+不与者，不给对面；
+</p>
+<p align="center">
+无对则无胜负，无胜负则无不服之人。
+</p>
+<p align="center">
+善用人者，为之下。
+</p>
+<p align="center">
+在上者压，在下者托；
+</p>
+<p align="center">
+压出应付，托出本分。
+</p>
+<p align="center">
+郑伯一句「寡人之过」，烛之武一夜退秦师。
+</p>
+<p align="center">
+是谓不争之德，是谓用人之力。
+</p>
+<p align="center">
+力者，筋也，非肌也；
+</p>
+<p align="center">
+肌各管一块，筋连骨传力。
+</p>
+<p align="center">
+是谓配天，古之极也。
+</p>
+<p align="center">
+不与人配，乃与天配；
+</p>
+<p align="center">
+所换者，配对之对象，非身分之高下。
+</p>
+<p align="center">
+极者，栋也，屋脊之横梁；
+</p>
+<p align="center">
+梁不向上长，横而托两端。
+</p>
+<p align="center">
+四不者，四梁也；
+</p>
+<p align="center">
+横在兵事两头，屋乃不倒。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>止戈为武，打赢了不堆京观。</td></tr>
+<tr class="even"><td>行</td><td>今天赢了一次，不摆出来。</td></tr>
+<tr class="odd"><td>归</td><td>不跟人配，才跟天配。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-67">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位（全文贯通）</strong></p>
+<p>上一章第六十七章，确立慈、俭、不敢为天下先三宝，并且点明“慈，以战则胜，以守则固”，把慈作为一切战事守御的根基。本章承接这一脉络，进入战场、将帅、对敌、用人这个高张力的实践场景，把“不争”由心性原则落地为临敌的行动准则。</p>
+<p>春秋时代世人对武士、战将的固有认知，是崇尚勇武、意气勃发、列阵相搏、正面争胜。老子在这里做了一次根本性的价值翻转：真正合道的将帅，核心追求不是击溃对手、斩获战功，而是保全生机。武、怒、对阵相搏，都是向外的执取，落入“有”的对抗框架；而不武、不怒、不与、谦下，是守住虚静，不被胜负、意气裹挟，是“弱者道之用”的实战体现。</p>
+<p>本章不是否定战争，而是区分不得已之守御和主动的征伐逞威。它和六十七章互为表里：六十七章向内立本心，以慈为本；本章向外显行持，讲一个体道之人，在冲突对立之中如何守住慈、守住不争、守住谦下。同时接续六十六章“善下”的逻辑：不仅治国要谦下，临战用人，同样要居下，方能汇聚众人之力。</p>
+<p>真正善于领兵掌兵的士者，不炫耀武力；</p>
+<p>善于作战的人，不会被忿怒的情绪支配；</p>
+<p>善于克敌制胜的人，不陷入和敌人正面缠斗相持；</p>
+<p>善于调动众人才干的人，对人谦下居卑。</p>
+<p>这就是不争的德行，</p>
+<p>这就是善用众人力量的智慧，</p>
+<p>这就是与天道相合，是自古以来至高的准则。</p>
+<p>时代背景：春秋列国征伐不断，贵族甲士、将帅普遍以勇武、敢战、易怒、敢于正面死战为荣。将领常常因一己之怒、贪求战功而兴师开战，两军一旦接战，大量军民生机被摧毁。《左传》中反复记载，将帅意气用事、恃勇轻进招致败亡的案例。老子观察到：战争最大的祸患，不在于敌我对立本身，而在于人内心升起的争胜、逞威、泄愤的执念。这一套临战修养，正是“与物反矣”——世人在战事之中争先、逞武、发怒，体道者收敛躁动，以护生为本。</p>
+<p><strong>逐句终极深解（内嵌核心字造字溯源与春秋语义）</strong></p>
+<p>善为士者，不武</p>
+<p>士【造字溯源】：甲骨文「士」，斧钺之象形，本义持兵器的甲士、军中骨干，是可以领兵作战的武士，并非后世读书文士。</p>
+<p>春秋语境：士，属于军队的核心战力，可充任偏将、先锋，是战场上勇武的代表。</p>
+<p>老子本章义涵：善为士，深谙领兵之道、能够执掌兵事之人。</p>
+<p>武【造字溯源】：金文「武」，从戈、从止（足）。《左传》释“止戈为武”，武的本源内涵，是制止暴乱、平息争端，而非杀伐示威。后世流俗的理解，把武等同于逞强、耀兵、主动攻伐。</p>
+<p>春秋语境：世俗之武，炫耀兵威、主动出击、以武力压服对方。</p>
+<p>老子本章义涵：不武，不是废弃兵器、放弃防御，而是不主动向外张扬武力、不以武力作为威慑炫耀的手段。守住“止戈”的本义，不以武为争胜的工具。武是备用的手段，不是追求的目标。</p>
+<p>善战者，不怒</p>
+<p>怒【造字溯源】：金文「怒」，从心、奴声，内心激荡郁结、意气勃发。怒是一种强烈向外宣泄的情绪执念。</p>
+<p>春秋语境：将帅之怒，往往直接推动开战、不计伤亡冲锋，属于典型的意气驱动。</p>
+<p>老子本章义涵：不怒，不是麻木无感，没有情绪，而是不被忿怒主导决策。慈是护生的本心，由慈生发的果决是冷静的；愤怒是向外的躁动，属于“有”的偏执，一旦以怒领兵，便背离护生的根本，变成泄愤之争。</p>
+<p>善胜敌者，不与</p>
+<p>与【造字溯源】：金文「與」，字形为数手交牵、彼此对接，本义相交、相接、相持。</p>
+<p>春秋语境：与敌，即是两军列阵，正面接触、缠斗厮杀，进入直接的对抗博弈。</p>
+<p>老子本章义涵：不与，不主动落入敌我双方正面相持的对局。能化解则化解，能避其锋芒则避，不把胜负寄托在面对面的厮杀上。这不是怯战，是不进入对手所设定的争夺赛道，最大限度保全敌我双方的生机，呼应全书不争的内核。</p>
+<p>善用人者，为之下</p>
+<p>用【造字溯源】：甲骨文「用」，如盛器，承载而发挥功用。</p>
+<p>春秋语境：用人，统御、任用部属、士卒，借众人之力完成战事。当时上位者多以权势威压驱使下人。</p>
+<p>老子本章义涵：想要调动他人的力量，自身必先取谦下的姿态。承接六十一章大国下流、六十六章江海善下。居高而能下，不以权势压人，众人方才愿意真心归附、出力效命。</p>
+<p>下【造字溯源】：以一横为基准标识，短画在基准之下，表方位卑下、姿态谦退。</p>
+<p>老子本章义涵：为之下，主动居下、后置，放下上位的傲慢。</p>
+<p>是谓不争之德</p>
+<p>德【造字溯源】：金文「德」，从彳、直，行走而合于道，是内在本性向外自然流露的品性。</p>
+<p>春秋语境：德，顺承天道而行的品行。</p>
+<p>老子本章义涵：不争之德，不在胜负、威权、意气上相争。世人作战，争战功、争威名、争一口气；体道者的一切作为，以护生止乱为目标，不起争夺之心。这正是六十五章“与物反矣”的实践。</p>
+<p>是谓用人之力</p>
+<p>力【造字溯源】：金文「力」，摹画手臂筋骨发力之形，代指才干、体能、战力。</p>
+<p>老子本章义涵：不靠一己之勇独担胜负，而是谦下容纳，汇聚、善用所有人的力量。领导者的核心价值，不是自己冲锋最强，而是能整合众力。</p>
+<p>是谓配天，古之极也</p>
+<p>配【造字溯源】：金文「配」，从酉、己，两相契合、相应匹配。</p>
+<p>春秋语境：配天，德行和天道的法则相合同频。</p>
+<p>老子本章义涵：天道的根本是生生，不嗜杀、不逞一时意气；这种不争护生的行持，和生生天道相合。</p>
+<p>极【造字溯源】：金文「極」，房屋最高主梁，引申为顶点、至高不变的准则。</p>
+<p>春秋语境：极，极致、最高法式。</p>
+<p>老子本章义涵：古之极，上古传下来合道的最高准则。</p>
+<p><strong>核心专题全文联动对照</strong></p>
+<p>联动六十七章【慈】：本章不武、不怒、不与，全部根植于慈。一切防御作战，目标是护生，不是杀伐。</p>
+<p>联动六十六章【善下，不争】：善用人者为之下，直接承接江海百谷王、圣人后其身而身先。</p>
+<p>联动四十章【弱者道之用】：不耀武、不逞怒，守柔、收敛躁动，正是弱者道之用在战事上的落地。</p>
+<p>联动六十五章【与物反矣】：世俗将帅崇尚武、怒、正面决胜；道者反向而行，守不争、守谦下、守护生。</p>
+<p>联动三十章【师之所处，荆棘生焉】：老子一贯立场：兵事为不祥，不可轻启，不可嗜杀。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>本章承接六十七章的三宝，专门落在冲突最高的战事场景，把不争之德做完整的落地。</p>
+<p>常人对战将的期待，是勇武敢战、血气刚烈、临阵搏杀。老子重新建立将帅的修养标尺：善于掌兵，不炫耀武力；善于作战，不被愤怒裹挟；善于取胜，不陷入正面缠斗；善于驱使众人，必先谦下待人。</p>
+<p>这里的核心边界非常关键：老子不是反对防御，而是反对把战争变成争名、泄愤、逞强的工具。武只是止乱的备用手段，不是追求；愤怒是内耗的躁动，必须隔离；正面缠斗是不得已的最后选择，不优先选择对抗。</p>
+<p>谦下，才能汇聚众人之力；以护生为底色的不争，契合生生不息的天道，这是古来最高的道则。</p>
+<p>六十七章立内心的根基（慈），本章定临敌的分寸（不争、善下），一内一外，形成一套完整的用兵心法。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：道相逆俗，世人执有向外</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，无为之益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：不出户，知天下；其出弥远，其知弥少，不行而知，不见而明</p>
+<p>48：为学日益、为道日损，损至无为，无事安天下</p>
+<p>49：圣人无常心，消融自我边界，涵容众生</p>
+<p>50：摄生之道，戒生生之厚，守冲则无死地</p>
+<p>51：道生德畜，万物生化之本；生而不有，长而不宰，玄德为本</p>
+<p>52：无中生有，知子守母；用光归明，归元袭常。知雄守雌为途中功夫，知子守母为归根归宿</p>
+<p>53：大道平易，世人好径；内驰外缘，外成盗夸，背离玄德</p>
+<p>54：善建不拔，善抱不脱；由身及天下，以身观身，是不出户知天下的落地践行，德脉相传</p>
+<p>55：含德厚如赤子，精和内蕴；戒益生使气，物壮则老，守柔守和</p>
+<p>56：知者不言，塞兑闭门，挫锐解纷，和光同尘，消融二元，抵达玄同</p>
+<p>57：以正治国，以奇用兵；多有则扰、多为则乱；圣人无为好静，民自化自朴</p>
+<p>58：其政闷闷，察察生伪；祸福倚伏，正善可转；圣人方不割、光不耀，玄同之用</p>
+<p>59：治人事天莫若啬；早服积德，深根固柢，长生久视</p>
+<p>60：治大国若烹小鲜；以道莅天下，两不相伤，德交归焉</p>
+<p>61：大国下流，为天下牝；大者宜为下，邦交守雌谦下</p>
+<p>62：万物之奥，道无弃人；拱璧驷马，不如坐进此道</p>
+<p>63：为无为，事无事，味无味；图难于易，为大于细，圣人终不为大</p>
+<p>64：为之于未有，治之于未乱；慎终如始，辅万物之自然而不敢为</p>
+<p>65：善为道者，非以明民，将以愚之；知稽式，与物反，乃大顺</p>
+<p>66：江海为百谷王，善下；圣人下之、后之，以其不争，故莫能与之争</p>
+<p>67：我有三宝，慈、俭、不敢为天下先；慈以战胜，以守则固</p>
+<p>68：善为士者不武，善战者不怒，善胜敌者不与，善用人者为之下，是谓配天古之极</p>
+<p>继续融合推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》，见第一节。<br />
+〔三〕字书：《说文解字》「士，事也……推十合一为士」「武，楚庄王曰：夫武，定功戢兵。故止戈为武」「怒，恚也，从心奴声」「与，党与也，从舁从与」「力，筋也，象人筋之形」「极，栋也」「止，下基也……故以止为足」，见第四至第九节。<br />
+〔四〕史证：《左传·宣公十二年》邲之战后潘党请筑京观、楚庄王「止戈为武」及「禁暴戢兵」七义；《左传·僖公二十八年》城濮之战「子玉怒，从晋师」而败；《左传·僖公三十年》郑伯「吾不能早用子……是寡人之过也」而烛之武退秦师。见第二节。<br />
+〔五〕儒道对读：《论语·述而》「子之所慎：齐、战、疾」、《论语·颜渊》「足食足兵民信」与「一朝之忿」、《孟子·尽心下》「春秋无义战」。见第十三节。<br />
+〔六〕内证：参本书第八章（上善若水）、第二十二章（夫唯不争）、第三十章（师之所处荆棘生焉）、第四十章（弱者道之用）、第六十五章（与物反）、第六十六章（善下之）、第六十七章（三宝）。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

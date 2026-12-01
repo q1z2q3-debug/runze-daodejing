@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十九章｜天下神器</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch28.html" data-next="ch30.html"><h1 id="第二十九章天下神器">第二十九章｜天下神器</h1>
+<blockquote>
+<p><strong>落卷</strong>｜卷内第九章（本卷共二十四章）</p>
+</blockquote>
+<p align="center">
+将欲取天下而为之，吾见其不得已。
+</p>
+<p align="center">
+天下神器，不可为也，不可执也。
+</p>
+<p align="center">
+为者败之，执者失之。
+</p>
+<p align="center">
+故物或行或随；或歔或吹；
+</p>
+<p align="center">
+或强或羸；或载或隳。
+</p>
+<p align="center">
+是以圣人去甚，去奢，去泰。
+</p>
+<hr />
+<h2 id="本章导读-28">本章导读</h2>
+<p>上一章收在「大制不割」——最高明的裁制，刀不动。这一章接着往下问一层：<strong>刀虽然放下了，可手上还有没有别的动作？</strong></p>
+<p>有。<strong>捏。</strong></p>
+<p>第二十八章挡的是「切」，本章挡的是「捏」。切是把整体剖成块，捏是把散着的差异攥成一团。<strong>两样都要用刀用力的地方不一样，病根却是一个：人不肯让天下保持它本来的样子。</strong></p>
+<p>所以本章第一句就把话说死了：「将欲取天下而为之，吾见其不得已。」</p>
+<p>而全章最要紧的，是那个「和」与「合」的分界。</p>
+<p><strong>道法自然，是「和」，不是「合」。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>上一章挡「切」，这一章挡「捏」；病根同一个：不肯让天下保持它本来的样子。</p>
+<h2 id="本章原文-28">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+将欲取天下而为之，吾见其不得已。天下神器，不可为也，不可执也。为者败之，执者失之。故物或行或随；或歔或吹；或强或羸；或载或隳。是以圣人去甚，去奢，去泰。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：将欲取天下而为之，吾见其不得已。天下神器也，非可为者也。为者败之，执者失之。物或行或随，或歔或吹，或强或羸，或培或隳。是以圣人去甚，去奢，去泰。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书本作「天下神器也，非可为者也」，无「不可执也」一句，义可互足。「取」，《说文》「捕取也」，本义捕获、割取战获之耳，用于「取天下」，自带猎获之意。「不得已」两读：一读「不得其已」，谓终不能成；一读「迫不得已」，谓非其本心。本书从前读。「神器」：神谓不测、不由人主，器谓一体之全，非后世「符玺」之义。「歔」，缓呵气；「吹」，急促出气。「羸」，弱也。「隳」，毁也；帛书作「培」，培土增益，与「隳」相对，一说「载」读为「培」。「甚」，过度；「奢」，无度；「泰」，通「太」，骄纵越分。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>将欲取天下而为之，吾见其不得已——「取」本义割取战获之耳，用在这里自带猎获之意。</td></tr>
+<tr class="even"><td>用</td><td>天下神器，不可为也，不可执也；为者败之，执者失之。</td></tr>
+<tr class="odd"><td>落</td><td>物或行或随，或歔或吹，或强或羸，或载或隳；故去甚、去奢、去泰。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：上一章挡「切」，这一章挡「捏」；病根同一个：不肯让天下保持它本来的样子。</p>
+<h2 id="核心词">核心词｜10 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>取</strong></td><td>《说文》「捕取也」，割取战获之耳</td><td>自带猎获之意</td></tr>
+<tr class="even"><td><strong>不得已</strong></td><td>不得其已，终不能成</td><td>非「迫不得已」</td></tr>
+<tr class="odd"><td><strong>神器</strong></td><td>神谓不测，器谓一体之全</td><td>非符玺</td></tr>
+<tr class="even"><td><strong>执</strong></td><td>握持不放</td><td>执者失之</td></tr>
+<tr class="odd"><td><strong>歔</strong></td><td>缓呵气</td><td>或歔或吹</td></tr>
+<tr class="even"><td><strong>吹</strong></td><td>急促出气</td><td>同上</td></tr>
+<tr class="odd"><td><strong>隳</strong></td><td>毁</td><td>或载或隳</td></tr>
+<tr class="even"><td><strong>甚</strong></td><td>过度</td><td>去甚</td></tr>
+<tr class="odd"><td><strong>奢</strong></td><td>无度</td><td>去奢</td></tr>
+<tr class="even"><td><strong>泰</strong></td><td>通太，骄纵越分</td><td>去泰</td></tr>
+</tbody></table></div>
+<h2 id="一位置二十八章挡切本章挡捏">一、位置：二十八章挡「切」，本章挡「捏」</h2>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>所挡</th>
+<th>手法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第二十八章</td>
+<td>切</td>
+<td>刀——剖开、分类、定终局</td>
+</tr>
+<tr class="even">
+<td>本章</td>
+<td>捏</td>
+<td>手——攥紧、抹平、归一</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十八章说「大制不割」，是让那把刀不动。可是刀放下了，人还有手：手会攥。</p>
+<p><strong>切是把一个整体分成几块；捏是把几块不同捏成一个。</strong></p>
+<p>一个是「分」，一个是「合」。</p>
+<p>老子对这两样都不放心。他放心的是那样东西：<strong>万物本来就不齐，本来就不用管。</strong></p>
+<hr />
+<p><strong>本章的时代底色：一个相信「天下可以设计」的年代</strong></p>
+<p>春秋的霸主不止会盟，还要整顿内政。</p>
+<p>管仲相齐，「叁其国而伍其鄙」（《国语·齐语》），把国、鄙、工商、士农分编成册；子产治郑，作封洫、铸刑书，把田界与刑名一条条定下来。<strong>这些都是按一张蓝图重整。</strong></p>
+<p>它们有实效。所以当时人相信：<strong>天下是可以设计的，只要蓝图够好、手段够强。</strong></p>
+<p>老子的反驳不在效果，在前提：天下是「神器」——<strong>一个自己会运转的整体。你设计得越好，它越不像它自己。</strong></p>
+<p>而「取」字的本相是猎获（见第四节）。<strong>那个念头一起，你已经把它当了猎物；当了猎物，它就只剩两条路：被你按住，或者跑掉。</strong></p>
+<hr />
+<h2 id="二和与合两个字的本相">二、和与合：两个字的本相</h2>
+<p>这一节的分别，是本章的骨。</p>
+<p><strong>「和」</strong>，《说文》「相应也」，从口禾声。古字作「龢」，《说文》「调也」，从龠——<strong>龠是编管的排箫。</strong></p>
+<p>所以「和」这个字的本相，是<strong>声音的相应</strong>：几支管子长短不一，吹出来的音高低不同，凑在一起才成调。</p>
+<p><strong>「合」</strong>，《说文》「亼口也」，从亼从口。亼是器盖，<strong>合是盖与器相扣</strong>：两半对上了，严丝合缝，成了一个东西。</p>
+<p>两个字的本相差在这儿：</p>
+<p><strong>和，是各不相同的声，在同一个调里共存。</strong><br />
+<strong>合，是两个不同的形，扣成一个整体，边就没了。</strong></p>
+<p>这就是我们此前定下的那对区分，在字上第一次落实：</p>
+<p><strong>和：各守边界，差异共存，彼此共振，共生出新的生机。</strong><br />
+<strong>合：抹去边界，削平差异，人为捏成单一形态。</strong></p>
+<p>一句分辨：<strong>和是听得见的，合是摸得着的。</strong></p>
+<hr />
+<h2 id="三和实生物同则不继老子不是孤例">三、「和实生物，同则不继」：老子不是孤例</h2>
+<p>这套分别不是老子一个人的发明。春秋前后，「和」「同」之辨是士人共有的议题，两处记载最清楚。</p>
+<p><strong>一是史伯对郑桓公。</strong>《国语·郑语》：「和实生物，同则不继。以他平他谓之和，故能丰长而物归之；若以同裨同，尽乃弃矣。」</p>
+<p><strong>「以他平他」——用这个去平衡那个，才叫和；「以同裨同」——拿相同的去添相同的，添到尽就完了。</strong></p>
+<p><strong>二是晏婴论和同。</strong>《左传·昭公二十年》，齐侯问「和与同异乎」，晏子对以羹与琴：</p>
+<blockquote>
+<p>「和如羹焉，水、火、醯、醢、盐、梅，以烹鱼肉……若以水济水，谁能食之？若琴瑟之专壹，谁能听之？同之不可也如是。」</p>
+</blockquote>
+<p>一锅羹，水火盐梅各不同，才有味；<strong>若只拿水去兑水，谁吃得下？琴瑟只弹一个音，谁听得下去？</strong></p>
+<p>这一段最妙，恰恰用「声」来讲「和」——与「龢」字从龠正是一路。</p>
+<p>老子说的「道法自然」，就是史伯那个「和」，就是晏婴那锅羹。</p>
+<p><strong>而「取天下而为之」，就是「以同裨同」，就是以水济水。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="29" data-stem="ch29b-yi-guo-geng">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="一锅羹各样都在，一味兑一味就没人吃" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 九 章 · 一 锅 羹</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一锅羹</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">和实生物，同则不继。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">史伯：「和实生物，同则不继」；晏婴：「和如羹焉，水、火、醯、醢、盐、梅，以烹鱼肉」。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459">「若以水济水，谁能食之？」——和是各样相济，同是一样加一样。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、各样都在：水火醯醢盐梅，一样不少</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="310" x2="336" y2="310" stroke="#DCCBB0" stroke-width="0.9"/>
+<ellipse cx="148" cy="226" rx="54" ry="8" fill="#F3EAD8" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M94,226 L108,268 Q148,280 188,268 L202,226 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="86" y="214" width="9" height="14" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="201" y="214" width="9" height="14" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="118" y1="272" x2="118" y2="300" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="178" y1="272" x2="178" y2="300" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="148" y1="278" x2="148" y2="300" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="118" y="216" width="14" height="12" fill="#D9C7A6" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="150" cy="222" r="6" fill="#E6C9A8" stroke="#2F2A24" stroke-width="0.7"/>
+<ellipse cx="174" cy="224" rx="10" ry="4" fill="#F6EFE0" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M188,218 q10,-4 16,4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<polygon points="100,312 105,296 110,312" fill="#A2503B" stroke="none" opacity="0.55"/>
+<polygon points="136,312 141,296 146,312" fill="#A2503B" stroke="none" opacity="0.55"/>
+<polygon points="178,312 183,296 188,312" fill="#A2503B" stroke="none" opacity="0.55"/>
+<text x="244" y="216" font-size="5.6" fill="#4A5C55">和</text>
+<text x="244" y="232" font-size="4.2" fill="#2F2A24">各守边界</text>
+<text x="244" y="244" font-size="4.2" fill="#2F2A24">差异共存</text>
+<text x="244" y="258" font-size="3.9" fill="#8A7C69">听得见的</text>
+<text x="24" y="338" font-size="5.1" fill="#A2503B">二、以水济水：一味兑一味，就没人吃</text>
+<rect x="26" y="350" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="496" x2="336" y2="496" stroke="#DCCBB0" stroke-width="0.9"/>
+<ellipse cx="148" cy="412" rx="54" ry="8" fill="#F3EAD8" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M94,412 L108,454 Q148,466 188,454 L202,412 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="86" y="400" width="9" height="14" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="201" y="400" width="9" height="14" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="118" y1="458" x2="118" y2="486" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="178" y1="458" x2="178" y2="486" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="148" y1="464" x2="148" y2="486" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="104" y1="428" x2="192" y2="428" stroke="#6E8A6E" stroke-width="0.8"/>
+<path d="M114,438 q12,-4 24,0 q12,4 24,0" fill="none" stroke="#6E8A6E" stroke-width="0.7"/>
+<path d="M118,448 q12,-4 24,0 q12,4 24,0" fill="none" stroke="#6E8A6E" stroke-width="0.6"/>
+<path d="M224,374 L270,374 L264,400 Q247,406 230,400 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="238" y="364" width="16" height="10" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M233,364 L259,364 L254,357 L238,357 Z" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M224,382 q-14,2 -20,10" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M248,358 q18,-4 30,10" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="204" y1="393" x2="198" y2="410" stroke="#6E8A6E" stroke-width="0.9"/>
+<polygon points="100,498 105,482 110,498" fill="#A2503B" stroke="none" opacity="0.55"/>
+<polygon points="136,498 141,482 146,498" fill="#A2503B" stroke="none" opacity="0.55"/>
+<polygon points="178,498 183,482 188,498" fill="#A2503B" stroke="none" opacity="0.55"/>
+<text x="280" y="434" font-size="5.6" fill="#A2503B">同</text>
+<text x="280" y="450" font-size="4.2" fill="#2F2A24">抹去边界</text>
+<text x="280" y="462" font-size="4.2" fill="#2F2A24">只剩一样</text>
+<text x="280" y="476" font-size="3.9" fill="#8A7C69">摸得着的</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">「和」：几支管子长短不一，音高低不同，凑在一起才成调。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">「合」：两半对上，严丝合缝，边没了——差异也就没了。</text>
+<text x="24" y="554" font-size="4.8" fill="#4A5C55">道法自然是和，不是合：他不肯让不同的声音同时存在，他要一个音。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="6.0" fill="#2F2A24" text-anchor="middle">一样不少，才有味；一味兑一味，谁吃得下。</text>
+<text x="190" y="608" font-size="5.0" fill="#4A5C55" text-anchor="middle">以他平他谓之和；以同裨同，尽乃弃矣。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">和是各不相同的声，在同一个调里共存；合是两个不同的形，扣成一个整体，边就没了。</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">一锅羹，水火盐梅各不同，才有味；若只拿水去兑水，谁吃得下？</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「三、「和实生物，同则不继」：老子不是孤例」</i><b>一锅羹</b>读图一句：和是各不相同的声，在同一个调里共存；合是两个不同的形，扣成一个整体，边就没了。</figcaption>
+</figure>
+<h2 id="四将欲取天下而为之">四、将欲取天下而为之</h2>
+<p>「取」这个字要停一下。</p>
+<p><strong>《说文》「取，捕取也」</strong>——本义是捕获。字形从又从耳：<strong>古代战场上割下敌人的左耳回去记功，那个动作叫「取」。</strong></p>
+<p>所以「取天下」三个字，字面上就带着猎获的味道：<strong>把天下当猎物。</strong></p>
+<p>这不是修辞的偶然。老子选这个字，是在说：你心里那个念头，本来就不是「治理」，是「拿到」。</p>
+<p>而「为之」，是动手改。<strong>取是把它抓住，为是把它改成我要的样子。</strong></p>
+<p>两个动作连起来，就是「合」的完整工序：<strong>先攥住，再捏。</strong></p>
+<p>与第二十五章「道法自然」正面对上：<strong>道连自己都不改，人却要改天下。</strong></p>
+<hr />
+<h2 id="五吾见其不得已两读">五、「吾见其不得已」：两读</h2>
+<p>「不得已」有两种读法，都通，但意思差得远。</p>
+<p><strong>一读「不得其已」</strong>：已，止也。终不能止、终不能成——<strong>我看他做不成。</strong></p>
+<p><strong>一读「迫不得已」</strong>：非其本心，被形势推着不得不做。</p>
+<p>本书从前读。理由是上下文：下面紧接着说「为者败之，执者失之」，全是败与失，<strong>这是预告结局，不是解释动机。</strong></p>
+<p>一句分辨：<strong>不是「他没办法才这么做」，是「他这么做，最后一定没办法」。</strong></p>
+<hr />
+<h2 id="六神器不可为不可执">六、神器：不可为，不可执</h2>
+<p>「天下神器」。</p>
+<p><strong>「神」，不是神灵，是不可测、不由人主。</strong> 它有它自己的运化，你摸不透下一手。<br />
+<strong>「器」，不是器具，是一体之全。</strong> 天下是一整个，不是一个可以拆开重装的件。</p>
+<p>合起来，「神器」说的是：<strong>这是一个自己会运转的整体，不是你的工具。</strong></p>
+<p>后来「神器」专指帝王符玺、政权象征，那是后起的用法，读本章要先把这个印象放掉——<strong>老子不是在说「政权神圣不可觊觎」，他是在说「这个东西不归你摆弄」。</strong></p>
+<p>紧接着两个「不可」：</p>
+<p><strong>「不可为也」——不能造作。</strong> 这是要改它。<br />
+<strong>「不可执也」——不能把持。</strong> 这是要攥住它。</p>
+<p>一个向外动，一个向内攥。<strong>两样都犯，因为两样都建立在同一个前提上：它是我的。</strong></p>
+<p>「为者败之，执者失之」——不是报应，是机制：<strong>你一动手，它就开始变形；你一攥紧，它就开始滑走。</strong></p>
+<p>这与第二十六章「以身轻天下」是一路的：天下厚重，一己之智轻，<strong>以轻御重，必倾。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="29" data-stem="ch29-tian-xia-shen-qi">
+<svg viewBox="0 0 380 908" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="长短本就不齐，能调成调，不能削成一根" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="908" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 九 章 · 神 器</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">天下神器</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">万物本来就不齐，本来就不用管。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">「和」，《说文》「相应也」，古字「龢」从龠——龠就是编管；「合」，《说文》「亼口也」，盖与器相扣。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459">「神器」：神是不测、不由人主，器是一体之全；不是后世「符玺」之义。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、编管：六管长短不齐，凑在一起才成调</text>
+<rect x="26" y="164" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="46" y1="292" x2="192" y2="292" stroke="#E6D8C2" stroke-width="0.8"/>
+<rect x="56" y="228" width="13" height="62" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="62.5" cy="279" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="77" y="202" width="13" height="88" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="83.5" cy="279" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="98" y="246" width="13" height="44" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="104.5" cy="279" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="119" y="188" width="13" height="102" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="125.5" cy="279" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="140" y="220" width="13" height="70" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="146.5" cy="279" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="161" y="238" width="13" height="52" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="167.5" cy="279" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="51" y1="228" x2="179" y2="228" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="51" y1="264" x2="179" y2="264" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="204" y="216" font-size="4.5" fill="#2F2A24">或行或随</text>
+<text x="204" y="229" font-size="4.5" fill="#2F2A24">或歔或吹</text>
+<text x="204" y="242" font-size="4.5" fill="#2F2A24">或强或羸</text>
+<text x="204" y="255" font-size="4.5" fill="#2F2A24">或载或隳</text>
+<text x="204" y="276" font-size="3.9" fill="#8A7C69">四组八样，各是各的形状</text>
+<text x="204" y="288" font-size="3.9" fill="#8A7C69">不是毛病，是料性</text>
+<text x="24" y="338" font-size="5.1" fill="#A2503B">二、两病：一「为」，一「执」</text>
+<rect x="26" y="350" width="328" height="150" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="190" y1="360" x2="190" y2="490" stroke="#E6D8C2" stroke-width="0.6"/>
+<line x1="46" y1="468" x2="150" y2="468" stroke="#E6D8C2" stroke-width="0.8"/>
+<rect x="58" y="412" width="13" height="56" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="64.5" cy="457" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="80" y="412" width="13" height="56" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="86.5" cy="457" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="102" y="412" width="13" height="56" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="108.5" cy="457" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<rect x="124" y="412" width="13" height="56" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<circle cx="130.5" cy="457" r="1.7" fill="none" stroke="#2F2A24" stroke-width="0.6"/>
+<line x1="46" y1="406" x2="152" y2="406" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="99" y="398" font-size="3.9" fill="#A2503B" text-anchor="middle">削到这一齐</text>
+<text x="99" y="486" font-size="4.5" fill="#A2503B" text-anchor="middle">为：削成一样齐</text>
+<text x="99" y="497" font-size="3.9" fill="#8A7C69" text-anchor="middle">音就没了——调不成调</text>
+<line x1="212" y1="468" x2="316" y2="468" stroke="#E6D8C2" stroke-width="0.8"/>
+<rect x="224" y="416" width="12" height="52" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="240" y="404" width="12" height="64" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="256" y="420" width="12" height="48" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="272" y="410" width="12" height="58" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<ellipse cx="252" cy="438" rx="46" ry="22" fill="none" stroke="#A2503B" stroke-width="1.3"/>
+<text x="252" y="394" font-size="3.9" fill="#A2503B" text-anchor="middle">攥成一束</text>
+<text x="252" y="486" font-size="4.5" fill="#A2503B" text-anchor="middle">执：攥住不放</text>
+<text x="252" y="497" font-size="3.9" fill="#8A7C69" text-anchor="middle">管子捏死，吹不响</text>
+<text x="24" y="524" font-size="5.1" fill="#4A5C55">三、和与合：一个听得见，一个摸得着</text>
+<rect x="26" y="536" width="328" height="88" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="192" y1="544" x2="192" y2="616" stroke="#E6D8C2" stroke-width="0.6"/>
+<line x1="46" y1="584" x2="132" y2="584" stroke="#E6D8C2" stroke-width="0.8"/>
+<rect x="56" y="556" width="10" height="26" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="72" y="544" width="10" height="38" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="88" y="564" width="10" height="18" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="104" y="552" width="10" height="30" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="51" y1="570" x2="119" y2="570" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="152" y="566" font-size="5.2" fill="#4A5C55">和</text>
+<text x="152" y="580" font-size="4.2" fill="#2F2A24">长短不一，</text>
+<text x="152" y="592" font-size="4.2" fill="#2F2A24">同调共存</text>
+<text x="152" y="606" font-size="3.9" fill="#8A7C69">听得见的</text>
+<rect x="230" y="560" width="56" height="24" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<polygon points="230,560 286,560 272,546 244,546" fill="#E4D3B2" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="306" y="566" font-size="5.2" fill="#A2503B" text-anchor="middle">合</text>
+<text x="306" y="580" font-size="4.2" fill="#2F2A24" text-anchor="middle">盖扣上，</text>
+<text x="306" y="592" font-size="4.2" fill="#2F2A24" text-anchor="middle">边就没了</text>
+<text x="306" y="606" font-size="3.9" fill="#8A7C69" text-anchor="middle">摸得着的</text>
+<text x="24" y="642" font-size="5.1" fill="#A2503B">四、三去：全是减法，不添一件</text>
+<rect x="26" y="654" width="104" height="30" fill="#F6EFE0" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="38" y="673" font-size="4.5" fill="#2F2A24">去甚</text>
+<text x="72" y="673" font-size="3.7" fill="#8A7C69">过度</text>
+<rect x="138" y="654" width="104" height="30" fill="#F6EFE0" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="150" y="673" font-size="4.5" fill="#2F2A24">去奢</text>
+<text x="184" y="673" font-size="3.7" fill="#8A7C69">无度</text>
+<rect x="250" y="654" width="104" height="30" fill="#F6EFE0" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="262" y="673" font-size="4.5" fill="#2F2A24">去泰</text>
+<text x="296" y="673" font-size="3.7" fill="#8A7C69">骄纵越分</text>
+<text x="24" y="700" font-size="4.1" fill="#4A5C55">三个字是同一件事的三个浓度：过分、没有节制、凌驾一切。</text>
+<text x="24" y="722" font-size="4.8" fill="#2F2A24">「取天下而为之」：取，本义是捕获；为，是把它改成我要的样子。</text>
+<text x="24" y="738" font-size="4.8" fill="#2F2A24">「不可为」「不可执」：一个向外动，一个向内攥——两样都基于同一句：它是我的。</text>
+<text x="24" y="756" font-size="4.8" fill="#4A5C55">去甚、去奢、去泰：功夫不在外头，不在改造天下，在清理自己。</text>
+<line x1="24" y1="774" x2="338" y2="774" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="782" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="798" font-size="6.0" fill="#2F2A24" text-anchor="middle">天下是神器，不是你的工具。</text>
+<text x="190" y="810" font-size="5.0" fill="#4A5C55" text-anchor="middle">为者败之，执者失之——不是不够强，是它本来不是给你捏的。</text>
+<line x1="20" y1="836" x2="360" y2="836" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="850" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="866" font-size="8.4" fill="#2F2A24">切是把一个整体分成几块，捏是把几块不同捏成一个；老子两样都不放心。</text>
+<text x="20" y="882" font-size="8.4" fill="#2F2A24">和是听得见的，合是摸得着的。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「六、神器：不可为，不可执」</i><b>天下神器</b>读图一句：切是把一个整体分成几块，捏是把几块不同捏成一个；老子两样都不放心。</figcaption>
+</figure>
+<h2 id="七四组或与第二章相的区别">七、四组「或」：与第二章「相」的区别</h2>
+<p>「故物或行或随；或歔或吹；或强或羸；或载或隳。」</p>
+<p>四组对举，是「和」的实例清单：</p>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>组</th>
+<th>两端</th>
+<th>所说</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>一</td>
+<td>行／随</td>
+<td>有的先行，有的跟从</td>
+</tr>
+<tr class="even">
+<td>二</td>
+<td>歔／吹</td>
+<td>有的缓呵，有的急吹</td>
+</tr>
+<tr class="odd">
+<td>三</td>
+<td>强／羸</td>
+<td>有的强，有的弱</td>
+</tr>
+<tr class="even">
+<td>四</td>
+<td>载／隳</td>
+<td>有的成，有的毁</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里有个极易滑过去的字：<strong>四个「或」。</strong></p>
+<p>第二章那六组对偶用的是「相」：有无<strong>相</strong>生、难易<strong>相</strong>成……那是讲<strong>关系</strong>——两方彼此生成。<br />
+本章用的是「或」：<strong>或</strong>行<strong>或</strong>随。这是讲<strong>分布</strong>——有的这样，有的那样。</p>
+<p><strong>「相」说的是两个东西之间的互动，「或」说的是一群东西各自的形状。</strong></p>
+<p>老子换了字，因为要说的不是一回事：第二章讲万物怎么互相生出来，本章讲万物本来就长成各样。<strong>不是「互相成就」，是「各是各的」。</strong></p>
+<p>这一分很要紧，因为它挡住了那种读法：把「或行或随」读成「行与随互相补充、缺一不可」。<strong>老子没这个意思。他的意思是：天下本来就不齐，而这不齐不是缺陷，是常态。</strong></p>
+<p>一句分辨：<strong>第二章讲「相」，本章讲「或」；一个讲关系，一个讲分布。</strong></p>
+<hr />
+<h2 id="八是以圣人去甚去奢去泰">八、是以圣人去甚，去奢，去泰</h2>
+<p>三个「去」，三个字，全是减法。</p>
+<p><strong>「甚」，过度。</strong>「奢」，无度。<strong>「泰」，通「太」，骄纵越分。</strong></p>
+<p>三个字其实是一件事的三个浓度：<strong>心里那个「我要」越来越过分，越来越没有节制，最后长到凌驾一切。</strong></p>
+<p>所以圣人的功夫不在外头——<strong>不在改造天下，在清理自己。</strong></p>
+<p>「去」这个字选得准：<strong>去是拿走，不是添加。</strong> 全章没有一个「应当如何做」，只有三个「去掉」。</p>
+<p>这是全书的一条暗线：<strong>道家的修行是减法。</strong>（第四十八章会说「为道日损」，那时再展开。）</p>
+<p>与第二十四章接上：自见、自伐、自矜，正是「甚」「奢」「泰」的三种面孔。<strong>去掉的其实是同一批东西。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="29" data-stem="ch29c-yi-zhi-wan">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="碗就那么大，添到溢出来，多余的是那一口" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 九 章 · 一 只 碗</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只碗</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">去甚，去奢，去泰。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.5" fill="#2F2A24" text-anchor="middle">「甚」是过度，「奢」是无度，「泰」通「太」，是骄纵越分——三字一件事的三个浓度。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459">碗只有这么大，水只有这么多；「取天下而为之」的那个「为」，就是往里添。</text>
+<text x="24" y="152" font-size="5.1" fill="#A2503B">一、满到溢出来：继续添，就溢到桌上</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="292" x2="336" y2="292" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M102.0,230 L114.0,276 Q146,285 178.0,276 L190.0,230 Z" fill="#F6EFE0" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="146" cy="230" rx="44.0" ry="6" fill="#E4D3B2" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="146" cy="231" rx="41.0" ry="4.5" fill="#EDE2CB" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M106.86956521739131,234 Q146,239 185.1304347826087,234" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M250,198 L288,198 L282,222 Q269,228 256,222 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="261" y="190" width="14" height="8" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M257,190 L279,190 L275,184 L261,184 Z" fill="#E4D3B2" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M270,185 q16,-4 26,8" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="242" y1="220" x2="190" y2="230" stroke="#6E8A6E" stroke-width="1.0"/>
+<path d="M102,232 Q96,260 100,284" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<ellipse cx="100" cy="288" rx="22" ry="5" fill="#E8EDE0" stroke="#4A5C55" stroke-width="0.8"/>
+<text x="24" y="338" font-size="5.1" fill="#4A5C55">二、拿走之后：碗还是平平一碗</text>
+<rect x="26" y="350" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="40" y1="478" x2="336" y2="478" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M102.0,416 L114.0,462 Q146,471 178.0,462 L190.0,416 Z" fill="#F6EFE0" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="146" cy="416" rx="44.0" ry="6" fill="#E4D3B2" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="146" cy="417" rx="41.0" ry="4.5" fill="#EDE2CB" stroke="#2F2A24" stroke-width="0.6"/>
+<path d="M110.34782608695653,436 Q146,441 181.65217391304347,436" fill="none" stroke="#4A5C55" stroke-width="1.1"/>
+<path d="M250,384 L288,384 L282,408 L256,408 Z" fill="none" stroke="#E6D8C2" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.7"/>
+<text x="268" y="424" font-size="3.7" fill="#A79A86" text-anchor="middle">壶已撤走</text>
+<ellipse cx="104" cy="474" rx="20" ry="5" fill="none" stroke="#E6D8C2" stroke-width="0.7" stroke-dasharray="3 3"/>
+<text x="100" y="492" font-size="3.7" fill="#A79A86" text-anchor="middle">擦过的水痕</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">碗的容量是它自己的，不由「我要多少」定；水也是水自己的，不由「我添多少」定。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">溢出来的不是水多，是碗少：去，是知道碗只有这么大，拿走多余的那一口。</text>
+<text x="24" y="554" font-size="4.8" fill="#4A5C55">三去不是三件工艺，是一个「我要」的三个浓度：过分、没有节制、凌驾一切。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="6.0" fill="#2F2A24" text-anchor="middle">去是拿走，不是添加。</text>
+<text x="190" y="608" font-size="5.0" fill="#4A5C55" text-anchor="middle">拿走的是过度的冲动，不是正常的需求。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">不是「他没办法才这么做」，是「他这么做，最后一定没办法」。</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">三去不是三件工艺，是一个「我要」的三个浓度。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、是以圣人去甚，去奢，去泰」</i><b>一只碗</b>读图一句：不是「他没办法才这么做」，是「他这么做，最后一定没办法」。</figcaption>
+</figure>
+<h2 id="九与第二十至二十八章的闭环">九、与第二十至二十八章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>周行反</td>
+<td>不割</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>知雄守雌</td>
+<td>归朴</td>
+</tr>
+<tr class="odd">
+<td>守朴王</td>
+<td>内守外用</td>
+<td>无弃</td>
+</tr>
+<tr class="even">
+<td>强合王</td>
+<td>取天下而为之</td>
+<td>败、失</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：体察道之精信。<br />
+第二十二章：抱一，洼则盈、曲则全。<br />
+第二十三章：多言数穷，希言自然。<br />
+第二十四章：自见自伐皆是赘行。<br />
+第二十五章：王法地，道法自然。<br />
+第二十六章：重为轻根，静为躁君。<br />
+第二十七章：无迹、无执、无弃。<br />
+第二十八章：知雄守雌，大制不割。<br />
+本章：<strong>天下不可强执强为；和不是合。</strong></p>
+<p>十章连读，是一条收束的路：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线。</strong></p>
+<p>到本章，那条线终于划出来了：<strong>线内是「和」，线外是「合」。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>众人</td>
+<td>想掌控局面、改造他人，本能地同化周遭</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>以教化匡正，主动纠偏，求一个人伦的合</td>
+</tr>
+<tr class="odd">
+<td>体道</td>
+<td>神器之守</td>
+<td>接纳万物本然不齐，只护和，不求合</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十儒道校准-6">十、儒道校准</h2>
+<p><strong>一、儒家自己也有和同之辨，而且比老子更早成形。</strong>《论语·子路》「君子和而不同，小人同而不和」——<strong>和而不流，同则不生。</strong></p>
+<p>所以本章不能写成「儒家求合、道家求和」，那是把孔子看扁了。</p>
+<p><strong>二、真正的差别在范围。</strong> 孔子的和同之辨，落在<strong>人伦</strong>：君子与人不强求一致，而能与人和睦。老子的和合之辨，落在<strong>治道</strong>：天下这个整体，不可以人的蓝图捏成一形。</p>
+<p><strong>三、差别还在发心上。</strong> 儒家的中庸，是「用中正之道去引导、匡正」，目标是成就一个善的秩序；老子的去甚去奢去泰，是<strong>先把「我要改造你」这个念头本身拿掉</strong>。</p>
+<p>一句收束：<strong>儒家的功夫在人之间，老子的功夫在自己心里。</strong></p>
+<hr />
+<h2 id="十一避坑要点-7">十一、避坑要点</h2>
+<ol type="1">
+<li><strong>把「取天下」读成夺取政权。</strong> 「取」本义捕获，老子讽的是那个「猎获」的心态，不是鼓励或反对某个政权。</li>
+<li><strong>把「不得已」读成「迫不得已」。</strong> 本书从「不得其已」一读：终不能成。</li>
+<li><strong>把「神器」读成符玺、政权象征。</strong> 那是后起的词义，本章说的是「自运的整体，不归你摆弄」。</li>
+<li><strong>把四组「或」读成「互相补充、缺一不可」。</strong> 那是第二章的「相」，本章是「或」，讲并立，不讲互动。</li>
+<li><strong>把「和」读成一团和气、不辨是非。</strong> 和的前提是差异还在；差异没了，那是同。</li>
+<li><strong>把「去甚去奢去泰」读成苦行、自虐。</strong> 去的是过度的冲动，不是正常的需求。</li>
+<li><strong>把「道法自然是和」写成「道家求和、儒家求合」。</strong> 孔子讲「和而不同」，比谁都清楚；差别在范围与发心。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+上一章挡「切」，这一章挡「捏」。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+病根同一个：不肯让天下保持它本来的样子。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+道法自然是「和」，不是「合」。</p>
+</blockquote>
+<h2 id="十二本章结语-7">十二、本章结语</h2>
+<p>这一章的分量，全压在那个「和」字上。</p>
+<p>老子没有说天下应当怎样，他说的是：<strong>天下本来就已经是那样了，你别动。</strong></p>
+<p>万物或行或随、或歔或吹、或强或羸、或载或隳——<strong>这不是一幅需要整理的乱画，这是一首已经成的曲子。</strong></p>
+<p>而人的毛病，恰恰是听不得这首曲子里的杂音。</p>
+<p>于是他要修，要齐，要统一，要「取天下而为之」。<strong>他不肯让不同的声音同时存在，他要一个音。</strong></p>
+<p>晏婴那句话说得真好：<strong>琴瑟专壹，谁能听之。</strong></p>
+<p>一句收束：<strong>和是许多个音成一个调，合是一个音盖住全部；道法自然，是和。</strong></p>
+<hr />
+<h2 id="本章金句-28">本章金句</h2>
+<blockquote>
+<p>切是把一个整体分成几块，捏是把几块不同捏成一个；老子两样都不放心。</p>
+<p>和是听得见的，合是摸得着的。</p>
+<p>和是各不相同的声，在同一个调里共存；合是两个不同的形，扣成一个整体，边就没了。</p>
+<p>一锅羹，水火盐梅各不同，才有味；若只拿水去兑水，谁吃得下？</p>
+<p>不是「他没办法才这么做」，是「他这么做，最后一定没办法」。</p>
+<p>他不肯让不同的声音同时存在，他要一个音。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>切与捏，病根是同一个：不肯让它保持本来的样子。</td></tr>
+<tr class="even"><td>行</td><td>今天不捏，也不切。</td></tr>
+<tr class="odd"><td>归</td><td>道法自然是和，不是合。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-28">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十九章｜深度贯通定稿版（增补和/合辨析）</p>
+<p>帛书原文：将欲取天下而为之，吾见其不得已。天下神器也，非可为者也。为者败之，执者失之。物或行或随，或歔或吹，或强或羸，或培或隳。是以圣人去甚，去奢，去泰。</p>
+<p>王弼通行本：将欲取天下而为之，吾见其不得已。天下神器，不可为也，不可执也。为者败之，执者失之。故物或行或随；或歔或吹；或强或羸；或载或隳。是以圣人去甚，去奢，去泰。</p>
+<p>版本说明：帛书文本更古朴，点明“天下神器，非可为者”，通行本增“不可执也”，义理相通。承接上一章：二十八章向内确立「知雄守雌、知白守黑、知荣守辱」的并行心法，以大制不割保全万物整体。本章向外推到最高的为政边界：天下本身是神器，不可以主观意志强行去掌控、改造。</p>
+<p>本章核心分界：道法自然是和，万物并生、百花齐放，保留差异、各守边界；而人想要“取天下而为之”，是想要做合——削平差别、强行同化、统一形制。承接整条脉络：20章归母、21章观道、22章抱一、23章希言、24章破赘行、25章四大与道法自然、26章重静戒轻躁、27章袭明无弃、28章归朴不割。</p>
+<p><strong>一、本章定位</strong></p>
+<p>二十八章讲体道者内在德性：洞见两端，不执一端，保全浑然之朴，大制不割。</p>
+<p>本章是这条原则在天下治理上的底线戒律，承接“大制不割”再往前推一层警醒，同时把全书「和、合之分」落地。</p>
+<p>前面26章警戒君王不要以身轻天下，27章讲无迹自化，28章讲内守归朴。</p>
+<p>本章直接点破病根：很多君王心里存一个念头——我要取得天下、改造天下，按我的蓝图塑造天下。</p>
+<p>“取天下而为之”，本质就是求“合”：以人的意志抹平万物的差别，把多元的世界修剪成单一、统一的模样。</p>
+<p>而道法自然，是“和”：万物各有其性、各守边界，参差共存、彼此共振，不需要人为去同化。</p>
+<p>天下不是器物，不能拿来攥在手里随意雕琢；它是“神器”，自有其自然运化的节律。一旦要强为、强执，也就是强行求合，必然败坏、失去。</p>
+<p>世间万物本就百态参差：有先行、有跟从，有缓有急、有强有弱、有成有毁，差异共生，这就是“和”本来的样貌。</p>
+<p>所以圣人的作为，不是去塑造一个整齐划一的天下，而是主动去掉自身过度的执念、过度的欲望、过度的扩张之心——去甚、去奢、去泰，不再生出强行同化万物的冲动。</p>
+<p>28章是「如何守」；本章是「哪些念头必须放下」。</p>
+<p>28章讲不割裂万物；本章讲不要试图掌控、改造天下这个整体，分清自然之“和”与人为之“合”。</p>
+<p><strong>二、本章依托的社会背景（原文引述+史料支撑）</strong></p>
+<ol type="1">
+<li>春秋争霸的普遍执念：以人力定天下、强求其合</li>
+</ol>
+<p>春秋晚期，霸主、诸侯、游士共同的理想，是取天下、定天下，依靠征伐、制度、变法、政令，按照自己的构想重整秩序。人人相信，依靠高明的谋划、强力的手段，可以把天下改造成统一有序的样子。这就是老子所说“取天下而为之”，是人为求“合”。</p>
+<ol start="2" type="1">
+<li>“神器”古义</li>
+</ol>
+<p>神器，不是神秘法器。神，指自在自化、不由人主掌控；器，指一个完整的存在。天下承载万民，自有内在运化，不属于君王私有的工具，不能任由人主随意改造。</p>
+<ol start="3" type="1">
+<li>四组对举：万物本自之和</li>
+</ol>
+<p>或行或随，或歔或吹，或强或羸，或培或隳。这是老子对现实世界的观察：万物天然不齐，差异共存，即是大道之和，不是缺陷。</p>
+<p>当时主流治理思路总想抹平差异、统一标准，也就是强行求“合”，恰恰违背物性。</p>
+<ol start="4" type="1">
+<li>甚、奢、泰</li>
+</ol>
+<p>甚：极端、过度；奢：铺张、向外追逐多余的欲求；泰：骄纵、自大、越过本分。三者，都是轻躁造作、想要强行同化外物的源头，对应二十四章的自见、自伐、自矜。</p>
+<p><strong>三、逐句深度贯通解读（串联全部前文，锚定和/合之别）</strong></p>
+<p>将欲取天下而为之，吾见其不得已。</p>
+<p>有人想要取得天下，并且按照自己的主观意志去改造、规整天下，我预见他终究行不通。</p>
+<p>这里的“取”，不是单纯夺取地盘，而是把天下当成可以抓取、掌控的对象；“为之”，以人的主观设计强做安排，削异求同，追求人为之合。</p>
+<p>这和二十五章“道法自然”直接对立：以人制道，想要以“合”取代大道本然的“和”。</p>
+<p>天下神器也，非可为者也。为者败之，执者失之。</p>
+<p>天下，是自在运化的神器，不可以用人的意志强行造作。</p>
+<p>凡是强行作为、强行改造它、一心求合的，终将招致败坏；想要紧紧攥住、牢牢掌控的，最终一定会失去。</p>
+<p>对照二十六章“以身轻天下”：君王把自我意志放在天下之上，便是要强执、强合。天下厚重，一己之智是轻，以轻御重，必然倾覆。</p>
+<p>对照二十四章，这类想要改造天下、整齐万物的心念，本身就是自伐、自矜一类赘行。</p>
+<p>物或行或随，或歔或吹，或强或羸，或培或隳。</p>
+<p>万物本然的状态，本来就参差不齐：有的主动前行，有的顺势跟从；有的气息舒缓，有的气息急促；有的强盛，有的羸弱；有的生长增益，有的损毁凋落。</p>
+<p>这就是大道本然之和：各守边界，各循自性，差异共存，百花齐放，不需要被裁剪成同一个样子。</p>
+<p>承接二十七章善不善互为资师、无弃人无弃物，以及二十八章大制不割：大道本就不把万物修剪成单一模样。试图抹平差别，就是以人“合”破坏道之“和”。</p>
+<p>是以圣人去甚，去奢，去泰。</p>
+<p>所以体道的圣人，所做的功夫，不是去改造外物、强行求合，而是清理自己内心越界的冲动：</p>
+<p>去甚，去除走向极端、强求一致的心念；</p>
+<p>去奢，去除多余、无度的欲望；</p>
+<p>去泰，去除骄矜自满、想要凌驾万物、同化万物的膨胀。</p>
+<p>不是要做到一无所有、什么都不做；而是把所有过度、越界、想要削异求同的主观冲动拿掉，守住中道，不再以一己意志破坏万物之和。</p>
+<p>这是重、静内在功夫的落地（二十六章）：静，就是收敛这些躁动的、想要强行归一的念头。</p>
+<p><strong>四、全书闭环（联动20–28章）</strong></p>
+<p>文明滑落层级：</p>
+<ol type="1">
+<li><p>道：混成独立，周行而反，法自然，无意志、无造作；万物参差并生，是天然之和</p></li>
+<li><p>孔德：惟道是从，抱一、不争、希言，守重守静，行而无迹，袭明包容；知雄同时守雌，复归于朴；不生强执强合之心，去甚去奢去泰，护持万物之和</p></li>
+<li><p>理想之王：作为人间三才枢纽，内守溪谷之德，归朴不割；深知天下是神器，不取而不强为，不强行求合，收敛自身极端、奢欲、骄泰，护持万物自化之和</p></li>
+<li><p>强妄之王（礼之滑落）：欲取天下而为之，一心求合，想要以一己蓝图规整万物，强行执持改造，抹平差异，陷入自见自矜，为则败、执则失</p></li>
+</ol>
+<p>人格对应：</p>
+<ul>
+<li><p>俗世众人：总想掌控局面、改造他人、按自己标准要求一切，不能接纳差异，本能想要同化周遭，走向强合</p></li>
+<li><p>儒者：以礼教化，匡正偏差，引导人归于中正善道，主动纠偏、建立秩序，依然有“教化扶正”的主动作为，趋向人为的合一秩序</p></li>
+<li><p>体道之人（含理想之王）：接纳万物本然不齐，明白不可强执天下，护持差异共存之和；功夫收在自身，去除过度的执念，不妄造强求</p></li>
+</ul>
+<p>20章：看破世俗价值，守母归根</p>
+<p>21章：体察道之精信</p>
+<p>22章：抱一，洼则盈、曲则全</p>
+<p>23章：多言数穷，希言自然</p>
+<p>24章：摒弃自见自伐等赘行</p>
+<p>25章：王法地，地法天，天法道，道法自然</p>
+<p>26章：重为轻根，静为躁君，戒轻躁</p>
+<p>27章：无迹之为，袭明包容，善不善互为资师</p>
+<p>28章：知雄守雌并行，复归于朴，大制不割</p>
+<p>本章：点明天下不可强执强为，区分道之和与人之合；万物本自参差，圣人的功课是清理自身想要同化万物的冲动，守住边界，不扰万物之和。</p>
+<p><strong>五、儒道立场校准</strong></p>
+<p>儒家同样讲戒骄、戒奢、戒过，提倡中庸、无过无不及。</p>
+<p>但二者发心不同：</p>
+<p>儒家的中庸，是为了更好地推行教化，在人伦秩序框架里，用中正之道去引导、匡正万民，目标是成就善的秩序，趋向人伦层面的相合。</p>
+<p>老子的去甚、去奢、去泰，核心是明白天下神器不可为。不是我要去好好教化别人，而是我先放下想要改造、同化天下的冲动；接纳万物参差本然，守护自然之和，不强行求合。</p>
+<p>儒家是守中以教化，导向人伦之合；老子是去过度而不扰，守护万物之和。</p>
+<p><strong>六、总括</strong></p>
+<p>世间常有君王，怀着一己蓝图，想要取得天下、凭人力改造天下，想要削除差别、整齐万物，这就是以人力求“合”。老子直言，天下是自在运化的神器，不可强行造作、不可牢牢把持；凡是要强为掌控、强行归一，终会败坏、失去。</p>
+<p>万物生来百态不一，行随、缓急、强弱、成毁，各有自性，共生共存，这就是道法自然本有的和。</p>
+<p>体道圣人明白这个道理，不在外物上用力，只向内修剪自己：去掉极端、去掉奢欲、去掉骄纵越界之心。收敛向外同化世界的冲动，保全万物百花齐放的本然之和，这是承接归朴、不割，落实道法自然的重要戒律。</p>
+<p>继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本作「天下神器也，非可为者也」，无「不可执也」；末组作「或培或隳」，通行本作「或载或隳」，一说「载」读为「培」，见第六、七节。<br />
+〔三〕他说：《说文解字》「取，捕取也」「和，相应也」「龢，调也」「合，亼口也」「隳，毁也」，见第二、四、七节；《国语·郑语》史伯「和实生物，同则不继」，见第三节；《左传·昭公二十年》晏婴以羹与琴论和同，见第三节；《论语·子路》「君子和而不同」，见第十节。<br />
+〔四〕内证：参本书第二章、第二十章至第二十八章、第四十八章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

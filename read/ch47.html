@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第四十七章｜不出于户</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch46.html" data-next="ch48.html"><h1 id="第四十七章不出于户">第四十七章｜不出于户</h1>
+<blockquote>
+<p><strong>根卷</strong>｜卷内第十一章（本卷共十五章）</p>
+</blockquote>
+<p align="center">
+不出于户，以知天下；
+</p>
+<p align="center">
+不窥于牖，以知天道。
+</p>
+<p align="center">
+其出弥远，其知弥少。
+</p>
+<p align="center">
+是以圣人不行而知，不见而明，不为而成。
+</p>
+<hr />
+<h2 id="本章导读-46">本章导读</h2>
+<p>第四十六章讲的是「欲」：想多要，就多祸。</p>
+<p><strong>这一章讲的是「看」：想多看，就少知。</strong></p>
+<p><strong>两句听起来像神话：「不出门就知道天下，不看窗外就知道天道。」</strong></p>
+<p><strong>可它落在三个字上，一点都不神：</strong></p>
+<p><strong>「窥」，《说文》「小视也」——从小孔里看。</strong><br />
+<strong>「牖」，《说文》「穿壁以木为交窗也」——在墙上穿个洞，用木条交错成窗。</strong></p>
+<p><strong>那个时代的窗，是一个木格。你透过它看，看见的从来是两样东西：外面的景，和挡在前面的格。</strong></p>
+<p><strong>所以「不窥于牖」不是「别看」，是「别从那个洞看」。</strong></p>
+<p><strong>透过框看，你看见的永远是框里那一块。</strong></p>
+<hr />
+<h2 id="本章章指-4">本章章指</h2>
+<p>大道不在远方、不在外在形形色色的「有」之中；大道就在内在虚冲一体之处。向外跑得越远、攀缘的分别边界越多，离一体之知就越远。圣人收敛向外的感知，归守虚静，不必驰求外境，自然明了天道运化。</p>
+<h2 id="本章原文-46">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+不出户，知天下；不窥牖，见天道。其出弥远，其知弥少。是以圣人不行而知，不见而名，不为而成。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：不出于户，以知天下；不窥于牖，以知天道。其出弥远，其知弥少。是以圣人不行而知，不见而明，不为而成。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「户」，《说文》「护也，半门曰户」——一扇为户，两扇为门。「牖」，穿壁以木为交窗。「窥」，小视。「弥」，益、更加。末句帛书作「不见而明」，通行本一作「不见而名」，本书从帛书。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>知不在远：其出弥远，其知弥少。</td></tr>
+<tr class="even"><td>用</td><td>窥是小视，牖是交窗：透过框看，只见框里那一块。</td></tr>
+<tr class="odd"><td>落</td><td>不行而知，不见而明，不为而成：收感知，归虚静。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：看得越多，框越深；不从那 个洞看，才见天道。</p>
+<h2 id="一位置四十六章讲欲本章讲眼">一、位置：四十六章讲欲，本章讲眼</h2>
+<p>第四十章：反者道之动。<br />
+第四十一章：道相逆俗。<br />
+第四十二章：冲气为和。<br />
+第四十三章：至柔之用。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺。<br />
+第四十六章：不知足则祸。</p>
+<p><strong>七章下来，讲的是「要」这件事：要多了会怎样。</strong></p>
+<p><strong>而这一章换了对象：不是「要」，是「看」。</strong></p>
+<p><strong>要多了会招祸；看多了会怎样？老子说：会变笨。</strong></p>
+<p><strong>「其出弥远，其知弥少」——这句话是全书最伤人的一句之一，因为它伤的是「勤奋」。</strong></p>
+<p><strong>一个到处跑、到处看、到处问的人，是那个时代最被称赞的人。</strong></p>
+<p><strong>老子说：他跑得越远，知道的越少。</strong></p>
+<p>一句分辨：<strong>四十六章管住手，本章管住眼；手一松就多拿，眼一松就多看。</strong></p>
+<p><strong>两章的根，是同一处：都是心在往外画边界。</strong></p>
+<p><strong>四十六章画在「要」上——要更多土地、更多马；本章画在「看」上——看更多地方、更多事。</strong></p>
+<p><strong>而第四十五章那句「清静为天下正」，到本章才落了地：</strong></p>
+<p><strong>清静不是一个心境，是一种认知方式——停止无休止地向外筑边，回到里面那个还没被切开的地方。</strong></p>
+<p><strong>所以本章是第四十一章「反」的认知版：你不必等多看几件才通；那个「多」，本身就是遮蔽。</strong></p>
+<hr />
+<h2 id="二本章依托的社会背景一个木格窗和一场听乐知政的聘问">二、本章依托的社会背景：一个木格窗，和一场「听乐知政」的聘问</h2>
+<p><strong>一、那个时代的窗，是有格子的。</strong></p>
+<p><strong>《说文》「牖，穿壁以木为交窗也」——在墙上穿一个洞，用木条横竖交错，做成窗。</strong></p>
+<p><strong>考古所见先秦的窗，多是直棂窗：竖的木条，一根挨一根。</strong></p>
+<p><strong>所以那个时代的窗，本质上是一张网。你透过它看外面，外面被切成一条一条。</strong></p>
+<p><strong>老子说「不窥于牖」，针对的正是这个东西：</strong></p>
+<p><strong>不是窗不好，是窗给你的是一个已经切好的世界。</strong></p>
+<p><strong>二、那个时代还有一件专门的事，叫「聘问」。</strong></p>
+<p><strong>诸侯之间派使者往来，问政、观礼、听乐。《左传》里记了大量这种事：一个使者到邻国，看它的礼、听它的乐、观它的政，回来就能判断这个国家还能撑几年。</strong></p>
+<p><strong>最著名的一次，是公元前 544 年，吴国公子季札聘于鲁，请求观周乐。</strong></p>
+<p><strong>他一国一国地听下去，每听完一段，就给一句判词：这道歌，这个国家的底子在这儿。</strong></p>
+<p><strong>《左传·襄公二十九年》记下了全程。</strong></p>
+<p><strong>这是那个时代「由一隅见全局」的最高手艺：听一段乐，判一国之政。</strong></p>
+<p><strong>三、而老子比这个还狠一步。</strong></p>
+<p><strong>季札还要走到鲁国去，还要听那一段乐。</strong></p>
+<p><strong>老子说：那一段乐也不必听。</strong></p>
+<p><strong>因为「乐与政通」这条理，本身就在心里；知道了这条理，走到哪儿都一样，走不走也一样。</strong></p>
+<p>一句分辨：<strong>那个时代最好的见识，是走一千里听一段乐；老子说，那一段乐就在你身上。</strong></p>
+<hr />
+<h2 id="三核心词专释九组一张表-2">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>词</th>
+<th>字义</th>
+<th>本章所指</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>户</td>
+<td>「半门曰户」，一扇</td>
+<td>最近那道出口</td>
+</tr>
+<tr class="even">
+<td>牖</td>
+<td>木条交错的窗</td>
+<td>一个现成的框</td>
+</tr>
+<tr class="odd">
+<td>窥</td>
+<td>「小视也」</td>
+<td>从孔里看</td>
+</tr>
+<tr class="even">
+<td>出</td>
+<td>向外走</td>
+<td>采集、攀缘</td>
+</tr>
+<tr class="odd">
+<td>弥</td>
+<td>更加</td>
+<td>越……越……</td>
+</tr>
+<tr class="even">
+<td>知</td>
+<td>通达之理</td>
+<td>不是信息量</td>
+</tr>
+<tr class="odd">
+<td>行</td>
+<td>十字路口</td>
+<td>奔走驰求</td>
+</tr>
+<tr class="even">
+<td>明</td>
+<td>「照也」</td>
+<td>一体洞明，非肉眼之亮</td>
+</tr>
+<tr class="odd">
+<td>成</td>
+<td>「就也」</td>
+<td>自化自成</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>表里最要紧的两个字是「窥」和「牖」。</strong></p>
+<p><strong>「窥」是「小视」——从小孔里看。这个字从一开始就带着「限制」：你看得见的那一点，是由孔的大小决定的。</strong></p>
+<p><strong>「牖」是「交窗」——横竖的木条。这个字从一开始就带着「框」：你看见的每一块，都是被格出来的。</strong></p>
+<p><strong>两个字合起来，就是这一章要说的事：一切「看见」，都带着一个框。</strong></p>
+<p>一句分辨：<strong>「窥」这个字自己承认了：从孔里看，看见多少由孔决定。</strong></p>
+<hr />
+<h2 id="四不出于户户是半门">四、不出于户：户是半门</h2>
+<p><strong>「户」，《说文》「护也，半门曰户」——一扇叫户，两扇叫门。</strong></p>
+<p><strong>在这个体系里，户与牖都是「通道」：一个通人，一个通光；一个把身子送出去，一个把眼睛送出去。</strong></p>
+<p><strong>这个区分有实义：门是两扇，可以开合；户是单扇，它就是那一面墙的一部分。</strong></p>
+<p><strong>所以「不出于户」，不是「不出大门」，是「不迈过那一扇」。</strong></p>
+<p><strong>这一扇，是「里面」和「外面」的分界线上，最后一道东西。</strong></p>
+<p><strong>老子不是让人一辈子关在屋里。他指的是一个动作：不越过那道界。</strong></p>
+<p><strong>而第一章讲「门」的时候，说的是「两扇可开可闭」——门是要开合的，开合就是进出。</strong></p>
+<p><strong>户不用开合。它一直在那儿，你不出，它就不动。</strong></p>
+<p>一句分辨：<strong>门是给你进出的，户是给你不出的；一个动作，一个界限。</strong></p>
+<hr />
+<h2 id="五不窥于牖窗是一个框">五、不窥于牖：窗是一个框</h2>
+<p><strong>这一句是本章的关键。</strong></p>
+<p><strong>「牖」是木条交错的窗。它不是一块透明的玻璃，它是一个网格。</strong></p>
+<p><strong>你透过网格看天，看见的从来不是天，是「格 + 天」。</strong></p>
+<p><strong>而人的毛病，是把那个格当成天的一部分，甚至当成天本身。</strong></p>
+<p><strong>所以「不窥于牖，以知天道」——</strong></p>
+<p><strong>要知道天道，先得知道那个框是框，不是天。</strong></p>
+<p><strong>这也正是第三十五章「大象无形」的同一件事：不是它没有样子，是任何样子都只是它的一块。</strong></p>
+<p><strong>窗给你一块，你就以为看见全部。</strong></p>
+<p>一句分辨：<strong>透过框看，你看见的每一块都是真的；可你真的没看见框外。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="47" data-stem="ch47a-you-ge-de-chuang">
+<svg viewBox="0 0 380 502" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="透过框看，看见的每一块都是真的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="502" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 七 章 · 牖</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一扇有格的窗</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">不窥于牖，以知天道。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.8" fill="#2F2A24" text-anchor="middle">「窥」，《说文》「小视也」——从孔里看，看见多少由孔决定。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">「牖」，《说文》「穿壁以木为交窗」——你看见的每一块，都是被格出来的。</text>
+<circle cx="120" cy="234" r="64" fill="#E8C9A0" opacity="0.9"/>
+<rect x="30" y="162" width="36" height="138" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="174" y="162" width="40" height="138" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="66" y="162" width="108" height="22" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="66" y="284" width="108" height="22" fill="#F8F3E6" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="74" y="184" width="6" height="100" fill="#2F2A24" opacity="0.82"/>
+<rect x="96" y="184" width="6" height="100" fill="#2F2A24" opacity="0.82"/>
+<rect x="118" y="184" width="6" height="100" fill="#2F2A24" opacity="0.82"/>
+<rect x="140" y="184" width="6" height="100" fill="#2F2A24" opacity="0.82"/>
+<rect x="162" y="184" width="6" height="100" fill="#2F2A24" opacity="0.82"/>
+<rect x="66" y="184" width="108" height="3" fill="#2F2A24" opacity="0.5"/>
+<circle cx="120" cy="234" r="78" fill="none" stroke="#2F2A24" stroke-width="0.5" stroke-dasharray="4 3" opacity="0.5"/>
+<line x1="184" y1="234" x2="222" y2="234" stroke="#E6D8C2" stroke-width="0.4" stroke-dasharray="3 2"/>
+<text x="250" y="228" font-size="5.2" fill="#6E6459">框外：太阳一直圆着</text>
+<text x="250" y="238" font-size="5.2" fill="#6E6459">你没看见的是这一段</text>
+<text x="120" y="322" font-size="4.8" fill="#A2503B" text-anchor="middle">窗内：太阳被切成五条——每一条都是真的</text>
+<text x="24" y="342" font-size="5.9" fill="#2F2A24">不窥于牖，不是「别看」，是「别从那个洞看」。</text>
+<text x="24" y="358" font-size="5.6" fill="#6E6459">格是真的，天也是真的；可格在中间，天就被格说了算。</text>
+<text x="24" y="374" font-size="5.6" fill="#4A5C55">要知道天道，先得知道那个框是框，不是天。</text>
+<line x1="24" y1="394" x2="338" y2="394" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="402" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="418" font-size="5.2" fill="#2F2A24" text-anchor="middle">透过框看，你看见的每一块都是真的；</text>
+<text x="190" y="430" font-size="5.2" fill="#4A5C55" text-anchor="middle">可你真的没看见框外。</text>
+<line x1="20" y1="456" x2="360" y2="456" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="470" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="486" font-size="8.4" fill="#2F2A24">透过框看，你看见的每一块都是真的；可你真的没看见框外。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「五、不窥于牖：窗是一个框」</i><b>一扇有格的窗</b>读图一句：透过框看，你看见的每一块都是真的；可你真的没看见框外。</figcaption>
+</figure>
+<h2 id="六其出弥远其知弥少一个反比">六、其出弥远，其知弥少：一个反比</h2>
+<p><strong>这一句是全章最刺人的地方。</strong></p>
+<p><strong>它说的不是「出门不好」，是一个比例：走得越远，知道得越少。</strong></p>
+<p><strong>为什么会有这个反比？因为「知」在这里不是信息量，是「通」——</strong></p>
+<p><strong>通，是知道这一件事和那一件事，是同一件事。</strong></p>
+<p><strong>而「出」是采集：多看一件，就多一件；多一件，就多一条线；多一条线，就多一处要连的地方。</strong></p>
+<p><strong>线越多，那张网越密；网越密，你越看不见网外面的东西。</strong></p>
+<p><strong>所以出得越远，手里的碎片越多，那个「通」越难。</strong></p>
+<p><strong>这就是第四十一章那个「反」落在认知上：你想通过多看来求知，这个「多」本身就是遮蔽。</strong></p>
+<p>一句分辨：<strong>信息是捡回来的，通是放下去的；捡得越多，越放不下。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="47" data-stem="ch47b-wang-yue-mi">
+<svg viewBox="0 0 380 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="其出弥远，其知弥少" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="470" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 七 章 · 网</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">网越密，越看不见</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">其出弥远，其知弥少。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.6" fill="#2F2A24" text-anchor="middle">「知」不是信息量，是「通」——知道这一件和那一件，是同一件事。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">而「出」是采集：多一件，就多一条线；多一条线，就多一处要连的地方。</text>
+<circle cx="66" cy="220" r="42" fill="#4A5C55" opacity="0.28"/>
+<circle cx="66" cy="220" r="42" fill="none" stroke="#4A5C55" stroke-width="0.5" opacity="0.7"/>
+<circle cx="66" cy="220" r="9" fill="#4A5C55" opacity="0.9"/>
+<line x1="52.0" y1="180.4" x2="52.0" y2="259.6" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="26.4" y1="206.0" x2="105.6" y2="206.0" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="80.0" y1="180.4" x2="80.0" y2="259.6" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="26.4" y1="234.0" x2="105.6" y2="234.0" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<text x="66" y="276" font-size="5.2" fill="#6E6459" text-anchor="middle">刚出门：还看得见</text>
+<circle cx="190" cy="220" r="42" fill="#4A5C55" opacity="0.28"/>
+<circle cx="190" cy="220" r="42" fill="none" stroke="#4A5C55" stroke-width="0.5" opacity="0.7"/>
+<circle cx="190" cy="220" r="9" fill="#4A5C55" opacity="0.9"/>
+<line x1="164.8" y1="186.4" x2="164.8" y2="253.6" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="156.4" y1="194.8" x2="223.6" y2="194.8" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="181.6" y1="178.8" x2="181.6" y2="261.2" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="148.8" y1="211.6" x2="231.2" y2="211.6" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="198.4" y1="178.8" x2="198.4" y2="261.2" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="148.8" y1="228.4" x2="231.2" y2="228.4" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="215.2" y1="186.4" x2="215.2" y2="253.6" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="156.4" y1="245.2" x2="223.6" y2="245.2" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<text x="190" y="276" font-size="5.2" fill="#6E6459" text-anchor="middle">走远了：线多了</text>
+<circle cx="312" cy="220" r="42" fill="#4A5C55" opacity="0.28"/>
+<circle cx="312" cy="220" r="42" fill="none" stroke="#4A5C55" stroke-width="0.5" opacity="0.7"/>
+<circle cx="312" cy="220" r="9" fill="#4A5C55" opacity="0.9"/>
+<line x1="279.3" y1="193.6" x2="279.3" y2="246.4" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="285.6" y1="187.3" x2="338.4" y2="187.3" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="288.7" y1="185.1" x2="288.7" y2="254.9" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="277.1" y1="196.7" x2="346.9" y2="196.7" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="298.0" y1="180.4" x2="298.0" y2="259.6" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="272.4" y1="206.0" x2="351.6" y2="206.0" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="307.3" y1="178.3" x2="307.3" y2="261.7" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="270.3" y1="215.3" x2="353.7" y2="215.3" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="316.7" y1="178.3" x2="316.7" y2="261.7" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="270.3" y1="224.7" x2="353.7" y2="224.7" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="326.0" y1="180.4" x2="326.0" y2="259.6" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="272.4" y1="234.0" x2="351.6" y2="234.0" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="335.3" y1="185.1" x2="335.3" y2="254.9" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="277.1" y1="243.3" x2="346.9" y2="243.3" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="344.7" y1="193.6" x2="344.7" y2="246.4" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<line x1="285.6" y1="252.7" x2="338.4" y2="252.7" stroke="#2F2A24" stroke-width="0.5" opacity="0.55"/>
+<text x="312" y="276" font-size="5.2" fill="#6E6459" text-anchor="middle">走得很远：看不见了</text>
+<text x="24" y="296" font-size="5.8" fill="#2F2A24">三个圆里是同一片「知」。网眼越密，中间那点亮越小；</text>
+<text x="24" y="312" font-size="5.8" fill="#A2503B">线都是你自己一条条捡回来的，捡得越多，越放不下。</text>
+<text x="24" y="328" font-size="5.2" fill="#6E6459">老子不是反对看；他反对把「向外看」当成求道的路。</text>
+<line x1="24" y1="346" x2="338" y2="346" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="354" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="370" font-size="5.2" fill="#2F2A24" text-anchor="middle">信息是捡回来的，通是放下去的；</text>
+<text x="190" y="382" font-size="5.2" fill="#4A5C55" text-anchor="middle">捡得越多，越放不下。</text>
+<line x1="20" y1="408" x2="360" y2="408" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="422" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="438" font-size="8.4" fill="#2F2A24">其出弥远，其知弥少。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「六、其出弥远，其知弥少：一个反比」</i><b>网越密，越看不见</b>读图一句：其出弥远，其知弥少。</figcaption>
+</figure>
+<h2 id="七辨析老子不反对见闻">七、辨析：老子不反对见闻</h2>
+<p><strong>这一句必须挡一手，否则这一章会被读成「反智」。</strong></p>
+<p><strong>老子不反对看、不反对学、不反对问。</strong></p>
+<p><strong>第四十一章他自己也讲「上士闻道」，闻就是听；第六十四章讲「千里之行，始于足下」，那也得走。</strong></p>
+<p><strong>他反对的是一件事：把「向外看」当成求道的路径。</strong></p>
+<p><strong>这两者的差别在于：</strong></p>
+<p><strong>见闻可以是参照——你看见一件事，回来印证心里的那条理；</strong><br />
+<strong>见闻不能是路径——你指望靠多看几件，把那条理拼出来。</strong></p>
+<p><strong>前一种是「用眼」，后一种是「靠眼」。</strong></p>
+<p><strong>靠眼的人，越靠越慌，因为永远还差一件没看。</strong></p>
+<p>一句分辨：<strong>看是佐证，不是路；把佐证当路的人，一辈子在赶下一站。</strong></p>
+<hr />
+<h2 id="八不行而知行是十字路口">八、不行而知：行是十字路口</h2>
+<p><strong>「行」这个字，甲骨文是十字路口的形状——四条路通到一处。</strong></p>
+<p><strong>所以「行」的本义里带着「往哪儿去都行」——它是一个「选择」的字。</strong></p>
+<p><strong>「不行而知」，不是「不走路」，是「不站在那个路口」。</strong></p>
+<p><strong>先把这个前提说清：天下与天道，不是一堆互不相干的事，是一套统一的运化——反、弱、有无相生、冲气为和。</strong></p>
+<p><strong>一堆散事，只能一件件去看；一套机制，知道一处就通了全部。</strong></p>
+<p><strong>这就是「不出户」能成立的全部理由：不是他看得多，是他看的是那一条律。</strong></p>
+<p><strong>站在路口的人，必须选一条；选了这一条，就没走那三条。</strong></p>
+<p><strong>而「知天下」不是走遍天下，是知道天下的路是同一套走法。</strong></p>
+<p><strong>知道了走法，站不站在路口都一样。</strong></p>
+<p>一句分辨：<strong>站在路口的人只能选一条路；知道路怎么走的人，不必选。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="47" data-stem="ch47c-shi-zi-lu-kou">
+<svg viewBox="0 0 380 508" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="站在路口的人只能选一条" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="508" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 四 十 七 章 · 行</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">十字路口</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">是以圣人不行而知。</text>
+<rect x="20" y="102" width="340" height="30" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="5.8" fill="#2F2A24" text-anchor="middle">「行」的甲骨文，就是十字路口：四条路通到一处。</text>
+<text x="190" y="126" font-size="5.2" fill="#6E6459" text-anchor="middle">所以「不行而知」不是不走路，是「不站在那个路口」。</text>
+<rect x="126" y="160" width="48" height="130" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.5" opacity="0.8"/>
+<rect x="80" y="194" width="140" height="48" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.5" opacity="0.8"/>
+<line x1="136" y1="218" x2="110" y2="218" stroke="#E6D8C2" stroke-width="0.3" stroke-dasharray="4 3"/>
+<line x1="164" y1="218" x2="190" y2="218" stroke="#E6D8C2" stroke-width="0.3" stroke-dasharray="4 3"/>
+<line x1="150" y1="204" x2="150" y2="166" stroke="#E6D8C2" stroke-width="0.3" stroke-dasharray="4 3"/>
+<line x1="150" y1="232" x2="150" y2="270" stroke="#E6D8C2" stroke-width="0.3" stroke-dasharray="4 3"/>
+<line x1="150" y1="202" x2="150" y2="160" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)" opacity="0.9"/>
+<line x1="150" y1="234" x2="150" y2="276" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)" opacity="0.9"/>
+<line x1="134" y1="218" x2="92" y2="218" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)" opacity="0.9"/>
+<line x1="166" y1="218" x2="208" y2="218" stroke="#A2503B" stroke-width="0.7" marker-end="url(#arrS)" opacity="0.9"/>
+<circle cx="150" cy="218" r="4" fill="#2F2A24"/>
+<text x="150" y="304" font-size="4.8" fill="#A2503B" text-anchor="middle">选一条，就走不成那三条</text>
+<text x="258" y="192" font-size="5.0" fill="#4A5C55">路是同一套走法：</text>
+<text x="258" y="206" font-size="5.2" fill="#4A5C55">反、弱、有无相生、</text>
+<text x="258" y="218" font-size="5.2" fill="#4A5C55">冲气为和。</text>
+<text x="258" y="236" font-size="5.2" fill="#4A5C55">知道一处，就通了全部。</text>
+<line x1="252" y1="248" x2="338" y2="248" stroke="#E6D8C2" stroke-width="0.4"/>
+<text x="258" y="262" font-size="4.8" fill="#6E6459">知道走法的人，</text>
+<text x="258" y="272" font-size="4.8" fill="#6E6459">站不站在路口都一样。</text>
+<text x="24" y="330" font-size="5.6" fill="#2F2A24">不行而知，不是不走路：天下不是一堆散事，是一套统一的运化。</text>
+<text x="24" y="346" font-size="5.6" fill="#2F2A24">散事只能一件件去看；一套机制，知道一处就通了全部。</text>
+<text x="24" y="362" font-size="5.2" fill="#4A5C55">这就是「不出户」能成立的全部理由：他看的不是多，是那一条律。</text>
+<line x1="24" y1="380" x2="338" y2="380" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="388" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="404" font-size="5.2" fill="#2F2A24" text-anchor="middle">站在路口的人只能选一条路；</text>
+<text x="190" y="416" font-size="5.2" fill="#4A5C55" text-anchor="middle">知道路怎么走的人，不必选。</text>
+<line x1="20" y1="442" x2="360" y2="442" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="456" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="472" font-size="8.4" fill="#2F2A24">站在路口的人只能选一条路；知道路怎么走的人，不必选。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「八、不行而知：行是十字路口」</i><b>十字路口</b>读图一句：站在路口的人只能选一条路；知道路怎么走的人，不必选。</figcaption>
+</figure>
+<h2 id="九不见而明明是照">九、不见而明：明是照</h2>
+<p><strong>「明」，《说文》「照也」。第三十三章已经用过：自知者明。</strong></p>
+<p><strong>那里讲的是「向内照」；这里的「明」是同一个字，同一个动作：照。</strong></p>
+<p><strong>「不见而明」不是「闭上眼也亮」，是「不靠那个框，也能照见」。</strong></p>
+<p><strong>第四十一章讲「明道如昧」——真明没有影子，所以在有影子的世界里看着暗。</strong></p>
+<p><strong>本章的「明」与那一句是一路的：</strong></p>
+<p><strong>凡是靠光照亮的东西，都有明暗两面；而那种「照」本身，不分内外。</strong></p>
+<p>一句分辨：<strong>灯照东西，是灯和东西两样；这里的明，只有一样。</strong></p>
+<hr />
+<h2 id="十不为而成成的最后落点">十、不为而成：成的最后落点</h2>
+<p><strong>「成」，《说文》「就也」——走到。</strong></p>
+<p><strong>第四十五章讲「大成若缺」：成了要留口。本章讲「不为而成」：成了不必自己动手。</strong></p>
+<p><strong>两句合起来，是「成」这个字在这本书里的全部用法：</strong></p>
+<p><strong>不封口，也不代劳。</strong></p>
+<p><strong>「不为」就是「为无」——不是不动，是不替万物去动。</strong></p>
+<p><strong>万物自己长成，你只是没有挡住它。</strong></p>
+<p>一句分辨：<strong>它不是不做事，是不替别人做别人的事。</strong></p>
+<hr />
+<h2 id="十一模型对位一只杯子一个窗框一处虚空">十一、模型对位：一只杯子，一个窗框，一处虚空</h2>
+<p><strong>把这一章放回本书的两套坐标上，它说的是同一件事的三层。</strong></p>
+<p><strong>一、杯子那一层。</strong></p>
+<p><strong>向外看，是一块一块地摸杯壁：这一块厚、那一块薄、这一处有纹、那一处有裂。摸得越细，碎片越多；碎片越多，越拼不出那只杯。</strong></p>
+<p><strong>而杯壁之所以能立住，全靠中间那个空；那个空不是杯壁的一部分，是杯壁围出来的。</strong></p>
+<p><strong>所以「知天下」不是把天下的杯壁摸一遍，是知道「凡有壁者，必围一空」这条通则。</strong></p>
+<p><strong>懂这条通则，摸一块与摸一万块，结论一样。</strong></p>
+<p><strong>二、妙与徼那一层。</strong></p>
+<p><strong>第一章立下的一对：无，观其妙；有，观其徼。</strong></p>
+<p><strong>「徼」是边界，是生机展开后自然亮起的轮廓；「妙」是那个还没分化的细微处。</strong></p>
+<p><strong>本章的「其出弥远，其知弥少」，说的正是：出得越远，越只看见「徼」——一条一条轮廓；而「妙」不在轮廓上，它在轮廓里面的那一处空。</strong></p>
+<p><strong>所以向外采集，采到的全是徼；徼再多，也拼不出妙。</strong></p>
+<p><strong>三、框那一层。</strong></p>
+<p><strong>窗是一个框；框与杯壁是同一类东西：都是「有」，都是被划出来的一道边。</strong></p>
+<p><strong>而框外面的天，与杯子里面的空，也是同一类东西：都没有边，都框不住。</strong></p>
+<p><strong>这三层合起来，就是本章的全部：</strong></p>
+<p><strong>模杯壁的人多得碎片，观徼的人多得轮廓，窥窗的人多得一块；</strong></p>
+<p><strong>而那个「妙」、那个「空」、那个「框外的天」，只有撤了框、放下手，才在。</strong></p>
+<p>一句分辨：<strong>杯壁、窗框、轮廓，是同一样东西的三个名字；空、妙、天，也是同一个地方的三个名字。</strong></p>
+<hr />
+<h2 id="十二三层不是一条退回来的路">十二、三层「不」，是一条退回来的路</h2>
+<p><strong>不行、不见、不为——三个「不」，是一层层退。</strong></p>
+<p><strong>第一层退脚步：不往外跑。</strong><br />
+<strong>第二层退眼睛：不透过框看。</strong><br />
+<strong>第三层退手：不替万物动。</strong></p>
+<p><strong>退到第三层，那个「我」已经没剩多少活儿了。</strong></p>
+<p><strong>而这三层之后，各得一个字：知、明、成。</strong></p>
+<p><strong>注意这三个字都是「得」，不是「失」——</strong></p>
+<p><strong>退了三样动作，得了三样东西。</strong></p>
+<p><strong>这是老子一贯的算法：撤掉的都是「使劲」，留下的是「成」本身。</strong></p>
+<p>一句分辨：<strong>三个「不」不是三个「没有」，是三次「不必」。</strong></p>
+<hr />
+<h2 id="十三与第二十至四十六章的闭环">十三、与第二十至四十六章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其所守</th>
+<th>所得</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>道</td>
+<td>一体运化，不由一隅</td>
+<td>天下可推知</td>
+</tr>
+<tr class="even">
+<td>孔德</td>
+<td>守虚，不逐见闻</td>
+<td>真知</td>
+</tr>
+<tr class="odd">
+<td>治道</td>
+<td>不巡狩以窥天下，不以耳目代民心</td>
+<td>自治</td>
+</tr>
+<tr class="even">
+<td>体道</td>
+<td>不出户，不窥牖</td>
+<td>知、明、成</td>
+</tr>
+<tr class="odd">
+<td>失道</td>
+<td>以多见为知，以奔走为勤</td>
+<td>弥远弥少</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十章：守母归根。<br />
+第二十一章：唯道是从。<br />
+第二十二章：抱一，少则得。<br />
+第二十三章：希言自然。<br />
+第二十四章：自见自伐皆赘行。<br />
+第二十五章：道法自然。<br />
+第二十六章：静为躁君。<br />
+第二十七章：无弃人，无弃物。<br />
+第二十八章：复归于朴。<br />
+第二十九章：天下神器，不可强为。<br />
+第三十章：物壮则老。<br />
+第三十一章：胜而不美。<br />
+第三十二章：知止可以不殆。<br />
+第三十三章：自知者明，自胜者强。<br />
+第三十四章：弗为主，不为大。<br />
+第三十五章：大象无形，执大象。<br />
+第三十六章：微明，守渊藏器。<br />
+第三十七章：守无为，天下自正。<br />
+第三十八章：去彼取此。<br />
+第三十九章：得一。<br />
+第四十章：反者道之动。<br />
+第四十一章：明道如昧，大器免成。<br />
+第四十二章：冲气为和。<br />
+第四十三章：不言之教，无为之益。<br />
+第四十四章：知足知止。<br />
+第四十五章：大成若缺，清静为天下正。<br />
+第四十六章：知足之足，常足。</p>
+<p>本章：<strong>窥者小视，牖者交窗；窗是框，看见的永远是一块；退脚步、退眼睛、退手，反而得「知、明、成」。</strong></p>
+<p>一条线到底：<strong>看坡 → 认母 → 站法 → 知界 → 破 → 溯源 → 守戒 → 动手 → 定心 → 划线 → 落力 → 收心 → 立柱 → 照己 → 见道 → 立身 → 观变 → 守静 → 舍华 → 得一 → 识反 → 免成 → 见生 → 见柔 → 站住 → 留缺 → 收马 → 撤框。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header">
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世·奔走</td>
+<td>以多走为勤，以多见为智；回来时包袱重了，理没多一条</td>
+</tr>
+<tr class="even">
+<td>治流·耳目</td>
+<td>靠使者和探报治国；听来的都是别人筛过的，越听越乱</td>
+</tr>
+<tr class="odd">
+<td>体道·守虚</td>
+<td>少看一件，多通一层；行不必到，见不必透，成不必代</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十四儒道校准-4">十四、儒道校准</h2>
+<p><strong>一、儒家恰恰主张「多见多闻」。</strong></p>
+<p><strong>《论语·为政》「多闻阙疑，慎言其余，则寡尤；多见阙殆，慎行其余，则寡悔」——多听多看，把没把握的放在一边。</strong></p>
+<p><strong>这是一条极稳的路：见得多了，才知道自己哪里不懂。</strong></p>
+<p><strong>二、分歧不在要不要见闻，在「见闻之后往哪儿去」。</strong></p>
+<p><strong>儒家的见闻，落到「阙疑」「阙殆」——把不确定的标出来，然后谨慎地做。</strong></p>
+<p><strong>老子的见闻，落到「撤框」——看见的不只是一块，还要知道那个框是自己带来的。</strong></p>
+<p><strong>一个把见闻变成分寸，一个把见闻变成框。</strong></p>
+<p><strong>三、这里要挡一手：不能说儒家只是「经验主义」。</strong></p>
+<p><strong>孔子讲「温故而知新」，讲「一以贯之」，那也是要从多里抽出一条理的。</strong></p>
+<p><strong>老子要说的更绝一点：那条理，不必等「多」凑齐才通。</strong></p>
+<p><strong>一个靠多来逼近一，一个直接从一下手；两条路都能走，可它们对「多」的态度不同。</strong></p>
+<p>一句收束：<strong>一个把多见当成尺子的刻度，一个把多见当成尺子上的花纹；刻度有用，花纹只会硌手。</strong></p>
+<hr />
+<h2 id="十五避坑要点-4">十五、避坑要点</h2>
+<ol type="1">
+<li><strong>把「不出于户」读成「足不出户就全知」。</strong> 这不是神通；说的是不越过那道界去采集，理的推及不靠脚。</li>
+<li><strong>把「户」与「门」混成一个字。</strong> 「半门曰户」——一扇为户，两扇为门；门是进出的，户是界限的。</li>
+<li><strong>把「不窥于牖」读成「别看窗外」。</strong> 「牖」是木条交错的窗，是一个框；<strong>不是别看，是别从那个洞看。</strong></li>
+<li><strong>把「窥」读成「看」。</strong> 《说文》「小视也」——<strong>从孔里看，看见多少由孔决定。</strong></li>
+<li><strong>把「其出弥远，其知弥少」读成「出门没好处」。</strong> 它讲的是一个反比：<strong>信息是捡回来的，通是放下去的。</strong></li>
+<li><strong>把本章读成反智。</strong> 老子不反对见闻，反对把见闻当路径——<strong>看是佐证，不是路。</strong></li>
+<li><strong>把「不行而知」读成「躺着就懂」。</strong> 「行」是十字路口，是一个选择；<strong>站在路口只能选一条，知道走法的人不必选。</strong></li>
+<li><strong>把「不为而成」读成「什么都不干」。</strong> 「不为」即「为无」——<strong>不是不做事，是不替别人做别人的事。</strong></li>
+<li><strong>把三个「不」读成三个「没有」。</strong> 它们是三次「不必」；<strong>退了三样动作，得了知、明、成三样东西。</strong></li>
+</ol>
+<hr />
+<h2 id="十六本章结语-4">十六、本章结语</h2>
+<p>这一章只有四句，是全书最短的认知论。</p>
+<p><strong>它把「看」这个动作拆开，拆出三层：框、框里的景、框外的东西。</strong></p>
+<p><strong>人只认第二层，还以为那就是全部。</strong></p>
+<p><strong>于是它给出一个反比：走得越远，知道越少——不是因为他笨，是因为他背着越来越多的框。</strong></p>
+<p><strong>最后它给出三个「不」，一层层往后退，退到手里什么都不拿：</strong></p>
+<p><strong>不跑、不看、不动手。</strong></p>
+<p><strong>而退完，剩下的三个字都是「得」：知、明、成。</strong></p>
+<p>一句收束：<strong>这一章不是教人闭眼，是教人认出自己眼前那个框。</strong></p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+想多看，就少知：先把窗关一半。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+透过框看，看见的永远是框里那一块。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不行而知：先把自己安下来，路自己会清。</p>
+</blockquote>
+<h2 id="本章金句-46">本章金句</h2>
+<blockquote>
+<p>「窥」这个字自己承认了：从孔里看，看见多少由孔决定。</p>
+<p>透过框看，你看见的每一块都是真的；可你真的没看见框外。</p>
+<p>信息是捡回来的，通是放下去的；捡得越多，越放不下。</p>
+<p>看是佐证，不是路；把佐证当路的人，一辈子在赶下一站。</p>
+<p>站在路口的人只能选一条路；知道路怎么走的人，不必选。</p>
+<p>三个「不」不是三个「没有」，是三次「不必」。</p>
+<p>它不是不做事，是不替别人做别人的事。</p>
+<p>这一章不是教人闭眼，是教人认出自己眼前那个框。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>看得越多，框越深。</td></tr>
+<tr class="even"><td>行</td><td>今天不出门，也知道家里那一件事。</td></tr>
+<tr class="odd"><td>归</td><td>知不在远处，在虚处。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-46">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字。正文各节的展开，皆以这些判断为准。</p>
+</blockquote>
+<p><strong>本章终极定位</strong></p>
+<p>四十六章把知足、止求从身心推到天下治乱，讲向外抓取边界招祸、收敛则安；</p>
+<p>四十七章直接切入认知的底层路径，回答：人要怎么认知大道？</p>
+<p>世俗的认知习惯：向外奔走、搜集更多有形信息、跨越更多边界，以为走得越远、见得越多，认知就越丰富。</p>
+<p>老子反向点破：向外追逐有形边界的见闻，恰恰会遮蔽内在虚场的本觉。</p>
+<p>大道不在远方、不在外在形形色色的“有”之中；大道就在内在虚冲一体之处。向外跑得越远、攀缘的分别边界越多，离一体之知就越远。圣人收敛向外的感知，归守虚静，不必驰求外境，自然明了天道运化。</p>
+<p>本章是41章认知反转、45章清静心法的认知论落地。</p>
+<p><strong>逐句终极深解</strong></p>
+<p>不出于户，以知天下；不窥于牖，以知天道</p>
+<p>户：家门，向外通达外境的通道；牖：窗，向外观望、摄取物象的口子。</p>
+<p>不是玄学神通，不是足不出户就能预知万事。</p>
+<p>天下、天道，不是一堆分散、孤立的外物事件，是一套统一的冲和运化机制（反、弱、有无相生）。</p>
+<p>向外看，我们看见的是一个个切割出来的“有”：一件件事物、一个个标签、一个个独立边界；</p>
+<p>向内归虚，消融分别之壁，就能直接体察这套共通的运化底层。</p>
+<p>天下万物，同根于道，同守冲和损益之律。</p>
+<p>当内心清静、虚场不被纷杂见闻搅动，就可以由本根之理，照见天下万物的运行，不必一一向外寻访。</p>
+<p>对照杯子模型：向外不断抓取杯壁的碎片，越看越割裂；回到虚空一体，就能看懂所有杯壁共同遵循的法则。</p>
+<p>其出弥远，其知弥少</p>
+<p>出：向外驰求，不断跨越边界、采集外在相状、建立新的分别。</p>
+<p>弥远：向外走得越远，见闻名目越多，不断增加“二相”对立。</p>
+<p>知：不是碎片化的信息、见闻，是通达大道的真知。</p>
+<p>世人的误区：见闻数量 = 认知深度。</p>
+<p>每向外多抓取一个物象，心就多画一层边界，多一重分别取舍；</p>
+<p>层层分别堆叠，虚阳的一体场域就被层层遮蔽。</p>
+<p>信息越繁杂，越困在局部的“徼”之中，看不见整体的“妙”。</p>
+<p>这正是反者道之动在认知上的体现：你想要向外求“知”，这个求的动作本身，反而损耗真知。</p>
+<p>辨析：老子不反对见闻学习。反对的是以向外追逐见闻作为求道的路径。见闻可以作为参照，但不能替代向内归虚的体证。</p>
+<p>是以圣人不行而知，不见而明，不为而成</p>
+<p>承接前面的道理，三层递进，和整套体系一一扣合：</p>
+<ul>
+<li><p>不行而知：不向外奔走驰求，不持续扩张感知边界，守虚而通达天下运化之理。</p></li>
+<li><p>不见而明：不执着追逐外在有形的景象、标签，不被色相分别牵引，内在虚场自清，自然照见天道。这里的“明”，对应41章“明道如昧”，不是肉眼、思维分别的光亮，是一体的洞明。</p></li>
+<li><p>不为而成：无为（无·为），不以向外造作、强行塑形、加固边界的有为去促成事物；顺冲和之理，万物自化自成。承接43章无为之益。</p></li>
+</ul>
+<p>圣人不是什么都不看、什么都不学；是不把向外攀缘当成核心路径，守住清静虚位，以无驭有。</p>
+<p><strong>本章核心词汇深度专释</strong></p>
+<p>户 / 牖：向外摄取物象、建立分别边界的通道。</p>
+<p>天下：世间万物整体的运化格局，非一地一国。</p>
+<p>天道：冲气损益、反者道之动的底层规律。</p>
+<p>出：向外驰求，攀附有形之相，持续建立分别。</p>
+<p>弥远：向外攀缘的边界不断延伸、见闻不断增多。</p>
+<p>知：体道的真知，不是碎片化见闻、知识性信息。</p>
+<p>不行：停止无目的向外驰求，收敛感知。</p>
+<p>不见而明：不追逐外在形相，虚场清净，自照本理。</p>
+<p>不为而成：不执固化有为，顺道运化，任物自成。</p>
+<p><strong>全章终极融合总解</strong></p>
+<p>万物同源于道，共享一套冲和反转的运行法则。</p>
+<p>大道的根基是一体虚空，不在远方的外物之中。</p>
+<p>所以懂得守虚的人，不必向外奔走寻访，就能体察天下的运化；不必向外追逐种种景象，就能明晓天道本律。</p>
+<p>人一旦向外不断驰求，跨越一层又一层边界，不断分别、抓取外在之相，分别之壁层层叠加，内在虚场就被遮蔽。向外走得越远，抓取的表象越多，离一体的真知反而越遥远。</p>
+<p>所以圣人的认知路径是反向的：收敛向外攀缘的心，不驰求外境而知晓事理，不追逐表象而洞明天道，不妄起固化造作的有为，顺冲和之化，而万事自成。</p>
+<p>本章把45章“清静”落到认知方式：清静，就是停止无休止向外筑边，回归内在虚妙，是体道的入口。</p>
+<p><strong>前后章节闭环联动</strong></p>
+<p>40：反者道之动，弱者道之用</p>
+<p>41：大道之相逆俗，俗心向外执有</p>
+<p>42：负阴抱阳，冲气以为和，损益反转</p>
+<p>43：至柔无有，不言无为有益</p>
+<p>44：甚爱大费，多藏厚亡，知足知止</p>
+<p>45：大成若缺，清静为天下正</p>
+<p>46：不知足招祸，知足之足常足</p>
+<p>47：向外驰求则知少，归虚内照则知天下</p>
+<p>46章讲欲望向外索取的祸患，47章讲认知向外攀缘的遮蔽，二者同源：都是心不断向外画边界。</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章于「不见而明」从帛书（通行本一作「不见而名」），异文与用字详见〔二〕。帛书甲、乙本「不出于户，以知天下；不窥于牖，以知天道」；末句帛书作「不见而明」，通行本一作「不见而名」。本书从帛书。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本。<br />
+〔三〕他说：《说文解字》「户，护也，半门曰户」「牖，穿壁以木为交窗也」「窥，小视也」「明，照也」，见第三、四、五、九节；《左传·襄公二十九年》吴季札聘鲁观周乐，见第二节；《论语·为政》「多闻阙疑，多见阙殆」，见第十三节。<br />
+〔四〕内证：参本书第一章（门，两扇可开可闭）、第三十三章（自知者明）、第三十五章（大象无形）、第四十一章（明道如昧）、第四十三章（不言之教，无为之益）、第四十五章（大成若缺）、第四十六章（知足之足）。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

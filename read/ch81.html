@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第八十一章｜不积</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch80.html" data-next=""><h1 id="第八十一章不积">第八十一章｜不积</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第十七章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+信言不美，美言不信。
+</p>
+<p align="center">
+善者不辩，辩者不善。
+</p>
+<p align="center">
+知者不博，博者不知。
+</p>
+<p align="center">
+圣人不积，既以为人，己愈有；
+</p>
+<p align="center">
+既以与人，己愈多。
+</p>
+<p align="center">
+天之道，利而不害；
+</p>
+<p align="center">
+圣人之道，为而不争。
+</p>
+<hr />
+<h2 id="本章导读-80">本章导读</h2>
+<p>全书到这一章收口。</p>
+<p>收口的方式很特别：<strong>它不是给一个答案，它是划掉九个东西。</strong></p>
+<p>数一数这一章的「不」：不美、不信、不辩、不善、不博、不知、不积、不害、不争——<strong>九个。</strong></p>
+<p>而全书经文五千一百三十八字（前八十章），「不」字共二百三十一见。<strong>这一章六十余字里放九个，是全书的最高密度。</strong></p>
+<p><strong>为什么收尾要用九个「不」？</strong></p>
+<p>因为老子到最后不肯说「这就是道」。他只肯说：<strong>不是这个，不是这个，不是这个。</strong></p>
+<p><strong>全书第一句是「道可道，非恒道」——划掉一个。</strong><br />
+<strong>全书最后一句是「为而不争」——划掉九个。</strong></p>
+<p><strong>中间八十章，讲的是划掉之后剩下的那点东西怎么活。</strong></p>
+<p>而这一章还有一件极要紧的事，藏在第二句那个「美」字里。</p>
+<p><strong>「美」这个字，《老子》全书只出现八次。</strong></p>
+<p><strong>八次里，七次在说它是病。</strong></p>
+<p><strong>只有一次放过行——第八十章「美其服」。</strong></p>
+<p><strong>那一次的主语，是穿衣服的人自己。</strong></p>
+<p><strong>而这一章，是「美」的最后一次出场，也是它最重的一次。</strong></p>
+<hr />
+<h2 id="本章章指-38">本章章指</h2>
+<p>本章为全书收尾，汇总前面所有义理：有无、处下、不争、不索取、不积藏、体道的本心。</p>
+<p>承接第七十九章不责、不索，第八十章自足止怨。老子在此区分表层文饰与实相大道：华丽动人的言辞、精巧的辩说、广博的见闻炫耀，往往是向外攀缘的「有」；真正的信实、善、真知，质朴无华，不向外彰显。</p>
+<p>圣人的心法核心是「不积」：不囤积私有的资源、声名、智巧。尽力扶助他人、给予他人，自身反而不会匮乏。</p>
+<p>最后以两句总括：天道的本然是长养万物而不加伤害；体道圣人的行事，有所作为，但不争夺。</p>
+<p>本章同样呼应老子的心性：不欲见贤、和光同尘、自性自足，不需要依靠言辞、学识、功绩来填充自我。</p>
+<hr />
+<h2 id="本章原文-80">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+信言不美，美言不信。善者不辩，辩者不善。知者不博，博者不知。圣人不积，既以为人，己愈有；既以与人，己愈多。天之道，利而不害；圣人之道，为而不争。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+帛书乙本「知者不博，博者不知」两句同；「圣人不积」帛书作「圣人无积」；「既以为人，己愈有」帛书作「既以为人，己愈有」，同；「天之道，利而不害」帛书作「故天之道，利而不害」，「圣人之道」帛书作「人之道」，无「圣」字，两存。诸本末二句大体相同。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+「信」，《说文》「诚也，从人从言」。「美」，《说文》「甘也，从羊从大」，本义是味之甘。「辩」，《说文》「治也，从言在辡之闲」，辡为「罪人相与讼」。「博」，《说文》「大通也，从十从尃」。「积」，《说文》「聚也，从禾责声」。「与」，繁体从舁，四手共举。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>信言不美，美言不信；善者不辩，辩者不善；知者不博，博者不知。</td></tr>
+<tr class="even"><td>用</td><td>圣人不积：既以为人己愈有，既以与人己愈多。</td></tr>
+<tr class="odd"><td>落</td><td>天之道，利而不害；圣人之道，为而不争。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：全书第一句划掉一个，最后一句划掉九个。</p>
+<h2 id="一位置最后一章最后一句">一、位置：最后一章，最后一句</h2>
+<p><strong>「为而不争」四个字，是《老子》全书最后四个字。</strong></p>
+<p>一部五千言的书，收在「不争」上。</p>
+<p>这个落点不是偶然。全书讲「争」的地方一共九处，而最后这一处，是把「争」按下去。</p>
+<p><strong>「争」，《说文》：</strong>「引也。」</p>
+<p>「引」是拉。《说文》「引，开弓也」——<strong>把弓拉开，就是「引」。</strong></p>
+<p>所以「争」这个字的本义，是<strong>两只手拉同一件东西</strong>：你往这边拉，我往那边拉，东西被拉长了，谁也没拿到。</p>
+<p><strong>这就是全书最后一个字的意思。</strong></p>
+<p>而全书最后两个字，是把这只手放下。</p>
+<p><strong>《老子》八十一章，最后一字是「争」，最后两字是「不争」。</strong></p>
+<p><strong>一个讲「拉」的字，被放在最后，然后把「拉」否定掉。</strong></p>
+<p><strong>这就是收尾。</strong></p>
+<p>一句分辨：最后一句收在「不争」上——全书最后一个字是「拉」，最后两字是不拉。</p>
+<hr />
+<h2 id="二本章依托的社会背景一份辞令的四道工序">二、本章依托的社会背景：一份辞令的四道工序</h2>
+<p>「美言」在春秋是有生产流程的。</p>
+<p>《论语·宪问》记郑国起草一份外交文书：</p>
+<blockquote>
+<p>「为命，裨谌草创之，世叔讨论之，行人子羽修饰之，东里子产润色之。」</p>
+</blockquote>
+<p><strong>一份辞令，四道工序：草创、讨论、修饰、润色。</strong></p>
+<p>四个人，分工明确：一个人起稿，一个人推敲义理，一个人修整字句，最后一个人润色定稿。</p>
+<p><strong>这就是「美言」的生产线。</strong></p>
+<p>而它产出的东西，是要拿去用的。用在哪儿？</p>
+<p><strong>《左传·僖公三十年》，烛之武退秦师。</strong></p>
+<p>秦晋围郑，郑国危在旦夕。郑伯请烛之武去见秦君，烛之武推辞，说自己老了没用。郑伯认错，他就答应了。</p>
+<p>《左传》写他出发：「<strong>夜缒而出</strong>」——夜里用绳子从城墙上吊下去。</p>
+<p><strong>一个老人，一根绳，一座被围的城。</strong></p>
+<p>他见到秦君，说了一段话。那段话不长，只讲了三层：</p>
+<p>一、<strong>亡郑对秦无益</strong>——越国以鄙远，你知道难，何必灭郑来给邻国添地？<br />
+二、<strong>存郑对秦有利</strong>——郑可以做你的东道主，「行李之往来，共其乏困」。<br />
+三、<strong>晋国不可信</strong>——你曾经赐晋君，他答应给你焦、瑕，早上渡河晚上就筑城防你。「夫晋，何厌之有？」</p>
+<p>秦君听了，撤军。晋国也跟着撤。</p>
+<p><strong>一座城，一段话，退了两个国家的兵。</strong></p>
+<p><strong>这是春秋辞令的最高成就，也是「美言」最成功的一次使用。</strong></p>
+<p><strong>而老子说「美言不信」。</strong></p>
+<p><strong>他说这话的时候，心里想的是什么？</strong></p>
+<p><strong>想的可能就是这一类。</strong></p>
+<p>因为这一段话之所以成功，不是因为它真，是因为它<strong>准</strong>——它准准地打在秦君的利益上，一句不谈郑国的委屈，一句不谈道义。</p>
+<p><strong>它全对，但它不为郑国说话，它为秦国的算盘说话。</strong></p>
+<p><strong>这就是「美言」：字字有用，句句有算。</strong></p>
+<p>而春秋还有更极端的一例：《左传·成公十三年》，<strong>吕相绝秦</strong>。</p>
+<p>这是春秋最长的一篇外交辞令。晋国派吕相去秦国，宣读一份绝交书，逐条数落秦国从秦穆公以来的罪状：你答应过什么、你没做到什么、你打过我哪几次。</p>
+<p><strong>全篇一千余字，是一部账本的朗读版。</strong></p>
+<p>而它的目的只有一个：<strong>在断交之前，先把对方说成背信的一方。</strong></p>
+<p><strong>这就是「辩」的政治版：不是为了求真，是为了占位。</strong></p>
+<p><strong>所以这一章的三个「不」，都不是空话。</strong> 它们对着三种当时最受推崇的能力：<strong>辞令、论辩、博闻。</strong></p>
+<p><strong>而春秋晚期，这三样正好是士人上升的三条路。</strong></p>
+<p><strong>老子把这三条路，一条一条划掉了。</strong></p>
+<p>一句分辨：一份辞令四道工序，一段话退两国兵——「美言」不是没本事，是本事全用在打动上。</p>
+<hr />
+<h2 id="三核心词专释九组一张表-17">三、核心词专释：九组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:13.5%"><col style="width:39.8%"><col style="width:46.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>字</th>
+<th>形体与本义</th>
+<th>在本章的位置</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>信</td>
+<td>从人从言，人言为信</td>
+<td>如实，不是守信</td>
+</tr>
+<tr class="even">
+<td>美</td>
+<td>从羊从大，本义是味甘</td>
+<td>装饰，不是好看</td>
+</tr>
+<tr class="odd">
+<td>辩</td>
+<td>从言在辡之间，辡为二人讼</td>
+<td>争胜，不是辨析</td>
+</tr>
+<tr class="even">
+<td>知</td>
+<td>从矢从口，箭中靶</td>
+<td>内证，不是搜罗</td>
+</tr>
+<tr class="odd">
+<td>博</td>
+<td>从十从尃，大而布之</td>
+<td>摊开，不是通达</td>
+</tr>
+<tr class="even">
+<td>积</td>
+<td>从禾，聚谷入仓</td>
+<td>囤，不是存</td>
+</tr>
+<tr class="odd">
+<td>既</td>
+<td>本义「小食也」，引申为尽、已</td>
+<td>尽数拿出</td>
+</tr>
+<tr class="even">
+<td>与</td>
+<td>从舁，四手共举一物</td>
+<td>递过去</td>
+</tr>
+<tr class="odd">
+<td>争</td>
+<td>从二手，引也——拉</td>
+<td>两手拉一件东西</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="四信人言为信">四、信：人言为信</h2>
+<p>「信」，《说文》：<strong>「诚也。从人从言。会意。」</strong></p>
+<p>段玉裁注得极简：「<strong>人言则无不信者。</strong>」</p>
+<p>意思是：<strong>人说出的话，本该是可信的。</strong></p>
+<p>这个字的构造本身，就是一句对人的判断：<strong>「信」不是一种额外的美德，是「人说话」这件事的默认状态。</strong></p>
+<p><strong>人不说话则已，一说话，就该是真的。</strong></p>
+<p>所以「信言不美」的「信」，不是「守信」的「信」。它比守信更靠前：<strong>守信是「说了要做到」，信言是「说出来就是那个样子」。</strong></p>
+<p>一个讲「做到」，一个讲「是」。</p>
+<p><strong>而老子讲的是后一个。</strong></p>
+<p><strong>这就把「美言」的问题定位得很低：它不是「说了没做到」，是「说出来就不是那个样子」。</strong></p>
+<p><strong>它在说话的那一刻就已经偏了。</strong></p>
+<p>一句分辨：信是人言为信——人不说话则已，一说话就该是真的。</p>
+<hr />
+<h2 id="五美这个字本来是好吃全书八见七次是病">五、美：这个字本来是「好吃」——全书八见，七次是病</h2>
+<p>这一节是全章最要紧的一节，也是全书最后一次讲「美」。</p>
+<p><strong>「美」，《说文》：</strong>「甘也。从羊从大。羊在六畜主给膳也。美与善同意。」</p>
+<p><strong>这个字的本义是「好吃」。</strong></p>
+<p>从羊从大——羊大了，肉厚，味甘，就是「美」。</p>
+<p><strong>所以「美」这个字，本来是舌头上的事，不是眼睛上的事。</strong></p>
+<p>而它后来被挪去讲容貌、讲言辞、讲文采——<strong>一次一次往外挪，越挪越远，最后挪到「美言」上。</strong></p>
+<p><strong>这中间隔着的，正是老子要指出的那一段距离。</strong></p>
+<p>而全书八次「美」，可以排成一条线：</p>
+<div class="tbl"><table><colgroup><col style="width:24.5%"><col style="width:34.7%"><col style="width:40.8%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>原句</th>
+<th>「美」被当成了什么</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>二</td>
+<td>天下皆知<strong>美</strong>之为<strong>美</strong>，斯恶已</td>
+<td>标准</td>
+</tr>
+<tr class="even">
+<td>三十一</td>
+<td>胜而不<strong>美</strong>，而<strong>美</strong>之者，是乐杀人</td>
+<td>荣耀</td>
+</tr>
+<tr class="odd">
+<td>六十二</td>
+<td><strong>美</strong>言可以市尊，<strong>美</strong>行可以加人</td>
+<td>商品</td>
+</tr>
+<tr class="even">
+<td>八十</td>
+<td><strong>美</strong>其服</td>
+<td>自己觉得合宜</td>
+</tr>
+<tr class="odd">
+<td>八十一</td>
+<td>信言不<strong>美</strong>，<strong>美</strong>言不信</td>
+<td>包装</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>八次里，七次是病。</strong></p>
+<p><strong>标准</strong>——天下人都知道「美」是美，就有了「丑」。第二章说的就是这个。<br />
+<strong>荣耀</strong>——打了胜仗觉得美，就是喜欢杀人。第三十一章说的就是这个。<br />
+<strong>商品</strong>——好话可以换地位，好行为可以换人上人。第六十二章说的就是这个。<br />
+<strong>包装</strong>——把话修得动听，就是为了让人信。这一章说的就是这个。</p>
+<p><strong>只有第八十章那一次，是健康的：「美其服」。</strong></p>
+<p><strong>而那一次的主语，是穿衣服的人自己。</strong></p>
+<p><strong>他不比别人的服，不卖自己的服，不拿服当标准——他只是觉得这件衣裳合宜。</strong></p>
+<p><strong>「美」这个字，全书只放过这一次行。</strong></p>
+<p><strong>而那一次之所以放过，是因为它收在「自己觉得」里面，没有伸出去。</strong></p>
+<p><strong>一伸出去，就变成标准、变成荣耀、变成商品、变成包装。</strong></p>
+<p><strong>这就是「美」的全部病史。</strong></p>
+<p><strong>而「美言」是这个病的最后一站：话都成了包装，那就没什么可说的了。</strong></p>
+<p><strong>所以全书最后讲「美」，讲的是它的终点。</strong></p>
+<p>一句分辨：「美」本是「好吃」，八次里七次是病——唯一健康的那次，因为收在「自己觉得」里。</p>
+<hr />
+<h2 id="六辩言夹在两个罪人中间">六、辩：言夹在两个罪人中间</h2>
+<p>「辩」，《说文》：<strong>「治也。从言在辡之闲。」</strong></p>
+<p>「辡」，《说文》「罪人相与讼也」——两个罪人互相告状。</p>
+<p><strong>所以「辩」这个字的字形，是「言」夹在两个「辛」中间</strong>（辛，罪）。</p>
+<p><strong>一句话，夹在两个打官司的人当中。</strong></p>
+<p><strong>这个字天生就是「夹在中间」的。</strong></p>
+<p>而它的本义是「治」——治狱，把两个人的争讼理清。</p>
+<p><strong>所以「辩」这个字本来是个好字：它的本义是「把话说清」，不是「把话说赢」。</strong></p>
+<p><strong>而「辩」为什么会变成「争胜」？</strong></p>
+<p>因为它夹在两个人中间。<strong>夹在中间的人，一旦忘了自己是来理清的，就会站到一边去。</strong></p>
+<p><strong>一站边，理清就成了打赢。</strong></p>
+<p><strong>这就是「辩者不善」的全部道理。</strong></p>
+<p><strong>不是辩不好，是辩这个位置太容易站偏。</strong></p>
+<p><strong>它站在两个「辛」中间，左右都有人拉着；一拉，就偏。</strong></p>
+<p>而善的本心，《说文》「善，吉也」，与「義」「美」同意——<strong>它落在「合宜」上，不落在「赢」上。</strong></p>
+<p><strong>合宜是不站边的。</strong></p>
+<p>一句分辨：辩字夹在两个罪人中间——它本来是把话说清，一站边就成了打赢。</p>
+<hr />
+<h2 id="七博大而布之不是通达">七、博：大而布之，不是通达</h2>
+<p>「博」，《说文》：<strong>「大通也。从十从尃。尃，布也。」</strong></p>
+<p>「十」是满、是完满；「尃」是布、是摊开。</p>
+<p><strong>所以「博」的本义，是「摊得又大又满」。</strong></p>
+<p><strong>注意：它说的是「面」，不是「通」。</strong></p>
+<p>《说文》用「大通」两个字，一个「大」一个「通」——<strong>大是摊开，通是贯通。两个字本来是两件事。</strong></p>
+<p><strong>而「博」这个字，重音落在「大」上。</strong></p>
+<p><strong>这就是「博者不知」的字面依据：一个摊得很满的东西，未必是通的。</strong></p>
+<p><strong>摊开是横向的，贯通是纵向的。</strong></p>
+<p><strong>一个人见闻极广，是横着摊开；他要通，得竖着穿过去。</strong></p>
+<p><strong>而摊得越开，越难穿过去——因为每一片都薄。</strong></p>
+<p>这一层，正好接上第四十七章：「其出弥远，其知弥少。」</p>
+<p><strong>走得越远，知道得越少。</strong> 这不是反智，是「摊开」和「贯通」抢的是同一份注意力。</p>
+<p>而老子自己给出的是另一条路：<strong>「不出于户，以知天下」——不是不摊，是不靠摊。</strong></p>
+<p>一句分辨：博是「大而布之」——摊开是横向的，贯通是纵向的，摊得越满越难穿过去。</p>
+<hr />
+<h2 id="八积从禾是粮仓的动词">八、积：从禾，是粮仓的动词</h2>
+<p>「积」，《说文》：<strong>「聚也。从禾，责声。」</strong></p>
+<p><strong>从禾。</strong></p>
+<p><strong>这个字的本义，是把谷子聚拢起来。</strong></p>
+<p>不是金银，不是声名，不是智巧——<strong>是谷子。</strong></p>
+<p><strong>所以「积」这个字，最初是一个粮仓的动作。</strong></p>
+<p><strong>而全书「积」只出现三次：</strong></p>
+<p>第五十九章两次：「<strong>重积德</strong>，则无不克」——那是讲把德像谷子一样一茬一茬收进仓。<br />
+第八十一章一次：「<strong>圣人不积</strong>」。</p>
+<p><strong>从「重积德」到「不积」，全书把「积」这个字用完了。</strong></p>
+<p><strong>而这两处并不矛盾，因为积的对象不同：</strong></p>
+<p><strong>积德——积的是「给出去的」；</strong><br />
+<strong>不积——不积的是「留下来的」。</strong></p>
+<p><strong>德越积越多，是因为它一直在往外走；财越积越少，是因为它一直往里收。</strong></p>
+<p><strong>同一个「积」字，一个往外积，一个往里积。</strong></p>
+<p><strong>这就是这一章的中心算术。</strong></p>
+<p>一句分辨：积从禾——积德是往外积，积财是往里积，同一个字两个方向。</p>
+<hr />
+<h2 id="九既以为人己愈有一个反比的算术">九、既以为人，己愈有：一个反比的算术</h2>
+<blockquote>
+<p>圣人不积，既以为人，己愈有；既以与人，己愈多。</p>
+</blockquote>
+<p>这一句是全章的算术，也是全书唯一一次讲「反比」。</p>
+<p><strong>「既」，《说文》「小食也」，本义是吃尽，引申为「尽」「已」。</strong></p>
+<p>所以「既以为人」，是「<strong>尽数拿去为人</strong>」——不是拿一部分，是拿尽。</p>
+<p><strong>「愈」是「越」。</strong></p>
+<p><strong>所以这两句是一个公式：</strong></p>
+<p><strong>越是尽数拿去给人，自己越有；越是尽数递出去，自己越多。</strong></p>
+<p><strong>这在算术上是不成立的。</strong></p>
+<p><strong>除非——那个「有」和「多」，算的不是同一本账。</strong></p>
+<p><strong>世人算的是存量：给出去一斤，剩九两。</strong><br />
+<strong>这里算的是流量：水流出去了，泉还在涌。</strong></p>
+<p><strong>存量是一个仓库，流量是一口泉。</strong></p>
+<p><strong>仓库越取越少，泉越取越多——因为泉的「多」不在仓里，在涌上。</strong></p>
+<p><strong>这就是「不积」两个字的全部道理：不积，是因为不该用仓库算。</strong></p>
+<p>而这一层，正好接上第八十章那根绳：<strong>绳上记的是「我有多少」，不是「你欠我多少」。</strong></p>
+<p><strong>记「我有多少」的人，敢给；记「你欠我多少」的人，不敢给。</strong></p>
+<p><strong>所以第七十九章讲不责，第八十章讲结绳，第八十一章讲不积——三章是同一件事的三步：</strong></p>
+<p><strong>不责，是不去要；结绳，是不记别人的账；不积，是不为自己建仓。</strong></p>
+<p>一句分辨：存量越取越少，流量越取越多——不积，是因为不该用仓库算。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="81" data-stem="ch81a-yi-kou-cang">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="它越大，主人越不敢出门" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 十 一 章 · 仓</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一口仓</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">圣人不积，既以为人，己愈有。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">仓有四壁，有门，有锁：它能装，能算，能守着。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459" text-anchor="middle">仓是存量：越取越少；守得越紧，人越不敢走开。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、有壁有锁：装得下</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="290" x2="330" y2="290" stroke="#2F2A24" stroke-width="1"/>
+<path d="M96,290 L96,214 L190,196 L284,214 L284,290" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M96,214 L190,196 L284,214" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<rect x="172" y="246" width="36" height="44" fill="#FBF6EC" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="184" y="264" width="12" height="10" fill="#A2503B" stroke="none"/>
+<path d="M186,264 q4,-6 8,0" fill="none" stroke="#A2503B" stroke-width="1.2"/>
+<text x="190" y="306" font-size="4.5" fill="#A2503B" text-anchor="middle">装得下：四壁、门、锁</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">存量：一斗一斗数得清</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、越大，越不敢出门</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="494" x2="330" y2="494" stroke="#2F2A24" stroke-width="1"/>
+<path d="M60,494 L60,414 L190,394 L320,414 L320,494" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.4"/>
+<path d="M60,414 L190,394 L320,414" fill="none" stroke="#2F2A24" stroke-width="1.6"/>
+<rect x="172" y="450" width="36" height="44" fill="#B9A98F" stroke="#2F2A24" stroke-width="1.2"/>
+<rect x="183" y="468" width="14" height="11" fill="#A2503B" stroke="none"/>
+<path d="M186,468 q4,-7 8,0" fill="none" stroke="#A2503B" stroke-width="1.3"/>
+<circle cx="120" cy="466" r="5" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M120,471 L120,494" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M113,494 L120,484 L127,494" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<path d="M124,476 l8,6" stroke="#2F2A24" stroke-width="1"/>
+<circle cx="132" cy="483" r="1.4" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="135" cy="484" r="1.4" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<circle cx="138" cy="485" r="1.4" fill="none" stroke="#A2503B" stroke-width="0.9"/>
+<text x="120" y="510" font-size="4.5" fill="#A2503B" text-anchor="middle">主人守在门外</text>
+<text x="232" y="474" font-size="4.5" fill="#6E6459">仓越大，</text>
+<text x="232" y="486" font-size="4.5" fill="#6E6459">越不敢走。</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">仓会空，泉不会：不积，是换一种算法</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">仓是存量：有壁、有门、有锁，越取越少。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">守得越紧，人越走不开——它越大，主人越不敢出门。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">圣人不积：不是不要仓，是知道仓算不出泉。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">圣人不积，既以为人，己愈有。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">仓会空，泉不会。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">圣人不积，既以为人，己愈有。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">积者，存也；不积者，不把天下往怀里拐。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「九、既以为人，己愈有：一个反比的算术」</i><b>一口仓</b>读图一句：圣人不积，既以为人，己愈有。</figcaption>
+</figure>
+<h2 id="十与四只手抬一样东西">十、与：四只手抬一样东西</h2>
+<p>「与」，繁体作「與」，《说文》：<strong>「党与也。从舁从与。」</strong></p>
+<p>「舁」，是四只手共举一物。</p>
+<p><strong>所以「与」这个字，字形上是四个人抬着一样东西。</strong></p>
+<p><strong>它不是「给」。</strong></p>
+<p><strong>「给」是「糸」加「合」——把丝线凑到一起，是「供应」。</strong><br />
+<strong>「与」是四个人抬着，是「共举」。</strong></p>
+<p><strong>一个往下递，一个一起抬。</strong></p>
+<p><strong>所以「既以与人」，不是「我把东西给你」，是「我们一起把这东西抬起来」。</strong></p>
+<p><strong>这一层极要紧，因为它把「给予」这件事里的高下抹掉了。</strong></p>
+<p><strong>给人东西，给的人在上面，拿的人在下面——这是「施」。</strong><br />
+<strong>一起抬东西，两个人在同一边——这是「与」。</strong></p>
+<p><strong>老子用的是「与」。</strong></p>
+<p><strong>所以「己愈多」不是「我施舍了还有更多」，是「我们一起抬的时候，我这一头也轻了」。</strong></p>
+<p>而这一层，和第八十一章最后一句是同构的：<strong>「为而不争」——为，是一起抬；争，是抢着抬到自己那边。</strong></p>
+<p>一句分辨：与是四手共举，不是一手递下——给有高下，与没有。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="81" data-stem="ch81b-yi-yan-quan">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="它不装，只是涌；越涌，周围越湿" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 十 一 章 · 泉</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一眼泉</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">既以与人，己愈多。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">泉没有四壁，没有门，没有锁：它不装，只是涌。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459" text-anchor="middle">泉是流量：越取越多；周围越湿，它越涌。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、无壁无锁：只是个眼</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="282" x2="330" y2="282" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="190" cy="282" rx="52" ry="10" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="190" cy="282" rx="34" ry="6" fill="#4A5C55" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M190,278 q-12,-22 0,-34 q12,12 0,34" fill="none" stroke="#4A5C55" stroke-width="1.2"/>
+<path d="M176,278 q-8,-10 -2,-18" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<path d="M204,278 q8,-10 2,-18" fill="none" stroke="#4A5C55" stroke-width="0.8"/>
+<ellipse cx="190" cy="283" rx="96" ry="16" fill="none" stroke="#DED2B8" stroke-width="1"/>
+<ellipse cx="190" cy="284" rx="120" ry="20" fill="none" stroke="#DCCBB0" stroke-width="0.9"/>
+<text x="190" y="308" font-size="4.5" fill="#A2503B" text-anchor="middle">不装，只是涌</text>
+<text x="190" y="330" font-size="4.6" fill="#4A5C55" text-anchor="middle">流量：没有底，也没有顶</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、取走一瓢，还在涌</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="486" x2="330" y2="486" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="150" cy="486" rx="52" ry="10" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1"/>
+<ellipse cx="150" cy="486" rx="34" ry="6" fill="#4A5C55" stroke="#2F2A24" stroke-width="0.9"/>
+<path d="M150,482 q-12,-24 0,-36 q12,12 0,36" fill="none" stroke="#4A5C55" stroke-width="1.4"/>
+<ellipse cx="150" cy="487" rx="96" ry="16" fill="none" stroke="#DED2B8" stroke-width="1"/>
+<path d="M212,474 q14,16 28,2" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<path d="M216,476 q10,9 20,1" fill="#4A5C55" stroke="none" opacity="0.85"/>
+<line x1="238" y1="474" x2="252" y2="458" stroke="#2F2A24" stroke-width="1.4"/>
+<circle cx="253" cy="457" r="3" fill="none" stroke="#2F2A24" stroke-width="1"/>
+<path d="M196,478 q10,-6 18,-2" fill="none" stroke="#4A5C55" stroke-width="0.9"/>
+<text x="252" y="506" font-size="4.2" fill="#A2503B" text-anchor="middle">舀走一瓢</text>
+<text x="150" y="512" font-size="4.5" fill="#A2503B" text-anchor="middle">取走，仍在涌</text>
+<text x="190" y="534" font-size="4.6" fill="#4A5C55" text-anchor="middle">既以与人，己愈多</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">泉是流量：不装，只涌；越取越多。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">舀走一瓢，泉不记得，周围的地记得——它更湿了。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">既以与人，己愈多：给人，是让泉眼更旺。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="5.2" fill="#2F2A24" text-anchor="middle">既以与人，己愈多。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">越取越多：泉不会空。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">既以与人，己愈多。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">与人者，予之也；愈多者，泉不因取竭。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「十、与：四只手抬一样东西」</i><b>一眼泉</b>读图一句：既以与人，己愈多。</figcaption>
+</figure>
+<h2 id="十一利而不害为而不争全书最后六个字">十一、利而不害，为而不争：全书最后六个字</h2>
+<blockquote>
+<p>天之道，利而不害；圣人之道，为而不争。</p>
+</blockquote>
+<p>这两句是全书的总收束。六个字要一个一个看。</p>
+<p><strong>「利」，《说文》「铦也」——本义是锋利。</strong></p>
+<p><strong>「利」从刀从禾：用刀割禾，割得顺、割得快，就是「利」。</strong></p>
+<p><strong>所以「利」的本义不是「好处」，是「顺」。</strong></p>
+<p><strong>刀顺着禾走，禾就下来了；刀不顺着走，就卡住。</strong></p>
+<p><strong>「利而不害」的「利」，是「顺」：天道顺着万物走。</strong></p>
+<p>而「害」，《说文》「伤也」。<strong>伤是不顺。</strong></p>
+<p><strong>所以「利而不害」，不是「给好处而不给坏处」，是「顺它而不伤它」。</strong></p>
+<p><strong>顺，就不伤；不顺，才伤。</strong></p>
+<p><strong>天道从不逆着谁走，所以它不伤谁。而万物照样生老枯荣——那不是伤，那是顺到底。</strong></p>
+<p>这一层正好解掉常见的误解：<strong>天道不害，不等于万物不死。</strong> 死是顺的结果，不是害的结果。</p>
+<p><strong>「为」，《说文》「母猴也」——这是许慎的误说，甲骨文「为」是从手牵象，本义是「役象以助劳」。</strong></p>
+<p><strong>所以「为」的本义是「做事、出力」。</strong></p>
+<p><strong>而「不争」，是把「引」放下。</strong></p>
+<p><strong>「为而不争」，是：出力，但不拉。</strong></p>
+<p><strong>出力是往下使，拉是往自己这边使。</strong></p>
+<p><strong>一个往下，一个往自己。</strong></p>
+<p><strong>全书最后六个字，就是这两句的分工：</strong></p>
+<p><strong>天道的做法是「顺」；圣人的做法是「出力而不往自己这边拉」。</strong></p>
+<p><strong>「不争」不是不做事，是做事的时候，手不往自己怀里拐。</strong></p>
+<p>一句分辨：利是刀顺禾走，为是手牵象出力——顺它不伤，出力不往怀里拐。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="81" data-stem="ch81c-yi-ba-dao">
+<svg viewBox="0 0 380 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="顺着走，禾就下来；逆着走，刀就卡" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="728" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 八 十 一 章 · 刀</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一把刀</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">天之道，利而不害；圣人之道，为而不争。</text>
+<rect x="20" y="102" width="340" height="32" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">它不砍，只是顺着禾走：顺着走，禾就下来。</text>
+<text x="190" y="127" font-size="4.5" fill="#6E6459" text-anchor="middle">刀是「不害」的做法：利者，顺也，不是加力。</text>
+<text x="24" y="150" font-size="4.8" fill="#A2503B">一、顺着走：禾下来</text>
+<rect x="26" y="162" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="288" x2="330" y2="288" stroke="#2F2A24" stroke-width="1"/>
+<line x1="110" y1="288" x2="110" y2="228" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="150" y1="288" x2="150" y2="214" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="190" y1="288" x2="190" y2="234" stroke="#4A5C55" stroke-width="1.4"/>
+<path d="M110,230 q7,9 1,17" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<circle cx="107" cy="235" r="1.4" fill="#4A5C55"/>
+<circle cx="107" cy="239" r="1.4" fill="#4A5C55"/>
+<circle cx="107" cy="243" r="1.4" fill="#4A5C55"/>
+<path d="M150,216 q7,9 1,17" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<circle cx="147" cy="221" r="1.4" fill="#4A5C55"/>
+<circle cx="147" cy="225" r="1.4" fill="#4A5C55"/>
+<circle cx="147" cy="229" r="1.4" fill="#4A5C55"/>
+<path d="M190,236 q7,9 1,17" fill="none" stroke="#4A5C55" stroke-width="1"/>
+<circle cx="187" cy="241" r="1.4" fill="#4A5C55"/>
+<circle cx="187" cy="245" r="1.4" fill="#4A5C55"/>
+<circle cx="187" cy="249" r="1.4" fill="#4A5C55"/>
+<path d="M228,206 L282,258" stroke="#2F2A24" stroke-width="3"/>
+<path d="M282,258 L288,254 L284,262 Z" fill="#2F2A24" stroke="none"/>
+<line x1="228" y1="206" x2="222" y2="200" stroke="#A2503B" stroke-width="2"/>
+<path d="M244,210 L286,244" stroke="#A2503B" stroke-width="0.7" stroke-dasharray="3 3"/>
+<path d="M281,238 l7,5 l-8,1" fill="none" stroke="#A2503B" stroke-width="0.7"/>
+<text x="252" y="198" font-size="4.6" fill="#A2503B" text-anchor="middle">顺</text>
+<text x="190" y="310" font-size="4.6" fill="#4A5C55" text-anchor="middle">刀顺着禾走，禾就下来</text>
+<text x="24" y="354" font-size="4.8" fill="#4A5C55">二、逆着走：刀卡住</text>
+<rect x="26" y="366" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="34" y1="492" x2="330" y2="492" stroke="#2F2A24" stroke-width="1"/>
+<line x1="110" y1="492" x2="110" y2="424" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="150" y1="492" x2="150" y2="424" stroke="#4A5C55" stroke-width="1.4"/>
+<line x1="190" y1="492" x2="190" y2="424" stroke="#4A5C55" stroke-width="1.4"/>
+<path d="M124,462 L182,462" stroke="#2F2A24" stroke-width="3"/>
+<line x1="124" y1="462" x2="116" y2="462" stroke="#A2503B" stroke-width="2"/>
+<line x1="140" y1="456" x2="140" y2="468" stroke="#A2503B" stroke-width="1"/>
+<line x1="164" y1="456" x2="164" y2="468" stroke="#A2503B" stroke-width="1"/>
+<path d="M186,462 L200,462" stroke="#A2503B" stroke-width="0.8" stroke-dasharray="3 2"/>
+<line x1="200" y1="455" x2="200" y2="469" stroke="#A2503B" stroke-width="1.1"/>
+<text x="196" y="448" font-size="4.5" fill="#A2503B" text-anchor="middle">卡住</text>
+<text x="190" y="514" font-size="4.6" fill="#4A5C55" text-anchor="middle">逆着走，刀就卡：力加在刃上，不在禾上</text>
+<text x="24" y="558" font-size="4.8" fill="#2F2A24">刀不砍，只是顺着禾走：顺是「不害」的做法。</text>
+<text x="24" y="574" font-size="4.8" fill="#2F2A24">逆着走，禾没下来，刀先卡住——力用在自己身上了。</text>
+<text x="24" y="592" font-size="5.0" fill="#4A5C55">天之道，利而不害；圣人之道，为而不争。</text>
+<line x1="24" y1="610" x2="338" y2="610" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="618" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="633" font-size="4.8" fill="#2F2A24" text-anchor="middle">天之道，利而不害；圣人之道，为而不争。</text>
+<text x="190" y="646" font-size="4.7" fill="#4A5C55" text-anchor="middle">刀顺着禾走，禾才下来。</text>
+<line x1="20" y1="674" x2="360" y2="674" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="688" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="704" font-size="8.4" fill="#2F2A24">天之道，利而不害；圣人之道，为而不争。</text>
+<text x="20" y="720" font-size="8.4" fill="#2F2A24">利者，顺也；不害者，不逆也。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「十一、利而不害，为而不争：全书最后六个字」</i><b>一把刀</b>读图一句：天之道，利而不害；圣人之道，为而不争。</figcaption>
+</figure>
+<h2 id="十二首尾第一章与第八十一章同一个句式">十二、首尾：第一章与第八十一章，同一个句式</h2>
+<p>全书的第一句和最后一段，用的是同一个句式。</p>
+<p><strong>第一章：</strong>「道可道，<strong>非</strong>恒道；名可名，<strong>非</strong>恒名。」</p>
+<p><strong>第八十一章：</strong>「信言<strong>不</strong>美，美言<strong>不</strong>信。善者<strong>不</strong>辩，辩者<strong>不</strong>善。知者<strong>不</strong>博，博者<strong>不</strong>知。」</p>
+<p><strong>同一个结构：先立一个说法，再用一个否定把它翻过来。</strong></p>
+<p><strong>开头翻一个，结尾翻九个。</strong></p>
+<p><strong>而这两个「翻」，翻的东西不一样：</strong></p>
+<p><strong>开头翻的是「名」</strong>——你能叫出来的那个，不是那个。<br />
+<strong>结尾翻的是「言」</strong>——你能说得好听的那个，不是那个。</p>
+<p><strong>从「名」退到「言」，退到最后一步。</strong></p>
+<p><strong>因为「名」是给东西起名，「言」是拿话去打动人。</strong></p>
+<p><strong>起名是为了认，说话是为了赢。</strong></p>
+<p><strong>老子开头否定了「认」，结尾否定了「赢」。</strong></p>
+<p><strong>中间八十章，讲的是「既不急着认，也不急着赢」的时候，人怎么活。</strong></p>
+<p><strong>而全书最后落在「不争」上，正好把这个「赢」字彻底摁住。</strong></p>
+<p><strong>一部书的开头和结尾用同一个句式，是把整部书夹在中间。</strong></p>
+<p><strong>而它夹住的，是一个人从「想弄清楚」到「想赢过别人」的全部冲动。</strong></p>
+<p>一句分辨：开篇翻一个「名」，收尾翻九个「言」——从「认」退到「赢」，一步比一步难放。</p>
+<hr />
+<h2 id="十三专题对位本章与第一至第八十章的十四条接线">十三、专题对位：本章与第一至第八十章的十四条接线</h2>
+<p><strong>一、与第一章「道可道，非恒道」。</strong> 句式同，对象异：一个翻「名」，一个翻「言」。首尾相夹，全书成篇。</p>
+<p><strong>二、与第二章「天下皆知美之为美」。</strong> 那一章说「美」当标准就生「恶」；这一章说「美」当包装就生「不信」。<strong>同一个字，两次病发。</strong></p>
+<p><strong>三、与第八章「上善若水，水善利万物而不争」。</strong> 「利而不害」是天道版的「利万物而不争」；「为而不争」是圣人版的。<strong>一句是水的，一句是人的。</strong></p>
+<p><strong>四、与第十一章「有之以为利，无之以为用」。</strong> 「不积」是「无」，「愈有」是「用」。<strong>仓库空着，泉才涌。</strong></p>
+<p><strong>五、与第二十章「我独异于人，而贵食母」。</strong> 那一章的自画像是「还在吃奶」；这一章的「不积」是同一件事的成熟版：<strong>吃奶的人不建仓。</strong></p>
+<p><strong>六、与第二十二章「不自见，故明；不自是，故彰」。</strong> 那一章讲四个「不自」，这一章讲九个「不」。<strong>从四个到九个，是同一个方向加码。</strong></p>
+<p><strong>七、与第三十一章「胜而不美」。</strong> 那一章说打了胜仗不算美；这一章说「美言」不算信。<strong>同一个「美」，一个在战场上，一个在舌头上。</strong></p>
+<p><strong>八、与第三十八章「上德不德」。</strong> 那一章说「礼」是「忠信之薄」；这一章说「美言」是「信」的包装。<strong>一个讲礼的薄，一个讲话的薄。</strong></p>
+<p><strong>九、与第四十七章「其出弥远，其知弥少」。</strong> 那一章讲「博」的病，这一章给「博」下了判语。</p>
+<p><strong>十、与第五十六章「知者不言，言者不知」。</strong> 那一章是这一章第一句的另一个写法。<strong>一个讲「不言」，一个讲「不美」——不说，和不修饰，是同一件事的两级。</strong></p>
+<p><strong>十一、与第五十九章「重积德」。</strong> 全书「积」字三见，两处在那一章，一处在这一章。<strong>积德往外，积财往里。</strong></p>
+<p><strong>十二、与第六十六章「善下之」。</strong> 那一章说江海在最低处所以能装；这一章说圣人不积所以愈有。<strong>装和涌，是一个道理的两个方向。</strong></p>
+<p><strong>十三、与第七十七章「为而不恃，功成而不处」。</strong> 那一章已经出现过一次「为而不」，这一章把它收成「为而不争」。<strong>从「不恃」「不处」到「不争」，三个「不」一层比一层低。</strong></p>
+<p><strong>十四、与第七十九、八十章。</strong> 不责、结绳、不积，三步：<strong>不去要，不记别人的账，不为自己建仓。</strong></p>
+<hr />
+<h2 id="十四模型对位一口仓一眼泉一把刀">十四、模型对位：一口仓、一眼泉、一把刀</h2>
+<p>本章有三个物象，对应三层：</p>
+<p><strong>第一层，一口仓——积。</strong></p>
+<p>它有四壁，有门，有锁。它能装，能算，能守着。<strong>它越大，主人越不敢出门。</strong></p>
+<p><strong>对应的，是「存量」的算术。</strong></p>
+<p><strong>第二层，一眼泉——愈有。</strong></p>
+<p>它没有四壁，没有门，没有锁。它不装，只是涌。<strong>它越涌，周围越湿。</strong></p>
+<p><strong>对应的，是「流量」的算术。</strong></p>
+<p><strong>第三层，一把刀——利。</strong></p>
+<p>它不砍，只是顺着禾走。<strong>顺着走，禾就下来；逆着走，刀就卡。</strong></p>
+<p><strong>对应的，是「不害」的做法。</strong></p>
+<p>三样东西摆在一起，差别一目了然：</p>
+<p><strong>仓是越取越少的，泉是越取越多的，刀是越顺越利的。</strong></p>
+<p><strong>所以不积：不是不要仓，是知道仓算不出泉。</strong></p>
+<p>一句分辨：仓会空，泉不会——不积，是换一种算法。</p>
+<hr />
+<h2 id="十五与第一至第八十章的闭环">十五、与第一至第八十章的闭环</h2>
+<p><strong>与第一章的杯喻。</strong> 杯壁是「有」，虚位是「无」。<strong>圣人不积，是不给自己砌杯壁；己愈有，是那个虚位一直在装。</strong></p>
+<p><strong>与第二章的对偶。</strong> 那一章立了六组对偶，说对偶一生，偏就生。<strong>这一章九个「不」，是把对偶的两头都放下。</strong></p>
+<p><strong>与第十六章「知常容，容乃公」。</strong> 知常的人能容，能容的人能公。<strong>「既以为人」是公；「己愈有」是容。</strong></p>
+<p><strong>与第二十五章「强为之名」。</strong> 老子说过他给道起的名字是硬按上去的。<strong>这一章他连名字都不给，只给九个「不」。</strong></p>
+<p><strong>与第三十三章「自知者明」。</strong> 那一章讲向内；这一章讲「知者不博」，把向外的门关了。</p>
+<p><strong>与第四十章「反者道之动」。</strong> 全书讲「反」，这一章是最后一次反：<strong>给出去反而多，不积反而有。</strong></p>
+<p><strong>与第四十五章「大成若缺」。</strong> 那一章说成了要留缺口；这一章说有了不要建仓。<strong>留缺口和空着仓，都是给「涌」留地方。</strong></p>
+<p><strong>与第五十五章「含德之厚」。</strong> 那一章讲「物壮则老」；这一章讲「不积」。<strong>壮是加，不积是不加。</strong></p>
+<p><strong>与第六十四章「慎终如始」。</strong> 那一章讲收尾要像开头；这一章正是收尾，它用开头的句式收尾。<strong>首尾同一个句式，是「慎终如始」在书的结构上落实了一次。</strong></p>
+<p><strong>与第七十六章「柔脆」。</strong> 那一章说柔者生之徒；这一章说「不争」是最后一柔。</p>
+<p><strong>与第七十八章「正言若反」。</strong> 全书的「反」，最后落在「为而不争」这四个字上：<strong>做了，但不争——这就是一句正言若反。</strong></p>
+<p><strong>与全书的心性。</strong> 三十九处第一人称，最好的一个让给了百姓；这一章九个「不」，一个「我」也没有。<strong>收尾处，他不说自己。</strong></p>
+<p>一句分辨：全书收在「不争」上，而不是收在「我做到了」上——最后一章，他没有出现。</p>
+<hr />
+<h2 id="十六儒道校准-2">十六、儒道校准</h2>
+<p>这一章与儒家有一处正面交锋，且是全书最细的一处。</p>
+<p><strong>《论语·雍也》：</strong>「质胜文则野，文胜质则史。<strong>文质彬彬，然后君子</strong>。」</p>
+<p>孔子讲的是<strong>配比</strong>：质朴太多就粗野，文饰太多就浮华，两者相称才是君子。</p>
+<p><strong>老子讲的是「不美」。</strong></p>
+<p><strong>一个要配比，一个要不修饰。</strong></p>
+<p>这不是谁高谁低，是<strong>两条不同的路</strong>：</p>
+<p><strong>孔子承认「文」必要，只是要控制份量。</strong>《论语·颜渊》「文犹质也，质犹文也」——文和质一样重要。<br />
+<strong>老子认为「文」一旦加上去，就必然过份。</strong> 因为修饰这件事没有刹车：修一分还想再修一分。</p>
+<p><strong>所以孔子设一个比例，老子直接不给这个比例。</strong></p>
+<p><strong>一个调，一个断。</strong></p>
+<p>而两家的<strong>共同点</strong>，比分歧更值得看：</p>
+<p>《论语·学而》「<strong>巧言令色，鲜矣仁</strong>」。<br />
+《论语·卫灵公》「<strong>巧言乱德</strong>」。<br />
+《论语·里仁》「君子欲<strong>讷于言而敏于行</strong>」。<br />
+《礼记·表记》「君子不以辞尽人」。</p>
+<p><strong>四句，四个「言」的警告。孔子对「美言」的警惕，一点不比老子轻。</strong></p>
+<p><strong>所以「美言不信」这句话，孔子也会点头。</strong></p>
+<p><strong>分歧只在程度：孔子想把它调到一个合适的比例，老子认为那个比例不存在。</strong></p>
+<p><strong>而这一层分歧，在春秋是有现实背景的：</strong></p>
+<p><strong>孔子教的是「怎么说话才得体」，因为他的学生要去做官、做使者。</strong>《论语·子路》「为命」那段，他自己就在夸郑国那四道工序。</p>
+<p><strong>老子不教说话，因为他要的不是做使者。</strong></p>
+<p><strong>一个在培养说话的人，一个在劝人少说。</strong></p>
+<p><strong>这不是矛盾，是两份不同的职业。</strong></p>
+<p>而《孟子》有一句更近：「<strong>尽信书，则不如无书</strong>」——连书都不可尽信。<strong>这与「知者不博」是一个方向：见过的字越多，越要留一分不信。</strong></p>
+<h3 id="这里要挡一手-2">这里要挡一手</h3>
+<p>这一章最容易被误读成三种，都要挡。</p>
+<p><strong>第一手：读成「真话必须难听」。</strong></p>
+<p>不是。「不美」是不刻意美化，不是故意粗糙。<br />
+<strong>把话说得难听，也是一种修饰——修饰的是「我不修饰」这个形象。</strong></p>
+<p><strong>第二手：读成「不要辩、不要学、不要给」。</strong></p>
+<p>不是。它反对的是「以取胜为目的」的辩、「以炫耀为目的」的博、「以回报为目的」的给。<br />
+<strong>辨析道理、读书求知、周济他人，老子一样都没反对。</strong> 他反对的是这三件事各自长出来的那条尾巴。</p>
+<p><strong>第三手：读成「给出去就会变多，所以给是划算的」。</strong></p>
+<p>这是最要防的一手，因为它把这一章读成了一种投资。<br />
+<strong>「己愈有」不是「回报」，是「算法不同」。</strong> 说的是那个「有」不在仓里，不在账上，你按仓算当然算不出。<br />
+<strong>一旦你为了「愈有」去给，就还是在建仓——只不过把仓建在「给」上。</strong></p>
+<p><strong>第四手，还要防：读成「不争就是不做」。</strong></p>
+<p>「为而不争」四个字，「为」在前。<br />
+<strong>老子全书讲「无为」，最后一章讲「为而不争」——这不是改了主意，是补上了后半句：</strong><br />
+<strong>「无为」是方法，「为而不争」是结果。</strong> 方法可以放下，事还是要做的。</p>
+<p>一句分辨：孔子调比例，老子断比例——分歧不在要不要修饰，在修饰有没有刹车。</p>
+<hr />
+<h2 id="十七避坑要点-2">十七、避坑要点</h2>
+<p><strong>一、把「信言不美」读成「真话一定难听」。</strong><br />
+不美是不修饰，不是故意粗。<strong>故意粗，也是一种修饰。</strong></p>
+<p><strong>二、把「善者不辩」读成「不许讲道理」。</strong><br />
+辩的本义是「治」——把话说清。老子反对的是「站边打赢」，不是「说清」。</p>
+<p><strong>三、把「知者不博」读成「不用读书」。</strong><br />
+博是「大而布之」。<strong>反对的是摊开当本事，不是摊开本身。</strong></p>
+<p><strong>四、把「圣人不积」读成「不要存钱」。</strong><br />
+积从禾，是粮仓的动作。<strong>它说的是「不为自己建仓」，不是「不许有粮」。</strong></p>
+<p><strong>五、把「己愈有」读成「给出去会变多」。</strong><br />
+这是把这一章读成投资。<strong>算法不同，不是回报不同。</strong></p>
+<p><strong>六、把「利而不害」读成「天道不让万物死」。</strong><br />
+利是「顺」。<strong>顺到底，草木照样枯——那不叫害，那叫顺。</strong></p>
+<p><strong>七、把「为而不争」读成「什么都不做」。</strong><br />
+「为」在前。<strong>做，但不往自己怀里拐。</strong></p>
+<p><strong>八、把这一章读成「道德训诫」。</strong><br />
+九个「不」，九个都是<strong>能力的边界</strong>，不是品德的条目。<strong>它说的是「这三样本事，走到头就废了」，不是「你要做个好人」。</strong></p>
+<p>一句分辨：九个「不」都是边界，不是戒条——它划的是能力的尽头，不是德行的清单。</p>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+收口不是给一个答案，是划掉九个东西。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+不积：既以为人，己愈有。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+第一句划掉一个，最后一句划掉九个。</p>
+</blockquote>
+<h2 id="本章结语-6">本章结语</h2>
+<p>大道质朴，不依靠华美言辞、口舌辩胜、广博见闻的炫耀来彰显。</p>
+<p>真正的信实、善、真知，简约内敛。</p>
+<p>体道的圣人没有私藏囤积之心，一心扶助、给予他人，内在反而日益充盈。</p>
+<p>天道长养万物而本无加害之心；圣人效法天道，有所作为，但是不争夺。</p>
+<p><strong>「为而不争」，是整部《道德经》最后的总持。</strong></p>
+<p><strong>前面所有的虚静、守柔、处下、止怨、自足，最终都归于这一句：可以去做、去滋养、去成全，但是不起争夺攀缘之心。</strong></p>
+<p><strong>而全书到这里就停了。</strong></p>
+<p><strong>停在一个「不争」上，停在九个「不」上，停在一句和开头一模一样的句式上。</strong></p>
+<p><strong>它没有给答案。它只把该划掉的都划掉了。</strong></p>
+<p><strong>划完之后剩下的那点东西，老子没有写。他留给你了。</strong></p>
+<hr />
+<h2 id="本章金句-80">本章金句</h2>
+<p align="center">
+信言不美，美言不信；
+</p>
+<p align="center">
+善者不辩，辩者不善；
+</p>
+<p align="center">
+知者不博，博者不知。
+</p>
+<p align="center">
+九个不，划九样东西；
+</p>
+<p align="center">
+划完，书就停了。
+</p>
+<p align="center">
+仓会空，泉不会；
+</p>
+<p align="center">
+刀顺着禾走，禾才下来。
+</p>
+<p align="center">
+天之道，顺而不伤；
+</p>
+<p align="center">
+圣人之道，出力，而不往怀里拐。
+</p>
+<p align="center">
+五千言，最后一字是「争」，
+</p>
+<p align="center">
+最后两字，是不争。
+</p>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>收口不是给答案，是划掉九个东西。</td></tr>
+<tr class="even"><td>行</td><td>今天少说一句漂亮的。</td></tr>
+<tr class="odd"><td>归</td><td>为而不争。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-80">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>以下为本章讨论中原稿的原话，按节归拢，一字未改。它与上文互为印证：上文是解，此处是稿。</p>
+</blockquote>
+<p><strong>本章总纲</strong></p>
+<p>本章为《道德经》收尾，是全书最后的收束定论，汇总前面所有义理：有无、处下、不争、不索取、不积藏、体道的本心。</p>
+<p>承接第七十九章不责、不索，第八十章自足止怨。老子在此区分表层文饰与实相大道：华丽动人的言辞、精巧的辩说、广博的见闻炫耀，往往是向外攀缘的「有」；真正的信实、善、真知，质朴无华，不向外彰显。</p>
+<p>圣人的心法核心是「不积」：不囤积私有的资源、声名、智巧。尽力扶助他人、给予他人，自身反而不会匮乏。最后以两句总括：天道的本然是长养万物而不加伤害；体道圣人的行事，有所作为，但不争夺。</p>
+<p>本章同样可以呼应附录中老子的心性：不欲见贤、和光同尘、自性自足，不需要依靠言辞、学识、功绩来填充自我。</p>
+<p><strong>关键字古义考辨</strong></p>
+<p>信言：真实合道之言，质朴如实的话语。信，真实、可信，不是后世单纯「守信」。春秋之时，游说之风兴起，策士修饰辞令，用华美言辞打动君主，即是「美言」。</p>
+<p>美言：雕琢、修饰、动听的言辞，以打动、说服、博取认同为目的。美，是人为装饰、美化。</p>
+<p>辩：辨析、辩说、争胜之辞。春秋晚期，辩辞盛行，士人靠论辩压倒对手、博取声名，以辩取胜。</p>
+<p>知者：体悟常道之人，是向内证悟的真知，不是向外搜罗见闻。</p>
+<p>博：向外广泛搜罗、展示见闻，用来彰显自己学识丰厚，多是零散的知识堆叠，未必能贯通大道。</p>
+<p>积：囤积、私藏、占有。财物、功名、智巧、声誉，都属于可「积」的对象。和七十九章「司彻」持续索取、积蓄有余形成对照。</p>
+<p>既以为人：把力量、资源用于扶助他人。为，助益、成就。</p>
+<p>与：给予、布施，主动分享，不等待回报。</p>
+<p>利而不害：天道运化，利益滋养万物，不以伤害万物为目的。不是说万物不会有消亡，而是天道本身没有加害的主观心意。</p>
+<p>为而不争：有所作为、有行动、有助益，但是不争夺成果、位次、声名、回报。承接第八章上善若水，利万物而不争。</p>
+<p><strong>逐句疏解</strong></p>
+<p>信言不美，美言不信。</p>
+<p>真实合道的言语，朴素平淡，没有刻意修饰，并不悦耳动人；那些雕琢华丽、听起来非常动人的言辞，往往不是实相。</p>
+<p>放到春秋背景：游士说客奔走列国（也就是八十章所说的「往来」），精心修饰说辞，迎合君主的期待，以求禄位。言辞的目的是说服、博取信任，言辞本身就带上了伪装。</p>
+<p>不是所有好听的话都一定虚假，老子点出一种普遍倾向：当言辞的首要目标是取悦、打动、征服听者，它就容易脱离真实。大道本身简约，不需要华丽包装。</p>
+<p>善者不辩，辩者不善。</p>
+<p>真正合于善、合于道的人，不需要依靠辩说来证明自己、压倒别人；一心在口舌辩论上争胜的人，内在已经落入对立、较量，已经背离善的根本。</p>
+<p>春秋时代，诸子辩难、策士舌辩成风，辩论的目标常常是赢得论战，压倒对方，获取名望。辩论变成一场较量，这就是老子所警惕的。善的本心，在于涵容、安顿，不在于争口舌胜负。</p>
+<p>知者不博，博者不知。</p>
+<p>真正体悟大道的人，不会向外搜罗庞杂见闻用来展示、炫耀；一味向外追逐广博见闻、堆砌知识来彰显自己博学的人，往往没有通达根本的真知。</p>
+<p>这里不是否定学习知识。区分两层：知识可以作为工具，属于「有」；如果把博学当成自我标榜的资本，不断向外抓取各类见闻，就被外在知识裹挟，看不清恒常大道。</p>
+<p>对照第二十章「我独异于人，而贵食母」：世人向外追逐学识、机巧，老子守持本源。</p>
+<p>圣人不积，既以为人，己愈有；既以与人，己愈多。</p>
+<p>圣人没有囤积私藏之心，不把财物、智慧、功劳、声誉牢牢抓在自己手里，积累成属于自己的「有余」。</p>
+<p>他越是去扶助、成就他人，自身内在的道就越是充盈；越是愿意分享给予，自身的富足就不会枯竭。</p>
+<p>这和世俗认知完全相反：世人以为资源有限，给出去自己就变少，所以不断索取、积蓄（司彻）。圣人的富足，是道层面的充盈，不是依靠占有外物。</p>
+<p>联动第七十九章：执左契而不责于人，不索取、不囤积，重在给予、成全。联动八十章社群自足，不以积累争夺为目标。</p>
+<p>天之道，利而不害。</p>
+<p>天道运行，滋养长养万物，给万物提供生发的条件，本身没有伤害、戕害万物的主观意图。</p>
+<p>万物有生老枯荣，这是自然流转，不是天道有意加害。天道只是客观、均衡地运化，无私无偏，对应「天道无亲」。</p>
+<p>圣人之道，为而不争。</p>
+<p>圣人效法天道：可以有所作为，可以去助人、成事、安顿社群，但是不争夺功业、回报、尊位、声名。</p>
+<p>有行动、有付出，但是不把成果归为自我所有，不去和别人竞争比较。这是全书最终落脚点。</p>
+<p>回看全书脉络：水之不争、处下、虚静、无执、不欲见贤，全部收束到这一句。不是什么都不做，是做事，但不起争夺之心。</p>
+<p><strong>全书脉络互证</strong></p>
+<p>承接第七十九章：不责、不索，不向外清算索取；本章更进一步，主动为人、与人，不积私。</p>
+<p>承接第八十章：小国寡民社群，人人自足，不以争夺、囤积、牟利的往来为要务，正是「为而不争」的社群落地形态。</p>
+<p>承接第八章：上善若水，水善利万物而不争，本章是圣人版本的总结。</p>
+<p>承接第三十八章：礼、辩、美言，多是秩序滑落之后的末端，依靠外在文饰；圣人直取根本，质朴无华。</p>
+<p>呼应附录老子心性：自性本自足，故而不需要靠积累、炫耀、争胜填补自我。</p>
+<p><strong>义理边界澄清</strong></p>
+<p>误区一：信言不美等于真话一定要难听、粗鄙。<br />
+正解：核心是不刻意美化包装。言语以如实为本，不必刻意取悦。好听本身不是过错，刻意修饰以求博取，才是隐患。</p>
+<p>误区二：善者不辩等于不可以辨析道理、不可以解惑。<br />
+正解：不做以「取胜」为目标的争辩。可以讲解、开导，但是不追求压倒对方，不执着口舌输赢。</p>
+<p>误区三：知者不博等于不需要读书学习。<br />
+正解：不把向外堆砌见闻、炫耀博学当成悟道。知识是工具之「有」，悟道是回归根本。</p>
+<p>误区四：既以与人，己愈多，是越施舍财物物质越多。<br />
+正解：这是内在道体的充盈，不是物质财富无限增殖。物质可以分享，内在的道不会因为分享而损耗。</p>
+<p>误区五：为而不争等于消极无为，什么都不做。<br />
+正解：有为、有作为、有助益；不争，是不争功名、回报、位次，不与万物竞逐。</p>
+<p><strong>本章小结</strong></p>
+<p>大道质朴，不依靠华美言辞、口舌辩胜、广博见闻的炫耀来彰显。真正的信实、善、真知，简约内敛。</p>
+<p>体道的圣人没有私藏囤积之心，一心扶助、给予他人，内在反而日益充盈。天道长养万物而本无加害之心；圣人效法天道，有所作为，但是不争夺。</p>
+<p>「为而不争」，是整部《道德经》最后的总持。前面所有的虚静、守柔、处下、止怨、自足，最终都归于这一句：可以去做、去滋养、去成全，但是不起争夺攀缘之心。</p>
+<hr />
+<blockquote>
+<p><strong>注 释</strong></p>
+<p>〔一〕经文底本：王弼《老子道德经注》本；本章于「顽似鄙」从帛书（通行本作「顽且鄙」），异文与用字详见〔二〕。帛书乙本据《马王堆汉墓帛书〈老子〉》。<br />
+〔二〕「信」，《说文》「诚也，从人从言，会意」；段玉裁注「人言则无不信者」。<br />
+〔三〕「美」，《说文》「甘也，从羊从大……美与善同意」；全书八见，见第二章、第三十一章、第六十二章、第八十章、第八十一章。<br />
+〔四〕「辩」，《说文》「治也，从言在辡之闲」；「辡」，《说文》「罪人相与讼也」。<br />
+〔五〕「博」，《说文》「大通也，从十从尃；尃，布也」。<br />
+〔六〕「积」，《说文》「聚也，从禾，责声」；全书三见，第五十九章两见，本章一见。<br />
+〔七〕「利」，《说文》「铦也」，从刀从禾；「害」，《说文》「伤也」。<br />
+〔八〕「争」，《说文》「引也」；「引」，《说文》「开弓也」。<br />
+〔九〕史证：《左传·僖公三十年》烛之武「夜缒而出」退秦师；《左传·成公十三年》吕相绝秦；《论语·宪问》郑国为命四道工序。<br />
+〔十〕经证·儒道对读：《论语·雍也》「文质彬彬」；《论语·学而》「巧言令色」；《论语·卫灵公》「巧言乱德」；《论语·里仁》「讷于言而敏于行」；《礼记·表记》「君子不以辞尽人」；《孟子·尽心下》「尽信书，则不如无书」。<br />
+〔十一〕今语辨：「信」今天多指「诚信」这一品德，古义偏于「言语如实」；「博」今天指学识广，古义偏于「摊开的面」；「与」今天泛指「给」，古义是「四手共举」。<br />
+〔十二〕内证：参本书第一、二、八、十一、二十、二十二、三十一、三十三、三十八、四十、四十五、四十七、五十五、五十六、五十九、六十四、六十六、七十六、七十七、七十八、七十九、八十章。</p>
+</blockquote>
+<hr />
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>

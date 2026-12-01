@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-rzk-theme="paper"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之道德经 · 第二十七章｜善行无辙迹</title>
+<style>
+:root{
+  --paper:#F5F2ED;
+  --ink:#111111;
+  --ochre:#994433;
+  --line:#DCD3C2;
+  --soft:#FBF7EE;
+  --muted:#6E6357;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.02em;
+  -webkit-font-smoothing:antialiased;
+}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ochre);z-index:60;transition:width .12s linear}
+.bar{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:10px 18px;background:rgba(245,242,237,.92);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+}
+.bar .mark{font-size:14px;letter-spacing:.32em;color:var(--ochre);font-weight:600;white-space:nowrap}
+.bar button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;color:var(--ink);
+  background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;
+  border-radius:2px;transition:.2s;
+}
+.bar button:hover{border-color:var(--ochre);color:var(--ochre)}
+main{max-width:40rem;margin:0 auto;padding:2.4rem 1.5rem 5rem}
+@media(min-width:900px){main{padding-top:3.4rem}}
+
+/* 扉页与封底 */
+main>p[align="center"]{text-align:center;margin:.9rem 0}
+main>p[align="center"]:first-of-type{margin-top:16vh}
+
+h1{
+  font-size:1.65rem;font-weight:700;letter-spacing:.28em;text-align:center;
+  margin:3.2rem 0 2rem;line-height:1.7;
+}
+h1::after{content:"";display:block;width:2.4rem;height:1px;background:var(--ochre);margin:.9rem auto 0;opacity:.7}
+h2{
+  font-size:1.16rem;font-weight:700;letter-spacing:.06em;margin:3rem 0 1rem;
+  padding-top:.2rem;line-height:1.8;
+}
+h2::before{content:"◆";color:var(--ochre);font-size:.62em;margin-right:.6em;vertical-align:.22em}
+h3{
+  font-size:1.02rem;font-weight:600;letter-spacing:.04em;color:var(--ochre);
+  margin:2.1rem 0 .7rem;line-height:1.8;text-align:left;border:0;
+}
+h3::after{display:none}
+p{margin:0 0 1.05rem;text-align:justify;text-justify:inter-ideograph}
+strong{font-weight:700}
+em{font-style:normal;border-bottom:1px dotted var(--muted)}
+
+blockquote{
+  margin:1.5rem 0;padding:.95rem 1.15rem .95rem 1.2rem;
+  border-left:2px solid var(--ochre);background:var(--soft);
+  font-size:.94em;line-height:1.95;color:#2A2622;
+}
+blockquote p{margin:.2rem 0;text-align:left}
+blockquote p:first-child{margin-top:0}
+blockquote strong{color:var(--ochre);letter-spacing:.14em}
+
+hr{border:0;height:1px;background:var(--line);width:34%;margin:3rem auto}
+
+.tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;padding-bottom:2px}
+table{
+  width:100%;border-collapse:collapse;font-size:.9em;
+  line-height:1.75;background:#FCFAF4;
+}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;word-break:break-word}
+th{background:#EFE8D9;font-weight:600;letter-spacing:.02em}
+tbody tr:nth-child(even){background:#F8F4E9}
+
+/* 目录 */
+#toc{
+  position:fixed;inset:0;z-index:55;background:var(--paper);
+  transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;
+  padding:0 0 4rem;
+}
+#toc.open{transform:translateX(0)}
+#toc .head{
+  position:sticky;top:0;background:var(--paper);display:flex;justify-content:space-between;
+  align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);
+}
+#toc .head span{font-size:13px;letter-spacing:.3em;color:var(--ochre)}
+#toc .head button{
+  font-family:var(--serif);font-size:13px;letter-spacing:.2em;background:transparent;
+  border:1px solid var(--line);padding:6px 12px;cursor:pointer;border-radius:2px;
+}
+#toc ol{list-style:none;margin:0;padding:1rem 1.2rem;max-width:36rem}
+#toc li{margin:.1rem 0}
+#toc a{
+  display:block;text-decoration:none;color:var(--ink);font-size:.92rem;padding:.42rem .2rem;
+  border-bottom:1px dotted rgba(0,0,0,.08);line-height:1.7;
+}
+#toc a.lv1{color:var(--ochre);letter-spacing:.14em;font-weight:600;margin-top:.8rem}
+#toc a.lv2{font-size:.84rem;color:#4A423A;padding-left:1.1rem;border-bottom:0}
+@media(min-width:900px){
+  #toc{width:320px;left:auto;right:0;box-shadow:-1px 0 24px rgba(0,0,0,.06)}
+  #toc a.lv2{font-size:.82rem}
+}
+.backdrop{position:fixed;inset:0;background:rgba(20,16,12,.28);z-index:54;opacity:0;pointer-events:none;transition:.28s}
+.backdrop.on{opacity:1;pointer-events:auto}
+@media(max-width:640px){
+  body{font-size:16.5px;line-height:1.98}
+  main{padding:1.6rem 1.15rem 4rem}
+  h1{font-size:1.42rem;margin:2.6rem 0 1.6rem}
+  h2{font-size:1.08rem;margin:2.3rem 0 .8rem}
+  table{font-size:.86em}
+  .tbl table.wide{width:max-content;min-width:100%}
+  .tbl table.wide col{width:auto!important}
+  .tbl{-webkit-mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%);mask-image:linear-gradient(to right,#000 0,#000 86%,rgba(0,0,0,.55) 100%)}
+  th,td{padding:.5rem .55rem}
+  h3{font-size:.98rem}
+}
+
+.yili{
+  width:min(92vw,720px);margin:34px 0 40px calc(50% - min(46vw,360px));
+}
+.yili .lead{
+  font-size:12px;letter-spacing:.42em;color:var(--ochre);
+  border-bottom:1px solid var(--line);padding-bottom:7px;margin:0 0 18px;
+}
+.yili .lead span{letter-spacing:.1em;color:var(--muted);font-size:11px}
+.yili figure{margin:0 0 30px}
+.yili figure svg{
+  display:block;width:100%;height:auto;
+  background:#F8F3E6;border:1px solid var(--line);
+}
+.yili figcaption{
+  margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px;
+}
+.yili figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili figure.zoom{
+  position:fixed;inset:0;z-index:80;margin:0;padding:16px;cursor:zoom-out;
+  background:#F5F2ED;display:flex;align-items:center;justify-content:center;
+}
+
+
+@media(max-width:520px){
+  .yili figcaption{font-size:12.5px}
+}
+
+.yili-fig{width:min(96vw,760px);max-width:100%;margin:30px auto 36px;display:block}
+.yili-fig svg{display:block;width:100%;height:auto;background:#F8F3E6;border:1px solid var(--line)}
+[data-rzk-theme="night"] .yili-fig svg{filter:brightness(.46) contrast(1.06)}
+.yili-fig figcaption{margin:10px auto 0;font-size:13px;line-height:1.85;color:var(--muted);max-width:520px}
+.yili-fig figcaption b{display:block;color:var(--ink);font-weight:600;letter-spacing:.08em;margin-bottom:3px}
+.yili-fig figcaption i{display:block;font-style:normal;font-size:11px;letter-spacing:.12em;color:var(--ochre);margin-bottom:5px}
+
+
+
+[data-rzk-theme="night"] .yili-fig svg,[data-rzk-theme="night"] 
+[data-rzk-theme="night"] .yili-fig svg{border-color:#3A342C}
+@media(max-width:520px){.yili-fig figcaption{font-size:12.5px}}
+</style>
+<style>
+.rd-bar{position:sticky;bottom:0;z-index:60;display:flex;gap:2px;align-items:stretch;
+ background:rgba(248,243,230,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+ font-family:'Noto Sans CJK SC',sans-serif;font-size:13px;letter-spacing:2px}
+.rd-bar a,.rd-bar button{flex:1;text-align:center;padding:12px 0 13px;color:var(--seal);
+ text-decoration:none;border:0;background:none;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rd-bar a:active,.rd-bar button:active{background:#EFE7D5}
+[data-rzk-theme=night] .rd-bar{background:rgba(24,22,19,.96);border-top-color:#3A342C}
+[data-rzk-theme=night]{background:#1B1915}
+
+body{padding-bottom:0}
+</style></head>
+<body data-prev="ch26.html" data-next="ch28.html"><h1 id="第二十七章善行无辙迹">第二十七章｜善行无辙迹</h1>
+<blockquote>
+<p><strong>还卷</strong>｜卷内第三章（本卷共十七章）</p>
+</blockquote>
+<p align="center">
+善行无辙迹；善言无瑕谪；
+</p>
+<p align="center">
+善数不用筹策；
+</p>
+<p align="center">
+善闭无关楗而不可开；善结无绳约而不可解。
+</p>
+<p align="center">
+是以圣人常善救人，故无弃人；
+</p>
+<p align="center">
+常善救物，故无弃物。是谓袭明。
+</p>
+<p align="center">
+故善人者，不善人之师；
+</p>
+<p align="center">
+不善人者，善人之资。
+</p>
+<p align="center">
+不贵其师，不爱其资，虽智大迷，是谓要妙。
+</p>
+<hr />
+<h2 id="本章导读-26">本章导读</h2>
+<p>上一章讲「不要做什么」：不要轻，不要躁，不要以身轻天下。戒条立完了，一个问题就露出来了——<strong>那到底要做什么？</strong></p>
+<p>这一章就是答案。</p>
+<p>但它给的答案很怪：五个「善」，四个「无」，两个「不用」。<strong>老子从头到尾在说「不用什么」</strong>，没有一句在说「用什么」。</p>
+<p>这正是本章的要害：<strong>他不是给你一套更好的工具，他告诉你，到了那个地方，工具就不必带了。</strong></p>
+<p>而全章的重心不在前五句，在中间那句「无弃人、无弃物」，末尾再落四个字：<strong>是谓要妙。</strong></p>
+<hr />
+<h2 id="本章章指">本章章指</h2>
+<p>五个善四个无：不靠工具而到；救人救物故无弃；师与资互为用，是谓要妙。</p>
+<h2 id="本章原文-26">本章原文</h2>
+<blockquote>
+<p><strong>经 文</strong><br />
+善行无辙迹；善言无瑕谪；善数不用筹策；善闭无关楗而不可开；善结无绳约而不可解。是以圣人常善救人，故无弃人；常善救物，故无弃物。是谓袭明。故善人者，不善人之师；不善人者，善人之资。不贵其师，不爱其资，虽智大迷，是谓要妙。</p>
+</blockquote>
+<blockquote>
+<p><strong>对 照</strong><br />
+马王堆帛书《老子》甲、乙本：善行者无达迹，善言者无瑕适，善数者不以梼策，善闭者无关楗而不可启，善结者无绳约而不可解。是以圣人恒善救人，而无弃人；恒善救物，而无弃物。是谓袭明。故善人，不善人之师；不善人，善人之资。不贵其师，不爱其资，虽智大迷，是谓要妙。</p>
+</blockquote>
+<blockquote>
+<p><strong>小 注</strong><br />
+帛书本用字多通假：「达迹」即「辙迹」，「瑕适」即「瑕谪」，「梼策」即「筹策」，义皆不异。「辙」，《说文》「车迹也」。「瑕」，玉上小赤点；「谪」，罚也——瑕是玉的病，谪是言的病。「筹策」，计数之具。「关」，横闩；「楗」，竖插门后之木，合为锁具。「约」，《说文》「缠束也」，本义为绳缠，非今语「契约」。「袭」，承袭、因依。「资」，《说文》「货也」，本义财物，引申为所凭借。「要」，《说文》「身中也」，本义腰——一身之枢，引申为至要之要。</p>
+</blockquote>
+<hr />
+<h2 id="本章定宗">本章定宗</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>层</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>体</td><td>善行无辙迹，善言无瑕谪，善数不用筹策，善闭无关楗而不可开，善结无绳约而不可解。</td></tr>
+<tr class="even"><td>用</td><td>圣人常善救人，故无弃人；常善救物，故无弃物——是谓袭明。</td></tr>
+<tr class="odd"><td>落</td><td>善人者不善人之师，不善人者善人之资；不贵其师、不爱其资，虽智大迷，是谓要妙。</td></tr>
+</tbody></table></div>
+<p><strong>一句宗</strong>：不是给你一套更好的工具，是到了那个地方，工具不必带了。</p>
+<h2 id="核心词">核心词｜8 组，一张表</h2>
+<div class="tbl"><table><colgroup><col style="width:33.3%"><col style="width:33.3%"><col style="width:33.3%"></colgroup>
+<thead>
+<tr class="header"><th>字</th><th>本义</th><th>本章</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td><strong>辙迹</strong></td><td>车辙脚印</td><td>善行无辙迹</td></tr>
+<tr class="even"><td><strong>瑕谪</strong></td><td>瑕疵可指摘处</td><td>善言无瑕谪</td></tr>
+<tr class="odd"><td><strong>筹策</strong></td><td>计数之具</td><td>善数不用筹策</td></tr>
+<tr class="even"><td><strong>关楗</strong></td><td>门闩</td><td>善闭无关楗</td></tr>
+<tr class="odd"><td><strong>绳约</strong></td><td>绳束</td><td>善结无绳约</td></tr>
+<tr class="even"><td><strong>袭明</strong></td><td>因承而明</td><td>是谓袭明</td></tr>
+<tr class="odd"><td><strong>师</strong></td><td>可法者</td><td>善人之师</td></tr>
+<tr class="even"><td><strong>资</strong></td><td>可借者</td><td>不善人之资</td></tr>
+</tbody></table></div>
+<h2 id="一这一章在链条上的位置">一、这一章在链条上的位置</h2>
+<p>前七章是一条线，到这一章拐了一个弯。</p>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>所做</th>
+<th>性质</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第二十章</td>
+<td>看清两种活法，选择贵食母</td>
+<td>抉择</td>
+</tr>
+<tr class="even">
+<td>第二十一章</td>
+<td>描摹那个「母」</td>
+<td>见地</td>
+</tr>
+<tr class="odd">
+<td>第二十二章</td>
+<td>抱一、不争、守曲守洼</td>
+<td>姿态</td>
+</tr>
+<tr class="even">
+<td>第二十三章</td>
+<td>多言即用力，用力必不久</td>
+<td>边界</td>
+</tr>
+<tr class="odd">
+<td>第二十四章</td>
+<td>自见自伐皆是赘行</td>
+<td>破</td>
+</tr>
+<tr class="even">
+<td>第二十五章</td>
+<td>四大次序，道法自然</td>
+<td>源</td>
+</tr>
+<tr class="odd">
+<td>第二十六章</td>
+<td>重为轻根，静为躁君</td>
+<td>戒</td>
+</tr>
+<tr class="even">
+<td>本章</td>
+<td>无迹、无执、无弃</td>
+<td>行</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二十六章是「止妄」，本章是「全真」。<strong>戒条只能让人不做错事，不能让人做成事。</strong> 从守戒到行事，中间这一步，老子用五个「善」来填。</p>
+<p>一句话总括本章的位置：<strong>「道法自然」到上一章为止还是一句话，到这一章才成了一双手。</strong></p>
+<hr />
+<p><strong>本章的时代底色：五病之世</strong></p>
+<p>本章五个「善」，每一个都对着当世的一种治法：</p>
+<p><strong>一、以政令治民</strong>——令下如流水，民应如应付。<br />
+<strong>二、以礼法分善恶</strong>——先分君子小人，再按名分给待遇。<br />
+<strong>三、以奖惩驱动人心</strong>——赏则趋，罚则避，人心成了可买卖的。<br />
+<strong>四、以言辞定是非</strong>——辩赢了就算对了。<br />
+<strong>五、以条文锁秩序</strong>——把规矩刻在铜上，让人不能装作不知道。</p>
+<p>第五条的标志性事件，是铸刑书。《左传·昭公六年》，郑国子产铸刑书，叔向派人送信责备他；《昭公二十九年》，晋国铸刑鼎，仲尼讥之。<strong>把法律铸在鼎上公布，是「以条文治国」走出的关键一步。</strong></p>
+<p>老子的「善数不用筹策」，正对着这一步：<strong>条文能算清已经发生的事，算不清还没发生的事。</strong></p>
+<p>另有一件：诸侯屡盟屡叛，载书郑重，心却不诚——<strong>「善结无绳约」，正对着这个。</strong> 捆出来的关系，终究要挣。</p>
+<hr />
+<h2 id="二两种善第八章的善与本章的善">二、两种「善」：第八章的善与本章的善</h2>
+<p>先分一个字。</p>
+<p>第八章「上善若水」，那里的「善」是<strong>好</strong>：善地、善渊、善仁、善信、善治、善能、善时——七个「善」，讲的是水之德在七个方面的取向。</p>
+<p>本章的「善」是<strong>善于</strong>：善行者、善言者、善数者、善闭者、善结者——五个「善」，讲的是五种能力的高明形态。</p>
+<p><strong>同是一个字，一个是德目，一个是本事。</strong> 这一分很要紧，因为老子在这里讲的不是「你要有五种美德」，而是——</p>
+<p><strong>这五种本事，练到极处，就成了「不用」。</strong></p>
+<p>行到家的人不用留迹，说到家的话不用设防，算到家的人不用工具，锁到家的人不用锁，结到家的人不用绳。</p>
+<p>这不是五种道德，是<strong>五种熟</strong>。</p>
+<p>一句分辨：<strong>不是不做，是做到了不必做。</strong></p>
+<hr />
+<h2 id="三善行无辙迹善言无瑕谪">三、善行无辙迹；善言无瑕谪</h2>
+<p><strong>「辙」，《说文》「车迹也」</strong>——车辙。</p>
+<p>老子选的这个字有物理上的准头：<strong>路面上最深的那道沟，是载重的车压出来的。</strong> 空车走过去，只留浅痕；装满粮草的车走过去，两道深辙，几年不平。</p>
+<p>所以「无辙迹」不是说轻身飘过、脚不沾地——那反倒容易。它说的是：<strong>载着很重的东西走过去，却不留沟。</strong></p>
+<p>这正好把上一章接了过来。第二十六章讲「重」，讲「终日行不离辎重」；本章第一句就告诉你，<strong>真正重的人，走过之后路上是平的。</strong></p>
+<p>对照着看，世人的痕迹是从哪儿来的：自见、自是、自伐、自矜，每一个动作都在压一道辙。<strong>他们身上没什么分量，辙却很深。</strong> 因为那点分量全用在「让人看见」上了。</p>
+<p>「善言无瑕谪」——<strong>「瑕」是玉上的小赤点，「谪」是罚、是责。一个字指玉的病，一个字指言的病。</strong></p>
+<p>玉的病在里头，你看得见却抠不掉；言的病在把柄上，说完就被人拿住。</p>
+<p>善言的人，话说完，没有把柄。<strong>不是话说得漂亮，是话说得干净</strong>——该说的说到，不该说的不添，说完就收。</p>
+<p>这与第二十三章「希言自然」是一件事的两面：那一章讲少说，这一章讲<strong>说得刚刚好，一句不多，一句不少</strong>。</p>
+<hr />
+
+<figure class="yili-fig" data-ch="27" data-stem="ch27-shan-xing-wu-zhe-ji">
+<svg viewBox="0 0 380 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="载重而行，路还是平的" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="690" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 七 章 · 辙 迹</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">善行无辙迹</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">载着很重的东西走过去，路上却不留沟。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「辙」，《说文》「车迹也」：路面上最深那道沟，是载重的车压出来的。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459">「无辙迹」不是轻身飘过——是重过去了，路还平。</text>
+<text x="24" y="152" font-size="5.1" fill="#A2503B">一、把重卸给路：两道沟，几年不平</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="44" y1="276" x2="316" y2="276" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="120" y="218" width="112" height="26" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="126" y="202" width="26" height="16" fill="#F3EAD8" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="168" y="202" width="26" height="16" fill="#F3EAD8" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="120" y1="232" x2="100" y2="240" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="138" y1="260" x2="216" y2="260" stroke="#2F2A24" stroke-width="2.0"/>
+<circle cx="138" cy="260" r="14" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="138" cy="260" r="3.2" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="216" cy="260" r="14" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="216" cy="260" r="3.2" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<path d="M135,276 L135,284 Q146,295 157,284 L157,276" fill="#E4D4B8" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="129" cy="282" r="1.6" fill="#DCCBB0" stroke="none"/>
+<circle cx="164" cy="284" r="1.2" fill="#DCCBB0" stroke="none"/>
+<path d="M199,276 L199,284 Q210,295 221,284 L221,276" fill="#E4D4B8" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="193" cy="282" r="1.6" fill="#DCCBB0" stroke="none"/>
+<circle cx="228" cy="284" r="1.2" fill="#DCCBB0" stroke="none"/>
+<text x="190" y="194" font-size="4.5" fill="#A2503B" text-anchor="middle">路面替车记了一辈子</text>
+<text x="190" y="306" font-size="4.1" fill="#8A7C69" text-anchor="middle">辙是留给路的分量</text>
+<text x="24" y="338" font-size="5.1" fill="#4A5C55">二、重自己吃下：轴弯了，路是平的</text>
+<rect x="26" y="350" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="44" y1="462" x2="316" y2="462" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="120" y="404" width="112" height="26" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="126" y="388" width="26" height="16" fill="#F3EAD8" stroke="#2F2A24" stroke-width="0.8"/>
+<rect x="168" y="388" width="26" height="16" fill="#F3EAD8" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="120" y1="418" x2="100" y2="426" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M138,446 L158,455 L196,455 L216,446" fill="none" stroke="#2F2A24" stroke-width="2.0"/>
+<circle cx="138" cy="446" r="14" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="138" cy="446" r="3.2" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="216" cy="446" r="14" fill="none" stroke="#2F2A24" stroke-width="1.2"/>
+<circle cx="216" cy="446" r="3.2" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="190" y="380" font-size="4.5" fill="#4A5C55" text-anchor="middle">分量压在轴上，路面不必记住它</text>
+<text x="190" y="492" font-size="4.1" fill="#8A7C69" text-anchor="middle">轴是车自己吃下的分量</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">辙是留给路的分量：路面替车记一辈子。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">轴是车自己吃下的分量：分量压在轴上，路面就不必记它。</text>
+<text x="24" y="554" font-size="4.8" fill="#4A5C55">分量在哪儿，痕迹就在哪儿；真正重的人，分量全在自己身上。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="6.0" fill="#2F2A24" text-anchor="middle">重不在路上，在轴上。</text>
+<text x="190" y="608" font-size="5.0" fill="#4A5C55" text-anchor="middle">挂在别人眼前的分量，才压得出沟。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">路面上最深的那道沟，是载重的车压出来的。</text>
+</svg>
+<figcaption><i>义理图 1／3 · 承「三、善行无辙迹；善言无瑕谪」</i><b>善行无辙迹</b>读图一句：路面上最深的那道沟，是载重的车压出来的。</figcaption>
+</figure>
+<h2 id="四善数不用筹策善闭无关楗善结无绳约">四、善数不用筹策；善闭无关楗；善结无绳约</h2>
+<p>三句一组，一个共同的结构：<strong>把工具撤掉。</strong></p>
+<p>「筹策」，计数的竹签。<strong>「数」不是算术，是权衡、计量、分寸。</strong></p>
+<p>世人治国靠簿册、靠条文、靠核算：多少户、多少赋、多少兵、几等几级。<strong>这些工具本身不错，问题是它们只能量已经成形的东西。</strong> 而天下的轻重缓急、人心的向背、时机的早晚，都量不出来。</p>
+<p>善数的人心里有节律，不必拿签子摆。<strong>第二十五章说「周行而不殆」，天体的运行从不列算式，却分毫不差。</strong></p>
+<p>「关」是横闩，「楗」是竖插门后之木，合起来就是锁具。</p>
+<p>「善闭无关楗而不可开」——不用锁，却打不开。</p>
+<p>这一句要小心读：<strong>老子不是说锁不好，是说锁只管门，管不了人心。</strong> 门能锁住，翻墙的照翻；法能禁止，想犯的照犯。<strong>越禁越有人试，因为禁这件事本身在提示：这里有东西。</strong></p>
+<p>真正的「闭」，是让人不想到那儿去。这与第二十六章「静为躁君」是一路的：<strong>以静定躁，不是以墙挡人。</strong></p>
+<p>「约」，《说文》「缠束也」——本义是绳缠，不是今语的「契约」。</p>
+<p>这一层极要紧。后世把「约」读成盟约、条约，于是这一句成了「不用契约也能把人绑住」，读起来像控制术。<strong>回到本义，它说的是：不用绳子捆，也解不开。</strong></p>
+<p><strong>捆出来的关系，终究要挣；长出来的关系，挣不开也用不着挣。</strong></p>
+<p>三句合看，是一条递进：<strong>不用算具（心自有数）→ 不用锁具（人自不往）→ 不用捆具（关系自合）。</strong></p>
+<p><strong>工具一件一件撤掉，靠的是里头那件东西一件一件长出来。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="27" data-stem="ch27b-gong-ju-xiang">
+<svg viewBox="0 0 380 706" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="善数不用筹策：不是不做，是做到了不必做" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="706" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 七 章 · 一 只 工 具 箱</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一只工具箱</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">工具一件一件撤掉，里头的东西一件一件长出来。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「筹策」是计数的竹签；「关」是横闩，「楗」是竖插门后之木；「约」是绳缠。</text>
+<text x="190" y="127" font-size="4.7" fill="#6E6459">三样都是工具；三句话都在说：到了那个地方，工具不必带。</text>
+<text x="24" y="152" font-size="5.1" fill="#4A5C55">一、摊开：数要签、闭要闩、结要绳</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="44" y1="268" x2="316" y2="268" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="58" y1="268" x2="58" y2="290" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="302" y1="268" x2="302" y2="290" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="44" y1="290" x2="316" y2="290" stroke="#E6D8C2" stroke-width="0.6"/>
+<line x1="66" y1="268" x2="66" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="72" y1="268" x2="72" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="78" y1="268" x2="78" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="84" y1="268" x2="84" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="90" y1="268" x2="90" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="96" y1="268" x2="96" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="102" y1="268" x2="102" y2="234" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="63" y1="256" x2="108" y2="256" stroke="#E6D8C2" stroke-width="0.5"/>
+<line x1="156" y1="216" x2="156" y2="268" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="204" y1="216" x2="204" y2="268" stroke="#2F2A24" stroke-width="1.2"/>
+<line x1="151" y1="216" x2="209" y2="216" stroke="#2F2A24" stroke-width="1.4"/>
+<rect x="158" y="218" width="44" height="50" fill="#F3EAD8" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="180" y1="218" x2="180" y2="268" stroke="#E6D8C2" stroke-width="0.6"/>
+<line x1="149" y1="242" x2="212" y2="242" stroke="#2F2A24" stroke-width="1.8"/>
+<rect x="206" y="234" width="7" height="38" fill="#EFE6D4" stroke="#2F2A24" stroke-width="0.8"/>
+<ellipse cx="270" cy="250" rx="26" ry="16" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<ellipse cx="270" cy="250" rx="18" ry="10" fill="none" stroke="#E6D8C2" stroke-width="0.6"/>
+<path d="M296,250 q14,4 10,14" fill="none" stroke="#2F2A24" stroke-width="0.9"/>
+<text x="84" y="304" font-size="4.1" fill="#8A7C69" text-anchor="middle">筹策·数</text>
+<text x="178" y="304" font-size="4.1" fill="#8A7C69" text-anchor="middle">关楗·闭</text>
+<text x="270" y="304" font-size="4.1" fill="#8A7C69" text-anchor="middle">绳约·结</text>
+<text x="190" y="194" font-size="4.5" fill="#A2503B" text-anchor="middle">工具摊一桌：样样都在，样样都要先取</text>
+<text x="24" y="338" font-size="5.1" fill="#A2503B">二、收进箱子：桌空了，路也平了</text>
+<rect x="26" y="350" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<line x1="44" y1="476" x2="316" y2="476" stroke="#2F2A24" stroke-width="1.1"/>
+<rect x="212" y="434" width="92" height="42" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="212" y1="446" x2="304" y2="446" stroke="#2F2A24" stroke-width="0.9"/>
+<line x1="258" y1="446" x2="258" y2="476" stroke="#E6D8C2" stroke-width="0.6"/>
+<text x="258" y="464" font-size="4.5" fill="#A2503B" text-anchor="middle">收</text>
+<circle cx="110" cy="416" r="7" fill="none" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="110" y1="423" x2="110" y2="456" stroke="#2F2A24" stroke-width="1.3"/>
+<line x1="110" y1="456" x2="101" y2="474" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="110" y1="456" x2="119" y2="474" stroke="#2F2A24" stroke-width="1.1"/>
+<line x1="110" y1="434" x2="100" y2="452" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="110" y1="434" x2="120" y2="452" stroke="#2F2A24" stroke-width="1.0"/>
+<text x="110" y="498" font-size="4.1" fill="#4A5C55" text-anchor="middle">空手过路，路面是平的</text>
+<text x="258" y="498" font-size="4.1" fill="#4A5C55" text-anchor="middle">工具在箱里</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">「善行无辙迹」：载着很重的东西走过去，路上却不留沟。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">「善言无瑕谪」：话说完就收，没有把柄留在人手里。</text>
+<text x="24" y="554" font-size="4.8" fill="#4A5C55">五善练到极处，就成了「不用」：工具还在，只是不必取。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="6.0" fill="#2F2A24" text-anchor="middle">不是不做，是做到了不必做。</text>
+<text x="190" y="608" font-size="5.0" fill="#4A5C55" text-anchor="middle">撤掉的是身外之物，长出来的是手里的准头。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">善言之善，不是话说得漂亮，是话说得干净。</text>
+<text x="20" y="680" font-size="8.4" fill="#2F2A24">捆出来的关系终究要挣，长出来的关系挣不开也用不着挣。</text>
+</svg>
+<figcaption><i>义理图 2／3 · 承「四、善数不用筹策；善闭无关楗；善结无绳约」</i><b>一只工具箱</b>读图一句：善言之善，不是话说得漂亮，是话说得干净。</figcaption>
+</figure>
+<h2 id="五无弃人无弃物">五、无弃人，无弃物</h2>
+<p>「是以圣人常善救人，故无弃人；常善救物，故无弃物」。</p>
+<p>这是全章的重心，也是老子最不寻常的一句话。</p>
+<p>「救」这个字，不是施恩，是<strong>成全</strong>——把它本来该有的样子还给它。</p>
+<p>而「无弃」的意思是：<strong>没有一个人是被判为无用的，没有一件物是被判为多余的。</strong></p>
+<p>这句话的锋利处，在于它针对的是哪台机器。</p>
+<p>第三十八章讲礼：礼要分亲疏、别贵贱、定仪节；第二十章讲昭昭察察：世人爱评判、爱取舍、爱淘汰。<strong>这一整套，是一台不停在分类的机器。</strong> 它把人分成君子小人，把物分成贵贱有用无用，把事分成该做不该做。</p>
+<p>圣人不在这台机器前面排队，也不去操作它——<strong>他把这台机器关了。</strong></p>
+<p>一句分辨：<strong>不是他心肠软，是他看见的分类不成立。</strong></p>
+<p>回到第二十五章：道包罗万有、周行不殆、无分别、无取舍。<strong>圣人法道，所以不替道做筛选。</strong></p>
+<p>而这里有个极容易滑过去的细节：<strong>「常善救人」，救的不是「好人」。</strong> 若只救值得救的，那还是在分类。<strong>能救不值得救的，才叫无弃。</strong></p>
+<hr />
+
+<figure class="yili-fig" data-ch="27" data-stem="ch27c-fen-jian-ji">
+<svg viewBox="0 0 380 690" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不是他心肠软，是他看见的分类不成立" font-family="'Noto Serif CJK SC','Noto Serif SC','Songti SC',serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6E6459"/></marker><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A5C55"/></marker><marker id="arrL" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M10 0 L0 5 L10 10 z" fill="#4A5C55"/></marker><marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#A2503B"/></marker></defs>
+<rect x="0" y="0" width="380" height="690" fill="#F8F3E6"/>
+<text x="20" y="26" font-size="11" fill="#A2503B" font-family="'Noto Sans CJK SC','Noto Sans SC',sans-serif" letter-spacing="3">第 二 十 七 章 · 一 架 分 拣 机</text>
+<text x="20" y="58" font-size="21" fill="#2F2A24">一架分拣机</text>
+<text x="20" y="78" font-size="10.5" fill="#6E6459">常善救人，故无弃人；常善救物，故无弃物。</text>
+<rect x="20" y="102" width="340" height="34" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="114" font-size="4.7" fill="#2F2A24" text-anchor="middle">「救」不是施恩，是成全：把它本来该有的样子还给它。</text>
+<text x="190" y="127" font-size="4.6" fill="#6E6459">而「无弃」是说：没有一个人被判为无用，没有一件物被判为多余。</text>
+<text x="24" y="152" font-size="5.1" fill="#A2503B">一、机器开着：一直分，一直筛，一直淘汰</text>
+<rect x="26" y="164" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<path d="M148,186 L232,186 L214,208 L166,208 Z" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.0"/>
+<rect x="140" y="208" width="100" height="30" fill="#EFE6D4" stroke="#2F2A24" stroke-width="1.1"/>
+<text x="190" y="226" font-size="4.6" fill="#A2503B" text-anchor="middle">分</text>
+<line x1="146" y1="238" x2="98" y2="268" stroke="#2F2A24" stroke-width="1.0"/>
+<line x1="234" y1="238" x2="282" y2="268" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M50,268 L128,268 L122,302 L56,302 Z" fill="#E9F0E6" stroke="#2F2A24" stroke-width="1.0"/>
+<path d="M252,268 L330,268 L324,302 L258,302 Z" fill="#F1EADA" stroke="#2F2A24" stroke-width="1.0"/>
+<circle cx="70" cy="278" r="2.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="86" cy="278" r="2.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="102" cy="278" r="2.4" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="268" y="275" width="6" height="6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="286" y="275" width="6" height="6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="304" y="275" width="6" height="6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="89" y="296" font-size="4.5" fill="#4A5C55" text-anchor="middle">善</text>
+<text x="291" y="296" font-size="4.2" fill="#8A7C69" text-anchor="middle">不善</text>
+<circle cx="126" cy="254" r="2.8" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<circle cx="112" cy="262" r="2.8" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="258" y="258" width="6" height="6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<rect x="246" y="264" width="6" height="6" fill="none" stroke="#2F2A24" stroke-width="0.7"/>
+<text x="190" y="308" font-size="4.1" fill="#8A7C69" text-anchor="middle">人被分成君子小人，物被分成贵贱有用无用</text>
+<text x="24" y="338" font-size="5.1" fill="#4A5C55">二、关了机器：人还在，物还在，一只也没被推出去</text>
+<rect x="26" y="350" width="328" height="152" fill="#FBF6EC" stroke="#DCCBB0" stroke-width="0.8"/>
+<rect x="140" y="380" width="100" height="44" fill="#EDE7DB" stroke="#9C9182" stroke-width="1.0"/>
+<line x1="136" y1="376" x2="244" y2="376" stroke="#9C9182" stroke-width="1.0"/>
+<line x1="140" y1="380" x2="136" y2="376" stroke="#9C9182" stroke-width="0.8"/>
+<line x1="240" y1="380" x2="244" y2="376" stroke="#9C9182" stroke-width="0.8"/>
+<text x="190" y="408" font-size="4.6" fill="#9C9182" text-anchor="middle">关</text>
+<text x="190" y="442" font-size="4.1" fill="#8A7C69" text-anchor="middle">滑道撤了，筐也不分了</text>
+<line x1="52" y1="480" x2="328" y2="480" stroke="#DCCBB0" stroke-width="0.9"/>
+<circle cx="78" cy="462" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="78" y1="466" x2="78" y2="480" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="105.5" y="471" width="9" height="9" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="142" cy="462" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="142" y1="466" x2="142" y2="480" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="169.5" y="471" width="9" height="9" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="206" cy="462" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="206" y1="466" x2="206" y2="480" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="233.5" y="471" width="9" height="9" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<circle cx="270" cy="462" r="3.4" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<line x1="270" y1="466" x2="270" y2="480" stroke="#2F2A24" stroke-width="0.9"/>
+<rect x="297.5" y="471" width="9" height="9" fill="none" stroke="#2F2A24" stroke-width="0.8"/>
+<text x="190" y="494" font-size="4.1" fill="#4A5C55" text-anchor="middle">都在一处：无一弃人，无一弃物</text>
+<text x="24" y="520" font-size="4.8" fill="#2F2A24">「常善救人」救的不是「好人」：只救值得救的，那还是在分类。</text>
+<text x="24" y="536" font-size="4.8" fill="#2F2A24">能救不值得救的，才叫无弃；不是心肠软，是分类本身不成立。</text>
+<text x="24" y="554" font-size="4.8" fill="#4A5C55">圣人不在这台机器前排队，也不去操作它——他把机器关了。</text>
+<line x1="24" y1="572" x2="338" y2="572" stroke="#DCCBB0" stroke-width="0.6"/>
+<rect x="20" y="580" width="340" height="40" fill="#F2EADA" stroke="#C9B79A" stroke-width="1.0"/>
+<text x="190" y="596" font-size="6.0" fill="#2F2A24" text-anchor="middle">不是他心肠软，是他看见的分类不成立。</text>
+<text x="190" y="608" font-size="5.0" fill="#4A5C55" text-anchor="middle">关掉的是一台机器，不是判断力。</text>
+<line x1="20" y1="634" x2="360" y2="634" stroke="#E6D8C2" stroke-width="0.8"/>
+<text x="20" y="648" font-size="8.0" fill="#A89577" letter-spacing="1">本 章 金 句</text>
+<text x="20" y="664" font-size="8.4" fill="#2F2A24">迷不在无知，在太会分。</text>
+</svg>
+<figcaption><i>义理图 3／3 · 承「五、无弃人，无弃物」</i><b>一架分拣机</b>读图一句：迷不在无知，在太会分。</figcaption>
+</figure>
+<h2 id="六袭明承来的明">六、袭明：承来的明</h2>
+<p>「是谓袭明」。</p>
+<p>「袭」，承袭、因依。</p>
+<p>这两个字放在一起，说了一件很轻、也很重的事：<strong>这个明，不是他自己点起来的，是从上面承下来的。</strong></p>
+<p>本书见过另一个「明」：第十六章「知常曰明」。那里的明是<strong>照见</strong>——心静下来，照见恒常。<br />
+这里的明是<strong>承袭</strong>——从道那里接过来的光。</p>
+<p><strong>一个向内照，一个向上承。</strong> 两处合看，「明」在本书里有两副面孔：一副是自己擦亮的镜子，一副是借来的灯。</p>
+<p>而「袭」这个字还带着一层意思：<strong>承袭是层层相因的。</strong> 道的光给圣人，圣人的光不据为己有，还要往下照。<strong>光不留在一个人手里，才叫袭。</strong></p>
+<hr />
+<h2 id="七师与资一个给方向一个给本钱">七、师与资：一个给方向，一个给本钱</h2>
+<p>「善人者，不善人之师；不善人者，善人之资」。</p>
+<p>「师」，效法。「资」，《说文》「货也」——本义是财物，引申为所凭借。</p>
+<p>所以这两句不是对称的漂亮话，它们给的东西不一样：</p>
+<p><strong>善人给的是方向</strong>——你往哪儿走。<br />
+<strong>不善人给的是本钱</strong>——你拿什么走。</p>
+<p>这话听来刺耳，但老子说得很实：<strong>没有见过「不善」，你的「善」就没有厚度。</strong> 一个只在书上读过恶的人，他的善是薄的；一个见过、经过、绕过恶的人，他的善才有分量。</p>
+<p>反过来也成立：<strong>没有「善」作参照，「不善」也无由回头。</strong></p>
+<p>第二十四章说「自矜者不长」——为什么自矜者不长？因为他没有资。<strong>他只有师，没有资；只有方向，没有本钱。</strong>他的善是空的，一戳就破。</p>
+<p>一句分辨：<strong>师是路，资是脚力。只有路，走不动。</strong></p>
+<hr />
+<h2 id="八不贵其师不爱其资虽智大迷">八、不贵其师，不爱其资，虽智大迷</h2>
+<p>这一句是全章的险处。</p>
+<p>先说前九个字：<strong>「不贵其师，不爱其资」。</strong></p>
+<p>既然师有用、资有用，为什么又不贵、不爱？</p>
+<p>因为「贵」与「爱」这两个字，本身就是赋值——<strong>你把师供起来，把资抱起来，就又造了一对新的善恶。</strong></p>
+<p>前面刚说不要分类，这里如果说「你要敬重善人、珍惜不善人」，那还是分类，只是把标签换了个颜色。</p>
+<p><strong>老子的手法是：连「善／不善」这一对，最后也要放下。</strong> 师与资都有用，但不必供。</p>
+<p>接着一句：「虽智大迷」。</p>
+<p><strong>这四个字，是全书对「聪明人」最狠的一句判词。</strong></p>
+<p>「虽智」——哪怕你很聪明。<br />
+「大迷」——反而是最大的迷。</p>
+<p>迷在哪儿？<strong>迷不在无知，在太会分。</strong></p>
+<p>一个不聪明的人，分不清善恶，所以他不敢乱判；一个聪明人，分得极细、极准、极快，于是他判得理直气壮——<strong>而他每一次判，都在把自己往「善」这一边挪一点，把对面往「不善」那一边推一点。</strong></p>
+<p>推到后来，他身边只剩同类，他的善也只剩一个形状。</p>
+<p>第二十章那个「察察」，第二十四章那个「自见」，走到极处，就是这四个字。</p>
+<hr />
+<h2 id="九要妙全章的腰">九、要妙：全章的腰</h2>
+<p>「是谓要妙」。</p>
+<p>「要」，《说文》「身中也」——本义是腰。</p>
+<p>这个本义太合用了：<strong>腰是一身之枢。</strong> 转身靠腰，弯腰靠腰，使力也靠腰。腰一断，人立刻不成人形。</p>
+<p>所以「要妙」不是说「这里有个玄妙的要点」，是说：<strong>这是整件事的腰。</strong></p>
+<p>那么这一章的腰在哪儿？</p>
+<p>不在前面五个「善」——那是手法。<br />
+不在末尾的师与资——那是眼法。<br />
+<strong>在中间那句「无弃人、无弃物」。</strong></p>
+<p>五善是手，师资是眼，<strong>无弃是心。</strong> 手上没有那五样，做不成事；眼里没有师资，看不远；<strong>心里没有「无弃」，前面两样都会变成分类的工具。</strong></p>
+<p>一句分辨：<strong>手法与眼法都可以学，腰学不来——腰是你站在哪儿。</strong></p>
+<hr />
+<h2 id="十与第三十八二十至二十六章的闭环">十、与第三十八、二十至二十六章的闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup>
+<thead>
+<tr class="header">
+<th>章</th>
+<th>一句</th>
+<th>与本篇的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>第二十四章</td>
+<td>自见自伐皆是赘行</td>
+<td>破</td>
+</tr>
+<tr class="even">
+<td>第二十五章</td>
+<td>道法自然</td>
+<td>源</td>
+</tr>
+<tr class="odd">
+<td>第二十六章</td>
+<td>重为轻根，静为躁君</td>
+<td>戒</td>
+</tr>
+<tr class="even">
+<td>本章</td>
+<td>无迹、无执、无弃</td>
+<td>行</td>
+</tr>
+</tbody>
+</table></div>
+<p>一句话的总闭环：<strong>破除造作（二十四）→ 守住重静（二十六）→ 启用无迹（二十七）→ 回到道法自然（二十五）。</strong></p>
+<p>四章连起来，是一个完整的手脚：<strong>先把手放下（二十四），再把身子站稳（二十六），然后才动手（二十七），动的还是那个「自然」（二十五）。</strong></p>
+<hr />
+<p><strong>本章的人格对照</strong></p>
+<div class="tbl"><table><colgroup><col style="width:19.0%"><col style="width:37.3%"><col style="width:43.7%"></colgroup>
+<thead>
+<tr class="header">
+<th>层</th>
+<th>其人</th>
+<th>其所为</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>俗世</td>
+<td>众人</td>
+<td>留痕、留话柄、留锁、留绳，处处设防</td>
+</tr>
+<tr class="even">
+<td>治流</td>
+<td>儒者</td>
+<td>以礼法救人，扬善抑恶，靠分类维持秩序</td>
+</tr>
+<tr class="odd">
+<td>体道</td>
+<td>无弃者</td>
+<td>不设防而不可开，不分类而无弃人</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="十一儒道分水岭">十一、儒道分水岭</h2>
+<p><strong>儒家：</strong> 看见不完善，就去改造、教化、约束、扬善抑恶——以有为修补世界。这套办法在乱世里是必要的，第三十八章已经说过它的位置。<br />
+<strong>老子：</strong> 看见不完善，容纳、运化、不割裂、不强行——以无迹成全世界。</p>
+<p>差别就在那个「弃」字上。</p>
+<p><strong>儒家不弃人，是把人拉回来；老子不弃人，是不把人推出去。</strong> 一个靠拉，一个靠不推。</p>
+<p>一句收束：<strong>一个怕他掉队，一个不信他会掉队。</strong></p>
+<hr />
+<h2 id="十二避坑要点-2">十二、避坑要点</h2>
+<ol type="1">
+<li><strong>把「无辙迹」读成偷偷摸摸、不露形迹。</strong> 它是载重而行却路平，不是轻身潜行。</li>
+<li><strong>把五个「善」读成五种美德。</strong> 是五种本事的熟处，不是五个德目。</li>
+<li><strong>把「善闭」「善结」读成控制术。</strong> 不用锁、不用捆，靠的是人心自安、关系自合。</li>
+<li><strong>把「约」读成契约。</strong> 本义是绳缠；这一句说的是不用绳子捆。</li>
+<li><strong>把「无弃人」读成不辨是非、没有原则。</strong> 关掉的是分类机器，不是判断力。</li>
+<li><strong>把「不贵其师」读成不尊重老师。</strong> 说的是不把「善／不善」这一对供成新的神像。</li>
+<li><strong>把「虽智大迷」读成骂聪明人。</strong> 它骂的是「太会分」这件事，不是聪明本身。</li>
+</ol>
+<hr />
+<h2 id="本章心法">本章心法</h2>
+<blockquote>
+<p><strong>心 法</strong><br />
+五个善、四个无：到了那个地方，工具不必带了。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+无弃人、无弃物：救人是眼，不是恩。</p>
+</blockquote>
+<blockquote>
+<p><strong>心 法</strong><br />
+师与资互为用，是谓要妙。</p>
+</blockquote>
+<h2 id="十三本章结语-3">十三、本章结语</h2>
+<p>这一章最动人的地方，是它高明得毫不费力。</p>
+<p>五善，句句都在撤东西：撤掉痕迹、撤掉把柄、撤掉算具、撤掉锁、撤掉绳。<strong>一件一件撤下来，人反而更强了。</strong></p>
+<p>这不像是在教人做事，更像是在教人「减负」——<strong>把那些因为不放心而带上的东西，一件一件放回去。</strong></p>
+<p>而全章最后落在两个词上：「无弃」与「要妙」。</p>
+<p>无弃，是不把人推出去；要妙，是知道这件事是腰。</p>
+<p><strong>一个讲的是怎么看人，一个讲的是怎么站。</strong> 两件事合起来，就是这一章：<strong>站得稳，看得全。</strong></p>
+<p>一句收束：<strong>善行者不留辙，善闭者不设锁；不弃一人，是为要妙。</strong></p>
+<hr />
+<h2 id="本章金句-26">本章金句</h2>
+<blockquote>
+<p>路面上最深的那道沟，是载重的车压出来的。</p>
+<p>善言之善，不是话说得漂亮，是话说得干净。</p>
+<p>玉的病在里头，言的病在把柄上。</p>
+<p>捆出来的关系终究要挣，长出来的关系挣不开也用不着挣。</p>
+<p>不是他心肠软，是他看见的分类不成立。</p>
+<p>迷不在无知，在太会分。</p>
+</blockquote>
+<hr />
+<h2 id="本章闭环">本章闭环</h2>
+<div class="tbl"><table><colgroup><col style="width:50.0%"><col style="width:50.0%"></colgroup>
+<thead>
+<tr class="header"><th>格</th><th>一句话</th></tr>
+</thead>
+<tbody>
+<tr class="odd"><td>入</td><td>到了那个地方，工具就不必带了。</td></tr>
+<tr class="even"><td>行</td><td>今天不靠锁和绳去办事。</td></tr>
+<tr class="odd"><td>归</td><td>无弃人，无弃物。</td></tr>
+</tbody></table></div>
+<h2 id="附本章原稿辑要原话存档-26">附：本章原稿辑要（原话存档）</h2>
+<blockquote>
+<p>本节只归档、只断句，不改一字；正文各节的判断，皆以此为准。</p>
+</blockquote>
+<p>《道德经》第二十七章｜终极贯通深度定稿（全书逻辑锁死版）</p>
+<p>帛书原版为核心底本，王弼本为辅。</p>
+<p>承接：25章宇宙架构 → 26章君王心性戒条 → 本章给出「道法自然」的实操操作系统</p>
+<p>全书纵向闭环：20章抉择 → 21章体道 → 22章抱一 → 23章希言自然 → 24章破赘行 → 25章四大次序 → 26章重静固本 → 27章无迹自化</p>
+<p><strong>一、本章终极定位（全书最关键的「落地章」）</strong></p>
+<p>二十六章解决的是：不要做什么</p>
+<p>——戒轻、戒躁、戒以身轻天下、戒妄动、戒浮华、戒失本失君。</p>
+<p>本章解决的是：那应该如何做？</p>
+<p>——真正的王道、真正的无为、真正的道法自然，到底如何落地、如何治理、如何处事、如何待人、如何运化万物？</p>
+<p>26章是“止妄”，27章是“全真”。</p>
+<p>前面所有章节告诉我们：</p>
+<p>造作是赘行、多言是飘风、自见是无明、争先是企跨、礼法是次生滑落。</p>
+<p>本章一句话总结全书功法：</p>
+<p>最高级的作为，是没有人为痕迹的作为（无迹之为）</p>
+<p>最高级的治理，是不用强制约束的秩序（无执之治）</p>
+<p>最高级的智慧，是不取舍、不抛弃、不割裂万物的通明（袭明要妙）</p>
+<p>本章是《道德经》从宇宙论彻底落地到人间治道的转折点。</p>
+<p><strong>二、时代背景（精准锚定春秋病灶）</strong></p>
+<p>春秋晚期最大的政治弊病，不是“无道”，而是：</p>
+<p>统治者太有作为、太聪明、太爱管控、太爱评判、太爱改造世界。</p>
+<p>当世诸侯、卿大夫、游士阶层共同的行为模式：</p>
+<ol type="1">
+<li><p>靠政令管控百姓（强为）</p></li>
+<li><p>靠礼法区分善恶（分别）</p></li>
+<li><p>靠奖惩驱动人心（交易）</p></li>
+<li><p>靠言辞辩论定是非（多言）</p></li>
+<li><p>靠制度枷锁维持秩序（外锁）</p></li>
+</ol>
+<p>老子一眼看透：</p>
+<p>凡是靠外力、工具、强制、分别、标准建立的秩序，全部有漏洞、有对抗、有消耗、有终期。</p>
+<p>这就是23章飘风骤雨不能长久的人间真相。</p>
+<p>于是老子提出反向最高维度治理：无迹、无锁、无绳、无断、无弃</p>
+<p><strong>三、逐句深度贯通解读（完全串联前文）</strong></p>
+<ol type="1">
+<li>善行者无辙迹</li>
+</ol>
+<p>真正行道、行天下、行王道之人，不留人为痕迹。</p>
+<p>普通人做事：</p>
+<p>必有痕迹、必有标榜、必有自我展示、必有我功我劳。</p>
+<p>——这就是24章「余食赘行」</p>
+<p>有道者做事：</p>
+<p>顺势、随理、润物、自然推进，事成而无迹。</p>
+<p>对应全书：</p>
+<ul>
+<li><p>不企、不跨、不彰显（24）</p></li>
+<li><p>不自见、不自伐（22）</p></li>
+<li><p>不躁、不轻（26）</p></li>
+<li><p>自然无为（25）</p></li>
+</ul>
+<p>最高级的行动：解决问题，却不制造新的对立、新的痕迹、新的自我。</p>
+<ol start="2" type="1">
+<li>善言者无瑕谪</li>
+</ol>
+<p>真正善言、善教化、善引导者：</p>
+<p>不辩、不争、不责、不攻、不留口舌是非漏洞。</p>
+<p>世人多言必多失、多辩必多争、多教必多伪（23章多言数穷）。</p>
+<p>希言自然的真正落地，就是：</p>
+<p>言出合道、恰到好处、点化即止，无瑕疵、无把柄、无争议。</p>
+<ol start="3" type="1">
+<li>善数者不以筹策</li>
+</ol>
+<p>真正会权衡、决断、计量、治理天下者：</p>
+<p>不靠外在工具、不靠制度条文、不靠算计逻辑。</p>
+<p>外在筹策＝人为标准、人为量化、人为规则。</p>
+<p>大道本有天然节律、天然分寸、天然平衡。</p>
+<p>合道之人内心合节律，不用外在算计。</p>
+<p>这是对春秋“制度治国、条文治国、刑法治国”的根本否定。</p>
+<ol start="4" type="1">
+<li>善闭者无关楗而不可启</li>
+</ol>
+<p>世人靠门锁、禁制、刑法、禁令守住秩序。</p>
+<p>越禁止，越有人突破；越压制，漏洞越大。</p>
+<p>善闭者：</p>
+<p>让人心自安、万物自守、本分自足</p>
+<p>不需要强制封锁，天下自无隙可乘。</p>
+<p>这是26章“静为躁君”的终极实现：</p>
+<p>以静定躁动、以自安止妄乱。</p>
+<ol start="5" type="1">
+<li>善结者无绳约而不可解</li>
+</ol>
+<p>世人靠盟约、礼法、捆绑、约束维系人际、君臣、社群关系。</p>
+<p>凡是捆绑，终将挣脱；凡是合约，终将破裂。</p>
+<p>大道之结：</p>
+<p>物性自契、天性自联、因果自合</p>
+<p>不靠人为捆绑，永恒不离。</p>
+<p><strong>四、圣人核心境界：袭明（全书最隐秘的高级智慧）</strong></p>
+<p>是以圣人恒善救人，而无弃人；恒善救物，而无弃物。是谓袭明。</p>
+<p>结合20–26章贯通释义：</p>
+<p>俗人（20章昭昭察察）：</p>
+<p>爱取舍、爱评判、爱区分、爱淘汰</p>
+<p>喜欢取善弃恶、取优弃劣、取利弃废。</p>
+<p>圣人（袭明）：</p>
+<p>承接大道的完整光明，不割裂世界、不割裂人性、不割裂万物。</p>
+<p>为什么可以无弃人、无弃物？</p>
+<p>因为25章大道本身：</p>
+<p>包罗万有、周行不殆、无分别、无取舍、自然运化。</p>
+<p>圣人法道，所以：</p>
+<p>不判死刑、不贴标签、不淘汰任何人、不废弃任何物。</p>
+<p>凡存在，皆有位；凡众生，皆有用。</p>
+<p>这是彻底跳出“礼法善恶体系”的道学视野。</p>
+<p><strong>五、全章最精妙辩证：师与资（打破善恶二元对立）</strong></p>
+<p>故善人者，不善人之师；不善人者，善人之资。</p>
+<p>儒家逻辑（春秋主流）：</p>
+<p>善＝可取、可学</p>
+<p>不善＝可贬、可弃、可改造</p>
+<p>老子道论逻辑（彻底升维）：</p>
+<p>善与不善，是一体共生、互为依存、互为成就。</p>
+<ol type="1">
+<li><p>善人立榜样，为师</p></li>
+<li><p>不善人立警戒，为资</p></li>
+</ol>
+<p>没有“不善”的对照，“善”会僵化、虚伪、标榜、自矜（24章赘行）</p>
+<p>没有“善”的参照，“不善”无由觉醒、无由归正。</p>
+<p>二者相生相成、缺一不可。</p>
+<p><strong>六、终极警策：虽智大迷</strong></p>
+<p>不贵其师，不爱其资，虽智大迷，是谓要妙。</p>
+<p>世人最大迷惑：</p>
+<p>只爱光明、排斥阴暗</p>
+<p>只学善、厌弃不善</p>
+<p>只取利、排斥缺憾</p>
+<p>这种“选择性聪明”，是最大的愚昧。</p>
+<p>因为它：</p>
+<p>-割裂大道完整</p>
+<p>-破坏自然平衡</p>
+<p>-制造对立纷争</p>
+<p>-落入昭昭察察的世俗智巧</p>
+<p>-最终全部变成自见、自是、自伐、自矜（24章）</p>
+<p>真正的大道要妙：全然容纳、全然运化、不取舍、不割裂、不抛弃。</p>
+<p><strong>五、全书终极大闭环（20–27章完整锁死）</strong></p>
+<p>20章：俗人追逐价值，道人选择归母</p>
+<p>21章：确认道为万物真实本源（有精有信）</p>
+<p>22章：抱一、不争、守柔、去彰显</p>
+<p>23章：多言有为必不久，唯希言自然</p>
+<p>24章：一切自我彰显、刻意造作都是多余赘行</p>
+<p>25章：建立宇宙秩序：王→地→天→道→自然</p>
+<p>26章：王者固本：重为轻根、静为躁君，戒轻躁妄为</p>
+<p>27章：王者真正的无为落地：无迹、无执、无锁、无弃、袭明要妙</p>
+<p>一句话总闭环</p>
+<p>破除造作（24）→守住重静（26）→启用无迹自化（27）→实现道法自然（25）</p>
+<p>这是整部《道德经》上卷最严密、最完整的修行+治道逻辑。</p>
+<p><strong>六、儒道终极分水岭（本章定乾坤）</strong></p>
+<p>儒家：</p>
+<p>看见不完善 → 改造、教化、约束、淘汰、扬善抑恶</p>
+<p>以有为修补世界</p>
+<p>老子道家：</p>
+<p>看见不完善 → 容纳、运化、不割裂、不强行、不造作</p>
+<p>以无迹成全世界</p>
+<p>儒家治理：靠标准、礼法、善恶、奖惩</p>
+<p>老子治理：还本、归根、自然、自化、无弃</p>
+<p><strong>七、本章终极总括</strong></p>
+<p>世人治国做事，皆依赖痕迹、工具、约束、分别、取舍，处处人为造作，时时轻躁耗散，终成飘风骤雨、不可长久。</p>
+<p>体道圣人效法天地自然的运化真谛：</p>
+<p>行无迹、言无瑕、数无筹、闭无锁、结无绳。</p>
+<p>不靠外力强制，而得自然恒久之秩序。</p>
+<p>承接大道袭明，不分别善恶、不抛弃人物，</p>
+<p>善者为师、不善为资，阴阳相资、体用双全。</p>
+<p>唯取舍分别、爱憎割裂，是世俗最大迷智；</p>
+<p>全然容纳、随道运化、无弃无执，是天下最深要妙。</p>
+<p>上卷至此，无为心法、王道落地、自然秩序，全部完成。继续推进</p>
+<blockquote>
+<p><strong>注 释</strong><br />
+〔一〕经文底本：王弼《老子道德经注》本；本章经文以底本为主，异文与用字详见〔二〕。<br />
+〔二〕异文：马王堆汉墓帛书《老子》甲、乙本——「达迹」「瑕适」「梼策」诸字皆通假，与通行本「辙迹」「瑕谪」「筹策」义同；「恒善救人」与「常善救人」亦无别，见第三节。<br />
+〔三〕他说：《说文解字》「辙，车迹也」「约，缠束也」「资，货也」「要，身中也」，见第三、四、七、九节；《说文》释「瑕」为玉之小赤点，见第三节。<br />
+〔四〕内证：参本书第八章、第十六章、第二十章、第二十一章、第二十二章、第二十三章、第二十四章、第二十五章、第二十六章、第三十八章。文中「互证」「贯通」处皆指本书他章，非引旧注充数。</p>
+</blockquote>
+<hr />
+
+
+<div class="rd-bar">
+  <a class="rd-b" data-k="prev" href="#">上 章</a>
+  <a class="rd-b" href="index.html">章 目</a>
+  <a class="rd-b" data-k="next" href="#">下 章</a>
+  <button class="rd-b" id="rdFont" type="button">Aa</button>
+  <a class="rd-b" href="#top">顶 部</a>
+</div>
+<a id="top"></a>
+<script>
+(function () {
+  var p = document.body.dataset.prev, n = document.body.dataset.next;
+  if (p) document.querySelector('[data-k=prev]').href = p; else document.querySelector('[data-k=prev]').style.visibility = 'hidden';
+  if (n) document.querySelector('[data-k=next]').href = n; else document.querySelector('[data-k=next]').style.visibility = 'hidden';
+  var i = +(localStorage.getItem('rd-fs') || 0);
+  function apply() {
+    document.documentElement.style.fontSize = [0, 17, 19][i] + 'px';
+    localStorage.setItem('rd-fs', i);
+  }
+  apply();
+  document.getElementById('rdFont').onclick = function () { i = (i + 1) % 3; apply(); };
+})();
+</script>
+</body></html>
