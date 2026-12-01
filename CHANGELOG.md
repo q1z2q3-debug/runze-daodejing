@@ -1,3 +1,14 @@
+## 2.14.0 · 2026-12-01（义理图随文落位）
+
+254 幅义理图从「每章章首集中一块」改为「逐幅落到它讲的那一节之后」。图不删、字不改，只挪位置。
+
+- 判定：`data/yili-plan.json` 记全书 254 幅的落位（章／节／依据一句）。判法是不套 a/b/c 通则——看图的「主判一句」，认它讲哪件事，再到章内找讲同一件事的那一节，落在该节末尾。判定工具 `tools/yili_struct.py`（结构导出）、`tools/yili_plan_add.py`（合并）、`tools/yili_plan_check.py`（分布体检）、`tools/gen_yili_plan_table.py`（对照表）。
+- 落位脚本 `tools/place_yili.py`：母本 md 与阅读版 HTML 两侧同时落位，先清旧再按 plan 重插，幂等。md 用 `{{图：stem}}` 占位（254 处），HTML 用 `<figure class="yili-fig" data-ch data-stem>`（254 幅）。
+- 每幅图带「义理图 N／M · 承「某节」」细标，读者知道这图接的是哪一段。
+- 体检：正文文字 844,752 字前后一字符不差；81 章图数守恒；旧章首块 0 残留；`check_consistency.py` 九项全过。
+- 夜间：SVG 纸底写死的问题用主题选择器压暗（`[data-rzk-theme="night"] .yili-fig svg`，brightness .46），不再整块发白。
+- 五处同节并列（第 11／24／33／41／70 章）：同一论题的两个面，前后各一幅，对照表标「并列」。
+
 ## 2.13.2 · 2026-12-01（单章页 81 格章目）
 
 - 新增 `reader-toc.js`：由 `tools/reader_ux.py` 从 `data/daodejing-81.jsonl` 生成（81 条，含章号、标题、卷属），单源、随构建刷新，不手改。
