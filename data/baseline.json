@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868637,
- "chars_raw_total": 946569,
+ "chars_total": 868751,
+ "chars_raw_total": 946704,
  "chars_median": 10546,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 57,
-  "8": 24
+  "6": 54,
+  "8": 27
  },
  "xinfa_items_hist": {
-  "3": 58,
-  "4": 23
+  "3": 55,
+  "4": 26
  },
  "std_missing": {},
  "per_chapter": [
@@ -110,26 +110,26 @@
   {
    "n": 10,
    "title": "载营魄抱一",
-   "chars": 8298,
-   "chars_raw": 9143,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 8335,
+   "chars_raw": 9187,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 11,
    "title": "有之以为利，无之以为用",
-   "chars": 11847,
-   "chars_raw": 12833,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11886,
+   "chars_raw": 12879,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 12,
    "title": "五色令人目盲",
-   "chars": 7832,
-   "chars_raw": 8498,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 7870,
+   "chars_raw": 8543,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 13,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  10,
-  11,
-  12,
   13,
   14,
   15,
