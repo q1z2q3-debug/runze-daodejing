@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870690,
- "chars_raw_total": 949000,
+ "chars_total": 870812,
+ "chars_raw_total": 949143,
  "chars_median": 10584,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,11 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 3,
-  "8": 78
+  "8": 81
  },
  "xinfa_items_hist": {
-  "3": 4,
-  "4": 77
+  "3": 1,
+  "4": 80
  },
  "std_missing": {},
  "per_chapter": [
@@ -662,26 +661,26 @@
   {
    "n": 79,
    "title": "契",
-   "chars": 12231,
-   "chars_raw": 13134,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 12268,
+   "chars_raw": 13178,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 80,
    "title": "小国",
-   "chars": 13435,
-   "chars_raw": 14469,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 13476,
+   "chars_raw": 14517,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 81,
    "title": "不积",
-   "chars": 15528,
-   "chars_raw": 16745,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 15572,
+   "chars_raw": 16796,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   }
  ],
  "figs": 254,
@@ -756,10 +755,7 @@
   "ch69a-yi-zhan-deng"
  ],
  "xinfa_three_ch": [
-  1,
-  79,
-  80,
-  81
+  1
  ],
  "cards": 156,
  "card_dup_front": [],
