@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 866604,
- "chars_raw_total": 944395,
+ "chars_total": 866603,
+ "chars_raw_total": 944394,
  "chars_median": 10524,
  "chars_min": 6452,
  "chars_max": 21750,
@@ -44,9 +44,6 @@
   ],
   "11": [
    "避坑要点"
-  ],
-  "27": [
-   "儒道校准"
   ],
   "38": [
    "儒道校准"
@@ -264,8 +261,8 @@
   {
    "n": 27,
    "title": "善行无辙迹",
-   "chars": 9700,
-   "chars_raw": 10754,
+   "chars": 9699,
+   "chars_raw": 10753,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
@@ -854,15 +851,6 @@
   81
  ],
  "cards": 156,
- "card_dup_front": [
-  [
-   "017",
-   "018"
-  ],
-  [
-   "099",
-   "100"
-  ]
- ],
+ "card_dup_front": [],
  "card_numbers_ok": true
 }
