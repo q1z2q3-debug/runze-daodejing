@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868182,
- "chars_raw_total": 946030,
+ "chars_total": 868309,
+ "chars_raw_total": 946178,
  "chars_median": 10546,
  "chars_min": 6472,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 69,
-  "8": 12
+  "6": 66,
+  "8": 15
  },
  "xinfa_items_hist": {
-  "3": 70,
-  "4": 11
+  "3": 67,
+  "4": 14
  },
  "std_missing": {},
  "per_chapter": [
@@ -166,18 +166,18 @@
   {
    "n": 17,
    "title": "太上，下知有之",
-   "chars": 7138,
-   "chars_raw": 7782,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 7185,
+   "chars_raw": 7836,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 18,
    "title": "大道废，有仁义",
-   "chars": 6722,
-   "chars_raw": 7313,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 6764,
+   "chars_raw": 7362,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 19,
@@ -278,10 +278,10 @@
   {
    "n": 31,
    "title": "兵者不祥之器",
-   "chars": 11260,
-   "chars_raw": 12180,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 11298,
+   "chars_raw": 12225,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 32,
@@ -771,8 +771,6 @@
   14,
   15,
   16,
-  17,
-  18,
   19,
   20,
   22,
@@ -781,7 +779,6 @@
   27,
   28,
   29,
-  31,
   32,
   33,
   35,
