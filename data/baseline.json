@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868200,
- "chars_raw_total": 946401,
+ "chars_total": 868846,
+ "chars_raw_total": 947069,
  "chars_median": 10584,
  "chars_min": 6628,
  "chars_max": 22267,
@@ -101,8 +101,8 @@
   {
    "n": 9,
    "title": "持而盈之，不如其已",
-   "chars": 7088,
-   "chars_raw": 7682,
+   "chars": 7734,
+   "chars_raw": 8350,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
