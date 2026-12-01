@@ -7,6 +7,8 @@
 import html
 import json
 import os
+import subprocess
+import sys
 import re
 import urllib.parse
 
@@ -37,6 +39,11 @@ def anchors():
 
 
 def main():
+    # 构建前置：八条统一校验，任一 FAIL 即中断（tools/check_all.py）
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(__file__), 'check_all.py')],
+                       cwd=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    if r.returncode != 0:
+        sys.exit('构建中断：统一校验未通过（见上）')
     rows = [json.loads(l) for l in open(os.path.join(REPO, "data", "daodejing-81.jsonl"),
                                         encoding="utf-8")]
     by_id = {r["id"]: r for r in rows}
