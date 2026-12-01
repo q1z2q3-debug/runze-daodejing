@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870017,
- "chars_raw_total": 948201,
+ "chars_total": 870125,
+ "chars_raw_total": 948330,
  "chars_median": 10584,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 21,
-  "8": 60
+  "6": 18,
+  "8": 63
  },
  "xinfa_items_hist": {
-  "3": 22,
-  "4": 59
+  "3": 19,
+  "4": 62
  },
  "std_missing": {},
  "per_chapter": [
@@ -486,26 +486,26 @@
   {
    "n": 57,
    "title": "以正治国",
-   "chars": 13254,
-   "chars_raw": 14386,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 13294,
+   "chars_raw": 14433,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 58,
    "title": "其政闷闷",
-   "chars": 12652,
-   "chars_raw": 13788,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 12686,
+   "chars_raw": 13829,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 59,
    "title": "治人事天",
-   "chars": 10945,
-   "chars_raw": 12053,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 10979,
+   "chars_raw": 12094,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 60,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  57,
-  58,
-  59,
   60,
   61,
   62,
