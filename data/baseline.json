@@ -1,10 +1,10 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868309,
- "chars_raw_total": 946178,
+ "chars_total": 868560,
+ "chars_raw_total": 946478,
  "chars_median": 10546,
- "chars_min": 6472,
+ "chars_min": 6502,
  "chars_max": 22232,
  "chars_min_ch": 9,
  "chars_max_ch": 1,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 66,
-  "8": 15
+  "6": 59,
+  "8": 22
  },
  "xinfa_items_hist": {
-  "3": 67,
-  "4": 14
+  "3": 60,
+  "4": 21
  },
  "std_missing": {},
  "per_chapter": [
@@ -46,18 +46,18 @@
   {
    "n": 2,
    "title": "天下皆知美之为美",
-   "chars": 9691,
-   "chars_raw": 10569,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9734,
+   "chars_raw": 10619,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 3,
    "title": "不尚贤，使民不争",
-   "chars": 7248,
-   "chars_raw": 7941,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 7288,
+   "chars_raw": 7988,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 4,
@@ -70,42 +70,42 @@
   {
    "n": 5,
    "title": "天地不仁，以万物为刍狗",
-   "chars": 7588,
-   "chars_raw": 8200,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 7625,
+   "chars_raw": 8244,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 6,
    "title": "谷神不死，是谓玄牝",
-   "chars": 7482,
-   "chars_raw": 8091,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 7517,
+   "chars_raw": 8133,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 7,
    "title": "天长地久",
-   "chars": 7514,
-   "chars_raw": 8132,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 7547,
+   "chars_raw": 8172,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 8,
    "title": "上善若水",
-   "chars": 8021,
-   "chars_raw": 8779,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 8054,
+   "chars_raw": 8819,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 9,
    "title": "持而盈之，不如其已",
-   "chars": 6472,
-   "chars_raw": 7040,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 6502,
+   "chars_raw": 7077,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 10,
@@ -757,13 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  2,
-  3,
-  5,
-  6,
-  7,
-  8,
-  9,
   10,
   11,
   12,
