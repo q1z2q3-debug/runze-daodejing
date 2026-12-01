@@ -3,8 +3,8 @@
   "out": "daokedao-daodejing",
   "package": "com.runze.daokedaodaodejing",
   "app_name": "道可道之道德经",
-  "version_code": 2013002,
-  "version_name": "2.13.2",
+  "version_code": 2014000,
+  "version_name": "2.14.0",
   "docs": ".",
   "entry": "index.html",
   "copy_files": [
