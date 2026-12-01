@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868977,
- "chars_raw_total": 946972,
+ "chars_total": 869092,
+ "chars_raw_total": 947108,
  "chars_median": 10546,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 48,
-  "8": 33
+  "6": 45,
+  "8": 36
  },
  "xinfa_items_hist": {
-  "3": 49,
-  "4": 32
+  "3": 46,
+  "4": 35
  },
  "std_missing": {},
  "per_chapter": [
@@ -238,26 +238,26 @@
   {
    "n": 26,
    "title": "重为轻根",
-   "chars": 8273,
-   "chars_raw": 9066,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 8312,
+   "chars_raw": 9112,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 27,
    "title": "善行无辙迹",
-   "chars": 9699,
-   "chars_raw": 10753,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9739,
+   "chars_raw": 10800,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 28,
    "title": "知其雄",
-   "chars": 9884,
-   "chars_raw": 10740,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 9920,
+   "chars_raw": 10783,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 29,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  26,
-  27,
-  28,
   29,
   32,
   33,
