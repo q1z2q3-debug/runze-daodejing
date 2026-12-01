@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 868751,
- "chars_raw_total": 946704,
+ "chars_total": 868863,
+ "chars_raw_total": 946837,
  "chars_median": 10546,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 54,
-  "8": 27
+  "6": 51,
+  "8": 30
  },
  "xinfa_items_hist": {
-  "3": 55,
-  "4": 26
+  "3": 52,
+  "4": 29
  },
  "std_missing": {},
  "per_chapter": [
@@ -134,26 +134,26 @@
   {
    "n": 13,
    "title": "宠辱若惊，贵大患若身",
-   "chars": 6951,
-   "chars_raw": 7597,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 6993,
+   "chars_raw": 7646,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 14,
    "title": "视之不见，名曰夷",
-   "chars": 7323,
-   "chars_raw": 8134,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 7356,
+   "chars_raw": 8174,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 15,
    "title": "古之善为道者",
-   "chars": 10375,
-   "chars_raw": 11461,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 10412,
+   "chars_raw": 11505,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 16,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  13,
-  14,
-  15,
   20,
   22,
   23,
