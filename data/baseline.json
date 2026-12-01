@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 866603,
- "chars_raw_total": 944394,
+ "chars_total": 866608,
+ "chars_raw_total": 944399,
  "chars_median": 10524,
  "chars_min": 6452,
  "chars_max": 21750,
@@ -41,12 +41,6 @@
    "核心词",
    "避坑要点",
    "本章心法"
-  ],
-  "11": [
-   "避坑要点"
-  ],
-  "38": [
-   "儒道校准"
   ]
  },
  "per_chapter": [
@@ -133,8 +127,8 @@
   {
    "n": 11,
    "title": "有之以为利，无之以为用",
-   "chars": 11799,
-   "chars_raw": 12782,
+   "chars": 11804,
+   "chars_raw": 12787,
    "xinfa_lines": 6,
    "xinfa_items": 3
   },
