@@ -1,0 +1,868 @@
+{
+ "version": "2.14.2",
+ "chapters": 81,
+ "chars_total": 866604,
+ "chars_raw_total": 944395,
+ "chars_median": 10524,
+ "chars_min": 6452,
+ "chars_max": 21750,
+ "chars_min_ch": 9,
+ "chars_max_ch": 1,
+ "under_8000": [
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  12,
+  13,
+  14,
+  16,
+  17,
+  18,
+  19,
+  42
+ ],
+ "over_25000": [],
+ "xinfa_lines_hist": {
+  "0": 1,
+  "6": 69,
+  "8": 11
+ },
+ "xinfa_items_hist": {
+  "0": 1,
+  "3": 69,
+  "4": 11
+ },
+ "std_missing": {
+  "1": [
+   "核心词",
+   "避坑要点",
+   "本章心法"
+  ],
+  "11": [
+   "避坑要点"
+  ],
+  "27": [
+   "儒道校准"
+  ],
+  "38": [
+   "儒道校准"
+  ]
+ },
+ "per_chapter": [
+  {
+   "n": 1,
+   "title": "道可道，非常道",
+   "chars": 21750,
+   "chars_raw": 23202,
+   "xinfa_lines": 0,
+   "xinfa_items": 0
+  },
+  {
+   "n": 2,
+   "title": "天下皆知美之为美",
+   "chars": 9671,
+   "chars_raw": 10549,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 3,
+   "title": "不尚贤，使民不争",
+   "chars": 7248,
+   "chars_raw": 7941,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 4,
+   "title": "道冲，而用之或不盈",
+   "chars": 7516,
+   "chars_raw": 8133,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 5,
+   "title": "天地不仁，以万物为刍狗",
+   "chars": 7565,
+   "chars_raw": 8177,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 6,
+   "title": "谷神不死，是谓玄牝",
+   "chars": 7462,
+   "chars_raw": 8071,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 7,
+   "title": "天长地久",
+   "chars": 7514,
+   "chars_raw": 8132,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 8,
+   "title": "上善若水",
+   "chars": 7997,
+   "chars_raw": 8755,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 9,
+   "title": "持而盈之，不如其已",
+   "chars": 6452,
+   "chars_raw": 7020,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 10,
+   "title": "载营魄抱一",
+   "chars": 8298,
+   "chars_raw": 9143,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 11,
+   "title": "有之以为利，无之以为用",
+   "chars": 11799,
+   "chars_raw": 12782,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 12,
+   "title": "五色令人目盲",
+   "chars": 7832,
+   "chars_raw": 8498,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 13,
+   "title": "宠辱若惊，贵大患若身",
+   "chars": 6951,
+   "chars_raw": 7597,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 14,
+   "title": "视之不见，名曰夷",
+   "chars": 7323,
+   "chars_raw": 8134,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 15,
+   "title": "古之善为道者",
+   "chars": 10352,
+   "chars_raw": 11438,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 16,
+   "title": "致虚极，守静笃",
+   "chars": 6591,
+   "chars_raw": 7383,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 17,
+   "title": "太上，下知有之",
+   "chars": 7115,
+   "chars_raw": 7759,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 18,
+   "title": "大道废，有仁义",
+   "chars": 6722,
+   "chars_raw": 7313,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 19,
+   "title": "绝圣弃智",
+   "chars": 7395,
+   "chars_raw": 8069,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 20,
+   "title": "绝学无忧",
+   "chars": 9942,
+   "chars_raw": 10685,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 21,
+   "title": "孔德之容",
+   "chars": 9151,
+   "chars_raw": 9900,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 22,
+   "title": "曲则全",
+   "chars": 8391,
+   "chars_raw": 9129,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 23,
+   "title": "希言自然",
+   "chars": 8730,
+   "chars_raw": 9481,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 24,
+   "title": "企者不立",
+   "chars": 8203,
+   "chars_raw": 8952,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 25,
+   "title": "有物混成",
+   "chars": 11849,
+   "chars_raw": 12732,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 26,
+   "title": "重为轻根",
+   "chars": 8211,
+   "chars_raw": 9004,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 27,
+   "title": "善行无辙迹",
+   "chars": 9700,
+   "chars_raw": 10754,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 28,
+   "title": "知其雄",
+   "chars": 9809,
+   "chars_raw": 10665,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 29,
+   "title": "天下神器",
+   "chars": 9672,
+   "chars_raw": 10541,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 30,
+   "title": "物壮则老",
+   "chars": 10014,
+   "chars_raw": 10929,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 31,
+   "title": "兵者不祥之器",
+   "chars": 11223,
+   "chars_raw": 12143,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 32,
+   "title": "道恒无名",
+   "chars": 11294,
+   "chars_raw": 12254,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 33,
+   "title": "自知者明",
+   "chars": 9158,
+   "chars_raw": 10068,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 34,
+   "title": "大道汜兮",
+   "chars": 10524,
+   "chars_raw": 11573,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 35,
+   "title": "执大象",
+   "chars": 10585,
+   "chars_raw": 11500,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 36,
+   "title": "微明",
+   "chars": 11755,
+   "chars_raw": 12780,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 37,
+   "title": "道常无为",
+   "chars": 10318,
+   "chars_raw": 11247,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 38,
+   "title": "上德不德",
+   "chars": 10930,
+   "chars_raw": 11705,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 39,
+   "title": "昔之得一者",
+   "chars": 12775,
+   "chars_raw": 13809,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 40,
+   "title": "反者道之动，弱者道之用",
+   "chars": 8260,
+   "chars_raw": 9076,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 41,
+   "title": "大器免成",
+   "chars": 11808,
+   "chars_raw": 13021,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 42,
+   "title": "道生一，一生二",
+   "chars": 7439,
+   "chars_raw": 8046,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 43,
+   "title": "至柔驰骋",
+   "chars": 9558,
+   "chars_raw": 10479,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 44,
+   "title": "知足知止",
+   "chars": 8940,
+   "chars_raw": 9861,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 45,
+   "title": "大成若缺",
+   "chars": 9828,
+   "chars_raw": 10991,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 46,
+   "title": "却走马以粪",
+   "chars": 8919,
+   "chars_raw": 9858,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 47,
+   "title": "不出于户",
+   "chars": 9813,
+   "chars_raw": 10784,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 48,
+   "title": "为学日益",
+   "chars": 9688,
+   "chars_raw": 10657,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 49,
+   "title": "圣人无常心",
+   "chars": 10055,
+   "chars_raw": 11037,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 50,
+   "title": "出生入死",
+   "chars": 10358,
+   "chars_raw": 11329,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 51,
+   "title": "道生之，德畜之",
+   "chars": 10114,
+   "chars_raw": 11116,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 52,
+   "title": "知子守母",
+   "chars": 12287,
+   "chars_raw": 13446,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 53,
+   "title": "大道甚夷",
+   "chars": 10546,
+   "chars_raw": 11571,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 54,
+   "title": "善建者不拔",
+   "chars": 11525,
+   "chars_raw": 12569,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 55,
+   "title": "含德之厚",
+   "chars": 12522,
+   "chars_raw": 13665,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 56,
+   "title": "知者不言",
+   "chars": 11187,
+   "chars_raw": 12250,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 57,
+   "title": "以正治国",
+   "chars": 13254,
+   "chars_raw": 14386,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 58,
+   "title": "其政闷闷",
+   "chars": 12652,
+   "chars_raw": 13788,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 59,
+   "title": "治人事天",
+   "chars": 10945,
+   "chars_raw": 12053,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 60,
+   "title": "治大国",
+   "chars": 10626,
+   "chars_raw": 11681,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 61,
+   "title": "大国者下流",
+   "chars": 11322,
+   "chars_raw": 12424,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 62,
+   "title": "万物之奥",
+   "chars": 11863,
+   "chars_raw": 13007,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 63,
+   "title": "为无为",
+   "chars": 13418,
+   "chars_raw": 14647,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 64,
+   "title": "慎终如始",
+   "chars": 15684,
+   "chars_raw": 16892,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 65,
+   "title": "将以愚之",
+   "chars": 14074,
+   "chars_raw": 15195,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 66,
+   "title": "善下之",
+   "chars": 13348,
+   "chars_raw": 14459,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 67,
+   "title": "三宝",
+   "chars": 14325,
+   "chars_raw": 15572,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 68,
+   "title": "不武",
+   "chars": 13451,
+   "chars_raw": 14664,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 69,
+   "title": "为客",
+   "chars": 13317,
+   "chars_raw": 14491,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 70,
+   "title": "怀玉",
+   "chars": 12282,
+   "chars_raw": 13493,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 71,
+   "title": "病病",
+   "chars": 10606,
+   "chars_raw": 11585,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 72,
+   "title": "不厌",
+   "chars": 12846,
+   "chars_raw": 14031,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 73,
+   "title": "天网",
+   "chars": 13499,
+   "chars_raw": 14714,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 74,
+   "title": "司杀",
+   "chars": 13700,
+   "chars_raw": 14895,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 75,
+   "title": "食税",
+   "chars": 13212,
+   "chars_raw": 14390,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 76,
+   "title": "柔脆",
+   "chars": 13591,
+   "chars_raw": 14770,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 77,
+   "title": "张弓",
+   "chars": 14018,
+   "chars_raw": 15240,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
+  },
+  {
+   "n": 78,
+   "title": "受垢",
+   "chars": 14743,
+   "chars_raw": 15967,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 79,
+   "title": "契",
+   "chars": 12231,
+   "chars_raw": 13134,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 80,
+   "title": "小国",
+   "chars": 13435,
+   "chars_raw": 14469,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  },
+  {
+   "n": 81,
+   "title": "不积",
+   "chars": 15528,
+   "chars_raw": 16745,
+   "xinfa_lines": 6,
+   "xinfa_items": 3
+  }
+ ],
+ "figs": 254,
+ "fig_gold_not_in_chapter": [
+  "ch01d-yong-xian-pan-ju",
+  "ch01e-you-wu-shuang-guan",
+  "ch12-jia-ma-de-quan",
+  "ch13-bi-yu-kong",
+  "ch15-bu-wang-qian-zhan",
+  "ch30c-hui-li-biao",
+  "ch30e-yi-gan-cheng",
+  "ch34c-gong-ce",
+  "ch37c-yi-zhan-deng",
+  "ch38b-na-ben-zhang",
+  "ch39c-yu-yu-shi",
+  "ch42c-zheng-fan-he",
+  "ch43c-wu-jian",
+  "ch45c-yin-er-bu-fa",
+  "ch48a-yi-yu-sun",
+  "ch49b-yi-tiao-qu",
+  "ch55c-yi-gen-guan",
+  "ch57a-yi-zhi-jiao",
+  "ch60a-yi-kou-guo",
+  "ch63a-yi-zhi-bi",
+  "ch63b-yi-gen-si",
+  "ch64a-yi-pian-gui-jia",
+  "ch64b-yi-kuang-tu",
+  "ch64c-yi-kuai-gu-tou",
+  "ch65a-yi-zhan-deng",
+  "ch65b-yi-zhi-hou",
+  "ch65c-yi-dao-mo-xian",
+  "ch66b-yi-zhi-kou-dai",
+  "ch66c-yi-kou-qi",
+  "ch67a-yi-cong-cao",
+  "ch67b-yi-shu-sheng",
+  "ch67c-yi-quan-qiang",
+  "ch68a-yi-zhi-jiao",
+  "ch68b-yi-dao-feng",
+  "ch68c-yi-gen-jin",
+  "ch69a-yi-zhan-deng"
+ ],
+ "fig_gold_not_in_chapter_n": 36,
+ "fig_gold_other_chapter": [
+  "ch01d-yong-xian-pan-ju",
+  "ch01e-you-wu-shuang-guan"
+ ],
+ "fig_gold_nowhere": [
+  "ch12-jia-ma-de-quan",
+  "ch13-bi-yu-kong",
+  "ch15-bu-wang-qian-zhan",
+  "ch30c-hui-li-biao",
+  "ch30e-yi-gan-cheng",
+  "ch34c-gong-ce",
+  "ch37c-yi-zhan-deng",
+  "ch38b-na-ben-zhang",
+  "ch39c-yu-yu-shi",
+  "ch42c-zheng-fan-he",
+  "ch43c-wu-jian",
+  "ch45c-yin-er-bu-fa",
+  "ch48a-yi-yu-sun",
+  "ch49b-yi-tiao-qu",
+  "ch55c-yi-gen-guan",
+  "ch57a-yi-zhi-jiao",
+  "ch60a-yi-kou-guo",
+  "ch63a-yi-zhi-bi",
+  "ch63b-yi-gen-si",
+  "ch64a-yi-pian-gui-jia",
+  "ch64b-yi-kuang-tu",
+  "ch64c-yi-kuai-gu-tou",
+  "ch65a-yi-zhan-deng",
+  "ch65b-yi-zhi-hou",
+  "ch65c-yi-dao-mo-xian",
+  "ch66b-yi-zhi-kou-dai",
+  "ch66c-yi-kou-qi",
+  "ch67a-yi-cong-cao",
+  "ch67b-yi-shu-sheng",
+  "ch67c-yi-quan-qiang",
+  "ch68a-yi-zhi-jiao",
+  "ch68b-yi-dao-feng",
+  "ch68c-yi-gen-jin",
+  "ch69a-yi-zhan-deng"
+ ],
+ "xinfa_three_ch": [
+  2,
+  3,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  22,
+  23,
+  26,
+  27,
+  28,
+  29,
+  31,
+  32,
+  33,
+  35,
+  36,
+  37,
+  38,
+  39,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  65,
+  66,
+  67,
+  68,
+  69,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  78,
+  79,
+  80,
+  81
+ ],
+ "cards": 156,
+ "card_dup_front": [
+  [
+   "017",
+   "018"
+  ],
+  [
+   "099",
+   "100"
+  ]
+ ],
+ "card_numbers_ok": true
+}
