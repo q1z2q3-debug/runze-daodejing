@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870576,
- "chars_raw_total": 948865,
+ "chars_total": 870690,
+ "chars_raw_total": 949000,
  "chars_median": 10584,
  "chars_min": 6502,
  "chars_max": 22232,
@@ -26,12 +26,12 @@
  ],
  "over_25000": [],
  "xinfa_lines_hist": {
-  "6": 6,
-  "8": 75
+  "6": 3,
+  "8": 78
  },
  "xinfa_items_hist": {
-  "3": 7,
-  "4": 74
+  "3": 4,
+  "4": 77
  },
  "std_missing": {},
  "per_chapter": [
@@ -630,18 +630,18 @@
   {
    "n": 75,
    "title": "食税",
-   "chars": 13212,
-   "chars_raw": 14390,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 13251,
+   "chars_raw": 14436,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 76,
    "title": "柔脆",
-   "chars": 13591,
-   "chars_raw": 14770,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 13626,
+   "chars_raw": 14812,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 77,
@@ -654,10 +654,10 @@
   {
    "n": 78,
    "title": "受垢",
-   "chars": 14743,
-   "chars_raw": 15967,
-   "xinfa_lines": 6,
-   "xinfa_items": 3
+   "chars": 14783,
+   "chars_raw": 16014,
+   "xinfa_lines": 8,
+   "xinfa_items": 4
   },
   {
    "n": 79,
@@ -757,9 +757,6 @@
  ],
  "xinfa_three_ch": [
   1,
-  75,
-  76,
-  78,
   79,
   80,
   81
