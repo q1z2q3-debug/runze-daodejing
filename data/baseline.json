@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 877296,
- "chars_raw_total": 955911,
+ "chars_total": 877450,
+ "chars_raw_total": 956067,
  "chars_median": 10584,
  "chars_min": 6764,
  "chars_max": 22267,
@@ -148,8 +148,8 @@
   {
    "n": 16,
    "title": "致虚极，守静笃",
-   "chars": 7691,
-   "chars_raw": 8537,
+   "chars": 7845,
+   "chars_raw": 8693,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
