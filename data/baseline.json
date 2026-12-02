@@ -1,15 +1,14 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 877622,
- "chars_raw_total": 956245,
+ "chars_total": 878643,
+ "chars_raw_total": 957313,
  "chars_median": 10584,
  "chars_min": 6764,
  "chars_max": 22267,
  "chars_min_ch": 18,
  "chars_max_ch": 1,
  "under_8000": [
-  17,
   18,
   19,
   42
@@ -155,8 +154,8 @@
   {
    "n": 17,
    "title": "太上，下知有之",
-   "chars": 7185,
-   "chars_raw": 7836,
+   "chars": 8206,
+   "chars_raw": 8904,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
