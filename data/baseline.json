@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 874198,
- "chars_raw_total": 952677,
+ "chars_total": 875161,
+ "chars_raw_total": 953683,
  "chars_median": 10584,
  "chars_min": 6628,
  "chars_max": 22267,
@@ -126,8 +126,8 @@
   {
    "n": 13,
    "title": "宠辱若惊，贵大患若身",
-   "chars": 6993,
-   "chars_raw": 7646,
+   "chars": 7956,
+   "chars_raw": 8652,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
