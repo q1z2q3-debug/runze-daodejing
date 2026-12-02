@@ -22,7 +22,7 @@
 
 ## 安卓安装包
 
-- 直链：<https://q1z2q3-debug.github.io/runze-daodejing/dl/daokedao-daodejing-v2.12.0.apk>（30.3 MB，零权限、八十一章离线全本，含义理图 254 幅）
+- 直链：<https://github.com/q1z2q3-debug/runze-daodejing/releases/download/apk-v2.12.0/daokedao-daodejing-v2.12.0.apk>（30.3 MB，零权限、八十一章离线全本，含义理图 254 幅）
 - 校验：`dl/SHA256SUMS.txt`；包名 `com.runze.daokedaodaodejing`，versionCode 2009155。
 - 图标：作者新作「老子骑牛」，纸底 `#F7F4EE`，自适应 + 单色层齐备，原图直出未二次抠图。
 - 工程：`dist/apk-daodejing/`（`apk-config.json` 驱动，`scripts/build_apk_assets.py` 按页面引用补拷义理图，`build.sh` 走 aapt2→d8→apksigner 手工链）。
@@ -42,7 +42,7 @@
 | **Hugging Face** | https://huggingface.co/datasets/q1z2q3/runze-daodejing | 八十一章 JSONL 数据集 |
 | **PyPI** | https://pypi.org/project/daodejing-runze/ | `pip install daodejing-runze` 取数据 |
 | **dev.to** | https://dev.to/q1z2q3debug/the-daodejings-first-line-is-punctuated-wrong-and-it-changes-all-81-chapters-b60 | 英文导读：第一章断句为何推翻八十一章的旧读 |
-| **APK（离线阅读器）** | https://q1z2q3-debug.github.io/runze-daodejing/dl/daokedao-daodejing-v2.12.0.apk | 安卓安装包：零权限、断网可用，字体已内置 |
+| **APK（离线阅读器）** | https://github.com/q1z2q3-debug/runze-daodejing/releases/download/apk-v2.12.0/daokedao-daodejing-v2.12.0.apk | 安卓安装包：零权限、断网可用，字体已内置 |
 | **dev.to（v2.3.0）** | https://dev.to/q1z2q3debug/the-ye-in-the-mawangdui-laozi-doesnt-prove-your-punctuation-56i1 | 英文新文：帛书「也」字不构成语法否决 |
 
 ## 引用规范
@@ -170,3 +170,9 @@ index.html                             站点入口（含 schema.org 元数据�
 ## 商业使用
 
 本书公开层为 CC BY-NC-SA 4.0；商业训练、商业分发与第三方素材边界见 [`NOTICE.md`](NOTICE.md)。
+
+## 资产规程
+
+- **安装包只走 Release**：APK 不入库、不经 GitHub Pages 分发；下载链接一律指向本仓 GitHub Release 资产，`apk/versions/` 仅作本地历代归档，不提交二进制。
+- **图片一律 WebP**：位图优先导出 `.webp`；`.jpg/.png` 大图不进单文件 HTML 与 APK 包体。
+- **不嵌 base64 大图**：单文件 HTML 与 APK 内只允许小图标／内联 SVG 走 base64，整幅插图外置为 WebP 或构建期资源。
