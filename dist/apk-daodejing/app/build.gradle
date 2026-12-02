@@ -22,7 +22,7 @@ android {
         minSdk 21
         targetSdk 35
         versionCode 2014020
-        versionName '2.14.2'
+        versionName '2.14.3'
     }
 
     buildTypes {
