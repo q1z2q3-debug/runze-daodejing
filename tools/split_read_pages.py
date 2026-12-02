@@ -131,7 +131,7 @@ def main():
         n = c['n']
         prev = 'ch%02d.html' % chapters[idx - 1]['n'] if idx > 0 else ''
         nxt = 'ch%02d.html' % chapters[idx + 1]['n'] if idx + 1 < len(chapters) else ''
-        links.append('<li><a href="ch%02d.html">%s</a></li>' % (n, c['title']))
+        links.append('<li><a href="ch%02d.html">%d｜%s</a></li>' % (n, n, c['title'].split('｜')[-1]))
         if only and n != only:
             continue
         page = f"""<!DOCTYPE html>
