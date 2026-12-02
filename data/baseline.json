@@ -1,16 +1,14 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 880766,
- "chars_raw_total": 959527,
+ "chars_total": 881626,
+ "chars_raw_total": 960430,
  "chars_median": 10584,
- "chars_min": 7509,
+ "chars_min": 8007,
  "chars_max": 22267,
- "chars_min_ch": 42,
+ "chars_min_ch": 9,
  "chars_max_ch": 1,
- "under_8000": [
-  42
- ],
+ "under_8000": [],
  "over_25000": [],
  "xinfa_lines_hist": {
   "8": 80,
@@ -352,8 +350,8 @@
   {
    "n": 42,
    "title": "道生一，一生二",
-   "chars": 7509,
-   "chars_raw": 8123,
+   "chars": 8369,
+   "chars_raw": 9026,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
