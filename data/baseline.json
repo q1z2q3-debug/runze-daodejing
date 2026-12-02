@@ -1,8 +1,8 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 879714,
- "chars_raw_total": 958429,
+ "chars_total": 879791,
+ "chars_raw_total": 958508,
  "chars_median": 10584,
  "chars_min": 7435,
  "chars_max": 22267,
@@ -162,8 +162,8 @@
   {
    "n": 18,
    "title": "大道废，有仁义",
-   "chars": 7835,
-   "chars_raw": 8478,
+   "chars": 7912,
+   "chars_raw": 8557,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
