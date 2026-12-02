@@ -1,3 +1,10 @@
+## 2.14.3 · 2026-12-02（基线固化、离线自包含与门面）
+
+- 基线固化：`tools/baseline_audit.py` 产出 `data/baseline.json`、`baseline-jinju.tsv`（81 行）、`baseline-fig-jinju.tsv`（254 行）与 `baseline-README.md`；首轮 81 章 866,604 字（去空白），改前改后同尺比。
+- 离线自包含（`tools/selfcontain.py`，幂等可重跑）：外链字体改非阻塞（`media=print`＋`onload`＋`noscript` 兜底）、`../reader.css`／`reader-toc.js`／`reader.js` 就地内联，单文件拷走不丢样式与目录；254 幅内联 SVG 加 `content-visibility:auto`，屏外不渲染。实测（字体请求全部阻断＝断网）单文件首屏出字 323 ms、章页 172 ms。
+- 门面：README 增「30 秒读懂」（是什么／谁该读／三条进路／一句口径／规模）＋封面、第一章原文、义理图三图（`shots/`）；下载链由 v2.12.0 修正为 v2.14.3（30.6 MB），README 与站点模板同改。
+- APK `apk-v2.14.3`（30.6 MB）随本次版本对齐发布。
+
 ## 2.14.0 · 2026-12-01（义理图随文落位）
 
 254 幅义理图从「每章章首集中一块」改为「逐幅落到它讲的那一节之后」。图不删、字不改，只挪位置。

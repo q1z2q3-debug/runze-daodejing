@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>道德经 · 原稿清排本</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F5F2ED'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23994433' font-family='serif'%3E道%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" />
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" />
+<noscript><link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" /></noscript>
 <style>
 :root{
   --paper:#F5F2ED;
@@ -128,8 +130,139 @@ tbody tr:nth-child(even){background:#F8F4E9}
 
 
 <!-- reader-ux -->
-<link rel="stylesheet" href="../reader.css">
-<script src="../reader-toc.js" defer></script>
+<style>
+/* inlined reader.css */
+/* 道可道 · 手机阅读层（与正文样式解耦，只做浅色/夜间/护眼换色与浮动工具） */
+:root{--rzk-bar:rgba(252,250,246,.97);--rzk-fg:#4A423A;--rzk-dim:#8C8276;--rzk-line:rgba(0,0,0,.10);}
+
+html[data-rzk-theme="night"]{--paper:#14120F;--soft:#1B1814;--ink:#D9D2C6;--muted:#8D8578;--line:#2E2A24;--ochre:#C08A4E;
+ --rzk-bar:rgba(20,18,15,.96);--rzk-fg:#D9D2C6;--rzk-dim:#8D8578;--rzk-line:rgba(255,255,255,.12);}
+html[data-rzk-theme="green"]{--paper:#E9F0E3;--soft:#DEE9D6;--ink:#2F3A2C;--muted:#6C7A66;--line:#C9D8C1;--ochre:#7D9A5B;
+ --rzk-bar:rgba(233,240,227,.97);--rzk-fg:#2F3A2C;--rzk-dim:#6C7A66;}
+html[data-rzk-theme="ink"]{--paper:#FFFFFF;--soft:#F3F3F3;--ink:#111111;--muted:#666;--line:#E2E2E2;--ochre:#8A5A2B;
+ --rzk-bar:rgba(255,255,255,.97);--rzk-fg:#111;--rzk-dim:#666;}
+
+html[data-rzk-theme="night"] body{background:var(--paper)!important;}
+html[data-rzk-theme="green"] body{background:var(--paper)!important;}
+
+/* 浮层用一个视口大小的固定容器，子元素绝对定位：
+   超长文档里把 fixed 交给独立容器，避免被当作页面内容一起滚动/漏绘 */
+.rzk-ui{position:absolute;left:0;top:0;right:0;height:100vh;z-index:9;pointer-events:none;}
+/* 为什么不用 fixed：全书页高达数百万像素，Chromium 对超长文档里的 fixed 层会漏绘；
+   改为绝对定位层 + 逐帧把 top 对齐到 scrollY，任何文档长度下都稳定。 */
+.rzk-ui>*{pointer-events:auto;}
+/* 顶部进度细线 */
+.rzk-prog{position:absolute;left:0;top:0;height:2px;width:100%;z-index:9;background:transparent;pointer-events:none;}
+.rzk-prog i{display:block;height:100%;width:0;background:var(--ochre);opacity:.85;transition:width .12s linear;}
+
+/* 底部工具条 */
+.rzk-bar{position:absolute;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;gap:2px;
+ padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:var(--rzk-bar);
+ box-shadow:0 -2px 10px rgba(0,0,0,.06);
+ border-top:1px solid var(--rzk-line);transform:translateY(130%);transition:transform .22s ease;font-family:-apple-system,system-ui,sans-serif;}
+.rzk-bar.on{transform:translateY(0);}
+.rzk-bar button{flex:1;max-width:96px;appearance:none;border:0;background:none;color:var(--rzk-fg);
+ font-size:17px;line-height:1;padding:9px 2px 8px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.rzk-bar button:active{background:var(--rzk-line);}
+.rzk-bar button small{font-size:10px;color:var(--rzk-dim);letter-spacing:.04em;}
+
+/* 继续阅读提示 */
+.rzk-resume{position:absolute;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-160%);
+ z-index:9;max-width:88vw;background:var(--rzk-bar);color:var(--rzk-fg);border:1px solid var(--rzk-line);
+ border-radius:999px;padding:7px 14px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.12);
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rzk-resume.on{transform:translate(-50%,0);}
+
+/* 浮层 */
+.rzk-mask{position:absolute;inset:0;z-index:10;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;}
+.rzk-mask.on{opacity:1;pointer-events:auto;}
+.rzk-sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;background:var(--paper);color:var(--ink);
+ border-radius:16px 16px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.18);max-height:72vh;display:flex;flex-direction:column;
+ transform:translateY(110%);transition:transform .24s ease;padding-bottom:env(safe-area-inset-bottom);}
+.rzk-sheet.on{transform:translateY(0);}
+.rzk-sheet h4{margin:0;padding:14px 18px 8px;font-size:14px;letter-spacing:.08em;color:var(--muted);
+ display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);}
+.rzk-sheet h4 a{color:var(--ochre);font-size:13px;text-decoration:none;}
+.rzk-sheet .rzk-body{overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 0 10px;}
+
+.rzk-toc-list a{display:block;padding:11px 18px;color:var(--ink);text-decoration:none;font-size:15px;
+ border-bottom:1px solid var(--line);}
+.rzk-toc-list a:active{background:var(--soft);}
+.rzk-toc-list a b{color:var(--ochre);font-weight:400;margin-right:8px;font-size:13px;}
+.rzk-toc-list .cur{background:var(--soft);}
+
+.rzk-type{padding:4px 18px 18px;}
+.rzk-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);}
+.rzk-row>span{width:64px;font-size:13px;color:var(--muted);flex:none;}
+.rzk-row .rzk-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.rzk-btn{appearance:none;border:1px solid var(--line);background:var(--soft);color:var(--ink);
+ border-radius:10px;padding:9px 14px;font-size:14px;min-width:44px;}
+.rzk-btn.on{border-color:var(--ochre);color:var(--ochre);}
+.rzk-dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);}
+.rzk-dot.on{border-color:var(--ochre);}
+.rzk-dot i{display:block;width:100%;height:100%;border-radius:50%;}
+
+.rzk-hint{padding:8px 18px 14px;font-size:12px;color:var(--muted);line-height:1.7;}
+
+@media (min-width:900px){.rzk-bar,.rzk-prog,.rzk-resume{display:none;}}
+
+/* 常驻底栏不挡最后一行 */
+@media (max-width:899px){
+  body{padding-bottom:64px;}
+  #book{padding-bottom:8px;}
+}
+
+/* 夜间/护眼色下的原页面部件（表头、固定条）一并换色，避免刺眼白块 */
+html[data-rzk-theme="night"] .bar{background:rgba(20,18,15,.97)!important;border-bottom:1px solid var(--line);}
+html[data-rzk-theme="night"] table{background:#1B1814!important;}
+html[data-rzk-theme="night"] th{background:#241F19!important;}
+html[data-rzk-theme="night"] tbody tr:nth-child(even){background:#1E1A16!important;}
+html[data-rzk-theme="night"] .yili img,html[data-rzk-theme="night"] img{filter:brightness(.88) contrast(.96);}
+html[data-rzk-theme="green"] table{background:#EDF3E7!important;}
+
+/* 跳章后标题不被顶部固定条压住 */
+@media (max-width:899px){h1,h2,h3{scroll-margin-top:64px;}}
+
+/* 引框（心法/经句）在原样式里写死了深色，夜间必须改继承，否则黑底黑字 */
+html[data-rzk-theme] blockquote{color:var(--ink);}
+html[data-rzk-theme="night"] blockquote{background:var(--soft)!important;color:var(--ink)!important;}
+html[data-rzk-theme="night"] blockquote strong{color:var(--ochre)!important;}
+html[data-rzk-theme="green"] blockquote{background:var(--soft)!important;color:var(--ink)!important;}
+
+/* 单章页 81 格章目 */
+.rzk-quick{display:flex;gap:8px;padding:10px 16px 6px;border-bottom:1px solid var(--line);}
+.rzk-quick a{flex:1;text-align:center;text-decoration:none;color:var(--ink);background:var(--soft);
+ border:1px solid var(--line);border-radius:9px;padding:9px 0;font-size:14px;}
+.rzk-quick a:active{border-color:var(--ochre);color:var(--ochre);}
+.rzk-grid{padding:4px 14px 16px;}
+.rzk-vol-h{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 6px;
+ font-size:13px;color:var(--muted);letter-spacing:.06em;}
+.rzk-vol-h span{color:var(--ochre);}
+.rzk-vol-h small{font-size:11px;}
+.rzk-cells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;}
+.rzk-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;
+ min-height:46px;padding:4px 0;border-radius:9px;text-decoration:none;
+ border:1px solid var(--line);background:var(--soft);color:var(--ink);}
+.rzk-cell b{font-size:15px;font-weight:600;line-height:1.1;}
+.rzk-cell span{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:.02em;}
+.rzk-cell:active{border-color:var(--ochre);}
+.rzk-cell.seen{opacity:.62;}
+.rzk-cell.cur{border-color:var(--ochre);color:var(--ochre);box-shadow:inset 0 0 0 1px var(--ochre);}
+.rzk-cell.cur b{font-size:16px;}
+@media (max-width:360px){.rzk-cells{grid-template-columns:repeat(5,1fr);}}
+
+</style>
+<script>
+/* inlined reader-toc.js */
+/* 自动生成，勿手改：tools/reader_ux.py 读 data/daodejing-81.jsonl */
+window.__RZK_TOC=[{"n":1,"t":"道可道，非常道","v":"根"},{"n":2,"t":"天下皆知美之为美","v":"落"},{"n":3,"t":"不尚贤，使民不争","v":"落"},{"n":4,"t":"道冲，而用之或不盈","v":"根"},{"n":5,"t":"天地不仁，以万物为刍狗","v":"生"},{"n":6,"t":"谷神不死，是谓玄牝","v":"生"},{"n":7,"t":"天长地久","v":"生"},{"n":8,"t":"上善若水","v":"还"},{"n":9,"t":"持而盈之，不如其已","v":"动"},{"n":10,"t":"载营魄抱一","v":"生"},{"n":11,"t":"有之以为利，无之以为用","v":"生"},{"n":12,"t":"五色令人目盲","v":"落"},{"n":13,"t":"宠辱若惊，贵大患若身","v":"落"},{"n":14,"t":"视之不见，名曰夷","v":"根"},{"n":15,"t":"古之善为道者","v":"根"},{"n":16,"t":"致虚极，守静笃","v":"生"},{"n":17,"t":"太上，下知有之","v":"落"},{"n":18,"t":"大道废，有仁义","v":"落"},{"n":19,"t":"绝圣弃智","v":"落"},{"n":20,"t":"绝学无忧","v":"落"},{"n":21,"t":"孔德之容","v":"根"},{"n":22,"t":"曲则全","v":"还"},{"n":23,"t":"希言自然","v":"根"},{"n":24,"t":"企者不立","v":"动"},{"n":25,"t":"有物混成","v":"根"},{"n":26,"t":"重为轻根","v":"根"},{"n":27,"t":"善行无辙迹","v":"还"},{"n":28,"t":"知其雄","v":"还"},{"n":29,"t":"天下神器","v":"落"},{"n":30,"t":"物壮则老","v":"动"},{"n":31,"t":"兵者不祥之器","v":"落"},{"n":32,"t":"道恒无名","v":"还"},{"n":33,"t":"自知者明","v":"还"},{"n":34,"t":"大道汜兮","v":"根"},{"n":35,"t":"执大象","v":"还"},{"n":36,"t":"微明","v":"动"},{"n":37,"t":"道常无为","v":"还"},{"n":38,"t":"上德不德","v":"落"},{"n":39,"t":"昔之得一者","v":"生"},{"n":40,"t":"反者道之动，弱者道之用","v":"动"},{"n":41,"t":"大器免成","v":"根"},{"n":42,"t":"道生一，一生二","v":"生"},{"n":43,"t":"至柔驰骋","v":"动"},{"n":44,"t":"知足知止","v":"还"},{"n":45,"t":"大成若缺","v":"生"},{"n":46,"t":"却走马以粪","v":"落"},{"n":47,"t":"不出于户","v":"根"},{"n":48,"t":"为学日益","v":"根"},{"n":49,"t":"圣人无常心","v":"还"},{"n":50,"t":"出生入死","v":"生"},{"n":51,"t":"道生之，德畜之","v":"生"},{"n":52,"t":"知子守母","v":"生"},{"n":53,"t":"大道甚夷","v":"落"},{"n":54,"t":"善建者不拔","v":"还"},{"n":55,"t":"含德之厚","v":"生"},{"n":56,"t":"知者不言","v":"根"},{"n":57,"t":"以正治国","v":"落"},{"n":58,"t":"其政闷闷","v":"落"},{"n":59,"t":"治人事天","v":"生"},{"n":60,"t":"治大国","v":"落"},{"n":61,"t":"大国者下流","v":"落"},{"n":62,"t":"万物之奥","v":"根"},{"n":63,"t":"为无为","v":"动"},{"n":64,"t":"慎终如始","v":"动"},{"n":65,"t":"将以愚之","v":"落"},{"n":66,"t":"善下之","v":"还"},{"n":67,"t":"三宝","v":"还"},{"n":68,"t":"不武","v":"落"},{"n":69,"t":"为客","v":"落"},{"n":70,"t":"怀玉","v":"根"},{"n":71,"t":"病病","v":"落"},{"n":72,"t":"不厌","v":"落"},{"n":73,"t":"天网","v":"动"},{"n":74,"t":"司杀","v":"落"},{"n":75,"t":"食税","v":"落"},{"n":76,"t":"柔脆","v":"动"},{"n":77,"t":"张弓","v":"动"},{"n":78,"t":"受垢","v":"还"},{"n":79,"t":"契","v":"还"},{"n":80,"t":"小国","v":"还"},{"n":81,"t":"不积","v":"还"}];
+
+</script>
+<style>
+/* 离线自包含：义理图为内联 SVG，屏外先不渲染，回到视口再画 */
+figure.yili-fig, .yili-fig, figure[id^="fig"]{content-visibility:auto;contain-intrinsic-size:auto 540px}
+</style>
+<!-- selfcontain:v1 -->
 </head>
 <body>
 <div id="progress"></div>
@@ -9676,7 +9809,429 @@ tbody tr:nth-child(even){background:#F8F4E9}
 })();
 </script>
 
-<script src="../reader.js" defer></script>
+<script>
+/* inlined reader.js */
+/* 道可道 · 手机阅读层
+ * 目标：单手可读完八十一章——字号/行距/主题可调、进度自动记、屏幕三分翻屏、
+ *       左右滑翻章、底部五键工具条、整本目录抽屉。
+ * 只依赖文档本身，不改正文任何结构与排版；localStorage 不可用时静默降级。
+ */
+(function () {
+  'use strict';
+  if (window.__RZK_READER__) return;
+  window.__RZK_READER__ = true;
+
+  var PATH = location.pathname || '/';
+  var M = /ch(\d{2})\.html$/.exec(PATH);
+  var IS_CH = !!M;
+  var CH_NO = IS_CH ? parseInt(M[1], 10) : 0;
+  var TOTAL = 81;
+  var KEY_UI = 'rzk:ui';
+  var KEY_POS = 'rzk:pos:' + PATH;
+
+  function ls(k, v) {
+    try { if (v === undefined) { return localStorage.getItem(k); } localStorage.setItem(k, v); } catch (e) { return null; }
+  }
+  function lsj(k) { try { return JSON.parse(ls(k) || 'null'); } catch (e) { return null; } }
+
+  var ui = lsj(KEY_UI) || {};
+  if (!ui.scale) ui.scale = 1;
+  if (!ui.lh) ui.lh = 1.98;
+  if (!ui.theme) {
+    var h = new Date().getHours();
+    ui.theme = (h >= 22 || h < 7) ? 'night' : 'paper';
+  }
+  var SCALES = [0.86, 0.93, 1, 1.08, 1.16, 1.25];
+
+  var root = document.documentElement;
+  var HAS_NATIVE_TOC = !!document.getElementById('tocBtn');
+  function applyUI(save) {
+    root.setAttribute('data-rzk-theme', ui.theme);
+    var b = document.getElementById('book') || document.body;
+    if (b) {
+      b.style.fontSize = (16.5 * ui.scale).toFixed(2) + 'px';
+      b.style.lineHeight = ui.lh;
+      b.style.maxWidth = ui.narrow ? '34em' : '';
+      b.style.marginLeft = ui.narrow ? 'auto' : '';
+      b.style.marginRight = ui.narrow ? 'auto' : '';
+    }
+    if (save) ls(KEY_UI, JSON.stringify(ui));
+  }
+  applyUI(false);
+
+  // ---------- 章锚点：整本页取 h1/h2 的「第…章」标题 ----------
+  function chapterHeads() {
+    var out = [], els = document.querySelectorAll('h1,h2,h3');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i], id = e.id || '';
+      var t = (e.textContent || '').trim();
+      if (/^第[一二三四五六七八九十百]+章/.test(t) || /^第[一二三四五六七八九十百]+章/.test(id)) {
+        out.push(e);
+      }
+    }
+    return out;
+  }
+  var HEADS = IS_CH ? [] : chapterHeads();
+
+  // 已读章（单章页用，格子淡显；最多 81 条）
+  if (IS_CH) {
+    var seen = lsj('rzk:visited') || [];
+    if (seen.indexOf(CH_NO) < 0) {
+      seen.push(CH_NO);
+      if (seen.length > 81) seen = seen.slice(-81);
+      ls('rzk:visited', JSON.stringify(seen));
+    }
+  }
+  function isSeen(n) {
+    var v = lsj('rzk:visited') || [];
+    return v.indexOf(n) >= 0;
+  }
+
+  function curHeadIdx() {
+    var y = window.pageYOffset + 80, best = 0;
+    for (var i = 0; i < HEADS.length; i++) {
+      if (HEADS[i].getBoundingClientRect().top + window.pageYOffset <= y) best = i;
+    }
+    return best;
+  }
+
+  // ---------- 跳章 ----------
+  function goChapter(delta) {
+    if (IS_CH) {
+      var n = CH_NO + delta;
+      if (n < 1) n = 1; if (n > TOTAL) n = TOTAL;
+      if (n === CH_NO) { window.scrollTo(0, 0); return; }
+      location.href = 'ch' + String(n).padStart(2, '0') + '.html';
+      return;
+    }
+    var i = curHeadIdx() + delta;
+    if (i < 0) i = 0; if (i >= HEADS.length) i = HEADS.length - 1;
+    HEADS[i].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ---------- 进度 ----------
+  var lastSave = 0;
+  function savePos(force) {
+    var now = Date.now();
+    if (!force && now - lastSave < 400) return;   // 简单节流，不依赖定时器
+    lastSave = now;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var r = max > 0 ? window.pageYOffset / max : 0;
+    var id = '', label = '';
+    if (IS_CH) {
+      label = '第' + CH_NO + '章';
+    } else {
+      var hd = HEADS[curHeadIdx()];
+      if (hd) { id = hd.id || ''; label = (hd.textContent || '').trim().slice(0, 18); }
+    }
+    ls(KEY_POS, JSON.stringify({ r: r, id: id, y: window.pageYOffset, t: now, label: label }));
+  }
+
+  function progress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var r = max > 0 ? (window.pageYOffset / max) : 0;
+    progFill.style.width = (r * 100).toFixed(1) + '%';
+    if (IS_CH) return;
+    var idx = curHeadIdx();
+    if (HEADS[idx]) {
+      var t = (HEADS[idx].textContent || '').trim();
+      var m = /^第(.+?)章/.exec(t);
+      if (m) ls('rzk:last-ch', String(idx + 1));
+    }
+  }
+
+  // ---------- 界面骨架 ----------
+  var wrap = document.createElement('div');
+  wrap.className = 'rzk-ui';
+  function placeUI() { wrap.style.top = window.pageYOffset + 'px'; }
+  wrap.innerHTML =
+    '<div class="rzk-prog"><i></i></div>' +
+    '<div class="rzk-resume" role="button" tabindex="0"></div>' +
+    '<div class="rzk-mask"></div>' +
+    '<div class="rzk-sheet"><h4><span></span><a href="javascript:;" data-act="close">关闭</a></h4>' +
+    '<div class="rzk-body"></div></div>' +
+    '<div class="rzk-bar">' +
+    '<button data-act="prev">◀<small>上章</small></button>' +
+    '<button data-act="toc">☰<small>目录</small></button>' +
+    '<button data-act="type">Aa<small>版式</small></button>' +
+    '<button data-act="next">▶<small>下章</small></button>' +
+    '<button data-act="top">↑<small>顶部</small></button>' +
+    '</div>';
+  document.body.appendChild(wrap);
+
+  var progFill = wrap.querySelector('.rzk-prog i');
+  var bar = wrap.querySelector('.rzk-bar');
+  var mask = wrap.querySelector('.rzk-mask');
+  var sheet = wrap.querySelector('.rzk-sheet');
+  var sheetTitle = sheet.querySelector('h4 span');
+  var sheetBody = sheet.querySelector('.rzk-body');
+  var resume = wrap.querySelector('.rzk-resume');
+
+  // 底部条：进入即显示，向下滚自动收起，向上滚或停手显示
+  var lastY = window.pageYOffset, barOn = true;
+  function showBar(v) { barOn = v; bar.classList.toggle('on', v); }
+  showBar(true);   // 常显：单手最常按的就是上/下章
+
+  // ---------- 抽屉 ----------
+  function openSheet(title) {
+    sheetTitle.textContent = title;
+    mask.classList.add('on'); sheet.classList.add('on');
+  }
+  function closeSheet() { mask.classList.remove('on'); sheet.classList.remove('on'); showBar(true); }
+
+  function renderTOC() {
+    sheetBody.innerHTML = '';
+    var box = document.createElement('div');
+    box.className = 'rzk-toc-list';
+    var cur = IS_CH ? -1 : curHeadIdx();
+    HEADS.forEach(function (h, i) {
+      var a = document.createElement('a');
+      a.href = 'javascript:;';
+      var t = (h.textContent || '').trim();
+      var m = /^第(.+?)章/.exec(t);
+      a.innerHTML = '<b>' + (i + 1) + '</b>' + (m ? t.slice(m[0].length).replace(/^[｜|]\s*/, '') : t);
+      if (i === cur) a.className = 'cur';
+      a.onclick = function () { closeSheet(); h.scrollIntoView({ block: 'start' }); };
+      box.appendChild(a);
+    });
+    if (!HEADS.length) {
+      var TOC = window.__RZK_TOC;
+      if (TOC && TOC.length) {
+        // 快捷行：整本 / 上一章 / 本章开头 / 下一章
+        var quick = document.createElement('div');
+        quick.className = 'rzk-quick';
+        [['整本', function () { location.href = '../book/read.html'; }],
+         ['上一章', function () { closeSheet(); goChapter(-1); }],
+         ['本章开头', function () { closeSheet(); window.scrollTo({ top: 0, behavior: 'smooth' }); }],
+         ['下一章', function () { closeSheet(); goChapter(1); }]
+        ].forEach(function (it) {
+          var b2 = document.createElement('a');
+          b2.href = 'javascript:;'; b2.textContent = it[0];
+          b2.onclick = function () { it[1](); };
+          quick.appendChild(b2);
+        });
+
+        // 五卷分组，每卷一行卷头 + 格阵（格内：章号 + 首二字）
+        var gridBox = document.createElement('div');
+        gridBox.className = 'rzk-grid';
+        var vols = {};
+        TOC.forEach(function (it) { (vols[it.v] = vols[it.v] || []).push(it); });
+        var order = ['根', '动', '生', '落', '还'].concat(Object.keys(vols).filter(function (k) {
+          return ['根', '动', '生', '落', '还'].indexOf(k) < 0;
+        }));
+        order.forEach(function (v) {
+          if (!vols[v]) return;
+          var h = document.createElement('div');
+          h.className = 'rzk-vol-h';
+          h.innerHTML = '<span>' + (v || '全书') + '卷</span><small>' + vols[v].length + ' 章</small>';
+          gridBox.appendChild(h);
+          var row = document.createElement('div');
+          row.className = 'rzk-cells';
+          vols[v].forEach(function (it) {
+            var a = document.createElement('a');
+            a.href = 'javascript:;';
+            a.className = 'rzk-cell' + (it.n === CH_NO ? ' cur' : '') + (isSeen(it.n) ? ' seen' : '');
+            a.innerHTML = '<b>' + it.n + '</b><span>' + it.t.replace(/，.*$/, '').slice(0, 2) + '</span>';
+            a.onclick = function () {
+              if (it.n === CH_NO) { closeSheet(); return; }
+              location.href = 'ch' + String(it.n).padStart(2, '0') + '.html';
+            };
+            row.appendChild(a);
+          });
+          gridBox.appendChild(row);
+        });
+        sheetBody.appendChild(quick);
+        sheetBody.appendChild(gridBox);
+        box = null;
+      } else {
+        // 无章目数据时的老兜底：四个去处
+        [['本章开头', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); }],
+         ['整本目录', function () { location.href = '../book/read.html'; }],
+         ['上一章', function () { closeSheet(); goChapter(-1); }],
+         ['下一章', function () { closeSheet(); goChapter(1); }]
+        ].forEach(function (it) {
+          var a = document.createElement('a');
+          a.href = 'javascript:;'; a.textContent = it[0];
+          a.onclick = function () { closeSheet(); it[1](); };
+          box.appendChild(a);
+        });
+      }
+    }
+    if (box) sheetBody.appendChild(box);
+    openSheet(IS_CH ? ('第 ' + CH_NO + ' 章 · 全书 81 章') : '全书目录');
+  }
+
+  function renderType() {
+    var dots = [['paper', '#F7F4EE', '#2A2622'], ['night', '#14120F', '#D9D2C6'],
+                ['green', '#E9F0E3', '#2F3A2C'], ['ink', '#FFFFFF', '#111111']];
+    var h = '';
+    h += '<div class="rzk-type">';
+    h += '<div class="rzk-row"><span>字号</span><div class="rzk-actions">' +
+         '<button class="rzk-btn" data-scale="-1">A−</button>' +
+         '<button class="rzk-btn" data-scale="1">A＋</button>' +
+         '<span style="align-self:center;font-size:12px;color:var(--muted)">' +
+         Math.round(ui.scale * 100) + '%</span></div></div>';
+    h += '<div class="rzk-row"><span>行距</span><div class="rzk-actions">' +
+         [['紧', 1.75], ['标准', 1.98], ['舒', 2.2]].map(function (x) {
+           return '<button class="rzk-btn' + (Math.abs(ui.lh - x[1]) < 0.02 ? ' on' : '') +
+                  '" data-lh="' + x[1] + '">' + x[0] + '</button>';
+         }).join('') + '</div></div>';
+    h += '<div class="rzk-row"><span>配色</span><div class="rzk-actions">' +
+         dots.map(function (d) {
+           return '<button class="rzk-dot' + (ui.theme === d[0] ? ' on' : '') + '" data-theme="' + d[0] +
+                  '" aria-label="' + d[0] + '"><i style="background:' + d[1] + ';border:1px solid ' +
+                  d[2] + '"></i></button>';
+         }).join('') + '</div></div>';
+    h += '<div class="rzk-row"><span>版心</span><div class="rzk-actions">' +
+         '<button class="rzk-btn' + (!ui.narrow ? ' on' : '') + '" data-wide="0">随屏</button>' +
+         '<button class="rzk-btn' + (ui.narrow ? ' on' : '') + '" data-wide="1">窄栏</button></div></div>';
+    h += '<div class="rzk-hint">点屏幕左侧三分之一上翻一屏、右侧三分之一下翻一屏；左右滑动换章。长按可复制原文。</div>';
+    h += '</div>';
+    sheetBody.innerHTML = h;
+    openSheet('版式');
+
+    sheetBody.addEventListener('click', function (ev) {
+      var t = ev.target.closest ? ev.target.closest('button') : null;
+      if (!t) return;
+      var y0 = window.pageYOffset, id = nearestId();
+      if (t.hasAttribute('data-scale')) {
+        var i = SCALES.indexOf(ui.scale);
+        if (i < 0) i = 2;
+        i += parseInt(t.getAttribute('data-scale'), 10);
+        i = Math.max(0, Math.min(SCALES.length - 1, i));
+        ui.scale = SCALES[i];
+      } else if (t.hasAttribute('data-lh')) {
+        ui.lh = parseFloat(t.getAttribute('data-lh'));
+      } else if (t.hasAttribute('data-theme')) {
+        ui.theme = t.getAttribute('data-theme');
+      } else if (t.hasAttribute('data-wide')) {
+        ui.narrow = t.getAttribute('data-wide') === '1';
+      }
+      applyUI(true);
+      var el = id && document.getElementById(id);
+      if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.pageYOffset - 8);
+      renderTypeRefresh();
+    });
+  }
+  function renderTypeRefresh() {
+    // 只刷按钮态，不重建（避免滚动跳动）
+    var btns = sheetBody.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      if (b.hasAttribute('data-lh')) b.classList.toggle('on', Math.abs(ui.lh - parseFloat(b.getAttribute('data-lh'))) < 0.02);
+      if (b.hasAttribute('data-theme')) b.classList.toggle('on', ui.theme === b.getAttribute('data-theme'));
+      if (b.hasAttribute('data-wide')) b.classList.toggle('on', (ui.narrow ? '1' : '0') === b.getAttribute('data-wide'));
+    }
+    var pct = sheetBody.querySelector('.rzk-type span[style*="font-size"]');
+    if (pct) pct.textContent = Math.round(ui.scale * 100) + '%';
+  }
+  function nearestId() {
+    if (IS_CH) return '';
+    var hd = HEADS[curHeadIdx()];
+    return hd ? hd.id : '';
+  }
+
+  wrap.addEventListener('click', function (ev) {
+    var t = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!t) return;
+    var act = t.getAttribute('data-act');
+    if (act === 'prev') goChapter(-1);
+    else if (act === 'next') goChapter(1);
+    else if (act === 'toc') {
+      var nt = document.getElementById('tocBtn');
+      if (nt) { nt.click(); } else { renderTOC(); }
+    }
+    else if (act === 'type') renderType();
+    else if (act === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
+    else if (act === 'close') closeSheet();
+  });
+  mask.addEventListener('click', closeSheet);
+
+  // ---------- 手势：左右滑换章；三分区点按翻屏 ----------
+  var sx = 0, sy = 0, st = 0, moved = false;
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) return;
+    var tg = e.target;
+    if (tg.closest && tg.closest('.rzk-bar,.rzk-sheet,.rzk-mask,.rzk-resume')) return;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); moved = false;
+  }, { passive: true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (!sx) return;
+    var dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (Math.abs(dx) > 12 || Math.abs(dy) > 12) moved = true;
+  }, { passive: true });
+
+  document.addEventListener('touchend', function (e) {
+    if (!sx) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    var dt = Date.now() - st, tgt = e.target;
+    var sx0 = sx; sx = 0;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.4 && dt < 700) {
+      goChapter(dx < 0 ? 1 : -1);  // 左滑→下一章，右滑→上一章
+      return;
+    }
+    if (moved || dt > 450) return;
+    if (tgt.closest && tgt.closest('a,button,.rzk-sheet,.rzk-bar')) return;
+    var w = window.innerWidth;
+    if (dx * dx + dy * dy > 900) return;
+    if (sx0 < w * 0.32) {
+      window.scrollBy({ top: -window.innerHeight * 0.82, behavior: 'smooth' });
+    } else if (sx0 > w * 0.68) {
+      window.scrollBy({ top: window.innerHeight * 0.82, behavior: 'smooth' });
+    } else {
+      showBar(!barOn);
+    }
+  }, { passive: true });
+
+  // 桌面键盘（也方便自动化验证）
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') goChapter(1);
+    else if (e.key === 'ArrowLeft') goChapter(-1);
+    else if (e.key === 'Escape') closeSheet();
+  });
+
+  // ---------- 滚动监听 ----------
+  var raf = 0;
+  window.addEventListener('scroll', function () {
+    if (!raf) {
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        placeUI(); progress(); savePos();
+        lastY = window.pageYOffset;
+      });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', function () { placeUI(); progress(); });
+
+  // ---------- 继续阅读 ----------
+  (function resumeTip() {
+    var p = lsj(KEY_POS);
+    if (!p || !p.r || p.r < 0.03) return;
+    if (Date.now() - (p.t || 0) > 1000 * 3600 * 24 * 45) return;
+    var label = p.label ? p.label : (IS_CH ? '上次读到此处' : '上次读到此处');
+    resume.textContent = '继续上次 · ' + label + '（' + Math.round(p.r * 100) + '%）';
+    resume.classList.add('on');
+    var hide = setTimeout(function () { resume.classList.remove('on'); }, 6000);
+    resume.addEventListener('click', function () {
+      clearTimeout(hide); resume.classList.remove('on');
+      if (p.id && document.getElementById(p.id)) {
+        document.getElementById(p.id).scrollIntoView({ block: 'start' });
+      } else {
+        window.scrollTo({ top: (document.documentElement.scrollHeight - window.innerHeight) * p.r, behavior: 'smooth' });
+      }
+    });
+  })();
+
+  if (HAS_NATIVE_TOC) wrap.querySelector('.rzk-prog').style.display = 'none';
+  window.addEventListener('beforeunload', function () { savePos(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') savePos(true);
+  });
+  placeUI(); progress(); savePos(true);
+})();
+
+</script>
 <!-- /reader-ux -->
 </body>
 </html>

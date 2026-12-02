@@ -6,7 +6,32 @@
 
 英文检索名：*Daodejing, a chapter-by-chapter reading by Runze (润泽博士)* · *Tao Te Ching reinterpreted through the wu/you (无／有) frame*.
 
-全书 81 章 ＋ 3 附论 ＋ 12 附录，约 88.6 万非空白字，逐句疏解，附字源考辨、帛书与通行本对照、儒道校准。
+全书 81 章 ＋ 3 附论 ＋ 13 附录，约 88.6 万非空白字，逐句疏解，附字源考辨、帛书与通行本对照、儒道校准。
+
+---
+
+## 30 秒读懂
+
+| | |
+|---|---|
+| **这是什么** | 《道德经》八十一章的逐章重解。不是「译文＋心得」，是把关键字放回先秦造字之象与礼乐语境，再用「无／有」两副取景，把八十一章串成一条可走的路：**根 → 动 → 生 → 落 → 还**。 |
+| **谁该读** | 想读原文又怕注疏太厚的人；要给孩子讲「道可道」的人；写作者与做产品的人——来找「无为」「不争」「柔弱胜刚强」的可用义，而不是漂亮话。 |
+| **怎么进（三条）** | ① 网页一屏读：[站点首页](https://q1z2q3-debug.github.io/runze-daodejing/)　② 单文件双击：[心法读本](book/道可道·道德经心法读本.html)（4.9 MB，断网可读）　③ 手机离线：[APK](https://github.com/q1z2q3-debug/runze-daodejing/releases/download/apk-v2.14.3/daokedao-daodejing-v2.14.3.apk)（30.6 MB，零权限） |
+| **一句口径** | 「常『无』，欲以观其妙；常『有』，欲以观其徼」——不作「常无欲／常有欲」连读。全书八十一章的断句、字义、卷次都从这一句立。 |
+| **规模** | 81 章 · 88.6 万字 · 254 幅义理图（手写 SVG，一图只讲一个关系）· 13 附录 · 五卷归宗 |
+
+<table>
+<tr>
+<td width="33%"><img src="shots/01-cover.png" alt="封面：道可道·道德经心法读本" /></td>
+<td width="33%"><img src="shots/02-ch01-text.png" alt="第一章：原文与导读" /></td>
+<td width="33%"><img src="shots/03-ch01-fig.png" alt="第一章：义理图·观妙观徼" /></td>
+</tr>
+<tr>
+<td align="center"><sub>封面 · 纸底书名</sub></td>
+<td align="center"><sub>第一章 · 原文＋导读</sub></td>
+<td align="center"><sub>第一章 · 义理图（与散文同页）</sub></td>
+</tr>
+</table>
 
 ---
 
@@ -22,7 +47,7 @@
 
 ## 安卓安装包
 
-- 直链：<https://github.com/q1z2q3-debug/runze-daodejing/releases/download/apk-v2.12.0/daokedao-daodejing-v2.12.0.apk>（30.3 MB，零权限、八十一章离线全本，含义理图 254 幅）
+- 直链：<https://github.com/q1z2q3-debug/runze-daodejing/releases/download/apk-v2.14.3/daokedao-daodejing-v2.14.3.apk>（30.6 MB，零权限、八十一章离线全本，含义理图 254 幅）
 - 校验：`dl/SHA256SUMS.txt`；包名 `com.runze.daokedaodaodejing`，versionCode 2009155。
 - 图标：作者新作「老子骑牛」，纸底 `#F7F4EE`，自适应 + 单色层齐备，原图直出未二次抠图。
 - 工程：`dist/apk-daodejing/`（`apk-config.json` 驱动，`scripts/build_apk_assets.py` 按页面引用补拷义理图，`build.sh` 走 aapt2→d8→apksigner 手工链）。
@@ -42,7 +67,7 @@
 | **Hugging Face** | https://huggingface.co/datasets/q1z2q3/runze-daodejing | 八十一章 JSONL 数据集 |
 | **PyPI** | https://pypi.org/project/daodejing-runze/ | `pip install daodejing-runze` 取数据 |
 | **dev.to** | https://dev.to/q1z2q3debug/the-daodejings-first-line-is-punctuated-wrong-and-it-changes-all-81-chapters-b60 | 英文导读：第一章断句为何推翻八十一章的旧读 |
-| **APK（离线阅读器）** | https://github.com/q1z2q3-debug/runze-daodejing/releases/download/apk-v2.12.0/daokedao-daodejing-v2.12.0.apk | 安卓安装包：零权限、断网可用，字体已内置 |
+| **APK（离线阅读器）** | https://github.com/q1z2q3-debug/runze-daodejing/releases/download/apk-v2.14.3/daokedao-daodejing-v2.14.3.apk | 安卓安装包：零权限、断网可用，字体已内置 |
 | **dev.to（v2.3.0）** | https://dev.to/q1z2q3debug/the-ye-in-the-mawangdui-laozi-doesnt-prove-your-punctuation-56i1 | 英文新文：帛书「也」字不构成语法否决 |
 
 ## 引用规范
@@ -164,7 +189,7 @@ index.html                             站点入口（含 schema.org 元数据�
 - 作者：**润泽博士**（Runze）· 通讯 q1z2q3@gmail.com
 - 许可：[CC BY-NC-SA 4.0](LICENSE) —— 可自由阅读、转载、改编，须署名「润泽博士」、非商业、同许可共享
 - 代码许可：本仓 `tools/`、`scripts/`、`app/` 内的构建代码与脚本采用 [MIT 许可](LICENSE-CODE)；正文内容、注释、译文、图版仍依根级 [CC BY-NC-SA 4.0](LICENSE)。
-- 版本：v2.14.2（2026-11）· 八十一章 ＋ 三附论 ＋ 十三附录
+- 版本：v2.14.3（2026-11）· 八十一章 ＋ 三附论 ＋ 十三附录
 - 版本规则：每次更新另立版本号并冻结快照，旧版永不覆盖
 - 关键词：润泽解读道德经 · 润泽博士 · 道可道 · 道德经心法读本 · #润泽博士
 
