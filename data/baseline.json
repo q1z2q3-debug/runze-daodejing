@@ -1,15 +1,14 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 879891,
- "chars_raw_total": 958612,
+ "chars_total": 880766,
+ "chars_raw_total": 959527,
  "chars_median": 10584,
- "chars_min": 7435,
+ "chars_min": 7509,
  "chars_max": 22267,
- "chars_min_ch": 19,
+ "chars_min_ch": 42,
  "chars_max_ch": 1,
  "under_8000": [
-  19,
   42
  ],
  "over_25000": [],
@@ -169,8 +168,8 @@
   {
    "n": 19,
    "title": "绝圣弃智",
-   "chars": 7435,
-   "chars_raw": 8116,
+   "chars": 8310,
+   "chars_raw": 9031,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
