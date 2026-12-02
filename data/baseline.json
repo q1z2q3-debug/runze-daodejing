@@ -1,15 +1,14 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 870939,
- "chars_raw_total": 949260,
+ "chars_total": 871823,
+ "chars_raw_total": 950185,
  "chars_median": 10584,
  "chars_min": 6628,
  "chars_max": 22267,
  "chars_min_ch": 16,
  "chars_max_ch": 1,
  "under_8000": [
-  5,
   6,
   7,
   12,
@@ -66,8 +65,8 @@
   {
    "n": 5,
    "title": "天地不仁，以万物为刍狗",
-   "chars": 7625,
-   "chars_raw": 8244,
+   "chars": 8509,
+   "chars_raw": 9169,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
