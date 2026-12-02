@@ -1,15 +1,14 @@
 {
  "version": "2.14.2",
  "chapters": 81,
- "chars_total": 875217,
- "chars_raw_total": 953742,
+ "chars_total": 876233,
+ "chars_raw_total": 954801,
  "chars_median": 10584,
  "chars_min": 6628,
  "chars_max": 22267,
  "chars_min_ch": 16,
  "chars_max_ch": 1,
  "under_8000": [
-  14,
   16,
   17,
   18,
@@ -133,8 +132,8 @@
   {
    "n": 14,
    "title": "视之不见，名曰夷",
-   "chars": 7356,
-   "chars_raw": 8174,
+   "chars": 8372,
+   "chars_raw": 9233,
    "xinfa_lines": 8,
    "xinfa_items": 4
   },
